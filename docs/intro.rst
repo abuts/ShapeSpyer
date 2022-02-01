@@ -7,7 +7,7 @@ running atomistic and/or coarse-grain molecular simulations with the focus on
 condensed soft matter systems. The package also includes tools for post-simulation
 analyses.
 
-GitLab repository: https://gitlab.com/shapespyer
+GitLab repository: https://gitlab.com/simnavi/shapespyer
 
 Motivation
 ----------

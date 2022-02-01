@@ -115,8 +115,8 @@ def main(argv):
     mbeg = -1  # atoms exclusion range - beginning
     mend = -1  # atoms exclusion range - end
 
-    # mext = index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-    # mint = index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+    # mext = index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+    # mint = index of backbone interior atom - 37 'C12' for SDS (CHARMM-36)
     # mext  = 16 # 'C5' # 18 # 'C6'  in CTAB
     # mint  = 58 # 'C19' in CTAB
     mext = []  # 5  # 0  # S1 in SDS (or 5 for 'C1')
@@ -269,7 +269,8 @@ def main(argv):
         parser = argparse.ArgumentParser(prog="shape.py",
                                          usage="shape.py [options]",
                                          description=None,
-                                         epilog="End of help (nothing done)")  #, formatter_class=argparse.MetavarTypeHelpFormatter)
+                                         epilog="End of help (nothing done)")
+        #, formatter_class=argparse.MetavarTypeHelpFormatter)
         #parser = argparse.ArgumentParser(usage=str(argv[0]) + " [options]")
 
         # IO
@@ -599,8 +600,6 @@ def main(argv):
         if '.' not in oext:
             oext = ''
 
-    # print("Output file extension: '"+oext+"'\n")
-
     if len(oext) > 0 and (oext not in exts):
         print("Unsupported output extension: '" + oext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
         sys.exit(3)
@@ -664,10 +663,6 @@ def main(argv):
 
                 fgro = iogro.groFile(dfinp)
 
-                # just a test
-                # fgro.read()
-                # sys.exit(0)
-
                 #! deprecated !#
                 # def read_mol_gro(fname: str, rems, atms, axyz, box, resname='MOL', resid=1, nmols=[1], mnatms=[], molnm=[]) :
                 #read_mol_gro(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resnm, molid)  # , mnmol, mnatm, molnm)
@@ -721,25 +716,6 @@ def main(argv):
 
                 print(f"main():: Read-in {mols_in}")
 
-                #! deprecated !#
-                # matms = len(atms_inp)
-                # natms = matms
-                # mmols = mnmol[1]
-
-                #! deprecated !#
-                # print("main():: Read-in atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + str(
-                #       len(axyz_inp)) + \
-                #       " item(s) x " + str(len(axyz_inp[0])) + "\n")
-                # " item(s) x "+str(axyz_inp[len(axyz_inp)-1])+"\n")
-
-                #! deprecated !#
-                # if mnmol[0] > 0:
-                #     print(
-                #         "main():: Read-in N_mols = " + str(mnmol[0]) +
-                #         ", N_atms = " + str(mnatm) +
-                #         ", Mol_Names = " + str(molnm) + "\n")
-                #     sys.exit(2)
-
                 mmols = len(mols_in)
                 if mmols > 0:
                     print(
@@ -747,15 +723,8 @@ def main(argv):
                         ", N_atms = " + str(sum(len(molatms) for molatms in mols_in[:])) +
                         ", Mol_Names = " + str([mol.name for mol in mols_in[:]]) + "\n")
                     #    str(sum(len(mols_in[i]) for i in range(mmols))) + ", Mol_Names = " + str(molnm) + "\n")
-                    # sys.exit(2)
 
                 #sys.exit(0)
-
-                #! deprecated !#
-                # if mnmol[0] > 1 and len(mnatm) > 1:
-                #     matms = mnatm[0]
-                # else:
-                #     matms = len(atms_inp[0])
 
                 hbox = 0.0
                 hmax = 0.0
@@ -845,8 +814,6 @@ def main(argv):
 
                 if ishape == 5:  # spherical vesicle
 
-                    #ntcaps = int(nmols / 2) + 1
-
                     # AB: new version:
                     Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols,
@@ -861,8 +828,6 @@ def main(argv):
                     for j in range(len(gbox)): gbox[j] = bmax
 
                 elif ishape == 3:  # ball = micelle
-
-                    #ntcaps = int(nmols / 2) + 1
 
                     # AB: new version:
                     Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
@@ -879,9 +844,6 @@ def main(argv):
 
                 elif ishape == 2:  # rod/cylinder with caps
 
-                    #ntcaps = int(nmols / 2) + 1
-                    #if float(ntcaps) % 2.0 < TINY: ntcaps += 1
-
                     # AB: new version:
                     Rod(nturns=nturn, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                             mols_inp=mols_in, mols_out=mols_out).make(
@@ -893,6 +855,7 @@ def main(argv):
                     print("Molecule distribution = " + str(mnmol) + "\n")
 
                 elif ishape == 4:  # mix of rods # (TO REDO)
+
                     # rmin = 8.0 # for stack of 15 rings (SDS)
                     rmin = 8.5  # for stack of 15 rings (CTAB)
                     # rmin = 10.0 # for stack of 25 rings (CTAB)
@@ -906,13 +869,10 @@ def main(argv):
                              1, nstep, 0.0, 90.0, -10.5, ishape=-4)  # for stack of 15 rings
                     # 1, nstep, 0.0, 90.0, -13.0, ishape=-4) # for stack of 25 rings
 
-                    # print("PY_SSIZE_T_MAX = "+str(PY_SSIZE_T_MAX)+"\n")
+                elif abs(ishape) > 5:  # lattice(s)
 
-                elif abs(ishape) > 5:  # lattice
-
-                    #zdisp = 0.0
                     gen_latticeM(gbox, atms_inp, axyz_inp, atms_out, axyz_out, \
-                                 nlatx, nlaty, nlatz, alpha, theta, sbuff, ishape)  # =ishape)
+                                 nlatx, nlaty, nlatz, alpha, theta, sbuff, ishape)
 
                     mnmol.append(len(mnmol) - 1)
                     #mnmol.append(sum(len(mols) for mols in mols_out))
@@ -920,10 +880,6 @@ def main(argv):
                     print("Molecule distribution = " + str(mnmol) + "\n")
 
                 else:  # ring/stack/spiral (depending on input)
-                    # AB: have to introduce ring object to replicate the action of gen_disk()?
-                    #? deprecated ?#
-                    # gen_disk(gbox, atms_inp[0], axyz_inp[0], atms_out[0], axyz_out[0], rmin, mext, mint, nmols, \
-                    #          nturn, nstep, alpha, theta, 0.0, ishape=1)
 
                     # AB: new version:
                     Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
@@ -1038,31 +994,28 @@ def main(argv):
 
                 if abs(ishape) > 5 or (npick > 1 and (ishape == 3 or ishape == 5)) or ishape < 2:
                     fgrow = iogro.groFile(dfout,'w')
-                    fgrow.writeOutMols(rem, cbox, mols_out)  #, atms_out, axyz_out)
+                    fgrow.writeOutMols(rem, cbox, mols_out)
                     #! debug !#
                     #fgrow.writeFromM(rem, gbox, atms_out, axyz_out)
+
                     #! deprecated !#
                     ## write_out_groM(dfout, rem, gbox, atms_out, axyz_out)
                     #write_out_gro2M(dfout, rem, gbox, atms_out, axyz_out)
                 else:
-                    #! deprecated !#
-                    nmolt = int(len(atms_out[0]) / len(mols_in[0].items))  # int(len(atms_out[0]) / len(atms_inp[0]))
-                    if ishape == 4:
-                        # matms = 62 # for CTAB
-                        matms = 42  # for SDS
-                        nmolt = int(len(atms_out[0]) / matms)
                     fgrow = iogro.groFile(dfout, 'w')
                     fgrow.writeOutMols(rem, cbox, mols_out)  #, atms_out, axyz_out)
 
+                    #! deprecated !#
+                    #nmolt = int(len(atms_out[0]) / len(mols_in[0].items))  # int(len(atms_out[0]) / len(atms_inp[0]))
+                    #if ishape == 4:
+                    #    # matms = 62 # for CTAB
+                    #    matms = 42  # for SDS
+                    #    nmolt = int(len(atms_out[0]) / matms)
                     #fgrow.writeFrom(rem, gbox, atms_out[0], axyz_out[0], nmolt, matms, res=resnm)
                     #write_out_gro2(dfout, rem, gbox, atms_out[0], axyz_out[0], nmolt, matms, res=resnm)
 
             elif fout[-4:] == sxyz:
                 print("GRO input '" + finp + "' => XYZ output '" + fout + "'\n")
-
-                # gen_disk(atms_inp,axyz_inp,atms_out,axyz_out)
-                # write_out()
-
             elif fout[-4:] == spdb:
                 print("GRO input '" + finp + "' => PDB output '" + fout + "'\n")
             elif fout == 'CONFIG':

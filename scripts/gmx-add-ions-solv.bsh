@@ -1,0 +1,85 @@
+#!/bin/bash
+
+# adding ions and water into a configuration (Gromacs .gro is presumed)
+
+SOLV=""
+FIONS='single-ion.gro'
+
+let NIONS=0
+
+# check the options
+if [ $# -lt 1 ]; then
+
+  echo
+  echo "Provide the configuration name at least (plus ion-molecule file [single-ion.gro] and # ions [0])"
+  echo "No options were given - FULL STOP!!!"
+  echo
+  exit 1
+
+elif [ $# -gt 3 ]; then
+  let  NIONS=$2
+  FIONS=$3
+  SOLV=$4
+elif [ $# -gt 2 ]; then
+  let  NIONS=$2
+  FIONS=$3
+elif [ $# -gt 1 ]; then
+  let  NIONS=$2
+fi
+
+TNAME="$1"
+
+if [ ${NIONS} -gt 0 ] && [ -f ${FIONS} ] ; then
+
+  echo
+  echo "Adding ${NIONS} ions from template '${FIONS}' : '${TNAME}.gro' -> '${TNAME}-ions${NIONS}.gro'"
+
+  gmx insert-molecules -f ${TNAME}.gro -ci ${FIONS} -o ${TNAME}-ions${NIONS}.gro -nmol ${NIONS} -try 10
+
+  # check if '  N' is present and, hence, needs to be replaced with 'NAT' for sodium
+  if [ -n "$(grep '      N' ${TNAME}-ions${NIONS}.gro)" ]; then  
+
+    sed -i"-bakN" 's/      N/    NAT/g' ${TNAME}-ions${NIONS}.gro
+
+  fi
+
+  # check if '  C' is present and, hence, needs to be replaced with 'CLA' for sodium
+  if [ -n "$(grep '      C' ${TNAME}-ions${NIONS}.gro)" ]; then  
+
+    sed -i"-bakC" 's/      C/    CLA/g' ${TNAME}-ions${NIONS}.gro
+
+  fi
+
+  if [[ ${SOLV} == "solv" || ${SOLV} == "Solv" || ${SOLV} == "SOLV" || ${SOLV} == "solvate" || ${SOLV} == "Solvate" || ${SOLV} == "SOLVATE" ]]; then
+
+    echo
+    echo "Adding solvent from template 'spc216.gro' : '${TNAME}.gro' -> '${TNAME}-ions${NIONS}-wspce.gro'"
+
+    gmx solvate -cp ${TNAME}-ions${NIONS}.gro -cs spc216.gro -o ${TNAME}-ions${NIONS}-wspce.gro
+
+    mv -v ${TNAME}-ions${NIONS}-wspce.gro ${TNAME}-ions${NIONS}-wTIP3.gro
+
+    # it's faster to combine multiple sed commands in one
+    sed -i"-bak" -e 's/SOL /TIP3/g' -e 's/ OW/OH2/g' -e 's/HW/ H/g' ${TNAME}-ions${NIONS}-wTIP3.gro
+
+    mv -v  ${TNAME}-ions${NIONS}-wTIP3.gro-bak ${TNAME}-ions${NIONS}-wspce.gro
+
+    #sed -i"-bak0" 's/SOL /TIP3/g' ${TNAME}-ions${NIONS}-wTIP3.gro
+    #sed -i"-bak1" 's/ OW/OH2/g'   ${TNAME}-ions${NIONS}-wTIP3.gro
+    #sed -i"-bak2" 's/HW/ H/g'     ${TNAME}-ions${NIONS}-wTIP3.gro
+
+  fi
+
+else
+
+  echo
+  echo "Either template '${FIONS}' not found or requested no ions [0] - FULL STOP!!!"
+  echo
+  exit 1
+
+fi
+
+echo
+
+exit 0
+

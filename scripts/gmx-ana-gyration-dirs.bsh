@@ -1,0 +1,58 @@
+#!/bin/bash
+
+# radius of gyration (Rg) analysis using Gromacs tools
+# loop over dirs matching pattern $1 for task $2 and residue # $3
+
+DIRS="./"
+CLUST="2"
+TNAME="unkown"
+
+# check the options
+if [ $# -lt 1 ]; then
+
+  echo
+  echo "Provide the simulation task name at least (plus cluster molecule # in the index [2] and dir pattern)"
+  echo "No options were given - FULL STOP!!!"
+  echo
+  exit 1
+
+elif [ $# -gt 2 ]; then
+  CLUST="$2"
+  DIRS="$3"
+
+elif [ $# -gt 1 ]; then
+  CLUST="$2"
+fi
+
+TNAME="$1"
+
+for dir in ${DIRS}; do
+
+  if [ -d $dir ]; then
+
+    echo 
+    echo "Entering '$dir' for Rg analysis"
+
+    cd $dir
+
+    echo "Doing: 'gmx-ana-gyration.bsh ${TNAME}-${dir} ${CLUST}'"
+
+    gmx-ana-gyration.bsh ${TNAME}-${dir} ${CLUST}
+
+    echo "Leaving '$dir' after Rg analysis"
+    cd ..
+
+  else
+
+    echo 
+    echo "Directory '$dir' not found - skipping ..."
+
+  fi
+
+done
+
+echo 
+echo "All done"
+echo
+
+exit $?

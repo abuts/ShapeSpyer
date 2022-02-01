@@ -1,0 +1,12 @@
+*.pyo
+*.pyc
+__pycache__
+*~
+.idea
+venv
+prod
+backup
+tests
+extras
+dlmp
+README.md

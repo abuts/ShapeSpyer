@@ -432,11 +432,6 @@ class Ball(Ring):
 
     """
 
-#    ``isvesicle`` - the flag that redefines the 'Ball' as a spherical vesicle rather than a micelle
-#
-#    ``nturns`` - the number of circular turns, i.e. stacked rings, making up a ball;
-#    consequently, a ball containing a single turn is equivalent to a ring configuration
-
     # def __init__(self, nturns: int = 1, rint: float = 0.0, ovec: Vec3 = None,
     #              mols_inp=None, mols_out=None):
     def __init__(self, isvesicle=False, nturns: int = 0, *args, **keys):
@@ -545,11 +540,6 @@ class Rod(Ring):
     `Rod.make()` method, based on ``self.nmols`` - the number of molecules fitting on each ring in the body.
 
     """
-
-#    ``nturns`` - the number of circular turns, i.e. stacked rings, making up the cylindrical body of a rod;
-#
-#    ``ntcaps`` - the number of turns, i.e. stacked rings (with reducing radius), for the caps of a rod;
-#    consequently, a rod containing a single turn is equivalent to a ball configuration
 
     def __init__(self, ntcaps: int = 0, nturns: int = 0, *args, **keys):
         self.ntcaps = ntcaps

@@ -1,0 +1,153 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+Using 'argparser' ...
+
+Got dir_inp = 'input' =?= dir_out = 'output'
+Verbose mode is OFF
+
+
+Parsing the arguments, options and parameters - DONE
+
+Input file extension: '.gro'
+
+main():: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+
+main():: Requested molecule 'bone' indices: [] ... [] & (1)
+
+main():: Created atms_inp of 1 item(s) & axyz_inp of 1 item(s) x []
+
+main():: Created MoleculeSet => { index: 0, name: 'SDS', type: 'input', nitems: 0 }
+
+main():: Created MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 }
+
+Doing: input 'SDS-single1.gro' => output 'config-SDS_rod_SDS-16_ndte-10.gro'
+
+Ready for reading GRO file 'input/SDS-single1.gro' ...
+Reading GRO file 'input/SDS-single1.gro' from line # 0...
+GRO title: 'SDS single molecule (sample 1)'
+
+Read-in:  Atom => { index: 1, name: 'S', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 5.13 5.59 3.097 ] }
+Read-in:  Atom => { index: 2, name: 'OS1', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 5.004 5.494 3.077 ] }
+Read-in:  Atom => { index: 3, name: 'OS2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 5.23 5.495 3.139 ] }
+Read-in:  Atom => { index: 4, name: 'OS3', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 5.095 5.684 3.199 ] }
+Read-in:  Atom => { index: 5, name: 'OS4', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 5.162 5.653 2.967 ] }
+Read-in:  Atom => { index: 6, name: 'C1', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.89 5.493 3.165 ] }
+Read-in:  Atom => { index: 7, name: 'H11', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.798 5.497 3.101 ] }
+Read-in:  Atom => { index: 8, name: 'H12', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.885 5.582 3.229 ] }
+Read-in:  Atom => { index: 9, name: 'C2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.873 5.366 3.257 ] }
+Read-in:  Atom => { index: 10, name: 'H21', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.877 5.275 3.193 ] }
+Read-in:  Atom => { index: 11, name: 'H22', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.958 5.36 3.326 ] }
+Read-in:  Atom => { index: 12, name: 'C3', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.74 5.37 3.341 ] }
+Read-in:  Atom => { index: 13, name: 'H31', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.656 5.377 3.27 ] }
+Read-in:  Atom => { index: 14, name: 'H32', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.741 5.465 3.399 ] }
+Read-in:  Atom => { index: 15, name: 'C4', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.703 5.256 3.443 ] }
+Read-in:  Atom => { index: 16, name: 'H41', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.734 5.157 3.404 ] }
+Read-in:  Atom => { index: 17, name: 'H42', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.756 5.273 3.539 ] }
+Read-in:  Atom => { index: 18, name: 'C5', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.55 5.251 3.473 ] }
+Read-in:  Atom => { index: 19, name: 'H51', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.494 5.257 3.377 ] }
+Read-in:  Atom => { index: 20, name: 'H52', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.525 5.344 3.528 ] }
+Read-in:  Atom => { index: 21, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.488 5.131 3.55 ] }
+Read-in:  Atom => { index: 22, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.496 5.147 3.66 ] }
+Read-in:  Atom => { index: 23, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.378 5.133 3.532 ] }
+Read-in:  Atom => { index: 24, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.538 4.988 3.516 ] }
+Read-in:  Atom => { index: 25, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.581 4.984 3.414 ] }
+Read-in:  Atom => { index: 26, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.447 4.923 3.515 ] }
+Read-in:  Atom => { index: 27, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.636 4.929 3.62 ] }
+Read-in:  Atom => { index: 28, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.737 4.969 3.6 ] }
+Read-in:  Atom => { index: 29, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.6 4.968 3.716 ] }
+Read-in:  Atom => { index: 30, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.638 4.777 3.64 ] }
+Read-in:  Atom => { index: 31, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.555 4.736 3.58 ] }
+Read-in:  Atom => { index: 32, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.732 4.735 3.599 ] }
+Read-in:  Atom => { index: 33, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.616 4.722 3.784 ] }
+Read-in:  Atom => { index: 34, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.514 4.752 3.813 ] }
+Read-in:  Atom => { index: 35, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.613 4.612 3.781 ] }
+Read-in:  Atom => { index: 36, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.706 4.766 3.902 ] }
+Read-in:  Atom => { index: 37, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.752 4.863 3.883 ] }
+Read-in:  Atom => { index: 38, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.633 4.785 3.983 ] }
+Read-in:  Atom => { index: 39, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.811 4.672 3.963 ] }
+Read-in:  Atom => { index: 40, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.8 4.567 3.935 ] }
+Read-in:  Atom => { index: 41, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.806 4.677 4.073 ] }
+Read-in:  Atom => { index: 42, name: 'H123', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.913 4.704 3.935 ] }
+read_mol_gro():: Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+
+File 'input/SDS-single1.gro' successfully read: lines = 44 & natms = 42
+
+main():: Read-in molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1)
+
+main():: Read-in MoleculeSet => { index: 0, name: 'SDS', type: 'input', nitems: 1 }
+main():: Read-in N_mols = 1, N_atms = 42, Mol_Names = ['SDS']
+
+Read-in GRO box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+Read-in INI box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+
+Using Dmin = '0.5' for min C-atom separation
+Using Rmin = '1.2732395447351628' for internal radius
+Using Rbuf = '2.0' for solvation buffer 
+
+Rod.make(): number of turns per cap in a rod 0 too small - reset to 9
+Rod.make(): placing 0-th disk of 1 mols at zorg = -3.523239544735163, theta = -90.0, rmin = 0.0
+Rod.make(): placing 1-th disk of 6 mols at zorg = -3.426319955364806, theta = -67.5, rmin = 0.48724767920221645
+Rod.make(): placing 2-th disk of 11 mols at zorg = -3.150316316157106, theta = -45.0, rmin = 0.9003163161571062
+Rod.make(): placing 3-th disk of 14 mols at zorg = -2.7372476792022162, theta = -22.5, rmin = 1.1763199553648058
+Rod.make(1): placing 0-th disk of 16 mols at zorg = -2.25, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 1-th disk of 16 mols at zorg = -1.75, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 2-th disk of 16 mols at zorg = -1.25, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 3-th disk of 16 mols at zorg = -0.75, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 4-th disk of 16 mols at zorg = -0.25, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 5-th disk of 16 mols at zorg = 0.25, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 6-th disk of 16 mols at zorg = 0.75, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 7-th disk of 16 mols at zorg = 1.25, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 8-th disk of 16 mols at zorg = 1.75, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(1): placing 9-th disk of 16 mols at zorg = 2.25, theta = 0.0, rmin = 1.2732395447351628
+Rod.make(): placing 0-th disk of 14 mols at zorg = 2.7372476792022162, theta = 22.5, rmin = 1.1763199553648058
+Rod.make(): placing 1-th disk of 11 mols at zorg = 3.150316316157106, theta = 45.0, rmin = 0.9003163161571062
+Rod.make(): placing 2-th disk of 6 mols at zorg = 3.426319955364806, theta = 67.5, rmin = 0.48724767920221645
+Rod.make(): placing 3-th disk of 1 mols at zorg = 3.523239544735163, theta = 90.0, rmin = 7.796343665038751e-17
+Total number of molecules = 224
+
+Molecule distribution = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224]
+
+main(): molset [0] Rcom = Vec3 => [ -1.2726025826485638e-16 9.247535487425517e-07 -0.21278915597306627 ]
+main(): overall Rcom = Vec3 => [ -1.2726025826485638e-16 9.247535487425517e-07 -0.21278915597306627 ] (new style)
+main(): updated gbox [8.24, 8.24, 8.24] -> [ 7.42740861  7.42740861 11.92740861] (new style)
+
+main(): overall Rcom = Vec3 => [ 3.7137043060005417 3.713704306000523 5.963704306000533 ] (new style - final)
+
+main(): overall Rcom = [ 3.27163537e-17  9.24753549e-07 -2.12789156e-01] (old style)
+main(): updated gbox = [ 7.42740861  7.42740861 11.92740861] (old style)
+
+main(): overall Rcom = Vec3 => [ 3.7137043060005417 3.713704306000523 5.963704306000554 ] (old style - final)
+
+Ready for writing GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Writing GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' from line # 0...
+Writing molecule 1SDS into GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 2SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 3SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 4SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 5SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 6SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 7SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 8SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 9SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 10SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 20SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 30SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 40SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 50SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 60SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 70SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 80SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 90SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 100SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 200SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+Appending molecule 224SDS to GRO file 'output/config-SDS_rod_SDS-16_ndte-10.gro' ...
+File 'output/config-SDS_rod_SDS-16_ndte-10.gro' successfully written: lines = 9411 : n_mols = 224 & n_atms = 9408 / 9408
+

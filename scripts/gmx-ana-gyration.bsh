@@ -1,0 +1,83 @@
+#!/bin/bash
+
+# radius of gyration (Rg) analysis using Gromacs tools
+
+CLUST="2"
+EXT="xtc"
+
+# check the options
+if [ $# -lt 1 ]; then
+
+  echo
+  echo "Provide the simulation task name at least (plus cluster molecule # in the index [2] & file extension)"
+  echo "No options were given - FULL STOP!!!"
+  echo
+  exit 1
+
+elif [ $# -gt 2 ]; then
+
+  CLUST="$2"
+  EXT="$3"
+
+elif [ $# -gt 1 ]; then
+
+  CLUST="$2"
+
+fi
+
+TNAME="$1"
+
+if [ ! -f ${TNAME}-CC-PBC.${EXT} ]; then
+
+  if [ ! -f ${TNAME}-CC.${EXT} ]; then
+
+# re-center the box contents at the cluster COM (species $2 in the index) and make molecules whole again
+# prior doing this, one has to make sure the cluster is correctly defined in the index file
+
+    echo
+    echo "Re-centering the simulation box contents at the cluster COM (species ${CLUST} in the index file)"
+    echo "NOTE: prior doing this, one has to make sure the cluster is correctly defined in the index file"
+
+    echo
+    echo "Converting '${TNAME}.${EXT}' -> '${TNAME}-CC.${EXT}' [cluster centered configuration(s)]"
+
+    echo ${CLUST} ${CLUST} 0 | gmx trjconv -f ${TNAME}.${EXT} -o ${TNAME}-CC.${EXT} -s ${TNAME}.tpr -n ${TNAME}.ndx -pbc cluster -center
+
+  fi
+
+# put all molecules COM:s back into the primary box 
+
+  echo
+  echo "Converting '${TNAME}-CC.${EXT}' -> '${TNAME}-CC-PBC.${EXT}' [cluster centered configuration(s) with COM:s PBC]"
+
+  echo 0 | gmx trjconv -f ${TNAME}-CC.${EXT} -o ${TNAME}-CC-PBC.${EXT} -s ${TNAME}.tpr -n ${TNAME}.ndx -pbc mol
+
+fi
+
+if [ -f ${TNAME}-CC-PBC.${EXT} ]; then
+
+  if [ -f ${TNAME}-CC.${EXT} ]; then
+
+# remove the intermediate configuration(s) (cluster-centered where COM:s migth be out of the primary box)
+
+    echo
+    echo "Removing '${TNAME}-CC.${EXT}' [intermediate cluster centered configuration(s)]"
+
+    rm -f ${TNAME}-CC.${EXT}
+
+  fi
+
+# calculate Rg, its principal components and ACFs
+
+  echo "Calculating Rg, its principal components and ACF for cluster/species ${CLUST} in the index file"
+
+  echo ${CLUST} | gmx gyrate -f ${TNAME}-CC-PBC.${EXT} -s ${TNAME}.tpr -n ${TNAME}.ndx -o ${TNAME}-GyrRXYZ.xvg -acf ${TNAME}-GyrRXYZ-ACF.xvg
+
+fi
+
+echo 
+echo "All done"
+echo
+
+exit $?
+

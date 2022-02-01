@@ -1,0 +1,19 @@
+This package includes Python tools and Bash shell scripts for preparation,
+running and analyses of soft matter simulations 
+(Follow the link for GitLab repository: https://gitlab.com/shapespyer).
+
+===========================
+Key functionality includes:
+===========================
+* Main toolkit: Python package for generation of various molecular aggregates 
+  and pre-assembled structures to seed molecular dynamics (MD) simulations
+  aimed at studying equilibration (relaxation) processes in soft matter and
+  biomolecular systems.
+
+* Bash scripts for automated workflows for preparation and running simulations 
+  using Gromacs MD engine.
+
+* Scripts (Python and Bash) for semi-automated analyses of cluster formation 
+  and evolution, including cluster number and size distributions, but also 
+  gyration radii and momenta of inertia projected on the three principal axes.
+

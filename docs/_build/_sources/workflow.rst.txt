@@ -1,0 +1,62 @@
+**Workflow**
+============
+
+Below we describe how the package can be used in practice to prepare, run and analyse
+simulations of soft matter systems.
+
+The underlying semi-automated workflow follows a conventional simulation routine and
+comprises the following three major stages:
+
+Simulation setup
+----------------
+
+Preparing a molecular system for MD or MC simulation requires three types of input:
+
+- *initial configuration* file containing the coordinates of all the species present in
+  the system as well as the simulation cell specification (3D dimensions or cell matrix);
+
+- *topology* and *force-field* input files (sometimes combined into a single file) providing
+  a detailed description of the intra-molecular structure(s) and standardised interactions
+  between all the particles (atoms or CG beads) plus other possible force contributions such
+  as external or restraining fields;
+
+- *simulation control* file that specifies thermodynamic conditions and other simulation
+  parameters, such as the temporal length and the number of MD steps, any restraints on
+  atomic positions and so on.
+
+.. note::
+    At this stage the primary objective of the **Shapespyer** package is to facilitate creation
+    of a number of predetermined, well-shaped molecular arrangements such as rings (disks), rods
+    (stacks), micelles (single-layer balls), vesicles (double-layer balls) and lattice structures.
+    The generated molecular coordinates are stored into an initial configuration file to seed
+    an equilibration simulation.
+
+    Although template topology, force-field and simulation control files for simple surfactants
+    (e.g. SDS and CTAB) are provided, in general, the task of collecting these files is left for
+    the user! Most often they can be found in the databases supplied with general-purpose MD packages,
+    or alternatively they can be generated with the aid of many other popular toolchains.
+
+The **Shapespyer** workflow requires only one input file to start with - an input coordinate
+file. The data in this file should be ordered so that the distinct (i.e. different) molecules
+are either present only once or grouped together, which is a common formatting convention with
+MD and MC packages, e.g. Gromacs.
+
+Provided the initial configuration file (*.gro* or *.xyz*) containing coordinates of
+the species of interest, one can use the script called **shape.py** to generate
+a molecular aggregate of a specified shape and size - for all the options and arguments refer
+its help page :doc:`Usage page <shape>`.
+
+To learn how to use the script in practice the user is referred to a few simple but instructive
+:doc:`Examples <examples>`.
+
+.. code-block:: text
+
+
+
+
+
+Equilibration stage
+-------------------
+
+Post-processing / analyses
+--------------------------

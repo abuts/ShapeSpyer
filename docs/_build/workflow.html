@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Workflow &#8212; shapespyer 0.1.1 (Alpha) documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="shape.py" href="shape.html" />
+    <link rel="prev" title="Introduction" href="intro.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="shape.html" title="shape.py"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="intro.html" title="Introduction"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.1 (Alpha) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><strong>Workflow</strong></a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="workflow">
+<h1><strong>Workflow</strong><a class="headerlink" href="#workflow" title="Permalink to this headline">¶</a></h1>
+<p>Below we describe how the package can be used in practice to prepare, run and analyse
+simulations of soft matter systems.</p>
+<p>The underlying semi-automated workflow follows a conventional simulation routine and
+comprises the following three major stages:</p>
+<section id="simulation-setup">
+<h2>Simulation setup<a class="headerlink" href="#simulation-setup" title="Permalink to this headline">¶</a></h2>
+<p>Preparing a molecular system for MD or MC simulation requires three types of input:</p>
+<ul class="simple">
+<li><p><em>initial configuration</em> file containing the coordinates of all the species present in
+the system as well as the simulation cell specification (3D dimensions or cell matrix);</p></li>
+<li><p><em>topology</em> and <em>force-field</em> input files (sometimes combined into a single file) providing
+a detailed description of the intra-molecular structure(s) and standardised interactions
+between all the particles (atoms or CG beads) plus other possible force contributions such
+as external or restraining fields;</p></li>
+<li><p><em>simulation control</em> file that specifies thermodynamic conditions and other simulation
+parameters, such as the temporal length and the number of MD steps, any restraints on
+atomic positions and so on.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At this stage the primary objective of the <strong>Shapespyer</strong> package is to facilitate creation
+of a number of predetermined, well-shaped molecular arrangements such as rings (disks), rods
+(stacks), micelles (single-layer balls), vesicles (double-layer balls) and lattice structures.
+The generated molecular coordinates are stored into an initial configuration file to seed
+an equilibration simulation.</p>
+<p>Although template topology, force-field and simulation control files for simple surfactants
+(e.g. SDS and CTAB) are provided, in general, the task of collecting these files is left for
+the user! Most often they can be found in the databases supplied with general-purpose MD packages,
+or alternatively they can be generated with the aid of many other popular toolchains.</p>
+</div>
+<p>The <strong>Shapespyer</strong> workflow requires only one input file to start with - an input coordinate
+file. The data in this file should be ordered so that the distinct (i.e. different) molecules
+are either present only once or grouped together, which is a common formatting convention with
+MD and MC packages, e.g. Gromacs.</p>
+<p>Provided the initial configuration file (<em>.gro</em> or <em>.xyz</em>) containing coordinates of
+the species of interest, one can use the script called <strong>shape.py</strong> to generate
+a molecular aggregate of a specified shape and size - for all the options and arguments refer
+its help page <a class="reference internal" href="shape.html"><span class="doc">Usage page</span></a>.</p>
+<p>To learn how to use the script in practice the user is referred to a few simple but instructive
+<a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</section>
+<section id="equilibration-stage">
+<h2>Equilibration stage<a class="headerlink" href="#equilibration-stage" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="post-processing-analyses">
+<h2>Post-processing / analyses<a class="headerlink" href="#post-processing-analyses" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#"><strong>Workflow</strong></a><ul>
+<li><a class="reference internal" href="#simulation-setup">Simulation setup</a></li>
+<li><a class="reference internal" href="#equilibration-stage">Equilibration stage</a></li>
+<li><a class="reference internal" href="#post-processing-analyses">Post-processing / analyses</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="intro.html"
+                          title="previous chapter"><strong>Introduction</strong></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="shape.html"
+                          title="next chapter"><strong>shape.py</strong></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/workflow.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="shape.html" title="shape.py"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="intro.html" title="Introduction"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.1 (Alpha) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><strong>Workflow</strong></a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2021, Dr Andrey Brukhno.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
+    </div>
+  </body>
+</html>

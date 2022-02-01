@@ -1,0 +1,141 @@
+#!/bin/bash
+
+# finding water molecules inside a sphere of certain radius
+
+let NATMS=3
+RESNM="SOL"
+CLUST="2"
+
+# check the options
+if [ $# -lt 1 ]; then
+
+  echo
+  #echo "Provide the configuration name at least (plus range and delta of R [0.5 2.0 0.25])"
+  echo "Provide the configuration name at least (plus residue/molecule name and # atoms in it)"
+  echo "No options were given - FULL STOP!!!"
+  echo
+  exit 1
+
+elif [ $# -gt 3 ]; then
+
+  RESNM="$2"
+  NATMS="$3"
+  CLUST="$4"
+
+elif [ $# -gt 2 ]; then
+
+  RESNM="$2"
+  NATMS="$3"
+
+elif [ $# -gt 1 ]; then
+
+  RESNM="$2"
+
+fi
+
+TNAME="$1"
+
+if [ ! -f ${TNAME}.gro ]; then
+
+  echo
+  echo "Input file '${TNAME}.gro' (configuration) not found - FULL STOP!!!"
+  echo
+  exit 1
+
+elif [ ! -f ${TNAME}.tpr ]; then
+
+  echo
+  echo "Input file '${TNAME}.tpr' (simulation setup) not found - FULL STOP!!!"
+  echo
+  exit 2
+
+fi
+
+if [ ! -f ${TNAME}.ndx ]; then
+
+  echo
+  echo "Index file '${TNAME}.ndx' not found - FULL STOP!!!"
+
+  exit 3
+  #echo "Index file '${TNAME}.ndx' not found - creating it for '${TNAME}.gro'"
+  #echo 0 2 3 4 q | gmx make_ndx -f ${TNAME}.gro -o ${TNAME}.ndx
+
+fi
+
+if [ ! -f ${TNAME}-box.gro ]; then
+
+  echo
+  echo "Box file '${TNAME}-box.gro' not found - creating it for '${TNAME}.gro'"
+
+  tail -1 ${TNAME}.gro > ${TNAME}-box.gro
+
+fi
+
+if [ ! -f ${TNAME}-CC-PBC.gro ]; then
+
+  if [ ! -f ${TNAME}-CC.gro ]; then
+
+    echo
+    echo "Converting '${TNAME}.gro' -> '${TNAME}-CC.gro' (cluster centered configuration)"
+    echo
+
+    echo ${CLUST} ${CLUST} 0 | gmx trjconv -f ${TNAME}.gro -o ${TNAME}-CC.gro -s ${TNAME}.tpr -n ${TNAME}.ndx -pbc cluster -center
+
+  fi
+
+  echo
+  echo "Converting '${TNAME}-CC.gro' -> '${TNAME}-CC-PBC.gro' (cluster centered configuration with COM:s PBC)"
+  echo
+
+  echo 0 | gmx trjconv -f ${TNAME}-CC.gro -o ${TNAME}-CC-PBC.gro -s ${TNAME}.tpr -n ${TNAME}.ndx -pbc mol
+
+fi
+
+if [ -f ${TNAME}-CC-PBC.gro ]; then
+
+  if [ -f ${TNAME}-CC.gro ]; then
+
+    echo
+    echo "Removing '${TNAME}-CC.gro' (intermediate cluster centered configuration)"
+
+    rm -f ${TNAME}-CC.gro
+
+  fi
+
+  echo
+  echo "Cluster-centered configuration found in ${TNAME}-CC.gro"
+  echo "Extracting residues (molecules) '${RESNM}' with $NATMS atoms in R range [$RS1, $RS2; $DR]"
+
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 0.5  -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 0.75 -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 1.0  -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 1.25 -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 1.5  -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 1.75 -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 2.0  -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 2.5  -b "${TNAME}-box.gro" -n $NATMS
+  gmx-ana-clust.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -e ".gro" -m "$RESNM" -r 3.0  -b "${TNAME}-box.gro" -n $NATMS
+
+  echo
+  echo "Collecting the atom number for molecules '${RESNM}' -> '${TNAME}-CC-PBC_${RESNM}-NATMS.dat'"
+  echo
+
+  for f in ${TNAME}-CC*-nm.gro; do sed -n 2p $f >> "${TNAME}-CC-PBC_${RESNM}-NATMS.dat" ; done
+
+  echo 
+  echo "All done"
+  echo
+
+  #exit $?
+
+else
+
+  echo
+  echo "Cluster-centered configuration with COM:s PBC '${TNAME}-CC-PBC.gro' not found - FULL STOP!!!"
+  echo
+  exit 4
+
+fi
+
+exit $?
+

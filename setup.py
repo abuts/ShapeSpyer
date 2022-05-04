@@ -8,7 +8,7 @@ with open(path.join(this_directory, 'README'), encoding='utf-8') as f:
     long_description = f.read()
 
 setup(name = 'Shapespyer',
-      version = '0.1.1.dev',
+      version = '0.1.2.dev',
       author = 'Andrey V. Brukhno',
       author_email = "andrey.brukhno_at_stfc.ac.uk",
       description = 'Python toolkit for generation and equilibration of complex soft matter systems',
@@ -22,7 +22,7 @@ setup(name = 'Shapespyer',
         "Development Status :: 3 - Alpha"
         "Intended Audience :: Science/Research"
         "License :: OSI Approved :: BSD License",
-        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.8+",
         "Topic :: Scientific/Software/Engineering/Workflow/Simulation"
       ],
       include_package_data = True,

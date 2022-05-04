@@ -1,7 +1,10 @@
 """
-This module ('globals.py') contains everything global,
-i.e. definitions and variables that need to be accessible
-from anywhere inside or outside of any particular module.
+.. module:: globals
+   :platform: Linux - tested, Windows - not tested
+   :synopsis: global helper variables and such, not suited for abstraction into any class (yet?)
+
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -11,14 +14,14 @@ from anywhere inside or outside of any particular module.
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1 (Alpha)"
+__version__ = "0.1.2 (Alpha)"
 
 # system modules (for parsing arguments, options, handling IO/errors)
 import os, sys, getopt
@@ -199,7 +202,7 @@ class help:
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
-   def show(self, script = "shapes.py"):
+   def show(self, script = "shape.py"):
        tb = beauty()
        self.header()
        print(tb.BOLD + "usage: " + script + " [options]\n" + tb.END)

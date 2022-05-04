@@ -1,3 +1,12 @@
+"""
+.. module:: protoatom
+   :platform: Linux - tested, Windows - not tested
+   :synopsis: abstraction classes for atoms, molecules and sets thereof
+
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+
+"""
+
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
@@ -5,20 +14,20 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1 (Alpha)"
+__version__ = "0.1.2 (Alpha)"
 
 from math import sqrt, sin, cos #, acos
-from numpy import array, dot #, random  #, ndarray, cross, double
+from numpy import array, dot #, cross, random, double
 from numpy.linalg import norm
 
-from original.globals import TINY, Pi, InvM1 #, DMIN, TwoPi, mnmol  #, BUFF
+from original.globals import TINY, Pi, InvM1
 from original.functions import vec_align_matrix
 from stage.protovector import Vec3
 
@@ -48,17 +57,32 @@ class Atom(object):
     def setIndex(self, aindx: int):
         self.indx = aindx
 
+    def getIndex(self):
+        return self.indx
+
     def setName(self, aname: str):
         self.name = aname
+
+    def getName(self):
+        return self.name
 
     def setType(self, atype: str):
         self.type = atype
 
+    def getType(self):
+        return self.type
+
     def setMass(self, amass: float):
         self.mass = amass
 
+    def getMass(self):
+        return self.mass
+
     def setCharge(self, achrg: float):
         self.chrg = achrg
+
+    def getCharge(self):
+        return self.chrg
 
     # def setRvec(self, arvec: [] * 3):
     #    self.rvec = Vec3(arvec[0], arvec[1], arvec[2])

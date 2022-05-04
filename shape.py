@@ -7,14 +7,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1 (Alpha)"
+__version__ = "0.1.2 (Alpha)"
 
 # system modules (for parsing arguments, options, handling IO/errors)
 # import os, sys, getopt
@@ -40,7 +40,7 @@ from original.functions import *
 from smio import iogro
 from stage.protovector import Vec3
 from stage.protoatom import MoleculeSet as MolSet
-from designs.protoshape import Ring, Ball, Rod #, Vesicle, Lattice
+from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
 
 
 print("\n##################################################")
@@ -56,9 +56,9 @@ sname = sys.argv[0]
 nargs = len(sys.argv) - 1
 
 if nargs < 1:
-    #print("Too few options / arguments!\n")
-    print("At least one option is expected!\n")
-    print("Try: " + sys.argv[0] + " --help\n")
+    #print(f"Too few options / arguments!\n")
+    print(f"{sname}:: At least one option is expected!\n")
+    print(f"{sname}:: Try '{sname} --help'\n")
     sys.exit(1)
 
 ### MAIN ###
@@ -66,6 +66,9 @@ if nargs < 1:
 def main(argv):
 
     import argparse
+    
+    #sname = os.path.basename(argv[0])
+    sname = "shape.py"
 
     # DEFAULTS & CONVENTIONS
     dinp = '.'
@@ -79,22 +82,28 @@ def main(argv):
     oext = sgro
 
     # GROMACS INPUT / OUTPUT
-    #finp = 'molecule.xyz'
-    #fout = fcfg
     finp = 'config_inp.gro'
     fout = 'config_out.gro'
 
     # DL_POLY INPUT / OUTPUT
     fcfg = 'CONFIG'
-    # fhst = 'HISTORY'
-    # ftrj = 'TRAJOUT'
+    #fhst = 'HISTORY'
+    #ftrj = 'TRAJOUT'
+
+    exts = [sgro, sxyz] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
 
     # INPUT RELATED
-    npick = 1       # number of molecules (residues) to read from input
-    molid = 0       # ID of molecule (residue) to pick up from input
-    molids= []      # IDs of molecules (residues) to pick up from input
-    resnm = 'ANY'   # name of residue (molecule) to pick up from input
-    resnms= []      # list of residue (molecule) names to pick up from input
+    npick  = 1       # number of molecular species to pick up from input
+    molid  = 0       # ID of molecule (residue) to pick up from input
+    molids = []      # IDs of molecules (residues) to pick up from input
+    mext   = []      # indices of backbone exterior atoms - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+    mint   = []      # indices of backbone interior atoms - 37 'C12' for SDS (CHARMM-36)
+    resnm  = 'ANY'   # name of residue (molecule) to pick up from input
+    resnms = []      # list of residue (molecule) names to pick up from input
+
+    #AB: deprecated - removing atoms between two indices
+    #mbeg = -1  # atoms exclusion range - beginning
+    #mend = -1  # atoms exclusion range - end
 
     # OUTPUT RELATED
     shape = 'ring'  # name of the shape to create
@@ -112,53 +121,35 @@ def main(argv):
     nlaty = 1  # Ny
     nlatz = 1  # Nz
 
-    mbeg = -1  # atoms exclusion range - beginning
-    mend = -1  # atoms exclusion range - end
-
-    # mext = index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-    # mint = index of backbone interior atom - 37 'C12' for SDS (CHARMM-36)
-    # mext  = 16 # 'C5' # 18 # 'C6'  in CTAB
-    # mint  = 58 # 'C19' in CTAB
-    mext = []  # 5  # 0  # S1 in SDS (or 5 for 'C1')
-    mint = []  # 37  # C(TERM) in SDS
-
     # SWITCHES
-    is_box  = False  # input box file provided
-    #is_head = False  # what was it meant for???
-
+    is_box    = False  # read box/cell specs from a separate file (TODO)
     is_flatxz = False  # XZ-flattened initial orientation of each molecule
     is_revert = False  # reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
     is_pinned = False  # pinned-through ball or vesicle (with holes on its sides: +/-X, +/-Y, +/-Z)
 
-    exts = [sgro, sxyz] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
-
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3']  #, 'band', 'mix'
+
+    # ARGUMENTS & HELP - START
 
     hlp = help()
-    script = os.path.basename(argv[0])
-
     if argv[1] in ('-g', '--gopt'):
         argv.pop(1)
-        print("Using 'getopt' ...\n")
+        print(f"{sname}::main(): Using 'getopt' ...\n")
 
         if argv[1] in ('-h','--help'):
-            hlp.show(script)
-            print("End of help (nothing done)")
+            hlp.show(sname)
+            print(f"{sname}::main(): End of help (nothing done)")
             sys.exit(0)
 
         try:
             opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:",
                          ["rev", "pin", "fxz", "dio=", "box=", "inp=", "out=", "xout=", "shape=", "npick=", "nmols=",
-                          "molids=", "rnames=", "turns=", "tstep=", "alpha=", "theta=", "cavr=", "sbuff=",
-                          "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])
+                          "molids=", "rnames=", "turns=", "alpha=", "theta=", "cavr=", "sbuff=",
+                          "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
         except getopt.GetoptError:
-            #if (str(argv[1]) == '-h'): # AB: '-h' does not appear to work without an argument
-            #    print("Option '-h' is not supported by getopt!\n")
-            #else :
-            #    print("Too few options: " + argv + "\n")
-            print("Too few options: " + argv + "\n")
-            print("Try: " + script + " --help\n")
+            print(f"{sname}::main(): Too few options: " + argv + "\n")
+            print(f"{sname}::main(): Try: " + sname + " --help\n")
             sys.exit(1)
 
         for opt, arg in opts:
@@ -166,17 +157,17 @@ def main(argv):
                 dio = arg.split(',')
                 if len(dio) > 1:
                     if len(dio) > 2:
-                        print("\nMore than two IO directory names given - only two are taken, the rest is ignored!\n")
+                        print(f"{sname}::main(): \nMore than two IO directory names given - only two are taken, the rest is ignored!\n")
                     dinp = str(dio[0].rstrip())
                     dout = str(dio[1].rstrip())
-                    print("Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
+                    print(f"{sname}::main(): Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
                 else:
                     dinp = str(arg.rstrip())
                     dout = dinp
-                    print("Got dir_inp = '" + dinp + "' = dir_out = '" + dout + "'")
+                    print(f"{sname}::main(): Got dir_inp = '" + dinp + "' = dir_out = '" + dout + "'")
             elif opt in ("-b", "--box"):
                 is_box = True
-                fbox = arg.rstrip()
+                fbox = arg.rstrip()  #AB: TODO - reading the box/cell specs from a separate file?
             elif opt in ("-i", "--inp"):
                 finp = arg.rstrip()
             elif opt in ("-o", "--out"):
@@ -206,19 +197,22 @@ def main(argv):
                         resnms.append(str(nm.rstrip()))
                 else:
                     resnm = str(arg.rstrip())
-                if resnm == '***': resnm = 'ANY'
+                if resnm == '***': resnm = 'ALL'
             elif opt in ("-c", "--cavr"):
                 rcav = float(arg)
                 if rcav < DMIN:
-                    print("Input cavity radius < " + str(DMIN) + " A - reset!\n")
+                    print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " A - reset!\n")
                     rcav = DMIN
             elif opt in ("-t", "--turns"):
                 # shape = 'ring'
                 nturn = int(arg)
+
+            #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #elif opt in ("--tstep"):
             #    shape = 'ring'
             #    nstep = int(arg)
             #    if abs(nstep) > 0: shape = 'band'
+
             elif opt in ("--alpha"):
                 alpha = float(arg)
             elif opt in ("--theta"):
@@ -239,10 +233,13 @@ def main(argv):
                 nums = arg.split(',')
                 for num in nums:
                     mext.append(max(abs(int(num)), 0))
+
+            # AB: deprecated - removing atoms between two indices
             #elif opt in ("--rmb"):
             #    mbeg = int(arg)
             #elif opt in ("--rme"):
             #    mend = int(arg)
+
             elif opt in ("--nl"):
                 nlatt = abs(int(arg))
                 nlatx = nlatt
@@ -255,13 +252,13 @@ def main(argv):
             elif opt in ("--nz"):
                 nlatz = abs(int(arg))
             else:
-                print("Unrecognised option(s): " + arg + "\n")
-                print("Try: " + script + " --help\n")
+                print(f"{sname}::main(): Unrecognised option(s): " + arg + "\n")
+                print(f"{sname}::main(): Try: " + sname + " --help\n")
                 sys.exit(1)
 
     else:
         #argv.pop(1)
-        print("Using 'argparser' ...\n")
+        print(f"{sname}::main(): Using 'argparser' ...\n")
 
         if argv[1] in ('-h','--help'):
             hlp.header()
@@ -275,7 +272,7 @@ def main(argv):
 
         # IO
         parser.add_argument('-g','--gopt', action="store_false", required=False,
-                            help=hlp.GETOPT) #"switch to use 'getopt' for parsing the script arguments")
+                            help=hlp.GETOPT) #"switch to use 'getopt' for parsing the sname arguments")
         # verbosity
         parser.add_argument("-v","--verbose", action="store_true", required=False,
                             help=hlp.VERBOSE) #"verbosity switch [OFF]") # a switch
@@ -301,15 +298,18 @@ def main(argv):
         parser.add_argument("-m", "--molids", default='1',
                             help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
         parser.add_argument('-r', '--rnames', default='ANY', required=False,
-                            help=hlp.RNAMES) #"list of molecule names to pick up from input {ANY*/SDS,CTAB/etc}")
+                            help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
         parser.add_argument("-n", "--nmols", type=int, default=1,
                             help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
         parser.add_argument("-c", "--cavr", type=float, default=0.0,
                             help=hlp.CAVR) #"radius of internal cavity {1.0*}")
         parser.add_argument("-t", "--turns", type=int, default=1,
                             help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
+
+        #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
         #parser.add_argument("--tstep", type=int, default=1,
         #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
+
         parser.add_argument("--alpha", type=float, default=0.0,
                             help=hlp.ALPHA) #"initial azimuth for each molecule in degrees {0.0*}")
         parser.add_argument("--theta", type=float, default=0.0,
@@ -344,18 +344,18 @@ def main(argv):
             dio = args.dio.split(',')
             if len(dio) > 1:
                 if len(dio) > 2:
-                    print("\nMore than two IO directory names given - only two are taken, the rest is ignored!\n")
+                    print(f"{sname}::main(): \nMore than two IO directory names given - only two are taken, the rest is ignored!\n")
                 dinp = str(dio[0].rstrip())
                 dout = str(dio[1].rstrip())
-                print("Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
+                print(f"{sname}::main(): Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
             else:
                 dinp = str(args.dio.rstrip())
                 dout = dinp
-                print("Got dir_inp = '" + dinp + "' = dir_out = '" + dout + "'")
+                print(f"{sname}::main(): Got dir_inp = '" + dinp + "' = dir_out = '" + dout + "'")
 
         if args.box :  # opt in ("-b", "--box"):
             is_box = True
-            fbox = args.box.rstrip()
+            fbox = args.box.rstrip()  #AB: TODO - reading the box/cell specs from a separate file?
 
         if args.inp :  # opt in ("-i", "--inp"):
             finp = args.inp
@@ -393,20 +393,21 @@ def main(argv):
                     resnms.append(str(nm.rstrip()))
             else:
                 resnm = str(args.rnames.rstrip())
-            if resnm == '***': resnm = 'ANY'
+            if resnm == '***': resnm = 'ALL'
 
         if args.cavr :  # elif opt in ("-c", "--cavr"):
             rcav = float(args.cavr)
             if rcav < DMIN:
-                print("Input cavity radius < " + str(DMIN) + " A - reset!\n")
+                print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " A - reset!\n")
                 rcav = DMIN
 
         if args.turns :  # elif opt in ("-t", "--turns"):
             # shape = 'ring'
             nturn = args.turns #  int(args.turns)
 
+        # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
         #if args.tstep :  # elif opt in ("--tstep"):
-        #    shape = 'ring'
+        #    #shape = 'ring'
         #    nstep = int(args.tstep)
         #    if abs(nstep) > 0: shape = 'band'
 
@@ -444,9 +445,9 @@ def main(argv):
             else:
                 mext.append(max(abs(int(args.mext)), 0))
 
+        #AB: deprecated - removing atoms between two indices
         #if args.rmb :  # elif opt in ("--rmb"):
         #    mbeg = int(args.rmb)
-
         #if args.rme :  # elif opt in ("--rme"):
         #    mend = int(args.rme)
 
@@ -466,18 +467,14 @@ def main(argv):
             nlatz = abs(args.nz) #abs(int(args.nz))
 
         if args.verbose:
-            print('Verbose mode is ON\n')
+            print(f"{sname}::main(): Verbose mode is ON")
         else:
-            print('Verbose mode is OFF\n')
+            print(f"{sname}::main(): Verbose mode is OFF")
 
-    print("\nParsing the arguments, options and parameters - DONE\n")
-    #sys.exit(0)  # exit for debugging
+    # ARGUMENTS & HELP - END
+    # ARGUMENTS ANALYSIS - START
 
-    #if (mbeg > 0) and (mend > 0):
-    #    print("Removing part of molecule between atoms: " + str(mbeg) + " " + str(mend) + "\n")
-    #    if (mbeg >= mend):
-    #        print("Check atom indices: " + str(mbeg) + " => " + str(mend) + "\n")
-    #        sys.exit(1)
+    print(f"{sname}::main(): Parsing the arguments, options and parameters - DONE\n")
 
     if len(molids)==0:
         molids.append(molid)
@@ -485,8 +482,8 @@ def main(argv):
         resnms.append(resnm)
 
     if shape not in shapes:
-        print("Unrecognised option for shape: " + arg + "\n")
-        print("Try: " + script + " --help\n")
+        print(f"{sname}::main(): Unrecognised option for shape: " + arg + "\n")
+        print(f"{sname}::main(): Try: " + sname + " --help\n")
         sys.exit(1)
 
     ishape = 1  # ring
@@ -500,11 +497,6 @@ def main(argv):
     if shape == 'lat2': ishape =-6
     if shape == 'lat3': ishape = 7
 
-    # if ishape == 4 :
-    #     mext  = 17545 # for stack of 15 rings - CTAB
-    #     #mext  = 26845 # for stack of 25 rings - CTAB
-    #     mint  = 0     # N1
-
     if abs(ishape) == 3 or abs(ishape) == 5:
         is_pinned = (ishape < 0)
         ishape = abs(ishape)
@@ -517,41 +509,44 @@ def main(argv):
         nmols = max(abs(nmols), 1)
 
     iext = finp[-4:]
-    print("Input file extension: '" + iext + "'\n")
+    print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
     if (iext not in exts) and finp != 'CONFIG-MOL':
         if iext[1] == '.':
-            print("Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
         else:
-            print("Unsupported input file-name: '" + finp + "' [no extension => DL_POLY 'CONFIG-MOL']\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + finp + "' [no extension => DL_POLY 'CONFIG-MOL']\n")
         sys.exit(2)
     # else :
-    #   print("Using input file: '"+finp+"'\n")
+    #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
-    print(f"main():: Requested molecule names and ids: {resnms} -> {resnm} & "
+    print(f"{sname}::main(): Requested molecule names and ids: {resnms} -> {resnm} & "
           f"{molids} -> {molid} ({npick})\n")
 
-    print(f"main():: Requested molecule 'bone' indices: {mint} ... {mext} & "
+    print(f"{sname}::main(): Requested molecule 'bone' indices: {mint} ... {mext} & "
           f"({npick})\n")
 
-    if len(molids) != len(resnms):
-        print(f"main():: Number of given unique molecule names ({len(resnms)}) =/= "
-              f"number of given molecule ids ({len(molids)})")
-        sys.exit(1)
+    if resnms[0] != "ALL":
+        if len(molids) != len(resnms):
+            print(f"{sname}::main(): Number of given unique molecule names ({len(resnms)}) =/= "
+                  f"number of given molecule ids ({len(molids)})")
+            sys.exit(1)
 
-    if npick != len(molids):
-        print(f"main():: Number of requested molecules ({npick}) =/= "
-              f"number of given molecule ids ({len(molids)})")
-        sys.exit(1)
+    #if npick != len(molids):
+    if npick != len(resnms):
+            print(f"{sname}::main(): Number of requested unique molecules ({npick}) =/= "
+              f"number of given molecule names ({len(resnms)})")
+              #f"number of given molecule ids ({len(molids)})")
+            sys.exit(1)
 
     if npick > 1:
-        if npick != len(mint):
-            print(f"main():: Number of requested molecules ({npick}) =/= "
-                  f"number of 'bone' internal indices ({len(mint)})")
-            sys.exit(1)
-        if npick != len(mext):
-            print(f"main():: Number of requested molecules ({npick}) =/= "
-                  f"number of 'bone' external indices ({len(mext)})")
-            sys.exit(1)
+        #if npick != len(mint):
+        #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+        #          f"number of 'bone' internal indices ({len(mint)})")
+        #    sys.exit(1)
+        #if npick != len(mext):
+        #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+        #          f"number of 'bone' external indices ({len(mext)})")
+        #    sys.exit(1)
         if abs(ishape) > 5:
             name = name + '_' + shape + '_' + str(nlatx) + 'x' + str(nlaty) + 'x' + str(nlatz)
         else:
@@ -601,38 +596,25 @@ def main(argv):
             oext = ''
 
     if len(oext) > 0 and (oext not in exts):
-        print("Unsupported output extension: '" + oext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+        print(f"{sname}::main(): Unsupported output extension: '" + oext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
         sys.exit(3)
     elif len(oext) < 1 and fout != 'CONFIG':
-        print("Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
+        print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
         sys.exit(3)
     # else :
-    #   print("Using output file: '"+fout+"' (extension: '"+oext+"')\n")
+    #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
+
+    # ARGUMENTS ANALYSIS - END
 
     ierr  = 0
     matms = 0
     natms = 0
     mmols = 0
 
-    mnmol.append(npick)
-    # mnatm = []
-    # molnm = []
-
     gbox = []
     cell = []
 
     rems_inp = []
-    atms_inp = []
-    atms_inp.append([])
-    axyz_inp = []
-    axyz_inp.append([] * 3)
-    atms_out = []
-    atms_out.append([])
-    axyz_out = []
-    axyz_out.append([] * 3)
-
-    print("main():: Created atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + str(len(axyz_inp)) + \
-          " item(s) x " + str(axyz_inp[len(axyz_inp) - 1]) + "\n")
 
     setname = ''
     unique = []
@@ -640,13 +622,14 @@ def main(argv):
         if rnm not in unique:
             setname += rnm+'-'
             unique.append(rnm)
-    mols_in = MolSet(0, 0, sname=setname[:len(setname)-1], stype='input')
-    print(f"main():: Created {mols_in}\n")
+    mols_in = []
+    print(f"{sname}::main(): Created {mols_in} - empty input list of species")
 
     mols_out = []
+    print(f"{sname}::main(): Created {mols_out} - empty (output) list of species")
     for i in range(npick):
         mols_out.append(MolSet(0, 0, sname=setname[:len(setname)-1], stype='output'))
-        print(f"main():: Created {mols_out[i]}\n")
+        print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
     if os.path.isdir(dinp):
 
@@ -655,83 +638,77 @@ def main(argv):
 
         if os.path.isfile(dfinp):
 
-            print("Doing: input '" + finp + "' => output '" + fout + "'\n")
+            print(f"{sname}::main(): Doing: input '" + finp + "' => output '" + fout + "'\n")
 
             # Reading input for one molecule
 
             if finp[-4:] == sgro:
 
                 fgro = iogro.groFile(dfinp)
-
-                #! deprecated !#
-                # def read_mol_gro(fname: str, rems, atms, axyz, box, resname='MOL', resid=1, nmols=[1], mnatms=[], molnm=[]) :
-                #read_mol_gro(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resnm, molid)  # , mnmol, mnatm, molnm)
-
-                #fgro.readInMol(rems_inp, atms_inp, axyz_inp, gbox, resnm, molid)
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(resnms), tuple(molids))
 
                 if len(mint) < len(mols_in):
                     mint.clear()
                 if len(mext) < len(mols_in):
                     mext.clear()
-                for m in range(len(mols_in)):
-                    if mols_in[m].name == resnms[m]:
-                        if len(mint) < m+1 :  # len(mols_in) :
-                            mend = mols_in[m].nitems-1
-                            for ia in range(mols_in[m].nitems):
-                                if mols_in[m][mend-ia].name[0] in {'C', 'N', 'S'}:
-                                    mend -= ia
-                                    break
-                            mint.append(mend)
-                        if len(mext) < m+1 :  # len(mols_in):
-                            mbeg = 1
-                            for ia in range(mols_in[m].nitems):
-                                if mols_in[m][ia].name[0] in {'S','C','N'}:
-                                    mbeg = ia
-                                    break
-                            mext.append(mbeg)
-                        if mint[m] < mext[m]:
-                            mend = mext[m]
-                            mext[m] = mint[m]
-                            mint[m] = mend
-                            is_revert = not is_revert
-                        mols_in[m].setBoneBeg(mext[m])
-                        mols_in[m].setBoneEnd(mint[m])
-                    elif mols_in[m].name == 'SDS':
-                        mols_in[m].setBoneBeg(5)  # for SDS
-                        mols_in[m].setBoneEnd(37) # for SDS
-                    elif mols_in[m].name == 'CTA':
-                        mols_in[m].setBoneBeg(16) # for CTAB10
-                        mols_in[m].setBoneEnd(40) # for CTAB10
-                    if mols_in[m].getBoneBeg() > mols_in[m].getBoneEnd():
-                        mend = mols_in[m].getBoneBeg()
-                        mols_in[m].setBoneBeg(mols_in[m].getBoneEnd())
-                        mols_in[m].setBoneEnd(mend)
-                    mols_in[m].setBoneOrder(is_revert)
+                if ishape != 4 and abs(ishape) < 6:
+                    for m in range(len(mols_in)):
+                      for n in range(len(mols_in[m])):
+                        if mols_in[m][n].name == resnms[m]:
+                            if len(mint) < m+1 :  # len(mols_in) :
+                                mend = mols_in[m][n].nitems-1
+                                for ia in range(mols_in[m][n].nitems):
+                                    if mols_in[m][n][mend-ia].name[0] in {'C', 'N', 'S'}:
+                                        mend -= ia
+                                        break
+                                mint.append(mend)
+                            if len(mext) < m+1 :  # len(mols_in):
+                                mbeg = 1
+                                for ia in range(mols_in[m][n].nitems):
+                                    if mols_in[m][ia].name[0] in {'S','C','N'}:
+                                        mbeg = ia
+                                        break
+                                mext.append(mbeg)
+                            if mint[m] < mext[m]:
+                                mend = mext[m]
+                                mext[m] = mint[m]
+                                mint[m] = mend
+                                is_revert = not is_revert
+                            mols_in[m][n].setBoneBeg(mext[m])
+                            mols_in[m][n].setBoneEnd(mint[m])
+                        elif mols_in[m][n].name == 'SDS':
+                            mols_in[m][n].setBoneBeg(5)  # for SDS
+                            mols_in[m][n].setBoneEnd(37) # for SDS
+                        elif mols_in[m][n].name == 'CTA':
+                            mols_in[m][n].setBoneBeg(16) # for CTAB10
+                            mols_in[m][n].setBoneEnd(40) # for CTAB10
+                        if mols_in[m][n].getBoneBeg() > mols_in[m][n].getBoneEnd():
+                            mend = mols_in[m][n].getBoneBeg()
+                            mols_in[m][n].setBoneBeg(mols_in[m][n].getBoneEnd())
+                            mols_in[m][n].setBoneEnd(mend)
+                        mols_in[m][n].setBoneOrder(is_revert)
 
-                print(f"main():: Read-in molecule 'bone' indices: {mint} ... {mext} ->  "
-                      f"{str([mol.getBoneInt() for mol in mols_in[:]])} ... "
-                      f"{str([mol.getBoneExt() for mol in mols_in[:]])} & "
-                      f"({npick})\n")
+                    print(f"{sname}::main(): Read-in molecule 'bone' indices: {mint} ... {mext} ->  "
+                          f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
+                          f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
+                          f"({npick})\n")
 
-                print(f"main():: Read-in {mols_in}")
+                print(f"{sname}::main(): Read-in {mols_in}")
 
                 mmols = len(mols_in)
                 if mmols > 0:
-                    print(
-                        "main():: Read-in N_mols = " + str(mmols) +
-                        ", N_atms = " + str(sum(len(molatms) for molatms in mols_in[:])) +
-                        ", Mol_Names = " + str([mol.name for mol in mols_in[:]]) + "\n")
-                    #    str(sum(len(mols_in[i]) for i in range(mmols))) + ", Mol_Names = " + str(molnm) + "\n")
-
-                #sys.exit(0)
+                    print(f"{sname}::main(): Read-in M_mols = " + str(mmols) +
+                        ", Mol_Names = " + str([mol.name for mol in mols_in[:]]) +
+                        ", N_mols = " + str([len(molset) for molset in mols_in]) +
+                        ", N_atms = " + str([len(molset[0]) for molset in mols_in]) +
+                        ", M_atms = " + str(sum(len(mols) for molset in mols_in for mols in molset)) + "\n")
 
                 hbox = 0.0
                 hmax = 0.0
                 if len(gbox) > 0:
                     hbox = npy.array(gbox) * 0.5
                     hmax = npy.amax(hbox)
-                    print("Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
+                    print(f"{sname}::main(): Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
                     is_box = True
                     if not is_box:
@@ -739,42 +716,27 @@ def main(argv):
                         gbox[1] = 0.0
                         gbox[2] = 0.0
 
-                    print("Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
+                    print(f"{sname}::main(): Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox) + "\n")
 
-                # sys.exit(0)
-
-# AB: a special case of removing a range of atoms [mbeg:mend] from the first molecule
-# AB: need to refactor to allow molecule index from input
-#
-#                # numer of atoms in the first molecule
-#                matms = len(mols_in[0])
-#                natms = matms
-#
-#                # if (mbeg > 0) and (mbeg < mend) and (mend < len(atms_inp)) :
-#                if (mbeg > 0) and (mbeg < mend) and (mend < matms):
-#                    dxrm = axyz_inp[0][mbeg][0] - axyz_inp[0][mend][0]
-#                    dyrm = axyz_inp[0][mbeg][1] - axyz_inp[0][mend][1]
-#                    dzrm = axyz_inp[0][mbeg][2] - axyz_inp[0][mend][2]
-#                    for i in range(matms - mend):
-#                        axyz_inp[0][mbeg + i][0] = axyz_inp[0][mend + i][0] + dxrm  # gbox[0]*0.5-com0
-#                        axyz_inp[0][mbeg + i][1] = axyz_inp[0][mend + i][1] + dyrm  # gbox[1]*0.5-com1
-#                        axyz_inp[0][mbeg + i][2] = axyz_inp[0][mend + i][2] + dzrm  # gbox[2]*0.5-com2
-#                        atms_inp[0][mbeg + i] = atms_inp[0][mend + i]
-#
-#                    natms = matms - (mend - mbeg)
-#                    del atms_inp[0][-(mend - mbeg):]
-#                    del axyz_inp[0][-(mend - mbeg):]
-#                    matms = len(atms_inp)
-
-                    # axyz_out = axyz_inp.reshape(natms,3)
-                    # atms_out = atms_inp.reshape(natms)
-                    # nmolt = int(len(atms_inp)/len(atms_inp))
-                    # nmolt = int(len(atms_out)/len(atms_inp))
-                    # write_out_gro(name+'_'+str(i)+'.gro', \
-                    #              rem, gbox, atms_out, axyz_out, nmolt, matms, res=resnm)
-
             elif finp[-4:] == sxyz:
+                #TODO - REFACTOR in new style (no arrays but objects)
+
+                # atms_inp = []
+                # atms_inp.append([])
+                # axyz_inp = []
+                # axyz_inp.append([] * 3)
+                # atms_out = []
+                # atms_out.append([])
+                # axyz_out = []
+                # axyz_out.append([] * 3)
+
+                atms_inp = []
+                atms_inp.append([])
+                axyz_inp = []
+                axyz_inp.append([] * 3)
+                print(f"{sname}::main(): Created atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + \
+                      str(len(axyz_inp)) + " item(s) x " + str(axyz_inp[len(axyz_inp) - 1]) + "\n")
 
                 read_mol_xyz(dfinp, rems_inp, atms_inp, axyz_inp)
 
@@ -790,129 +752,94 @@ def main(argv):
             # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
 
             else:
-                print("Unrecongnised input format: '" + fout + "' [no extension => DL_POLY CONFIG]\n")
+                print(f"{sname}::main(): Unrecongnised input format: '" + fout + "' [no extension => DL_POLY CONFIG]\n")
                 sys.exit(2)
 
             # Shaping up and writing output for a set of molecules
 
             if fout[-4:] == sgro:
-                # print("GRO input '"+finp+"' => GRO output '"+fout+"'\n")
+                # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
 
                 rem = rems_inp[0]
                 rmin = max(rcav, DMIN * nmols / TwoPi)  # min radius of the interior surface
 
-                print("Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
-                print("Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
-                print("Using Rbuf = '" + str(sbuff) + "' for solvation buffer \n")
+                print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
+                print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
+                print(f"{sname}::main(): Using Rbuf = '" + str(sbuff) + "' for solvation buffer \n")
 
+                # REFERENCE:
                 # ishape = 0 # shape == 'random' (TO DO)
                 # ishape = 1 # shape == 'ring' (default)
                 # if shape == 'rod'  : ishape = 2
                 # if shape == 'ball' : ishape = 3
                 # if shape == 'mix'  : ishape = 4
                 # if shape == 'ves'  : ishape = 5
+                # if shape == 'lat'  : ishape = 6
 
                 if ishape == 5:  # spherical vesicle
 
-                    # AB: new version:
                     Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols,
                          is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
                          # irrelevant here: alpha=alpha, theta=theta)
 
-                    mnmol.append(sum(len(mols) for mols in mols_out))
-                    print("Total number of molecules = " + str(mnmol[len(mnmol) - 1]) + "\n")
-                    print("Molecule distribution = " + str(mnmol) + "\n")
+                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                     bmax = max(gbox)
                     for j in range(len(gbox)): gbox[j] = bmax
 
-                elif ishape == 3:  # ball = micelle
+                elif ishape == 3:  # ball = spherical micelle
 
-                    # AB: new version:
                     Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols,
                          is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
                          # irrelevant here: alpha=alpha, theta=theta)
 
-                    mnmol.append(sum(len(mols) for mols in mols_out))
-                    print("Total number of molecules = " + str(mnmol[len(mnmol) - 1]) + "\n")
-                    print("Molecule distribution = " + str(mnmol) + "\n")
+                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                     bmax = max(gbox)
                     for j in range(len(gbox)): gbox[j] = bmax
 
                 elif ishape == 2:  # rod/cylinder with caps
 
-                    # AB: new version:
                     Rod(nturns=nturn, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                             mols_inp=mols_in, mols_out=mols_out).make(
                         alpha=alpha, theta=theta, nmols=nmols,
                         is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
 
-                    mnmol.append(sum(len(mols) for mols in mols_out))
-                    print("Total number of molecules = " + str(mnmol[len(mnmol) - 1]) + "\n")
-                    print("Molecule distribution = " + str(mnmol) + "\n")
-
-                elif ishape == 4:  # mix of rods # (TO REDO)
-
-                    # rmin = 8.0 # for stack of 15 rings (SDS)
-                    rmin = 8.5  # for stack of 15 rings (CTAB)
-                    # rmin = 10.0 # for stack of 25 rings (CTAB)
-                    gen_disk(gbox, atms_inp[0], axyz_inp[0], atms_out[0], axyz_out[0], rmin, mext, mint, nmols, \
-                             nturn, nstep, alpha, theta, 0.0, ishape=4)
-
-                    rmin = 13.5  # for stack of 25 rings (CSDS)
-                    # rmin = 14.0 # for stack of 25 rings (CTAB)
-                    # rmin = 16.0 # for stack of 25 rings (CTAB)
-                    gen_disk(gbox, atms_inp[0], axyz_inp[0], atms_out[0], axyz_out[0], rmin, mext, mint, nmols, \
-                             1, nstep, 0.0, 90.0, -10.5, ishape=-4)  # for stack of 15 rings
-                    # 1, nstep, 0.0, 90.0, -13.0, ishape=-4) # for stack of 25 rings
+                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif abs(ishape) > 5:  # lattice(s)
 
-                    gen_latticeM(gbox, atms_inp, axyz_inp, atms_out, axyz_out, \
-                                 nlatx, nlaty, nlatz, alpha, theta, sbuff, ishape)
+                    Lattice(nx=nlatx, ny=nlaty, nz=nlatz, ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
+                            mols_inp=mols_in, mols_out=mols_out,
+                            alpha=alpha, theta=theta, hbuf=sbuff, ishape=ishape)
 
-                    mnmol.append(len(mnmol) - 1)
-                    #mnmol.append(sum(len(mols) for mols in mols_out))
-                    print("Total number of molecules = " + str(mnmol[len(mnmol) - 1]) + "\n")
-                    print("Molecule distribution = " + str(mnmol) + "\n")
+                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else:  # ring/stack/spiral (depending on input)
 
-                    # AB: new version:
                     Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp = mols_in, mols_out = mols_out).make(
                          alpha = alpha, theta = theta, nmols = nmols,
                          is_flatxz=is_flatxz, is_invert=is_revert)
                          # irrelevant here: is_pinned = is_pinned)
 
-                    #mnmol.append(nmols)
-                    mnmol.append(sum(len(mols) for mols in mols_out))
-                    print("Total number of molecules = " + str(mnmol[len(mnmol) - 1]) + "\n")
-                    print("Molecule distribution = " + str(mnmol) + "\n")
-
-                #! debug !#
-                # NOTE: atms_out[] and axyz_out[]*3 must be deprecated!
-                if len(mols_out) > 0:
-                    for mt in range(len(mols_out)):
-                        if mt > 0:
-                            atms_out.append([])
-                            axyz_out.append([]*3)
-                        for mi in range(len(mols_out[mt].items)):
-                            for at in range(len(mols_out[mt].items[mi].items)):
-                                axyz_out[mt].append(list(mols_out[mt].items[mi].items[at].rvec))
-                                atms_out[mt].append(mols_out[mt].items[mi].items[at].name)
+                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 if sbuff > 0.2:
-                    rcom = Vec3()  #npy.array([0.0, 0.0, 0.0])
+                    rcom = Vec3()
                     coms = []
                     cmin = npy.array(gbox)
                     cmax = -cmin
                     wtot = 0.0
                     for mt in range(len(mols_out)):  # m-th unique molecule set (molecule type)
-                        coms.append(Vec3()) # (npy.array([0.0, 0.0, 0.0]))
+                        coms.append(Vec3())
                         wmol = 0.0
                         for mi in range(len(mols_out[mt].items)):  # j-th molecule within a molecule set
                             mwgt  = mols_out[mt][mi].getMass(isupdate=True)
@@ -929,13 +856,13 @@ def main(argv):
                                 cmin[1] = min(cmin[1], rvec[1])
                                 cmin[2] = min(cmin[2], rvec[2])
                         wtot += wmol
-                        coms[mt] /= wmol  # float(mtot)
-                        print(f"main(): molset [{mt}] Rcom = {coms[mt]}")
-                    rcom /= wtot  # float(ntot)
-                    print(f"main(): overall Rcom = {rcom} (new style)")
+                        coms[mt] /= wmol
+                        print(f"{sname}::main(): molset [{mt}] Rcom = {coms[mt]}")
+                    rcom /= wtot
+                    print(f"{sname}::main(): overall Rcom = {rcom}")
                     cbox = npy.array([sbuff, sbuff, sbuff])
                     cbox += cmax - cmin
-                    print(f"main(): updated gbox {gbox} -> {cbox} (new style)\n")
+                    print(f"{sname}::main(): updated gbox {gbox} -> {cbox}\n")
                     rcom0 = Vec3()
                     ntot = 0
                     for mt in range(len(mols_out)):
@@ -947,90 +874,29 @@ def main(argv):
                                 ntot += 1
                                 rcom0 += rvec-rcom+cbox*0.5
                     rcom0 /= float(ntot)
-                    print(f"main(): overall Rcom = {rcom0} (new style - final)\n")
+                    print(f"{sname}::main(): overall Rcom = {rcom0} (new style - final)\n")
 
-                    #! deprecated !#
-                    com0 = 0.0
-                    com1 = 0.0
-                    com2 = 0.0
-                    xmax = -gbox[0]
-                    ymax = -gbox[1]
-                    zmax = -gbox[2]
-                    xmin = gbox[0]
-                    ymin = gbox[1]
-                    zmin = gbox[2]
-                    ntot = 0
-                    for m in range(mnmol[0]):
-                        for i in range(len(atms_out[m])):
-                            ntot += 1
-                            com0 += axyz_out[m][i][0]
-                            com1 += axyz_out[m][i][1]
-                            com2 += axyz_out[m][i][2]
-                            xmax = max(xmax, axyz_out[m][i][0])
-                            ymax = max(ymax, axyz_out[m][i][1])
-                            zmax = max(zmax, axyz_out[m][i][2])
-                            xmin = min(xmin, axyz_out[m][i][0])
-                            ymin = min(ymin, axyz_out[m][i][1])
-                            zmin = min(zmin, axyz_out[m][i][2])
-                    com0 /= float(ntot)  # len(atms_out))
-                    com1 /= float(ntot)  # len(atms_out))
-                    com2 /= float(ntot)  # len(atms_out))
-                    print(f"main(): overall Rcom = {npy.array([com0, com1, com2])} (old style)")
-                    gbox[0] = xmax - xmin + sbuff  # BUFF
-                    gbox[1] = ymax - ymin + sbuff  # BUFF
-                    gbox[2] = zmax - zmin + sbuff  # BUFF
-                    print(f"main(): updated gbox = {npy.array(gbox)} (old style)\n")
-                    ntot = 0
-                    rcom0 = Vec3()
-                    for m in range(mnmol[0]):
-                        for i in range(len(atms_out[m])):
-                            axyz_out[m][i][0] += gbox[0] * 0.5 - com0
-                            axyz_out[m][i][1] += gbox[1] * 0.5 - com1
-                            axyz_out[m][i][2] += gbox[2] * 0.5 - com2
-                            ntot += 1
-                            rcom0 += axyz_out[m][i][:]
-                    rcom0 /= float(ntot)  # len(atms_out))
-                    print(f"main(): overall Rcom = {rcom0} (old style - final)\n")
+                #AB: output the final structure
 
-                if abs(ishape) > 5 or (npick > 1 and (ishape == 3 or ishape == 5)) or ishape < 2:
-                    fgrow = iogro.groFile(dfout,'w')
-                    fgrow.writeOutMols(rem, cbox, mols_out)
-                    #! debug !#
-                    #fgrow.writeFromM(rem, gbox, atms_out, axyz_out)
-
-                    #! deprecated !#
-                    ## write_out_groM(dfout, rem, gbox, atms_out, axyz_out)
-                    #write_out_gro2M(dfout, rem, gbox, atms_out, axyz_out)
-                else:
-                    fgrow = iogro.groFile(dfout, 'w')
-                    fgrow.writeOutMols(rem, cbox, mols_out)  #, atms_out, axyz_out)
-
-                    #! deprecated !#
-                    #nmolt = int(len(atms_out[0]) / len(mols_in[0].items))  # int(len(atms_out[0]) / len(atms_inp[0]))
-                    #if ishape == 4:
-                    #    # matms = 62 # for CTAB
-                    #    matms = 42  # for SDS
-                    #    nmolt = int(len(atms_out[0]) / matms)
-                    #fgrow.writeFrom(rem, gbox, atms_out[0], axyz_out[0], nmolt, matms, res=resnm)
-                    #write_out_gro2(dfout, rem, gbox, atms_out[0], axyz_out[0], nmolt, matms, res=resnm)
+                fgrow = iogro.groFile(dfout,'w')
+                fgrow.writeOutMols(rem, cbox, mols_out)
 
             elif fout[-4:] == sxyz:
-                print("GRO input '" + finp + "' => XYZ output '" + fout + "'\n")
+                print(f"{sname}::main(): GRO input '" + finp + "' => XYZ output '" + fout + "'\n")
             elif fout[-4:] == spdb:
-                print("GRO input '" + finp + "' => PDB output '" + fout + "'\n")
+                print(f"{sname}::main(): GRO input '" + finp + "' => PDB output '" + fout + "'\n")
             elif fout == 'CONFIG':
-                print("GRO input '" + finp + "' => DLP output '" + fout + "'\n")
+                print(f"{sname}::main(): GRO input '" + finp + "' => DLP output '" + fout + "'\n")
             else:
-                print("Unrecongnised output format: '" + fout + "' [no extension => DL_POLY CONFIG]\n")
+                print(f"{sname}::main(): Unrecongnised output format: '" + fout + "' [no extension => DL_POLY CONFIG]\n")
                 sys.exit(3)
 
         else:
-            print("input file not found: '{}'".format(dfinp))
+            print(f"{sname}::main(): input file not found: '{finp}'".format(dfinp))
             sys.exit(2)
     else:
-        print("directory not found: '{}'".format(dinp))
+        print(f"{sname}::main(): directory not found: '{dinp}'".format(dinp))
         sys.exit(2)
-
 
 # end of main(argv)
 

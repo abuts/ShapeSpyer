@@ -1,3 +1,12 @@
+"""
+.. module:: protovector
+   :platform: Linux - tested, Windows - not tested
+   :synopsis: abstraction classes for dealing with vectors
+
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+
+"""
+
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
@@ -5,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1 (Alpha)"
+__version__ = "0.1.2 (Alpha)"
 
 from math import sqrt, acos
 from numpy import array, ndarray, dot, cross, double

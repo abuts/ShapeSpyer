@@ -192,6 +192,8 @@ class help:
    NY         = "lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}"
    opt_nlatz  = "    n/a     | --nz=<NZ>         : "
    NZ         = "lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}"
+   opt_smiles = "    n/a     | --smiles=<SPECS>  : "
+   SMILES     = "list of SMILES specs for molecule(s) to be generated from scratch {None*}"
    #switches
    opt_rev    = "    n/a     | --rev             : "
    REVERSE    = "reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules"

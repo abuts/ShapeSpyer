@@ -36,11 +36,13 @@ __version__ = "0.1.2 (Alpha)"
 
 # all the above is imported by way of the below
 from original.functions import *
+from original.iofiles import *
 
 from smio import iogro
 from stage.protovector import Vec3
 from stage.protoatom import MoleculeSet as MolSet
 from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
+from designs.smiles import smlFile, Smiles
 
 
 print("\n##################################################")
@@ -78,6 +80,7 @@ def main(argv):
     sxyz = '.xyz'
     spdb = '.pdb'
     sgro = '.gro'
+    ssml = '.sml'
     iext = sgro
     oext = sgro
 
@@ -90,16 +93,19 @@ def main(argv):
     #fhst = 'HISTORY'
     #ftrj = 'TRAJOUT'
 
-    exts = [sgro, sxyz] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
 
     # INPUT RELATED
     npick  = 1       # number of molecular species to pick up from input
-    molid  = 0       # ID of molecule (residue) to pick up from input
+    molid  =-1       # ID of molecule (residue) to pick up from input
     molids = []      # IDs of molecules (residues) to pick up from input
     mext   = []      # indices of backbone exterior atoms - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
     mint   = []      # indices of backbone interior atoms - 37 'C12' for SDS (CHARMM-36)
     resnm  = 'ANY'   # name of residue (molecule) to pick up from input
     resnms = []      # list of residue (molecule) names to pick up from input
+    smiles = []      # SMILES style input for molecules to be generated from scratch (no input config file then!)
+    #fn_smiles = None
+    is_smiles = False
 
     #AB: deprecated - removing atoms between two indices
     #mbeg = -1  # atoms exclusion range - beginning
@@ -144,9 +150,9 @@ def main(argv):
 
         try:
             opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:",
-                         ["rev", "pin", "fxz", "dio=", "box=", "inp=", "out=", "xout=", "shape=", "npick=", "nmols=",
-                          "molids=", "rnames=", "turns=", "alpha=", "theta=", "cavr=", "sbuff=",
-                          "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
+                         ["rev", "pin", "fxz", "smiles", "dio=", "box=", "inp=", "out=", "xout=",
+                          "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
+                          "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
         except getopt.GetoptError:
             print(f"{sname}::main(): Too few options: " + argv + "\n")
             print(f"{sname}::main(): Try: " + sname + " --help\n")
@@ -157,7 +163,7 @@ def main(argv):
                 dio = arg.split(',')
                 if len(dio) > 1:
                     if len(dio) > 2:
-                        print(f"{sname}::main(): \nMore than two IO directory names given - only two are taken, the rest is ignored!\n")
+                        print(f"\n{sname}::main(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
                     dinp = str(dio[0].rstrip())
                     dout = str(dio[1].rstrip())
                     print(f"{sname}::main(): Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
@@ -251,6 +257,16 @@ def main(argv):
                 nlaty = abs(int(arg))
             elif opt in ("--nz"):
                 nlatz = abs(int(arg))
+            elif opt in ("--smiles"):
+                is_smiles = True
+                #fn_smiles = arg.rstrip()  # AB: TODO - reading smiles for a molecule to be generated...
+                #molspecs = arg.split(',')
+                #if not (molspecs is None) and len(molspecs) > 0:
+                #    for ms in molspecs:
+                #        smiles.append(str(ms.rstrip()))
+                #else:
+                #    print(f"\n{sname}::main(): incomplete SMILES input - provide at least one molecule spec'")
+                #    sys.exit(5)
             else:
                 print(f"{sname}::main(): Unrecognised option(s): " + arg + "\n")
                 print(f"{sname}::main(): Try: " + sname + " --help\n")
@@ -295,7 +311,7 @@ def main(argv):
                             help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
         parser.add_argument("-p", "--npick", type=int, default=1,
                             help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
-        parser.add_argument("-m", "--molids", default='1',
+        parser.add_argument("-m", "--molids", default='-1',
                             help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
         parser.add_argument('-r', '--rnames', default='ANY', required=False,
                             help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
@@ -328,6 +344,8 @@ def main(argv):
                             help=hlp.NY) #
         parser.add_argument("--nz", type=int, default=1,
                             help=hlp.NZ) #
+        parser.add_argument('--smiles', default=None, required=False,
+                            help=hlp.SMILES) #"input file specifying SMILES specs"
 
         # switches
         parser.add_argument("--rev", action="store_true", required=False,
@@ -344,7 +362,8 @@ def main(argv):
             dio = args.dio.split(',')
             if len(dio) > 1:
                 if len(dio) > 2:
-                    print(f"{sname}::main(): \nMore than two IO directory names given - only two are taken, the rest is ignored!\n")
+                    print(f"\n{sname}::main(): More than two IO directory names given - "
+                          f"only two are taken, the rest is ignored!\n")
                 dinp = str(dio[0].rstrip())
                 dout = str(dio[1].rstrip())
                 print(f"{sname}::main(): Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
@@ -382,8 +401,8 @@ def main(argv):
                 molid = max(abs(int(idsl[0])), 0)
                 for id in idsl:
                     molids.append(max(abs(int(id)), 0))
-            else:
-                molid = max(abs(int(args.molids[0])), 0)
+            #else:
+            #    molid = max(abs(int(args.molids[0])), 0)
 
         if args.rnames :  # elif opt in ("-r", "--rnames"):
             names = args.rnames.split(',')
@@ -466,6 +485,17 @@ def main(argv):
         if args.nz :  # elif opt in ("--nz"):
             nlatz = abs(args.nz) #abs(int(args.nz))
 
+        if args.smiles :  # opt in ("--smiles"):
+            is_smiles = True
+            #fn_smiles = args.smiles.rstrip()  # AB: TODO - reading smiles for a molecule to be generated...
+            #molspecs = args.smiles.split(',')
+            #if len(molspecs) > 0:
+            #    for ms in molspecs:
+            #        smiles.append(str(ms.rstrip()))
+            #else:
+            #    print(f"\n{sname}::main(): incomplete SMILES input - provide at least one molecule spec'")
+            #    sys.exit(5)
+
         if args.verbose:
             print(f"{sname}::main(): Verbose mode is ON")
         else:
@@ -508,6 +538,12 @@ def main(argv):
     else:
         nmols = max(abs(nmols), 1)
 
+    #AB: Input id either from a config file or via SMILES specs for molecules!
+    #if is_smiles:
+    #    # no input file needed
+    #    #pass
+    #    print(f"{sname}::main(): Will read SMILES specs from file '{fn_smiles}' ...")
+    #else:
     iext = finp[-4:]
     print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
     if (iext not in exts) and finp != 'CONFIG-MOL':
@@ -519,24 +555,29 @@ def main(argv):
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
+    if iext == ".sml" and not is_smiles:
+        is_smiles = True
+
     print(f"{sname}::main(): Requested molecule names and ids: {resnms} -> {resnm} & "
           f"{molids} -> {molid} ({npick})\n")
 
     print(f"{sname}::main(): Requested molecule 'bone' indices: {mint} ... {mext} & "
           f"({npick})\n")
 
-    if resnms[0] != "ALL":
-        if len(molids) != len(resnms):
-            print(f"{sname}::main(): Number of given unique molecule names ({len(resnms)}) =/= "
-                  f"number of given molecule ids ({len(molids)})")
-            sys.exit(1)
+    #if len(molids) != len(resnms):
+    #    if resnms[0] not in ["ALL", "ANY"]:
+    #        print(f"{sname}::main(): Number of given unique molecule names ({len(resnms)}) =/= "
+    #              f"number of given molecule ids ({len(molids)})")
+    #        sys.exit(1)
 
     #if npick != len(molids):
-    if npick != len(resnms):
-            print(f"{sname}::main(): Number of requested unique molecules ({npick}) =/= "
-              f"number of given molecule names ({len(resnms)})")
-              #f"number of given molecule ids ({len(molids)})")
-            sys.exit(1)
+    if npick != len(resnms) or npick != len(molids):
+        mpick = max(len(resnms),len(molids))
+        print(f"{sname}::main(): Number of requested unique molecules ({npick}) =/= "
+          f"number of given molecule names ({len(resnms)}) - setting it to {mpick}")
+          #f"number of given molecule ids ({len(molids)})")
+        npick = mpick
+        #sys.exit(1)
 
     if npick > 1:
         #if npick != len(mint):
@@ -640,9 +681,56 @@ def main(argv):
 
             print(f"{sname}::main(): Doing: input '" + finp + "' => output '" + fout + "'\n")
 
-            # Reading input for one molecule
+            # Reading input for molecules
 
-            if finp[-4:] == sgro:
+            #if is_smiles:
+            if finp[-4:] == ssml:
+
+                snames = []
+
+                fsml = smlFile(dfinp)
+                fsml.readInSmiles(rems_inp, smiles, snames, gbox, resnms, molids)
+                #fsml.readInSmiles(rems_inp, smiles, gbox, tuple(resnms), tuple(molids))
+
+                dbkinks = []
+                #dbkinks = ['C','O','P']
+                if len(dbkinks) > 0:
+                    print(f"{sname}::main(): Will generate molecules from scratch with SMILES: {smiles} "
+                          f"with double bond 'kinks' for atoms {dbkinks}\n")
+                else:
+                    print(f"{sname}::main(): Will generate molecules from scratch with SMILES: {smiles} "
+                          f"without double bond 'kinks'\n")
+                for i in range(len(snames)):
+                    smile = ''
+                    if isinstance(smiles[i], list):
+                        smile = smiles[i][0]
+                    else:
+                        smile = smiles[i]
+                    print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{snames[i]}') ...\n")
+                    #Smiles(smile = smile, name = snames[i]).getTopology(smile = smile,name = snames[i],verbose = False)
+                    mols_out[i].addItem(Smiles(smile = smile, name = snames[i]).getMolecule(smile = smile,
+                                                                                            aname = snames[i][:5],
+                                                                                            sdkinks = dbkinks,
+                                                                                            putHatoms = True,
+                                                                                            verbose = False))
+                    print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
+                          f" name = '{mols_out[i][-1]}', natoms = {len(mols_out[i][-1])}) ...\n")
+
+                if fout[-4:] == sgro:
+                    for mset in mols_out:
+                        for mol in mset:
+                            for atom in mol.items:
+                                rvec = atom.getRvec()*0.1
+                                atom.setRvec(rvec, be_verbose=True)
+                    #rem = "GRO coords for SMILES: " + smile
+                    rem = "GRO coords for molecule set " + setname[:-1] + " from SMILES"
+                    cbox = Vec3(10.0, 10.0, 10.0)
+                    fgrow = iogro.groFile(dfout, 'w')
+                    fgrow.writeOutMols(rem, cbox, mols_out)
+
+                sys.exit(0)
+
+            elif finp[-4:] == sgro:
 
                 fgro = iogro.groFile(dfinp)
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(resnms), tuple(molids))
@@ -752,7 +840,8 @@ def main(argv):
             # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
 
             else:
-                print(f"{sname}::main(): Unrecongnised input format: '" + fout + "' [no extension => DL_POLY CONFIG]\n")
+                print(f"{sname}::main(): Unrecongnised input format: '" +
+                      fout + "' [no extension => DL_POLY CONFIG]\n")
                 sys.exit(2)
 
             # Shaping up and writing output for a set of molecules
@@ -783,7 +872,7 @@ def main(argv):
                          is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
                          # irrelevant here: alpha=alpha, theta=theta)
 
-                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                     bmax = max(gbox)
@@ -796,7 +885,7 @@ def main(argv):
                          is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
                          # irrelevant here: alpha=alpha, theta=theta)
 
-                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                     bmax = max(gbox)
@@ -809,7 +898,7 @@ def main(argv):
                         alpha=alpha, theta=theta, nmols=nmols,
                         is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
 
-                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif abs(ishape) > 5:  # lattice(s)
@@ -818,7 +907,7 @@ def main(argv):
                             mols_inp=mols_in, mols_out=mols_out,
                             alpha=alpha, theta=theta, hbuf=sbuff, ishape=ishape)
 
-                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else:  # ring/stack/spiral (depending on input)
@@ -829,7 +918,7 @@ def main(argv):
                          is_flatxz=is_flatxz, is_invert=is_revert)
                          # irrelevant here: is_pinned = is_pinned)
 
-                    print(f"{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
+                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 if sbuff > 0.2:

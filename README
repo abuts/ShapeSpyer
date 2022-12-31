@@ -17,3 +17,5 @@ Key functionality includes:
   and evolution, including cluster number and size distributions, but also 
   gyration radii and momenta of inertia projected on the three principal axes.
 
+* Parsing SMILES strings (from 'smiles.sml') and generating 3D chemical structures
+

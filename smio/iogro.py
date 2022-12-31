@@ -21,7 +21,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.2 (Alpha)"
+__version__ = "0.1.3 (Alpha)"
 
 #import os
 #import sys
@@ -32,70 +32,101 @@ __version__ = "0.1.2 (Alpha)"
 #import math
 
 from original.globals import *
+from smio.iofiles import ioFile
 from stage.protoatom import Atom, Molecule
 from stage.protoatom import MoleculeSet as MolSet
 # from stage.protovector import Vec3, Point3, PointArr3
 
 
-class groFile(object):
+#class groFile(object):
+class groFile(ioFile):
+
     """
-    Class groFile(object) does every I/O operation with Gromacs files.
+    Class **groFile(ioFile)** abstracts I/O operations on Gromacs files.
+
+    Parameters
+    ----------
+    fname : string
+        Full name of the file, possibly including the path to it
+    fmode : string
+        Mode for file operations, must be in ['r','w','a']
+    try_open : boolean
+        Flag to open the file upon creating the file object
+
     """
-    def __init__(self, fname: str, fmode='r', fopen=False):
-        self._fio = None
-        self._is_open = False
-        self._is_rmode = False
-        self._is_wmode = False
-        self._is_amode = False
+    #def __init__(self, fname: str, fmode='r', try_open=False):
+    def __init__(self, *args, **keys):
+        super(groFile, self).__init__( *args, **keys)
+        #self._fio = None
+        #self._is_open = False
+        #self._is_rmode = False
+        #self._is_wmode = False
+        #self._is_amode = False
+        # self._fname = fname
+        # self._name, self._ext = os.path.splitext(os.path.basename(fname))
+        if self._ext != '.gro':
+            print("{self.__class__.__name__}:: Wrong extension '" +
+                  self._ext + "' for GRO file '" + self._fname + "' - FULL STOP!!!")
+            sys.exit(1)
         self._lnum = 0
         self._lfrm = 0
         self._remark = ''
-        self._fname = fname
-        self._name, self._ext = os.path.splitext(os.path.basename(fname))
-        if self._ext != '.gro':
-            print("Wrong extension '" + self._ext + "' for GRO file '" + self._fname + "' - FULL STOP!!!")
+        #self._fmode = fmode
+        #if fmode == 'r':
+        #    self._is_rmode = True
+        #elif fmode == 'w':
+        #    self._is_wmode = True
+        #elif fmode == 'a':
+        #    self._is_amode = True
+        #else:
+        #    print("Oops! Unknown mode '" + self._fmode + "' for file '" + self._fname + "' - FULL STOP!!!")
+        #    sys.exit(1)
+        #if try_open:
+        #    self.open()
+        if self._fmode not in ['r','w','a']:
+            print(f"{self.__class__.__name__}.readInMols(): Oops! Unkown mode '{self._fmode}' "
+                  f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
-        self._fmode = fmode
-        if fmode == 'r':
-            self._is_rmode = True
-        elif fmode == 'w':
-            self._is_wmode = True
-        elif fmode == 'a':
-            self._is_amode = True
-        else:
-            print("Oops! Unknown mode '" + self._fmode + "' for file '" + self._fname + "' - FULL STOP!!!")
-            sys.exit(1)
-        if fopen:
-            self.open()
 
     #end of __init__()
 
 
-    def open(self):
-        try:
-            self._fio = open(self._fname, self._fmode, encoding='utf-8')
-        except (IOError, EOFError) as err:
-            print("Oops! Could not open file '" + self._fname + "' in mode '" + self._fmode +
-                  "' - FULL STOP!!!\n")
-            sys.exit(2)
-        except:
-            print("Oops! Unknown error while opening file '" + self._fname + "' in mode '" + self._fmode +
-                  "' - FULL STOP!!!\n")
-            sys.exit(3)
-        self._is_open = True
-
-    #end of open()
+#    def open(self):
+#        if fmode not in ['r','w','a']:
+#            print(f"{self.__class__.__name__}:: Oops! Unknown mode '{fmode}' "
+#                  f"while trying to open file '{self._fname}' - FULL STOP!!!")
+#            sys.exit(1)
+#        if self._is_open:
+#            print(f"{self.__class__.__name__}:: Warning: Reopening I/O file '{self._fname}' "
+#                  f"in '{fmode}' mode ...")
+#            self.close()
+#        try:
+#            self._fio = open(self._fname, self._fmode, encoding='utf-8')
+#        except (IOError, EOFError) as err:
+#            print("Oops! Could not open file '" + self._fname + "' in mode '" + self._fmode +
+#                  "' - FULL STOP!!!\n")
+#            sys.exit(2)
+#        except:
+#            print("Oops! Unknown error while opening file '" + self._fname + "' in mode '" + self._fmode +
+#                  "' - FULL STOP!!!\n")
+#            sys.exit(3)
+#        self._is_open = True
+#
+#    #end of open()
 
 
     def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=()):
-        if not self._is_rmode:
-            print(f"{self.__class__.__name__}.readInMols(): Oops! Wrong mode '{self._fmode}' for reading file '{self._fname}'"
-                  f" - FULL STOP!!!")
-            sys.exit(1)
-        if not self._is_open:
-            self.open()
+        if not self.is_open():
+            self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading GRO file '{self._fname}' ...")
-        print(f"{self.__class__.__name__}.readInMols(): Reading GRO file '{self._fname}' from line # {str(self._lnum)}...")
+        if not self.is_rmode():
+            print(f"{self.__class__.__name__}.readInMols(): Oops! Wrong mode '{self._fmode}' "
+                  f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
+
+        print(f"{self.__class__.__name__}.readInMols(): Reading GRO file '{self._fname}' "
+              f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...")
+
         if self._lnum == 0:
             line = self._fio.readline().strip()
             self._remark = line
@@ -175,8 +206,8 @@ class groFile(object):
                                 print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
                                       f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
                                 molnm.append(resnm)
-                                #if natms > 0:
-                                mnatm.append(natms)
+                                if natms > 0:
+                                    mnatm.append(natms)
                                 #if nmols > 0:
                                 mnmol.append(nmols)
                                 nmols = 0
@@ -224,11 +255,11 @@ class groFile(object):
                           f"of {natms} atom(s) found ... ")
                 natms = sum(mnatm)
 
-                print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, Matms = {str(mnatm)}, "
-                      f"MolNames = {str(molnm)}")
+                print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, "
+                      f"Matms = {str(mnatm)}, MolNames = {str(molnm)}")
             else:
-                print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, no molecule '{resname}' "
-                      f"with resid in {str(resids)} found - FULL STOP!!!")
+                print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, "
+                      f"no molecule '{resname}' with resid in {str(resids)} found - FULL STOP!!!")
                 sys.exit(2)
 
             line = self._fio.readline().rstrip()
@@ -266,13 +297,16 @@ class groFile(object):
 
     def writeOutMols(self, rem, gbox, mols):
     ### NEED TO REFACTOR - ??? ###
-        if not self._is_wmode:
-            print("Oops! Wrong mode '" + self._fmode + "' for writing file '" + self._fname + "' - FULL STOP!!!")
-            sys.exit(1)
         if not self._is_open:
-            self.open()
-            print("Ready for writing GRO file '" + self._fname + "' ...")
-        print("Writing GRO file '" + self._fname + "' from line # " + str(self._lnum) + "...")
+            self.open(fmode='w')
+            print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing GRO file '{self._fname}' ...")
+        if not self._is_wmode:
+            print(f"{self.__class__.__name__}.writeOutMols(): Oops! Wrong mode '{self._fmode}' "
+                  f"for writing file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
+
+        print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
+              f"from line # {str(self._lnum)} ...")
 
         imols = len(mols)                    # mnmol[0] - number of molecule types / sets of unique molecules
         mmols = sum(len(ms) for ms in mols)  # mnmol[len(mnmol) - 1] - total number of molecules in all sets
@@ -288,21 +322,24 @@ class groFile(object):
         resid  = 0
         is_fin = False
         for m in range(imols):
-            matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
+            #matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
             nmols = len(mols[m])     # int(len(atms[m]) / matms) - number of molecules of type / in set m
             for k in range(nmols):
                 resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
                 resid += 1
                 if resid == 1:
-                    print("Writing molecule " + str(resid) + resnm + " into GRO file '" + self._fname + "' ...")
+                    print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule '{str(resid)+resnm}' "
+                          f"into GRO file '{self._fname}' ...")
                     self._fio.write(rem + "\n")
                     self._fio.write(str(nout) + "\n")
                     nlines += 2
                     rem = None
                 elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
                     (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
-                    print("Appending molecule " + str(resid) + resnm + " to GRO file '" + self._fname + "' ...")
+                    print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
+                          f"to file '" + self._fname + "' ...")
 
+                matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
                 for i in range(matms):
                     nlines += 1
                     natms += 1
@@ -324,12 +361,23 @@ class groFile(object):
                     is_fin = True
 
         if ierr == 0 and is_fin:
-            print("File '" + self._fname + "' successfully written: lines = " + str(nlines) + \
-                  " : n_mols = " + str(resid) + " & n_atms = " + str(natms) + " / " + str(nout) + "\n")
+            print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
+                  f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
+                  f"& n_atms = {str(natms)} / {str(nout)}\n")
         return (ierr == 0)
 
     #end of writeOutMols()
 
 
+    def close(self):
+        super(groFile, self).close()
+        #self._fio.close()
+        self._lnum = 0
+        self._lfrm = 0
+        self._remark = ''
+
     def __del__(self):
-        self._fio.close()
+        #super(ioFile, self).__del__()
+        self.close()
+
+#end of Class groFile

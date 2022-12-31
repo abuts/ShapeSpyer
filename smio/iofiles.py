@@ -1,0 +1,136 @@
+"""
+.. module:: iofiles
+   :platform: Linux - tested, Windows - not tested
+   :synopsis: abstraction for input/output files
+
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+
+"""
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.3 (Alpha)"
+
+#import os
+#import sys
+
+#import array
+#import time
+#import struct
+#import math
+
+from original.globals import *
+
+
+class ioFile(object):
+    """
+    Class ioFile(object) abstracts basic file operations, to be inherited by specific I/O file objects
+
+    Parameters
+    ----------
+    fname : string
+        Full name of the file, possibly including the path to it
+    fmode : string
+        Mode for file operations, must be in ['r','w','a']
+    try_open : boolean
+        Flag to open the file upon creating the file object
+
+    """
+    def __init__(self, fname: str, fmode: str ='r', try_open=False):
+        self._fio = None
+        self._fname = fname
+        self._name, self._ext = os.path.splitext(os.path.basename(fname))
+        self._fmode = fmode
+        self._is_open  = False
+        self._is_rmode = False
+        self._is_wmode = False
+        self._is_amode = False
+        if try_open:
+            self.open(fmode)
+
+    #end of __init__()
+
+
+    def open(self, fmode: str = 'r'):
+        if fmode not in ['r','w','a']:
+            print(f"{self.__class__.__name__}:: Oops! Unknown mode '{fmode}' "
+                  f"while trying to open file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
+        if self._is_open:
+            print(f"{self.__class__.__name__}:: Warning: Reopening I/O file '{self._fname}' "
+                  f"in '{fmode}' mode ...")
+            self.close()
+        try:
+            self._fio = open(self._fname, fmode, encoding='utf-8')
+        except (IOError, EOFError) as err:
+            print(f"{self.__class__.__name__}:: Oops! Could not open file '{self._fname}'"
+                  f" in mode '{fmode}' - FULL STOP!!!\n")
+            sys.exit(2)
+        except:
+            print(f"{self.__class__.__name__}:: Oops! Unknown error while opening file '{self._fname}' "
+                  f"in mode '{fmode}' - FULL STOP!!!\n")
+            sys.exit(3)
+        self._is_open = True
+        self._fmode = fmode
+        #self._name, self._ext = os.path.splitext(os.path.basename(fname))
+        if self._fmode == 'r':
+            self._is_rmode = True
+        elif self._fmode == 'w':
+            self._is_wmode = True
+        elif self._fmode == 'a':
+            self._is_amode = True
+        else:
+            print(f"{self.__class__.__name__}:: Oops! Unknown mode '{self._fmode}' "
+                  f"for file '{self._fname}' upon opening - FULL STOP!!!")
+            sys.exit(1)
+
+    #end of open()
+
+
+    def is_open(self):
+        return self._is_open
+
+    def is_rmode(self):
+        return self._is_rmode
+
+    def is_wmode(self):
+        return self._is_wmode
+
+    def is_amode(self):
+        return self._is_amode
+
+    def get_fmode(self):
+        return self._fmode
+
+    def get_fullname(self):
+        return self._fname
+
+    def get_basename(self):
+        return self._name
+
+    def get_extension(self):
+        return self._ext
+
+    def close(self):
+        self._fio.close()
+        self._is_open  = False
+        self._is_rmode = False
+        self._is_wmode = False
+        self._is_amode = False
+
+    def __del__(self):
+        self.close()
+
+#end of Class ioFile()

@@ -36,7 +36,7 @@ from stage.protoatom import Atom, Molecule, MoleculeSet
 
 class Ring(object):
     """
-    **Molecular ring** - a set of molecules arranged in a 'ring' configuration.
+    Class **Ring(object)** - generates a set of molecules arranged in a 'ring' configuration.
 
     Parameters
     ----------
@@ -44,7 +44,7 @@ class Ring(object):
         Number of molecules in a ring
     rint : float
         Radius of the *interior* circle on which each molecule's 'bone' *internal* atoms are placed
-    ovec : float
+    ovec : [float,float,float]
         Radius-vector for the *origin* (centre) of the created 'ring'
     mols_inp : MoleculeSet
         A minimal set of *distinct* molecular species (input)
@@ -319,8 +319,8 @@ class Ring(object):
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         if nmols < 1 :
             if self.nmols < 1 :
-                print(f"{self.__class__.__name__}.make(): number of molecules in a ring {nmols} too small - "
-                      f"reset to 1")
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Max number of molecules in a ring {nmols} too small - reset to 1")
                 self.nmols = 1
             nmols = self.nmols
         else :
@@ -391,7 +391,8 @@ class Ring(object):
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
-                    print(f"Warning: vector diff upon rotation about Z: ({i}) = {diff}\n")
+                    print(f"{self.__class__.__name__}.make(warn): "
+                          f"Vector difference upon rotation about Z: ({i}) = {diff}\n")
                 # add new molecule to the output
                 mols_out[m].items[mlast].addItem(
                     Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
@@ -404,7 +405,7 @@ class Ring(object):
 
 class Ball(Ring):
     """
-    **Molecular ball** - a set of molecules arranged in a 'ball' configuration (a.k.a. spherical micelle).
+    Class **Ball(Ring)** - generates a set of molecules arranged in a 'ball' configuration (a.k.a. spherical micelle).
 
     Note
     ----
@@ -446,9 +447,8 @@ class Ball(Ring):
         #if nturns < 1 : nturns = self.nturns
         if nmols < 10 :
             if self.nmols < 10 :
-                print(f"{self.__class__.__name__}.make(): "
-                      f"max number of molecules per ring in a ball {nmols} too small - "
-                      f"reset to 10")
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Max number of molecules per ring in a ball {nmols} too small - reset to 10")
                 self.nmols = 10
             nmols = self.nmols
         else :
@@ -457,9 +457,8 @@ class Ball(Ring):
             if self.nturns < 1 :
                 nturns = int(nmols / 2) + 1
                 #if float(nturns) % 2.0 < TINY: nturns += 1  # ensure nturns is odd
-                print(f"{self.__class__.__name__}.make(): "
-                      f"number of turns in a ball {self.nturns} too small - "
-                      f"reset to {nturns}")
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Number of turns in a ball {self.nturns} too small - reset to {nturns}")
                 self.nturns = nturns
             else :
                 nturns = self.nturns
@@ -474,9 +473,8 @@ class Ball(Ring):
         rminc = 0.0
         mmols = 1
         for i in range(nturns):
-            print(f"{self.__class__.__name__}.make(): "
-                  f"placing {i}-th disk of {mmols} mols at zorg = {zsorg}, "
-                  f"theta = {theta}, rmin = {rminc}")
+            print(f"{self.__class__.__name__}.make(inner): "
+                  f"Placing {i}-th disk of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
             Ring(rint=rminc, ovec=Vec3(0.0, 0.0, zsorg)).make(
                  alpha=alpha, theta=theta, nmols=mmols, mols_inp=mols_inp, mols_out=mols_out,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned)
@@ -497,8 +495,8 @@ class Ball(Ring):
             rminc = 0.0
             mmols = 1
             for i in range(nturns):
-                print(f"{self.__class__.__name__}.make(): placing {i}-th disk of {mmols} mols at zorg = {zsorg}, "
-                      f"theta = {theta}, rmin = {rminc}")
+                print(f"{self.__class__.__name__}.make(outer): "
+                      f"Placing {i}-th disk of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
                 Ring(rint=rminc, ovec=Vec3(0.0, 0.0, zsorg)).make(
                     alpha=alpha, theta=theta, nmols=mmols, mols_inp=mols_inp, mols_out=mols_out,
                     is_flatxz=is_flatxz, is_invert=(not is_invert), is_pinned=is_pinned)
@@ -514,7 +512,7 @@ class Ball(Ring):
 
 class Rod(Ring):
     """
-    **Molecular rod** - a set of molecules arranged in a 'rod' configuration (a.k.a. cylindrical micelle).
+    Class **Rod(Ring)** - generates a set of molecules arranged in a 'rod' configuration (a.k.a. cylindrical micelle).
 
     Note
     ----
@@ -553,8 +551,8 @@ class Rod(Ring):
         # use the initial values of self in case the input is irrelevant
         if nmols < 10 :
             if self.nmols < 10 :
-                print(f"{self.__class__.__name__}.make(): number of molecules per ring in a rod {nmols} too small - "
-                      f"reset to 10")
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Max number of molecules per ring in a rod {nmols} too small - reset to 10")
                 self.nmols = 10
             nmols = self.nmols
         else :
@@ -563,8 +561,8 @@ class Rod(Ring):
             if self.ntcaps < 1 :
                 ntcaps = int(nmols / 2) + 1
                 if float(ntcaps) % 2.0 < TINY: ntcaps += 1  # ensure ntcaps is odd
-                print(f"{self.__class__.__name__}.make(): number of turns per cap in a rod {self.ntcaps} too small - "
-                      f"reset to {ntcaps}")
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Number of turns per cap in a rod {self.ntcaps} too small - reset to {ntcaps}")
                 self.ntcaps = ntcaps
             else :
                 ntcaps = self.ntcaps
@@ -572,7 +570,8 @@ class Rod(Ring):
             self.ntcaps = ntcaps
         if nturns < 1 :
             if self.nturns < 1 :
-                print(f"{self.__class__.__name__}.make(): number of rings in a rod {nturns} too small - reset to 1")
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Number of rings in a rod {nturns} too small - reset to 1")
                 self.nturns = 1
             nturns = self.nturns
         else :
@@ -588,7 +587,7 @@ class Rod(Ring):
         rminc = 0.0
         mmols = 1
         for i in range(int((ntcaps - 1) / 2)):  # -1) :
-            print(f"{self.__class__.__name__}.make(): placing {i}-th disk of {mmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.make(cap1): Placing {i}-th disk of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
             Ring(rint=rminc, ovec=Vec3(0.0, 0.0, zsorg),
                  mols_inp=mols_inp, mols_out=mols_out).make(
@@ -602,7 +601,7 @@ class Rod(Ring):
 
         # create a cylinder in the middle
         for i in range(nturns):  # -1) :
-            print(f"{self.__class__.__name__}.make(1): placing {i}-th disk of {nmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.make(tube): Placing {i}-th disk of {nmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rmin}")
             Ring(rint=rminc, ovec=Vec3(0.0, 0.0, zsorg),
                  mols_inp=mols_inp, mols_out=mols_out).make(
@@ -618,7 +617,7 @@ class Rod(Ring):
         mmols = 1
         if rminc > TINY: mmols = int(TwoPi * rminc / DMIN)
         for i in range(int((ntcaps - 1) / 2)):  # -1) :
-            print(f"{self.__class__.__name__}.make(): placing {i}-th disk of {mmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.make(cap2): Placing {i}-th disk of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
             # gen_disk(gbox, atms_inp, axyz_inp, atms_out, axyz_out, rminc, mext, mint, mmols, \
             #          1, 0, alpha, theta, zsorg, 0)
@@ -638,7 +637,7 @@ class Rod(Ring):
 
 class Lattice(object):
     """
-    **Lattice** - a set of molecules or molecular shapes arranged in a lattice.
+    Class **Lattice(object)** - generates a set of molecules or molecular shapes arranged in a lattice.
 
     Parameters
     ----------
@@ -915,6 +914,6 @@ class Lattice(object):
                                              arvec = list(array(axyz0[l]) + dxyz)))
                                     l += 1
 
-        # end Lattice.make(...)
+    # end Lattice.make(...)
 
-    #end of class Lattice()
+# end of class Lattice()

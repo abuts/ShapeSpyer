@@ -49,7 +49,7 @@ print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
 print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #")
+print("#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
@@ -69,8 +69,8 @@ def main(argv):
 
     import argparse
     
-    #sname = os.path.basename(argv[0])
-    sname = "shape.py"
+    sname = os.path.basename(argv[0])
+    #sname = "shape.py"
 
     # DEFAULTS & CONVENTIONS
     dinp = '.'
@@ -87,6 +87,7 @@ def main(argv):
     # GROMACS INPUT / OUTPUT
     finp = 'config_inp.gro'
     fout = 'config_out.gro'
+    #fsml = ''  # do we need a specific / default file name for SMILES - ?
 
     # DL_POLY INPUT / OUTPUT
     fcfg = 'CONFIG'
@@ -104,7 +105,6 @@ def main(argv):
     resnm  = 'ANY'   # name of residue (molecule) to pick up from input
     resnms = []      # list of residue (molecule) names to pick up from input
     smiles = []      # SMILES style input for molecules to be generated from scratch (no input config file then!)
-    #fn_smiles = None
     is_smiles = False
 
     #AB: deprecated - removing atoms between two indices
@@ -134,18 +134,19 @@ def main(argv):
     is_pinned = False  # pinned-through ball or vesicle (with holes on its sides: +/-X, +/-Y, +/-Z)
 
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3']  #, 'band', 'mix'
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles']  #, 'band', 'mix'
 
     # ARGUMENTS & HELP - START
 
     hlp = help()
+    tb  = beauty()
     if argv[1] in ('-g', '--gopt'):
         argv.pop(1)
-        print(f"{sname}::main(): Using 'getopt' ...\n")
+        #print(f"{sname}::main(): Using 'getopt' ...\n")
 
         if argv[1] in ('-h','--help'):
             hlp.show(sname)
-            print(f"{sname}::main(): End of help (nothing done)")
+            print(f"End of help (nothing done)")
             sys.exit(0)
 
         try:
@@ -213,7 +214,7 @@ def main(argv):
                 # shape = 'ring'
                 nturn = int(arg)
 
-            #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
+            #AB: deprecated? - pitched 'band' = rod with a spiral pitch between turns
             #elif opt in ("--tstep"):
             #    shape = 'ring'
             #    nstep = int(arg)
@@ -257,8 +258,10 @@ def main(argv):
                 nlaty = abs(int(arg))
             elif opt in ("--nz"):
                 nlatz = abs(int(arg))
-            elif opt in ("--smiles"):
-                is_smiles = True
+            #AB: it would appear that this option is not necessary
+            #elif opt in ("--smiles"):
+                #is_smiles = True
+                #fsml = arg.strip()
                 #fn_smiles = arg.rstrip()  # AB: TODO - reading smiles for a molecule to be generated...
                 #molspecs = arg.split(',')
                 #if not (molspecs is None) and len(molspecs) > 0:
@@ -274,17 +277,14 @@ def main(argv):
 
     else:
         #argv.pop(1)
-        print(f"{sname}::main(): Using 'argparser' ...\n")
+        #print(f"{sname}::main(): Using 'argparser' ...\n")
 
         if argv[1] in ('-h','--help'):
             hlp.header()
-
-        parser = argparse.ArgumentParser(prog="shape.py",
-                                         usage="shape.py [options]",
+        parser = argparse.ArgumentParser(prog=sname,
+                                         usage=tb.BOLD + sname + " -i <INP> -o <OUT> -s <SHAPE> [options]" + tb.END,
                                          description=None,
                                          epilog="End of help (nothing done)")
-        #, formatter_class=argparse.MetavarTypeHelpFormatter)
-        #parser = argparse.ArgumentParser(usage=str(argv[0]) + " [options]")
 
         # IO
         parser.add_argument('-g','--gopt', action="store_false", required=False,
@@ -293,17 +293,17 @@ def main(argv):
         parser.add_argument("-v","--verbose", action="store_true", required=False,
                             help=hlp.VERBOSE) #"verbosity switch [OFF]") # a switch
 
-        parser.add_argument('-d','--dio', default='.', required=False,
+        parser.add_argument('-d','--dio', default='.', required=False, metavar='IODIR',
                             help=hlp.DIRIO) #"directory(ies) for input/output files {'.'*}")
-        parser.add_argument('-b','--box', default='shape.box', required=False,
+        parser.add_argument('-b','--box', default='shape.box', required=False, metavar='IBOX',
                             help=hlp.BOXINP) #"input file specifying box dimensions (3 values) or cell matrix (9 values) "
                                  #"{shape.box*/<name>.box}")
-        parser.add_argument('-i','--inp', default='config_inp.gro', required=True,
-                            help=hlp.FINAME) #"input configuration file containing molecule(s) coordinates "
+        parser.add_argument('-i','--inp', default='config_inp.gro', required=True, metavar='IFILE',
+                            help=hlp.FINAME) ##"input configuration file containing molecule(s) coordinates "
                                  #"{config_inp.gro*/<name>.gro/<name>.xyz}")
-        parser.add_argument('-o', '--out', default='config_out', required=True,
+        parser.add_argument('-o', '--out', default='config_out', required=True, metavar='ONAME',
                             help=hlp.FONAME) #"'base_name' of the output configuration file without extension {config_out*}")
-        parser.add_argument('-x', '--xout', default='.gro', required=False,
+        parser.add_argument('-x', '--xout', default='.gro', required=False, metavar='OEXT',
                             help=hlp.FOEXT) #"output file extension {.gro*/.xyz/.pdb?}")
         # parameters
         #shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
@@ -322,7 +322,11 @@ def main(argv):
         parser.add_argument("-t", "--turns", type=int, default=1,
                             help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
 
-        #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
+        #AB: it would appear that this option is not necessary
+        #parser.add_argument('--smiles', default=None, required=False,
+        #                    help=hlp.SMILES) #"input file specifying SMILES specs"
+
+        #AB: deprecated? - pitched 'band' = rod with a spiral pitch between turns
         #parser.add_argument("--tstep", type=int, default=1,
         #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
 
@@ -344,8 +348,6 @@ def main(argv):
                             help=hlp.NY) #
         parser.add_argument("--nz", type=int, default=1,
                             help=hlp.NZ) #
-        parser.add_argument('--smiles', default=None, required=False,
-                            help=hlp.SMILES) #"input file specifying SMILES specs"
 
         # switches
         parser.add_argument("--rev", action="store_true", required=False,
@@ -485,8 +487,10 @@ def main(argv):
         if args.nz :  # elif opt in ("--nz"):
             nlatz = abs(args.nz) #abs(int(args.nz))
 
-        if args.smiles :  # opt in ("--smiles"):
-            is_smiles = True
+        #AB: it would appear that this option is not necessary
+        #if args.smiles :  # opt in ("--smiles"):
+            #is_smiles = True
+            #fsml = args.smiles.strip()
             #fn_smiles = args.smiles.rstrip()  # AB: TODO - reading smiles for a molecule to be generated...
             #molspecs = args.smiles.split(',')
             #if len(molspecs) > 0:
@@ -526,6 +530,7 @@ def main(argv):
     if shape == 'lat':  ishape = 6
     if shape == 'lat2': ishape =-6
     if shape == 'lat3': ishape = 7
+    if shape == 'smiles': ishape = -1
 
     if abs(ishape) == 3 or abs(ishape) == 5:
         is_pinned = (ishape < 0)
@@ -555,8 +560,11 @@ def main(argv):
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
-    if iext == ".sml" and not is_smiles:
+    if iext == ssml and ishape == -1 and not is_smiles:
         is_smiles = True
+    else:
+        print(f"{sname}::main(): Unsupported input file-name: '" + finp + "' for shape '"+ shape +"' - try '-i smiles.sml -s smiles' ...\n")
+        sys.exit(2)
 
     print(f"{sname}::main(): Requested molecule names and ids: {resnms} -> {resnm} & "
           f"{molids} -> {molid} ({npick})\n")
@@ -668,9 +676,10 @@ def main(argv):
 
     mols_out = []
     print(f"{sname}::main(): Created {mols_out} - empty (output) list of species")
-    for i in range(npick):
-        mols_out.append(MolSet(0, 0, sname=setname[:len(setname)-1], stype='output'))
-        print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
+    if not is_smiles:
+        for i in range(npick):
+            mols_out.append(MolSet(0, 0, sname=setname[:len(setname)-1], stype='output'))
+            print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
     if os.path.isdir(dinp):
 
@@ -683,38 +692,60 @@ def main(argv):
 
             # Reading input for molecules
 
-            #if is_smiles:
-            if finp[-4:] == ssml:
-
+            if is_smiles:
                 snames = []
 
                 fsml = smlFile(dfinp)
                 fsml.readInSmiles(rems_inp, smiles, snames, gbox, resnms, molids)
-                #fsml.readInSmiles(rems_inp, smiles, gbox, tuple(resnms), tuple(molids))
 
-                dbkinks = []
-                #dbkinks = ['C','O','P']
+                #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
+                dbkinks = ['C','O','P']
                 if len(dbkinks) > 0:
                     print(f"{sname}::main(): Will generate molecules from scratch with SMILES: {smiles} "
                           f"with double bond 'kinks' for atoms {dbkinks}\n")
                 else:
                     print(f"{sname}::main(): Will generate molecules from scratch with SMILES: {smiles} "
                           f"without double bond 'kinks'\n")
-                for i in range(len(snames)):
+
+                for i in range(len(smiles)):
                     smile = ''
+
                     if isinstance(smiles[i], list):
-                        smile = smiles[i][0]
+                        for j in range(len(smiles[i])):
+                            smile = smiles[i][j][0]
+                            smlnm = smiles[i][j][1]
+                            chemf = smiles[i][j][2]
+
+                            if j == 0:
+                                mols_out.append(MolSet(0, 0, sname=smlnm, stype='output'))
+                                print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
+
+                            print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
+                            #Smiles(smile = smile, name = snames[i]).getTopology(smile = smile,name = snames[i],verbose = False)
+                            mols_out[i].addItem(Smiles(smile = smile, name = smlnm).getMolecule(smile = smile,
+                                                                                                aname = smlnm[:5], #snames[i][:5],
+                                                                                                sdkinks = dbkinks,
+                                                                                                putHatoms = True,
+                                                                                                verbose = False))
+                            print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
+                                  f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
                     else:
-                        smile = smiles[i]
-                    print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{snames[i]}') ...\n")
-                    #Smiles(smile = smile, name = snames[i]).getTopology(smile = smile,name = snames[i],verbose = False)
-                    mols_out[i].addItem(Smiles(smile = smile, name = snames[i]).getMolecule(smile = smile,
-                                                                                            aname = snames[i][:5],
+                        smile = smiles[i][0]
+                        smlnm = smiles[i][1]
+                        chemf = smiles[i][2]
+
+                        mols_out.append(MolSet(0, 0, sname=smlnm, stype='output'))
+                        print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
+
+                        print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
+                        #Smiles(smile = smile, name = snames[i]).getTopology(smile = smile,name = snames[i],verbose = False)
+                        mols_out[i].addItem(Smiles(smile = smile, name = smlnm).getMolecule(smile = smile,
+                                                                                            aname = smlnm[:5], #snames[i][:5],
                                                                                             sdkinks = dbkinks,
                                                                                             putHatoms = True,
                                                                                             verbose = False))
-                    print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
-                          f" name = '{mols_out[i][-1]}', natoms = {len(mols_out[i][-1])}) ...\n")
+                        print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
+                              f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
 
                 if fout[-4:] == sgro:
                     for mset in mols_out:
@@ -728,6 +759,7 @@ def main(argv):
                     fgrow = iogro.groFile(dfout, 'w')
                     fgrow.writeOutMols(rem, cbox, mols_out)
 
+                #AB: for now we only read-in SMILES and write-out coords accordingly
                 sys.exit(0)
 
             elif finp[-4:] == sgro:

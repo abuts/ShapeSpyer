@@ -140,70 +140,90 @@ class smlFile(ioFile):
                 if record[0] == 'Box' or record[0] == 'Cell':
                     break
 
-                if smlname not in ("ALL") and mfound == mpick:
-                    continue
-
                 if record[0][0]=='#': # or mfound == mpick:
                     continue
 
                 smlip = smlix
-                smlix = int(record[0]) # int(line[0:5].lstrip().rstrip())
+                if record[0].isnumeric():
+                    smlix = int(record[0]) # int(line[0:5].lstrip().rstrip())
+                    record.pop(0)
+                else:
+                    smlix += 1
+
                 chemp = chemf
-                chemf = record[1]
+                chemf = record[0] #[1]
                 smlnp = smlnm
-                smlnm = record[2] # line[5:10].lstrip().rstrip()
-                smile = record[3]
+                smlnm = record[1] #[2] # line[5:10].lstrip().rstrip()
+                smile = record[2] #[3]
+
+                #is_molin = chemf in smlnames or smlnm in smlnames or smlix in smlids or smlname == 'ALL'
+                is_molin = chemf in smlnames or smlnm in smlnames or smlname == 'ALL'
+
                 is_another = (chemf != chemp)
-                is_variant = (smlnm != smlnp) and not is_another
+                is_variant = (smlnm != smlnp and not is_another) or (len(molnm) > 0 and chemf in molnm)
+                is_another = is_another and (smlnm != smlnp)
+
+                if smlname not in ("ALL") and mfound == mpick and not is_variant:
+                    continue
 
                 #if verbose:
                 #    print(f"{self.__class__.__name__}.readInSmiles(): Read-in smlix = {str(smlix)} '{chemf} {smlnm}' "
                 #          f"- '{smile}' (is_another = {is_another} : is_variant = {is_variant})\n")
 
-                if is_another or smlix != smlip:
-                    # if smlnm != smlnp or smlix != smlip:
-                    # another molecule smiles specs found in input
-                    is_molin = chemf in smlnames or smlnm in smlnames or smlix in smlids or smlname == 'ALL'
+                if is_molin:
+                    # AB: the molecule is identified as 'included'
 
-                    if is_molin:
-                        if is_another or is_variant:
-                            # AB: a species different from the previous one
-
-                            if len(molnm) > 0 and chemf in molnm:
-                                # AB: a previously encountered molecular species
-                                mspec = molnm.index(chemf)
-                                nmols = mnmol[mspec]
-                                if verbose:
-                                    print(f"{self.__class__.__name__}.readInSmiles(): Adding an isomer for species: "
-                                          f"'{chemf} {smlnm} {smile}' - {len(mols)}, mspec = {mspec}, nmols = {nmols}")
-                                mspec += 1
-                                nmols += 1
-                                #mfound += 1
-                            else:
-                                # AB: another molecular species encountered
-                                if verbose:
-                                    print(f"{self.__class__.__name__}.readInSmiles(): Adding new molecular species: "
-                                          f"'{chemf} {smlnm} {smile}' - {len(mols)}, mspec = {mspec}, nmols = {nmols}")
-                                molnm.append(chemf)
-                                #if natms > 0:
-                                #    mnatm.append(natms)
-                                # if nmols > 0:
-                                if nmols > 0:
-                                    if verbose:
-                                        print(f"{self.__class__.__name__}.readInSmiles(): In total {nmols + 1} "
-                                              f"'{chemp} {smlnp}' molecule(s) found ... ")
-                                mnmol.append(nmols)
-                                nmols = 0
-                                mspec += 1
-                                mfound += 1
-                                mols.append([]) # (smile) # (MolSet(mspec, 0, sname=smlnm, stype='input'))
+                    if is_variant:
+                        # AB: a variant, i.e. confo-isomer, of a previously found chemical compound is encountered
+                        #mpick += 1
+                        if len(molnm) > 0 and chemf in molnm:
+                            # AB: a previously encountered molecular species
+                            mspec = molnm.index(chemf)
+                            nmols = mnmol[mspec]
+                            if verbose:
+                                print(f"{self.__class__.__name__}.readInSmiles(): Added an isomer for species: "
+                                      f"'{chemf} {smlnm} {smile}' - {len(mols)}, mspec = {mspec+1}, nmols = {nmols+1}")
+                                      #f"'{chemf} {smlnm} {smile}'\n {mols}\n mspec = {mspec}, nmols = {nmols+1}")
+                            mspec += 1
+                            #nmols += 1
+                            #mfound += 1
                         else:
-                            nmols += 1
-                        # mols[mspec - 1].append(Molecule(nmols, smlnm, 'input'))
-                        mols[mspec-1].append(smile)
-                        #TODO: perhaps, add molecule creation based on the just read-in smiles spec?
-                        #mlast = len(mols[mspec-1])-1
-                        mmols += 1
+                            print(f"{self.__class__.__name__}.readInSmiles(): Found another SMILES string for compound {smlnm}"
+                                  f" with chemical formula {chemf} - but it is not found in the existing list! skipping ... ")
+                            continue
+                    else:
+                        # AB: a species different from the previous one
+                        #if verbose:
+                        #    print(f"{self.__class__.__name__}.readInSmiles(): Adding new molecular species: "
+                        #          f"'{chemf} {smlnm} {smile}' - {len(mols)}, mspec = {mspec}, nmols = 1")
+                        molnm.append(chemf)
+                        mnmol.append(nmols)
+                        nmols = 0
+                        mspec += 1
+                        mfound += 1
+                        mols.append([]) # (smile) # (MolSet(mspec, 0, sname=smlnm, stype='input'))
+                        if verbose:
+                            print(f"{self.__class__.__name__}.readInSmiles(): Added new molecular species: "
+                                  f"'{chemf} {smlnm} {smile}' - {len(mols)}, mspec = {mspec}, nmols = 1")
+
+                    #else:
+                    if nmols > 0:
+                        if verbose:
+                            print(f"{self.__class__.__name__}.readInSmiles(): In total {nmols+1} "
+                                  f"'{chemp}' molecule(s) found ... ")
+                    nmols += 1
+                    #mols[mspec-1].append(smile)
+                    mols[mspec-1].append(tuple([smile, smlnm, chemf]))
+                    #TODO: perhaps, add molecule creation based on the just read-in smiles spec?
+                    #mlast = len(mols[mspec-1])-1
+                    mmols += 1
+                else:
+                    if verbose:
+                        print(f"{self.__class__.__name__}.readInSmiles(): Found a SMILES string for compound {smlnm}"
+                              f" with chemical formula {chemf} - not requested, skipping ... ")
+                #    print(f"{self.__class__.__name__}.readInSmiles(): Found another SMILES string for compound {smlnm}"
+                #          f" with chemical formula {chemf} - only the first entry is taken (considered 'canonical'), skipping ... ")
+                    continue
 
             if mmols > 0:
                 mnmol[0] = len(mnmol[0:])
@@ -249,7 +269,6 @@ class smlFile(ioFile):
                   f"lines = {str(self._lnum)} & Mmols = {str(mnmol[0])}\n")
 
         return (ierr == 0)
-
 #   end of readInSmiles(...)
 
     def close(self):
@@ -325,7 +344,7 @@ class Smiles(object):
                     Magnesium  = dict( element='Mg', valency = (2,),    mau=24.305, r=3, c=2 ),
                     Aluminium  = dict( element='Al', valency = (3,),    mau=26.982, r=3, c=3 ),
                     Silicon    = dict( element='Si', valency = (4,),    mau=28.086, r=3, c=4 ),
-                    Phosphorus = dict( element='P',  valency = (-3,),   mau=30.974, r=3, c=5 ),
+                    Phosphorus = dict( element='P',  valency = (-5,-3), mau=30.974, r=3, c=5 ),
                     Sulfur     = dict( element='S',  valency = (-2,),   mau=32.065, r=3, c=6 ),
                     Chlorine   = dict( element='Cl', valency = (-1,),   mau=35.453, r=3, c=7 ),
                     Argon      = dict( element='Ar', valency = (0,),    mau=39.948, r=3, c=8 ),
@@ -369,7 +388,7 @@ class Smiles(object):
                     Mg = dict( name = 'Magnesium',  valency = (2,),    mau=24.305, rvdw = 1.73, r=3, c=2 ),
                     Al = dict( name = 'Aluminium',  valency = (3,),    mau=26.982, rvdw = 1.84, r=3, c=3 ),
                     Si = dict( name = 'Silicon',    valency = (4,),    mau=28.086, rvdw = 2.10, r=3, c=4 ),
-                    P  = dict( name = 'Phosphorus', valency = (-3,),   mau=30.974, rvdw = 1.80, r=3, c=5 ),
+                    P  = dict( name = 'Phosphorus', valency = (-5,-3), mau=30.974, rvdw = 1.80, r=3, c=5 ),
                     S  = dict( name = 'Sulfur',     valency = (-2,),   mau=32.065, rvdw = 1.80, r=3, c=6 ),
                     Cl = dict( name = 'Chlorine',   valency = (-1,),   mau=35.453, rvdw = 1.75, r=3, c=7 ),
                     Ar = dict( name = 'Argon',      valency = (0,),    mau=39.948, rvdw = 1.88, r=3, c=8 ),
@@ -473,6 +492,7 @@ class Smiles(object):
                     PsP   = dict( view = 'P-P',   atoms = {'P', 'P'},   rank = 1, dist = 2.21 ),  # P-bonds
                     PsH   = dict( view = 'P-H',   atoms = {'P', 'H'},   rank = 1, dist = 1.42 ),
                     PsO   = dict( view = 'P-O',   atoms = {'P', 'O'},   rank = 1, dist = 1.60 ),
+                    PdO   = dict( view = 'P=O',   atoms = {'O', 'P'},   rank = 2, dist = 1.50),  # just a guess!
                     PsC   = dict( view = 'P-C',   atoms = {'P', 'C'},   rank = 1, dist = 1.87 ),
                     PsF   = dict( view = 'P-F',   atoms = {'P', 'F'},   rank = 1, dist = 1.56 ),
                     PsI   = dict( view = 'P-I',   atoms = {'P', 'I'},   rank = 1, dist = 2.46 ),
@@ -1431,11 +1451,18 @@ class Smiles(object):
                         hatoms = mbonds - round(tbonds)
                     if cbonds > 0:
                         mbonds = cbonds + hatoms
-                    if round(tbonds)+hatoms != valency or hatoms < 0:
+                    vals = [ abs(v) for v in self.__etable[se]['valency'] ]
+                    #if (round(tbonds)+hatoms != valency and valency not in vals ) or hatoms < 0:
+                    if round(tbonds)+hatoms != valency:  # or hatoms < 0:
                         print(f"{self.__class__.__name__}.getTopology(): Inconsistent number of bonds for atom "
                               f"'{me[0]}' ({mi}) : cbonds + hatoms = {round(tbonds)} + {hatoms} =?= {valency} "
                               f"(its valency) - FULL STOP!!!")
                         sys.exit(-10)
+                    else:
+                        print(f"{self.__class__.__name__}.getTopology(): Check out number of bonds for atom "
+                              f"'{me[0]}' ({mi}) : cbonds + hatoms = {round(tbonds)} + {hatoms} =?= {valency} "
+                              f"(its valency) ...")
+
                     me[1]["hatoms"] = hatoms
 
                 me[1]["cbonds"] = cbonds
@@ -2287,6 +2314,7 @@ class Smiles(object):
 
     def genBranch(self, ioff: int = 0, ib: int = 0, ie: int = 0, rvecO: Vec3 = None, rvecP: Vec3 = None,
                   branches = None, dbkinks = [], withHatoms = False, verbose = False):  # do nothing by default!
+        #AB: this is the latest variant of the method, pre-generating each ring prior aligning it - more robust but still may fail!
         molrings = []
         withKinks = (len(dbkinks) > 0)
         ioffset = ioff
@@ -2814,6 +2842,7 @@ class Smiles(object):
 
     def genMolBranch(self, ioff: int = 0, ib: int = 0, ie: int = 0, rvecO: Vec3 = None, rvecP: Vec3 = None,
                      branches = None, dbkinks = [], withHatoms = False, verbose = False):  # do nothing by default!
+        #AB: this is the original variant of the method, attempting to generate rings 'on the fly' - may fail!
         withKinks = (len(dbkinks) > 0)
         ioffset = ioff
         natoms  = len(self.molrvecs)
@@ -3230,8 +3259,8 @@ class Smiles(object):
 
         #blist = [[me[-1]-me[0]-1, (me[0], me[-1]-1)] for me in self.mollinks]
         blist = self.branches
-        self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
-        #self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
+        #self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
+        self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
                           sdkinks, withHatoms=putHatoms, verbose=False)
                           #['C','O','P'], withHatoms=putHatoms, verbose=False)
                           #withKinks=True, withHatoms=putHatoms, verbose=verbose)

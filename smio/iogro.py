@@ -322,7 +322,7 @@ class groFile(ioFile):
         resid  = 0
         is_fin = False
         for m in range(imols):
-            matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
+            #matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
             nmols = len(mols[m])     # int(len(atms[m]) / matms) - number of molecules of type / in set m
             for k in range(nmols):
                 resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
@@ -339,6 +339,7 @@ class groFile(ioFile):
                     print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
                           f"to file '" + self._fname + "' ...")
 
+                matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
                 for i in range(matms):
                     nlines += 1
                     natms += 1

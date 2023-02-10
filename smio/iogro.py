@@ -282,9 +282,10 @@ class groFile(ioFile):
 
         natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
         if matms != natms:
-            print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
-                  f" - FULL STOP!!!")
-            sys.exit(4)
+            print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
+            #print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            #      f" - FULL STOP!!!")
+            #sys.exit(4)
 
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "

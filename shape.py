@@ -560,11 +560,11 @@ def main(argv):
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
-    if iext == ssml and ishape == -1 and not is_smiles:
+    if ishape == -1:
         is_smiles = True
-    else:
-        print(f"{sname}::main(): Unsupported input file-name: '" + finp + "' for shape '"+ shape +"' - try '-i smiles.sml -s smiles' ...\n")
-        sys.exit(2)
+        if iext != ssml:
+            print(f"{sname}::main(): Unsupported input file-name: '" + finp + "' for shape '"+ shape +"' - try '-i smiles.sml -s smiles' ...\n")
+            sys.exit(2)
 
     print(f"{sname}::main(): Requested molecule names and ids: {resnms} -> {resnm} & "
           f"{molids} -> {molid} ({npick})\n")
@@ -598,10 +598,14 @@ def main(argv):
         #    sys.exit(1)
         if abs(ishape) > 5:
             name = name + '_' + shape + '_' + str(nlatx) + 'x' + str(nlaty) + 'x' + str(nlatz)
+        elif is_smiles:
+            name = name + '_' + shape + '_' + str(npick)
         else:
             name = name + '_' + shape + '_' + str(npick) + '-' + str(nmols)
     elif abs(ishape) > 5:
         name = name + '_' + shape + '_' + str(nlatx) + 'x' + str(nlaty) + 'x' + str(nlatz)
+    elif is_smiles:
+        name = name + '_' + shape + '_' + resnm
     else:
         name = name + '_' + shape + '_' + resnm + '-' + str(nmols)
 

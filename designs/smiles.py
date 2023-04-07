@@ -14,17 +14,19 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.3 (Alpha)"
+__version__ = "0.1.4 (Beta)"
 
 import sys, re
 from math import sqrt, sin, cos  #, acos
+
+import numpy as np
 from numpy import array, dot, random, cross, double
 from numpy.linalg import norm
 
@@ -327,7 +329,7 @@ class Smiles(object):
                   '@',
                   '@@',
                   '+-',
-                  '{}_']
+                  '{}']
 
     __elems = ['C','O','N','P','F','S','B','H','NA','CL','BR','AL','FE']
 
@@ -1024,9 +1026,10 @@ class Smiles(object):
                       if atom[-1] in range(self.rings[ir][1][-3], self.rings[ir][1][-2])]
                       #if atom[-1] in range(self.rings[ir][-3], self.rings[ir][-2])]
             for branch in self.branches:
-                for ja in branch[1]:
-                    if ja in iatoms:
-                        iatoms.pop(iatoms.index(ja))
+                if iatoms[0] not in branch[1]:  # otherwise all atoms of the ring are excluded!
+                    for ja in branch[1]:
+                        if ja in iatoms:
+                            iatoms.pop(iatoms.index(ja))
 
             # exclude repetitions - depends on proper initial pre-sorting above!
             if ir > 0:
@@ -1213,16 +1216,42 @@ class Smiles(object):
                 sys.exit(1)
                 break
 
-            # now find the root element for the branch
+            # now find the root element for the r-unit - original version
             ipc = self._spc.rfind(self.__criteria[11][0], 0, ipb+1)
-            while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']' or self._spc[ipc-1] == '}'):
+            while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']'
+                    or self._spc[ipc-1] == ')'
+                    or self._spc[ipc-1] == '}'):
                 ipc = self._spc.rfind(self.__criteria[11][0], 0, ipc)
+                print(f"{self.__class__.__name__}.parseRunits(): while {smile[:ipc] + '*' + smile[ipc + 1:]}")
+                      #f" => {npc} ? {npp}")
+
+            print(f"{self.__class__.__name__}.parseRunits(): Found repeat-unit # {len(self.runits)} = "
+                  f" {[ipb, ipe, ipc, nreps]}")
+
+            if ipc < 0: ipc = ipb-1
+
+            print(f"{self.__class__.__name__}.parseRunits(): Found repeat-unit # {len(self.runits)} = "
+                  f" {[ipb, ipe, ipc, nreps]}")
+
+            #while not self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ')':
+            #    ipc = self._spc.rfind('(', 0, ipc)
+
+            # npc = 0
+            # npp = 0
+            # while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']') or self._spc[ipc-1] == ')' : # or npp != npc:
+            #     ipc = self._spc.rfind(self.__criteria[6][0], 0, ipc-1)
+            #     npc = self._spc[ipc:ipb+1].count(self.__criteria[6][0])-1
+            #     npp = self._spc[ipc:ipb+1].count(self.__criteria[6][1])
+            #     print(f"{self.__class__.__name__}.parseRunits(): while {smile[:ipc] + '*' + smile[ipc + 1:]}"
+            #           f" => {npc} ? {npp}")
 
             #print(f"{self.__class__.__name__}.parseRunits(): Found repeat-unit # {len(self.runits)} = "
             #      f" {[ipb, ipe, ipc, nreps]}")
 
             if self._spc[ipc-1] == ']':
                 ipc = self._spc.rfind('[', 0, ipc)+2
+            #elif self._spc[ipc-1] == ')':
+            #    ipc = self._spc.rfind('(', 0, ipc)+2
             else:
                 while self._spc[ipc-1].isnumeric():
                     ipc -= 1
@@ -2818,7 +2847,8 @@ class Smiles(object):
                             print(f"\n{self.__class__.__name__}.genBranch(): Getting onto branch # {indx} - "
                                   f" between ({ibeg}, {iend-1}), then {iend} -> ")
 
-                            self.genBranch(ioffset, ibeg, iend, rvecO, rvecP, branches, dbkinks, withHatoms, verbose, -zflip)
+                            self.genBranch(ioffset, ibeg, iend, rvecO, rvecP, branches,
+                                           dbkinks, withHatoms, verbose, -zflip)
 
                             rvecO = rvecO0
                             rvecP = rvecP0
@@ -3192,7 +3222,8 @@ class Smiles(object):
                             print(f"\n{self.__class__.__name__}.genMolBranch(): Getting onto branch # {indx} - "
                                   f" between ({ibeg}, {iend-1}), then {iend} -> ")
 
-                            self.genMolBranch(ioffset, ibeg, iend, rvecO, rvecP, branches, dbkinks, withHatoms, verbose, -zflip)
+                            self.genMolBranch(ioffset, ibeg, iend, rvecO, rvecP, branches,
+                                              dbkinks, withHatoms, verbose, -zflip)
 
                             rvecO = rvecO0
                             rvecP = rvecP0
@@ -3273,22 +3304,21 @@ class Smiles(object):
                     self.genMolRing(iring)
 
         if len(self.rings) > 5:
-            print(f"\n{self.__class__.__name__}.getMolecule(): Species with more than 1 ring not supported yet "
+            print(f"\n{self.__class__.__name__}.getMolecule(): Species with more than 5 rings not supported yet "
                   f"- FULL STOP!")
             sys.exit(-1)
             return molrvecs
-        if len(self.bonds) < 1:
-            print(f"\n{self.__class__.__name__}.getMolecule(): Species without bonds not supported yet "
-                  f"- FULL STOP!")
-            sys.exit(-1)
-            return molrvecs
+
+        # TODO: VERIFY!
+        #if len(self.bonds) < 1:
+        #    print(f"\n{self.__class__.__name__}.getMolecule(): Species without bonds not supported yet "
+        #          f"- FULL STOP!")
+        #    sys.exit(-1)
+        #    return molrvecs
 
         mhL = [me[1]['hatoms'] for me in self.topology]
         mcL = [me[1]['cbonds'] for me in self.topology]
         mgL = [me[1]['geometry'] for me in self.topology]
-
-        #if len(self.runits) > 0:
-        #    sys.exit(0)
 
         matoms = sum(mhL) + sum(mcL)-1
         print(f"\n{self.__class__.__name__}.getMolecule(): Number of atoms to generate is matoms = {matoms} ...")
@@ -3303,43 +3333,34 @@ class Smiles(object):
         #self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
         self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
                           sdkinks, withHatoms=putHatoms, verbose=False)
-                          #['C','O','P'], withHatoms=putHatoms, verbose=False)
-                          #withKinks=True, withHatoms=putHatoms, verbose=verbose)
-                          #withKinks=False, withHatoms=False, verbose=verbose)
 
         print(f"\n{self.__class__.__name__}.getMolecule(): Obtained molecule '{self._mol}' coords ... ")
-        #,              *self.molrvecs, sep='\n')
 
-        print(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
-        print(f"{len(self.molecule.items)}")
-        resid = self.molecule.indx+1
-        resnm = self.molecule.name
-        gbox = Vec3(10.0,10.0,10.0)
+        # Align molecule with the OZ axis
+        ovec = self.molecule[-1].getRvec().arr3()
+        bvec = self.molecule[0].getRvec().arr3() - ovec
+        zvec = np.array([0.0, 0.0, 1.0])
+        rotM = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
         for ia in range(len(self.molecule.items)):
-            aname = self.molecule.items[ia].name
-            rvec  = self.molecule.items[ia].rvec*0.1 + gbox*0.5
-            line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], aname, ia+1) + \
-                   ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
-            print(line)
-        print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
+            vec1 = self.molecule[ia].getRvec().arr3() - ovec
+            vec2 = dot(rotM, vec1)
+            self.molecule[ia].setRvec(list(vec2))
 
-        #
+        # Output the coordinates to stdout
+        # print(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
         # print(f"{len(self.molecule.items)}")
-        # print(f"# {self.molecule.name} XYZ coords from SMILES: {self._spc}")
-        # for i in range(len(self.molecule)):
-        #     print(f"  {self.molecule.items[i].type}   "
-        #           f"{self.molecule.items[i].rvec[0]}   "
-        #           f"{self.molecule.items[i].rvec[1]}   "
-        #           f"{self.molecule.items[i].rvec[2]}")
+        # resid = self.molecule.indx+1
+        # resnm = self.molecule.name
+        # gbox = Vec3(10.0,10.0,10.0)
+        # for ia in range(len(self.molecule.items)):
+        #     aname = self.molecule.items[ia].name
+        #     rvec  = self.molecule.items[ia].rvec*0.1 + gbox*0.5
+        #     line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], aname, ia+1) + \
+        #            ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+        #     print(line)
+        # print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
 
         return self.molecule
     # end of getMolecule()
-
-    def getMaxUnits(boxes = [], unitsPerBox = [], truckSize: int = 0):
-
-      if len(boxes) != len(unitsPerBox):
-        print(f"getMaxUnits(...): the size of boxes[] =/= the size of unitsPerBox[]!")
-        sys.exit(-2)
-
 
 # end of class Smiles

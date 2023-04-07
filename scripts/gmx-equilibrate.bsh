@@ -1,17 +1,17 @@
 #!/bin/bash
 #
-# Author: Dr Andrey V Brukhno - June-July 2020 (Daresbury Laboratory, CCG, SCD, STFC, UKRI)
+# Author: Dr Andrey V Brukhno (c) 2020-2023 (Daresbury Laboratory, SCD, STFC, UKRI)
 # Batch script for Gromacs staged equilibration workflow
 
 if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
-//////////////////////////////////////////////////////////////////////////////
-//                                                                          //
-//   Workflow for running Gromacs MD jobs for one-component solute system   //
-//   by Dr Andrey Brukhno - July 2020, Daresbury Lab, CCG, SCD, STFC, UKRI  //
-//                                                                          //
-//////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
 
 - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 

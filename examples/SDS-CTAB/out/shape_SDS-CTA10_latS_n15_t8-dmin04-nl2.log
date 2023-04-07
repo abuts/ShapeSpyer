@@ -1,0 +1,282 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+shape.py::main(): Got dir_inp = 'out' =?= dir_out = 'out'
+shape.py::main(): Parsing the arguments, options and parameters - DONE
+
+shape.py::main(): Input file extension: '.gro'
+
+shape.py::main(): Requested molecule names and ids: ['SDS', 'CTA'] -> SDS & [-1] -> -1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+shape.py::main(): Number of requested unique molecules (1) =/= number of given molecule names (2) - setting it to 2
+
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS-CTA', type: 'output', nitems: 0 } to the output list of species
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS-CTA', type: 'output', nitems: 0 } to the output list of species
+shape.py::main(): Doing: input 'configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro' => output 'configS_lattice_lat_2x2x2.gro'
+
+groFile.readInMols(): Ready for reading GRO file 'out/configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro' ...
+groFile.readInMols(): Reading GRO file 'out/configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12/NC13H30 from SMILES'
+
+groFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+groFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.741 3.731 1.341 ] }
+groFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.697 3.731 1.192 ] }
+groFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.824 3.858 1.371 ] }
+groFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.824 3.604 1.371 ] }
+groFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.615 3.731 1.431 ] }
+groFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.654 3.731 1.569 ] }
+groFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.714 3.82 1.589 ] }
+groFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.714 3.642 1.589 ] }
+groFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.529 3.731 1.658 ] }
+groFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.469 3.642 1.637 ] }
+groFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.469 3.82 1.637 ] }
+groFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.572 3.731 1.806 ] }
+groFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.631 3.82 1.827 ] }
+groFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.631 3.642 1.827 ] }
+groFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.447 3.731 1.895 ] }
+groFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.387 3.642 1.876 ] }
+groFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.387 3.82 1.876 ] }
+groFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.489 3.731 2.043 ] }
+groFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.549 3.82 2.064 ] }
+groFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.549 3.642 2.064 ] }
+groFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.364 3.731 2.134 ] }
+groFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.305 3.642 2.113 ] }
+groFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.305 3.82 2.113 ] }
+groFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.407 3.731 2.281 ] }
+groFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.466 3.82 2.302 ] }
+groFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.466 3.642 2.302 ] }
+groFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.282 3.731 2.371 ] }
+groFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.223 3.642 2.351 ] }
+groFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.223 3.82 2.351 ] }
+groFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.325 3.731 2.519 ] }
+groFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.384 3.82 2.54 ] }
+groFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.384 3.642 2.54 ] }
+groFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.2 3.731 2.609 ] }
+groFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.141 3.642 2.588 ] }
+groFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.141 3.82 2.588 ] }
+groFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.243 3.731 2.757 ] }
+groFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.302 3.82 2.778 ] }
+groFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.302 3.642 2.778 ] }
+groFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.117 3.731 2.846 ] }
+groFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.058 3.642 2.825 ] }
+groFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.058 3.82 2.825 ] }
+groFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.148 3.731 2.951 ] }
+groFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.72 1.341 ] }
+groFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.677 1.192 ] }
+groFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.625 4.804 1.371 ] }
+groFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.879 4.804 1.371 ] }
+groFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.594 1.431 ] }
+groFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.634 1.569 ] }
+groFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.693 1.589 ] }
+groFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.693 1.589 ] }
+groFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.508 1.658 ] }
+groFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.449 1.637 ] }
+groFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.449 1.637 ] }
+groFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.551 1.806 ] }
+groFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.61 1.827 ] }
+groFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.61 1.827 ] }
+groFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.426 1.895 ] }
+groFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.366 1.876 ] }
+groFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.366 1.876 ] }
+groFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.468 2.043 ] }
+groFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.528 2.064 ] }
+groFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.528 2.064 ] }
+groFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.344 2.134 ] }
+groFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.284 2.113 ] }
+groFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.284 2.113 ] }
+groFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.386 2.281 ] }
+groFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.446 2.302 ] }
+groFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.446 2.302 ] }
+groFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.262 2.371 ] }
+groFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.202 2.351 ] }
+groFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.202 2.351 ] }
+groFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.304 2.519 ] }
+groFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.364 2.54 ] }
+groFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.364 2.54 ] }
+groFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.179 2.609 ] }
+groFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.12 2.588 ] }
+groFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.12 2.588 ] }
+groFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.222 2.757 ] }
+groFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.281 2.778 ] }
+groFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.281 2.778 ] }
+groFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.096 2.846 ] }
+groFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.841 4.037 2.825 ] }
+groFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.663 4.037 2.825 ] }
+groFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 4.127 2.951 ] }
+groFile.readInMols(): More than 1 'SDS' molecule(s) ... 
+groFile.readInMols(): In total 83 'SDS' molecule(s) of 42 atom(s) found ... 
+groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 82
+groFile.readInMols(): Atom => { index: 1, name: 'N1', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 3.731 1.144 ] }
+groFile.readInMols(): Atom => { index: 2, name: 'C2', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.605 3.743 1.144 ] }
+groFile.readInMols(): Atom => { index: 3, name: 'H21', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.568 3.74 1.246 ] }
+groFile.readInMols(): Atom => { index: 4, name: 'H22', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.562 3.661 1.087 ] }
+groFile.readInMols(): Atom => { index: 5, name: 'H23', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.577 3.838 1.098 ] }
+groFile.readInMols(): Atom => { index: 6, name: 'C3', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.811 3.851 1.083 ] }
+groFile.readInMols(): Atom => { index: 7, name: 'H31', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.732 3.919 1.052 ] }
+groFile.readInMols(): Atom => { index: 8, name: 'H32', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.87 3.821 0.996 ] }
+groFile.readInMols(): Atom => { index: 9, name: 'H33', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.876 3.9 1.155 ] }
+groFile.readInMols(): Atom => { index: 10, name: 'C4', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.791 3.612 1.068 ] }
+groFile.readInMols(): Atom => { index: 11, name: 'H41', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.855 3.642 0.984 ] }
+groFile.readInMols(): Atom => { index: 12, name: 'H42', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.702 3.562 1.03 ] }
+groFile.readInMols(): Atom => { index: 13, name: 'H43', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.845 3.543 1.133 ] }
+groFile.readInMols(): Atom => { index: 14, name: 'C5', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.799 3.718 1.283 ] }
+groFile.readInMols(): Atom => { index: 15, name: 'H51', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.908 3.709 1.283 ] }
+groFile.readInMols(): Atom => { index: 16, name: 'H52', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.755 3.63 1.328 ] }
+groFile.readInMols(): Atom => { index: 17, name: 'C6', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.758 3.843 1.363 ] }
+groFile.readInMols(): Atom => { index: 18, name: 'H61', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.703 3.911 1.298 ] }
+groFile.readInMols(): Atom => { index: 19, name: 'H62', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.847 3.893 1.401 ] }
+groFile.readInMols(): Atom => { index: 20, name: 'C7', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.668 3.801 1.48 ] }
+groFile.readInMols(): Atom => { index: 21, name: 'H71', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.615 3.709 1.455 ] }
+groFile.readInMols(): Atom => { index: 22, name: 'H72', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.596 3.88 1.502 ] }
+groFile.readInMols(): Atom => { index: 23, name: 'C8', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.755 3.777 1.606 ] }
+groFile.readInMols(): Atom => { index: 24, name: 'H81', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.83 3.856 1.613 ] }
+groFile.readInMols(): Atom => { index: 25, name: 'H82', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.805 3.681 1.597 ] }
+groFile.readInMols(): Atom => { index: 26, name: 'C9', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.666 3.778 1.732 ] }
+groFile.readInMols(): Atom => { index: 27, name: 'H91', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.595 3.695 1.726 ] }
+groFile.readInMols(): Atom => { index: 28, name: 'H92', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.612 3.872 1.736 ] }
+groFile.readInMols(): Atom => { index: 29, name: 'C10', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.754 3.763 1.857 ] }
+groFile.readInMols(): Atom => { index: 30, name: 'H101', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.824 3.846 1.862 ] }
+groFile.readInMols(): Atom => { index: 31, name: 'H102', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.809 3.669 1.852 ] }
+groFile.readInMols(): Atom => { index: 32, name: 'C11', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.665 3.762 1.982 ] }
+groFile.readInMols(): Atom => { index: 33, name: 'H111', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.595 3.679 1.976 ] }
+groFile.readInMols(): Atom => { index: 34, name: 'H112', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.609 3.856 1.988 ] }
+groFile.readInMols(): Atom => { index: 35, name: 'C12', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.753 3.747 2.107 ] }
+groFile.readInMols(): Atom => { index: 36, name: 'H121', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.823 3.83 2.114 ] }
+groFile.readInMols(): Atom => { index: 37, name: 'H122', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.808 3.653 2.102 ] }
+groFile.readInMols(): Atom => { index: 38, name: 'C13', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.664 3.747 2.233 ] }
+groFile.readInMols(): Atom => { index: 39, name: 'H131', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.593 3.663 2.228 ] }
+groFile.readInMols(): Atom => { index: 40, name: 'H132', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.608 3.84 2.238 ] }
+groFile.readInMols(): Atom => { index: 41, name: 'C14', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.752 3.731 2.358 ] }
+groFile.readInMols(): Atom => { index: 42, name: 'H141', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.821 3.814 2.364 ] }
+groFile.readInMols(): Atom => { index: 43, name: 'H142', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.807 3.637 2.353 ] }
+groFile.readInMols(): Atom => { index: 44, name: 'H143', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.688 3.731 2.448 ] }
+groFile.readInMols(): Atom => { index: 1, name: 'N1', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.763 3.731 1.341 ] }
+groFile.readInMols(): Atom => { index: 2, name: 'C2', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.898 3.719 1.285 ] }
+groFile.readInMols(): Atom => { index: 3, name: 'H21', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.971 3.722 1.365 ] }
+groFile.readInMols(): Atom => { index: 4, name: 'H22', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.916 3.801 1.215 ] }
+groFile.readInMols(): Atom => { index: 5, name: 'H23', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.907 3.624 1.232 ] }
+groFile.readInMols(): Atom => { index: 6, name: 'C3', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.685 3.611 1.307 ] }
+groFile.readInMols(): Atom => { index: 7, name: 'H31', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.746 3.543 1.248 ] }
+groFile.readInMols(): Atom => { index: 8, name: 'H32', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.597 3.641 1.249 ] }
+groFile.readInMols(): Atom => { index: 9, name: 'H33', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.652 3.562 1.399 ] }
+groFile.readInMols(): Atom => { index: 10, name: 'C4', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.697 3.85 1.286 ] }
+groFile.readInMols(): Atom => { index: 11, name: 'H41', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.606 3.82 1.232 ] }
+groFile.readInMols(): Atom => { index: 12, name: 'H42', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.765 3.9 1.216 ] }
+groFile.readInMols(): Atom => { index: 13, name: 'H43', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.672 3.919 1.366 ] }
+groFile.readInMols(): Atom => { index: 14, name: 'C5', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.772 3.744 1.487 ] }
+groFile.readInMols(): Atom => { index: 15, name: 'H51', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.671 3.753 1.529 ] }
+groFile.readInMols(): Atom => { index: 16, name: 'H52', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.83 3.832 1.512 ] }
+groFile.readInMols(): Atom => { index: 17, name: 'C6', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.84 3.619 1.545 ] }
+groFile.readInMols(): Atom => { index: 18, name: 'H61', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.866 3.551 1.464 ] }
+groFile.readInMols(): Atom => { index: 19, name: 'H62', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.773 3.569 1.615 ] }
+groFile.readInMols(): Atom => { index: 20, name: 'C7', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.968 3.661 1.62 ] }
+groFile.readInMols(): Atom => { index: 21, name: 'H71', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.008 3.753 1.576 ] }
+groFile.readInMols(): Atom => { index: 22, name: 'H72', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.043 3.582 1.612 ] }
+groFile.readInMols(): Atom => { index: 23, name: 'C8', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.936 3.685 1.769 ] }
+groFile.readInMols(): Atom => { index: 24, name: 'H81', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.87 3.606 1.804 ] }
+groFile.readInMols(): Atom => { index: 25, name: 'H82', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.887 3.781 1.78 ] }
+groFile.readInMols(): Atom => { index: 26, name: 'C9', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.067 3.684 1.851 ] }
+groFile.readInMols(): Atom => { index: 27, name: 'H91', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.13 3.767 1.819 ] }
+groFile.readInMols(): Atom => { index: 28, name: 'H92', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.118 3.59 1.834 ] }
+groFile.readInMols(): Atom => { index: 29, name: 'C10', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.033 3.699 2.0 ] }
+groFile.readInMols(): Atom => { index: 30, name: 'H101', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.971 3.616 2.032 ] }
+groFile.readInMols(): Atom => { index: 31, name: 'H102', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 2.98 3.793 2.017 ] }
+groFile.readInMols(): Atom => { index: 32, name: 'C11', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.163 3.7 2.082 ] }
+groFile.readInMols(): Atom => { index: 33, name: 'H111', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.226 3.783 2.05 ] }
+groFile.readInMols(): Atom => { index: 34, name: 'H112', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.217 3.606 2.066 ] }
+groFile.readInMols(): Atom => { index: 35, name: 'C12', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.13 3.715 2.231 ] }
+groFile.readInMols(): Atom => { index: 36, name: 'H121', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.068 3.632 2.264 ] }
+groFile.readInMols(): Atom => { index: 37, name: 'H122', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.077 3.809 2.247 ] }
+groFile.readInMols(): Atom => { index: 38, name: 'C13', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.261 3.715 2.313 ] }
+groFile.readInMols(): Atom => { index: 39, name: 'H131', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.324 3.799 2.281 ] }
+groFile.readInMols(): Atom => { index: 40, name: 'H132', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.314 3.622 2.297 ] }
+groFile.readInMols(): Atom => { index: 41, name: 'C14', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.227 3.731 2.463 ] }
+groFile.readInMols(): Atom => { index: 42, name: 'H141', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.165 3.648 2.494 ] }
+groFile.readInMols(): Atom => { index: 43, name: 'H142', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.174 3.825 2.479 ] }
+groFile.readInMols(): Atom => { index: 44, name: 'H143', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.32 3.731 2.521 ] }
+groFile.readInMols(): More than 1 'CTA' molecule(s) ... 
+groFile.readInMols(): In total 85 'CTA' of 44 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 168, Matms = [42, 44], MolNames = ['SDS', 'CTA']
+groFile.readInMols(): File 'out/configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro' successfully read: lines = 7228 & natms = 7226
+
+shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'SDS', type: 'input', nitems: 83 }, MoleculeSet => { index: 2, name: 'CTA', type: 'input', nitems: 85 }]
+shape.py::main(): Read-in M_mols = 2, Mol_Names = ['SDS', 'CTA'], N_mols = [83, 85], N_atms = [42, 44], M_atms = 7226
+
+shape.py::main(): Read-in GRO box: (   7.447   7.466  10.950); (   3.724   3.733   5.475)
+shape.py::main(): Read-in INI box: (   7.447   7.466  10.950); (   3.724   3.733   5.475)
+
+shape.py::main(): Using Dmin = '0.5' for min C-atom separation
+shape.py::main(): Using Rmin = '0.1' for internal radius
+shape.py::main(): Using Rbuf = '2.0' for solvation buffer 
+
+Lattice.make(): Got 168 molecules of 2 two species with 7226 atoms in total ...
+
+Lattice.make(): Got 7226 =?= 7226 atoms with 7226 names  and 7226 positions ...
+
+Lattice.make(): Box(xyz) = [7.44737, 7.46578, 10.94987]
+Lattice.make(): Hbx(xyz) = [3.723685 3.73289  5.474935]
+Lattice.make(): Min(xyz) = [1.049, 1.004, 0.984] @ [5824, 6265, 3496]
+Lattice.make(): Max(xyz) = [6.496, 6.469, 9.934] @ [5168, 5256, 3445]
+
+Lattice.make(): Lbox(xyz) = [14.894000000000002, 14.93, 21.9]
+Lattice.make(): Cbox(xyz) = [7.447000000000001, 7.465, 10.95]
+Lattice.make(): Min(xyz) = [-2.674699695543875, -2.7289244395239436, -4.490888043177347] @ [5388, 6265, 3496]
+Lattice.make(): Max(xyz) = [2.7723003044561256, 2.7360755604760567, 4.459111956822652] @ [5168, 5256, 3445]
+
+
+shape.py::main(): Total number of molecules = 1344
+shape.py::main(): Molecule distribution = [664, 680]
+
+shape.py::main(): molset [0] Rcom = Vec3 => [ 7.685399271753904 7.433587608668826 10.792288663649973 ]
+shape.py::main(): molset [1] Rcom = Vec3 => [ 7.224791480926703 7.494279036411879 11.097000459496448 ]
+shape.py::main(): overall Rcom = Vec3 => [ 7.447000000000031 7.464999999999994 10.950000000000017 ]
+shape.py::main(): updated gbox [14.894000000000002, 14.93, 21.9] -> [14.894 14.93  21.9  ]
+
+shape.py::main(): overall Rcom = Vec3 => [ 7.446999999999793 7.46500000000022 10.950000000000673 ] (new style - final)
+
+groFile.writeOutMols(): Ready for writing GRO file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Writing GRO file 'out/configS_lattice_lat_2x2x2.gro' from line # 0 ...
+groFile.writeOutMols(): Writing molecule '1SDS' into GRO file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '2SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '3SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '4SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '5SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '6SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '7SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '8SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '9SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '10SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '20SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '30SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '40SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '50SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '60SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '70SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '80SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '90SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '100SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '200SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '300SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '400SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '500SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '600SDS' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '700CTA' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '800CTA' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '900CTA' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '1000CTA' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): Appending molecule '1344CTA' to file 'out/configS_lattice_lat_2x2x2.gro' ...
+groFile.writeOutMols(): File 'out/configS_lattice_lat_2x2x2.gro' successfully written: lines = 57811 : n_mols = 1344 & n_atms = 57808 / 57808
+

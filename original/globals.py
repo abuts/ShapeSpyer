@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.2 (Alpha)"
+__version__ = "0.1.4 (Beta)"
 
 # system modules (for parsing arguments, options, handling IO/errors)
 import os, sys, getopt
@@ -33,12 +33,24 @@ import os, sys, getopt
 import numpy as npy
 from numpy import sin, cos, double, random
 
-from original.help import HUGE, TINY, DMIN, BUFF, \
-                          UnitM, InvM0, InvM1, InvM2, mnmol, mnatm, molnm, \
-                          beauty, help
+from original.help import DMIN, BUFF #, \
+#                          UnitM, InvM0, InvM1, InvM2, mnmol, mnatm, molnm, \
+#                          beauty, help
+
+global HUGE; HUGE = 1.0e100
+global TINY; TINY = 1.0e-8
 
 global Pi; Pi = npy.pi
 global TwoPi; TwoPi = 2.0 * Pi
+
+global UnitM; UnitM = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+global InvM0; InvM0 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]
+global InvM1; InvM1 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]
+global InvM2; InvM2 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 0.0]]
+
+global mnmol; mnmol = []
+global mnatm; mnatm = []
+global molnm; molnm = []
 
 random.seed(127)
 # random.seed()

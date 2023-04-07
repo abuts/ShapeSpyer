@@ -1,0 +1,29 @@
+# This file was created Wed Apr  5 00:16:13 2023
+# Created by:
+#                      :-) GROMACS - gmx gyrate, 2021.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /xtra0/andrey/backup/Work/SDS-NEW/gromacs-SDS-micelle-62mols-2np-g1-r2.0/eq3
+# Command line:
+#   gmx gyrate -f SDS62-NAT62-wTIP3-eq3-CC-PBC.gro -s SDS62-NAT62-wTIP3-eq3.tpr -n SDS62-NAT62-wTIP3-eq3.ndx -o SDS62-NAT62-wTIP3-eq3-GyrRXYZ.xvg -acf SDS62-NAT62-wTIP3-eq3-GyrRXYZ-ACF.xvg
+# gmx gyrate is part of G R O M A C S:
+#
+# GRowing Old MAkes el Chrono Sweat
+#
+@    title "Radius of gyration (total and around axes)"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "Rg (nm)"
+@TYPE xy
+@ subtitle "Axes are principal component axes"
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Rg"
+@ s1 legend "Rg\sX\N"
+@ s2 legend "Rg\sY\N"
+@ s3 legend "Rg\sZ\N"
+         0     1.64167     1.25574     1.36305     1.39835

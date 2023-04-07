@@ -1,0 +1,11 @@
+#
+# SMILES for CTAB10 molecule
+#
+C13H30N    CTA CCCCCCCCCC[N+](C)(C)C
+NC13H30    CTA [N+](C)(C)(C)CCCCCCCCCC
+#
+# END OF SMILES
+#
+Box
+2.0 2.0 2.0
+

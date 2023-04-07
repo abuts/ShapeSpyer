@@ -21,7 +21,8 @@ stage.protovector module
     :show-inheritance:
 
 ..
-    Module contents---------------
+    Module contents
+    ---------------
 
 ..
     automodule:: stage    :members:    :undoc-members:    :show-inheritance:

@@ -1,6 +1,63 @@
 #!/bin/bash
 
-# adding ions and water into a configuration (Gromacs .gro is presumed)
+################################################
+#                                              #
+#  Setup workflow for creating Gromacs inputs  #
+#  based on initial configuration file (.gro)  #
+#  for a one-component primary solute system:  #
+#  solute+[couterions]+[salt]+solvent species  #
+#                                              #
+#  Author: Andrey Brukhno, DL/STFC, July 2020  #
+#                                              #
+################################################
+
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+////////////////////////////////////////////////////////////////////////////////
+//                                                                            //
+//   Workflow for creating Gromacs inputs for complex multicomponent systems  //
+//   Adding ionic species and, possibly, solvent to initial configuration     //
+//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //
+//                                                                            //
+////////////////////////////////////////////////////////////////////////////////
+
+- The script generates Gromacs input based on an initial configuration file -
+
+=============
+ Main usage: 
+=============
+
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} <config_name> <ion_number> <ion_config> [solv[ate]]
+
+-----------------------
+ mandatory parameters:
+-----------------------
+ config_name  - the initial configuration file name (skipping the extension ".gro")
+ ion_number   - the numer of ions to add
+ ion_config   - the template configuration file name for a single ion (.gro file to be used)
+
+----------------------
+ optional parameters:
+----------------------
+ solv[ate]    - directive to add solvent to the final configuration after all the ions added
+
+EOF
+   exit 0
+fi
+
+echo
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo "//                                                                            //"
+echo "//   Workflow for creating Gromacs inputs for complex multicomponent systems  //"
+echo "//   Adding ionic species and, possibly, solvent to initial configuration     //"
+echo "//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //"
+echo "//                                                                            //"
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo
+echo
 
 SOLV=""
 FIONS='single-ion.gro'
@@ -47,6 +104,13 @@ if [ ${NIONS} -gt 0 ] && [ -f ${FIONS} ] ; then
   if [ -n "$(grep '      C' ${TNAME}-ions${NIONS}.gro)" ]; then  
 
     sed -i"-bakC" 's/      C/    CLA/g' ${TNAME}-ions${NIONS}.gro
+
+  fi
+
+  # check if '  C' is present and, hence, needs to be replaced with 'CLA' for sodium
+  if [ -n "$(grep '      B' ${TNAME}-ions${NIONS}.gro)" ]; then  
+
+    sed -i"-bakB" 's/      B/    BRA/g' ${TNAME}-ions${NIONS}.gro
 
   fi
 

@@ -1,4 +1,24 @@
 #!/bin/bash
+#
+# Author: Dr Andrey V Brukhno (c) 2020-2023 (Daresbury Laboratory, SCD, STFC, UKRI)
+# Batch script for Gromacs staged equilibration workflow
+
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+- Cluster analysis for solute species based on .gro and .xtc files
+- Helper script used by gmx-ana-clusters-prl.bsh (not supposed to be run separately)
+
+EOF
+   exit 0
+fi
 
 TNAME="$1"
 TPART="$2"

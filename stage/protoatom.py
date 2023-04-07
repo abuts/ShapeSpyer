@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.2 (Alpha)"
+__version__ = "0.1.4 (Beta)"
 
 from math import sqrt, sin, cos #, acos
 from numpy import array, dot #, cross, random, double
@@ -302,7 +302,7 @@ class AtomSet(Atom):
     def getRvecBetween(self, i: int, j: int, be_verbose=False):
         rvec = None  # Vec3()
         lmax = len(self.items)
-        if 0 < j < lmax and 0 < i < lmax:
+        if -1 < j < lmax and -1 < i < lmax:
             rvec = self.items[j].getRvec(be_verbose) - self.items[i].getRvec(be_verbose)
         elif be_verbose:
             print(f"{self.__class__.__name__}.getRvecBetween(): cannot calculate Rvec between items {i} & {j} "

@@ -14,12 +14,12 @@
 if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
-//////////////////////////////////////////////////////////////////////////////
-//                                                                          //
-//   Workflow for creating Gromacs inputs for one-component solute system   //
-//   by Dr Andrey Brukhno - July 2020, Daresbury Lab, CCG, SCD, STFC, UKRI  //
-//                                                                          //
-//////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
 
 - The script generates Gromacs input based on an initial configuration file -
 
@@ -51,12 +51,12 @@ EOF
 fi
 
 echo
-echo "//////////////////////////////////////////////////////////////////////////////"
-echo "//                                                                          //"
-echo "//   Workflow for creating Gromacs inputs for one-component solute system   //"
-echo "//   by Dr Andrey Brukhno - July 2020, Daresbury Lab, CCG, SCD, STFC, UKRI  //"
-echo "//                                                                          //"
-echo "//////////////////////////////////////////////////////////////////////////////"
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo "//                                                                            //"
+echo "//   Workflow for creating Gromacs inputs for one-component solute system     //"
+echo "//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //"
+echo "//                                                                            //"
+echo "////////////////////////////////////////////////////////////////////////////////"
 echo
 echo
 

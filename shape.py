@@ -7,14 +7,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.2 (Alpha)"
+__version__ = "0.1.4 (Beta)"
 
 # system modules (for parsing arguments, options, handling IO/errors)
 # import os, sys, getopt
@@ -35,11 +35,14 @@ __version__ = "0.1.2 (Alpha)"
 # from original.globals import *
 
 # all the above is imported by way of the below
-from original.functions import *
+#from original.functions import *
+from original.help import *
+from original.globals import *
 from original.iofiles import *
 
 from smio import iogro
 from stage.protovector import Vec3
+from stage.protoatom import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protoatom import MoleculeSet as MolSet
 from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
 from designs.smiles import smlFile, Smiles
@@ -49,12 +52,15 @@ print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
 print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #")
+print("#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
 
-sname = sys.argv[0]
+#sname = "shape.py"
+#sname = sys.argv[0]
+sname = os.path.basename(sys.argv[0])
+
 nargs = len(sys.argv) - 1
 
 if nargs < 1:
@@ -68,9 +74,18 @@ if nargs < 1:
 def main(argv):
 
     import argparse
-    
+
+    global Pi    #; Pi = npy.pi
+    global TwoPi #; TwoPi = 2.0 * Pi
+    global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
+    global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
+
     sname = os.path.basename(argv[0])
     #sname = "shape.py"
+
+    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+          f" TINY = {TINY}, HUGE = {HUGE}\n")
+
 
     # DEFAULTS & CONVENTIONS
     dinp = '.'
@@ -87,7 +102,8 @@ def main(argv):
     # GROMACS INPUT / OUTPUT
     finp = 'config_inp.gro'
     fout = 'config_out.gro'
-    #fsml = ''  # do we need a specific / default file name for SMILES - ?
+    fwav = 'config_wav.xyz'
+    fsml = 'smiles.sml'
 
     # DL_POLY INPUT / OUTPUT
     fcfg = 'CONFIG'
@@ -101,7 +117,8 @@ def main(argv):
     molid  =-1       # ID of molecule (residue) to pick up from input
     molids = []      # IDs of molecules (residues) to pick up from input
     mext   = []      # indices of backbone exterior atoms - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-    mint   = []      # indices of backbone interior atoms - 37 'C12' for SDS (CHARMM-36)
+    mint   = []      # indices of backbone interior atoms - 38 'C12' for SDS (CHARMM-36)
+    fracs  = []      # list of fractions for multicomponent structures
     resnm  = 'ANY'   # name of residue (molecule) to pick up from input
     resnms = []      # list of residue (molecule) names to pick up from input
     smiles = []      # SMILES style input for molecules to be generated from scratch (no input config file then!)
@@ -119,7 +136,8 @@ def main(argv):
     alpha = 0.0     # initial azimuth for each molecule
     theta = 0.0     # initial altitude for each molecule
     rcav  = 0.1     # cavity radius
-    sbuff = BUFF    # solvation buffer size
+    dimin = DMIN    # minimum distance between molecules = 0.5 nm by default
+    sbuff = BUFF    # solvation buffer size = 2.0 nm by default
 
     # LATTICE NUMBERS
     nlatt = 1  # N (cubic)
@@ -128,13 +146,15 @@ def main(argv):
     nlatz = 1  # Nz
 
     # SWITCHES
+    is_wav    = False
     is_box    = False  # read box/cell specs from a separate file (TODO)
     is_flatxz = False  # XZ-flattened initial orientation of each molecule
     is_revert = False  # reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
     is_pinned = False  # pinned-through ball or vesicle (with holes on its sides: +/-X, +/-Y, +/-Z)
+    is_random = False  # random placement of molecules in a ball or vesicle
 
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles']  #, 'band', 'mix'
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
 
     # ARGUMENTS & HELP - START
 
@@ -150,9 +170,9 @@ def main(argv):
             sys.exit(0)
 
         try:
-            opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:",
-                         ["rev", "pin", "fxz", "smiles", "dio=", "box=", "inp=", "out=", "xout=",
-                          "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
+            opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:w:",
+                         ["rev", "pin", "fxz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
+                          "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
                           "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
         except getopt.GetoptError:
             print(f"{sname}::main(): Too few options: " + argv + "\n")
@@ -207,14 +227,11 @@ def main(argv):
                 if resnm == '***': resnm = 'ALL'
             elif opt in ("-c", "--cavr"):
                 rcav = float(arg)
-                if rcav < DMIN:
-                    print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " A - reset!\n")
-                    rcav = DMIN
             elif opt in ("-t", "--turns"):
                 # shape = 'ring'
                 nturn = int(arg)
 
-            #AB: deprecated? - pitched 'band' = rod with a spiral pitch between turns
+            #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #elif opt in ("--tstep"):
             #    shape = 'ring'
             #    nstep = int(arg)
@@ -224,6 +241,8 @@ def main(argv):
                 alpha = float(arg)
             elif opt in ("--theta"):
                 theta = float(arg)
+            elif opt in ("--dmin"):
+                dimin = float(arg)
             elif opt in ("--sbuff"):
                 sbuff = float(arg)
             elif opt in ("--fxz"):
@@ -232,6 +251,14 @@ def main(argv):
                 is_pinned = True
             elif opt in ("--rev"):
                 is_revert = True
+            elif opt in ("--frc"):
+                is_random = True
+                frclist = arg.strip().replace('[','').replace(']','').split(';')
+                for frcl in frclist:
+                    fracs.append([])
+                    frcs = frcl.strip().replace('[','').replace(']','').split(',')
+                    for frc in frcs:
+                        fracs[-1].append(float(frc))
             elif opt in ("--mint"):
                 nums = arg.split(',')
                 for num in nums:
@@ -240,13 +267,6 @@ def main(argv):
                 nums = arg.split(',')
                 for num in nums:
                     mext.append(max(abs(int(num)), 0))
-
-            # AB: deprecated - removing atoms between two indices
-            #elif opt in ("--rmb"):
-            #    mbeg = int(arg)
-            #elif opt in ("--rme"):
-            #    mend = int(arg)
-
             elif opt in ("--nl"):
                 nlatt = abs(int(arg))
                 nlatx = nlatt
@@ -258,22 +278,21 @@ def main(argv):
                 nlaty = abs(int(arg))
             elif opt in ("--nz"):
                 nlatz = abs(int(arg))
-            #AB: it would appear that this option is not necessary
-            #elif opt in ("--smiles"):
-                #is_smiles = True
-                #fsml = arg.strip()
-                #fn_smiles = arg.rstrip()  # AB: TODO - reading smiles for a molecule to be generated...
-                #molspecs = arg.split(',')
-                #if not (molspecs is None) and len(molspecs) > 0:
-                #    for ms in molspecs:
-                #        smiles.append(str(ms.rstrip()))
-                #else:
-                #    print(f"\n{sname}::main(): incomplete SMILES input - provide at least one molecule spec'")
-                #    sys.exit(5)
             else:
                 print(f"{sname}::main(): Unrecognised option(s): " + arg + "\n")
                 print(f"{sname}::main(): Try: " + sname + " --help\n")
                 sys.exit(1)
+
+        # TODO: do it poprerly?..
+        # AB: have to reassign the global based on the user input
+        DMIN = dimin
+
+        if rcav < DMIN:
+            print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
+            rcav = DMIN
+
+        print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+              f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     else:
         #argv.pop(1)
@@ -322,11 +341,7 @@ def main(argv):
         parser.add_argument("-t", "--turns", type=int, default=1,
                             help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
 
-        #AB: it would appear that this option is not necessary
-        #parser.add_argument('--smiles', default=None, required=False,
-        #                    help=hlp.SMILES) #"input file specifying SMILES specs"
-
-        #AB: deprecated? - pitched 'band' = rod with a spiral pitch between turns
+        #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
         #parser.add_argument("--tstep", type=int, default=1,
         #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
 
@@ -334,8 +349,10 @@ def main(argv):
                             help=hlp.ALPHA) #"initial azimuth for each molecule in degrees {0.0*}")
         parser.add_argument("--theta", type=float, default=0.0,
                             help=hlp.THETA) #"initial altitude for each molecule in degrees {0.0*}")
-        parser.add_argument("--sbuff", type=float, default=0.0,
+        parser.add_argument("--sbuff", type=float, default=2.0,
                             help=hlp.SBUFF) #
+        parser.add_argument("--dmin", type=float, default=0.5,
+                            help=hlp.DMIN) #
         parser.add_argument("--mint", default='', required=False, #type=list,
                             help=hlp.MINT) #
         parser.add_argument("--mext", default='', required=False, #type=list,
@@ -416,11 +433,18 @@ def main(argv):
                 resnm = str(args.rnames.rstrip())
             if resnm == '***': resnm = 'ALL'
 
+        # TODO: do it poprerly?..
+        # AB: have to reassign the global based on the user input
+        DMIN = args.dmin
+
         if args.cavr :  # elif opt in ("-c", "--cavr"):
             rcav = float(args.cavr)
             if rcav < DMIN:
-                print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " A - reset!\n")
+                print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
                 rcav = DMIN
+
+        print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+              f" TINY = {TINY}, HUGE = {HUGE}\n")
 
         if args.turns :  # elif opt in ("-t", "--turns"):
             # shape = 'ring'
@@ -466,12 +490,6 @@ def main(argv):
             else:
                 mext.append(max(abs(int(args.mext)), 0))
 
-        #AB: deprecated - removing atoms between two indices
-        #if args.rmb :  # elif opt in ("--rmb"):
-        #    mbeg = int(args.rmb)
-        #if args.rme :  # elif opt in ("--rme"):
-        #    mend = int(args.rme)
-
         if args.nl :  # elif opt in ("--nl"):
             nlatt = abs(args.nl) #abs(int(args.nl))
             nlatx = nlatt
@@ -486,19 +504,6 @@ def main(argv):
 
         if args.nz :  # elif opt in ("--nz"):
             nlatz = abs(args.nz) #abs(int(args.nz))
-
-        #AB: it would appear that this option is not necessary
-        #if args.smiles :  # opt in ("--smiles"):
-            #is_smiles = True
-            #fsml = args.smiles.strip()
-            #fn_smiles = args.smiles.rstrip()  # AB: TODO - reading smiles for a molecule to be generated...
-            #molspecs = args.smiles.split(',')
-            #if len(molspecs) > 0:
-            #    for ms in molspecs:
-            #        smiles.append(str(ms.rstrip()))
-            #else:
-            #    print(f"\n{sname}::main(): incomplete SMILES input - provide at least one molecule spec'")
-            #    sys.exit(5)
 
         if args.verbose:
             print(f"{sname}::main(): Verbose mode is ON")
@@ -530,12 +535,16 @@ def main(argv):
     if shape == 'lat':  ishape = 6
     if shape == 'lat2': ishape =-6
     if shape == 'lat3': ishape = 7
+    if shape == 'waves': ishape = -2
     if shape == 'smiles': ishape = -1
+    if abs(ishape) > 5 or ishape in {4, -1}:
+        is_random = False
+        fracs = []
 
-    if abs(ishape) == 3 or abs(ishape) == 5:
+    if abs(ishape) == 3 or abs(ishape) == 5 or ishape == 2:
         is_pinned = (ishape < 0)
         ishape = abs(ishape)
-        if nmols < 0:
+        if nmols < 2:
             rcav = max(rcav, DMIN * abs(nmols) / TwoPi)  # min radius of the interior surface
             nmols = int(rcav * TwoPi / DMIN)
         else:
@@ -543,12 +552,6 @@ def main(argv):
     else:
         nmols = max(abs(nmols), 1)
 
-    #AB: Input id either from a config file or via SMILES specs for molecules!
-    #if is_smiles:
-    #    # no input file needed
-    #    #pass
-    #    print(f"{sname}::main(): Will read SMILES specs from file '{fn_smiles}' ...")
-    #else:
     iext = finp[-4:]
     print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
     if (iext not in exts) and finp != 'CONFIG-MOL':
@@ -560,11 +563,13 @@ def main(argv):
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
-    if iext == ssml and ishape == -1 and not is_smiles:
-        is_smiles = True
-    else:
-        print(f"{sname}::main(): Unsupported input file-name: '" + finp + "' for shape '"+ shape +"' - try '-i smiles.sml -s smiles' ...\n")
-        sys.exit(2)
+    if iext == ssml:
+        if ishape == -1:
+            is_smiles = True
+        else:
+            print(f"{sname}::main(): Unsupported input file-name: '" + finp +
+                  "' for shape '"+ shape +"' - try '-i smiles.sml -s smiles' ...\n")
+            sys.exit(2)
 
     print(f"{sname}::main(): Requested molecule names and ids: {resnms} -> {resnm} & "
           f"{molids} -> {molid} ({npick})\n")
@@ -587,6 +592,56 @@ def main(argv):
         npick = mpick
         #sys.exit(1)
 
+    fmax  = 0
+    msurf = len(fracs)
+    if msurf > 2:
+        print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 are not supported yet - FULL STOP!!!")
+        sys.exit(1)
+    elif msurf > 0:
+        fmax = max([ len(frcs) for frcs in fracs ])
+        if fmax > npick:
+            print(f"{sname}::main(): Max number of species' fractions ({fmax}) > "
+                  f"number of species to be picked ({npick}) - FULL STOP!!!")
+            sys.exit(1)
+        fmin = min([ len(frcs) for frcs in fracs ])
+        if fmin > 0:
+            for frcs in fracs:
+                fsum = 0
+                for frc in frcs:
+                    fsum += frc
+                frcs[0] /= fsum
+                for i in range(1, len(frcs)):
+                    frcs[i] = frcs[i-1] + frcs[i]/fsum
+            print(f"{sname}::main(): Species' fractions from input = {fracs} / {[ sum(frcs) for frcs in fracs ]}")
+        else:
+            print(f"{sname}::main(): Min number of species' fractions ({fmin}) < 2 "
+                  f"does not make sense for random placement ({npick}) - FULL STOP!!!")
+            sys.exit(1)
+    else:
+        msurf = 1
+        print(f"\n{sname}::main(): Number of layers to generate msurf = {msurf} {len(fracs)} -> {fracs} ...")
+
+    mpick = npick-1
+    if is_random:
+        mpick = -mpick
+
+    setname = ''
+    unique = []
+    for rnm in resnms:
+        if rnm not in unique:
+            setname += rnm+'-'
+            unique.append(rnm)
+    resnm = setname[:-1]
+    mols_in = []
+    print(f"{sname}::main(): Created {mols_in} - empty input list of species")
+    mols_out = []
+    print(f"{sname}::main(): Created {mols_out} - empty (output) list of species")
+    if not is_smiles:
+        for i in range(npick):
+            #mols_out.append(MolSet(0, 0, sname=setname[:-1], stype='output'))
+            mols_out.append(MolSet(0, 0, sname=resnm, stype='output'))
+            print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
+
     if npick > 1:
         #if npick != len(mint):
         #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
@@ -598,8 +653,12 @@ def main(argv):
         #    sys.exit(1)
         if abs(ishape) > 5:
             name = name + '_' + shape + '_' + str(nlatx) + 'x' + str(nlaty) + 'x' + str(nlatz)
+        elif ishape in {-1,-2}:
+            name = name + '_' + shape + '_' + resnm + '_' + str(npick)
         else:
-            name = name + '_' + shape + '_' + str(npick) + '-' + str(nmols)
+            name = name + '_' + shape + '_' + resnm + '_' + str(npick) + '-' + str(nmols)
+    elif ishape in {-1,-2}:
+        name = name + '_' + shape + '_' + resnm
     elif abs(ishape) > 5:
         name = name + '_' + shape + '_' + str(nlatx) + 'x' + str(nlaty) + 'x' + str(nlatz)
     else:
@@ -609,6 +668,8 @@ def main(argv):
         name = name + '-fxz'
     if is_revert:
         name = name + '-rev'
+    if is_random:
+        name = name + '-frc'
     if is_pinned:
         name = name + '-pin'
 
@@ -662,24 +723,9 @@ def main(argv):
 
     gbox = []
     cell = []
+    mesh = []
 
     rems_inp = []
-
-    setname = ''
-    unique = []
-    for rnm in resnms:
-        if rnm not in unique:
-            setname += rnm+'-'
-            unique.append(rnm)
-    mols_in = []
-    print(f"{sname}::main(): Created {mols_in} - empty input list of species")
-
-    mols_out = []
-    print(f"{sname}::main(): Created {mols_out} - empty (output) list of species")
-    if not is_smiles:
-        for i in range(npick):
-            mols_out.append(MolSet(0, 0, sname=setname[:len(setname)-1], stype='output'))
-            print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
     if os.path.isdir(dinp):
 
@@ -709,7 +755,6 @@ def main(argv):
 
                 for i in range(len(smiles)):
                     smile = ''
-
                     if isinstance(smiles[i], list):
                         for j in range(len(smiles[i])):
                             smile = smiles[i][j][0]
@@ -721,9 +766,8 @@ def main(argv):
                                 print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
                             print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
-                            #Smiles(smile = smile, name = snames[i]).getTopology(smile = smile,name = snames[i],verbose = False)
                             mols_out[i].addItem(Smiles(smile = smile, name = smlnm).getMolecule(smile = smile,
-                                                                                                aname = smlnm[:5], #snames[i][:5],
+                                                                                                aname = smlnm[:5],
                                                                                                 sdkinks = dbkinks,
                                                                                                 putHatoms = True,
                                                                                                 verbose = False))
@@ -738,9 +782,8 @@ def main(argv):
                         print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
                         print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
-                        #Smiles(smile = smile, name = snames[i]).getTopology(smile = smile,name = snames[i],verbose = False)
                         mols_out[i].addItem(Smiles(smile = smile, name = smlnm).getMolecule(smile = smile,
-                                                                                            aname = smlnm[:5], #snames[i][:5],
+                                                                                            aname = smlnm[:5],
                                                                                             sdkinks = dbkinks,
                                                                                             putHatoms = True,
                                                                                             verbose = False))
@@ -753,7 +796,6 @@ def main(argv):
                             for atom in mol.items:
                                 rvec = atom.getRvec()*0.1
                                 atom.setRvec(rvec, be_verbose=True)
-                    #rem = "GRO coords for SMILES: " + smile
                     rem = "GRO coords for molecule set " + setname[:-1] + " from SMILES"
                     cbox = Vec3(10.0, 10.0, 10.0)
                     fgrow = iogro.groFile(dfout, 'w')
@@ -774,7 +816,7 @@ def main(argv):
                 if ishape != 4 and abs(ishape) < 6:
                     for m in range(len(mols_in)):
                       for n in range(len(mols_in[m])):
-                        if mols_in[m][n].name == resnms[m]:
+                        if mols_in[m][n].name in resnms:
                             if len(mint) < m+1 :  # len(mols_in) :
                                 mend = mols_in[m][n].nitems-1
                                 for ia in range(mols_in[m][n].nitems):
@@ -798,7 +840,7 @@ def main(argv):
                             mols_in[m][n].setBoneEnd(mint[m])
                         elif mols_in[m][n].name == 'SDS':
                             mols_in[m][n].setBoneBeg(5)  # for SDS
-                            mols_in[m][n].setBoneEnd(37) # for SDS
+                            mols_in[m][n].setBoneEnd(38) # for SDS
                         elif mols_in[m][n].name == 'CTA':
                             mols_in[m][n].setBoneBeg(16) # for CTAB10
                             mols_in[m][n].setBoneEnd(40) # for CTAB10
@@ -811,7 +853,7 @@ def main(argv):
                     print(f"{sname}::main(): Read-in molecule 'bone' indices: {mint} ... {mext} ->  "
                           f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
                           f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
-                          f"({npick})\n")
+                          f"({npick} / {mpick})\n")
 
                 print(f"{sname}::main(): Read-in {mols_in}")
 
@@ -888,19 +930,149 @@ def main(argv):
                 print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
                 print(f"{sname}::main(): Using Rbuf = '" + str(sbuff) + "' for solvation buffer \n")
 
-                # REFERENCE:
-                # ishape = 0 # shape == 'random' (TO DO)
-                # ishape = 1 # shape == 'ring' (default)
-                # if shape == 'rod'  : ishape = 2
-                # if shape == 'ball' : ishape = 3
-                # if shape == 'mix'  : ishape = 4
-                # if shape == 'ves'  : ishape = 5
-                # if shape == 'lat'  : ishape = 6
+                if ishape == -2:  # surface placement
 
-                if ishape == 5:  # spherical vesicle
+                    atms_inp = []
+                    axyz_inp = []
+                    print(f"{sname}::main(): Created atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + \
+                          str(len(axyz_inp)) + " item(s) x 3\n")
+
+                    dfinp = str(dinp + '/' + fwav)
+                    read_mol_xyz(dfinp, rems_inp, atms_inp, axyz_inp)
+
+                    matms = len(atms_inp)
+                    natms = len(axyz_inp)
+
+                    print(f"{sname}::main(): Total number of mesh atoms  = {matms} read-in from '{dfinp}'")
+                    print(f"{sname}::main(): Total number of mesh points = {natms} read-in from '{dfinp}'")
+
+                    dimin = 7.0  # Angstroem
+                    DMIN2 = dimin*dimin
+                    DMIN4 = 0.25 # nm
+                    atms_inc = []
+                    axyz_inc = []
+                    mmols = len(mols_in)
+                    print(f"\n{sname}::main(): Total # mols = {mmols}  with # atoms = {len(mols_in[m][0].items)} "
+                          f"read-in from input")
+
+                    xmin = HUGE
+                    ymin = HUGE
+                    zmin = HUGE
+                    xmax = -HUGE
+                    ymax = -HUGE
+                    zmax = -HUGE
+
+                    print(f"\n{sname}::main(): Number of layers to generate msurf = {msurf} ...")
+
+                    natms = 0
+                    latms = 0
+                    for ia in range(0,matms,3):
+                        is_inc = True
+                        for ib in range(len(axyz_inc)):
+                            dxyz2 = (axyz_inp[ia][0]-axyz_inc[ib][0])**2 + \
+                                    (axyz_inp[ia][1]-axyz_inc[ib][1])**2 + \
+                                    (axyz_inp[ia][2]-axyz_inc[ib][2])**2
+                            if is_inc and dxyz2 < DMIN2:
+                                is_inc = False
+                                break
+                        if is_inc:
+                            latms += 1
+                            atms_inc.append(atms_inp[ia])
+                            axyz_inc.append(axyz_inp[ia])
+                            for isf in range(msurf):
+                                mplace = 1
+                                if len(fracs) > 0: mplace = len(fracs[isf])
+                                if latms == 1:
+                                    print(f"\n{sname}::main(): ... generating layer {isf} with mplace = {mplace} ...")
+                                iam = ia
+                                iap = ia + isf + 1
+                                if isf > 0:
+                                    iam  = iap
+                                    iap -= 1
+                                    atms_inc.append(atms_inp[iam])
+                                    axyz_inc.append(axyz_inp[iam])
+                                else:
+                                    atms_inc.append(atms_inp[iap])
+                                    axyz_inc.append(axyz_inp[iap])
+                                tvec = Vec3(axyz_inp[iap][0]-axyz_inp[iam][0],
+                                            axyz_inp[iap][1]-axyz_inp[iam][1],
+                                            axyz_inp[iap][2]-axyz_inp[iam][2])
+                                m = 0
+                                if mplace > 1:
+                                    frnd = random.random()
+                                    while frnd > fracs[0][m]:
+                                        m += 1
+
+                                mols_in[m][0].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_revert,
+                                                               be_verbose=True)
+                                mint = mols_in[m][0].bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+                                mext = mols_in[m][0].bone_ext  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+                                vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]]) / 10.0  # nm
+
+                                vec0 -= tvec.arr3()*DMIN4/tvec.norm()
+                                latms2 = latms/2
+                                if (latms2 - int(latms2)) > 0.0:
+                                    vec0 -= tvec.arr3()*DMIN4*0.5/tvec.norm()
+
+                                mlast = len(mols_out[m].items)
+                                mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_in[m].name, atype='output'))
+                                iatms = len(mols_in[m][0].items)
+                                for i in range(iatms):
+                                    vec2 = mols_in[m][0].items[i].rvec.arr3() - mols_in[m][0].items[mext].rvec.arr3()
+                                    vec1 = vec2 + vec0
+                                    if xmin > vec1[0] : xmin = vec1[0]
+                                    if ymin > vec1[1] : ymin = vec1[1]
+                                    if zmin > vec1[2] : zmin = vec1[2]
+                                    if xmax < vec1[0] : xmax = vec1[0]
+                                    if ymax < vec1[1] : ymax = vec1[1]
+                                    if zmax < vec1[2] : zmax = vec1[2]
+                                    # add new molecule to the output
+                                    mols_out[m].items[mlast].addItem(
+                                        Atom(aname=mols_in[m][0].items[i].name, atype=mols_in[m][0].items[i].type,
+                                             aindx=natms, arvec=list(vec1)))
+                                    #print(f"{sname}:: Added {mols_out[m].items[mlast].items[-1]}")
+                                    natms += 1
+
+                    matms = len(atms_inc)
+                    print(f"\n{sname}::main(): Total number of mesh points = {len(axyz_inc)} included from '{dfinp}'\n")
+                    print(f"\n{sname}::main(): Total number of mesh atoms  = {len(atms_inc)} included from '{dfinp}'\n")
+                    print(f"\n{sname}::main(): Total number of mols atoms  = {natms} generated for '{dfinp}'\n")
+
+                    fname = 'config-waves_n'+str(natms)+'.xyz'
+                    fmode = 'w'
+                    fcode = 'utf-8'
+                    try:
+                        fio = open(fname, fmode, encoding=fcode)
+                    except (IOError, EOFError) as err:
+                        print(f"{sname}:: Oops! Could not open file '{fname}'"
+                              f" in mode '{fmode}' - FULL STOP!!!\n")
+                        sys.exit(2)
+                    except:
+                        print(f"{sname}:: Oops! Unknown error while opening file '{fname}' "
+                              f"in mode '{fmode}' - FULL STOP!!!\n")
+                        sys.exit(3)
+                    ntot = matms
+                    fio.write(str(ntot) + "\n")
+                    fio.write(f"XYZ coordinates for atoms on a surface'\n")
+                    for m in range(ntot):
+                        aname = atms_inc[m]
+                        line = '{:>4}'.format(aname) + ''.join('{:>14.5f}{:>15.5f}{:>15.5f}'.format(*axyz_inc[m]))
+                        fio.write(line + "\n")
+                    fio.close()
+
+                    sbuff = 0.0
+                    gbox[0] = (xmax-xmin)
+                    gbox[1] = (ymax-ymin)
+                    gbox[2] = (zmax-zmin)
+
+                    cbox = npy.array(gbox)
+
+                    #sys.exit(0)
+
+                elif ishape == 5:  # spherical vesicle
 
                     Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols,
+                         mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols, frcl=fracs, # mpick=mpick,
                          is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
                          # irrelevant here: alpha=alpha, theta=theta)
 
@@ -913,7 +1085,7 @@ def main(argv):
                 elif ishape == 3:  # ball = spherical micelle
 
                     Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols,
+                         mols_inp=mols_in, mols_out=mols_out).make(nmols=nmols, frcl=fracs, # mpick=mpick,
                          is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
                          # irrelevant here: alpha=alpha, theta=theta)
 
@@ -925,9 +1097,11 @@ def main(argv):
 
                 elif ishape == 2:  # rod/cylinder with caps
 
+                    frcl = fracs
+                    if len(fracs) > 0 : frcl = fracs[0]
                     Rod(nturns=nturn, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                             mols_inp=mols_in, mols_out=mols_out).make(
-                        alpha=alpha, theta=theta, nmols=nmols,
+                        alpha=alpha, theta=theta, nmols=nmols, frcs=frcl,
                         is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
@@ -944,9 +1118,11 @@ def main(argv):
 
                 else:  # ring/stack/spiral (depending on input)
 
+                    frcl = fracs
+                    if len(fracs) > 0 : frcl = fracs[0]
                     Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp = mols_in, mols_out = mols_out).make(
-                         alpha = alpha, theta = theta, nmols = nmols,
+                         alpha = alpha, theta = theta, nmols = nmols, frcs=frcl,
                          is_flatxz=is_flatxz, is_invert=is_revert)
                          # irrelevant here: is_pinned = is_pinned)
 

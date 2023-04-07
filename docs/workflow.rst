@@ -130,6 +130,7 @@ This can be done with the aid of the following scripts (found in the directory c
     salt_ion1    - the positive salt ion name (must be found in the topology database; def: NAT)
     salt_ion2    - the negative salt ion name (must be found in the topology database; def: CLA)
 
+
 .. note::
     The script will also create the template topology file, e.g. ``<task_name>.top``, specific
     for the system thereby created. If all the necessary topology and force-field files (*.itp*)

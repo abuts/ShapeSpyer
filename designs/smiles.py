@@ -14,17 +14,19 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.3 (Alpha)"
+__version__ = "0.1.4 (Beta)"
 
 import sys, re
 from math import sqrt, sin, cos  #, acos
+
+import numpy as np
 from numpy import array, dot, random, cross, double
 from numpy.linalg import norm
 
@@ -159,9 +161,10 @@ class smlFile(ioFile):
                 #is_molin = chemf in smlnames or smlnm in smlnames or smlix in smlids or smlname == 'ALL'
                 is_molin = chemf in smlnames or smlnm in smlnames or smlname == 'ALL'
 
-                is_another = (chemf != chemp)
-                is_variant = (smlnm != smlnp and not is_another) or (len(molnm) > 0 and chemf in molnm)
-                is_another = is_another and (smlnm != smlnp)
+                is_present = (len(molnm) > 0 and chemf in molnm)
+                is_variant = (smlnm != smlnp and is_present)
+                #is_variant = (smlnm != smlnp and is_samespc) or (len(molnm) > 0 and chemf in molnm)
+                #is_another = (smlnm != smlnp and chemf != chemp)
 
                 if smlname not in ("ALL") and mfound == mpick and not is_variant:
                     continue
@@ -173,10 +176,12 @@ class smlFile(ioFile):
                 if is_molin:
                     # AB: the molecule is identified as 'included'
 
-                    if is_variant:
+                    if is_present:
+                    #if is_variant:
                         # AB: a variant, i.e. confo-isomer, of a previously found chemical compound is encountered
                         #mpick += 1
-                        if len(molnm) > 0 and chemf in molnm:
+                        if is_variant:
+                        #if len(molnm) > 0 and chemf in molnm:
                             # AB: a previously encountered molecular species
                             mspec = molnm.index(chemf)
                             nmols = mnmol[mspec]
@@ -187,9 +192,10 @@ class smlFile(ioFile):
                             mspec += 1
                             #nmols += 1
                             #mfound += 1
-                        else:
+                        else:  # i.e. is_another
                             print(f"{self.__class__.__name__}.readInSmiles(): Found another SMILES string for compound {smlnm}"
-                                  f" with chemical formula {chemf} - but it is not found in the existing list! skipping ... ")
+                                  f" with chemical formula {chemf} - duplicates are not allowed! skipping ... ")
+                                  #f" with chemical formula {chemf} - but it is not found in the existing list! skipping ... ")
                             continue
                     else:
                         # AB: a species different from the previous one
@@ -323,7 +329,7 @@ class Smiles(object):
                   '@',
                   '@@',
                   '+-',
-                  '{}_']
+                  '{}']
 
     __elems = ['C','O','N','P','F','S','B','H','NA','CL','BR','AL','FE']
 
@@ -345,7 +351,7 @@ class Smiles(object):
                     Aluminium  = dict( element='Al', valency = (3,),    mau=26.982, r=3, c=3 ),
                     Silicon    = dict( element='Si', valency = (4,),    mau=28.086, r=3, c=4 ),
                     Phosphorus = dict( element='P',  valency = (-5,-3), mau=30.974, r=3, c=5 ),
-                    Sulfur     = dict( element='S',  valency = (-2,),   mau=32.065, r=3, c=6 ),
+                    Sulfur     = dict( element='S',  valency = (-6,-4,-2), mau=32.065, r=3, c=6 ),
                     Chlorine   = dict( element='Cl', valency = (-1,),   mau=35.453, r=3, c=7 ),
                     Argon      = dict( element='Ar', valency = (0,),    mau=39.948, r=3, c=8 ),
                     Potassium  = dict( element='K',  valency = (1,),    mau=39.098, r=4, c=1 ),
@@ -389,7 +395,7 @@ class Smiles(object):
                     Al = dict( name = 'Aluminium',  valency = (3,),    mau=26.982, rvdw = 1.84, r=3, c=3 ),
                     Si = dict( name = 'Silicon',    valency = (4,),    mau=28.086, rvdw = 2.10, r=3, c=4 ),
                     P  = dict( name = 'Phosphorus', valency = (-5,-3), mau=30.974, rvdw = 1.80, r=3, c=5 ),
-                    S  = dict( name = 'Sulfur',     valency = (-2,),   mau=32.065, rvdw = 1.80, r=3, c=6 ),
+                    S  = dict( name = 'Sulfur',     valency = (-6,-4,-2), mau=32.065, rvdw = 1.80, r=3, c=6 ),
                     Cl = dict( name = 'Chlorine',   valency = (-1,),   mau=35.453, rvdw = 1.75, r=3, c=7 ),
                     Ar = dict( name = 'Argon',      valency = (0,),    mau=39.948, rvdw = 1.88, r=3, c=8 ),
                     K  = dict( name = 'Potassium',  valency = (1,),    mau=39.098, rvdw = 2.75, r=4, c=1 ),
@@ -469,7 +475,8 @@ class Smiles(object):
                     OtN   = dict( view = 'O#N',   atoms = {'O', 'N'},   rank = 3, dist = 1.06 ),
                     OsP   = dict( view = 'O-P',   atoms = {'O', 'P'},   rank = 1, dist = 1.60 ),
                     OdP   = dict( view = 'O=P',   atoms = {'O', 'P'},   rank = 2, dist = 1.50 ), # just a guess!
-                    OsS   = dict( view = 'O-S',   atoms = {'O', 'S'},   rank = 1, dist = 1.51 ),
+                    OsS   = dict( view = 'O-S',   atoms = {'O', 'S'},   rank = 1, dist = 1.55 ), # dist = 1.51
+                    OdS   = dict( view = 'O=S',   atoms = {'O', 'S'},   rank = 2, dist = 1.45 ),
                     OsF   = dict( view = 'O-F',   atoms = {'O', 'F'},   rank = 1, dist = 1.42 ),
                     OsI   = dict( view = 'O-I',   atoms = {'O', 'I'},   rank = 1, dist = 1.94 ),
                     OsCL  = dict( view = 'O-Cl',  atoms = {'O', 'Cl'},  rank = 1, dist = 1.64 ),
@@ -501,6 +508,8 @@ class Smiles(object):
                     PsSI  = dict( view = 'P-Si',  atoms = {'P', 'Si'},  rank = 1, dist = 2.27 ),
                     SsS   = dict( view = 'S-S',   atoms = {'S', 'S'},   rank = 1, dist = 2.04 ),  # S-bonds
                     SsH   = dict( view = 'S-H',   atoms = {'S', 'H'},   rank = 1, dist = 1.34 ),
+                    SsO   = dict( view=  'S-O',   atoms = {'S', 'O'},   rank = 1, dist = 1.55),  # dist = 1.51
+                    SdO   = dict( view=  'S=O',   atoms = {'S', 'O'},   rank = 2, dist = 1.45),
                     SsF   = dict( view = 'S-F',   atoms = {'S', 'F'},   rank = 1, dist = 1.58 ),
                     SsI   = dict( view = 'S-I',   atoms = {'S', 'I'},   rank = 1, dist = 2.34 ),
                     SsCL  = dict( view = 'S-Cl',  atoms = {'S', 'Cl'},  rank = 1, dist = 2.01 ),
@@ -709,8 +718,8 @@ class Smiles(object):
         ipn = atn[-1]
         sb = self._spc[ipn-1]
         if sb == '[' and ipn > 2:  # in case of 'no bond'
-            sb = self._spc[ipn-2]
-        if sb.isalnum() or sb in {'(',')',']','{','}'}:  # in case no specific bond symbol is used
+            sb = self._spc[ipn-1]
+        if sb.isalnum() or sb in {'(',')','[',']','{','}'}:  # in case no specific bond symbol is used
             sb = '-'
         bt = self.__btypes["single"]
         if sb in self.__criteria[0]:
@@ -751,11 +760,20 @@ class Smiles(object):
                 #iac = br[0]
                 iab = br[1][0]
                 iend = iac
+                print(f"{self.__class__.__name__}.parseBonds(): On branch {br}")
+
+                print(f"{self.__class__.__name__}.parseBonds(): Setting consecutive bonds "
+                      f"ibeg = {ibeg} ... iend = {iend} ")
                 for ia in range(ibeg, iend):
                     self.__setBond__(ia, ia+1)
+
                 ibeg = br[1][-1] + 1
+                print(f"{self.__class__.__name__}.parseBonds(): Setting outmost(?) bonds "
+                      f"iac = {iac} ... iab = {iab} ... ibegN = {ibeg}")
                 self.__setBond__(iac, iab)
                 self.__setBond__(iac, ibeg)
+                print(f"{self.__class__.__name__}.parseBonds(): Setting consecutive bonds "
+                      f"ib = {br[1][0]} ... ie = {br[1][-1]} ")
                 for ib in range(len(br[1])-1):
                     self.__setBond__(br[1][ib], br[1][ib + 1])
         if len(self.rings) > 0:
@@ -769,6 +787,8 @@ class Smiles(object):
         iend = len(self.atoms)-1
         for ia in range(ibeg, iend):
             self.__setBond__(ia, ia+1)
+        print(f"{self.__class__.__name__}.parseBonds(): Setting consecutive bonds "
+              f"ibeg = {ibeg} ... iend = {iend} off branch")
 
         # not clear yet if it's necessary to do anything extra for r-units
         #if len(self.runits) > 0:
@@ -838,10 +858,10 @@ class Smiles(object):
         smile = self._spc
         atpos = [atom[-1] for atom in self.atoms]
         while True:
-            ipe = smile.find(self.__criteria[6][1], ipe+1)  # position of closing ']'
+            ipe = smile.find(self.__criteria[6][1], ipe+1)  # position of closing ')'
             if ipe == -1:
                 break
-            ipb = smile.rfind(self.__criteria[6][0], 0, ipe)  # position of opening '['
+            ipb = smile.rfind(self.__criteria[6][0], 0, ipe)  # position of opening '('
             if ipb == -1:
                 print(f"{self.__class__.__name__}.parseBranches(): Invalid specs for branches, "
                       f" mismatch in numbers of '(' and ')' - FULL STOP!")
@@ -849,11 +869,21 @@ class Smiles(object):
                 break
             # now find the root element for the branch
             ipc = self._spc.rfind(self.__criteria[6][0], 0, ipb+1)
-            while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']'):
-                ipc = self._spc.rfind(self.__criteria[6][0], 0, ipc)
 
-            #print(f"{self.__class__.__name__}.parseBranches(): Found branch # {len(self.branches)} = "
-            #      f" {[ipb, ipe, ipc]}")
+            #print(f"{self.__class__.__name__}.parseBranches(): Found branch(0) # {len(self.branches)} = "
+            #      f" {[ipb, ipe, ipc]} -> {smile[:ipc] + '*' + smile[ipc + 1:]}")
+
+            npc = 0
+            npp = 0
+            while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']') or npp != npc:
+                ipc = self._spc.rfind(self.__criteria[6][0], 0, ipc-1)
+                npc = self._spc[ipc:ipb+1].count(self.__criteria[6][0])-1
+                npp = self._spc[ipc:ipb+1].count(self.__criteria[6][1])
+                #print(f"{self.__class__.__name__}.parseBranches(): while {smile[:ipc] + '*' + smile[ipc + 1:]}"
+                #      f" => {npc} ? {npp}")
+
+            #print(f"{self.__class__.__name__}.parseBranches(): Found branch(1) # {len(self.branches)} = "
+            #      f" {[ipb, ipe, ipc]} -> {smile[:ipc] + '^' + smile[ipc + 1:]}")
 
             if self._spc[ipc-1] == ']':
                 ipc = self._spc.rfind('[', 0, ipc)+2
@@ -874,16 +904,17 @@ class Smiles(object):
                                   (ipb, ipe, self._spc[ipb:ipe+1])]) #-1])
             smile = smile[:ipb] + '~' + smile[ipb + 1:]  # replace the last '(' to skip it next time
 
-            #print(f"{self.__class__.__name__}.parseBranches(): Added branch # {len(self.branches)-1} = "
-            #      f" {self.branches[-1]}")
+            print(f"{self.__class__.__name__}.parseBranches(): Added branch # {len(self.branches)-1} = "
+                  f" {self.branches[-1]}")
 
         # sorting out branches (not necessary)
-        for ib in range(len(self.branches)-1):
-            for ic in range(ib+1, len(self.branches)):
-                if self.branches[ic][0] < self.branches[ib][0]:
-                    branchT = self.branches[ib]
-                    self.branches[ib] = self.branches[ic]
-                    self.branches[ic] = branchT
+        # for ib in range(len(self.branches)-1):
+        #     for ic in range(ib+1, len(self.branches)):
+        #         if self.branches[ic][0] < self.branches[ib][0]:
+        #             branchT = self.branches[ib]
+        #             self.branches[ib] = self.branches[ic]
+        #             self.branches[ic] = branchT
+        #sys.exit(1)
 
         return len(self.branches)
     # end of __parseBranches__()
@@ -995,9 +1026,10 @@ class Smiles(object):
                       if atom[-1] in range(self.rings[ir][1][-3], self.rings[ir][1][-2])]
                       #if atom[-1] in range(self.rings[ir][-3], self.rings[ir][-2])]
             for branch in self.branches:
-                for ja in branch[1]:
-                    if ja in iatoms:
-                        iatoms.pop(iatoms.index(ja))
+                if iatoms[0] not in branch[1]:  # otherwise all atoms of the ring are excluded!
+                    for ja in branch[1]:
+                        if ja in iatoms:
+                            iatoms.pop(iatoms.index(ja))
 
             # exclude repetitions - depends on proper initial pre-sorting above!
             if ir > 0:
@@ -1184,16 +1216,42 @@ class Smiles(object):
                 sys.exit(1)
                 break
 
-            # now find the root element for the branch
+            # now find the root element for the r-unit - original version
             ipc = self._spc.rfind(self.__criteria[11][0], 0, ipb+1)
-            while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']' or self._spc[ipc-1] == '}'):
+            while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']'
+                    or self._spc[ipc-1] == ')'
+                    or self._spc[ipc-1] == '}'):
                 ipc = self._spc.rfind(self.__criteria[11][0], 0, ipc)
+                print(f"{self.__class__.__name__}.parseRunits(): while {smile[:ipc] + '*' + smile[ipc + 1:]}")
+                      #f" => {npc} ? {npp}")
+
+            print(f"{self.__class__.__name__}.parseRunits(): Found repeat-unit # {len(self.runits)} = "
+                  f" {[ipb, ipe, ipc, nreps]}")
+
+            if ipc < 0: ipc = ipb-1
+
+            print(f"{self.__class__.__name__}.parseRunits(): Found repeat-unit # {len(self.runits)} = "
+                  f" {[ipb, ipe, ipc, nreps]}")
+
+            #while not self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ')':
+            #    ipc = self._spc.rfind('(', 0, ipc)
+
+            # npc = 0
+            # npp = 0
+            # while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']') or self._spc[ipc-1] == ')' : # or npp != npc:
+            #     ipc = self._spc.rfind(self.__criteria[6][0], 0, ipc-1)
+            #     npc = self._spc[ipc:ipb+1].count(self.__criteria[6][0])-1
+            #     npp = self._spc[ipc:ipb+1].count(self.__criteria[6][1])
+            #     print(f"{self.__class__.__name__}.parseRunits(): while {smile[:ipc] + '*' + smile[ipc + 1:]}"
+            #           f" => {npc} ? {npp}")
 
             #print(f"{self.__class__.__name__}.parseRunits(): Found repeat-unit # {len(self.runits)} = "
             #      f" {[ipb, ipe, ipc, nreps]}")
 
             if self._spc[ipc-1] == ']':
                 ipc = self._spc.rfind('[', 0, ipc)+2
+            #elif self._spc[ipc-1] == ')':
+            #    ipc = self._spc.rfind('(', 0, ipc)+2
             else:
                 while self._spc[ipc-1].isnumeric():
                     ipc -= 1
@@ -1430,24 +1488,29 @@ class Smiles(object):
 
             for mi in range(len(self.topology)):
                 me = self.topology[mi]
-                if me[0] in {'C', 'O', 'N', 'P'}:
+                if me[0] in {'C', 'O', 'N', 'P', 'S'}:
+                #if me[0] in {'C', 'O', 'N', 'P'}: #, 'S'}:
                     valency = int(abs(me[1]["valency"]) + me[1]["charge"])
                     mbonds = valency
+                    hatoms = 0
                     haroma = 0
                     cbonds = 0
                     tbonds = 0.0
+                    lbonds = []
                     for mb in self.bonds:
                         if mi == mb[1][0]:
+                            lbonds.append((mi,mb[1][1]))
                             cbonds += 1
                             tbonds += mb[0]
                             if mb[0] == 1.5:
                                 haroma += 1
                         elif mi == mb[1][1]:
+                            lbonds.append((mi,mb[1][0]))
                             cbonds += 1
                             tbonds += mb[0]
                             if mb[0] == 1.5:
                                 haroma += 1
-                    if me[0] != 'P':
+                    if me[0] not in {'P', 'S'}:
                         hatoms = mbonds - round(tbonds)
                     if cbonds > 0:
                         mbonds = cbonds + hatoms
@@ -1455,8 +1518,8 @@ class Smiles(object):
                     #if (round(tbonds)+hatoms != valency and valency not in vals ) or hatoms < 0:
                     if round(tbonds)+hatoms != valency:  # or hatoms < 0:
                         print(f"{self.__class__.__name__}.getTopology(): Inconsistent number of bonds for atom "
-                              f"'{me[0]}' ({mi}) : cbonds + hatoms = {round(tbonds)} + {hatoms} =?= {valency} "
-                              f"(its valency) - FULL STOP!!!")
+                              f"'{me[0]}' ({mi}) : cbonds + hatoms = {round(tbonds)}({tbonds}) + {hatoms} =?= "
+                              f"{valency} {vals} (its valency); lbonds = {lbonds} - FULL STOP!!!")
                         sys.exit(-10)
                     else:
                         print(f"{self.__class__.__name__}.getTopology(): Check out number of bonds for atom "
@@ -1484,8 +1547,12 @@ class Smiles(object):
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
                 elif mbonds == 2:  # linear bonding
                     # elif hatoms == 1:  # linear bonding
-                    print(f"{self.__class__.__name__}.getTopology(): Linear bonding for atom '{me[0]}' "
-                          f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+                    if me[0] in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
+                        print(f"{self.__class__.__name__}.getTopology(): Tetrahedral bonding for atom '{me[0]}' "
+                              f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+                    else:
+                        print(f"{self.__class__.__name__}.getTopology(): Linear bonding for atom '{me[0]}' "
+                              f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
                 elif mbonds == 1:  # final atom without hydrogens
                     print(f"{self.__class__.__name__}.getTopology(): Terminal bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
@@ -1788,7 +1855,8 @@ class Smiles(object):
                     #     rvecsT[1] = rvecs0
             elif mbonds == 2:  # linear bonding - might be terminal with hydrogens
                 rvecsT = [Vec3(-1.0, 0.0, 0.0), Vec3(1.0, 0.0, 0.0)]
-                if atype == 'O':  # -O- angle is 'tetrahedral'
+                #if atype == 'O':  # -O- angle is 'tetrahedral'
+                if atype in {'O', 'S'}:  # -O- angle is 'tetrahedral'
                     rvecsT = [Vec3(-1.0/3.0, 0.0, zsign*2.0*sqrt(2.0)/3.0), Vec3(1.0, 0.0, 0.0) ]
                 else:
                     print(f"\n{self.__class__.__name__}.genMolRing(): Atom # {mi} ({nring}) of type '{atype}' "
@@ -2313,7 +2381,7 @@ class Smiles(object):
     # end of genRingC5P()
 
     def genBranch(self, ioff: int = 0, ib: int = 0, ie: int = 0, rvecO: Vec3 = None, rvecP: Vec3 = None,
-                  branches = None, dbkinks = [], withHatoms = False, verbose = False):  # do nothing by default!
+                  branches = None, dbkinks = [], withHatoms = False, verbose = False, zflip = -1.0):  # do nothing by default!
         #AB: this is the latest variant of the method, pre-generating each ring prior aligning it - more robust but still may fail!
         molrings = []
         withKinks = (len(dbkinks) > 0)
@@ -2321,8 +2389,8 @@ class Smiles(object):
         natoms  = len(self.molrvecs)
         #ralign = Vec3(-1.0, 0.0, 0.0)
         xsign = 1.0
-        zsign = 1.0
-        zflip =-1.0
+        zsign = -zflip  # 1.0
+        #zflip =-1.0
         adist = 1.0
         pring = -1
         iring = -1
@@ -2553,7 +2621,7 @@ class Smiles(object):
                     #atype, btype, brank, adist = self.getBondFeatures(mi, mip, verbose=True)
                     if mip < mi:
                         print(f"Looking at bond between atoms {mip-1} & {mip} ({mi}) ...")
-                        atype, btype, brank, adist = self.getBondFeatures(mip - 1, mip, verbose=True)
+                        atype, btype, brank, adist = self.getBondFeatures(mip-1, mip, verbose=True)
                     else:
                         print(f"Looking at bond between atoms {mi} & {mip} ...")
                         atype, btype, brank, adist = self.getBondFeatures(mi, mip, verbose=True)
@@ -2591,7 +2659,8 @@ class Smiles(object):
                     # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'core' bond looking forwards
                 elif mbonds == 2:  # linear bonding - might be terminal with hydrogens
                     rvecsT = [Vec3(-1.0, 0.0, 0.0), Vec3(1.0, 0.0, 0.0)]
-                    if atype == 'O':  # -O- bonds are 'tetrahedral'
+                    #if atype == 'O':  # -O- bonds are 'tetrahedral'
+                    if atype in {'O', 'S'}:  # -O- angle is 'tetrahedral'
                         rvecsT = [Vec3(-1.0/3.0, 0.0, zsign*2.0*sqrt(2.0)/3.0), Vec3(1.0, 0.0, 0.0) ]
                 elif mbonds == 1:  # terminal bond without hydrogens
                     rvecsT = [Vec3(-1.0, 0.0, 0.0)]
@@ -2778,7 +2847,8 @@ class Smiles(object):
                             print(f"\n{self.__class__.__name__}.genBranch(): Getting onto branch # {indx} - "
                                   f" between ({ibeg}, {iend-1}), then {iend} -> ")
 
-                            self.genBranch(ioffset, ibeg, iend, rvecO, rvecP, branches, dbkinks, withHatoms, verbose)
+                            self.genBranch(ioffset, ibeg, iend, rvecO, rvecP, branches,
+                                           dbkinks, withHatoms, verbose, -zflip)
 
                             rvecO = rvecO0
                             rvecP = rvecP0
@@ -2841,14 +2911,14 @@ class Smiles(object):
 
 
     def genMolBranch(self, ioff: int = 0, ib: int = 0, ie: int = 0, rvecO: Vec3 = None, rvecP: Vec3 = None,
-                     branches = None, dbkinks = [], withHatoms = False, verbose = False):  # do nothing by default!
+                     branches = None, dbkinks = [], withHatoms = False, verbose = False, zflip = -1.0):  # do nothing by default!
         #AB: this is the original variant of the method, attempting to generate rings 'on the fly' - may fail!
         withKinks = (len(dbkinks) > 0)
         ioffset = ioff
         natoms  = len(self.molrvecs)
         xsign = 1.0
-        zsign = 1.0
-        zflip =-1.0
+        zsign = -zflip  # 1.0
+        #zflip =-1.0
         adist = 1.0
         iring = -1
         ibond = 0
@@ -3027,7 +3097,8 @@ class Smiles(object):
 
             elif mbonds == 2:  # linear bonding - might be terminal with hydrogens
                 rvecsT = [Vec3(-1.0, 0.0, 0.0), Vec3(1.0, 0.0, 0.0)]
-                if atype == 'O' or btype == 'O':  # -O- bonds are 'tetrahedral'
+                #if atype == 'O' or btype == 'O':  # -O- bonds are 'tetrahedral'
+                if atype in {'O', 'S'} or btype in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
                     rvecsT = [Vec3(-1.0/3.0, 0.0, zsign*2.0*sqrt(2.0)/3.0), Vec3(1.0, 0.0, 0.0) ]
             elif mbonds == 1:  # terminal bond without hydrogens
                 rvecsT = [Vec3(-1.0, 0.0, 0.0)]
@@ -3151,7 +3222,8 @@ class Smiles(object):
                             print(f"\n{self.__class__.__name__}.genMolBranch(): Getting onto branch # {indx} - "
                                   f" between ({ibeg}, {iend-1}), then {iend} -> ")
 
-                            self.genMolBranch(ioffset, ibeg, iend, rvecO, rvecP, branches, dbkinks, withHatoms, verbose)
+                            self.genMolBranch(ioffset, ibeg, iend, rvecO, rvecP, branches,
+                                              dbkinks, withHatoms, verbose, -zflip)
 
                             rvecO = rvecO0
                             rvecP = rvecP0
@@ -3232,22 +3304,21 @@ class Smiles(object):
                     self.genMolRing(iring)
 
         if len(self.rings) > 5:
-            print(f"\n{self.__class__.__name__}.getMolecule(): Species with more than 1 ring not supported yet "
+            print(f"\n{self.__class__.__name__}.getMolecule(): Species with more than 5 rings not supported yet "
                   f"- FULL STOP!")
             sys.exit(-1)
             return molrvecs
-        if len(self.bonds) < 1:
-            print(f"\n{self.__class__.__name__}.getMolecule(): Species without bonds not supported yet "
-                  f"- FULL STOP!")
-            sys.exit(-1)
-            return molrvecs
+
+        # TODO: VERIFY!
+        #if len(self.bonds) < 1:
+        #    print(f"\n{self.__class__.__name__}.getMolecule(): Species without bonds not supported yet "
+        #          f"- FULL STOP!")
+        #    sys.exit(-1)
+        #    return molrvecs
 
         mhL = [me[1]['hatoms'] for me in self.topology]
         mcL = [me[1]['cbonds'] for me in self.topology]
         mgL = [me[1]['geometry'] for me in self.topology]
-
-        #if len(self.runits) > 0:
-        #    sys.exit(0)
 
         matoms = sum(mhL) + sum(mcL)-1
         print(f"\n{self.__class__.__name__}.getMolecule(): Number of atoms to generate is matoms = {matoms} ...")
@@ -3262,43 +3333,34 @@ class Smiles(object):
         #self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
         self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
                           sdkinks, withHatoms=putHatoms, verbose=False)
-                          #['C','O','P'], withHatoms=putHatoms, verbose=False)
-                          #withKinks=True, withHatoms=putHatoms, verbose=verbose)
-                          #withKinks=False, withHatoms=False, verbose=verbose)
 
         print(f"\n{self.__class__.__name__}.getMolecule(): Obtained molecule '{self._mol}' coords ... ")
-        #,              *self.molrvecs, sep='\n')
 
-        print(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
-        print(f"{len(self.molecule.items)}")
-        resid = self.molecule.indx+1
-        resnm = self.molecule.name
-        gbox = Vec3(10.0,10.0,10.0)
+        # Align molecule with the OZ axis
+        ovec = self.molecule[-1].getRvec().arr3()
+        bvec = self.molecule[0].getRvec().arr3() - ovec
+        zvec = np.array([0.0, 0.0, 1.0])
+        rotM = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
         for ia in range(len(self.molecule.items)):
-            aname = self.molecule.items[ia].name
-            rvec  = self.molecule.items[ia].rvec*0.1 + gbox*0.5
-            line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], aname, ia+1) + \
-                   ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
-            print(line)
-        print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
+            vec1 = self.molecule[ia].getRvec().arr3() - ovec
+            vec2 = dot(rotM, vec1)
+            self.molecule[ia].setRvec(list(vec2))
 
-        #
+        # Output the coordinates to stdout
+        # print(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
         # print(f"{len(self.molecule.items)}")
-        # print(f"# {self.molecule.name} XYZ coords from SMILES: {self._spc}")
-        # for i in range(len(self.molecule)):
-        #     print(f"  {self.molecule.items[i].type}   "
-        #           f"{self.molecule.items[i].rvec[0]}   "
-        #           f"{self.molecule.items[i].rvec[1]}   "
-        #           f"{self.molecule.items[i].rvec[2]}")
+        # resid = self.molecule.indx+1
+        # resnm = self.molecule.name
+        # gbox = Vec3(10.0,10.0,10.0)
+        # for ia in range(len(self.molecule.items)):
+        #     aname = self.molecule.items[ia].name
+        #     rvec  = self.molecule.items[ia].rvec*0.1 + gbox*0.5
+        #     line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm[:5], aname, ia+1) + \
+        #            ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+        #     print(line)
+        # print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
 
         return self.molecule
     # end of getMolecule()
-
-    def getMaxUnits(boxes = [], unitsPerBox = [], truckSize: int = 0):
-
-      if len(boxes) != len(unitsPerBox):
-        print(f"getMaxUnits(...): the size of boxes[] =/= the size of unitsPerBox[]!")
-        sys.exit(-2)
-
 
 # end of class Smiles

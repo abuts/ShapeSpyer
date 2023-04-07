@@ -1,9 +1,44 @@
 #!/bin/bash
 
-if [[ "$1" == "-h" || "$1" == "--help" ]]; then
-  echo "Parallel cluster analysis unitility (skip optional arguments for serial use):"
-  echo "Usage: [-rcut <r_cut>] [-par/-prl <n_threads>] <task_name>"
-  exit 0
+#if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+#  echo "Parallel cluster analysis unitility (skip optional arguments for serial use):"
+#  echo "Usage: [-rcut <r_cut>] [-par/-prl <n_threads>] <task_name>"
+#  exit 0
+#fi
+
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+- Parallel cluster analysis for solute species based on .gro and .xtc files
+- The analysis is carried out piece-wise on the trajectory split into portions
+
+=============
+ Main usage:
+=============
+
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} [-rcut <r_cut>] [-par/-prl <n_threads>] <task_name>
+
+Prerequisites: <task_name>_noSOL.mdp and <task_name>_noSOL.top for the system without water
+
+Examples:
+---------
+1. Running in parallel on 16 threads:
+ ${0##*/} -rcut 0.3 -par 16 SDS80-NAT80-wTIP3-eq6 SDS
+
+2. Running in serial mode:
+ ${0##*/} -rcut 0.3 SDS80-NAT80-wTIP3-eq6 SDS
+
+EOF
+   exit 0
 fi
 
 RCUT="0.5"

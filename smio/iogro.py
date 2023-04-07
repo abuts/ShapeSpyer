@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.3 (Alpha)"
+__version__ = "0.1.4 (Beta)"
 
 #import os
 #import sys
@@ -282,9 +282,10 @@ class groFile(ioFile):
 
         natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
         if matms != natms:
-            print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
-                  f" - FULL STOP!!!")
-            sys.exit(4)
+            print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
+            #print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            #      f" - FULL STOP!!!")
+            #sys.exit(4)
 
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "

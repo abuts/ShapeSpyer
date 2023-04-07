@@ -77,26 +77,37 @@ Usage
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  ``-c <CAVR>``     | ``--cavr=<CAVR>``     | radius of internal cavity in the centre of the generated structure {1.0\* nm}                                 |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  ``-t <TURNS>``    | ``--turns=<TURNS>``   | number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1\* =>`` a single ring}               |
+|  ``-t <TURNS>``    | ``--turns=<TURNS>``   | number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1\* => a single ring}                 |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--alpha=<ALPHA>``   | initial azimuth angle (in XY plane) for each added molecule (0,...,360) {0.0\* degrees}                       |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--theta=<THETA>``   | initial altitude angle (w.r.t. OZ axis) for each added molecule (0,...,180) {0.0\* degrees}                   |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  n\/a              | ``--sbuff=<SBUFF>``   | minimum buffer size around the generated structure {0.5\* nm}                                                 |
+|  n\/a              | ``--sbuff=<SBUFF>``   | solvation buffer size around the generated structure {2.0* nm}                                                |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  n\/a              | ``--mint=<MINT>``     | 'internal' atom indices (for each picked-up molecule), placed closest to the centre {1\*}; example: '5,16'    |
+|  n\/a              | ``--dmin=<DMIN>``     | minimum distance between 'bone' atoms in the generated structure {0.5 * nm}                                   |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  n\/a              | ``--mext=<MEXT>``     | 'external' atom indices (for each picked-up molecule), placed farther from the centre {2\*}; example: '42,44' |
+|  n\/a              | ``--mint=<MINT>``     | 'internal' atom indices (for each picked-up molecule), placed closest to the centre {1\*}; example: '41,40'   |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--mext=<MEXT>``     | 'external' atom indices (for each picked-up molecule), placed farther from the centre {2\*}; example: '0,16'  |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--nl=<NL>``         | 3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1\*}                    |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--nl=<NX>``         | lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}                     |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--nl=<NY>``         | lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}                     |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--nl=<NZ>``         | lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}                     |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--rev``             | reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules                            |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--pin``             | create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)                              |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--fxz``             | use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis                         |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 
 Help
 ----
-
-..
-    \$ shape.py -g -h
 
 In order to see the help page, type the following command and press 'Enter'.
 
@@ -147,15 +158,16 @@ In order to see the help page, type the following command and press 'Enter'.
     -t <TURNS>  | --turns=<TURNS>   : number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1* => a single ring}
         n/a     | --alpha=<ALPHA>   : initial azimuth angle (in XY plane) for each added molecule (0,...,360) {0.0* degrees}
         n/a     | --theta=<THETA>   : initial altitude angle (w.r.t. OZ axis) for each added molecule (0,...,180) {0.0* degrees}
-        n/a     | --sbuff=<SBUFF>   : minimum buffer size around the generated structure {0.5* nm}
-        n/a     | --mint=<MINT>     : 'internal' atom indices (for each picked-up molecule), placed closest to the centre {1*}; example: '5,16'
-        n/a     | --mext=<MEXT>     : 'external' atom indices (for each picked-up molecule), placed farther from the centre {2*}; example: '42,44'
+        n/a     | --sbuff=<SBUFF>   : solvation buffer size around the generated structure {2.0* nm}
+        n/a     | --dmin=<DMIN>     : minimum distance between 'bone' atoms in the generated structure {0.5 * nm}
+        n/a     | --mint=<MINT>     : 'internal' atom indices (for each picked-up molecule), placed closest to the centre {1*}; example: '41,40'
+        n/a     | --mext=<MEXT>     : 'external' atom indices (for each picked-up molecule), placed farther from the centre {2*}; example: '0,16'
         n/a     | --nl=<NL>         : 3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}
         n/a     | --nx=<NX>         : lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
         n/a     | --ny=<NY>         : lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
         n/a     | --nz=<NZ>         : lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}
         n/a     | --rev             : reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
-        n/a     | --pin             : create a 'pinned-through' ball or vesicle, i.e. with holes on its sides
+        n/a     | --pin             : create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
         n/a     | --fxz             : use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
     ============
 

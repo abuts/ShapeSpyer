@@ -1,0 +1,118 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+shape.py::main(): Got dir_inp = 'inp' =?= dir_out = 'out'
+shape.py::main(): Verbose mode is OFF
+shape.py::main(): Parsing the arguments, options and parameters - DONE
+
+shape.py::main(): Input file extension: '.gro'
+
+shape.py::main(): Requested molecule names and ids: ['CTA'] -> CTA & [-1] -> -1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'CTA', type: 'output', nitems: 0 } to the output list of species
+shape.py::main(): Doing: input 'CTA10-single.gro' => output 'config_ring_CTA-10-fxz.gro'
+
+groFile.readInMols(): Ready for reading GRO file 'inp/CTA10-single.gro' ...
+groFile.readInMols(): Reading GRO file 'inp/CTA10-single.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'C(10)TAB single molecule'
+
+groFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+groFile.readInMols(): Atom => { index: 1, name: 'N1', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.013 3.96 1.148 ] }
+groFile.readInMols(): Atom => { index: 2, name: 'C1', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.14 3.922 1.209 ] }
+groFile.readInMols(): Atom => { index: 3, name: 'H11', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.176 4.0 1.277 ] }
+groFile.readInMols(): Atom => { index: 4, name: 'H12', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.221 3.9 1.142 ] }
+groFile.readInMols(): Atom => { index: 5, name: 'H13', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.126 3.835 1.272 ] }
+groFile.readInMols(): Atom => { index: 6, name: 'C2', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.051 4.091 1.089 ] }
+groFile.readInMols(): Atom => { index: 7, name: 'H21', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.146 4.082 1.037 ] }
+groFile.readInMols(): Atom => { index: 8, name: 'H22', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.067 4.164 1.169 ] }
+groFile.readInMols(): Atom => { index: 9, name: 'H23', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.977 4.129 1.021 ] }
+groFile.readInMols(): Atom => { index: 10, name: 'C3', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.995 3.847 1.052 ] }
+groFile.readInMols(): Atom => { index: 11, name: 'H31', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.977 3.756 1.109 ] }
+groFile.readInMols(): Atom => { index: 12, name: 'H32', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 4.087 3.829 0.996 ] }
+groFile.readInMols(): Atom => { index: 13, name: 'H33', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.914 3.862 0.984 ] }
+groFile.readInMols(): Atom => { index: 14, name: 'C4', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.881 3.973 1.231 ] }
+groFile.readInMols(): Atom => { index: 15, name: 'H41', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.825 3.881 1.221 ] }
+groFile.readInMols(): Atom => { index: 16, name: 'H42', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.819 4.05 1.187 ] }
+groFile.readInMols(): Atom => { index: 17, name: 'C5', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.888 3.999 1.383 ] }
+groFile.readInMols(): Atom => { index: 18, name: 'H51', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.951 4.087 1.404 ] }
+groFile.readInMols(): Atom => { index: 19, name: 'H52', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.928 3.898 1.409 ] }
+groFile.readInMols(): Atom => { index: 20, name: 'C6', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.764 3.999 1.475 ] }
+groFile.readInMols(): Atom => { index: 21, name: 'H61', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.729 3.894 1.49 ] }
+groFile.readInMols(): Atom => { index: 22, name: 'H62', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.684 4.058 1.428 ] }
+groFile.readInMols(): Atom => { index: 23, name: 'C7', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.793 4.057 1.618 ] }
+groFile.readInMols(): Atom => { index: 24, name: 'H71', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.705 4.119 1.647 ] }
+groFile.readInMols(): Atom => { index: 25, name: 'H72', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.879 4.126 1.614 ] }
+groFile.readInMols(): Atom => { index: 26, name: 'C8', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.814 3.953 1.728 ] }
+groFile.readInMols(): Atom => { index: 27, name: 'H81', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.891 3.878 1.699 ] }
+groFile.readInMols(): Atom => { index: 28, name: 'H82', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.72 3.897 1.744 ] }
+groFile.readInMols(): Atom => { index: 29, name: 'C9', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.852 4.022 1.861 ] }
+groFile.readInMols(): Atom => { index: 30, name: 'H91', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.772 4.096 1.88 ] }
+groFile.readInMols(): Atom => { index: 31, name: 'H92', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.949 4.078 1.85 ] }
+groFile.readInMols(): Atom => { index: 32, name: 'C10', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.861 3.925 1.98 ] }
+groFile.readInMols(): Atom => { index: 33, name: 'H101', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.969 3.896 1.99 ] }
+groFile.readInMols(): Atom => { index: 34, name: 'H102', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.807 3.831 1.953 ] }
+groFile.readInMols(): Atom => { index: 35, name: 'C11', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.798 3.985 2.111 ] }
+groFile.readInMols(): Atom => { index: 36, name: 'H111', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.711 3.923 2.138 ] }
+groFile.readInMols(): Atom => { index: 37, name: 'H112', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.762 4.088 2.09 ] }
+groFile.readInMols(): Atom => { index: 38, name: 'C12', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.899 3.995 2.224 ] }
+groFile.readInMols(): Atom => { index: 39, name: 'H121', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.968 4.072 2.194 ] }
+groFile.readInMols(): Atom => { index: 40, name: 'H122', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.941 3.902 2.191 ] }
+groFile.readInMols(): Atom => { index: 41, name: 'C19', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.888 3.999 2.386 ] }
+groFile.readInMols(): Atom => { index: 42, name: 'H191', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.789 4.049 2.376 ] }
+groFile.readInMols(): Atom => { index: 43, name: 'H192', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.97 4.056 2.341 ] }
+groFile.readInMols(): Atom => { index: 44, name: 'H193', type: 'CTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 3.912 3.978 2.491 ] }
+groFile.readInMols(): In total 1 'CTA' of 44 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 1, Matms = [44], MolNames = ['CTA']
+groFile.readInMols(): File 'inp/CTA10-single.gro' successfully read: lines = 46 & natms = 44
+
+shape.py::main(): Read-in molecule 'bone' indices: [40] ... [0] ->  [40] ... [0] & (1 / 0)
+
+shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'CTA', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['CTA'], N_mols = [1], N_atms = [44], M_atms = 44
+
+shape.py::main(): Read-in GRO box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+shape.py::main(): Read-in INI box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+
+shape.py::main(): Using Dmin = '0.5' for min C-atom separation
+shape.py::main(): Using Rmin = '0.7957747154594768' for internal radius
+shape.py::main(): Using Rbuf = '2.0' for solvation buffer 
+
+
+shape.py::main(): Total number of molecules = 10
+
+shape.py::main(): Molecule distribution = [10]
+
+shape.py::main(): molset [0] Rcom = Vec3 => [ -4.844609562000683e-17 -1.6148698540002276e-17 -0.05396707699590138 ]
+shape.py::main(): overall Rcom = Vec3 => [ -4.844609562000683e-17 -1.6148698540002276e-17 -0.05396707699590138 ]
+shape.py::main(): updated gbox [8.24, 8.24, 8.24] -> [6.40674277 6.27508373 2.45866218]
+
+shape.py::main(): overall Rcom = Vec3 => [ 3.2033713825310866 3.137541864355706 1.229331091833673 ] (new style - final)
+
+groFile.writeOutMols(): Ready for writing GRO file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Writing GRO file 'out/config_ring_CTA-10-fxz.gro' from line # 0 ...
+groFile.writeOutMols(): Writing molecule '1CTA' into GRO file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '2CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '3CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '4CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '5CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '6CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '7CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '8CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '9CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '10CTA' to file 'out/config_ring_CTA-10-fxz.gro' ...
+groFile.writeOutMols(): File 'out/config_ring_CTA-10-fxz.gro' successfully written: lines = 443 : n_mols = 10 & n_atms = 440 / 440
+

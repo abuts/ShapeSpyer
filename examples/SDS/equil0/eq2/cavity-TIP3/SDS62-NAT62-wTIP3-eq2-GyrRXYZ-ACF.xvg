@@ -1,0 +1,23 @@
+# This file was created Wed Apr  5 00:16:13 2023
+# Created by:
+#                      :-) GROMACS - gmx gyrate, 2021.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /xtra0/andrey/backup/Work/SDS-NEW/gromacs-SDS-micelle-62mols-2np-g1-r2.0/eq2
+# Command line:
+#   gmx gyrate -f SDS62-NAT62-wTIP3-eq2-CC-PBC.gro -s SDS62-NAT62-wTIP3-eq2.tpr -n SDS62-NAT62-wTIP3-eq2.ndx -o SDS62-NAT62-wTIP3-eq2-GyrRXYZ.xvg -acf SDS62-NAT62-wTIP3-eq2-GyrRXYZ-ACF.xvg
+# gmx gyrate is part of G R O M A C S:
+#
+# GRowing Old MAkes el Chrono Sweat
+#
+@    title "Moment of inertia vector ACF"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "C(t)"
+@TYPE xy
+     0.000     1.00000
+&
+     0.000     1.00000
+&
+     0.000     1.00000
+&

@@ -1,0 +1,60 @@
+# Number of water molecules at stage eq0
+20
+63
+84
+99
+171
+314
+560
+1359
+2741
+# Number of water molecules at stage eq1
+12
+33
+46
+60
+73
+122
+271
+1230
+2742
+# Number of water molecules at stage eq2
+0
+0
+0
+1
+18
+96
+332
+1364
+2960
+# Number of water molecules at stage eq3
+0
+0
+0
+3
+17
+107
+353
+1370
+2961
+# Number of water molecules at stage eq4
+0
+0
+0
+0
+10
+98
+352
+1355
+2950
+# Number of water molecules at stage eq5
+0
+0
+0
+7
+41
+170
+424
+1395
+2957

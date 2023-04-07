@@ -2,6 +2,32 @@
 
 # radius of gyration (Rg) analysis using Gromacs tools
 
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+- Radius of gyration and its components for solute species based on .gro or .xtc files
+
+=============
+ Main usage:
+=============
+
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} <task_name> [<species_index> <config_extension>]
+
+Example: ${0##*/} SDS62-NAT62-wTIP3-eq1 2 gro
+
+EOF
+   exit 0
+fi
+
 CLUST="2"
 EXT="xtc"
 
@@ -9,7 +35,7 @@ EXT="xtc"
 if [ $# -lt 1 ]; then
 
   echo
-  echo "Provide the simulation task name at least (plus cluster molecule # in the index [2] & file extension)"
+  echo "Try '${0##*/} --help'"
   echo "No options were given - FULL STOP!!!"
   echo
   exit 1

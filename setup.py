@@ -8,7 +8,7 @@ with open(path.join(this_directory, 'README'), encoding='utf-8') as f:
     long_description = f.read()
 
 setup(name = 'Shapespyer',
-      version = '0.1.2.dev',
+      version = '0.1.4.dev',
       author = 'Andrey V. Brukhno',
       author_email = "andrey.brukhno_at_stfc.ac.uk",
       description = 'Python toolkit for generation and equilibration of complex soft matter systems',
@@ -19,7 +19,7 @@ setup(name = 'Shapespyer',
       keywords = "soft matter simulation molecular biomolecular structure self-assembly cluster analysis gyration",
       install_requires = ['numpy', 'matplotlib', 'pyyaml'],
       classifiers=[
-        "Development Status :: 3 - Alpha"
+        "Development Status :: 4 - Beta"
         "Intended Audience :: Science/Research"
         "License :: OSI Approved :: BSD License",
         "Programming Language :: Python :: 3.8+",

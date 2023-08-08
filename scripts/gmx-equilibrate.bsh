@@ -15,42 +15,61 @@ cat <<EOF
 
 - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
-=============
- Main usage: 
-=============
+============
+ Main usage 
+============
 
 > ${0##*/} -h
 > ${0##*/} --help
 > ${0##*/} [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
 
------------------------
- optional switch -nohup
------------------------
+-----------------
+ optional switch
+-----------------
+ -nohup  - execute in the background, i.e. release the command-line upon launching
 
- this is one way of launching terminal non-binding command 'nohup ${0##*/} <args> &'
-
------------------------
- mandatory parameters:
------------------------
- task_name  - the base file name (the prefix before file extensions)
+----------------------
+ mandatory parameters
+----------------------
+ task_name  - the base file name excluding file extension(s)
  stage#1/#2 - the stage index or two indeces (initial and final; at least one required)
 
-----------------------
- optional parameters: in cases where exactly 3 mandatory arguments are also given
-----------------------
-
+---------------------
+ optional parameters (after exactly 3 mandatory arguments)
+---------------------
  np_tot     - the total number of threads (combining OpenMPI and OpenMP if possible) [48]
- stage_name - generic stage suffix to add to task_name ['eq']
+ stage_name - generic stage suffix to add to the task_name ['eq']
+
+===============
+ prerequisites 
+===============
+ The following files must be found in the current directory:
+
+ <task_name>.top
+ <task_name>.gro [<task_name>-prest.gro as reference for position restraints]
+ <task_name>-<stage#1>.gro or <task_name>-<stage#1>-ini.gro
+ <task_name>-<stage#1>.mdp [... <task_name>-<stage#2>.mdp]
 
 EOF
    exit 0
 fi
 
 # Re-spawn as a background process, if we haven't already.
-if [[ "$1" == "-nohup" ]]; then
+if [ "$1" == "-nohup" ]; then
     nohup "$0" "${@:2}" &
     exit $?
 fi
+
+echo
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo "//                                                                            //"
+echo "//   Workflow for Gromacs MD simulations for complex multicomponent systems   //"
+echo "//   Running Gromacs with input based on initial .gro, .top and .mdp files    //"
+echo "//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //"
+echo "//                                                                            //"
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo
+echo
 
 # Task name => file name(s) w.o. extensions
 TNAME="$1"
@@ -73,6 +92,7 @@ NPTOT=8
 # Number of equilibration runs (after the energy minimisation if option 'min' is given)
 let "iter    = 0"
 let "itermax = 0"
+let "status  = 0"
 
 if [ $# -gt 2 ]; then
   iter=$2
@@ -153,22 +173,34 @@ while [ ${iter} -le ${itermax} ]; do
     fi # if ! [ -f ${SNAME}.gro ] ... DONE
 
     if ! [ -f ${SNAME}.tpr ]; then
-        #if grep -Fq "$define ..." ${SNAME}.mdp ; then # to search for exact match of the string "define ..."
-        #if grep -q "^define" ${SNAME}.mdp ; then # to search for inclusion of the string "define" in the beginning of any line
-        if grep -c "^define" ${SNAME}.mdp ; then # to count inclusions of the string "define" in the beginning of any line
+        #if grep -c "^define" ${SNAME}.mdp ; then # to count inclusions of the string "define" in the beginning of any line
+        if [ grep "^define" ${SNAME}.mdp | grep -c "DPOSRES" ] ; then # to count inclusions of the string "define" in the beginning of any line
+            #echo
+            echo "Found a macro for restraints ..."
+            if ! [ -f ${SNAME}-prest.gro ] ; then
+                echo
+                echo "The input file '${SNAME}-prest.gro' not found @ stage $iter - will try to substitute ..."
+                if [ -f ${TNAME}-prest.gro ] ; then
+                    echo "The input file '${TNAME}-prest.gro' found so doing:"
+                    echo "cp ${TNAME}-prest.gro  ${SNAME}-prest.gro"
+                    cp ${TNAME}-prest.gro  ${SNAME}-prest.gro
+                else
+                    echo "The input file '${TNAME}-prest.gro' not found so doing:"
+                    echo "cp ${SNAME}.gro  ${SNAME}-prest.gro"
+                    cp ${SNAME}.gro  ${SNAME}-prest.gro
+                fi
+                echo
+            fi
             echo "Found a macro for restraints so doing:"
-            echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
+            echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-prest.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
             echo
-            gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
+            gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-prest.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
         else
             echo "No macro for restraints found so doing:"
             echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
             echo    
             gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
         fi
-
-        #gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
-        #gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-restraints.gro -p ${TNAME}.top > ${SNAME}-grompp.log -maxwarn 4
     fi
 
     if [ -f ${SNAME}.tpr ]; then
@@ -178,6 +210,7 @@ while [ ${iter} -le ${itermax} ]; do
             gmx mdrun -v -deffnm ${SNAME} -cpi ${SNAME}.cpt $NTOPT
 
             let "status = $?"
+# check for immediate failure - must be more precise!
 # restart from the next to the last checkpoint
 #            if [ $status -ne 0 ] && [ -f ${SNAME}_prev.cpt ]; then
 #                gmx mdrun -v -deffnm ${SNAME} -cpi ${SNAME}_prev.cpt $NTOPT
@@ -214,4 +247,6 @@ while [ ${iter} -le ${itermax} ]; do
     let iter++
 
 done
+
+exit $status
 

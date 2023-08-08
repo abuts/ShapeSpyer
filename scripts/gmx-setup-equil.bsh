@@ -21,7 +21,7 @@ cat <<EOF
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
-- The script generates Gromacs input based on an initial configuration file -
+- The script generates Gromacs inputs based on initial configuration file -
 
 =============
  Main usage: 
@@ -53,7 +53,7 @@ fi
 echo
 echo "////////////////////////////////////////////////////////////////////////////////"
 echo "//                                                                            //"
-echo "//   Workflow for creating Gromacs inputs for one-component solute system     //"
+echo "//   Workflow for creating Gromacs inputs for a one-component solute system   //"
 echo "//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //"
 echo "//                                                                            //"
 echo "////////////////////////////////////////////////////////////////////////////////"
@@ -101,7 +101,7 @@ NATMS="$(sed -n '2{p;q}' $CONFI | cut -d' ' -f1)"
 #NATMS="$(head -2 $CONFI | tail -1 | cut -d' ' -f1)" - slower ???
 
 #let "NFATM = $(grep -c ${MNAME} ${CONFI})"
-let "NFATM = $(cat ${CONFI} | grep "${MNAME}  " | wc -l)"
+let "NFATM = $(cat ${CONFI} | grep "${MNAME}" | wc -l)"
 
 if [ $NATMS -ne $NFATM ]; then
   #echo

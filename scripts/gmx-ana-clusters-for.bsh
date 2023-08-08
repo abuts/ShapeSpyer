@@ -13,20 +13,21 @@ cat <<EOF
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
-- Cluster analysis for solute species based on .gro and .xtc files
+- Parallel cluster analysis for solute species based on .gro and .xtc files
 - Helper script used by gmx-ana-clusters-prl.bsh (not supposed to be run separately)
 
 EOF
    exit 0
 fi
 
-TNAME="$1"
-TPART="$2"
-BTIME="$3"
-ETIME="$4"
+CMOL="$1"
+TNAME="$2"
+TPART="$3"
+BTIME="$4"
+ETIME="$5"
 
 RCUT="0.5"
-if [ $# -gt 4 ]; then
+if [ $# -gt 5 ]; then
   RCUT="$5"
 fi
 
@@ -69,7 +70,7 @@ else
       fi
 
       gmx trjconv -f ${TNAME}.xtc -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL-$TPART.xtc -b $BTIME -e $ETIME > ${TNAME}-CC_noSOL.trjconv_${TPART}.log 2>&1 <<+
-2 2 2
+${CMOL} ${CMOL} ${CMOL}
 +
 
       status=$?

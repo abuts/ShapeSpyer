@@ -16,30 +16,75 @@ cat <<EOF
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
-- Parallel cluster analysis for solute species based on .gro and .xtc files
+- Post-simulation cluster analysis for solute species based on .gro and .xtc files
 - The analysis is carried out piece-wise on the trajectory split into portions
 
-=============
- Main usage:
-=============
+============
+ Main usage
+============
 
 > ${0##*/} -h
 > ${0##*/} --help
-> ${0##*/} [-rcut <r_cut>] [-par/-prl <n_threads>] <task_name>
+> ${0##*/} [-nohup] [-rcut <r_cut>] [-par/-prl <n_threads>] <task_name> [<species>]
 
-Prerequisites: <task_name>_noSOL.mdp and <task_name>_noSOL.top for the system without water
+-----------------
+ optional switch
+-----------------
+ -nohup     - execute in the background, i.e. release the command-line upon launching
+ -rcut      - specify max distance (nm) between molecules to be included in a cluster
+ -par/-prl  - execute in parallel mode on <n_threads> CPU cores/threads
+              the analysis is done piece-wise over <n_threads> trajectory portions
+              NOTE: if the flag and number are omitted, it will execute in serial mode
 
+---------------------
+ mandatory parameter
+---------------------
+ task_name  - the base file name excluding file extension(s)
+
+--------------------
+ optional parameter
+--------------------
+ species    - name of the solute species (cluster) in the <task_name>.ndx file
+
+===============
+ Prerequisites 
+===============
+ The following files must be found in the current directory:
+
+ <task_name>.mdp / <task_name>_noSOL.mdp (system without solvent)
+ <task_name>.top / <task_name>_noSOL.top (system without solvent)
+ <task_name>.tpr
+ <task_name>.gro
+
+---------
 Examples:
 ---------
-1. Running in parallel on 16 threads:
+1. Running in parallel on 16 threads
  ${0##*/} -rcut 0.3 -par 16 SDS80-NAT80-wTIP3-eq6 SDS
 
-2. Running in serial mode:
- ${0##*/} -rcut 0.3 SDS80-NAT80-wTIP3-eq6 SDS
+2. Running in serial mode where the three first letters of <task_name> are taken as <species>
+ ${0##*/} -rcut 0.5 SDS80-NAT80-wTIP3-eq6
 
 EOF
    exit 0
 fi
+
+# Re-spawn as a background process, if we haven't already.
+if [ "$1" == "-nohup" ]; then
+    nohup "$0" "${@:2}" &
+    exit $?
+fi
+
+echo
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo "//                                                                            //"
+echo "//   Workflow for Gromacs MD simulations for complex multicomponent systems   //"
+echo "//   Post-simulation cluster analysis in serial or parallel mode              //"
+echo "//   by Dr Andrey Brukhno - 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI  //"
+echo "//                                                                            //"
+echo "////////////////////////////////////////////////////////////////////////////////"
+echo
+echo
 
 RCUT="0.5"
 
@@ -55,25 +100,24 @@ PMODE="sql"
 let "NPROC = 1"
 let "NFRMS = 0"
 
-# Re-spawn as a background process, if we haven't already.
 if [[ "$1" == "-prl" || "$1" == "-par" ]]; then
 
     PMODE="prl"
     shift
     let "NPROC = $1"
     shift
-#    let "NFRMS = $1"
-#    shift
 
     if [[ $NPROC -lt 1 || $NPROC -gt $(nproc) ]]; then
       echo
-      echo "Required # of threads = $NPROC is unsafe, so assuming the max available = $(nproc) ..."
+      echo "Required # of threads = $NPROC is smaller than the max available = $(nproc) - FULL STOP!"
       echo
-      let "NPROC = $(nproc)"
-    fi
+      exit 1
 
-    #nohup "$0" "${@:2}" &
-    #exit $?
+      #echo
+      #echo "Required # of threads = $NPROC is unsafe, so assuming the max available = $(nproc) ..."
+      #echo
+      #let "NPROC = $(nproc)"
+    fi
 
 elif [[ "$1" == "-sql" || "$1" == "-seq" || "$1" == "-ser" ]]; then
   shift
@@ -155,14 +199,14 @@ if ! [ -f "${TNAME}-CC_noSOL.gro" ]; then
   # presuming that the molecules for cluster analysis correspond to the second entry (species) in the original .ndx and .tpr files
 
   gmx trjconv -f ${TNAME}.gro -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL.gro <<+
-2 2 2
+${CMOL} ${CMOL} ${CMOL}
 +
 
   status=$?
   if [ $status -ne 0 ]; then
 
     echo
-    echo "Error upon doing 'gmx trjconv -f ${TNAME}.gro -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL.gro [2 2 2]'"
+    echo "Error upon doing 'gmx trjconv -f ${TNAME}.gro -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL.gro [${CMOL} ${CMOL} ${CMOL}]'"
     echo
     exit $status
   fi
@@ -195,13 +239,13 @@ if [[ $NPROC -lt 2 ]]; then
     # presuming that the molecules for cluster analysis correspond to the second entry (species) in the original .ndx and .tpr files
 
     gmx trjconv -f ${TNAME}.xtc -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL.xtc > ${TNAME}-CC_noSOL.trjconv.log 2>&1 <<+
-2 2 2
+${CMOL} ${CMOL} ${CMOL}
 +
 
     status=$?
     if [ $status -ne 0 ]; then
       echo
-      echo "Error upon doing 'gmx trjconv -f ${TNAME}.xtc -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL.xtc [2 2 2]'"
+      echo "Error upon doing 'gmx trjconv -f ${TNAME}.xtc -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL.xtc [${CMOL} ${CMOL} ${CMOL}]'"
       echo
       exit $status
     fi
@@ -211,9 +255,9 @@ if [[ $NPROC -lt 2 ]]; then
   echo
   echo "Launching 'nohup gmx clustsize -s ${TNAME}_noSOL.tpr -f ${TNAME}-CC_noSOL.xtc  -mol -nc ${TNAME}.nclust.xvg -mc ${TNAME}.maxclust.xvg -hc ${TNAME}.histo-clust.xvg -cut $RCUT'"
 
-  ## run cluster size analysis on the re-centered trajectory where only relevant molecules are present
+  # run cluster size analysis on the re-centered trajectory where only relevant molecules are present
 
-  nohup gmx clustsize -s ${TNAME}_noSOL.tpr -f ${TNAME}-CC_noSOL.xtc -mol -nc ${TNAME}.nclust.xvg -mc ${TNAME}.maxclust.xvg -hc ${TNAME}.histo-clust.xvg -ac ${TNAME}.avclust.xvg -temp ${TNAME}.tempclust.xvg -mcn ${TNAME}.maxclust.ndx -o ${TNAME}.csize.xpm -ow ${TNAME}.csizew.xpm -cut ${RCUT} -b $BTIME -e $ETIME > ${TNAME}-CC_noSOL.clustsize.log 2>&1
+  nohup gmx clustsize -s ${TNAME}_noSOL.tpr -f ${TNAME}-CC_noSOL.xtc -mol -nc ${TNAME}.nclust.xvg -mc ${TNAME}.maxclust.xvg -hc ${TNAME}.histo-clust.xvg -ac ${TNAME}.avclust.xvg -temp ${TNAME}.tempclust.xvg -mcn ${TNAME}.maxclust.ndx -o ${TNAME}.csize.xpm -ow ${TNAME}.csizew.xpm -cut ${RCUT} > ${TNAME}-CC_noSOL.clustsize.log 2>&1
 
 #  nohup gmx clustsize -s ${TNAME}_noSOL.tpr -f ${TNAME}-CC_noSOL.xtc  -mol -nc ${TNAME}.nclust.xvg -mc ${TNAME}.maxclust.xvg -hc ${TNAME}.histo-clust.xvg -cut $RCUT > ${TNAME}-CC_noSOL.clustsize.log 2>&1 &
 
@@ -273,7 +317,7 @@ else
     echo
     echo "Launching 'nohup gmx-ana-clusters-for.bsh $TNAME $i $BTIME $ETIME $RCUT'"
 
-    nohup gmx-ana-clusters-for.bsh $TNAME $i $BTIME $ETIME $RCUT > nohup_cana_$i.out &
+    nohup gmx-ana-clusters-for.bsh $CMOL $TNAME $i $BTIME $ETIME $RCUT > nohup_cana_$i.out &
 
     BTIME="$(echo $BTIME + $STIME | bc)"
     ETIME="$(echo $ETIME + $STIME | bc)"
@@ -283,7 +327,6 @@ else
 fi
 
 #rm maxclust.ndx temp.xvg avclust.xvg csize.xpm csizew.xpm histo-clust.xvg
-#del#
 
 echo
 echo "gmx-clusters.bsh - DONE (perhaps, need to wait until background tasks finish!)"

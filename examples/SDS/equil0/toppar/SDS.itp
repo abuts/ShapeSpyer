@@ -396,8 +396,8 @@ SDS	     3
 
 #ifdef POSRES
 [ position_restraints ]
+;atom p.form geom. radius f.constant (defined in .mdp)
     1     2    1   2.0   POSRES_FC_LIP
-;    1     1    POSRES_FC_LIP    POSRES_FC_LIP    POSRES_FC_LIP
 #endif
 
 #ifdef DIHRES

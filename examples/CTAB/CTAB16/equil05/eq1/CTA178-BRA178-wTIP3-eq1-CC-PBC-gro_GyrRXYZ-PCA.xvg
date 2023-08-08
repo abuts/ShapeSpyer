@@ -1,0 +1,29 @@
+# This file was created Fri May  5 11:18:22 2023
+# Created by:
+#                       :-) GROMACS - gmx gyrate, 2023 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /home/andrey/PycharmProjects/shapespyer/examples/CTAB/CTAB16/equil05/eq1
+# Command line:
+#   gmx gyrate -p -f CTA178-BRA178-wTIP3-eq1-CC-PBC.gro -s CTA178-BRA178-wTIP3-eq1.tpr -n CTA178-BRA178-wTIP3-eq1.ndx -o CTA178-BRA178-wTIP3-eq1-CC-PBC-gro_GyrRXYZ-PCA.xvg
+# gmx gyrate is part of G R O M A C S:
+#
+# Gravel Rubs Often Many Awfully Cauterized Sores
+#
+@    title "Radius of gyration (total and around axes)"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "Rg (nm)"
+@TYPE xy
+@ subtitle "Axes are principal component axes"
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Rg"
+@ s1 legend "Rg\sX\N"
+@ s2 legend "Rg\sY\N"
+@ s3 legend "Rg\sZ\N"
+         0     2.81529     1.63532     2.56446     2.56924

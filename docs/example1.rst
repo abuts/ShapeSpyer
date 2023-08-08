@@ -317,11 +317,12 @@ The specs for 'position restraints' are given at the end of the force-field file
 
   #ifdef POSRES
   [ position_restraints ]
+  ;atom p.form geom. radius f.constant (defined in .mdp)
       1     2    1   2.0   POSRES_FC_LIP
   #endif
 
-In this case the position restraining potential is applied atom-wise (1) to all atoms on SDS molecules and has 
-a spherically symmetric 'flat-bottom' form (2) where a harmonic restraining force only acts on an atom if it is 
+In this case the position restraining potential is applied atom-wise to 'S' atoms on SDS molecules and has 
+a spherically symmetric 'flat-bottom' form where a harmonic restraining force only acts on an atom if it is 
 found too far away from its *reference position*, i.e. outside of a sphere of the user-defined radius (2.0 nm). 
 The reference positions for all affected atoms are specified in a separate file: ``equil0/SDS62-NAT62-wTIP3-prest.gro``,
 in our case all being placed in the center of the simulation box, i.e. coinciding with the center of the micelle. 
@@ -449,7 +450,7 @@ under the name corresponding to the 0-th (energy minimization) step:
 
   $ cp SDS62-NAT62-wTIP3.gro SDS62-NAT62-wTIP3-eq0-ini.gro
 
-Now we have all the files necessary for the 5 stages of a short equilibration round (under one nanosecond)! 
+Now we have all the files necessary for the 5 stages of a short equilibration round (under one nanosecond). 
 It is advisable, however, to backup the initial setup files to be able to restore them if necessary:
 
 .. code-block:: text

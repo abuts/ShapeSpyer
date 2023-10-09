@@ -14,7 +14,7 @@ if [ $# -lt 1 ]; then
 
   echo
   echo "Provide the simulation task name at least (plus cluster # of trajectory pieces & file extension)"
-  echo "No options were given - FULL STOP!!!"
+  echo "No options were given - FULL STOP!"
   echo
   exit 1
 

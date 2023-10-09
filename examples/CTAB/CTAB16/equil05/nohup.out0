@@ -1,0 +1,468 @@
+                     :-) GROMACS - gmx make_ndx, 2021.2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx make_ndx, version 2021.2
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /home/avb7119/PycharmProjects/shapespyer-repo-07Apr2023/examples/CTAB16/equil05-posres1
+Command line:
+  gmx make_ndx -f CTA178-BRA178-wTIP3.gro -o CTA178-BRA178-wTIP3.ndx
+
+
+Reading structure file
+
+GROMACS reminds you: "... yet the [economic] profession continued to churn out purely theoretical results without even knowing what facts needed to be explained." (Thomas Piketty)
+
+Going to read 0 old index file(s)
+Analysing residue names:
+There are: 23055      Other residues
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+  0 System              : 79311 atoms
+  1 Other               : 79311 atoms
+  2 CTA                 : 11036 atoms
+  3 BRA                 :   178 atoms
+  4 TIP3                : 68097 atoms
+
+ nr : group      '!': not  'name' nr name   'splitch' nr    Enter: list groups
+ 'a': atom       '&': and  'del' nr         'splitres' nr   'l': list residues
+ 't': atom type  '|': or   'keep' nr        'splitat' nr    'h': help
+ 'r': residue              'res' nr         'chain' char
+ "name": group             'case': case sensitive           'q': save and quit
+ 'ri': residue index
+
+> 
+'CTA178-BRA178-wTIP3.top' -> 'CTA178-BRA178-wTIP3-eq0.top'
+
+The input file 'CTA178-BRA178-wTIP3-eq0-ini.gro' not found @ stage 0 - using the initial configuration 'CTA178-BRA178-wTIP3.gro' ...
+
+'CTA178-BRA178-wTIP3.gro' -> 'CTA178-BRA178-wTIP3-eq0-ini.gro'
+'CTA178-BRA178-wTIP3-eq0-ini.gro' -> 'CTA178-BRA178-wTIP3-eq0.gro'
+0
+No macro for restraints found so doing:
+gmx grompp -f CTA178-BRA178-wTIP3-eq0.mdp -o CTA178-BRA178-wTIP3-eq0.tpr -c CTA178-BRA178-wTIP3-eq0.gro -p CTA178-BRA178-wTIP3-eq0.top > CTA178-BRA178-wTIP3-eq0-grompp.log -maxwarn 4
+
+                      :-) GROMACS - gmx grompp, 2021.2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx grompp, version 2021.2
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /home/avb7119/PycharmProjects/shapespyer-repo-07Apr2023/examples/CTAB16/equil05-posres1
+Command line:
+  gmx grompp -f CTA178-BRA178-wTIP3-eq0.mdp -o CTA178-BRA178-wTIP3-eq0.tpr -c CTA178-BRA178-wTIP3-eq0.gro -p CTA178-BRA178-wTIP3-eq0.top -maxwarn 4
+
+Generating 1-4 interactions: fudge = 1
+atom name 2 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (C1 - C2)
+
+atom name 3 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H11 - H21)
+
+atom name 4 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H12 - H22)
+
+atom name 5 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H13 - H23)
+
+atom name 6 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (C2 - C3)
+
+atom name 7 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H21 - H31)
+
+atom name 8 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H22 - H32)
+
+atom name 9 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H23 - H33)
+
+atom name 10 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (C3 - C4)
+
+atom name 11 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H31 - H41)
+
+atom name 12 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H32 - H42)
+
+atom name 13 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H33 - H43)
+
+atom name 14 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (C4 - C5)
+
+atom name 15 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H41 - H51)
+
+atom name 16 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H42 - H52)
+
+atom name 17 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (C5 - C6)
+
+atom name 18 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H51 - H61)
+
+atom name 19 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H52 - H62)
+
+atom name 20 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (C6 - C7)
+
+atom name 21 in CTA178-BRA178-wTIP3-eq0.top and CTA178-BRA178-wTIP3-eq0.gro does not match (H61 - H71)
+
+(more than 20 non-matching atom names)
+
+WARNING 1 [file CTA178-BRA178-wTIP3-eq0.top, line 23]:
+  11036 non-matching atom names
+  atom names from CTA178-BRA178-wTIP3-eq0.top will be used
+  atom names from CTA178-BRA178-wTIP3-eq0.gro will be ignored
+
+
+Number of degrees of freedom in T-Coupling group rest is 162357.00
+
+There was 1 warning
+
+GROMACS reminds you: "... yet the [economic] profession continued to churn out purely theoretical results without even knowing what facts needed to be explained." (Thomas Piketty)
+
+                      :-) GROMACS - gmx mdrun, 2021.2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx mdrun, version 2021.2
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /home/avb7119/PycharmProjects/shapespyer-repo-07Apr2023/examples/CTAB16/equil05-posres1
+Command line:
+  gmx mdrun -v -deffnm CTA178-BRA178-wTIP3-eq0 -nt 16
+
+Reading file CTA178-BRA178-wTIP3-eq0.tpr, VERSION 2021.2 (single precision)
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+NOTE: The number of threads is not equal to the number of (logical) cores
+      and the -pin option is set to auto: will not pin threads to cores.
+      This can lead to significant performance degradation.
+      Consider using -pin on (and -pinoffset in case you run multiple jobs).
+
+Steepest Descents:
+   Tolerance (Fmax)   =  1.00000e+03
+   Number of steps    =         5000
+Step=    0, Dmax= 1.0e-02 nm, Epot=  7.80456e+04 Fmax= 5.82536e+05, atom= 11201
+Step=    1, Dmax= 1.0e-02 nm, Epot= -4.11244e+04 Fmax= 2.52154e+05, atom= 11135
+Step=    2, Dmax= 1.2e-02 nm, Epot= -1.77077e+05 Fmax= 1.03090e+05, atom= 11163
+Step=    3, Dmax= 1.4e-02 nm, Epot= -3.29085e+05 Fmax= 5.10307e+04, atom= 11087
+Step=    4, Dmax= 1.7e-02 nm, Epot= -4.49858e+05 Fmax= 2.84842e+04, atom= 38737
+Step=    5, Dmax= 2.1e-02 nm, Epot= -5.39522e+05 Fmax= 1.16488e+04, atom= 11087
+Step=    6, Dmax= 2.5e-02 nm, Epot= -6.34003e+05 Fmax= 6.85297e+03, atom= 11067
+Step=    7, Dmax= 3.0e-02 nm, Epot= -7.07934e+05 Fmax= 1.98084e+04, atom= 11067
+Step=    8, Dmax= 3.6e-02 nm, Epot= -7.26286e+05 Fmax= 6.43442e+03, atom= 61255
+Step=    9, Dmax= 4.3e-02 nm, Epot= -7.76170e+05 Fmax= 7.35578e+04, atom= 61255
+Step=   10, Dmax= 5.2e-02 nm, Epot= -7.81126e+05 Fmax= 7.86089e+03, atom= 61255
+
+step 11: One or more water molecules can not be settled.
+Check for bad contacts and/or reduce the timestep if appropriate.
+Wrote pdb files with previous and current coordinates
+Step=   11, Dmax= 6.2e-02 nm, Epot=          inf Fmax= 7.35578e+04, atom= 61255Step=   12, Dmax= 3.1e-02 nm, Epot= -8.00220e+05 Fmax= 6.53143e+03, atom= 61255
+Step=   13, Dmax= 3.7e-02 nm, Epot= -8.21872e+05 Fmax= 1.11164e+04, atom= 64630
+Step=   14, Dmax= 4.5e-02 nm, Epot= -8.33672e+05 Fmax= 1.85820e+04, atom= 4635
+Step=   15, Dmax= 5.3e-02 nm, Epot= -8.41826e+05 Fmax= 1.53864e+04, atom= 4635
+
+Step 16, time 0.016 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 0.000486, max 0.028871 (between atoms 4635 and 4636)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   2122   2123   31.4    0.1083   0.1085      0.1080
+   2122   2124   31.6    0.1083   0.1086      0.1080
+   4635   4636   38.9    0.1108   0.1143      0.1111
+   4635   4637   38.9    0.1109   0.1142      0.1111
+Step=   16, Dmax= 6.4e-02 nm, Epot= -8.49793e+05 Fmax= 2.29277e+04, atom= 4635
+
+Step 17, time 0.017 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 0.000938, max 0.045615 (between atoms 4635 and 4637)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   2122   2123   40.0    0.1085   0.1115      0.1080
+   2122   2124   41.4    0.1086   0.1117      0.1080
+   4635   4636   47.7    0.1143   0.1160      0.1111
+   4635   4637   47.9    0.1142   0.1162      0.1111
+   4638   4639   34.7    0.1116   0.1124      0.1111
+   4638   4640   34.8    0.1116   0.1124      0.1111
+Step=   17, Dmax= 7.7e-02 nm, Epot= -8.55388e+05 Fmax= 2.59810e+04, atom= 2122
+
+Step 18, time 0.018 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 0.001752, max 0.089382 (between atoms 2122 and 2123)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   2122   2123   64.4    0.1115   0.1177      0.1080
+   2122   2124   65.0    0.1117   0.1175      0.1080
+   4635   4636   45.4    0.1160   0.1171      0.1111
+   4635   4637   45.4    0.1162   0.1171      0.1111
+   4638   4639   32.3    0.1124   0.1135      0.1111
+   4638   4640   32.5    0.1124   0.1135      0.1111
+Step=   18, Dmax= 9.2e-02 nm, Epot= -8.58020e+05 Fmax= 2.59329e+04, atom= 2109
+
+Step 19, time 0.019 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 0.002923, max 0.135078 (between atoms 4635 and 4637)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   2122   2123   53.7    0.1177   0.1171      0.1080
+   2122   2124   55.4    0.1175   0.1168      0.1080
+   2125   2126   66.8    0.1124   0.1173      0.1111
+   2125   2127   63.7    0.1122   0.1196      0.1111
+   4632   4633   30.6    0.1111   0.1128      0.1111
+   4632   4634   30.5    0.1112   0.1129      0.1111
+   4635   4636   68.8    0.1171   0.1259      0.1111
+   4635   4637   69.1    0.1171   0.1261      0.1111
+   4638   4639   48.6    0.1135   0.1148      0.1111
+   4638   4640   48.8    0.1135   0.1146      0.1111
+   7407   7408   34.0    0.1115   0.1125      0.1111
+   7407   7409   34.5    0.1115   0.1128      0.1111
+   7410   7411   40.1    0.1120   0.1138      0.1111
+   7410   7412   40.2    0.1121   0.1138      0.1111
+   7826   7827   33.6    0.1081   0.1093      0.1080
+   7826   7828   34.2    0.1081   0.1093      0.1080
+Step=   19, Dmax= 1.1e-01 nm, Epot= -8.44072e+05 Fmax= 3.33485e+04, atom= 2109Step=   20, Dmax= 5.5e-02 nm, Epot= -8.70738e+05 Fmax= 7.88886e+03, atom= 4635
+
+Step 21, time 0.021 (ps)  LINCS WARNING
+relative constraint deviation after LINCS:
+rms 0.000680, max 0.034283 (between atoms 2122 and 2124)
+bonds that rotated more than 30 degrees:
+ atom 1 atom 2  angle  previous, current, constraint length
+   2122   2123   40.6    0.1090   0.1105      0.1080
+   2122   2124   40.3    0.1090   0.1117      0.1080
+   2125   2126   39.6    0.1114   0.1133      0.1111
+   2125   2127   41.4    0.1116   0.1134      0.1111
+   4635   4636   40.8    0.1123   0.1132      0.1111
+   4635   4637   41.2    0.1124   0.1133      0.1111
+   4638   4639   31.6    0.1114   0.1118      0.1111
+   4638   4640   31.6    0.1114   0.1118      0.1111
+   7826   7827   31.2    0.1081   0.1085      0.1080
+   7826   7828   32.0    0.1081   0.1084      0.1080
+Step=   21, Dmax= 6.7e-02 nm, Epot= -8.49866e+05 Fmax= 3.01464e+04, atom= 4635Step=   22, Dmax= 3.3e-02 nm, Epot= -8.74351e+05 Fmax= 1.18509e+04, atom= 4635
+Step=   23, Dmax= 4.0e-02 nm, Epot= -8.75631e+05 Fmax= 1.46778e+04, atom= 7826
+Step=   24, Dmax= 4.8e-02 nm, Epot= -8.75333e+05 Fmax= 1.76932e+04, atom= 7813Step=   25, Dmax= 2.4e-02 nm, Epot= -8.88038e+05 Fmax= 1.62317e+03, atom= 8446
+Step=   26, Dmax= 2.9e-02 nm, Epot= -8.93639e+05 Fmax= 1.84902e+04, atom= 7317
+Step=   27, Dmax= 3.5e-02 nm, Epot= -9.12915e+05 Fmax= 5.87259e+03, atom= 7826
+Step=   28, Dmax= 4.1e-02 nm, Epot= -8.94363e+05 Fmax= 2.21407e+04, atom= 7317Step=   29, Dmax= 2.1e-02 nm, Epot= -9.14552e+05 Fmax= 8.09527e+03, atom= 7330
+Step=   30, Dmax= 2.5e-02 nm, Epot= -9.16308e+05 Fmax= 9.34873e+03, atom= 7826
+Step=   31, Dmax= 3.0e-02 nm, Epot= -9.16747e+05 Fmax= 1.11534e+04, atom= 7330
+Step=   32, Dmax= 3.6e-02 nm, Epot= -9.15308e+05 Fmax= 1.36319e+04, atom= 7826Step=   33, Dmax= 1.8e-02 nm, Epot= -9.25792e+05 Fmax= 1.40633e+03, atom= 8247
+Step=   34, Dmax= 2.1e-02 nm, Epot= -9.27528e+05 Fmax= 1.37578e+04, atom= 8247
+Step=   35, Dmax= 2.6e-02 nm, Epot= -9.39286e+05 Fmax= 4.33443e+03, atom= 7826
+Step=   36, Dmax= 3.1e-02 nm, Epot= -9.26421e+05 Fmax= 1.70943e+04, atom= 8247Step=   37, Dmax= 1.5e-02 nm, Epot= -9.40373e+05 Fmax= 6.36396e+03, atom= 7826
+Step=   38, Dmax= 1.9e-02 nm, Epot= -9.42109e+05 Fmax= 6.74289e+03, atom= 7826
+Step=   39, Dmax= 2.2e-02 nm, Epot= -9.42131e+05 Fmax= 8.70901e+03, atom= 7826
+Step=   40, Dmax= 2.7e-02 nm, Epot= -9.42312e+05 Fmax= 1.01155e+04, atom= 2915
+Step=   41, Dmax= 3.2e-02 nm, Epot= -9.40849e+05 Fmax= 1.23462e+04, atom= 2915Step=   42, Dmax= 1.6e-02 nm, Epot= -9.50328e+05 Fmax= 1.16855e+03, atom= 2915
+Step=   43, Dmax= 1.9e-02 nm, Epot= -9.51047e+05 Fmax= 1.28625e+04, atom= 2915
+Step=   44, Dmax= 2.3e-02 nm, Epot= -9.60813e+05 Fmax= 3.57600e+03, atom= 2915
+Step=   45, Dmax= 2.8e-02 nm, Epot= -9.52435e+05 Fmax= 1.62708e+04, atom= 2915Step=   46, Dmax= 1.4e-02 nm, Epot= -9.61564e+05 Fmax= 6.21778e+03, atom= 2915
+Step=   47, Dmax= 1.7e-02 nm, Epot= -9.63370e+05 Fmax= 5.41933e+03, atom= 2915
+Step=   48, Dmax= 2.0e-02 nm, Epot= -9.62823e+05 Fmax= 8.73719e+03, atom= 2915Step=   49, Dmax= 1.0e-02 nm, Epot= -9.65729e+05 Fmax= 1.57632e+03, atom= 2915
+Step=   50, Dmax= 1.2e-02 nm, Epot= -9.66999e+05 Fmax= 6.87167e+03, atom= 2915
+Step=   51, Dmax= 1.4e-02 nm, Epot= -9.70030e+05 Fmax= 3.30154e+03, atom= 2915
+Step=   52, Dmax= 1.7e-02 nm, Epot= -9.68701e+05 Fmax= 8.84026e+03, atom= 2915Step=   53, Dmax= 8.6e-03 nm, Epot= -9.71419e+05 Fmax= 2.79774e+03, atom= 2915
+Step=   54, Dmax= 1.0e-02 nm, Epot= -9.72419e+05 Fmax= 4.57008e+03, atom= 2915
+Step=   55, Dmax= 1.2e-02 nm, Epot= -9.73805e+05 Fmax= 4.22232e+03, atom= 2915
+Step=   56, Dmax= 1.5e-02 nm, Epot= -9.74175e+05 Fmax= 6.38003e+03, atom= 2915
+Step=   57, Dmax= 1.8e-02 nm, Epot= -9.75460e+05 Fmax= 6.25713e+03, atom= 2915
+Step=   58, Dmax= 2.1e-02 nm, Epot= -9.74803e+05 Fmax= 8.96956e+03, atom= 2915Step=   59, Dmax= 1.1e-02 nm, Epot= -9.78124e+05 Fmax= 1.36102e+03, atom= 7069
+Step=   60, Dmax= 1.3e-02 nm, Epot= -9.79128e+05 Fmax= 7.97292e+03, atom= 7069
+Step=   61, Dmax= 1.5e-02 nm, Epot= -9.82450e+05 Fmax= 3.02442e+03, atom= 7069
+Step=   62, Dmax= 1.9e-02 nm, Epot= -9.80622e+05 Fmax= 1.03154e+04, atom= 7069Step=   63, Dmax= 9.3e-03 nm, Epot= -9.83484e+05 Fmax= 3.60352e+03, atom= 7069
+Step=   64, Dmax= 1.1e-02 nm, Epot= -9.84424e+05 Fmax= 4.27621e+03, atom= 7069
+Step=   65, Dmax= 1.3e-02 nm, Epot= -9.85223e+05 Fmax= 5.28301e+03, atom= 7069
+Step=   66, Dmax= 1.6e-02 nm, Epot= -9.85963e+05 Fmax= 6.08095e+03, atom= 7069
+Step=   67, Dmax= 1.9e-02 nm, Epot= -9.86297e+05 Fmax= 7.65512e+03, atom= 7069
+Step=   68, Dmax= 2.3e-02 nm, Epot= -9.86694e+05 Fmax= 8.67643e+03, atom= 7069
+Step=   69, Dmax= 2.8e-02 nm, Epot= -9.86092e+05 Fmax= 1.10079e+04, atom= 7069Step=   70, Dmax= 1.4e-02 nm, Epot= -9.90195e+05 Fmax= 1.11156e+03, atom= 7069
+Step=   71, Dmax= 1.7e-02 nm, Epot= -9.91000e+05 Fmax= 1.06499e+04, atom= 7069
+Step=   72, Dmax= 2.0e-02 nm, Epot= -9.95445e+05 Fmax= 3.57311e+03, atom= 7069
+Step=   73, Dmax= 2.4e-02 nm, Epot= -9.91722e+05 Fmax= 1.33588e+04, atom= 7069Step=   74, Dmax= 1.2e-02 nm, Epot= -9.96102e+05 Fmax= 4.87823e+03, atom= 7069
+Step=   75, Dmax= 1.4e-02 nm, Epot= -9.96863e+05 Fmax= 5.33485e+03, atom= 7069
+Step=   76, Dmax= 1.7e-02 nm, Epot= -9.97197e+05 Fmax= 6.87210e+03, atom= 7069
+Step=   77, Dmax= 2.1e-02 nm, Epot= -9.97648e+05 Fmax= 7.82480e+03, atom= 7069
+Step=   78, Dmax= 2.5e-02 nm, Epot= -9.97440e+05 Fmax= 9.71341e+03, atom= 7069Step=   79, Dmax= 1.2e-02 nm, Epot= -1.00017e+06 Fmax= 9.80002e+02, atom= 7069
+
+writing lowest energy coordinates.
+
+Back Off! I just backed up CTA178-BRA178-wTIP3-eq0.gro to ./#CTA178-BRA178-wTIP3-eq0.gro.1#
+
+Steepest Descents converged to Fmax < 1000 in 80 steps
+Potential Energy  = -1.0001700e+06
+Maximum force     =  9.8000220e+02 on atom 7069
+Norm of force     =  6.5354607e+01
+
+GROMACS reminds you: "An intellectual is someone who has found something more interesting than sex." (Edgar Wallace)
+
+removed '#CTA178-BRA178-wTIP3-eq0.gro.1#'
+renamed 'CTA178-BRA178-wTIP3-eq0-grompp.log' -> 'eq0/CTA178-BRA178-wTIP3-eq0-grompp.log'
+renamed 'CTA178-BRA178-wTIP3-eq0-ini.gro' -> 'eq0/CTA178-BRA178-wTIP3-eq0-ini.gro'
+mv: cannot stat 'CTA178-BRA178-wTIP3-eq0_*': No such file or directory
+renamed 'CTA178-BRA178-wTIP3-eq0.edr' -> 'eq0/CTA178-BRA178-wTIP3-eq0.edr'
+renamed 'CTA178-BRA178-wTIP3-eq0.gro' -> 'eq0/CTA178-BRA178-wTIP3-eq0.gro'
+renamed 'CTA178-BRA178-wTIP3-eq0.log' -> 'eq0/CTA178-BRA178-wTIP3-eq0.log'
+renamed 'CTA178-BRA178-wTIP3-eq0.mdp' -> 'eq0/CTA178-BRA178-wTIP3-eq0.mdp'
+renamed 'CTA178-BRA178-wTIP3-eq0.top' -> 'eq0/CTA178-BRA178-wTIP3-eq0.top'
+renamed 'CTA178-BRA178-wTIP3-eq0.tpr' -> 'eq0/CTA178-BRA178-wTIP3-eq0.tpr'
+renamed 'CTA178-BRA178-wTIP3-eq0.trr' -> 'eq0/CTA178-BRA178-wTIP3-eq0.trr'
+
+The job finished normally - the results were moved to 'eq0'.
+
+'CTA178-BRA178-wTIP3.top' -> 'CTA178-BRA178-wTIP3-eq1.top'
+
+The input file 'CTA178-BRA178-wTIP3-eq1-ini.gro' not found @ stage 1 - using the final configuration from ./eq0/ ...
+
+'eq0/CTA178-BRA178-wTIP3-eq0.gro' -> 'CTA178-BRA178-wTIP3-eq1-ini.gro'
+'CTA178-BRA178-wTIP3-eq1-ini.gro' -> 'CTA178-BRA178-wTIP3-eq1.gro'
+1
+Found a macro for restraints ...
+
+The input file 'CTA178-BRA178-wTIP3-eq1-prest.gro' not found @ stage 1 - will try to substitute ...
+The input file 'CTA178-BRA178-wTIP3-prest.gro' found so doing:
+cp CTA178-BRA178-wTIP3-prest.gro  CTA178-BRA178-wTIP3-eq1-prest.gro
+
+Found a macro for restraints so doing:
+gmx grompp -f CTA178-BRA178-wTIP3-eq1.mdp -o CTA178-BRA178-wTIP3-eq1.tpr -c CTA178-BRA178-wTIP3-eq1.gro -r CTA178-BRA178-wTIP3-eq1-prest.gro -p CTA178-BRA178-wTIP3-eq1.top > CTA178-BRA178-wTIP3-eq1-grompp.log -maxwarn 4
+
+                      :-) GROMACS - gmx grompp, 2021.2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx grompp, version 2021.2
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /home/avb7119/PycharmProjects/shapespyer-repo-07Apr2023/examples/CTAB16/equil05-posres1
+Command line:
+  gmx grompp -f CTA178-BRA178-wTIP3-eq1.mdp -o CTA178-BRA178-wTIP3-eq1.tpr -c CTA178-BRA178-wTIP3-eq1.gro -r CTA178-BRA178-wTIP3-eq1-prest.gro -p CTA178-BRA178-wTIP3-eq1.top -maxwarn 4
+
+Replacing old mdp entry 'nstxtcout' by 'nstxout-compressed'
+
+NOTE 1 [file CTA178-BRA178-wTIP3-eq1.mdp]:
+  The Berendsen thermostat does not generate the correct kinetic energy
+  distribution. You might want to consider using the V-rescale thermostat.
+
+Generating 1-4 interactions: fudge = 1
+
+ERROR 1 [file CTA.itp, line 612]:
+  Incorrect number of parameters - found 5, expected 3 or 3 for Flat-bottom
+  posres (after the function type).
+
+
+There was 1 note
+
+-------------------------------------------------------
+Program:     gmx grompp, version 2021.2
+Source file: src/gromacs/gmxpreprocess/toppush.cpp (line 2104)
+
+Fatal error:
+There was 1 error in input file(s)
+
+For more information and tips for troubleshooting, please check the GROMACS
+website at http://www.gromacs.org/Documentation/Errors
+-------------------------------------------------------
+
+The input file 'CTA178-BRA178-wTIP3-eq1.tpr' not found (or 'gmx grompp' failed) - FULL STOP!
+

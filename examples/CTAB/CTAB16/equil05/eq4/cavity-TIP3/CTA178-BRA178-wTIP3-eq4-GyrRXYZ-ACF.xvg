@@ -1,0 +1,23 @@
+# This file was created Thu Apr 13 13:58:33 2023
+# Created by:
+#                      :-) GROMACS - gmx gyrate, 2021.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /home/avb7119/PycharmProjects/shapespyer-repo-07Apr2023/examples/CTAB16/equil05-posres1-all/eq4
+# Command line:
+#   gmx gyrate -f CTA178-BRA178-wTIP3-eq4-CC-PBC.gro -s CTA178-BRA178-wTIP3-eq4.tpr -n CTA178-BRA178-wTIP3-eq4.ndx -o CTA178-BRA178-wTIP3-eq4-GyrRXYZ.xvg -acf CTA178-BRA178-wTIP3-eq4-GyrRXYZ-ACF.xvg
+# gmx gyrate is part of G R O M A C S:
+#
+# Good gRace! Old Maple Actually Chews Slate
+#
+@    title "Moment of inertia vector ACF"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "C(t)"
+@TYPE xy
+     0.000     1.00000
+&
+     0.000     1.00000
+&
+     0.000     1.00000
+&

@@ -8,7 +8,7 @@ if [ $# -lt 3 ]; then
 
   echo
   echo "Provide the simulation task name and start & end # of trajectory pieces"
-  echo "No options were given - FULL STOP!!!"
+  echo "No options were given - FULL STOP!"
   echo
   exit 1
 

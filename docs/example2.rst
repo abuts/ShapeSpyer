@@ -303,28 +303,35 @@ The resulting molecular structure is illustrated below.
 4. Staged equilibration for a 'rod'
 -----------------------------------
 
-Copy the latter 'rod' structure to directory ``equil`` to prepare an equilibration simulation.
+For this exercise it is more interesting (and physically sensible) to use a CTAB molecule with a longer, 
+whence more hydrophobic, hydrocarbon tail of 16 'CH*' groups. Therefore, we expect the user to repeat 
+the above steps for 'C(16)TAB' for which the SMILES input is found in subdirectory 'CTAB16/inp', whereas
+the initial configuration for a 'rod' structure is 'CTAB16/out/configS_rod_CTA-n16_t8-dmin4A.gro' (for reference).
+
+Next, switch to ``CTAB16``, copy the initial 'rod' structure to directory ``equil`` and prepare files
+for equilibration runs as follows.
 
 .. code-block:: text
 
+  $ cd CTAB16
   $ ls out/configS*rod*
-  out/configS_rod_CTA-15_ndte-8.gro
+  out/configS_rod_CTA-n16_t8-dmin4A.gro
 
   $ mkdir equil
-  $ cp out/configS_rod_CTA-15_ndte-8.gro equil/CTA168.gro
+  $ cp out/configS_rod_CTA-n16_t8-dmin4A.gro equil/CTA178.gro
   $ cd equil
   $ ls
-  CTA168.gro
+  CTA178.gro
 
-Before launching staged equilibration runs one needs to collect the force-field and topology files for 
-each component of the system. For this example all the necessary ``.itp`` files are provided in ``equil0/toppar``: 
+The force-field and topology files for the system (the necessary ``.itp`` files) are provided in ``equil0/toppar``: 
 
 .. code-block:: text
 
   $ ls ../equil0/toppar/*itp
   forcefield.itp CLA.itp BRA.itp NAT.itp CTA.itp CTA10.itp TIP3.itp
 
-Additionally, for ionic species such as bromide (BRA), sodium (NAT) and chloride (CLA) ions, trivial .gro files with coordinates are necessary:
+Additionally, for ionic species such as bromide (BRA), sodium (NAT) and chloride (CLA) ions, trivial .gro files 
+with coordinates are necessary:
 
 .. code-block:: text
 
@@ -365,39 +372,52 @@ Now we are ready to prepare the solvated CTAB system. For guidance on the usage 
    salt_ion2    - the negative salt ion name (must be found in the topology database; def: CLA)
 
 
-So, the setup with Br- ions (counter-ions for N+ atoms on CTA head groups), Na+/Cl- salt and water (flexible TIP3 model) 
-can be done as follows (one can check the number of atoms per CTAB molecule either in 'CTA10.itp' or 'CTA168.gro'):
+So, the setup with Br- ions (counter-ions for N+ atoms on CTA head groups), and water (flexible TIP3 model) 
+can be done as follows (one can check the number of atoms per CTAB molecule either in 'CTA.itp' or 'CTA178.gro'):
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh CTA168.gro CTA 44 BRA 100 NAT CLA
+  $ gmx-setup-equil.bsh CTA178.gro CTA 62 BRA
+
+.. note::
+  To add, for example, 100 NaCl salt pairs one could add '``100 NAT CLA``' at the end of the command.
 
 As a result of executing this command, a number of new files will be generated:
 
 .. code-block:: text
 
   $ ls
-  CTA168.gro  CTA168-BRA168-NAT100-CLA100.gro  CTA168-BRA168-NAT100-CLA100-wspce.gro  
-  CTA168-BRA168-NAT100-CLA100-wTIP3.gro  CTA168-BRA168-NAT100-CLA100-wTIP3.top toppar
+  CTA178.gro  CTA178-BRA178-wspce.gro CTA178-BRA178-wTIP3.gro  CTA178-BRA178-wTIP3-prest.gro  CTA178-BRA178-wTIP3.top toppar
+
+.. note::
+  One can notice '``CTA178-BRA178-wTIP3-prest.gro``' file in the list. Similar to the SDS example, this file contains
+  reference coordinates for the position-restraining potential(s) to be used in this case on heavy atoms of CTAB molecules. 
+  The user is advised to also check '``toppar/CTA.itp``' file for additional details (look the the very bottom of the file 
+  and refer to the Gromacs documentation for reference on the 'flat-bottom' restraining potentials). 
+
+.. note::
+  The purpose of position-restraints in this case is to maintain the initial 'rod' structure while the positions of water 
+  (and ionic species, if any) are relaxed.
+
 
 Finally, before launching the equilibration runs we need to copy .mdp files from 'toppar' to the current directory:
 
 .. code-block:: text
 
-  $ for i in {0..6}; do cp toppar/equil${i}.mdp CTA168-BRA168-NAT100-CLA100-wTIP3-eq${i}.mdp; done
+  $ for i in {0..6}; do cp toppar/equil${i}.mdp CTA178-BRA178-wTIP3-eq${i}.mdp; done
 
   $ ls *mdp
-  CTA168-BRA168-NAT100-CLA100-wTIP3-eq0.mdp  CTA168-BRA168-NAT100-CLA100-wTIP3-eq1.mdp  
-  CTA168-BRA168-NAT100-CLA100-wTIP3-eq2.mdp  CTA168-BRA168-NAT100-CLA100-wTIP3-eq3.mdp  
-  CTA168-BRA168-NAT100-CLA100-wTIP3-eq4.mdp  CTA168-BRA168-NAT100-CLA100-wTIP3-eq5.mdp  
-  CTA168-BRA168-NAT100-CLA100-wTIP3-eq6.mdp
+  CTA178-BRA178-wTIP3-eq0.mdp  CTA178-BRA178-wTIP3-eq1.mdp  
+  CTA178-BRA178-wTIP3-eq2.mdp  CTA178-BRA178-wTIP3-eq3.mdp  
+  CTA178-BRA178-wTIP3-eq4.mdp  CTA178-BRA178-wTIP3-eq5.mdp  
+  CTA178-BRA178-wTIP3-eq6.mdp
 
 For the equilibration script to work correctly, we also need to copy the initial .gro file for the system
 under the name corresponding to the 0-th (energy minimization) step:
 
 .. code-block:: text
 
-  $ cp CTA168-BRA168-NAT100-CLA100-wTIP3.gro CTA168-BRA168-NAT100-CLA100-wTIP3-eq0-ini.gro
+  $ cp CTA178-BRA178-wTIP3.gro CTA178-BRA178-wTIP3-eq0-ini.gro
 
 Now we have all the files necessary for the 5 stages of brief equilibration (under one nanosecond)! 
 However, it is advisable to backup the initial setup files:
@@ -448,7 +468,7 @@ the following command (which can take a while, depending on your computer power 
 
 .. code-block:: text
 
-  $ gmx-equilibrate.bsh -nohup CTA168-BRA168-NAT100-CLA100-wTIP3 0 5 16
+  $ gmx-equilibrate.bsh -nohup CTA178-BRA178-wTIP3 0 5 16
   nohup: appending output to 'nohup.out'
 
 To check if the simulation has started successfully, use command 'top':
@@ -491,6 +511,82 @@ The output should look similar to the above, hinting on the remaining time for t
   check for the presence of: <BaseName>-eq#-ini.gro <BaseName>-eq#.top <BaseName>-eq#.mdp and remove any other files 
   for that stage if present.
 
+
+4.1 Post-simulation analyses
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which 
+the user can utilise the script called ``gmx-ana-gyration.bsh``:
+
+.. code-block:: text
+
+  $ gmx-ana-gyration.bsh -h
+
+  - Radius of gyration and its components for solute species based on .gro or .xtc files
+
+  =============
+   Main usage:
+  =============
+
+  > gmx-ana-gyration.bsh -h
+  > gmx-ana-gyration.bsh --help
+  > gmx-ana-gyration.bsh <task_name> [<species_index> <config_extension>]
+
+  Example: gmx-ana-gyration.bsh CTA178-BRA178-wTIP3-eq1 2 gro
+
+In order to use it on the results from a particular simulation stage, one has to switch to the corresponding subdirectory, 
+for example:
+
+.. code-block:: text
+
+  $ cd eq0
+  $ gmx-ana-gyration.bsh CTA178-BRA178-wTIP3-eq0 2 gro
+
+.. note::
+  The second argument for the script specifies the index of the species to be analysed as defined in the Gromacs index file (``.ndx``). 
+  In most cases solute has index 2 (after [System] and [Other]), which is the default value assumed by the script.
+
+.. note::
+  The third argument can be either ``gro``, ``xtc`` or ``trr``. Evidently, only one configuration is analysed with ``gro`` 
+  format while the entire simulation trajectory is taken as input in the latter two cases.
+
+Another helper script called ``gmx-ana-gyration-dirs.bsh`` automates this analysis:
+
+.. code-block:: text
+
+  $ gmx-ana-gyration-dirs.bsh -h
+
+  - Radius of gyration and its components for solute species based on .gro or .xtc files
+  - Going through directories matching a pattern
+
+  =============
+   Main usage:
+  =============
+
+  > gmx-ana-gyration-dirs.bsh -h
+  > gmx-ana-gyration-dirs.bsh --help
+  > gmx-ana-gyration-dirs.bsh <dir_pattern> <task_name> [<species_index> <config_extension>]
+
+  Example: gmx-ana-gyration-dirs.bsh eq? CTA178-BRA178-wTIP3-eq1 2 gro
+
+As the help page suggests, the script will go through all subdirectories matching the given pattern and call for 
+``gmx-ana-gyration.bsh`` accordingly. As a result of running either of the scripts over all the subdirs ``eq?``, we 
+find the following two files generated in each of the subdirectories: 
+
+  ``CTA178-BRA178-wTIP3-eq?-GyrRXYZ.xvg`` - the radius of gyration data
+
+  ``CTA178-BRA178-wTIP3-eq?-GyrRXYZ-ACF.xvg`` - the corresponding autocorrelation functions data
+
+Both files can be directly opened and processed in Grace (xmgrace) plotting software.
+
+The radius of gyration evolution through the final configurations from each of the equilibration stages is illustrated below.
+
+.. image:: images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png
+  :width: 600
+  :alt: Rg equilibration for SDS micelle
+
+We see that the size of the micelle appears to converge rather quickly within just under one nanosecond of equilibration.
+We also notice how the radius of gyration around the OX axis drops revealing the assymetry of the rod.
 
 ...
 

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 
-#################################################
-#                                               #
-#  Shapespyer - soft matter structure generator #
-#                                               #
-#  Author: Andrey Brukhno (c) 2020 - 2023       #
-#          Daresbury Laboratory, SCD, STFC/UKRI #
-#                                               #
-#################################################
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#  Solvation analysis for a cluster of solute(s) #
+#                                                #
+#  Author: Andrey Brukhno (c) 2020 - 2023        #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
 
 # system modules (for parsing arguments, options, handling I/O files etc)
 import os, sys, getopt, glob
@@ -25,6 +26,9 @@ from numpy import exp, log, sin, cos, random
 
 print("\n##################################################")
 print("#                                                #")
+print("#  Shapespyer - soft matter structure generator  #")
+print("#  Solvation analysis for a cluster of solute(s) #")
+print("#                                                #")
 print("#  Author: Andrey Brukhno (c) 2020-23            #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
@@ -41,7 +45,7 @@ sname = sys.argv[0]
 nargs = len(sys.argv)-1
 
 if nargs < 1:
-   print(sys.argv[0]+": at least one argument is expected - full stop!\n")
+   print(sys.argv[0]+": at least one argument is expected - FULL STOP!\n")
    sys.exit(1)
 
 
@@ -83,12 +87,12 @@ def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid
          # ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*axyz[i])))
 
    except (IOError, ValueError, EOFError) as err:
-      print("Oops! Could not open or write file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Could not open or write file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    except: 
       ierr = 2
-      print("Oops! Unknown error while writing file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Unknown error while writing file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    finally:
@@ -205,22 +209,22 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
            if nlines != nrems+matms+1 :
               ierr = 1
               print("Oops! Unexpected EOF or format in '"+fname+"' (line "+ \
-                    str(nlines+1)+") - FULL STOP!!!\n")
+                    str(nlines+1)+") - FULL STOP!\n")
               sys.exit(4)
 
         else : # nlines != nrems+1
            ierr = 1
            print("Oops! Unexpected EOF or empty line in '"+fname+"' (line "+ \
-                 str(nlines+1)+") - FULL STOP!!!\n")
+                 str(nlines+1)+") - FULL STOP!\n")
            sys.exit(4)
 
    except (IOError, ValueError, EOFError) as err :
-      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    except :
       ierr = 2
-      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    finally :
@@ -235,16 +239,9 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
 # end of read_mol_gro0()
 
 
-def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], molatms=3, rlist=[]) :
+def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', molatms=3, rlist=[], cnames=[], anames=[]) :
 
-   soluname = 'ANY'
-   solvname = 'SOL'
-   if len(rnames) > 0 :
-      solvname = rnames[0]
-      if len(rnames) == 3 :
-         soluname = rnames[1]
-      atmname = rnames[-1]
-   rint =-1.e-12
+   rint = 0.0
    rout = 1.0
    dshl = 0.33
    if len(rlist) > 0 :
@@ -253,6 +250,9 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], mol
          rint = rlist[1]
          if len(rlist) == 3 :
             dshl = rlist[2]
+   else:
+      print(f"read_mol_gro(): List of radii is empty: {rlist} - cannot proceed!")
+      sys.exit(11)
    ierr   = 0
    nlines = 0
    nrems  = 1
@@ -280,10 +280,11 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], mol
      with open(fname, mode='r', encoding = 'utf-8') as finp :
 
         print(f"Reading GRO file '{fname}' ...\n")
-        print(f"Extracting solvent '{solvname}' molecules of {molatms} atoms "
+        print(f"Extracting solvent '{sname}' molecules of {molatms} atoms "
               f"within a spherical slice, R = [{rint}, {rout}] ...\n")
-        print(f"Also collecting a subset of those found within {dshl} nm "
-              f"of '{atmname}' atoms on '{soluname}' solute...\n")
+        if len(cnames) > 0:
+           print(f"Also collecting a subset of those found within {dshl} nm "
+                 f"of atoms {anames} on {cnames} solutes (in a cluster)...\n")
 
         line = finp.readline().lstrip().rstrip()
         #print("Title: '"+line+"'\n")
@@ -310,7 +311,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], mol
               resix = int(line[0:5].lstrip().rstrip())
               resnm = line[5:10].lstrip().rstrip()
 
-              if resnm == solvname :
+              if resnm == sname :
                 if resix != resix0 :
                    # if natms < 10: print("Read-in resix = " + str(resix) + ", resnm = " + resnm)
                    resix0 = resix
@@ -335,13 +336,15 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], mol
                         natms += 1
                         atms.append(catm[j])
                         axyz.append(list(cxyz[j]))
-                        if len(rnames) > 1 :
+                        if len(anames) > 0 :
                            for k in range(len(batm)) :
-                              if batm[k][0] == atmname :  # rnames[-1] :
-                                 if soluname == 'ANY' or batm[k][1] in rnames[1:-1] :
-                                    if rint <= bpos[k] <= rout :
-                                       datms = npy.linalg.norm(cxyz[j] - bxyz[k]- hbox)
-                                       is_molin = is_molin or (datms <= dshl)
+                              if batm[k][0] in anames : 
+                                 if batm[k][1] == cnames[anames.index(batm[k][0])] :
+                                    datms = npy.linalg.norm(cxyz[j] - bxyz[k]- hbox)
+                                    is_molin = is_molin or (datms <= dshl)
+                                    #if rint <= bpos[k] <= rout :
+                                    #   datms = npy.linalg.norm(cxyz[j] - bxyz[k]- hbox)
+                                    #   is_molin = is_molin or (datms <= dshl)
                       if is_molin :
                          moln = int((natms-1) / molatms)
                          if moln not in matm :
@@ -352,31 +355,35 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], mol
                                atms1.append(atms[j])
                                axyz1.append(axyz[j])
 
-              else :
+              elif resnm in cnames :
                  #if natms < 10: print("Read-in resix = " + str(resix) + ", resnm = " + resnm)
                  latm = line[20:].split()
                  apos = npy.array([float(latm[0]),float(latm[1]),float(latm[2])]) - hbox
-                 bxyz.append(apos)
-                 bpos.append(npy.linalg.norm(apos))
-                 aname = line[10:15].lstrip().rstrip()
-                 batm.append((aname,resnm))
+                 rpos = npy.linalg.norm(apos)
+                 if rint <= rpos <= rout :
+                    bxyz.append(apos)
+                    bpos.append(rpos)
+                    #bpos.append(npy.linalg.norm(apos))
+                    aname = line[10:15].lstrip().rstrip()
+                    batm.append((aname,resnm))
 
-                 ratmb += apos
-                 natmb += 1
-                 # AB: uncomment for cases where solvent might precede solutes
-                 # if aname in rnames[1:] :
-                 #    if rint <= bpos[-1] <= rout:
-                 #       for k in range(len(atms)) :
-                 #          datms = npy.linalg.norm(npy.array(axyz[k]) - apos - hbox)
-                 #          if datms <= dshl :
-                 #             moln = int(k/molatms)
-                 #             if moln not in matm :
-                 #                matm.append(moln)
-                 #                molb = moln*molatms
-                 #                mole = (moln+1)*molatms
-                 #                for j in range(molb,mole) :
-                 #                   atms1.append(atms[j])
-                 #                   axyz1.append(axyz[j])
+                    ratmb += apos
+                    natmb += 1
+                    # AB: uncomment for cases where solvent might precede solutes
+                    # if aname in anames :
+                    #    if resnm == cnames[anames.index(batm[k][0])] :
+                    #    #if rint <= bpos[-1] <= rout:
+                    #       for k in range(len(atms)) :
+                    #          datms = npy.linalg.norm(npy.array(axyz[k]) - apos - hbox)
+                    #          if datms <= dshl :
+                    #             moln = int(k/molatms)
+                    #             if moln not in matm :
+                    #                matm.append(moln)
+                    #                molb = moln*molatms
+                    #                mole = (moln+1)*molatms
+                    #                for j in range(molb,mole) :
+                    #                   atms1.append(atms[j])
+                    #                   axyz1.append(axyz[j])
 
            if not is_boxin :
               line = finp.readline().rstrip()
@@ -389,22 +396,22 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, rnames=[], mol
            if nlines != nrems+matms+1 :
               ierr = 1
               print("Oops! Unexpected EOF or format in '"+fname+"' (line "+ \
-                    str(nlines+1)+") - FULL STOP!!!\n")
+                    str(nlines+1)+") - FULL STOP!\n")
               sys.exit(4)
 
         else : # nlines != nrems+1
            ierr = 1
            print("Oops! Unexpected EOF or empty line in '"+fname+"' (line "+ \
-                 str(nlines+1)+") - FULL STOP!!!\n")
+                 str(nlines+1)+") - FULL STOP!\n")
            sys.exit(4)
 
    except (IOError, ValueError, EOFError) as err :
-      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    except : 
       ierr = 2
-      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    finally :
@@ -435,12 +442,12 @@ def read_box_gro(fname: str, box) :
         box.append(float(lbox[2]))
 
    except (IOError, ValueError, EOFError) as err :
-      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    except : 
       ierr = 2
-      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!!!\n")
+      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    finally :
@@ -489,8 +496,8 @@ def main(argv) :
    script = os.path.basename(argv[0])
 
    try :
-      opts, args = getopt.getopt(argv[1:],"h:d:b:i:o:x:m:n:r:", \
-                   ["help","box=","dio=","inp=","out=","ext=","mname=","nsatm=","rs="])
+      opts, args = getopt.getopt(argv[1:],"h:d:b:i:o:x:s:c:a:n:r:", \
+                   ["help","box=","dio=","inp=","out=","ext=","solvent=","nsatm=","cluster=","atoms=","rs="])
    except getopt.GetoptError :
       print("Try: "+script+" --help\n")
       sys.exit(1)
@@ -501,8 +508,9 @@ def main(argv) :
    nmols = 1
    molid = 1
    resnm = 'SOL'
-   lnames= []
-   lradii= []
+   atoms = []
+   clust = []
+   radii = []
 
    shape = 'ball'
    #shape = 'disk'
@@ -511,7 +519,7 @@ def main(argv) :
    alpha = 0.0
    theta = 0.0
 
-   radius= 0.0
+   radius= 1.0
    natmol= 3
 
    for opt, arg in opts :
@@ -522,34 +530,32 @@ def main(argv) :
          print('\n======')
          print('Usage:')
          print('======\n')
-         print(script+' [-d <dio>] -i <inp> -o <out> -x <ext> -m <mname> -n <nsatm> -r <rs>\n')
-         print('--dio=<dio> : in/out directory (optional) [.]')
-         print('--box=<box> : input  file with box dimensions: Lx Ly Lz ['+name+sbox+']')
-         print('--inp=<inp> : input  file with system coordinates where solute cluster is centered at origin [config.gro]')
-         print('--out=<out> : output file base name, to be automatically extended with appropriate suffices ['+name+']')
-         print('--ext=<ext> : output file extension [.gro]\n')
-         print('--mname=<solvent_name[,solute_atom_name]/[,solute_name,solute_atom_name]>\n'
-               '            : name(s) of species to analyse [SOL]; if more than one entry given (comma-delimited):\n'
-               '            : the first entry must always be the name of solvent species,\n'
-               '            : the second and all entries before the last one must be the name(s) of solute species,\n'
-               '            : the last entry must always be the name of atom - subject to the solvation shell analysis;\n'
-               '            : the solute names can be omitted altogether, i.e. when only two entries are given,\n'
-               '            : the second (= the last) entry must be the name of atom for the solvation shell analysis\n'
-               '            : which can be found in more than one (= any) species present in the system (but solvent!)\n')
-         print('--nsatm=<n_solv_atoms>\n'
-               '           : number of atoms per solvent molecule [3]\n')
-         print('--rs=<r_out[,r_int]/[,r_int,r_shell]>\n'
-               '           : radius/radii of bounding sphere(s) centered at origin [1.0]; if more than one entry given:\n'
-               '           : the first entry must always be the radius of outer bounding sphere,\n'
-               '           : the second entry must be the radius of inner bounding sphere,\n'
-               '           : the third entry must be the radius of shells centered at atom(s) specified by <m_name(s)>;\n'
-               '           : i.e. it only takes effect if more than one entry is given in <m_name(s)>\n')
+         print(script+' [-d <dio>] -i <inp> -o <out> -x <ext> -s <solvent> -n <nsatm> -r <rs> [-c <cluster> -a <atoms>]\n')
+         print('--dio=<dio> : in/out directory (optional) {.}')
+         print('--box=<box> : input  file with box dimensions: Lx Ly Lz {'+name+sbox+'}')
+         print('--inp=<inp> : input  file with system coordinates where solute cluster is centered at origin {config.gro}')
+         print('--out=<out> : output file base name, to be automatically extended with appropriate suffices {'+name+'}')
+         print('--ext=<ext> : output file extension {.gro}\n')
+         print('--solvent=<solvent_name>\n'
+               '            : name of solvent molecules to extract {SOL}')
+         print('--nsatm=<n_solvent_atoms>\n'
+               '            : number of atoms per solvent molecule {3}')
+         print('--cluster=<solute_names>\n'
+               '            : name(s) of solute(s) forming a cluster (comma-delimited) {N/A}')
+         print('--atoms=<atom_names>\n'
+               '            : name(s) of solvated atom(s), one per solute in the cluster (comma-delimited) {N/A}')
+         print('--rs=<r_ext[,r_int[,r_shell]>\n'
+               '            : radius/radii of bounding sphere(s) centered at origin {1.0}; if more than one entry given:\n'
+               '            : the first entry must always be the radius of the external bounding sphere,\n'
+               '            : the second entry must be the radius of the internal bounding sphere,\n'
+               '            : the third entry must be the radius of shells centered at atom(s) specified in <atoms>;\n'
+               '            : i.e. it is necessary if at least one entry is given by <cluster> and <atoms> options\n')
          #print('\n')
          sys.exit(0)
       elif opt in ("-d", "--dio") :
          dinp = arg.rstrip()
          dout = dinp
-      elif opt in ("--box") :
+      elif opt in ("-b", "--box") :
          is_box = True
          fbox = arg.rstrip()
       elif opt in ("-i", "--inp") :
@@ -558,25 +564,39 @@ def main(argv) :
          name = arg.rstrip()
       elif opt in ("-x", "--ext") :
          oext = arg.rstrip()
-      elif opt in ("-m", "--mname") :
-         #resnm = arg.rstrip()
-         names = arg.split(',')
-         if len(names) > 1:
-            resnm = str(names[0].rstrip())
-            for nm in names:
-               lnames.append(str(nm.rstrip()))
-         else:
-            resnm = str(arg.rstrip())
-            lnames.append(resnm)
+      elif opt in ("-s", "--solvent") :
+         resnm = arg.rstrip()
+#         names = arg.split(',')
+#         if len(names) > 1:
+#            resnm = str(names[0].rstrip())
+#            for nm in names:
+#               lnames.append(str(nm.rstrip()))
+#         else:
+#            resnm = str(arg.rstrip())
+#            lnames.append(resnm)
+      elif opt in ("-c", "--cluster") :
+         clust = arg.split(',')
+#         if len(names) > 1:
+#            for nm in names:
+#               clust.append(str(nm.rstrip()))
+#         else:
+#            clust.append(str(arg.rstrip()))
+      elif opt in ("-a", "--atoms") :
+         atoms = arg.split(',')
+#         if len(names) > 1:
+#            for nm in names:
+#               clust.append(str(nm.rstrip()))
+#         else:
+#            clust.append(str(arg.rstrip()))
       elif opt in ("-r", "--rs") :
          sradii = arg.split(',')
          if len(sradii) > 1:
             radius = float(sradii[0].rstrip())
             for rs in sradii:
-               lradii.append(float(rs.rstrip()))
+               radii.append(float(rs.rstrip()))
          else:
             radius = abs(float(arg.rstrip()))
-            lradii.append(radius)
+            radii.append(radius)
       elif opt in ("-n", "--nsatm") :
          natmol = max(abs(int(arg.rstrip())),1)
       else :
@@ -595,13 +615,11 @@ def main(argv) :
    #else :
    #   print("Using input file: '"+finp+"'\n")
 
-   #name = name+'_'+resnm+'-'+str(natmol)+'atms'+'_'+str(radius)+'-nm'
-   if len(lradii) == 1 :
-      name = name+'_'+resnm+'_'+str(radius)+'-nm'
-   elif lradii[1] < 1.e-10 :
-      name = name+'_'+resnm+'_'+str(lradii[0])+'-nm'
-   else :
-      name = name+'_'+resnm+'_'+str(lradii[1]) + '-' + str(lradii[0])+'-nm'
+   #name = name + '_' + resnm + '_R_' + str(radius) + 'nm'
+   if len(radii) > 1 and radii[1] > 1.e-10 :
+      name = name + '_' + resnm + '_Rc_' + str(radii[1]) + '-' + str(radii[0]) + 'nm'
+   else:
+      name = name + '_' + resnm + '_Rc_' + str(radius) + 'nm'
 
    fout = name+oext
    if len(oext)<1 :
@@ -650,14 +668,23 @@ def main(argv) :
             if is_box :
                read_box_gro(dfbox, gbox)
 
-            if len(lnames) > 1 : #or len(lradii) > 1 :
-               if len(lnames) == 2 :
-                  lnames.append(lnames[-1])
-                  lnames[1] = 'ANY'
+            #if len(clust) > 0 : #or len(radii) > 1 :
+            if len(atoms) > 0 : #or len(radii) > 1 :
+
+               print(f"Solvation analysis for atoms {atoms} in molecular cluster of {clust} species\n")
+
+               if len(atoms) != len(clust):
+                  print(f"Insufficient input for atoms: {atoms} (refer to help) - FULL STOP!\n")
+                  sys.exit(10)
+
+               if len(radii) < 3:
+                  print(f"Insufficient input for radii: {radii} (refer to help) - FULL STOP!\n")
+                  sys.exit(11)
+
                read_mol_gro(dfinp, rems_inp, atms_inp, axyz_inp, atms_out, axyz_out, gbox, \
-                            lnames, natmol, lradii)
+                            resnm, natmol, radii, clust, atoms)
             else :
-               read_mol_gro0(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resnm, natmol, lradii) #, radius)
+               read_mol_gro0(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resnm, natmol, radii) #, radius)
 
             matms = len(atms_inp)
             natms = matms
@@ -700,13 +727,18 @@ def main(argv) :
 #               axyz_out[i][1] += gbox[1]*0.5
 #               axyz_out[i][2] += gbox[2]*0.5
 
+            rem = "Species '" + resnm + "' found for Rc <= " + str(radius) + " nm"
+            if len(radii) > 1 and radii[1] > 1.e-10 :
+               rem = "Species '" + resnm + "' found for Rc in [" + str(radii[1]) + ', ' + str(radii[0]) + "] nm"
+
             write_out_gro(dfout, rem, gbox, atms_inp, axyz_inp, 1, matms, res=resnm)
 
-            if len(lnames) > 1 :
-               #if len(lnames) == 2 :
-               #   lnames.append(lnames[-1])
-               #   lnames[1] = 'ANY'
-               fout = name + '_in_' + str(lradii[2]) + '-nm_of_' + lnames[-1] + '_on_' + lnames[1] + oext
+            #if len(clust) > 0 :
+            if len(atoms) > 0 :
+               satoms = '-'.join(atoms)
+               solute = '-'.join(clust)
+               rem  = rem + " within " + str(radii[2]) + f" nm from atoms {atoms} on species {clust}"
+               fout = name + '_Rsh_' + str(radii[2]) + f'nm_of_{satoms}_on_{solute}' + oext
                dfout = str(dout + '/' + fout)
                write_out_gro(dfout, rem, gbox, atms_out, axyz_out, 1, len(atms_out), res=resnm)
 

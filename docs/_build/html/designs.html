@@ -51,18 +51,18 @@
 <span class="target" id="module-protoshape"></span><dl class="class">
 <dt id="designs.protoshape.Ring">
 <em class="property">class </em><code class="descclassname">designs.protoshape.</code><code class="descname">Ring</code><span class="sig-paren">(</span><em>nmols: int = 0</em>, <em>rint: float = 0.0</em>, <em>dmin: float = 0.5</em>, <em>ovec: stage.protovector.Vec3 = None</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Class <strong>Ring(object)</strong> - generates a set of molecules arranged in a ‘ring’ configuration.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>nmols</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Number of molecules in a ring</li>
-<li><strong>rint</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a>) – Radius of the <em>interior</em> circle on which each molecule’s ‘bone’ <em>internal</em> atoms are placed</li>
-<li><strong>ovec</strong> (<em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>]</em>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</li>
+<li><strong>nmols</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of molecules in a ring</li>
+<li><strong>rint</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Radius of the <em>interior</em> circle on which each molecule’s ‘bone’ <em>internal</em> atoms are placed</li>
+<li><strong>ovec</strong> (<em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a><em>]</em>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</li>
 <li><strong>mols_inp</strong> (<a class="reference internal" href="stage.html#stage.protoatom.MoleculeSet" title="stage.protoatom.MoleculeSet"><em>MoleculeSet</em></a>) – A minimal set of <em>distinct</em> molecular species (input)</li>
-<li><strong>mols_out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</li>
+<li><strong>mols_out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</li>
 </ul>
 </td>
 </tr>
@@ -119,8 +119,8 @@ and extends it with extra features (so refer also to the ‘Ring’ class):</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>isvesicle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a>) – <strong>True</strong> redefines the ‘Ball’ as a spherical <em>vesicle</em> rather than a micelle</li>
-<li><strong>nturns</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Number of circular turns, i.e. stacked rings, making up a ball</li>
+<li><strong>isvesicle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – <strong>True</strong> redefines the ‘Ball’ as a spherical <em>vesicle</em> rather than a micelle</li>
+<li><strong>nturns</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of circular turns, i.e. stacked rings, making up a ball</li>
 </ul>
 </td>
 </tr>
@@ -176,8 +176,8 @@ and extends it with extra features (so refer also to the ‘Ring’ class):</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>nturns</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Number of circular turns, i.e. stacked rings, making up the cylindrical body of a rod</li>
-<li><strong>ntcaps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Number of turns, i.e. stacked rings (with reducing radius), for the caps of a rod</li>
+<li><strong>nturns</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of circular turns, i.e. stacked rings, making up the cylindrical body of a rod</li>
+<li><strong>ntcaps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of turns, i.e. stacked rings (with reducing radius), for the caps of a rod</li>
 </ul>
 </td>
 </tr>
@@ -221,7 +221,7 @@ with molecules placed accordingly.</p>
 <dl class="class">
 <dt id="designs.protoshape.Lattice">
 <em class="property">class </em><code class="descclassname">designs.protoshape.</code><code class="descname">Lattice</code><span class="sig-paren">(</span><em>nx: int = 0</em>, <em>ny: int = 0</em>, <em>nz: int = 0</em>, <em>ovec: stage.protovector.Vec3 = None</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Lattice" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Class <strong>Lattice(object)</strong> - generates a set of molecules or molecular shapes arranged in a lattice.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -229,9 +229,9 @@ with molecules placed accordingly.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>ny</strong><strong>, </strong><strong>nz</strong> (<em>nx</em><em>,</em>) – Number of nodes on three primary axes</li>
-<li><strong>ovec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</li>
+<li><strong>ovec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</li>
 <li><strong>mols_inp</strong> (<a class="reference internal" href="stage.html#stage.protoatom.MoleculeSet" title="stage.protoatom.MoleculeSet"><em>MoleculeSet</em></a>) – A minimal set of <em>distinct</em> molecular species (input)</li>
-<li><strong>mols_out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</li>
+<li><strong>mols_out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</li>
 </ul>
 </td>
 </tr>

@@ -174,7 +174,8 @@ while [ ${iter} -le ${itermax} ]; do
 
     if ! [ -f ${SNAME}.tpr ]; then
         #if grep -c "^define" ${SNAME}.mdp ; then # to count inclusions of the string "define" in the beginning of any line
-        if [ grep "^define" ${SNAME}.mdp | grep -c "DPOSRES" ] ; then # to count inclusions of the string "define" in the beginning of any line
+        #if [ echo "$(grep '^define' ${SNAME}.mdp | grep -c DPOSRES)" ] ; then # to count inclusions of the string "define" in the beginning of any line
+        if grep "^define" ${SNAME}.mdp | grep -c DPOSRES ; then # to count inclusions of the string "define" in the beginning of any line
             #echo
             echo "Found a macro for restraints ..."
             if ! [ -f ${SNAME}-prest.gro ] ; then
@@ -197,9 +198,9 @@ while [ ${iter} -le ${itermax} ]; do
             gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-prest.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
         else
             echo "No macro for restraints found so doing:"
-            echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
+            echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
             echo    
-            gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
+            gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}.gro  -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
         fi
     fi
 

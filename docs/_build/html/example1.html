@@ -284,12 +284,13 @@ the origin, i.e. the center of the simulation box where the micelle’s center o
 <p>The specs for ‘position restraints’ are given at the end of the force-field file for SDS species (<code class="docutils literal notranslate"><span class="pre">equil0/toppar/SDS.itp</span></code>):</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#ifdef POSRES
 [ position_restraints ]
+;atom p.form geom. radius f.constant (defined in .mdp)
     1     2    1   2.0   POSRES_FC_LIP
 #endif
 </pre></div>
 </div>
-<p>In this case the position restraining potential is applied atom-wise (1) to all atoms on SDS molecules and has
-a spherically symmetric ‘flat-bottom’ form (2) where a harmonic restraining force only acts on an atom if it is
+<p>In this case the position restraining potential is applied atom-wise to ‘S’ atoms on SDS molecules and has
+a spherically symmetric ‘flat-bottom’ form where a harmonic restraining force only acts on an atom if it is
 found too far away from its <em>reference position</em>, i.e. outside of a sphere of the user-defined radius (2.0 nm).
 The reference positions for all affected atoms are specified in a separate file: <code class="docutils literal notranslate"><span class="pre">equil0/SDS62-NAT62-wTIP3-prest.gro</span></code>,
 in our case all being placed in the center of the simulation box, i.e. coinciding with the center of the micelle.
@@ -394,7 +395,7 @@ under the name corresponding to the 0-th (energy minimization) step:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cp SDS62-NAT62-wTIP3.gro SDS62-NAT62-wTIP3-eq0-ini.gro
 </pre></div>
 </div>
-<p>Now we have all the files necessary for the 5 stages of a short equilibration round (under one nanosecond)!
+<p>Now we have all the files necessary for the 5 stages of a short equilibration round (under one nanosecond).
 It is advisable, however, to backup the initial setup files to be able to restore them if necessary:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ mkdir initial
 $ cp * initial
@@ -533,62 +534,62 @@ format while the entire simulation trajectory is taken as input in the latter tw
 Example: gmx-ana-gyration-dirs.bsh eq? SDS62-NAT62-wTIP3-eq1 2 gro
 </pre></div>
 </div>
-<p>As the help page suggests, the script will go through all subdirectories matching the given pattern and call for
-<code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration.bsh</span></code> accordingly. As a result of running either of the scripts over all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?</span></code>, we
-find the following two files generated in each of the subdirectories:</p>
+<p>As the help page suggests, the script will go through all subdirectories matching the given pattern
+and call for <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration.bsh</span></code> accordingly. As a result of running either of the scripts over
+all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?</span></code>, we find the following two files generated in each of the subdirectories:</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">SDS62-NAT62-wTIP3-eq?-GyrRXYZ.xvg</span></code> - the radius of gyration data</p>
 <p><code class="docutils literal notranslate"><span class="pre">SDS62-NAT62-wTIP3-eq?-GyrRXYZ-ACF.xvg</span></code> - the corresponding autocorrelation functions data</p>
 </div></blockquote>
 <p>Both files can be directly opened and processed in Grace (xmgrace) plotting software.</p>
-<p>The radius of gyration evolution through the final configurations from each of the equilibration stages is illustrated below.</p>
+<p>The radius of gyration evolution through the final configurations from each of the equilibration
+stages is illustrated below.</p>
 <a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" /></a>
-<p>We see that the size of the micelle appears to converge rather quickly within just under one nanosecond of equilibration.</p>
-<p>The question remains though: whether the micelle adopts its natural compact structure with very little water content
-in its interior? - In order to check this we can employ the solvation analysis utility called <code class="docutils literal notranslate"><span class="pre">ana-solvent.py3</span></code>:</p>
+<p>We see that the size of the micelle appears to converge rather quickly within just under one
+nanosecond of equilibration.</p>
+<p>The question remains though: whether the micelle adopts its natural compact structure with very
+little water content in its interior? - In order to check this we can employ the solvation analysis
+utility called <code class="docutils literal notranslate"><span class="pre">ana-solvent.py3</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 -h
 
-Extracting solvent molecules bound to within a sphere or a spherical layer.
-Optionally, also extracting solvation shell subset for specific atomic species.
+  Extracting solvent molecules bound to within a sphere or a spherical layer.
+  Optionally, also extracting solvation shell subset for specific atomic species.
 
-======
-Usage:
-======
+  ======
+  Usage:
+  ======
 
-ana-solvent.py3 [-d &lt;dio&gt;] -i &lt;inp&gt; -o &lt;out&gt; -x &lt;ext&gt; -m &lt;mname&gt; -n &lt;nsatm&gt; -r &lt;rs&gt;
+  ana-solvent.py3 [-d &lt;dio&gt;] -i &lt;inp&gt; -o &lt;out&gt; -x &lt;ext&gt; -s &lt;solvent&gt; -n &lt;nsatm&gt; -r &lt;rs&gt; [-c &lt;cluster&gt; -a &lt;atoms&gt;]
 
---dio=&lt;dio&gt; : in/out directory (optional) [.]
---box=&lt;box&gt; : input  file with box dimensions: Lx Ly Lz [config.box]
---inp=&lt;inp&gt; : input  file with system coordinates where solute cluster is centered at origin [config.gro]
---out=&lt;out&gt; : output file base name, to be automatically extended with appropriate suffices [config]
---ext=&lt;ext&gt; : output file extension [.gro]
+  --dio=&lt;dio&gt; : in/out directory (optional) {.}
+  --box=&lt;box&gt; : input  file with box dimensions: Lx Ly Lz {config.box}
+  --inp=&lt;inp&gt; : input  file with system coordinates where solute cluster is centered at origin {config.gro}
+  --out=&lt;out&gt; : output file base name, to be automatically extended with appropriate suffices {config}
+  --ext=&lt;ext&gt; : output file extension {.gro}
 
---mname=&lt;solvent_name[,solute_atom_name]/[,solute_name,solute_atom_name]&gt;
-            : name(s) of species to analyse [SOL]; if more than one entry given (comma-delimited):
-            : the first entry must always be the name of solvent species,
-            : the second and all entries before the last one must be the name(s) of solute species,
-            : the last entry must always be the name of atom - subject to the solvation shell analysis;
-            : the solute names can be omitted altogether, i.e. when only two entries are given,
-            : the second (= the last) entry must be the name of atom for the solvation shell analysis
-            : which can be found in more than one (= any) species present in the system (but solvent!)
-
---nsatm=&lt;n_solv_atoms&gt;
-           : number of atoms per solvent molecule [3]
-
---rs=&lt;r_out[,r_int]/[,r_int,r_shell]&gt;
-           : radius/radii of bounding sphere(s) centered at origin [1.0]; if more than one entry given:
-           : the first entry must always be the radius of outer bounding sphere,
-           : the second entry must be the radius of inner bounding sphere,
-           : the third entry must be the radius of shells centered at atom(s) specified by &lt;m_name(s)&gt;;
-           : i.e. it only takes effect if more than one entry is given in &lt;m_name(s)&gt;
+  --solvent=&lt;solvent_name&gt;
+              : name of solvent molecules to extract {SOL}
+  --nsatm=&lt;n_solvent_atoms&gt;
+              : number of atoms per solvent molecule {3}
+  --cluster=&lt;solute_names&gt;
+              : name(s) of solute(s) forming a cluster (comma-delimited) {N/A}
+  --atoms=&lt;atom_names&gt;
+              : name(s) of solvated atom(s), one per solute in the cluster (comma-delimited) {N/A}
+  --rs=&lt;r_ext[,r_int[,r_shell]&gt;
+              : radius/radii of bounding sphere(s) centered at origin {1.0}; if more than one entry given:
+              : the first entry must always be the radius of the external bounding sphere,
+              : the second entry must be the radius of the internal bounding sphere,
+              : the third entry must be the radius of shells centered at atom(s) specified in &lt;atoms&gt;;
+              : i.e. it is necessary if at least one entry is given by &lt;cluster&gt; and &lt;atoms&gt; options
 </pre></div>
 </div>
-<p>In the simplest use case the script finds and extracts all solvent molecules within a sphere of a given radius (nm)
-at the center of the simulation box. Therefore, before using it one has to rearrange the original configuration
-so that a cluster of solute molecules is placed accordingly.</p>
-<p>For the purpose of illustarting the usage of the script, we can run it on the final configuration of the energy
-minimisation stage (i.e. in <code class="docutils literal notranslate"><span class="pre">eq0</span></code>) where the micelle’s center of mass deviates very little from the box center:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -m TIP3 -n 3 -r 1.0
+<p>In the simplest use case the script finds and extracts all solvent molecules within a sphere of
+a given radius (nm) at the center of the simulation box. Therefore, before using it one has to
+rearrange the original configuration so that a cluster of solute molecules is placed accordingly.</p>
+<p>For the purpose of illustarting the usage of the script, we can run it on the final configuration
+of the energy minimisation stage (i.e. in <code class="docutils literal notranslate"><span class="pre">eq0</span></code>) where the micelle’s center of mass deviates
+very little from the box center:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -s TIP3 -n 3 -r 1.0
 
 Input file extension: &#39;.gro&#39;
 
@@ -605,33 +606,103 @@ Writing molecule 1TIP3 into GRO file &#39;eq0/SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.
 File &#39;eq0/SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro&#39; successfully written: nlines = 41 &amp; natms = 39 / 39
 </pre></div>
 </div>
-<p>As we see, the script created a new configuration file <code class="docutils literal notranslate"><span class="pre">SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro</span></code> containing
-only the extracted water molecules. Below we visualise its contents overlayed on top of the cross-sectional
-view of SDS micelle:</p>
+<p>As we see, the script created a new configuration file <code class="docutils literal notranslate"><span class="pre">SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro</span></code>
+containing only the extracted water molecules. Below we visualise its contents overlayed on top
+of the cross-sectional view of SDS micelle:</p>
 <a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png" style="width: 400px;" /></a>
-<p>It is more convenient, however, to use another script, called <code class="docutils literal notranslate"><span class="pre">gmx-ana-solvation.bsh</span></code>, which automates the job
-by calling the above script for the following range of cavity radii, Rc = [0.5, 0.75, 1.0, 1.25, 1.5, 175, 2.0, 2.5, 3.0] (nm).</p>
+<p>It is more convenient, however, to use another script, called <code class="docutils literal notranslate"><span class="pre">gmx-ana-solvation.bsh</span></code>,
+which automates the job by calling the above script in a few useful scenarios.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-solvation.bsh -h
 
-- The script extracts solvent within a sphere at the origin, with input from .gro file -
+  - Extracting solvent within a sphere at the origin, with input from .gro file
+  - Prior the solvation analysis the input is processed to center the solute cluster
 
-=============
- Main usage:
-=============
+  ============
+   Main usage
+  ============
 
-&gt; gmx-ana-solvation.bsh -h
-&gt; gmx-ana-solvation.bsh --help
-&gt; gmx-ana-solvation.bsh &lt;task_name&gt; [&lt;molname&gt; &lt;natoms&gt;]
+  &gt; gmx-ana-solvation.bsh -h
+  &gt; gmx-ana-solvation.bsh --help
+  &gt; gmx-ana-solvation.bsh &lt;task_name&gt; [&lt;solvent&gt; &lt;natoms&gt; &lt;range&gt;]
+  &gt; gmx-ana-solvation.bsh &lt;task_name&gt; [&lt;solvent&gt; &lt;natoms&gt; &lt;range&gt; [&lt;cluster&gt; [&lt;atoms&gt;]]]
 
-Example: gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP 3
+  ---------------------
+   mandatory parameter
+  ---------------------
+   task_name  - the base file name excluding file extension(s)
+
+  ---------------------
+   optional parameters
+  ---------------------
+   solvent    - solvent name {SOL}
+
+   natoms     - number of atoms per solvent molecule {3};
+
+   range      - a set of radii specifying the spherical layer(s)
+                and possibly the width of the solvation shell
+                in the following format: &#39;Rext[,Rint[,dR/Rshl]]&#39;
+                {defaults: Rext = 1.0, Rint = 0.0}
+
+   cluster    - solute name(s) for species forming a cluster (comma-delimited)
+
+   atoms      - atom name(s), one per solute species (comma-delimited)
+
+  ------
+  NOTE1: If ony the solvent name is provided, the default solute species
+         to be treated as a cluster will be the first one found, which
+         corresponds to entry #2 in the &lt;task_name&gt;.ndx file.
+
+  NOTE2: If more than one solute name provided, the joint group for the respective
+         solutes must be found in the &lt;task_name&gt;.ndx file and be named as follows:
+         &#39;&lt;solute1&gt;_&lt;solute2&gt;&#39; (i.e. the solute names must be joined by underscore).
+         In this case all the specified solute species will be considered to form
+         a cluster which will be centered at the origin.
+
+  NOTE3: If the atom name(s) NOT given, i.e. solvent and solute names are specified,
+         solvent molecules are extracted from within the specified spherical
+         layer [Rint, Rext] with the solute cluster&#39;s COM placed at the origin;
+         In this case &#39;range&#39; should include either ONLY ONE value (Rext)
+         or ALL THREE values, where the last one must be either a (whole) number
+         of subdivisions (Nsub) to be considered between Rint and Rext,
+         or the radius increment (dR &lt; 1 nm) for stepwise iteration.
+
+  NOTE4: With the atom name(s) given, i.e. the 6-th (last) argument is present,
+         solvent molecules are exrtacted from within the solvation shells (Rshell)
+         around the atoms with the given name(s) found on the corresponding solute(s).
+  ------
+
+  ===============
+   Prerequisites
+  ===============
+   The following files must be found in the current directory:
+
+   &lt;task_name&gt;.mdp / &lt;task_name&gt;_noSOL.mdp (system without solvent)
+   &lt;task_name&gt;.top / &lt;task_name&gt;_noSOL.top (system without solvent)
+   &lt;task_name&gt;.tpr
+   &lt;task_name&gt;.gro
+   &lt;task_name&gt;.ndx
+
+  ----------
+   Examples
+  ----------
+  1. Single round of extraction of water molecules bound by sphere of radius 3.0 nm:
+     gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP3 3 3.0
+
+  2. Stepwise extraction of water molecules in spheres of radii in [1.0,3.0] with dR=0.5:
+     gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP3 3 3,1,0.5
+
+  3. Single round of extraction of water in solvation shells within 0.5 nm by C17 atoms
+     on SDS species within spherical layer between Rint=1.0 and Rext=3.0 nm:
+     gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP3 3 3,1,0.5 SDS C17
 </pre></div>
 </div>
-<p>One can automate this routine even further by running the script in a loop over all the subdirectories <code class="docutils literal notranslate"><span class="pre">eq*</span></code>:</p>
+<p>One can automate this routine even further by running the script in a loop over all
+the subdirectories <code class="docutils literal notranslate"><span class="pre">eq*</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq${i} TIP3 3; cd - ; done
 </pre></div>
 </div>
-<p>This command results in a number of configuration files created in each of the subdirectories, corresponding to
-the given cavity sizes. Check it, for example, in <code class="docutils literal notranslate"><span class="pre">eq0</span></code>:</p>
+<p>This command results in a number of configuration files created in each of the subdirectories,
+corresponding to the given cavity sizes. Check it, for example, in <code class="docutils literal notranslate"><span class="pre">eq0</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ls eq0/*_TIP3_*gro
 eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_0.5-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.25-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_2.0-nm.gro
 eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_0.75-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.5-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_2.5-nm.gro

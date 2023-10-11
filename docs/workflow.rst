@@ -196,12 +196,16 @@ Post-processing / analyses
 --------------------------
 
 The following scripts are provided to aid the post-simulation analyses of the generated simulation
-trajectories.
+trajectories (see the contents of subdirectory ``scripts``).
 
-- **gmx-pocket-solvation.bsh**
+- **ana-solvent.py3**
+
+- **gmx-ana-solvation.bsh**
 
 - **gmx-ana-gyration.bsh**
 
 - **gmx-ana-clusters.bsh**
 
-To familiarise with the scripts, users are advised to check their help pages.
+- **gmx-center-cluster.bsh**
+
+To familiarise with the scripts, users are advised to check their help pages!

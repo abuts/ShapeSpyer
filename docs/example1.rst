@@ -632,7 +632,7 @@ utility called ``ana-solvent.py3``:
 
 .. code-block:: text
 
-  $ ana-solvent.py3 -h
+  $ ana-solvent.py3 --help
 
     Extracting solvent molecules bound to within a sphere or a spherical layer.
     Optionally, also extracting solvation shell subset for specific atomic species.
@@ -678,17 +678,20 @@ very little from the box center:
 
   Input file extension: '.gro'
 
-  Doing: input 'SDS62-NAT62-wTIP3-eq0.gro' => output 'SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro'
+  Doing: input 'SDS62-NAT62-wTIP3-eq0.gro' => output 'SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro'
+
+  Reading GRO (box) file 'eq0/SDS62-NAT62-wTIP3-eq0-box.gro' ...
+  File 'eq0/SDS62-NAT62-wTIP3-eq0-box.gro' successfully read: nlines = 1
 
   Reading GRO file 'eq0/SDS62-NAT62-wTIP3-eq0.gro' ...
   Extracting solvent 'TIP3' molecules of 3 atoms within a spherical slice, R = [-1e-12, 1.0] ...
 
   Title: 'SDS solution with NAT counterions'
 
-  File 'eq0/SDS62-NAT62-wTIP3-eq0.gro' successfully read: nlines = 40375; natms = 39 / 3 = nmols = 13.0; Rc(rest) = 6.530198667213897 =?= 6.530198667213897
+  File 'eq0/SDS62-NAT62-wTIP3-eq0.gro' successfully read: nlines = 40375; natms = 252 / 3 = nmols = 84.0; Rc(rest) = 0.0035703150797072123 =?= 0.0035703150797072123
 
-  Writing molecule 1TIP3 into GRO file 'eq0/SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro' ...
-  File 'eq0/SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro' successfully written: nlines = 41 & natms = 39 / 39
+  Writing molecule 1TIP3 into GRO file 'eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro' ...
+  File 'eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro' successfully written: nlines = 254 & natms = 252 / 252
 
 As we see, the script created a new configuration file ``SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro``
 containing only the extracted water molecules. Below we visualise its contents overlayed on top
@@ -791,7 +794,7 @@ the subdirectories ``eq*``:
 
 .. code-block:: text
 
-  $ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq${i} TIP3 3; cd - ; done
+  $ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq${i} TIP3 3  3.0,0.5,0.25; cd - ; done
 
 This command results in a number of configuration files created in each of the subdirectories,
 corresponding to the given cavity sizes. Check it, for example, in ``eq0``:
@@ -799,28 +802,33 @@ corresponding to the given cavity sizes. Check it, for example, in ``eq0``:
 .. code-block:: text
 
   $ ls eq0/*_TIP3_*gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_0.5-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.25-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_2.0-nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_0.75-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.5-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_2.5-nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.0-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.75-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_3.0-nm.gro
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_0.5nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.0nm.gro
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_0.75nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.25nm.gro
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.0nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.5nm.gro
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.25nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.75nm.gro
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.5nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_3.0nm.gro
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.75nm.gro  eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro
 
 Additionally, the data for the number of water molecules and the corresponding number of atoms for each Rc have also been collected:
 
 .. code-block:: text
 
   $ ls eq0/*_TIP3_*dat
-  eq0/Rcavity.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-NATMS.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-NMOLS.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
+  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc-Natms.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc-Nmols.dat
 
   $ cat eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
-  # Radius of the spherical cavity / nm	# Number of solvent molecules 'TIP3' in cavity
-  0.5	20
-  0.75	63
-  1.0	84
-  1.25	99
-  1.5	171
-  1.75	314
-  2.0	560
-  2.5	1359
-  3.0	2741
+  # Radius of spherical cavity / nm       # Number of solvent molecules 'TIP3' in cavity
+  .500    20
+  .750    63
+  1.000   84
+  1.250   99
+  1.500   171
+  1.750   314
+  2.000   560
+  2.250   895
+  2.500   1359
+  2.750   1940
+  3.000   2741
 
 The data collected over all the equilibration stages are illustarted in the following graph.
 

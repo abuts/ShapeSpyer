@@ -94,6 +94,7 @@ class smlFile(ioFile):
         #matms = int(control[0])
 
         mpick = max(len(smlnames),len(smlids))
+        print(f"{self.__class__.__name__}.readInSmiles(): reading in {mpick} SMILES strings ...")
 
         ierr = 0
         nout = 1

@@ -122,6 +122,8 @@ class beauty:
 class help:
    opt_help   = "-h          | --help            : "
    HELP       = "show this help message and exit"
+   opt_yaml   = "-y          | --yaml            : "
+   YAML       = "use a .yaml file to configure options"
    opt_gopt   = "-g          | --gopt            : "
    GETOPT     = "use 'getopt' for parsing the script arguments (parameters); if not present, use 'argparser'"
    # IO
@@ -163,6 +165,8 @@ class help:
    SBUFF      = "solvation buffer size around the generated structure {2.0* nm}"
    opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
    DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{{DMIN} * nm}}"
+   opt_frc    = "    n/a     | --frc=<FRC>     : "
+   FRC        = "average fractions of the compounds in the structure; example: '[50,50]'"
    opt_mint   = "    n/a     | --mint=<MINT>     : "
    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
    opt_mext   = "    n/a     | --mext=<MEXT>     : "
@@ -195,6 +199,7 @@ class help:
        print(tb.ITALIC + " options :" + tb.END)
        print("------------")
        print(self.opt_help + self.HELP)
+       print(self.opt_yaml + self.YAML)
        print(self.opt_gopt + self.GETOPT)
        print(self.opt_verb + self.VERBOSE)
        print(self.opt_dir + self.DIRIO)

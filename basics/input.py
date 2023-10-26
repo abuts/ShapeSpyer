@@ -1,3 +1,15 @@
+"""
+.. module:: input
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
+   :synopsis: abstraction class for reading in input options and arguments in YAML format (for shape.py)
+
+.. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
+
+"""
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
@@ -10,15 +22,19 @@
 #                                                #
 ##################################################
 
-# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.4 (Beta)"
 
-# The origin of this software must not be misrepresented. If you redistribute or
-# alter and redistribute the source code in any practically usable form, you must
-# not claim that you wrote the original software. If you use this software in
-# a product, an acknowledgment in the product documentation would be appreciated
-# but is not required. Altered source versions must be plainly marked as such,
-# and must not be misrepresented as being the original software.
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: every Class and method/function must finish with a closing comment: 'end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 import yaml
 

@@ -1,0 +1,49 @@
+---
+# IO
+directory:
+    input : "inp"  # .
+    output : .     # .
+
+input:
+    file : "config_inp.gro"  # def: "config_inp.gro" / "compound.sml"
+#    base : null  # def: "config_inp"
+#    ext  : null  # def: ".gro"
+#    box  : null  # def: "config.box"
+
+output:
+#    file : "config_out.gro"  # def: "config_out.gro"
+    base : "config_out"      # "config_out" + suffices_based_on_input!  # null
+    ext  : ".gro"            # ".gro" / null
+
+# input molecule specs
+molecule:
+    types : "CTA" # []   - input molecules specified by their types (residue names)
+    mring : 15    # 1    - number of molecules in the lasrgest (equatorial) ring
+#    npick : 1     # 1 - number of molecules to pick up from input config
+#    indices: -1   # [-1] - input molecules specified by their indices
+#    mint  : []    # []   - indices of interior atoms (for each molecule)
+#    mext  : []    # []   - indices of exterior atoms (for each molecule)
+#    fracs : []    # []   - % fractions of molecules in the output assembly
+#    smiles: []    # SMILES strings for input molecules if shape = 'smiles'
+
+# shape specs
+shape: # shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']
+    type  : "ball"
+#    turns : 1
+#    steps : 1
+
+#flags:
+#    rev   : False
+#    pin   : False
+#    fxz   : False
+#    box   : False
+#    wav   : False
+#    random: True
+
+other:
+    minDist : 0.4  # 0.5 nm
+    slvBuff : 1.0  # 2.0 nm
+#    nlatt : 1
+#    nlatx : 1
+#    nlaty : 1
+#    nlatz : 1

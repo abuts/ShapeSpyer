@@ -1,16 +1,27 @@
 TO DO list
 ==========
 
-0. Unify the code style [ALL]:
-------------------------------
+0. Unify the code style and benchmarks [ALL]:
+---------------------------------------------
+
+0.1 Coding recommendations (to be followed!):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ - Preferably, use PyCharm IDE (community or educational edition) - helps a lot!
  - CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+ - Hint on method/function return data type(s), same for the interface arguments
  - One empty line between functions/methods & groups of interrelated imports
  - Two empty lines between Classes & after all the imports done
- - Every Class and method/function must finish with a closing comment: 'end of <its name>'
+ - Classes and methods/functions must finish with a closing comment: '# end of <its name>'
  - Meaningful DocStrings right after the definition (def) of Class/method/function/module
  - Comments must be meaningful and start with '# ' (hash symbol followed by a space)
  - Insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
  # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
+
+0.2 Testing and benchmarking (CI/CD):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ - Unit-tests to be produced from every single case-study included in 'examples' subdirectory
+ - Purified (=simplified) versions of these are to be included in 'bench' subdirectory [ALL]
+ - Make benchmarks (=unit-tests) part of the CI/CD merging workflow in the repo on GitLab [AB]
 
 1. Introduce topology features in Molecule class [AB - deadline?]:
 ------------------------------------------------------------------
@@ -44,7 +55,7 @@ TO DO list
 
 6. Provide support for MC (DL_MONTE) workflows [AB - deadline?]:
 ----------------------------------------------------------------
- - link with DLMONTE_Python package bia APIs etc
+ - link with DLMONTE_Python package via APIs etc
  - use DLMONTE_Python workflows
  - see if we can extend these ...
 

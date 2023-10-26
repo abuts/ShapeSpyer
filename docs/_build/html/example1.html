@@ -550,7 +550,7 @@ nanosecond of equilibration.</p>
 <p>The question remains though: whether the micelle adopts its natural compact structure with very
 little water content in its interior? - In order to check this we can employ the solvation analysis
 utility called <code class="docutils literal notranslate"><span class="pre">ana-solvent.py3</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 -h
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 --help
 
   Extracting solvent molecules bound to within a sphere or a spherical layer.
   Optionally, also extracting solvation shell subset for specific atomic species.
@@ -593,17 +593,20 @@ very little from the box center:</p>
 
 Input file extension: &#39;.gro&#39;
 
-Doing: input &#39;SDS62-NAT62-wTIP3-eq0.gro&#39; =&gt; output &#39;SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro&#39;
+Doing: input &#39;SDS62-NAT62-wTIP3-eq0.gro&#39; =&gt; output &#39;SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro&#39;
+
+Reading GRO (box) file &#39;eq0/SDS62-NAT62-wTIP3-eq0-box.gro&#39; ...
+File &#39;eq0/SDS62-NAT62-wTIP3-eq0-box.gro&#39; successfully read: nlines = 1
 
 Reading GRO file &#39;eq0/SDS62-NAT62-wTIP3-eq0.gro&#39; ...
 Extracting solvent &#39;TIP3&#39; molecules of 3 atoms within a spherical slice, R = [-1e-12, 1.0] ...
 
 Title: &#39;SDS solution with NAT counterions&#39;
 
-File &#39;eq0/SDS62-NAT62-wTIP3-eq0.gro&#39; successfully read: nlines = 40375; natms = 39 / 3 = nmols = 13.0; Rc(rest) = 6.530198667213897 =?= 6.530198667213897
+File &#39;eq0/SDS62-NAT62-wTIP3-eq0.gro&#39; successfully read: nlines = 40375; natms = 252 / 3 = nmols = 84.0; Rc(rest) = 0.0035703150797072123 =?= 0.0035703150797072123
 
-Writing molecule 1TIP3 into GRO file &#39;eq0/SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro&#39; ...
-File &#39;eq0/SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro&#39; successfully written: nlines = 41 &amp; natms = 39 / 39
+Writing molecule 1TIP3 into GRO file &#39;eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro&#39; ...
+File &#39;eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro&#39; successfully written: nlines = 254 &amp; natms = 252 / 252
 </pre></div>
 </div>
 <p>As we see, the script created a new configuration file <code class="docutils literal notranslate"><span class="pre">SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro</span></code>
@@ -698,32 +701,37 @@ which automates the job by calling the above script in a few useful scenarios.</
 </div>
 <p>One can automate this routine even further by running the script in a loop over all
 the subdirectories <code class="docutils literal notranslate"><span class="pre">eq*</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq${i} TIP3 3; cd - ; done
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq${i} TIP3 3  3.0,0.5,0.25; cd - ; done
 </pre></div>
 </div>
 <p>This command results in a number of configuration files created in each of the subdirectories,
 corresponding to the given cavity sizes. Check it, for example, in <code class="docutils literal notranslate"><span class="pre">eq0</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ls eq0/*_TIP3_*gro
-eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_0.5-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.25-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_2.0-nm.gro
-eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_0.75-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.5-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_2.5-nm.gro
-eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.0-nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_1.75-nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_3.0-nm.gro
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_0.5nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.0nm.gro
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_0.75nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.25nm.gro
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.0nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.5nm.gro
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.25nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.75nm.gro
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.5nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_3.0nm.gro
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.75nm.gro  eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro
 </pre></div>
 </div>
 <p>Additionally, the data for the number of water molecules and the corresponding number of atoms for each Rc have also been collected:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ls eq0/*_TIP3_*dat
-eq0/Rcavity.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-NATMS.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-NMOLS.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
+eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc-Natms.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc-Nmols.dat
 
 $ cat eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
-# Radius of the spherical cavity / nm # Number of solvent molecules &#39;TIP3&#39; in cavity
-0.5   20
-0.75  63
-1.0   84
-1.25  99
-1.5   171
-1.75  314
-2.0   560
-2.5   1359
-3.0   2741
+# Radius of spherical cavity / nm       # Number of solvent molecules &#39;TIP3&#39; in cavity
+.500    20
+.750    63
+1.000   84
+1.250   99
+1.500   171
+1.750   314
+2.000   560
+2.250   895
+2.500   1359
+2.750   1940
+3.000   2741
 </pre></div>
 </div>
 <p>The data collected over all the equilibration stages are illustarted in the following graph.</p>

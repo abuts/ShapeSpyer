@@ -39,20 +39,20 @@ import importlib.util
 # from numpy import exp, log
 
 # local project modules
-# import original.globals as org
-# from original.globals import *
+# import basics.globals as org
+# from basics.globals import *
 
 # all the above is imported by way of the below
-#from original.functions import *
-from original.help import *
-from original.input import *
-from original.globals import *
-from original.iofiles import *
+#from basics.functions import *
+from basics.help import *
+from basics.input import *
+from basics.globals import *
+from basics.iofiles import *
 
 from smio import iogro
 from stage.protovector import Vec3
-from stage.protoatom import Atom, Molecule  #, Molecule, MoleculeSet
-from stage.protoatom import MoleculeSet as MolSet
+from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
+from stage.protospecies import MoleculeSet as MolSet
 from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
 from designs.smiles import smlFile, Smiles
 

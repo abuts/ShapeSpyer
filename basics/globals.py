@@ -33,7 +33,7 @@ import os, sys, getopt
 import numpy as npy
 from numpy import sin, cos, double, random
 
-from original.help import DMIN, BUFF #, \
+from basics.help import DMIN, BUFF #, \
 #                          UnitM, InvM0, InvM1, InvM2, mnmol, mnatm, molnm, \
 #                          beauty, help
 

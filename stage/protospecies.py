@@ -1,5 +1,5 @@
 """
-.. module:: protoatom
+.. module:: protospecies
    :platform: Linux - tested, Windows - not tested
    :synopsis: abstraction classes for atoms, molecules and sets thereof
 
@@ -27,8 +27,8 @@ from math import sqrt, sin, cos #, acos
 from numpy import array, dot #, cross, random, double
 from numpy.linalg import norm
 
-from original.globals import TINY, Pi, InvM1
-from original.functions import vec_align_matrix
+from basics.globals import TINY, Pi, InvM1
+from basics.functions import vec_align_matrix
 from stage.protovector import Vec3
 
 

@@ -23,7 +23,7 @@
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
 
-from original.globals import *
+from basics.globals import *
 
 
 def read_mol_xyz(fname: str, rems, atms, axyz):

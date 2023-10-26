@@ -31,7 +31,7 @@ __version__ = "0.1.4 (Beta)"
 #import struct
 #import math
 
-from original.globals import *
+from basics.globals import *
 
 
 class ioFile(object):

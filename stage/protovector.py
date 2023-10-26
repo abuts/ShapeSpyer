@@ -27,7 +27,7 @@ from math import sqrt, acos
 from numpy import array, ndarray, dot, cross, double
 from numpy.linalg import norm
 
-from original.globals import TINY, UnitM, InvM0 #, InvM1, InvM2
+from basics.globals import TINY, UnitM, InvM0 #, InvM1, InvM2
 
 #from typing import TypeVar
 #_F = TypeVar('_F', float, double)

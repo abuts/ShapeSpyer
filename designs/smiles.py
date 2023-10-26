@@ -1,6 +1,6 @@
 """
 .. module:: smiles
-   :platform: Linux - tested, Windows - not tested
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
    :synopsis: abstraction classes for generating molecular compounds from/in smiles format
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
@@ -23,6 +23,16 @@
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
 
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: every Class and method/function must finish with a closing comment: 'end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
+
 import sys, re
 from math import sqrt, sin, cos  #, acos
 
@@ -35,7 +45,7 @@ from basics.functions import vec_align_matrix, get_mins, get_maxs
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule
 
-from smio.iofiles import ioFile
+from ioports.iofiles import ioFile
 
 
 class smlFile(ioFile):
@@ -53,8 +63,9 @@ class smlFile(ioFile):
         Flag to open the file upon creating the file object
 
     """
-    #def __init__(self, fname: str, fmode='r', try_open=False):
+
     def __init__(self, *args, **keys):
+    # def __init__(self, fname: str, fmode='r', try_open=False):
         super(smlFile, self).__init__( *args, **keys)
         if self._ext != '.sml':
             print("{self.__class__.__name__}:: Wrong extension '" +

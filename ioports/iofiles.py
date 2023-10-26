@@ -1,6 +1,6 @@
 """
 .. module:: iofiles
-   :platform: Linux - tested, Windows - not tested
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
    :synopsis: abstraction for input/output files
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
@@ -22,6 +22,16 @@
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: every Class and method/function must finish with a closing comment: 'end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 #import os
 #import sys

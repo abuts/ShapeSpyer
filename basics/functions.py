@@ -1,6 +1,6 @@
 """
 .. module:: functions
-   :platform: Linux - tested, Windows - not tested
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
    :synopsis: helper functions unfit for inclusion in any abstraction class
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
@@ -23,7 +23,19 @@
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
 
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: every Class and method/function must finish with a closing comment: 'end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
+
 from basics.globals import *
+#from ioports.ioxyz import *
+#from ioports.iofiles import *
 #from basics.iofiles import *
 
 def vec_align_matrix(fi, ti, invM=InvM0):

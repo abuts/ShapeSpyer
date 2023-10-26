@@ -1,0 +1,22 @@
+---
+directory:
+    input : inp
+    output : .
+
+input:
+    file : smiles_SDS.sml 
+
+output:
+    file : config_smiles_SDS.gro
+    #extension : .gro
+
+molecule:
+    names: SO4C12
+    #names : SDS
+    #ring : 15
+
+shape:
+    type : smiles
+
+#other:
+    #minDist : 0.4

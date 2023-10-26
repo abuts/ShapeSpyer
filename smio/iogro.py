@@ -31,10 +31,10 @@ __version__ = "0.1.4 (Beta)"
 #import struct
 #import math
 
-from original.globals import *
+from basics.globals import *
 from smio.iofiles import ioFile
-from stage.protoatom import Atom, Molecule
-from stage.protoatom import MoleculeSet as MolSet
+from stage.protospecies import Atom, Molecule
+from stage.protospecies import MoleculeSet as MolSet
 # from stage.protovector import Vec3, Point3, PointArr3
 
 

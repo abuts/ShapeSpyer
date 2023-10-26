@@ -4,10 +4,10 @@ stage package
 ..
     Submodules----------
 
-stage.protoatom module
-----------------------
+stage.protospecies module
+-------------------------
 
-.. automodule:: stage.protoatom
+.. automodule:: stage.protospecies
     :members:
     :undoc-members:
     :show-inheritance:

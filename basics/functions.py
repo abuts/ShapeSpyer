@@ -23,8 +23,8 @@
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
 
-from original.globals import *
-#from original.iofiles import *
+from basics.globals import *
+#from basics.iofiles import *
 
 def vec_align_matrix(fi, ti, invM=InvM0):
     f = fi / npy.linalg.norm(fi)

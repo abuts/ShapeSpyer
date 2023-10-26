@@ -28,11 +28,11 @@ from math import sqrt, sin, cos  #, acos
 from numpy import array, dot, random  #, cross, double
 from numpy.linalg import norm
 
-from original.help import DMIN, BUFF
-from original.globals import TINY, Pi, TwoPi, InvM1
-from original.functions import vec_align_matrix, get_mins, get_maxs
+from basics.help import DMIN, BUFF
+from basics.globals import TINY, Pi, TwoPi, InvM1
+from basics.functions import vec_align_matrix, get_mins, get_maxs
 from stage.protovector import Vec3
-from stage.protoatom import Atom, Molecule, MoleculeSet
+from stage.protospecies import Atom, Molecule, MoleculeSet
 
 class Ring(object):
     """

@@ -87,7 +87,7 @@ class InputParser:
                                    'fxz': False,
                                    'wav': False,
                                    'box': False,
-                                   'random': False
+                                   'random': True
                                    }
                          }
 
@@ -124,7 +124,7 @@ class InputParser:
     def setInpExt(self, value: str) -> None:
         self._options['input']['ext'] = value
 
-    def getInpBox(self) -> (str, bool):
+    def getInpBox(self) -> (str):
         return self._options['input']['box']
 
     def setInpBox(self, value: str) -> None:
@@ -306,41 +306,41 @@ class InputParser:
     def setNlatz(self, value: int) -> None:
         self._options['other']['nlatz'] = value
 
-    def getRev(self) -> int:
-        return self._options['other']['rev']
+    def getRev(self) -> bool:
+        return self._options['flags']['rev']
 
     def setRev(self, value: bool) -> None:
-        self._options['other']['rev'] = value
+        self._options['flags']['rev'] = value
 
     def getPin(self) -> bool:
-        return self._options['other']['pin']
+        return self._options['flags']['pin']
 
     def setPin(self, value: bool) -> None:
-        self._options['other']['pin'] = value
+        self._options['flags']['pin'] = value
 
     def getFxz(self) -> bool:
-        return self._options['other']['fxz']
+        return self._options['flags']['fxz']
 
     def setFxz(self, value: bool) -> None:
-        self._options['other']['fxz'] = value
+        self._options['flags']['fxz'] = value
 
     def getWav(self) -> bool:
-        return self._options['other']['wav']
+        return self._options['flags']['wav']
 
     def setWav(self, value: bool) -> None:
-        self._options['other']['wav'] = value
+        self._options['flags']['wav'] = value
 
-    def getBox(self) -> str:
-        return self._options['other']['box']
+    def getBox(self) -> bool:
+        return self._options['flags']['box']
 
-    def setBox(self, value: str) -> None:
-        self._options['other']['box'] = value
+    def setBox(self, value: bool) -> None:
+        self._options['flags']['box'] = value
 
     def getRandom(self) -> bool:
-        return self._options['other']['random']
+        return self._options['flags']['random']
 
     def setRandom(self, value: bool) -> None:
-        self._options['other']['random'] = value
+        self._options['flags']['random'] = value
 
     def readYaml(self, yamlFile):
         with open(yamlFile, 'r') as file:

@@ -33,7 +33,7 @@ __version__ = "0.1.4 (Beta)"
 
 # import this to be able to check for the 'installed' status of am external package
 # one will also need to import sys (but that's done anyway)
-import importlib.util
+# import importlib.util
 
 # system modules (for parsing arguments, options, handling IO/errors)
 # import os, sys, getopt
@@ -54,11 +54,10 @@ import importlib.util
 # from basics.globals import *
 
 # all the above is imported by way of the below
-#from basics.functions import *
+# from basics.functions import *
 from basics.help import *
 from basics.input import *
 from basics.globals import *
-#from basics.iofiles import *
 
 from ioports.ioxyz import *
 from ioports import iogro
@@ -94,509 +93,64 @@ if nargs < 1:
 
 def main(argv):
 
-    import argparse
-
     global Pi    #; Pi = npy.pi
     global TwoPi #; TwoPi = 2.0 * Pi
     global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
     global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
 
     sname = os.path.basename(argv[0])
-    #sname = "shape.py"
 
     print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
           f" TINY = {TINY}, HUGE = {HUGE}\n")
 
-
     # DEFAULTS & CONVENTIONS
     dinp = '.'
     dout = '.'
-    # name = 'config_out'
-    # sbox = '.box'
     sxyz = '.xyz'
     spdb = '.pdb'
     sgro = '.gro'
     ssml = '.sml'
-    # iext = sgro
-    # oext = sgro
-
-    # GROMACS INPUT / OUTPUT
-    # finp = 'config_inp.gro'
-    # fout = 'config_out.gro'
-    fwav = 'config_wav.xyz'
-    # fsml = 'smiles.sml'
-
-    # DL_POLY INPUT / OUTPUT
-    # fcfg = 'CONFIG'
-    # fhst = 'HISTORY'
-    # ftrj = 'TRAJOUT'
 
     exts = [sgro, sxyz, ssml] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
-
-    # INPUT RELATED
-    # npick  = 1       # number of molecular species to pick up from input         #
-    # molid  =-1       # ID of molecule (residue) to pick up from input              #
-    # molids = []      # IDs of molecules (residues) to pick up from input        #
-    # mext   = []      # indices of backbone exterior atoms - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)    #
-    # mint   = []      # indices of backbone interior atoms - 38 'C12' for SDS (CHARMM-36)             #
-    # fracs  = []      # list of fractions for multicomponent structures        #
-    # resnm  = 'ANY'   # name of residue (molecule) to pick up from input         #
-    # resnms = []      # list of residue (molecule) names to pick up from input          #
-    smiles = []      # SMILES style input for molecules to be generated from scratch (no input config file then!)
-    is_smiles = False
-
-    #AB: deprecated - removing atoms between two indices
-    #mbeg = -1  # atoms exclusion range - beginning
-    #mend = -1  # atoms exclusion range - end
-
-    # OUTPUT RELATED
-    # shape = 'ring'  # name of the shape to create     #  ==
-    # nmols = 1       # number of molecules (residues) in the largest ring within a shape (structure)    #
-    # nturn = 1       # number of rings / turns in a structure                    #
-    # nstep = 0       # number of layer steps per turn in a pitched band       #
-    # alpha = 0.0     # initial azimuth for each molecule              #
-    # theta = 0.0     # initial altitude for each molecule                #
-    # rcav  = 0.1     # cavity radius                                         #
-    # dimin = DMIN    # minimum distance between molecules = 0.5 nm by default          #
-    # sbuff = BUFF    # solvation buffer size = 2.0 nm by default              #
-
-    # LATTICE NUMBERS
-    # nlatt = 1  # N (cubic)
-    # nlatx = 1  # Nx
-    # nlaty = 1  # Ny
-    # nlatz = 1  # Nz
-
-    # SWITCHES
-    # is_wav    = False
-    # is_box    = False  # read box/cell specs from a separate file (TODO)
-    is_flatxz = False  # XZ-flattened initial orientation of each molecule
-    is_revert = False  # reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
-    is_pinned = False  # pinned-through ball or vesicle (with holes on its sides: +/-X, +/-Y, +/-Z)
-    is_random = False  # random placement of molecules in a ball or vesicle
 
     # SUPPORTED SHAPES
     shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
 
-    # ARGUMENTS & HELP - START
+    # AB: default surface XYZ file
+    fwav = 'config_wav.xyz'
 
-    inpPars = InputParser()
+    # AB: default GROMACS INPUT / OUTPUT
+    # finp = 'config_inp.gro'
+    # fout = 'config_out.gro'
+    # fsml = 'smiles.sml'
 
-    hlp = help()
-    tb  = beauty()
+    # AB: default DL_POLY INPUT / OUTPUT
+    # fcfg = 'CONFIG'
+    # fhst = 'HISTORY'
+    # ftrj = 'TRAJOUT'
 
-    if argv[1] in ('-g', '--gopt'):
-        argv.pop(1)
-        #print(f"{sname}::main(): Using 'getopt' ...\n")
+    # AB: COMMAND-LINE / YAML INPUT / HELP - START
 
-        if argv[1] in ('-h','--help'):
-            hlp.show(sname)
-            print(f"End of help (nothing done)")
-            sys.exit(0)
+    inpPars = InputParser()  # AB: initialising with defaults
+    inpPars.parseCLI(argv)   # AB: reading-in and parsing command-line input
 
-        try:
-            opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:w:",
-                         ["rev", "pin", "fxz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                          "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
-                          "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
-        except getopt.GetoptError:
-            print(f"{sname}::main(): Too few options: " + argv + "\n")
-            print(f"{sname}::main(): Try: " + sname + " --help\n")
-            sys.exit(1)
+    # AB: COMMAND-LINE / YAML INPUT / HELP - END
 
-        for opt, arg in opts:
-            if opt in ("-d", "--dio"):
-                #update inpPars._DirInp to = this
+### AB: resetting globals just in case
 
-                dio = arg.split(',')
-                if len(dio) > 1:
-                    if len(dio) > 2:
-                        print(f"\n{sname}::main(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
-                    inpPars.setDirInp(str(dio[0].rstrip()))
-                    inpPars.setDirOut(str(dio[1].rstrip()))
-                    print(f"{sname}::main(): Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
-                else:
-                    inpPars.setDirInp(str(arg.rstrip()))
-                    inpPars.setDirOut(inpPars.getDirInp())
-                    print(f"{sname}::main(): Got dir_inp = '" + dinp + "' = dir_out = '" + dout + "'")
-            elif opt in ("-b", "--box"):
-                is_box = True
-                inpPars.setBox(arg.rstrip())  #AB: TODO - reading the box/cell specs from a separate file?
-            elif opt in ("-i", "--inp"):
-                inpPars.setInpFile(arg.rstrip())
-            elif opt in ("-o", "--out"):
-                inpPars.setOutBase(arg.rstrip()) #OutBase + OutExt = OutFile
-            elif opt in ("-x", "--xout"):
-                inpPars.setOutExt(arg.rstrip())
-            elif opt in ("-s", "--shape"):
-                inpPars.setShapeType(arg.rstrip())
-            elif opt in ("-p", "--npick"):
-                inpPars.setNumMols(max(abs(int(arg)), 1))
-            elif opt in ("-n", "--nmols"):
-                inpPars.setMring(int(arg))
-                # nmols = max(abs(int(arg)),1)
-            elif opt in ("-m", "--molids"):
-                idsl = arg.split(',')
-                if len(idsl) > 1:
-                    inpPars.setMolid(max(abs(int(idsl[0])), 0))
-                    for id in idsl:
-                        inpPars.setMolInd((max(abs(int(id)), 0)))
-                else:
-                    inpPars.setMolid(max(abs(int(arg)), 0))
-            elif opt in ("-r", "--rnames"):
-                names = arg.split(',')
-                if len(names) > 1:
-                    inpPars.setResnm(str(names[0].rstrip()))
-                    for nm in names:
-                        inpPars.setMolNames((str(nm.rstrip())))
-                else:
-                    inpPars.setResnm(str(arg.rstrip()))
-                    inpPars.setMolNames(str(arg.rstrip()))
-                if inpPars.getResnm() == '***': inpPars.setResnm('ALL')
-            elif opt in ("-c", "--cavr"):
-                inpPars.setRadius(float(arg))
-            elif opt in ("-t", "--turns"):
-                # shape = 'ring'
-                inpPars.setTurns(int(arg))
+    BUFF = inpPars.getSbuff()
+    DMIN = inpPars.getMinDist()
 
-            #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
-            #elif opt in ("--tstep"):
-            #    shape = 'ring'
-            #    nstep = int(arg)
-            #    if abs(nstep) > 0: shape = 'band'
+    if inpPars.getRadius() < DMIN:
+        print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
+        inpPars.setRadius(DMIN)
 
-            elif opt in ("--alpha"):
-                inpPars.setAlpha(float(arg))
-            elif opt in ("--theta"):
-                inpPars.setTheta(float(arg))
-            elif opt in ("--dmin"):
-                inpPars.setMinDist(float(arg))
-            elif opt in ("--sbuff"):
-                inpPars.setSbuff(float(arg))
-            elif opt in ("--fxz"):
-                is_flatxz = True
-            elif opt in ("--pin"):
-                is_pinned = True
-            elif opt in ("--rev"):
-                is_revert = True
-            elif opt in ("--frc"):
-                is_random = True
-                frclist = arg.strip().replace('[','').replace(']','').split(',')
-                inpPars.setFracs([])
-                for frcl in frclist:
-                    inpPars.setFracs(float(frcl), 0, append=True)
+    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+          f" TINY = {TINY}, HUGE = {HUGE}\n")
 
-            elif opt in ("--mint"):
-                nums = arg.split(',')
-                for num in nums:
-                    inpPars.setMint((max(abs(int(num)), 0)))
-            elif opt in ("--mext"):
-                nums = arg.split(',')
-                for num in nums:
-                    inpPars.setMext((max(abs(int(num)), 0)))
-            elif opt in ("--nl"):
-                inpPars.setNlatt(abs(int(arg)))
-                inpPars.setNlatx(inpPars.getNlatt())
-                inpPars.setNlaty(inpPars.getNlatt())
-                inpPars.setNlatz(inpPars.getNlatt())
-            elif opt in ("--nx"):
-                inpPars.setNlatx(abs(int(arg)))
-            elif opt in ("--ny"):
-                inpPars.setNlaty(abs(int(arg)))
-            elif opt in ("--nz"):
-                inpPars.setNlatz(abs(int(arg)))
-            else:
-                print(f"{sname}::main(): Unrecognised option(s): " + arg + "\n")
-                print(f"{sname}::main(): Try: " + sname + " --help\n")
-                sys.exit(1)
+###
 
-        # TODO: do it poprerly?..
-        # AB: have to reassign the global based on the user input
-        DMIN = inpPars.getMinDist()
-
-        inpPars.setOutFile(str(inpPars.getOutBase() + inpPars.getOutExt()))
-
-        if inpPars.getRadius() < DMIN:
-            print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            inpPars.setRadius(DMIN)
-
-        print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-              f" TINY = {TINY}, HUGE = {HUGE}\n")
-
-    elif argv[1] in ('-y', '--yaml'):
-
-        # AB: making sure the PyYaml module is found and loading correctly!
-        pyyaml = 'yaml'
-        if pyyaml in sys.modules:
-            print(f"{sname}::main(): {pyyaml!r} found in sys.modules - proceeding ...")
-        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-            # here we do the actual 'import module'
-            #module = importlib.util.module_from_spec(spec)
-            #sys.modules[pyyaml] = module
-            #spec.loader.exec_module(module)
-            yaml = importlib.util.module_from_spec(spec)
-            sys.modules[pyyaml] = yaml
-            spec.loader.exec_module(yaml)
-            print(f"{sname}::main(): {pyyaml!r} has been successfully imported - proceeding ...")
-        else:
-            print(f"{sname}::main(): {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{sname}::main(): Please use command line options instead!..")
-            sys.exit(0)
-
-        # Check for flag, and if the third argument is a yaml file, read it
-        if ('.yaml') or ('.yml') in argv[2]:
-            inpPars.readYaml(argv[2])
-
-        DMIN = inpPars.getMinDist()
-
-        if inpPars.getMolInd() == 1:
-            inpPars.setMolInd([1])
-        if inpPars.getRadius() < DMIN:
-            inpPars.setRadius(DMIN)
-            print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-
-        print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-                  f" TINY = {TINY}, HUGE = {HUGE}\n")
-
-    else:
-        #argv.pop(1)
-        #print(f"{sname}::main(): Using 'argparser' ...\n")
-
-        if argv[1] in ('-h','--help'):
-            hlp.header()
-        parser = argparse.ArgumentParser(prog=sname,
-                                         usage=tb.BOLD + sname + " -i <INP> -o <OUT> -s <SHAPE> [options]" + tb.END,
-                                         description=None,
-                                         epilog="End of help (nothing done)")
-
-        # IO
-        parser.add_argument('-g','--gopt', action="store_false", required=False,
-                            help=hlp.GETOPT) #"switch to use 'getopt' for parsing the sname arguments")
-        # verbosity
-        parser.add_argument("-v","--verbose", action="store_true", required=False,
-                            help=hlp.VERBOSE) #"verbosity switch [OFF]") # a switch
-
-        parser.add_argument('-d','--dio', default='.', required=False, metavar='IODIR',
-                            help=hlp.DIRIO) #"directory(ies) for input/output files {'.'*}")
-        parser.add_argument('-b','--box', default='shape.box', required=False, metavar='IBOX',
-                            help=hlp.BOXINP) #"input file specifying box dimensions (3 values) or cell matrix (9 values) "
-                                 #"{shape.box*/<name>.box}")
-        parser.add_argument('-i','--inp', default='config_inp.gro', required=True, metavar='IFILE',
-                            help=hlp.FINAME) ##"input configuration file containing molecule(s) coordinates "
-                                 #"{config_inp.gro*/<name>.gro/<name>.xyz}")
-        parser.add_argument('-o', '--out', default='config_out', required=True, metavar='ONAME',
-                            help=hlp.FONAME) #"'base_name' of the output configuration file without extension {config_out*}")
-        parser.add_argument('-x', '--xout', default='.gro', required=False, metavar='OEXT',
-                            help=hlp.FOEXT) #"output file extension {.gro*/.xyz/.pdb?}")
-        # parameters
-        #shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
-        parser.add_argument('-s', '--shape', default='ring', required=True,
-                            help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
-        parser.add_argument("-p", "--npick", type=int, default=1,
-                            help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
-        parser.add_argument("-m", "--molids", default='-1',
-                            help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
-        parser.add_argument('-r', '--rnames', default='ANY', required=False,
-                            help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-        parser.add_argument("-n", "--nmols", type=int, default=1,
-                            help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
-        parser.add_argument("-c", "--cavr", type=float, default=0.0,
-                            help=hlp.CAVR) #"radius of internal cavity {1.0*}")
-        parser.add_argument("-t", "--turns", type=int, default=1,
-                            help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-
-        #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
-        #parser.add_argument("--tstep", type=int, default=1,
-        #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
-
-        parser.add_argument("--alpha", type=float, default=0.0,
-                            help=hlp.ALPHA) #"initial azimuth for each molecule in degrees {0.0*}")
-        parser.add_argument("--theta", type=float, default=0.0,
-                            help=hlp.THETA) #"initial altitude for each molecule in degrees {0.0*}")
-        parser.add_argument("--sbuff", type=float, default=2.0,
-                            help=hlp.SBUFF) #
-        parser.add_argument("--dmin", type=float, default=0.5,
-                            help=hlp.DMIN) #
-        parser.add_argument("--frc", default=[], required=False, #type=list,
-                            help=hlp.FRC)
-        parser.add_argument("--mint", default='', required=False, #type=list,
-                            help=hlp.MINT) #
-        parser.add_argument("--mext", default='', required=False, #type=list,
-                            help=hlp.MEXT) #
-        parser.add_argument("--nl", type=int, default=1,
-                            help=hlp.NL) #
-        parser.add_argument("--nx", type=int, default=1,
-                            help=hlp.NX) #
-        parser.add_argument("--ny", type=int, default=1,
-                            help=hlp.NY) #
-        parser.add_argument("--nz", type=int, default=1,
-                            help=hlp.NZ) #
-
-        # switches
-        parser.add_argument("--rev", action="store_true", required=False,
-                            help=hlp.REVERSE) #"use reverse atom indexing, i.e. opposite to the input indexing [OFF]") # a switch!
-        parser.add_argument("--pin", action="store_true", required=False,
-                            help=hlp.PINNED) #"create a 'pinned-through' vesicle, i.e. with holes on its six sides [OFF]") # a switch!
-        parser.add_argument("--fxz", action="store_true", required=False,
-                            help=hlp.FLATTEN) #"use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis "
-                                 #"before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
-
-        args = parser.parse_args()
-        print(args)
-
-        if args.dio :
-            dio = args.dio.split(',')
-            if len(dio) > 1:
-                if len(dio) > 2:
-                    print(f"\n{sname}::main(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
-                inpPars.setDirInp(str(dio[0].rstrip()))
-                inpPars.setDirOut(str(dio[1].rstrip()))
-                print(f"{sname}::main(): Got dir_inp = '" + dinp + "' =?= dir_out = '" + dout + "'")
-            else:
-                inpPars.setDirInp(str(args.dio.rstrip()))
-                inpPars.setDirOut(inpPars.getDirInp())
-            print(f"{sname}::main(): Got dir_inp = '" + dinp + "' = dir_out = '" + dout + "'")
-
-        if args.box :  # opt in ("-b", "--box"):
-            is_box = True
-            inpPars.setBox(args.box.rstrip()) #AB: TODO - reading the box/cell specs from a separate file?
-
-        if args.inp :  # opt in ("-i", "--inp"):
-            inpPars.setInpFile(args.inp)
-
-        if args.out :  # opt in ("-o", "--out"):
-            inpPars.setOutBase(args.out.rstrip())
-
-        if args.xout : #  opt in ("-x", "--xout"):
-            inpPars.setOutExt(args.xout.rstrip())
-
-        if args.shape :  # elif opt in ("-s", "--shape"):
-            inpPars.setShapeType(args.shape.rstrip())
-
-        if args.npick :  # elif opt in ("-p", "--npick"):
-            inpPars.setNumMols(max(abs(int(args.npick)), 1))
-
-        if args.nmols :  # elif opt in ("-n", "--nmols"):
-            inpPars.setMring(int(args.nmols))
-            # nmols = max(abs(int(arg)),1)
-
-        if args.molids :  # elif opt in ("-m", "--inpPars.getMolInd()"):
-            inpPars.delMolInd()
-            idsl = args.molids.split(',')
-            if len(idsl)>1:
-                inpPars.setMolid(max(abs(int(idsl[0])), 0))
-                for idm in idsl:
-                    inpPars.setMolInd((max(abs(int(idm)), 0)))
-            else:
-                inpPars.setMolid(max(abs(int(idsl[0])), 0))
-
-        if args.rnames :  # elif opt in ("-r", "--rnames"):
-            names = args.rnames.split(',')
-            if len(names)>1:
-                inpPars.setResnm(str(names[0].rstrip()))
-                for nm in names:
-                    inpPars.setMolNames((str(nm.rstrip())))
-            else:
-                inpPars.setResnm(str(args.rnames.rstrip()))
-                inpPars.setMolNames(str(args.rnames.rstrip()))
-            if inpPars.getResnm() == '***': inpPars.setResnm('ALL')
-
-        # TODO: do it poprerly?..
-        # AB: have to reassign the global based on the user input
-        if args.dmin :
-            inpPars.setMinDist(float(args.dmin))
-            DMIN = inpPars.getMinDist()
-
-        if args.cavr :  # elif opt in ("-c", "--cavr"):
-            inpPars.setRadius(float(args.cavr))
-
-        if inpPars.getRadius() < DMIN:
-            print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            inpPars.setRadius(DMIN)
-
-        print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-              f" TINY = {TINY}, HUGE = {HUGE}\n")
-
-        if args.turns :  # elif opt in ("-t", "--turns"):
-            # shape = 'ring'
-            inpPars.setTurns(args.turns)
-
-        # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
-        #if args.tstep :  # elif opt in ("--tstep"):
-        #    #shape = 'ring'
-        #    nstep = int(args.tstep)
-        #    if abs(nstep) > 0: shape = 'band'
-
-        if args.alpha :  # elif opt in ("--alpha"):
-            inpPars.setAlpha(float(args.alpha))
-
-        if args.theta :  # elif opt in ("--theta"):
-            inpPars.setTheta(float(args.theta))
-
-        if args.sbuff :  # elif opt in ("--sbuff"):
-            inpPars.setSbuff(float(args.sbuff))
-
-        if args.fxz :  # elif opt in ("--fxz"):
-            is_flatxz = True
-
-        if args.pin :  # elif opt in ("--pin"):
-            is_pinned = True
-
-        if args.rev :  # elif opt in ("--rev"):
-            is_revert = True
-
-        if args.frc :  # elif opt in ("--mint"):
-            is_random = True
-            frclist = args.frc.strip().replace('[','').replace(']','').split(',')
-            inpPars.setFracs([])
-            for frcl in frclist:
-                inpPars.setFracs(float(frcl), 0, append=True)
-
-        if args.mint :  # elif opt in ("--mint"):
-            nums = args.mint.split(',')
-            if len(nums)>1:
-                for num in nums:
-                    inpPars.setMint((max(abs(int(num)), 0)))
-            else:
-                inpPars.setMint((max(abs(int(args.mint)), 0)))
-
-        if args.mext :  # elif opt in ("--mext"):
-            nums = args.mext.split(',')
-            if len(nums)>1:
-                for num in nums:
-                    inpPars.setMext((max(abs(int(num)), 0)))
-            else:
-                inpPars.setMext((max(abs(int(args.mext)), 0)))
-
-        if args.nl :  # elif opt in ("--nl"):
-            inpPars.setNlatt(abs(args.nl)) #abs(int(args.nl))
-            inpPars.setNlatx(inpPars.getNlatt())
-            inpPars.setNlaty(inpPars.getNlatt())
-            inpPars.setNlatz(inpPars.getNlatt())
-
-        if args.nx :  # elif opt in ("--nx"):
-            if inpPars.getNlatt() > 1:
-                inpPars.setNlatx(inpPars.getNlatt())
-            else:
-                inpPars.setNlatx(abs(args.nx)) #abs(int(args.nx))
-        if args.ny :  # elif opt in ("--ny"):
-            if inpPars.getNlatt() > 1:
-                inpPars.setNlatx(inpPars.getNlatt())
-            else:
-                inpPars.setNlaty(abs(args.ny)) #abs(int(args.ny))
-        if args.nz :  # elif opt in ("--nz"):
-            if inpPars.getNlatt() > 1:
-                inpPars.setNlatx(inpPars.getNlatt())
-            else:
-                inpPars.setNlatz(abs(args.nz)) #abs(int(args.nz))
-
-        if args.verbose:
-            print(f"{sname}::main(): Verbose mode is ON")
-        else:
-            print(f"{sname}::main(): Verbose mode is OFF")
-
-
-    # ARGUMENTS & HELP - END
-    # ARGUMENTS ANALYSIS - START
+    # AB: ARGUMENTS ANALYSIS - START
 
     print(f"{sname}::main(): Parsing the arguments, options and parameters - DONE\n")
 
@@ -627,11 +181,11 @@ def main(argv):
     if inpPars.getShapeType() == 'waves': ishape = -2
     if inpPars.getShapeType() == 'smiles': ishape = -1
     if abs(ishape) > 5 or ishape in {4, -1}:
-        is_random = False
+        inpPars.setFlagRandom(False)
         inpPars.delFracs()
 
     if abs(ishape) == 3 or abs(ishape) == 5 or ishape == 2:
-        is_pinned = (ishape < 0)
+        inpPars.setFlagPin(ishape < 0)
         ishape = abs(ishape)
         if inpPars.getMring() < 2:
             inpPars.setRadius(max(inpPars.getRadius(), DMIN * abs(inpPars.getMring()) / TwoPi)) # min radius of the interior surface
@@ -654,7 +208,7 @@ def main(argv):
 
     if iext == ssml:
         if ishape == -1:
-            is_smiles = True
+            inpPars.setFlagSmiles(True)
         else:
             print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() +
                   "' for shape '"+ inpPars.getShapeType() +"' - try '-i smiles.sml -s smiles' ...\n")
@@ -704,7 +258,8 @@ def main(argv):
         print(f"\n{sname}::main(): Number of layers to generate msurf = {msurf} {len(inpPars.getFracs())} -> {inpPars.getFracs()} ...")
 
     mpick = inpPars.getNumMols()-1
-    if is_random:
+
+    if inpPars.getFlagRandom():
         mpick = -mpick
 
     setname = ''
@@ -722,7 +277,8 @@ def main(argv):
     print(f"{sname}::main(): Created {mols_in} - empty input list of species")
     mols_out = []
     print(f"{sname}::main(): Created {mols_out} - empty (output) list of species")
-    if not is_smiles:
+
+    if not inpPars.getFlagSmiles():
         for i in range(inpPars.getNumMols()):
             mols_out.append(MolSet(0, 0, sname=inpPars.getResnm(), stype='output'))
             print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
@@ -779,13 +335,13 @@ def main(argv):
     else:
         inpPars.setTheta(0.0)
 
-    if is_flatxz:
+    if inpPars.getFlagFxz():
         inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
-    if is_revert:
+    if inpPars.getFlagRev():
         inpPars.setOutBase(inpPars.getOutBase() + '_rev')
-    if is_random:
+    if inpPars.getFlagRandom():
         inpPars.setOutBase(inpPars.getOutBase() + '_frc')
-    if is_pinned:
+    if inpPars.getFlagPin():
         inpPars.setOutBase(inpPars.getOutBase() + '_pin')
 
     fout = str(inpPars.getOutBase() + inpPars.getOutExt())
@@ -836,8 +392,9 @@ def main(argv):
 
             # Reading input for molecules
 
-            if is_smiles:
+            if inpPars.getFlagSmiles():
                 snames = []
+                smiles = []  # SMILES style input for molecules to be generated from scratch (no input config file then!)
 
                 fsml = smlFile(dfinp)
                 fsml.readInSmiles(rems_inp, smiles, snames, gbox, inpPars.getMolNames(), inpPars.getMolInd())
@@ -935,7 +492,7 @@ def main(argv):
                                     mend = inpPars.getMext()[m]
                                     inpPars.setMext(inpPars.getMint()[m], m) #Need to be able to change items @ Mint and Mex indices
                                     inpPars.setMint(mend, m)
-                                    is_revert = not is_revert
+                                    inpPars.setFlagRev(not inpPars.getFlagRev())
                                 mols_in[m][n].setBoneBeg(inpPars.getMext()[m])
                                 mols_in[m][n].setBoneEnd(inpPars.getMint()[m])
                             elif mols_in[m][n].name == 'SDS':
@@ -948,7 +505,7 @@ def main(argv):
                                 mend = mols_in[m][n].getBoneBeg()
                                 mols_in[m][n].setBoneBeg(mols_in[m][n].getBoneEnd())
                                 mols_in[m][n].setBoneEnd(mend)
-                            mols_in[m][n].setBoneOrder(is_revert)
+                            mols_in[m][n].setBoneOrder(inpPars.getFlagRev())
 
                     print(f"{sname}::main(): Read-in molecule 'bone' indices: {inpPars.getMint()} ... {inpPars.getMext()} ->  "
                           f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
@@ -972,8 +529,9 @@ def main(argv):
                     hmax = npy.amax(hbox)
                     print(f"{sname}::main(): Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
-                    is_box = True
-                    if not is_box:
+
+                    inpPars.setFlagBox(True)
+                    if not inpPars.getFlagBox():
                         gbox[0] = 0.0
                         gbox[1] = 0.0
                         gbox[2] = 0.0
@@ -1103,7 +661,9 @@ def main(argv):
                                     while frnd > inpPars.getFracs()[0][m]:
                                         m += 1
 
-                                mols_in[m][0].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_revert,
+                                mols_in[m][0].alignBoneWithVec(tvec,
+                                                               is_flatxz=inpPars.getFlagFxz(),
+                                                               is_invert=inpPars.getFlagRev(),
                                                                be_verbose=True)
                                 inpPars.delMint()
                                 inpPars.delMext() #Next two lines append to list:
@@ -1174,9 +734,13 @@ def main(argv):
                 elif ishape == 5:  # spherical vesicle
 
                     Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(nmols=inpPars.getMring(), frcl=inpPars.getFracs(), # mpick=mpick,
-                         is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
-                         # irrelevant here: alpha=alpha, theta=theta)
+                         mols_inp=mols_in, mols_out=mols_out).make(
+                                                              nmols=inpPars.getMring(),
+                                                              frcl=inpPars.getFracs(), # mpick=mpick,
+                                                              is_flatxz=inpPars.getFlagFxz(),
+                                                              is_invert=inpPars.getFlagRev(),
+                                                              is_pinned=inpPars.getFlagPin())
+                                                              # AB: irrelevant here: alpha=alpha, theta=theta)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -1187,9 +751,13 @@ def main(argv):
                 elif ishape == 3:  # ball = spherical micelle
 
                     Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(nmols=inpPars.getMring(), frcl=inpPars.getFracs(), # mpick=mpick,
-                         is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
-                         # irrelevant here: alpha=alpha, theta=theta)
+                         mols_inp=mols_in, mols_out=mols_out).make(
+                                                              nmols=inpPars.getMring(),
+                                                              frcl=inpPars.getFracs(), # mpick=mpick,
+                                                              is_flatxz=inpPars.getFlagFxz(),
+                                                              is_invert=inpPars.getFlagRev(),
+                                                              is_pinned=inpPars.getFlagPin())
+                                                              # AB: irrelevant here: alpha=alpha, theta=theta)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -1202,9 +770,14 @@ def main(argv):
                     frcl = inpPars.getFracs()
                     if len(inpPars.getFracs()) > 0: frcl = inpPars.getFracs()[0]
                     Rod(nturns=inpPars.getTurns(), rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
-                            mols_inp=mols_in, mols_out=mols_out).make(
-                        alpha=inpPars.getAlpha(), theta=inpPars.getTheta(), nmols=inpPars.getMring(), frcs=frcl,
-                        is_flatxz=is_flatxz, is_invert=is_revert, is_pinned=is_pinned)
+                        mols_inp=mols_in, mols_out=mols_out).make(
+                                                             alpha=inpPars.getAlpha(),
+                                                             theta=inpPars.getTheta(),
+                                                             nmols=inpPars.getMring(),
+                                                             frcs=frcl,
+                                                             is_flatxz=inpPars.getFlagFxz(),
+                                                             is_invert=inpPars.getFlagRev(),
+                                                             is_pinned=inpPars.getFlagPin())
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -1226,10 +799,14 @@ def main(argv):
                     if len(inpPars.getFracs()) > 0: frcl = inpPars.getFracs()[0]
                     Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                         alpha=inpPars.getAlpha(), theta=inpPars.getTheta(),
-                        nmols=inpPars.getMring(), frcs=frcl,
-                         is_flatxz=is_flatxz, is_invert=is_revert)
-                         # irrelevant here: is_pinned = is_pinned)
+                                                              alpha=inpPars.getAlpha(),
+                                                              theta=inpPars.getTheta(),
+                                                              nmols=inpPars.getMring(),
+                                                              frcs=frcl,
+                                                              is_flatxz=inpPars.getFlagFxz(),
+                                                              is_invert=inpPars.getFlagRev(),
+                                                              is_pinned=inpPars.getFlagPin())
+                                                              # AB: irrelevant here: is_pinned = is_pinned)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")

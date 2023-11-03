@@ -21,37 +21,47 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  - Unit-tests to be produced from every single case-study included in 'examples' subdirectory
  - Purified (=simplified) versions of these are to be included in 'bench' subdirectory [ALL]
- - Make benchmarks (=unit-tests) part of the CI/CD merging workflow in the repo on GitLab [AB]
+ - Create benchmarks (=unit-tests) as part of the CI/CD merging workflow in the repo [AB - 30 Nov'23]
 
-1. Introduce topology features in Molecule class [AB - deadline?]:
-------------------------------------------------------------------
- - bonds, angles, dihedrals (torsion angles)
+1. Introduce topology features in Molecule class [AB, MD - see specific deadlines below]:
+-----------------------------------------------------------------------------------------
+ - bonds, angles, dihedrals (torsion angles) [MD ~ 30 Nov'23+]
  - make sure these are unified between Smiles and Molecule classes
- - methods for altering these, based on Crankshaft/Pivot Monte Carlo (MC)
+ - Mariam: working on topology descriptors (bonds, angles, dihedrals) in stage.protospecies.Molecule()
+   * bonds:  [ia, ib, r0, (func, func_pars)]
+   * angles: [ia, ib, ic, a0, (func, func_pars)]
+   * dihedrals: [ia, iab, ic, id, (func, func_pars)]
+ - internal FF: hard spheres for crude MC [AB ~ 30 Nov'23]
+ - methods for altering these, based on Crankshaft/Pivot Monte Carlo (MC) [AB ~ Xmas'23]
  - method for a molecule rotation MC move
  - method for a molecule translation MC move
  - methods for regrowth and reptation MC moves?
  - try to make all the above consistent and compatible with MDverse / MDAnalysis package
-
-2. Introduce a module / class for coarse-graining [AB,MS - deadline?]:
+ 
+2. Introduce a module / class for coarse-graining [AB,MS ~ Xmas'23+]:
 ----------------------------------------------------------------------
- - use YAML or Jason formatted input file(s)
+ - use YAML or Json(?) formatted input file(s)
  - see if XML input could also be supported (for compatibility with DL_CGMAP and VOTCA packages)
  - provide compatibility with DPD models (DL_MESO package)
 
-3. Introduce module(s) / classe(s) for force-fields [AB,MD,CY - deadline?]:
+3. Introduce module(s) / classe(s) for force-fields [AB,MD,CY - 30 Nov'23 + Xmas'23+]:
 ---------------------------------------------------------------------------
  - create Python API ports (wrapper functions/methods?) to MoSDeF package(s) -> OPLS-AA
  - general force-field generation via calling DL_FIELD (a black-box for now) -> Amber/CHARMM/OPLS
+ - DL_FIELD API: atomic 3D XYZ configuration plus FF format -> topology specs plus FF returned
+ - DLF force-fields: written into a file of a particular format (*DL_POLY* / Gromacs / NAMD) [CY ~ 31 Jan'23]
+ - Shapespyer API: return topology in the above format (bonds, angles, dihedrals)
+ - Soft deadline: end of January (for whatever progress)
 
-4. Introduce API porting from/to SasView (SAScalc) [AB - deadline?]:
+4. Introduce API porting from/to SasView (SAScalc) [AB - Xmas'23+]:
 --------------------------------------------------------------------
  - remains to see what needs to be done (work with JD & TS) ...
 
 5. Provide support for DPD (DL_MESO) workflows [MS - deadline?]:
 ----------------------------------------------------------------
  - start with scripts for a basic workflow, similar to existing bash-scripts (gmx-*.bsh)
- - MS to decide ...
+ - Python equivalents of workflow scripts for DPD / DL_MESO:
+ - stage.protosims.apiDPD [MS ~ Xmas'23], simMC [AB ~ Xmas'23] / apiDLM [AB ~ 28 Feb'24] 
 
 6. Provide support for MC (DL_MONTE) workflows [AB - deadline?]:
 ----------------------------------------------------------------
@@ -62,4 +72,10 @@
 7. Provide support for NAMD workflows [VL - deadline?]:
 -------------------------------------------------------
  - start with mono- and bi-layer structure generation (see designs/protoshape.py)
- - see what can be done for / with NAMD ...
+ - POPC test with a single molecule: add Charmm-36 native FF (atom names convention)
+ - NAMD workflow: psfgen / CgenFF script(s) for generating NAMD topology and force-field files.
+ - introduce atom naming pertaining to NAMD / Charmm convention 
+ - in the fisrt instance use pasfgen / CgenFF scripts withoitn the workflows like in bash script.
+ - add a mono- / bi-layer 2d grids in class Lattice (module desings) for placing molecules onto.
+ - Soft deadline for mono- / bi-layer method : Xmas 2023
+ - Soft deadline for CgenFF/psfgen scripts in the workflow: end of November 

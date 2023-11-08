@@ -24,7 +24,7 @@
  - Create benchmarks (=unit-tests) as part of the CI/CD merging workflow in the repo [AB - 30 Nov'23]
 
 0.3 Git commits, branches and pull/push rules:
-----------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  - In case there is no 'master' branch in your local repository (clone), create it:
    while the 'main' branch is in focus (git checkout main; git checkout -b master)
  - Only pull from / push to the remote origin (GitLab) while the 'master' is in focus
@@ -45,9 +45,9 @@
  - bonds, angles, dihedrals (torsion angles) [MD ~ 30 Nov'23+]
  - make sure these are unified between Smiles and Molecule classes
  - Mariam: working on topology descriptors (bonds, angles, dihedrals) in stage.protospecies.Molecule()
-   - bonds:  [ia, ib, r0, (func, func_pars)]
-   - angles: [ia, ib, ic, a0, (func, func_pars)]
-   - dihedrals: [ia, iab, ic, id, (func, func_pars)]
+    - bonds:  [ia, ib, r0, (func, func_pars)]
+    - angles: [ia, ib, ic, a0, (func, func_pars)]
+    - dihedrals: [ia, iab, ic, id, (func, func_pars)]
  - internal FF: hard spheres for crude MC [AB ~ 30 Nov'23]
  - methods for altering these, based on Crankshaft/Pivot Monte Carlo (MC) [AB ~ Xmas'23]
  - method for a molecule rotation MC move

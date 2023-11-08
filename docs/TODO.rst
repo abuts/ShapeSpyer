@@ -23,14 +23,31 @@
  - Purified (=simplified) versions of these are to be included in 'bench' subdirectory [ALL]
  - Create benchmarks (=unit-tests) as part of the CI/CD merging workflow in the repo [AB - 30 Nov'23]
 
+0.3 Git commits, branches and pull/push rules:
+----------------------------------------------
+ - In case there is no 'master' branch in your local repository (clone), create it:
+   while the 'main' branch is in focus (git checkout main; git checkout -b master)
+ - Only pull from / push to the remote origin (GitLab) while the 'master' is in focus
+   (git checkout master; git pull / git push ...)
+ - All development tasks must be done in local branches (a branch per a single task) 
+   and only committed when ready (i.e. when the task is done) to be included in the remote (GitLab)
+ - After committing to your local branch (git commit -m 'Commit description'), 
+   immediately change to the 'master' branch (git checkout master),
+   pull from the remote (git pull), try to merge your branch (git merge 'branch_name'), 
+   resolve the popping up conflicts if any, and only then push to the remote origin 
+   (git push origin master)
+ - After successfully pushing to remote 'origin master', go online (GitLab)
+   to create a merge request (master -> main) for the newly pushed commit,
+   and then see if it is successful (passed the CI/CD tests and was approved)!
+
 1. Introduce topology features in Molecule class [AB, MD - see specific deadlines below]:
 -----------------------------------------------------------------------------------------
  - bonds, angles, dihedrals (torsion angles) [MD ~ 30 Nov'23+]
  - make sure these are unified between Smiles and Molecule classes
  - Mariam: working on topology descriptors (bonds, angles, dihedrals) in stage.protospecies.Molecule()
-   * bonds:  [ia, ib, r0, (func, func_pars)]
-   * angles: [ia, ib, ic, a0, (func, func_pars)]
-   * dihedrals: [ia, iab, ic, id, (func, func_pars)]
+   - bonds:  [ia, ib, r0, (func, func_pars)]
+   - angles: [ia, ib, ic, a0, (func, func_pars)]
+   - dihedrals: [ia, iab, ic, id, (func, func_pars)]
  - internal FF: hard spheres for crude MC [AB ~ 30 Nov'23]
  - methods for altering these, based on Crankshaft/Pivot Monte Carlo (MC) [AB ~ Xmas'23]
  - method for a molecule rotation MC move
@@ -69,7 +86,7 @@
  - use DLMONTE_Python workflows
  - see if we can extend these ...
 
-7. Provide support for NAMD workflows [VL - deadline?]:
+7. Provide support for NAMD workflows [VL - see below]:
 -------------------------------------------------------
  - start with mono- and bi-layer structure generation (see designs/protoshape.py)
  - POPC test with a single molecule: add Charmm-36 native FF (atom names convention)

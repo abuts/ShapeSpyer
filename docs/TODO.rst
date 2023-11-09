@@ -28,7 +28,9 @@
  - In case there is no 'master' branch in your local repository (clone), create it:
    while the 'main' branch is in focus (git checkout main; git checkout -b master)
  - Only pull from / push to the remote origin (GitLab) while the 'master' is in focus
-   (git checkout master; git pull / git push ...)
+   (git checkout master; git pull origin main / git push origin master)
+   NOTE: pulling from 'origin main' to local 'master'
+   whereas pushing to 'origin master' from local 'master'
  - All development tasks must be done in local branches (a branch per a single task) 
    and only committed when ready (i.e. when the task is done) to be included in the remote (GitLab)
  - After committing to your local branch (git commit -m 'Commit description'), 

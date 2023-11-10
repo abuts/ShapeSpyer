@@ -28,7 +28,7 @@ __version__ = "0.1.4 (Beta)"
 # TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # import this to be able to check for the 'installed' status of am external package
@@ -138,7 +138,7 @@ def main(argv):
 
 ### AB: resetting globals just in case
 
-    BUFF = inpPars.getSbuff()
+    BUFF = inpPars.getSolvBuff()
     DMIN = inpPars.getMinDist()
 
     if inpPars.getRadius() < DMIN:
@@ -154,11 +154,11 @@ def main(argv):
 
     print(f"{sname}::main(): Parsing the arguments, options and parameters - DONE\n")
 
-    if len(inpPars.getMolInd()) >= 1:
-        inpPars.setMolid(inpPars.getMolInd()[0])
+    if len(inpPars.getMolIDs()) >= 1:
+        inpPars.setMolID(inpPars.getMolIDs()[0])
     else:
-        inpPars.delMolInd()
-        inpPars.setMolInd(inpPars.getMolid())
+        inpPars.delMolIDs()
+        inpPars.setMolIDs(inpPars.getMolID())
 
     if len(inpPars.getMolNames()) >= 1:
         inpPars.setResnm(inpPars.getMolNames()[0])
@@ -215,16 +215,16 @@ def main(argv):
             sys.exit(2)
 
     print(f"{sname}::main(): Requested molecule names and ids: {inpPars.getMolNames()} -> {inpPars.getResnm()} & "
-          f"{inpPars.getMolInd()} -> {inpPars.getMolid()} ({inpPars.getNumMols()})\n")
+          f"{inpPars.getMolIDs()} -> {inpPars.getMolID()} ({inpPars.getNumMols()})\n")
 
     print(f"{sname}::main(): Requested molecule 'bone' indices: {inpPars.getMint()} ... {inpPars.getMext()} & "
           f"({inpPars.getNumMols()})\n")
 
-    if inpPars.getNumMols() != len(inpPars.getMolNames()) or inpPars.getNumMols() != len(inpPars.getMolInd()):
-        mpick = max(len(inpPars.getMolNames()),len(inpPars.getMolInd()))
+    if inpPars.getNumMols() != len(inpPars.getMolNames()) or inpPars.getNumMols() != len(inpPars.getMolIDs()):
+        mpick = max(len(inpPars.getMolNames()),len(inpPars.getMolIDs()))
         print(f"{sname}::main(): Number of requested unique molecules ({inpPars.getNumMols()}) =/= "
           f"number of given molecule names ({len(inpPars.getMolNames())}) or "
-              f"number of given molecule indices ({len(inpPars.getMolInd())}) - setting it to {mpick}")
+              f"number of given molecule indices ({len(inpPars.getMolIDs())}) - setting it to {mpick}")
         inpPars.setNumMols(mpick)
         #sys.exit(1)
 
@@ -283,90 +283,121 @@ def main(argv):
             mols_out.append(MolSet(0, 0, sname=inpPars.getResnm(), stype='output'))
             print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
-    # AB: add unique solute (residue) names as a suffix to the output file name
-    inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getResnm() + '_' + inpPars.getShapeType())
-
-    if inpPars.getNumMols() > 1:
-        #if npick != len(mint):
-        #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-        #          f"number of 'bone' internal indices ({len(mint)})")
-        #    sys.exit(1)
-        #if npick != len(mext):
-        #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-        #          f"number of 'bone' external indices ({len(mext)})")
-        #    sys.exit(1)
-        if abs(ishape) > 5:
-            inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getNumMols()) + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-        elif ishape in {-1,-2}:
-            inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getNumMols()))
-        else:
-            inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getNumMols()) + '_mr-' + str(inpPars.getMring()))
-    elif ishape in {-1,-2}:
-        pass
-        #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
-    elif abs(ishape) > 5:
-        inpPars.setOutBase(inpPars.getOutBase() + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+    oext = ''
+    if isinstance(inpPars.getOutFile(),str):
+        if len(inpPars.getOutFile()) > 4:
+            oext = inpPars.getOutFile()[-4:]
+            print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
+            if (oext not in exts):  # and inpPars.getOutFile() != 'CONFIG-MOL':
+                print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
+                sys.exit(0)
+            inpPars.setOutBase(inpPars.getOutFile()[:-4])
+            inpPars.setOutExt(oext)
     else:
-        inpPars.setOutBase(inpPars.getOutBase()+ '_mr-' + str(inpPars.getMring()))
-
-    if inpPars.getTurns() == -1: inpPars.setTurns(1)
-    if inpPars.getTurns() > 1:
-        inpPars.setOutBase(inpPars.getOutBase() + '_ndte-' + str(inpPars.getTurns()))
-    elif inpPars.getTurns() < -1:
-        inpPars.setOutBase(inpPars.getOutBase() + '_ndto-' + str(abs(inpPars.getTurns())))
-        inpPars.setNstep(0)
-
-    if inpPars.getNstep() > 0:
-        inpPars.setOutBase(inpPars.getOutBase() + '_nstu-' + str(inpPars.getNstep()))
-    elif inpPars.getNstep() < 0:
-        inpPars.setOutBase(inpPars.getOutBase() + '_nstd-' + str(abs(inpPars.getNstep())))
-
-    if inpPars.getAlpha() > TINY:
-        inpPars.setOutBase(inpPars.getOutBase() + '_azml-' + str(inpPars.getAlpha()))
-    elif inpPars.getAlpha() < -TINY:
-        inpPars.setOutBase(inpPars.getOutBase() + '_azmr-' + str(abs(inpPars.getAlpha())))
-    else:
-        inpPars.setAlpha(0.0)
-
-    if inpPars.getTheta() > TINY:
-        inpPars.setOutBase(inpPars.getOutBase() + '_altu-' + str(inpPars.getTheta()))
-    elif inpPars.getTheta() < -TINY:
-        inpPars.setOutBase(inpPars.getOutBase() + '_altd-' + str(abs(inpPars.getTheta())))
-    else:
-        inpPars.setTheta(0.0)
-
-    if inpPars.getFlagFxz():
-        inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
-    if inpPars.getFlagRev():
-        inpPars.setOutBase(inpPars.getOutBase() + '_rev')
-    if inpPars.getFlagRandom():
-        inpPars.setOutBase(inpPars.getOutBase() + '_frc')
-    if inpPars.getFlagPin():
-        inpPars.setOutBase(inpPars.getOutBase() + '_pin')
+        print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
 
     fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-    if len(inpPars.getOutExt()) < 1:
-        inpPars.setOutExt(fout[-4:])
-        if '.' not in inpPars.getOutExt():
-            inpPars.setOutExt('')
+    inpPars.setOutFile(fout)
 
-    if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
-        print(f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
-        sys.exit(3)
-    elif len(inpPars.getOutExt()) < 1 and fout != 'CONFIG':
-        print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
-        sys.exit(3)
-    # else :
-    #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
+    if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
+        if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
+            print(f"{sname}::main(): User-provided output file name base '{inpPars.getOutBase()}' (given separately)")
+            if isinstance(inpPars.getOutExt(),str) and len(inpPars.getOutExt()) > 0 and inpPars.getOutExt()[0] == '.':
+                print(f"{sname}::main(): User-provided output file extension '{inpPars.getOutExt()}' (given separately)")
+            else:
+                print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
+                sys.exit(0)
+        else:
+            print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
+            sys.exit(0)
 
-    print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
+#    else:  # the extension was not set separately (in CLI), i.e. was determined by the output file name
+
+        if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
+            print(
+                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+            sys.exit(3)
+        elif len(inpPars.getOutExt()) < 1 and fout != 'CONFIG':
+            print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
+            sys.exit(3)
+        # else :
+        #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
+
+        # AB: add unique solute (residue) names as a suffix to the output file name
+        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getResnm() + '_' + inpPars.getShapeType())
+
+        if inpPars.getNumMols() > 1:
+            #if npick != len(mint):
+            #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+            #          f"number of 'bone' internal indices ({len(mint)})")
+            #    sys.exit(1)
+            #if npick != len(mext):
+            #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+            #          f"number of 'bone' external indices ({len(mext)})")
+            #    sys.exit(1)
+            if abs(ishape) > 5:
+                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getNumMols()) + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+            elif ishape in {-1,-2}:
+                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getNumMols()))
+            else:
+                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getNumMols()) + '_mr-' + str(inpPars.getMring()))
+        elif ishape in {-1,-2}:
+            pass
+            #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
+        elif abs(ishape) > 5:
+            inpPars.setOutBase(inpPars.getOutBase() + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+        else:
+            inpPars.setOutBase(inpPars.getOutBase()+ '_mr-' + str(inpPars.getMring()))
+
+        if inpPars.getTurns() == -1: inpPars.setTurns(1)
+        if inpPars.getTurns() > 1:
+            inpPars.setOutBase(inpPars.getOutBase() + '_ndte-' + str(inpPars.getTurns()))
+        elif inpPars.getTurns() < -1:
+            inpPars.setOutBase(inpPars.getOutBase() + '_ndto-' + str(abs(inpPars.getTurns())))
+            inpPars.setNstep(0)
+
+        if inpPars.getNstep() > 0:
+            inpPars.setOutBase(inpPars.getOutBase() + '_nstu-' + str(inpPars.getNstep()))
+        elif inpPars.getNstep() < 0:
+            inpPars.setOutBase(inpPars.getOutBase() + '_nstd-' + str(abs(inpPars.getNstep())))
+
+        if inpPars.getAlpha() > TINY:
+            inpPars.setOutBase(inpPars.getOutBase() + '_azml-' + str(inpPars.getAlpha()))
+        elif inpPars.getAlpha() < -TINY:
+            inpPars.setOutBase(inpPars.getOutBase() + '_azmr-' + str(abs(inpPars.getAlpha())))
+        else:
+            inpPars.setAlpha(0.0)
+
+        if inpPars.getTheta() > TINY:
+            inpPars.setOutBase(inpPars.getOutBase() + '_altu-' + str(inpPars.getTheta()))
+        elif inpPars.getTheta() < -TINY:
+            inpPars.setOutBase(inpPars.getOutBase() + '_altd-' + str(abs(inpPars.getTheta())))
+        else:
+            inpPars.setTheta(0.0)
+
+        if inpPars.getFlagFxz():
+            inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
+        if inpPars.getFlagRev():
+            inpPars.setOutBase(inpPars.getOutBase() + '_rev')
+        if inpPars.getFlagRandom():
+            inpPars.setOutBase(inpPars.getOutBase() + '_frc')
+        if inpPars.getFlagPin():
+            inpPars.setOutBase(inpPars.getOutBase() + '_pin')
+
+        fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+        if len(inpPars.getOutExt()) < 1:
+            inpPars.setOutExt(fout[-4:])
+            if '.' not in inpPars.getOutExt():
+                inpPars.setOutExt('')
+
+        print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
 
     if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
-        if inpPars.getOutFile() != 'config_out.gro':
-            print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
-        else:
-            inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
-            print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
+        # if inpPars.getOutFile() != 'config_out.gro':
+        #     print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
+        # else:
+        inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
+        print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
     # ARGUMENTS ANALYSIS - END
 
@@ -397,7 +428,7 @@ def main(argv):
                 smiles = []  # SMILES style input for molecules to be generated from scratch (no input config file then!)
 
                 fsml = smlFile(dfinp)
-                fsml.readInSmiles(rems_inp, smiles, snames, gbox, inpPars.getMolNames(), inpPars.getMolInd())
+                fsml.readInSmiles(rems_inp, smiles, snames, gbox, inpPars.getMolNames(), inpPars.getMolIDs())
 
                 #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
                 dbkinks = ['C','O','P']
@@ -462,8 +493,7 @@ def main(argv):
             elif inpPars.getInpFile()[-4:] == sgro:
 
                 fgro = iogro.groFile(dfinp)
-                fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolInd()))
-
+                fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
                 if len(inpPars.getMint()) < len(mols_in):
                     inpPars.delMint()
@@ -586,7 +616,7 @@ def main(argv):
 
                 print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
                 print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
-                print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSbuff()) + "' for solvation buffer \n")
+                print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
                 if ishape == -2:  # surface placement
 
@@ -786,7 +816,7 @@ def main(argv):
 
                     Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(), ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
                             mols_inp=mols_in, mols_out=mols_out,
-                            alpha=inpPars.getAlpha(), theta=inpPars.getTheta(), hbuf=inpPars.getSbuff(), ishape=ishape)
+                            alpha=inpPars.getAlpha(), theta=inpPars.getTheta(), hbuf=inpPars.getSolvBuff(), ishape=ishape)
 
                     for mols in mols_out:
                         print(mols, len(mols))
@@ -811,7 +841,7 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                if inpPars.getSbuff() > 0.2:
+                if inpPars.getSolvBuff() > 0.2:
                     rcom = Vec3()
                     coms = []
                     cmin = npy.array(gbox)
@@ -839,7 +869,7 @@ def main(argv):
                         print(f"{sname}::main(): molset [{mt}] Rcom = {coms[mt]}")
                     rcom /= wtot
                     print(f"{sname}::main(): overall Rcom = {rcom}")
-                    cbox = npy.array([inpPars.getSbuff(), inpPars.getSbuff(), inpPars.getSbuff()])
+                    cbox = npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()])
                     cbox += cmax - cmin
                     print(f"{sname}::main(): updated gbox {gbox} -> {cbox}\n")
                     rcom0 = Vec3()

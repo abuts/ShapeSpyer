@@ -34,7 +34,7 @@ __version__ = "0.1.4 (Beta)"
 # TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # system modules for parsing arguments & options
@@ -44,48 +44,49 @@ import importlib.util
 
 from basics.help import *
 
-global DMIN; DMIN = 0.5  # nm - rescale for Angstroms!
-global BUFF; BUFF = 2.0  # nm - rescale for Angstroms!
+global DMIN; # DMIN = 0.5  # nm - rescale for Angstroms!
+global BUFF; # BUFF = 2.0  # nm - rescale for Angstroms!
 
 class InputParser:
 
     def __init__(self):
-        self._options = {'directory': {'input': '.',
+        self._options = {'directory': {'input' : '.',
                                        'output': '.'
                                        },
                          'input': {'file': 'config_inp.gro',
-                                   'base': 'config_inp',
-                                   'ext': None,
-                                   'box': 'config.box'
+                                   'base': None,  # 'config_inp',
+                                   'ext' : None,  # '.gro'
+                                   'box' : None   # 'config.box'
                                    },
-                         'output': {'file': 'config_out.gro',
+                         'output': {'file': None,  # 'config_out.gro',
                                     'base': 'config_out',
-                                    'ext': None
+                                    'ext' : '.gro'
                                     },
-                         'shape': {'type': 'ring',
+                         'shape': {'type'  : 'ring',
                                    'radius': 0.5*DMIN,
-                                   'turns': 1
+                                   'turns' : 1
                                    },
-                         'molecule': {'number': 1, # 'npick': 1,  # in former implementation
-                                      'resnm': 'ANY',
-                                      'names': [],
+                         'molecule': {'resnm'  : 'ANY',
+                                      'names'  : [],
                                       'indices': [],
-                                      'molid': -1,
-                                      'mring': 1
+                                      'fracs'  : [],
+                                      'molid'  : -1,
+                                      'npick'  : 1,
+                                      'mring'  : 1
+                                      #'smiles' : []
                                       },
                          'angle': {'alpha': 0.0,
                                    'theta': 0.0
                                    },
                          'other': {'minDist': DMIN,
-                                   'sbuff': BUFF,
-                                   'mint':  [],
-                                   'mext':  [],
-                                   'fracs': [],
-                                   'nstep': 0,
-                                   'nlatt': 1,
-                                   'nlatx': 1,
-                                   'nlaty': 1,
-                                   'nlatz': 1
+                                   'slvBuff': BUFF,
+                                   'mint'   : [],
+                                   'mext'   : [],
+                                   'nstep'  : 0,
+                                   'nlatt'  : 1,
+                                   'nlatx'  : 1,
+                                   'nlaty'  : 1,
+                                   'nlatz'  : 1
                                    },
                          'flags':{ 'rev': False,
                                    'pin': False,
@@ -93,7 +94,7 @@ class InputParser:
                                    'wav': False,
                                    'box': False,
                                    'smiles': False,
-                                   'random': True
+                                   'random': False  # True
                                    }
                          }
 
@@ -149,10 +150,10 @@ class InputParser:
         self._options['output']['base'] = value
 
     def getOutExt(self) -> str:
-        return self._options['output']['extension']
+        return self._options['output']['ext']
 
     def setOutExt(self, value: str) -> None:
-        self._options['output']['extension'] = value
+        self._options['output']['ext'] = value
 
     def getShapeType(self) -> str:
         return self._options['shape']['type']
@@ -173,27 +174,27 @@ class InputParser:
         self._options['shape']['turns'] = value
 
     def getNumMols(self) -> int:
-        return self._options['molecule']['number']
+        return self._options['molecule']['npick']
 
     def setNumMols(self, value: int) -> None:
-        self._options['molecule']['number'] = value
+        self._options['molecule']['npick'] = value
 
-    def getMolInd(self) -> int:
+    def getMolIDs(self) -> int:
         return self._options['molecule']['indices']
 
-    def setMolInd(self, value: int, index=None) -> None:
+    def setMolIDs(self, value: int, index=None) -> None:
         if index is not None:
             self._options['molecule']['indices'][index] = value
         else:
             self._options['molecule']['indices'].append(value)
 
-    def delMolInd(self) -> None:
+    def delMolIDs(self) -> None:
         self._options['molecule']['indices'].clear()
 
-    def getMolid(self) -> int:
+    def getMolID(self) -> int:
         return self._options['molecule']['molid']
 
-    def setMolid(self, value: int) -> None:
+    def setMolID(self, value: int) -> None:
         self._options['molecule']['molid'] = value
 
     def getMolNames(self) -> (list, str):
@@ -232,11 +233,11 @@ class InputParser:
     def setTheta(self, value: float) -> None:
         self._options['angle']['theta'] = value
 
-    def getSbuff(self) -> float:
-        return self._options['other']['sbuff']
+    def getSolvBuff(self) -> float:
+        return self._options['other']['slvBuff']
 
-    def setSbuff(self, value: float) -> None:
-        self._options['other']['sbuff'] = value
+    def setSolvBuff(self, value: float) -> None:
+        self._options['other']['slvBuff'] = value
 
     def getMinDist(self) -> float:
         return self._options['other']['minDist']
@@ -269,18 +270,18 @@ class InputParser:
         self._options['other']['mext'].clear()
 
     def getFracs(self) -> list:
-        return self._options['other']['fracs']
+        return self._options['molecule']['fracs']
 
     def setFracs(self, value: (list, int), index=None, append=True) -> None:
         if index is not None and append is True:
-            self._options['other']['fracs'][index].append(value)
+            self._options['molecule']['fracs'][index].append(value)
         elif index is not None and not append:
-            self._options['other']['fracs'][index] = value
+            self._options['molecule']['fracs'][index] = value
         else:
-            self._options['other']['fracs'].append(value)
+            self._options['molecule']['fracs'].append(value)
 
     def delFracs(self) -> None:
-        self._options['other']['fracs'].clear()
+        self._options['molecule']['fracs'].clear()
 
     def getNstep(self) -> int:
         return self._options['other']['nstep']
@@ -366,7 +367,7 @@ class InputParser:
         # goes through each key and updates the dictionary attribute to these new values, using setattr
         for categ, opt in argd.items():
             for opt, val in argd[categ].items():
-                if isinstance(self._options[categ][opt], list):
+                if self._options[categ][opt] is not None and isinstance(self._options[categ][opt], list):
                     if isinstance(val, list):  # and len(val) > 0:
                         for v in val:
                             self._options[categ][opt].append(v)
@@ -377,20 +378,21 @@ class InputParser:
 
         print(f"\n{self.__class__.__name__}.readYaml(1): options = {self._options}")
 
-        self._options['molecule']['number'] = max(abs(int(self._options['molecule']['number'])), 1)
+        #self._options['output']['base'] = self._options['output']['file'][:-4]
+        #self._options['output']['ext'] = self._options['output']['file'][-4:]
+
+        self._options['molecule']['npick'] = max(abs(int(self._options['molecule']['npick'])), 1)
         self._options['molecule']['mring'] = int(self._options['molecule']['mring'])
-        self._options['output']['base'] = self._options['output']['file'][:-4]
-        self._options['output']['extension'] = self._options['output']['file'][-4:]
+
+        if self._options['molecule']['names'] == ['***']:
+            self._options['molecule']['resnm'] = 'ALL'
+        if len(self._options['molecule']['fracs']) >= 1:
+            self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
+            self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
 
         self._options['other']['nlatx'] = self._options['other']['nlatt']
         self._options['other']['nlaty'] = self._options['other']['nlatt']
         self._options['other']['nlatz'] = self._options['other']['nlatt']
-
-        if self._options['molecule']['names'] == ['***']:
-            self._options['molecule']['resnm'] = 'ALL'
-        if len(self._options['other']['fracs']) >= 1:
-            self._options['other']['fracs'] = [float(i) for i in self._options['other']['fracs']]
-            self._options['other']['fracs'] = [self._options['other']['fracs']]
 
         print(f"\n{self.__class__.__name__}.readYaml(2): options = {self._options}")
 
@@ -459,11 +461,11 @@ class InputParser:
                 elif opt in ("-m", "--molids"):
                     idsl = arg.split(',')
                     if len(idsl) > 1:
-                        self.setMolid(max(abs(int(idsl[0])), 0))
+                        self.setMolID(max(abs(int(idsl[0])), 0))
                         for id in idsl:
-                            self.setMolInd((max(abs(int(id)), 0)))
+                            self.setMolIDs((max(abs(int(id)), 0)))
                     else:
-                        self.setMolid(max(abs(int(arg)), 0))
+                        self.setMolID(max(abs(int(arg)), 0))
                 elif opt in ("-r", "--rnames"):
                     names = arg.split(',')
                     if len(names) > 1:
@@ -530,7 +532,7 @@ class InputParser:
                     print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
                     sys.exit(1)
 
-            self.setOutFile(str(self.getOutBase() + self.getOutExt()))
+            #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
 
             # TODO: do it poprerly?..
             # AB: have to reassign the global based on the user input
@@ -567,8 +569,8 @@ class InputParser:
             if ('.yaml') or ('.yml') in argv[2]:
                 self.readYaml(argv[2])
 
-            if self.getMolInd() == 1:
-                self.setMolInd([1])
+            if self.getMolIDs() == 1:
+                self.setMolIDs([1])
 
             # TODO: do it poprerly?..
             # AB: have to reassign the global based on the user input
@@ -703,14 +705,14 @@ class InputParser:
                 self.setMring(int(args.nmols))
 
             if args.molids :
-                self.delMolInd()
+                self.delMolIDs()
                 idsl = args.molids.split(',')
                 if len(idsl)>1:
-                    self.setMolid(max(abs(int(idsl[0])), 0))
+                    self.setMolID(max(abs(int(idsl[0])), 0))
                     for idm in idsl:
-                        self.setMolInd((max(abs(int(idm)), 0)))
+                        self.setMolIDs((max(abs(int(idm)), 0)))
                 else:
-                    self.setMolid(max(abs(int(idsl[0])), 0))
+                    self.setMolID(max(abs(int(idsl[0])), 0))
     
             if args.rnames :
                 names = args.rnames.split(',')

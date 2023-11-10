@@ -4,7 +4,7 @@
 # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
 input :
     path : "./inp"
-    file : "SDS-single2.gro"  # def: "config_inp.gro" / "compound.sml"
+    file : "config_inp.gro" # or "smiles.sml"
 #    base : null  # def: "config_inp"
 #    ext  : null  # def: ".gro"
 #    box  : null  # def: "config.box"
@@ -17,7 +17,7 @@ output :
     path : "."
 #    file : "config_out_yaml.gro"  # def: null / "config_out.gro"
     base : "config_out_yaml"      # "config_out" + suffices_based_on_input!  # null
-#    ext  : ".gro"
+    ext  : ".gro"
 
 # MOLECULE(s) to pick up from the input and use for creating the shape
 molecule :

@@ -23,6 +23,9 @@
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
 
+import itertools
+import math
+import sys
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
 # TODO: hint on method/function return data type(s), same for the interface arguments
@@ -33,6 +36,11 @@ __version__ = "0.1.4 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
+
+# Mariam's add-on's - needed???
+import itertools
+import math
+import sys
 
 from math import sqrt, sin, cos #, acos
 from numpy import array, dot #, cross, random, double
@@ -137,6 +145,7 @@ class AtomSet(Atom):
         self.rvec = None
         self.nitems = 0
         self.items = []
+
         if atoms is not None:
             try:
                 iterator = iter(atoms)
@@ -370,9 +379,154 @@ class AtomSet(Atom):
 
 class Molecule(AtomSet):
 
+    __ebonds = dict(  # lower-case symbols in between element names: 's'=single,'d'=double,'t'=triple etc
+                      # ref: https://www.chegg.com/homework-help/questions-and-answers/table-92-average-bond-energies-kj-mol-bond-lengths-pm-bond-energy-length-bond-energy-lengt-q80336462
+                    HsH   = dict( view = 'H-H',   atoms = ('H', 'H'),   rank = 1, dist = 0.75 ),  # H-bonds
+                    HsO   = dict( view = 'H-O',   atoms = ('H', 'O'),   rank = 1, dist = 0.96 ),  # in water H2O
+                    HsC   = dict( view = 'H-C',   atoms = ('H', 'C'),   rank = 1, dist = 1.09 ),
+                    HsN   = dict( view = 'H-N',   atoms = ('H', 'N'),   rank = 1, dist = 1.01 ),
+                    HsF   = dict( view = 'H-F',   atoms = ('H', 'F'),   rank = 1, dist = 0.92 ),
+                    HsI   = dict( view = 'H-I',   atoms = ('H', 'I'),   rank = 1, dist = 1.61 ),
+                    HsCL  = dict( view = 'H-Cl',  atoms = ('H', 'Cl'),  rank = 1, dist = 1.27 ),
+                    HsBR  = dict( view = 'H-Br',  atoms = ('H', 'Br'),  rank = 1, dist = 1.41 ),
+                    CsC   = dict( view = 'C-C',   atoms = ('C', 'C'),   rank = 1, dist = 1.54 ),  # C-bonds
+                    CaC   = dict( view = 'C:C',   atoms = ('C', 'C'),   rank = 1.5, dist = 1.39 ),
+                    CdC   = dict( view = 'C=C',   atoms = ('C', 'C'),   rank = 2, dist = 1.34 ),
+                    CtC   = dict( view = 'C#C',   atoms = ('C', 'C'),   rank = 3, dist = 1.21 ),
+                    CsH   = dict( view = 'C-H',   atoms = ('C', 'H'),   rank = 1, dist = 1.09 ),
+                    CsP   = dict( view = 'C-P',   atoms = ('C', 'P'),   rank = 1, dist = 1.87 ),
+                    CsS   = dict( view = 'C-S',   atoms = ('C', 'S'),   rank = 1, dist = 1.81 ),
+                    CsF   = dict( view = 'C-F',   atoms = ('C', 'F'),   rank = 1, dist = 1.33 ),
+                    CsI   = dict( view = 'C-I',   atoms = ('C', 'I'),   rank = 1, dist = 2.13 ),
+                    CsCL  = dict( view = 'C-Cl',  atoms = ('C', 'Cl'),  rank = 1, dist = 1.77 ),
+                    CsBR  = dict( view = 'C-Br',  atoms = ('C', 'Br'),  rank = 1, dist = 1.94 ),
+                    CsSI  = dict( view = 'C-Si',  atoms = ('C', 'Si'),  rank = 1, dist = 1.86 ),
+                    CsO   = dict( view = 'C-O',   atoms = ('C', 'O'),   rank = 1, dist = 1.43 ),
+                    CdO   = dict( view = 'C=O',   atoms = ('C', 'O'),   rank = 2, dist = 1.23 ),
+                    CtO   = dict( view = 'C#O',   atoms = ('C', 'O'),   rank = 3, dist = 1.13 ),
+                    CsN   = dict( view = 'C-N',   atoms = ('C', 'N'),   rank = 1, dist = 1.47 ),
+                    CdN   = dict( view = 'C=N',   atoms = ('C', 'N'),   rank = 2, dist = 1.27 ),
+                    CtN   = dict( view = 'C#N',   atoms = ('C', 'N'),   rank = 3, dist = 1.15 ),
+                    OsO   = dict( view = 'O-O',   atoms = ('O', 'O'),   rank = 1, dist = 1.48 ),  # O-bonds
+                    OdO   = dict( view = 'O=O',   atoms = ('O', 'O'),   rank = 2, dist = 1.21 ),  # in oxygen O2
+                    OsH   = dict( view = 'O-H',   atoms = ('O', 'H'),   rank = 1, dist = 0.96 ),  # in -OH
+                    OsC   = dict( view = 'O-C',   atoms = ('O', 'C'),   rank = 1, dist = 1.43 ),
+                    OdC   = dict( view = 'O=C',   atoms = ('O', 'C'),   rank = 2, dist = 1.23 ),
+                    OtC   = dict( view = 'O#C',   atoms = ('O', 'C'),   rank = 3, dist = 1.13 ),
+                    OsN   = dict( view = 'O-N',   atoms = ('O', 'N'),   rank = 1, dist = 1.44 ),
+                    OdN   = dict( view = 'O=N',   atoms = ('O', 'N'),   rank = 2, dist = 1.20 ),
+                    OtN   = dict( view = 'O#N',   atoms = ('O', 'N'),   rank = 3, dist = 1.06 ),
+                    OsP   = dict( view = 'O-P',   atoms = ('O', 'P'),   rank = 1, dist = 1.60 ),
+                    OdP   = dict( view = 'O=P',   atoms = ('O', 'P'),   rank = 2, dist = 1.50 ), # just a guess!
+                    OsS   = dict( view = 'O-S',   atoms = ('O', 'S'),   rank = 1, dist = 1.55 ), # dist = 1.51
+                    OdS   = dict( view = 'O=S',   atoms = ('O', 'S'),   rank = 2, dist = 1.45 ),
+                    OsF   = dict( view = 'O-F',   atoms = ('O', 'F'),   rank = 1, dist = 1.42 ),
+                    OsI   = dict( view = 'O-I',   atoms = ('O', 'I'),   rank = 1, dist = 1.94 ),
+                    OsCL  = dict( view = 'O-Cl',  atoms = ('O', 'Cl'),  rank = 1, dist = 1.64 ),
+                    OsBR  = dict( view = 'O-Br',  atoms = ('O', 'Br'),  rank = 1, dist = 1.72 ),
+                    NsN   = dict( view = 'N-N',   atoms = ('N', 'N'),   rank = 1, dist = 1.46 ),  # N-bonds
+                    NdN   = dict( view = 'N=N',   atoms = ('N', 'N'),   rank = 2, dist = 1.22 ),
+                    NtN   = dict( view = 'N#N',   atoms = ('N', 'N'),   rank = 3, dist = 1.10 ),
+                    NsC   = dict( view = 'N-C',   atoms = ('N', 'C'),   rank = 1, dist = 1.47 ),
+                    NdC   = dict( view = 'N=C',   atoms = ('N', 'C'),   rank = 2, dist = 1.27 ),
+                    NtC   = dict( view = 'N#C',   atoms = ('N', 'C'),   rank = 3, dist = 1.15 ),
+                    NsH   = dict( view = 'N-H',   atoms = ('N', 'H'),   rank = 1, dist = 1.01 ),
+                    NsO   = dict( view = 'N-O',   atoms = ('N', 'O'),   rank = 1, dist = 1.44 ),
+                    NdO   = dict( view = 'N=O',   atoms = ('N', 'O'),   rank = 2, dist = 1.20 ),
+                    NtO   = dict( view = 'N#O',   atoms = ('N', 'O'),   rank = 3, dist = 1.06 ),
+                    NsP   = dict( view = 'N-P',   atoms = ('N', 'P'),   rank = 1, dist = 1.77 ),
+                    NsF   = dict( view = 'N-F',   atoms = ('N', 'F'),   rank = 1, dist = 1.39 ),
+                    NsI   = dict( view = 'N-I',   atoms = ('N', 'I'),   rank = 1, dist = 2.22 ),
+                    NsCL  = dict( view = 'N-Cl',  atoms = ('N', 'Cl'),  rank = 1, dist = 1.91 ),
+                    NsBR  = dict( view = 'N-Br',  atoms = ('N', 'Br'),  rank = 1, dist = 2.14 ),
+                    PsP   = dict( view = 'P-P',   atoms = ('P', 'P'),   rank = 1, dist = 2.21 ),  # P-bonds
+                    PsH   = dict( view = 'P-H',   atoms = ('P', 'H'),   rank = 1, dist = 1.42 ),
+                    PsO   = dict( view = 'P-O',   atoms = ('P', 'O'),   rank = 1, dist = 1.60 ),
+                    PdO   = dict( view = 'P=O',   atoms = ('O', 'P'),   rank = 2, dist = 1.50),  # just a guess!
+                    PsC   = dict( view = 'P-C',   atoms = ('P', 'C'),   rank = 1, dist = 1.87 ),
+                    PsF   = dict( view = 'P-F',   atoms = ('P', 'F'),   rank = 1, dist = 1.56 ),
+                    PsI   = dict( view = 'P-I',   atoms = ('P', 'I'),   rank = 1, dist = 2.46 ),
+                    PsCL  = dict( view = 'P-Cl',  atoms = ('P', 'Cl'),  rank = 1, dist = 2.04 ),
+                    PsBR  = dict( view = 'P-Br',  atoms = ('P', 'Br'),  rank = 1, dist = 2.22 ),
+                    PsSI  = dict( view = 'P-Si',  atoms = ('P', 'Si'),  rank = 1, dist = 2.27 ),
+                    SsS   = dict( view = 'S-S',   atoms = ('S', 'S'),   rank = 1, dist = 2.04 ),  # S-bonds
+                    SsH   = dict( view = 'S-H',   atoms = ('S', 'H'),   rank = 1, dist = 1.34 ),
+                    SsO   = dict( view=  'S-O',   atoms = ('S', 'O'),   rank = 1, dist = 1.55),  # dist = 1.51
+                    SdO   = dict( view=  'S=O',   atoms = ('S', 'O'),   rank = 2, dist = 1.45),
+                    SsF   = dict( view = 'S-F',   atoms = ('S', 'F'),   rank = 1, dist = 1.58 ),
+                    SsI   = dict( view = 'S-I',   atoms = ('S', 'I'),   rank = 1, dist = 2.34 ),
+                    SsCL  = dict( view = 'S-Cl',  atoms = ('S', 'Cl'),  rank = 1, dist = 2.01 ),
+                    SsBR  = dict( view = 'S-Br',  atoms = ('S', 'Br'),  rank = 1, dist = 2.25 ),
+                    FsF   = dict( view = 'F-F',   atoms = ('F', 'F'),   rank = 1, dist = 1.43 ),  # F-bonds
+                    FsI   = dict( view = 'F-I',   atoms = ('F', 'I'),   rank = 1, dist = 1.87 ),
+                    FsCL  = dict( view = 'F-Cl',  atoms = ('F', 'Cl'),  rank = 1, dist = 1.66 ),
+                    FsBR  = dict( view = 'F-Br',  atoms = ('F', 'Br'),  rank = 1, dist = 1.78 ),
+                    CLsCL = dict( view = 'Cl-Cl', atoms = ('Cl', 'Cl'), rank = 1, dist = 1.99 ),  # Cl-bonds
+                    CLsBR = dict( view = 'Cl-Br', atoms = ('Cl', 'Br'), rank = 1, dist = 2.14 ),
+                    CLsI  = dict( view = 'Cl-I',  atoms = ('Cl', 'I'),  rank = 1, dist = 2.43 ),
+                    SIsSI = dict( view = 'Si-Si', atoms = ('Si', 'Si'), rank = 1, dist = 2.34 ), # Si-bonds ...
+                    SIsH  = dict( view = 'Si-H',  atoms = ('Si', 'H'),  rank = 1, dist = 1.48 ),
+                    SIsO  = dict( view = 'Si-O',  atoms = ('Si', 'O'),  rank = 1, dist = 1.61 ),
+                    SIsS  = dict( view = 'Si-S',  atoms = ('Si', 'S'),  rank = 1, dist = 2.10 ),
+                    SIsF  = dict( view = 'Si-F',  atoms = ('Si', 'F'),  rank = 1, dist = 1.56 ),
+                    SIsI  = dict( view = 'Si-I',  atoms = ('Si', 'I'),  rank = 1, dist = 2.40 ),
+                    SIsCL = dict( view = 'Si-Cl', atoms = ('Si', 'Cl'), rank = 1, dist = 2.04 ),
+                    SIsBR = dict( view = 'Si-Br', atoms = ('Si', 'Br'), rank = 1, dist = 2.16 ),
+                    BRsBR = dict( view = 'Br-Br', atoms = ('Br', 'Br'), rank = 1, dist = 2.28 ), # Br-bonds ...
+                    BRsI  = dict( view = 'Br-I',  atoms = ('Br', 'I'),  rank = 1, dist = 2.48 ),
+                    IsI   = dict( view = 'I-I',   atoms = ('I', 'I'),   rank = 1, dist = 2.66 ) #, # I-bonds ...
+                    #Some  = dict( view = 'SoMe',  atoms =( ){'So', 'Me'}, rank = 1, dist = 1.00 )
+                   )
+
+    __etable = dict(  # ref for r_VdW: https://en.wikipedia.org/wiki/Van_der_Waals_radius
+                      # see also: https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf (slightly larger rvdw's - ???)
+                    H  = dict( name = 'Hydrogen',   valency = (1,),    mau=1.0078, rvdw = 1.20, r=1, c=1 ),
+                    He = dict( name = 'Helium',     valency = (0,),    mau=4.0026, rvdw = 1.40, r=1, c=8 ),
+                    Li = dict( name = 'Lithium',    valency = (1,),    mau=6.9410, rvdw = 1.82, r=2, c=1 ),
+                    Be = dict( name = 'Beryllium',  valency = (2,),    mau=9.0122, rvdw = 1.53, r=2, c=2 ),
+                    B  = dict( name = 'Boron',      valency = (3,),    mau=10.811, rvdw = 1.92, r=2, c=3 ),
+                    C  = dict( name = 'Carbon',     valency = (4,),    mau=12.011, rvdw = 1.70, r=2, c=4 ),
+                    N  = dict( name = 'Nitrogen',   valency =(-3,),    mau=14.007, rvdw = 1.55, r=2, c=5 ),
+                    O  = dict( name = 'Oxygen',     valency =(-2,),    mau=15.999, rvdw = 1.52, r=2, c=6 ),
+                    F  = dict( name = 'Fluorine',   valency =(-1,),    mau=18.998, rvdw = 1.47, r=2, c=7 ),
+                    Ne = dict( name = 'Neon',       valency = (0,),    mau=20.180, rvdw = 1.54, r=2, c=8 ),
+                    Na = dict( name = 'Sodium',     valency = (1,),    mau=22.990, rvdw = 2.27, r=3, c=1 ),
+                    Mg = dict( name = 'Magnesium',  valency = (2,),    mau=24.305, rvdw = 1.73, r=3, c=2 ),
+                    Al = dict( name = 'Aluminium',  valency = (3,),    mau=26.982, rvdw = 1.84, r=3, c=3 ),
+                    Si = dict( name = 'Silicon',    valency = (4,),    mau=28.086, rvdw = 2.10, r=3, c=4 ),
+                    P  = dict( name = 'Phosphorus', valency = (-5,-3), mau=30.974, rvdw = 1.80, r=3, c=5 ),
+                    S  = dict( name = 'Sulfur',     valency = (-6,-4,-2), mau=32.065, rvdw = 1.80, r=3, c=6 ),
+                    Cl = dict( name = 'Chlorine',   valency = (-1,),   mau=35.453, rvdw = 1.75, r=3, c=7 ),
+                    Ar = dict( name = 'Argon',      valency = (0,),    mau=39.948, rvdw = 1.88, r=3, c=8 ),
+                    K  = dict( name = 'Potassium',  valency = (1,),    mau=39.098, rvdw = 2.75, r=4, c=1 ),
+                    Ca = dict( name = 'Calcium',    valency = (2,),    mau=40.078, rvdw = 2.31, r=4, c=2 ),
+                    Sc = dict( name = 'Scandium',   valency = (0,),    mau=44.956, rvdw = 2.11, r=4, c=21 ),
+                    Ti = dict( name = 'Titanium',   valency = (4,),    mau=47.867, rvdw = 2.30, r=4, c=22 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
+                    V  = dict( name = 'Vanadium',   valency = (5,4),   mau=50.942, rvdw = 2.16, r=4, c=23 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
+                    Cr = dict( name = 'Chromium',   valency = (2,),    mau=51.996, rvdw = 2.14, r=4, c=24 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
+                    Mn = dict( name = 'Manganese',  valency = (7,4,2), mau=54.938, rvdw = 2.15, r=4, c=25 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
+                    Fe = dict( name = 'Iron',       valency = (2,3),   mau=55.845, rvdw = 2.16, r=4, c=26 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
+                    Co = dict( name = 'Cobalt',     valency = (3,2),   mau=58.933, rvdw = 2.12, r=4, c=27 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
+                    Ni = dict( name = 'Nickel',     valency = (2,),    mau=58.693, rvdw = 1.63, r=4, c=28 ),
+                    Cu = dict( name = 'Copper',     valency = (2,1),   mau=63.546, rvdw = 1.40, r=4, c=29 ),
+                    Zn = dict( name = 'Zinc',       valency = (2,),    mau=65.380, rvdw = 1.39, r=4, c=30 ),
+                    Ga = dict( name = 'Gallium',    valency = (3,),    mau=69.723, rvdw = 1.87, r=4, c=3 ),
+                    Ge = dict( name = 'Germanium',  valency = (4,),    mau=72.640, rvdw = 2.11, r=4, c=4 ),
+                    As = dict( name = 'Arsenic',    valency = (-3,),   mau=74.922, rvdw = 1.85, r=4, c=5 ),
+                    Se = dict( name = 'Selenium',   valency = (-2,),   mau=78.960, rvdw = 1.90, r=4, c=6 ),
+                    Br = dict( name = 'Bromine',    valency = (-1,),   mau=79.904, rvdw = 1.85, r=4, c=7 ),
+                    Kr = dict( name = 'Krypton',    valency = (0,),    mau=83.798, rvdw = 2.02, r=4, c=8 ),
+                    Ag = dict( name = 'Silver',     valency = (0,),    mau=107.87, rvdw = 1.72, r=5, c=47 ),
+                    Au = dict( name = 'Gold',       valency = (0,),    mau=196.97, rvdw = 1.66, r=4, c=79 )
+                    # = dict( name = '', valency= 0, mau=, rvdw = 1.0, r=4, c=22 ),
+                    # = dict( name = '', valency= 0, mau=, rvdw = 1.0, r=4, c=22 ),
+                   )
+
     def __init__(self, mindx: int = 0, *args, **keys):
         super(Molecule, self).__init__( *args, **keys)
         self.indx = mindx
+        self.bonds = []
+        self.angles = []
         #self.name = super(Molecule, self).name
         #self.type = super(Molecule, self).type
 
@@ -383,6 +537,196 @@ class Molecule(AtomSet):
         #    del self.items[len(self)-1]
         #del self.items
         #del self.rvec
+
+    # *** MARIAM's code (amended by Andrey) - START ***
+
+    def setBonds(self, bondList: list):
+        self.bonds = bondList
+        print(self.bonds)
+
+    def getBonds(self):
+        #if self.bonds is not None:
+        return self.bonds
+
+    def assignBonds(self):
+        import re
+
+        molAtoms = []
+        molChain = []
+        molVec = []
+        molValence = []
+        bonds = []
+
+        listBonds = list(self.__ebonds.items())
+        listAtomDist = [(list(eb)[1]['atoms'], list(eb)[1]['dist'], list(eb)[1]['rank']) for eb in listBonds]
+        dictValency = dict(((eb)[0], (eb)[1]['valency'][0]) for eb in list(self.__etable.items()))
+        # print(f"\n{self.__class__.__name__}.assignBonds(): listAtomDist = ", listAtomDist)
+        # sys.exit(0)
+
+        for i in self.items:
+            molAtoms.append(i.getName())
+            molVec.append(i.getRvec())
+
+        for idx, gname in enumerate(molAtoms):
+            atom = re.sub(r'[0-9]', '', gname)
+            digit = re.sub('\D', '', gname)
+            prevDigit = re.sub('\D', '', molAtoms[idx-1])
+            if digit == '':
+                digit = 0
+                prevDigit = 100
+            elif prevDigit == '':
+                prevDigit = 0
+                digit = int(digit)
+            else:
+                digit = int(digit)
+                prevDigit = int(prevDigit)
+
+            # MD: if the next item's digit is not larger than the previous, create a new list
+
+            for eb in listAtomDist:
+                if atom[:1] in eb[0]:
+
+                    val = dictValency[atom[:1]]
+                    molValence.append([idx, atom[:1], abs(val)])
+                    if digit > prevDigit:
+                        molChain[-1].append((idx, atom[:1]))
+                        break
+                    else:
+                        molChain.append([])
+                        molChain[-1].append((idx, atom[:1]))
+                        break
+                elif atom[0] in eb[0]:
+                    val = dictValency[atom:1]
+                    molValence.append([idx, atom[:1], abs(val)])
+                    molChain.append((idx, atom[0]))
+                    break
+                else:
+                    continue
+
+        for grp in range(len(molChain)):
+            group = molChain[grp]
+            if grp < len(molChain)-1:
+                group.append(molChain[grp+1][0])
+
+            #print(f"\n{self.__class__.__name__}.assignBonds(): Atom group, len(group), grp = ", group, len(group), grp)
+
+            for indx1 in [0, len(group)-1]:
+                for indx2 in range(1, len(group)):
+                    apair = [str(group[indx1][1]), str(group[indx2][1])]
+
+                    aindx1 = group[indx1][0]
+                    aindx2 = group[indx2][0]
+
+                    valency1 = molValence[aindx1][2]
+                    valency2 = molValence[aindx2][2]
+
+                    #print(f"\n{self.__class__.__name__}.assignBonds(): valency1, valency2 = ", valency1, valency2)
+                    #print(f"\n{self.__class__.__name__}.assignBonds(): Now looking at indx1, indx2 = ", indx1, indx2)
+
+                    for eb in listAtomDist:
+                        if apair == list(eb[0]): #if the pair is in setBondPairs
+                            dist = self.getBondDist(aindx1, aindx2, molVec)
+                            bondDiff = dist - eb[1]
+
+                            closestBondDist = 10 #What if no bond is a mathc
+                            #if the valencies are not 0
+                                #find the closest distance
+                                #and if the distance for this atom pair is within 0.2 A, then assign it as a bond
+
+                            if eb[1]-0.1 <= dist <= eb[1]+0.1 and valency1 > 0 and valency2 > 0:
+                                bonds.append((aindx1, aindx2))
+                                if bondDiff < closestBondDist:
+                                    closestBondDist = bondDiff
+                                    #Here can set/update bond type
+
+                                #check the minimum distance between dist + eb[1]
+                                #if dist - current_eb[1] < dist - prev_eb[1],
+                                #match = bond type of current_eb
+                                #then, we minus match's rank (i.e. 2 for double bond) from the atom pair's valencies
+
+                                molValence[aindx1][2] -= eb[2]
+                                molValence[aindx2][2] -= eb[2]
+
+                                break
+                            else:
+                                continue
+                        else:
+                            continue
+
+        for grp in range(len(molChain)-1):
+            group = molChain[grp]
+            atom1 = group[0]
+            aindx1 = atom1[0]
+            valency1 = molValence[aindx1][2]
+
+            for grp2 in range(grp+1, len(molChain)):
+                group2 = molChain[grp2]
+                atom2 = group2[0]
+                aindx2 = atom2[0]
+                apair = [str(atom1[1]), str(atom2[1])]
+                valency2 = molValence[aindx2][2]
+                minRank = 0
+
+                # MD: iterate through to see if they're in eb
+                #print(f"\n{self.__class__.__name__}.assignBonds(): Valencies = \n", valency1, valency2)
+
+                for eb in listAtomDist:
+                    minRank = eb[2]
+                    if valency1 > 0 and valency2 > 0:
+
+                        if apair == list(eb[0]): #if the pair is in setBondPairs
+
+                            dist = self.getBondDist(aindx1, aindx2, molVec)
+                            #bondDiff = dist - eb[1]
+                            closestBondDist = 10
+                            ebInds = [i for i, x in enumerate(listAtomDist) if list(x[0]) == apair] #All for this pair
+
+                            print(f"\n{self.__class__.__name__}.assignBonds(): apair, minRank, molValence[aindx1][2], molValence[aindx2][2] = \n",
+                                  apair, minRank, molValence[aindx1][2], molValence[aindx2][2])
+
+                            for ind in ebInds: #get bond diff for each rank
+                                if listAtomDist[ind][1]-0.1 <= dist <= listAtomDist[ind][1]+0.1:
+                                    bondDiff = dist - listAtomDist[ind][1] #Typical bond length for this pair
+                                    if bondDiff < closestBondDist:
+                                        closestBondDist = bondDiff
+                                        #Need the minRank
+                                        minRank = listAtomDist[ind][2]
+                            if molValence[aindx1][2] > 0 and molValence[aindx2][2] > 0:
+                                bonds.append((aindx1, aindx2))
+                                molValence[aindx1][2] -= minRank
+                                molValence[aindx2][2] -= minRank
+                            else:
+                                continue
+                                        #print(f"{self.__class__.__name__}.assignBonds(): Min Rank for atom pair = \n", apair, aindx1, aindx2, minRank)
+                        else:
+                            continue
+                    else:
+                        continue
+
+                #print(f"\n{self.__class__.__name__}.assignBonds(): Min Rank for atom pair = \n", aindx1, aindx2, molValence[aindx1][2], molValence[aindx2][2])
+
+        # AB: for now using numpy.array below to make the ooutput better structured
+        # but this appears to be considered 'deprecated'
+        print(f"\n{self.__class__.__name__}.assignBonds(): Found & assigned bonds = \n{array(bonds)}\n")
+        #sys.exit()
+
+    def getBondDist(self, aid1, aid2, molVec):
+        import numpy as np
+        p1 = np.array(molVec[aid1]*10.0)
+        p2 = np.array(molVec[aid2]*10.0)
+        sqrDist = np.sum((p1-p2)**2, axis=0)
+        dist = np.sqrt(sqrDist)
+        return dist
+
+    def setAngles(self, angleList: list):
+        self.angles = angleList
+
+    def getAngles(self):
+
+        #if self.angles is not None:
+        return self.angles
+
+    # *** MARIAM's code (amended by Andrey) - END ***
 
     def copy(self, mindx: int = -1):
         if mindx > -1:
@@ -405,6 +749,8 @@ class Molecule(AtomSet):
             self.bone_int = 0
         if self.bone_end != self.bone_int:
             self.bone_end = self.bone_int
+
+        #print(f"\n{self.__class__.__name__}.getBoneRvecIntExt(): no items set yet - skipping ...")
 
     def setBoneIntAtBeg(self):
         self.bone_int = self.bone_beg
@@ -531,6 +877,7 @@ class Molecule(AtomSet):
                 if diff * diff > TINY:
                     print("Warning: vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
             self.items[i].setRvec(list(vec2))
+
     # debugging: output a single molecules sample
     # write_mol_gro('config-2b_disk_SDS-sample.gro', 'Single SDS sample', atms0, axyz0, gbox, \
     #              resname='SDS', resid=1, start=0, ntot=matms)
@@ -545,7 +892,7 @@ class Molecule(AtomSet):
         sint = sin(t)
         rvec = (cosa * cost, sina * cost, sint)  # the alignment vector (director) as tuple
         self.alignBoneWithVec(rvec, is_flatxz, is_invert, be_verbose)
-        # self.alignBoneWithVec(rvec, is_flatxz, norms, is_invert, be_verbose)
+        # self.alignBoneWithVec(rvec, is_flatxz, norms, is_invert, be_verbose)z
 
     def __repr__(self):
         return '{self.__class__.__name__} => {{ index: {self.indx}, name: \'{self.name}\', type: \'{self.type}\', '\

@@ -49,6 +49,84 @@ global BUFF; # BUFF = 2.0  # nm - rescale for Angstroms!
 
 class InputParser:
 
+    """
+    Class **InputParser()** - contains the set of options to create a molecule
+
+    Parameters
+    ----------
+    _options['directory']['input'] : str
+        Directory containing the input file
+    _options['directory']['output'] : str
+        Directory containing the output file
+    _options['input']['file'] : str
+        Input file containing structural information
+    _options['input']['base'] : str
+        Basename of input file
+    _options['input']['ext'] : str
+        Extension of input file
+    _options['input']['box'] : str
+        Input file specifying box dimensions (3 values) or cell matrix (9 values)
+    _options['output']['file'] : str
+        Output configuration file name
+    _options['output']['base'] : str
+        Basename of the output configuration file
+    _options['output']['ext'] : str
+        Extension of the output configuration file
+    _options['shape']['type'] : str
+        Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}
+    _options['shape']['radius'] : float
+        Radius of internal cavity in the centre of the generated structure
+    _options['shape']['turns'] : int
+        Number of full turns in a 'rod' (i.e. stack of rings) or a band spiral
+    _options['molecule']['number'] : int
+        Number of molecules to pick up from input
+    _options['molecule']['names'] : list
+        List of residue (molecule) names to pick up from input
+    _options['molecule']['indices'] : list
+        List of molecule (residue) indices to pick up from input
+    _options['molecule']['mring'] : int
+        Number of molecules in the largest ring within the output structure
+    _options['angle']['alpha'] : float
+        Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
+    _options['angle']['theta'] : float
+        Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
+    _options['other']['minDist'] : float
+        Minimum distance between 'bone' atoms in the generated structure
+    _options['other']['sbuff'] : float
+        Solvation buffer size around the generated structure
+    _options['other']['mint'] : list
+        'Interior' atom indices (one per input species), closer to the centre
+    _options['other']['mext'] : list
+        'Exterior' atom indices (one per input species), farther from the centre
+    _options['other']['fracs'] : list
+        Average fractions of the compounds in the structure
+    _options['other']['nstep'] : int
+        Number of layer steps per turn in a pitched band
+    _options['other']['nlatt'] : int
+        3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice
+    _options['other']['nlatx'] : int
+        Lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice
+    _options['other']['nlaty'] : int
+        Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice
+    _options['other']['nlatz'] : int
+        Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice
+    _options['flags']['rev'] : bool
+        Reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
+    _options['flags']['pin'] : bool
+        Create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
+    _options['flags']['fxz'] : bool
+        Use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
+    _options['flags']['wav'] : bool
+
+    _options['flags']['box'] : bool
+        Read box dimensions or a cell matrix from a separate file
+    _options['flags']['smiles'] : bool
+        SMILES string is specified as molecule shape to create
+    _options['flags']['random'] : bool
+        Random placement of molecules in a ball or vesicle
+
+    """
+
     # DEFAULTS & CONVENTIONS
     _dinp = '.'
     _dout = '.'
@@ -414,6 +492,14 @@ class InputParser:
     # Reading YAML input file
 
     def readYaml(self, yamlFile):
+        """
+        Takes a .yaml file containing a set of parameters, and updates the options dictionary (``self``)
+        with these parameters accordingly.
+
+        :param yamlFile: a file containing a set of parameters
+        :return: None
+        """
+
         with open(yamlFile, 'r') as file:
             argd = yaml.safe_load(file)
             # if len(argd['directory']) == 1:
@@ -459,7 +545,13 @@ class InputParser:
     # CLI parsing
 
     def parseCLI(self, argv):
+        """
+        Takes a set of command-line arguments, and updates the options dictionary (``self``)
+        with the parameters accordingly.
 
+        :param argv: a list of the user-specified command-line arguments
+        :return: None
+        """
         #global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
         #global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
 

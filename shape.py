@@ -463,6 +463,7 @@ def main(argv):
                                                                                                 verbose = False))
                             print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                                   f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
+                            sys.exit(0)
                     else:
                         smile = smiles[i][0]
                         smlnm = smiles[i][1]
@@ -498,6 +499,14 @@ def main(argv):
 
                 fgro = iogro.groFile(dfinp)
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
+
+#####
+                print("*** MARIAM's add-on - START ***")
+
+                mols_in[0][0].assignBonds()
+
+                print("*** MARIAM's add-on - END ***")
+#####
 
                 if len(inpPars.getMolMint()) < len(mols_in):
                     inpPars.delMolMint()
@@ -730,6 +739,7 @@ def main(argv):
                                     natms += 1
 
                     matms = len(atms_inc)
+
                     print(f"\n{sname}::main(): Total number of mesh points = {len(axyz_inc)} included from '{dfinp}'\n")
                     print(f"\n{sname}::main(): Total number of mesh atoms  = {len(atms_inc)} included from '{dfinp}'\n")
                     print(f"\n{sname}::main(): Total number of mols atoms  = {natms} generated for '{dfinp}'\n")

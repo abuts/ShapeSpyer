@@ -553,13 +553,22 @@ class Smiles(object):
         self._spc = smile
         self._mol = name
         self._fio = None
-        self.molecule = None
+        # AB: molecule topology
+        self.molecule  = None
+        self.topology  = []
+        self.molrvecs  = []
+        self.molbonds  = []
+        self.molangles = []
+        self.moldiheds = []
+        # AB: auxilary / intermediary collections
         self.bonds = []
+        self.tempBonds = None
         self.sbonds = []
         self.dbonds = []
         self.tbonds = []
         self.qbonds = []
         self.nobond = []
+        self.angles = []
         self.charges = []
         self.atoms = []
         self.elements = []
@@ -569,13 +578,7 @@ class Smiles(object):
         self.runits = []
         self.hccws = []
         self.hcws = []
-        self.molbonds = []
-        self.mollinks = []
-        self.molrings = []
-        self.topology = []
-        self.molrvecs = []
     # end of __init__()
-
 
     def __parseSbonds__(self, ips: int = 0):
         ipc = [ips,ips,ips,ips]
@@ -614,7 +617,6 @@ class Smiles(object):
         return len(self.sbonds)
     # end of __parseSbonds__()
 
-
     def __parseDbonds__(self, ips: int = 0):
         ip = ips - 1
         while True:
@@ -641,7 +643,6 @@ class Smiles(object):
                 return len(self.dbonds)
             self.dbonds.append(ip)
     # end of __parseDbonds__()
-
 
     def __parseTbonds__(self, ips: int = 0):
         ip = ips - 1
@@ -670,7 +671,6 @@ class Smiles(object):
             self.tbonds.append(ip)
     # end of __parseTbonds__()
 
-
     def __parseQbonds__(self, ips: int = 0):
         ip = ips - 1
         while True:
@@ -698,7 +698,6 @@ class Smiles(object):
             self.qbonds.append(ip)
     # end of __parseQbonds__()
 
-
     def __parseNonbonded__(self, ips: int = 0):
         ip = ips - 1
         while True:
@@ -707,7 +706,6 @@ class Smiles(object):
                 return len(self.nobond)
             self.nobond.append(ip)
     # end of __parseNonbonded__()
-
 
     def __setBond__(self, iac=0, ian=0): #, bond=''):
         if iac > ian:
@@ -762,7 +760,6 @@ class Smiles(object):
         self.bonds.append([bt, (iac, ian)])
         return
     # end of __setBond__()
-
 
     def __parseBonds__(self, ips: int = 0):  # list of self.atoms must be collected first!
         ibeg = 0
@@ -827,7 +824,6 @@ class Smiles(object):
         return len(self.bonds)
     # end of __parseBonds__()
 
-
     def __parseAtoms__(self, ibeg: int = 0, iend: int = 0):
         for ipc in range(ibeg, iend):
             if self._spc[ipc].isalpha():
@@ -838,7 +834,6 @@ class Smiles(object):
                 #                              bonds=None, branch=None, rings=None)])
         return self.atoms
     # end of __parseAtoms__()
-
 
     def __parseElements__(self, ips: int = 0):
         ipb = ips - 1
@@ -864,7 +859,6 @@ class Smiles(object):
 
         return len(self.atoms) # len(self.elements)
     # end of __parseElements__()
-
 
     def __parseBranches__(self, ips: int = 0):
         ipe = ips - 1
@@ -932,7 +926,6 @@ class Smiles(object):
         return len(self.branches)
     # end of __parseBranches__()
 
-
     def __listNumbers__(self, record: str = '', be_verbose = False):
         if len(record) < 1:
             if len(self._spc) > 0:
@@ -967,7 +960,6 @@ class Smiles(object):
                   f" {self.numbers} \n")
         return self.numbers
     # end of __listNumbers__()
-
 
     def __parseRings__(self, ips: int = 0):
         if len(self.numbers) < 1:
@@ -1086,7 +1078,6 @@ class Smiles(object):
         return len(self.rings)
     # end of __parseRings__()
 
-
     def __parseRings0__(self, ips: int = 0):
         ipc = [ips,ips,ips,ips,ips,ips,ips,ips,ips,ips]
         while True:
@@ -1185,12 +1176,10 @@ class Smiles(object):
         return len(self.rings)
     # end of __parseRings0__()
 
-
     # TODO: add chirality parser
     def __parseChirality__(self):
         pass
     # end of __parseChirality__()
-
 
     def __parseRunits__(self, ips: int = 0):
         ipe = ips - 1
@@ -1324,7 +1313,6 @@ class Smiles(object):
         return len(self.runits)
     # end of __parseRunits__()
 
-
     def __parseProperty__(self, type = None):
         if isinstance(type,str):
             if type in self.__features:
@@ -1373,8 +1361,9 @@ class Smiles(object):
             return -1
     # end of __parseProperty__()
 
-
     def getTopology(self, smile: str = '', name: str = '', verbose=False):
+        import copy
+
         if len(name) > 0:
             if len(self._mol) > 0:
                 if verbose:
@@ -1489,7 +1478,7 @@ class Smiles(object):
             arunits = self.atoms[ia][1]['runits']
 
             self.topology.append([se, dict(valency=val[0], charge=acharge, hatoms=0, cbonds=0, geometry=0, isaroma=isAroma,
-                                           bonds=abonds, branch=abranch, rings=arings, runits=arunits)])
+                                           bonds=abonds, angles=[], branch=abranch, rings=arings, runits=arunits)])
 
         # figure out the number of hydrogens and bond types
         if len(self.bonds) > 0:
@@ -1499,8 +1488,10 @@ class Smiles(object):
                   *self.bonds, sep='\n')
             print(f"with counts = {[(me, meL.count(me)) for me in meS]}, {len(self.bonds)} in total")
 
+            central = -1
             for mi in range(len(self.topology)):
-                me = self.topology[mi]
+                me = self.topology[mi] #iterator over every atom/line in topology
+
                 if me[0] in {'C', 'O', 'N', 'P', 'S'}:
                 #if me[0] in {'C', 'O', 'N', 'P'}: #, 'S'}:
                     valency = int(abs(me[1]["valency"]) + me[1]["charge"])
@@ -1510,6 +1501,8 @@ class Smiles(object):
                     cbonds = 0
                     tbonds = 0.0
                     lbonds = []
+                    angles = []
+
                     for mb in self.bonds:
                         if mi == mb[1][0]:
                             lbonds.append((mi,mb[1][1]))
@@ -1523,8 +1516,10 @@ class Smiles(object):
                             tbonds += mb[0]
                             if mb[0] == 1.5:
                                 haroma += 1
+
                     if me[0] not in {'P', 'S'}:
                         hatoms = mbonds - round(tbonds)
+
                     if cbonds > 0:
                         mbonds = cbonds + hatoms
                     vals = [ abs(v) for v in self.__etable[se]['valency'] ]
@@ -1541,34 +1536,93 @@ class Smiles(object):
 
                     me[1]["hatoms"] = hatoms
 
+
+
                 me[1]["cbonds"] = cbonds
                 me[1]["geometry"] = mbonds
                 #if len(me[1]["rings"]) > 0:
+
+#<<<<<<< HEAD
+#                all_bonds = []
+#                bonded = me[1]["bonds"]
+#                if len(bonded) >= 1:
+#                    central = mi
+#                    all_bonds.append(central)
+#                    for partner in bonded:
+#                        all_bonds.append(partner[0])
+#                else:
+#                    all_bonds.append(central)
+#                    for partner in self.topology[central][1]["bonds"]:
+#                        if partner[0] == mi:
+#                            all_bonds.append(mi)
+#=======
+                # *** MARIAM's code (amended by Andrey) - START ***
+
+                ang_triplet = []
+                ang_bonding = me[1]["bonds"]
+                if len(ang_bonding) >= 1:
+                    central = mi
+                    ang_triplet.append(central)
+                    for ang_bond in ang_bonding:
+                        ang_triplet.append(ang_bond[0])
+                else:
+                    ang_triplet.append(central)
+                    for ang_bond in self.topology[central][1]["bonds"]:
+                        if ang_bond[0] == mi:
+                            ang_triplet.append(mi)
+
+                # *** MARIAM's code - END (see some extras below: extending me[1]["angles"]) ***
+#>>>>>>> progress-ab
 
                 if me[1]["isaroma"] and mbonds > 3:
                     print(
                         f"{self.__class__.__name__}.getTopology(): Incorrect bond number {mbonds} for atom '{me[0]}' "
                         f"({mi}) that seems to belong to an 'aromatic' ring (isAroma = True)!..")
-
                 if mbonds == 4 or (len(me[1]["rings"]) > 0 and not me[1]["isaroma"]):  # tetrahedral bonds arrangement
                     # if hatoms in {3,4}:  # tetrahedral bonds arrangement
                     print(f"{self.__class__.__name__}.getTopology(): Tetrahedral bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+#<<<<<<< HEAD
+#                    me[1]["angles"].extend((mi, (all_bonds), 109.5))
+#=======
+                    me[1]["angles"].extend((mi, (ang_triplet), 109.5))
+#>>>>>>> progress-ab
                 elif mbonds == 3:  # in-plane triplet (equilateral triangle)
                     # elif hatoms == 2:   # in-plane triplet (equilateral triangle)
                     print(f"{self.__class__.__name__}.getTopology(): In-plane triplet bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+#<<<<<<< HEAD
+#                    me[1]["angles"].extend((mi, (all_bonds), 120))
+#=======
+                    me[1]["angles"].extend((mi, (ang_triplet), 120.0))
+#>>>>>>> progress-ab
                 elif mbonds == 2:  # linear bonding
                     # elif hatoms == 1:  # linear bonding
                     if me[0] in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
                         print(f"{self.__class__.__name__}.getTopology(): Tetrahedral bonding for atom '{me[0]}' "
                               f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+#<<<<<<< HEAD
+#                        me[1]["angles"].extend((mi, (all_bonds), 109.5))
+#                    else:
+#                        print(f"{self.__class__.__name__}.getTopology(): Linear bonding for atom '{me[0]}' "
+#                              f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+#                        me[1]["angles"].extend((mi, (all_bonds), 180))
+#                elif mbonds == 1:  # final atom without hydrogens
+#                    print(f"{self.__class__.__name__}.getTopology(): Terminal bonding for atom '{me[0]}' "
+#                          f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+#                    me[1]["angles"].extend((mi, (all_bonds)))
+#=======
+                        me[1]["angles"].extend((mi, (ang_triplet), 109.5))
                     else:
                         print(f"{self.__class__.__name__}.getTopology(): Linear bonding for atom '{me[0]}' "
                               f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+                        me[1]["angles"].extend((mi, (ang_triplet), 180.0))
                 elif mbonds == 1:  # final atom without hydrogens
                     print(f"{self.__class__.__name__}.getTopology(): Terminal bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+                    me[1]["angles"].extend((mi, (ang_triplet)))
+#>>>>>>> progress-ab
+
                 # elif mbonds > 0:
                 #    print(f"{self.__class__.__name__}.getTopology(): Branch bonding for atom '{me[0]}' "
                 #          f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
@@ -1576,6 +1630,13 @@ class Smiles(object):
                 else:  # loose atom - ion?
                     print(f"{self.__class__.__name__}.getTopology(): No bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
+
+#<<<<<<< HEAD
+#                self.angles.append(me[1]["angles"])
+#                print("!!!!!!!!! Angles", self.angles, self.tempBonds)
+#=======
+                self.molangles.append(me[1]["angles"])
+#>>>>>>> progress-ab
 
             meL = [me[0] for me in self.bonds]
             meS = {me[0] for me in self.bonds}
@@ -1590,6 +1651,43 @@ class Smiles(object):
         atoms = [(ia, self.topology[ia]) for ia in range(len(self.topology))]
         print(f"\n{self.__class__.__name__}.getTopology(): Final list of elements for SMILES '{self._spc}' =",
               *atoms, sep='\n')
+
+        self.tempBonds = copy.deepcopy(self.bonds)
+        bondsIndx = list([x[1][0] for x in self.tempBonds])
+        insrtns = 0
+
+        for num, item in enumerate(self.topology):
+            hbonds = item[1]['hatoms']
+            if hbonds > 0:
+                if num in bondsIndx:
+                    indx = bondsIndx.index(num) + insrtns
+                    heavyAtm = self.tempBonds[indx][1][0]
+                    for h in range(1, hbonds+1):
+                        self.tempBonds.insert(indx+h, [1.0, (heavyAtm, heavyAtm+h+1)])
+                        insrtns += 1
+
+                    for p in range(indx+hbonds+1, len(self.tempBonds)):
+                        new1 = self.tempBonds[p][1][0] + hbonds
+                        new2 = self.tempBonds[p][1][1] + hbonds
+                        self.tempBonds[p][1] = (new1, new2)
+                else:
+                    bondsIndx.append(num)
+                    heavyAtm = len(self.tempBonds)
+                    for h in range(1, hbonds+1):
+                        self.tempBonds.append([1.0, (heavyAtm, heavyAtm+h)])
+
+        tempBonds2 = []
+        for item in self.tempBonds:
+            tempBonds2.append([])
+            tempBonds2[-1].append(item[1])
+            tempBonds2[-1].append(1) #1 is the function
+            tempBonds2[-1].append(item[0])
+        self.tempBonds = tempBonds2
+
+
+        print("\nTemp BOnds", self.tempBonds)
+
+        #sys.exit(0)
         # print(f"\n{self.__class__.__name__}.getTopology(): List of elements for SMILES '{self._spc}' =",
         #      *self.topology, sep='\n')
         print(f"with counts = {[(me, meL.count(me)) for me in meS]}, {len(self.topology)} in total")
@@ -1598,7 +1696,6 @@ class Smiles(object):
 
         return self.topology
     # end of getTopology()
-
 
     def getTetraC(self, xsign=1.0, is_norm=True):
         rvecs = []  # [Vec3(0.0,0.0,0.0)]
@@ -1616,7 +1713,6 @@ class Smiles(object):
         return rvecs
     # end of getTetraC(self):
 
-
     def getTetraT(self, zsign=1.0, xsign=1.0, ysign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         xtetra = 1.0/3.0
@@ -1630,7 +1726,6 @@ class Smiles(object):
         rvecs.append(Vec3( xsign, 0.0, 0.0))               # the 'core' bond looking forwards
         return rvecs
     # end of getTetraT()
-
 
     def getTetraO(self, zsign=1.0, xsign=1.0, ysign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
@@ -1646,7 +1741,6 @@ class Smiles(object):
         return rvecs
     # end of getTetraI()
 
-
     def getTetraI(self, zsign=1.0, xsign=1.0, ysign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         xtetra = 1.0/3.0
@@ -1660,7 +1754,6 @@ class Smiles(object):
         rvecs.append(Vec3( xtetra,-ytetra,  ztetra))
         return rvecs
     # end of getTetraI()
-
 
     def getTetraP(self, zsign=1.0, xsign=1.0, ysign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
@@ -1679,7 +1772,6 @@ class Smiles(object):
         return rvecs
     # end of getTetraI()
 
-
     def getTriplet(self, zsign=1.0, xsign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         Pi2o3 = Pi*2.0/3.0  # 120 degrees
@@ -1688,7 +1780,6 @@ class Smiles(object):
         rvecs.append(Vec3(xsign, 0.0, 0.0))  # the default 'core' bond looking forwards
         return rvecs
     # end of getTriplet()
-
 
     def getTripletO(self, zsign=1.0, xsign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
@@ -1699,7 +1790,6 @@ class Smiles(object):
         return rvecs
     # end of getTriplet()
 
-
     def getTripletI(self, zsign=1.0, xsign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
         Pi2o3 = Pi*2.0/3.0  # 120 degrees
@@ -1708,7 +1798,6 @@ class Smiles(object):
         rvecs.append(Vec3(-xsign*cos(Pi2o3), 0.0,  zsign*sin(Pi2o3)))
         return rvecs
     # end of getTriplet()
-
 
     def idBondPair(self, atype: str = '', btype: str = '', brank: int = 1, verbose=False):
         apair = atype + ", " + btype
@@ -1730,7 +1819,6 @@ class Smiles(object):
         return ipair
     # end of isBondPair()
 
-
     def getBondRank(self, ia: int = 0, ib: int = 0):
         if ia > ib:
             ic = ib
@@ -1748,7 +1836,6 @@ class Smiles(object):
         return brank
     # end of getBondRank()
 
-
     def getBondFeatures(self, ia: int = 0, ja: int = 0, verbose=False):
         typei = self.topology[ia][0]
         typej = self.topology[ja][0]
@@ -1762,7 +1849,6 @@ class Smiles(object):
                   f"'[{typei},{typej}'] ({ia},{ja}) as {bview} with rank = {brank} & dist = {bdist}")
         return typei, typej, brank, bdist
     # end of getBondFeatures()
-
 
     def genMolRing(self, ir: int = 0):
         ringmol  = Molecule(ir, aname=self.rings[ir][-1], atype='RING')
@@ -1944,7 +2030,6 @@ class Smiles(object):
         return ringvecs
     # end of genMolRing()
 
-
     # Generate a generic in-plane 6 membered ring
     def genRingC6P(self, ir: int = 0):
         ringmol  = Molecule(ir, aname=self.rings[ir][-1], atype='ARNG')
@@ -2028,7 +2113,6 @@ class Smiles(object):
         return ringvecs
     # end of genRingC6P()
 
-
     def genRingC6A(self, ir: int = 0):
         ringmol  = Molecule(ir, aname=self.rings[ir][-1], atype='ARNG')
         ringvecs = []
@@ -2109,7 +2193,6 @@ class Smiles(object):
 
         return ringvecs
     # end of genRingC6A()
-
 
     def genRingC6B(self, ir: int = 0):
         ringmol  = Molecule(ir, aname=self.rings[ir][-1], atype='BRNG')
@@ -2221,7 +2304,6 @@ class Smiles(object):
         return ringvecs
     # end of genRingC6B()
 
-
     def genRingC6C(self, ir: int = 0):
         ringmol  = Molecule(ir, aname=self.rings[ir][-1], atype='CRNG')
         ringvecs = []
@@ -2317,7 +2399,6 @@ class Smiles(object):
 
         return ringvecs
     # end of genRingC6C()
-
 
     def genRingC5P(self, ir: int = 0):
         ringmol  = Molecule(ir, aname=self.rings[ir][-1], atype='PENT')
@@ -2907,6 +2988,7 @@ class Smiles(object):
                               f"- bond search done!..")
                         break
 
+
                     #print(f"\n{self.__class__.__name__}.genBranch(): Getting bond # {indx} - "
                     #           f" between ({ibeg}, {iend - 1}), then {iend} -> ")
 
@@ -2918,10 +3000,8 @@ class Smiles(object):
             #mi += 1
             mi = mip
             zsign *= zflip
-
         return self.molrvecs
     # end of genBranch()
-
 
     def genMolBranch(self, ioff: int = 0, ib: int = 0, ie: int = 0, rvecO: Vec3 = None, rvecP: Vec3 = None,
                      branches = None, dbkinks = [], withHatoms = False, verbose = False, zflip = -1.0):  # do nothing by default!
@@ -3216,6 +3296,8 @@ class Smiles(object):
                             print(
                                 f"\n{self.__class__.__name__}.genMolBranch(): Distance for atom pair "
                                 f"({len(self.molrvecs)}, {len(self.molrvecs)-ih}) '{bpair}' = {dist}")
+                            print(len(self.molrvecs), len(self.molrvecs)-ih) #!!!!!!!
+
                 elif ir >= hatoms:  # third, store the position of the next 'core' atom
                     rvecO0 = rvecO
                     rvecP0 = rvecP
@@ -3294,7 +3376,6 @@ class Smiles(object):
         return self.molrvecs
     # end of genMolBranch()
 
-
     def getMolecule(self, smile: str = '', aname: str = '', sdkinks = [], putHatoms = False, verbose = False):
         if self.molecule is not None:
             return self.molecule
@@ -3347,7 +3428,21 @@ class Smiles(object):
         self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
                           sdkinks, withHatoms=putHatoms, verbose=False)
 
-        print(f"\n{self.__class__.__name__}.getMolecule(): Obtained molecule '{self._mol}' coords ... ")
+        print(f"\n{self.__class__.__name__}.getMolecule(): Obtained molecule '{self._mol}' coords ...")
+
+        # *** MARIAM's code (amended by Andrey) - START ***
+
+        for bond in self.bonds:
+            self.molbonds.append(list(bond[1]))
+        self.molecule.setBonds(self.molbonds)
+        self.molecule.setAngles(self.molangles)
+
+        # *** MARIAM's code (amended by Andrey) - END ***
+
+        # AB: for now using numpy.array below to make the ooutput better structured
+        # but this appears to be considered 'deprecated'
+        print(f"\n{self.__class__.__name__}.getMolecule(): Assigned bonds = {array(self.molbonds)}")
+        print(f"\n{self.__class__.__name__}.getMolecule(): Assigned angles = {array(self.molangles)}")
 
         # Align molecule with the OZ axis
         ovec = self.molecule[-1].getRvec().arr3()
@@ -3372,6 +3467,12 @@ class Smiles(object):
         #            ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
         #     print(line)
         # print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
+
+        bondList = []
+        for item in self.bonds:
+            bondList.append(list(item[1]))
+        self.molecule.setBonds(bondList)
+        self.molecule.setAngles(self.angles)
 
         return self.molecule
     # end of getMolecule()

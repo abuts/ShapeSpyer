@@ -491,17 +491,17 @@ class InputParser:
 
     # Reading YAML input file
 
-    def readYaml(self, yamlFile):
+    def readYaml(self, yamlName):
         """
         Takes a .yaml file containing a set of parameters, and updates the options dictionary (``self``)
         with these parameters accordingly.
 
-        :param yamlFile: a file containing a set of parameters
+        :param yamlName: a file containing a set of parameters
         :return: None
         """
 
-        with open(yamlFile, 'r') as file:
-            argd = yaml.safe_load(file)
+        with open(yamlName, 'r') as yamlFile:
+            argd = yaml.safe_load(yamlFile)
             # if len(argd['directory']) == 1:
             #     argd['output']['path'] = argd['input']['path']
 

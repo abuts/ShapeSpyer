@@ -23,9 +23,6 @@
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.4 (Beta)"
 
-import itertools
-import math
-import sys
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
 # TODO: hint on method/function return data type(s), same for the interface arguments
@@ -38,12 +35,12 @@ import sys
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # Mariam's add-on's - needed???
-import itertools
-import math
-import sys
+#import itertools
+#import math
+import os #, sys
 
 from math import sqrt, sin, cos #, acos
-from numpy import array, dot #, cross, random, double
+from numpy import array, dot, sum #, cross, random, double
 from numpy.linalg import norm
 
 from basics.globals import TINY, Pi, InvM1
@@ -527,6 +524,7 @@ class Molecule(AtomSet):
         self.indx = mindx
         self.bonds = []
         self.angles = []
+        self.topology = None
         #self.name = super(Molecule, self).name
         #self.type = super(Molecule, self).type
 
@@ -539,14 +537,6 @@ class Molecule(AtomSet):
         #del self.rvec
 
     # *** MARIAM's code (amended by Andrey) - START ***
-
-    def setBonds(self, bondList: list):
-        self.bonds = bondList
-        print(self.bonds)
-
-    def getBonds(self):
-        #if self.bonds is not None:
-        return self.bonds
 
     def assignBonds(self):
         import re
@@ -585,7 +575,6 @@ class Molecule(AtomSet):
 
             for eb in listAtomDist:
                 if atom[:1] in eb[0]:
-
                     val = dictValency[atom[:1]]
                     molValence.append([idx, atom[:1], abs(val)])
                     if digit > prevDigit:
@@ -625,7 +614,8 @@ class Molecule(AtomSet):
 
                     for eb in listAtomDist:
                         if apair == list(eb[0]): #if the pair is in setBondPairs
-                            dist = self.getBondDist(aindx1, aindx2, molVec)
+                            #dist = self.getBondDist(aindx1, aindx2, molVec)
+                            dist = self.getBondDist(aindx1, aindx2)
                             bondDiff = dist - eb[1]
 
                             closestBondDist = 10 #What if no bond is a mathc
@@ -675,8 +665,9 @@ class Molecule(AtomSet):
                     if valency1 > 0 and valency2 > 0:
 
                         if apair == list(eb[0]): #if the pair is in setBondPairs
+                            #dist = self.getBondDistM(aindx1, aindx2, molVec)
+                            dist = self.getBondDist(aindx1, aindx2)
 
-                            dist = self.getBondDist(aindx1, aindx2, molVec)
                             #bondDiff = dist - eb[1]
                             closestBondDist = 10
                             ebInds = [i for i, x in enumerate(listAtomDist) if list(x[0]) == apair] #All for this pair
@@ -710,23 +701,116 @@ class Molecule(AtomSet):
         print(f"\n{self.__class__.__name__}.assignBonds(): Found & assigned bonds = \n{array(bonds)}\n")
         #sys.exit()
 
-    def getBondDist(self, aid1, aid2, molVec):
-        import numpy as np
-        p1 = np.array(molVec[aid1]*10.0)
-        p2 = np.array(molVec[aid2]*10.0)
-        sqrDist = np.sum((p1-p2)**2, axis=0)
-        dist = np.sqrt(sqrDist)
+    def getBondDistM(self, aid1, aid2, molVec):
+        import numpy as npy
+        p1 = npy.array(molVec[aid1]*10.0)
+        p2 = npy.array(molVec[aid2]*10.0)
+        sqrDist = npy.sum((p1-p2)**2, axis=0)
+        dist = npy.sqrt(sqrDist)
         return dist
 
-    def setAngles(self, angleList: list):
+    def getBondDist(self, aid1, aid2):
+        dist = (self.getRvec[aid1].arr3() - self.getRvec[aid2].arr3()).norm()*10.0
+        return dist
+
+    def setBonds(self, bondList: list, verbose=False):
+        self.bonds = bondList
+        if verbose:
+            print(f"\nMolecule.setBonds({len(self.bonds)}): \n{array(self.bonds)}")
+
+    def getBonds(self):
+        #if self.bonds is not None:
+        return self.bonds
+
+    def setAngles(self, angleList: list, verbose=False):
         self.angles = angleList
+        if verbose:
+            print(f"\nMolecule.setAngles({len(self.angles)}): \n{array(self.angles)}")
 
     def getAngles(self):
-
         #if self.angles is not None:
         return self.angles
 
     # *** MARIAM's code (amended by Andrey) - END ***
+
+    def setTopology(self, topol: list, verbose=False):
+        self.topology = topol
+        if verbose:
+            print(f"\nMolecule.setTopology({len(self.topology)}): \n{array(self.topology)}")
+
+    def getTopology(self):
+        #if self.topology is not None:
+        return self.topology
+
+    # AB: reference from GROMACS .itp
+    # [ moleculetype ]
+    # ; name	nrexcl
+    # ; ...
+    # [ atoms ]
+    # ; nr	type	resnr	residu	atom	cgnr	charge	mass
+    # ; ...
+    # [bonds]
+    # ; ai    aj  funct^def=1^   b0  Kb
+    # ; ...
+    # [ pairs ]
+    # ; ai    aj  funct^def=1^   c6  c12
+    # ; ...
+    # [angles]
+    # ; ai	aj^central^	ak	funct^def=5?^	{th0	cth	S0	Kub}^auxilary^
+    # ; ...
+    # [ dihedrals ]
+    # ; ai	aj	ak	al	funct	phi0	cp	mult
+    # ; ...
+
+    def writeTop(self, fname: str = '') -> None:
+        tplName = self.getName() + ".tpl"
+        if len(fname) > 0:
+            tplName = fname  # self.molecule.getName()+".tpl"
+        if os.path.isfile(tplName):
+            print(f"\n{self.__class__.__name__}.writeTop(): File '{tplName}' exists - overwriting!..")
+        with open(tplName, 'w') as tplFile:
+            tplFile.write(";\n; GROMACS style topology file\n;")
+            tplFile.write("\n\n[ moleculetype ]")
+            tplFile.write("\n; name	nrexcl")
+            tplFile.write("\n" + self.getName() + "   3")
+            tplFile.write("\n\n[ atoms ]")
+            tplFile.write("\n; nr	type	resnr	residu	atom	cgnr	charge	mass")
+            ia = 0
+            ib = 0
+            qtot = 0.0
+            for atom in self.items:
+                ia += 1
+                atomCharge = atom.getCharge()
+                atomType = atom.getType()
+                # AB: below is a 'fix' for self.topology not containing hydrogens (i.e. from SMILES)
+                if atomType != 'H':
+                    ib += 1
+                    if self.topology is not None:
+                        atomType = self.topology[ib-1]['type']
+                        atomCharge = self.topology[ib-1]['charge']
+                else:
+                    atomType += self.topology[ib-1]['element'] #+str(ib)
+                qtot += atomCharge
+                tplFile.write('\n' + str(ia)
+                              + '   ' + str(atomType)
+                              + '   ' + str(self.getIndex()+1)
+                              + '   ' + str(self.getName())
+                              + '   ' + str(atom.getName())
+                              + '   ' + str(atomCharge)
+                              + '   ' + str(atom.getMass()) #)
+                              + '  ; qtot = ' + str(qtot))
+            tplFile.write("\n\n[ bonds ]")
+            tplFile.write("\n; ai	aj	funct	b0	Kb")
+            for bond in self.getBonds():
+                tplFile.write('\n'+'   '.join(map(str,bond['indices']))+'   '+str(bond['function']))
+            tplFile.write("\n\n;[ pairs ]")
+            tplFile.write("\n; ai	aj	funct	c6	c12")
+            tplFile.write("\n\n[ angles ]")
+            tplFile.write("\n; ai	aj	ak	funct	th0	cth	S0	Kub")
+            for angle in self.getAngles():
+                tplFile.write('\n'+'   '.join(map(str,angle['indices']))+'   '+str(angle['function']))
+            tplFile.write("\n\n;[ dihedrals ]")
+            tplFile.write("\n; ai	aj	ak	al	funct	phi0	cp	mult")
 
     def copy(self, mindx: int = -1):
         if mindx > -1:

@@ -463,7 +463,7 @@ def main(argv):
                                                                                                 verbose = False))
                             print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                                   f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
-                            sys.exit(0)
+                            #sys.exit(0)
                     else:
                         smile = smiles[i][0]
                         smlnm = smiles[i][1]
@@ -481,7 +481,8 @@ def main(argv):
                         print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                               f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
 
-                if inpPars.getOutFile()[-4:] == sgro:
+                #if inpPars.getOutFile()[-4:] == sgro:
+                if inpPars.getOutExt() == sgro:
                     for mset in mols_out:
                         for mol in mset:
                             for atom in mol.items:
@@ -491,6 +492,11 @@ def main(argv):
                     cbox = Vec3(10.0, 10.0, 10.0)
                     fgrow = iogro.groFile(dfout, 'w')
                     fgrow.writeOutMols(rem, cbox, mols_out)
+                    #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{inpPars.getOutFile()}' ...")
+                else:
+                    print(f"\n{sname}::main(): Output file extension "
+                          f"{inpPars.getOutFile()[-4:]} =?= {inpPars.getOutExt()} =?= {sgro} "
+                          f"- nothing is stored!!!")
 
                 #AB: for now we only read-in SMILES and write-out coords accordingly
                 sys.exit(0)

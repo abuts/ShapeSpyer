@@ -34,12 +34,15 @@ __version__ = "0.1.4 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
-import sys, re
-from math import sqrt, sin, cos  #, acos
+import os, sys, re, yaml
+import importlib.util
 
 import numpy as np
-from numpy import array, dot, random, cross, double
+from numpy import array, dot, set_printoptions, random, cross, double
 from numpy.linalg import norm
+#numpy.set_printoptions(threshold=sys.maxsize)
+
+from math import sqrt, sin, cos  #, acos
 
 from basics.globals import TINY, DMIN, Pi, TwoPi, InvM1
 from basics.functions import vec_align_matrix, get_mins, get_maxs
@@ -451,101 +454,101 @@ class Smiles(object):
 
     __ebonds = dict(  # lower-case symbols in between element names: 's'=single,'d'=double,'t'=triple etc
                       # ref: https://www.chegg.com/homework-help/questions-and-answers/table-92-average-bond-energies-kj-mol-bond-lengths-pm-bond-energy-length-bond-energy-lengt-q80336462
-                    HsH   = dict( view = 'H-H',   atoms = {'H', 'H'},   rank = 1, dist = 0.75 ),  # H-bonds
-                    HsO   = dict( view = 'H-O',   atoms = {'H', 'O'},   rank = 1, dist = 0.96 ),  # in water H2O
-                    HsC   = dict( view = 'H-C',   atoms = {'H', 'C'},   rank = 1, dist = 1.09 ),
-                    HsN   = dict( view = 'H-N',   atoms = {'H', 'N'},   rank = 1, dist = 1.01 ),
-                    HsF   = dict( view = 'H-F',   atoms = {'H', 'F'},   rank = 1, dist = 0.92 ),
-                    HsI   = dict( view = 'H-I',   atoms = {'H', 'I'},   rank = 1, dist = 1.61 ),
-                    HsCL  = dict( view = 'H-Cl',  atoms = {'H', 'Cl'},  rank = 1, dist = 1.27 ),
-                    HsBR  = dict( view = 'H-Br',  atoms = {'H', 'Br'},  rank = 1, dist = 1.41 ),
-                    CsC   = dict( view = 'C-C',   atoms = {'C', 'C'},   rank = 1, dist = 1.54 ),  # C-bonds
+                    HsH   = dict( view = 'H-H',   atoms = {'H', 'H'},   rank = 1.0, dist = 0.75 ),  # H-bonds
+                    HsO   = dict( view = 'H-O',   atoms = {'H', 'O'},   rank = 1.0, dist = 0.96 ),  # in water H2O
+                    HsC   = dict( view = 'H-C',   atoms = {'H', 'C'},   rank = 1.0, dist = 1.09 ),
+                    HsN   = dict( view = 'H-N',   atoms = {'H', 'N'},   rank = 1.0, dist = 1.01 ),
+                    HsF   = dict( view = 'H-F',   atoms = {'H', 'F'},   rank = 1.0, dist = 0.92 ),
+                    HsI   = dict( view = 'H-I',   atoms = {'H', 'I'},   rank = 1.0, dist = 1.61 ),
+                    HsCL  = dict( view = 'H-Cl',  atoms = {'H', 'Cl'},  rank = 1.0, dist = 1.27 ),
+                    HsBR  = dict( view = 'H-Br',  atoms = {'H', 'Br'},  rank = 1.0, dist = 1.41 ),
+                    CsC   = dict( view = 'C-C',   atoms = {'C', 'C'},   rank = 1.0, dist = 1.54 ),  # C-bonds
                     CaC   = dict( view = 'C:C',   atoms = {'C', 'C'},   rank = 1.5, dist = 1.39 ),
-                    CdC   = dict( view = 'C=C',   atoms = {'C', 'C'},   rank = 2, dist = 1.34 ),
-                    CtC   = dict( view = 'C#C',   atoms = {'C', 'C'},   rank = 3, dist = 1.21 ),
-                    CsH   = dict( view = 'C-H',   atoms = {'C', 'H'},   rank = 1, dist = 1.09 ),
-                    CsP   = dict( view = 'C-P',   atoms = {'C', 'P'},   rank = 1, dist = 1.87 ),
-                    CsS   = dict( view = 'C-S',   atoms = {'C', 'S'},   rank = 1, dist = 1.81 ),
-                    CsF   = dict( view = 'C-F',   atoms = {'C', 'F'},   rank = 1, dist = 1.33 ),
-                    CsI   = dict( view = 'C-I',   atoms = {'C', 'I'},   rank = 1, dist = 2.13 ),
-                    CsCL  = dict( view = 'C-Cl',  atoms = {'C', 'Cl'},  rank = 1, dist = 1.77 ),
-                    CsBR  = dict( view = 'C-Br',  atoms = {'C', 'Br'},  rank = 1, dist = 1.94 ),
-                    CsSI  = dict( view = 'C-Si',  atoms = {'C', 'Si'},  rank = 1, dist = 1.86 ),
-                    CsO   = dict( view = 'C-O',   atoms = {'C', 'O'},   rank = 1, dist = 1.43 ),
-                    CdO   = dict( view = 'C=O',   atoms = {'C', 'O'},   rank = 2, dist = 1.23 ),
-                    CtO   = dict( view = 'C#O',   atoms = {'C', 'O'},   rank = 3, dist = 1.13 ),
-                    CsN   = dict( view = 'C-N',   atoms = {'C', 'N'},   rank = 1, dist = 1.47 ),
-                    CdN   = dict( view = 'C=N',   atoms = {'C', 'N'},   rank = 2, dist = 1.27 ),
-                    CtN   = dict( view = 'C#N',   atoms = {'C', 'N'},   rank = 3, dist = 1.15 ),
-                    OsO   = dict( view = 'O-O',   atoms = {'O', 'O'},   rank = 1, dist = 1.48 ),  # O-bonds
-                    OdO   = dict( view = 'O=O',   atoms = {'O', 'O'},   rank = 2, dist = 1.21 ),  # in oxygen O2
-                    OsH   = dict( view = 'O-H',   atoms = {'O', 'H'},   rank = 1, dist = 0.96 ),  # in -OH
-                    OsC   = dict( view = 'O-C',   atoms = {'O', 'C'},   rank = 1, dist = 1.43 ),
-                    OdC   = dict( view = 'O=C',   atoms = {'O', 'C'},   rank = 2, dist = 1.23 ),
-                    OtC   = dict( view = 'O#C',   atoms = {'O', 'C'},   rank = 3, dist = 1.13 ),
-                    OsN   = dict( view = 'O-N',   atoms = {'O', 'N'},   rank = 1, dist = 1.44 ),
-                    OdN   = dict( view = 'O=N',   atoms = {'O', 'N'},   rank = 2, dist = 1.20 ),
-                    OtN   = dict( view = 'O#N',   atoms = {'O', 'N'},   rank = 3, dist = 1.06 ),
-                    OsP   = dict( view = 'O-P',   atoms = {'O', 'P'},   rank = 1, dist = 1.60 ),
-                    OdP   = dict( view = 'O=P',   atoms = {'O', 'P'},   rank = 2, dist = 1.50 ), # just a guess!
-                    OsS   = dict( view = 'O-S',   atoms = {'O', 'S'},   rank = 1, dist = 1.55 ), # dist = 1.51
-                    OdS   = dict( view = 'O=S',   atoms = {'O', 'S'},   rank = 2, dist = 1.45 ),
-                    OsF   = dict( view = 'O-F',   atoms = {'O', 'F'},   rank = 1, dist = 1.42 ),
-                    OsI   = dict( view = 'O-I',   atoms = {'O', 'I'},   rank = 1, dist = 1.94 ),
-                    OsCL  = dict( view = 'O-Cl',  atoms = {'O', 'Cl'},  rank = 1, dist = 1.64 ),
-                    OsBR  = dict( view = 'O-Br',  atoms = {'O', 'Br'},  rank = 1, dist = 1.72 ),
-                    NsN   = dict( view = 'N-N',   atoms = {'N', 'N'},   rank = 1, dist = 1.46 ),  # N-bonds
-                    NdN   = dict( view = 'N=N',   atoms = {'N', 'N'},   rank = 2, dist = 1.22 ),
-                    NtN   = dict( view = 'N#N',   atoms = {'N', 'N'},   rank = 3, dist = 1.10 ),
-                    NsC   = dict( view = 'N-C',   atoms = {'N', 'C'},   rank = 1, dist = 1.47 ),
-                    NdC   = dict( view = 'N=C',   atoms = {'N', 'C'},   rank = 2, dist = 1.27 ),
-                    NtC   = dict( view = 'N#C',   atoms = {'N', 'C'},   rank = 3, dist = 1.15 ),
-                    NsH   = dict( view = 'N-H',   atoms = {'N', 'H'},   rank = 1, dist = 1.01 ),
-                    NsO   = dict( view = 'N-O',   atoms = {'N', 'O'},   rank = 1, dist = 1.44 ),
-                    NdO   = dict( view = 'N=O',   atoms = {'N', 'O'},   rank = 2, dist = 1.20 ),
-                    NtO   = dict( view = 'N#O',   atoms = {'N', 'O'},   rank = 3, dist = 1.06 ),
-                    NsP   = dict( view = 'N-P',   atoms = {'N', 'P'},   rank = 1, dist = 1.77 ),
-                    NsF   = dict( view = 'N-F',   atoms = {'N', 'F'},   rank = 1, dist = 1.39 ),
-                    NsI   = dict( view = 'N-I',   atoms = {'N', 'I'},   rank = 1, dist = 2.22 ),
-                    NsCL  = dict( view = 'N-Cl',  atoms = {'N', 'Cl'},  rank = 1, dist = 1.91 ),
-                    NsBR  = dict( view = 'N-Br',  atoms = {'N', 'Br'},  rank = 1, dist = 2.14 ),
-                    PsP   = dict( view = 'P-P',   atoms = {'P', 'P'},   rank = 1, dist = 2.21 ),  # P-bonds
-                    PsH   = dict( view = 'P-H',   atoms = {'P', 'H'},   rank = 1, dist = 1.42 ),
-                    PsO   = dict( view = 'P-O',   atoms = {'P', 'O'},   rank = 1, dist = 1.60 ),
-                    PdO   = dict( view = 'P=O',   atoms = {'O', 'P'},   rank = 2, dist = 1.50),  # just a guess!
-                    PsC   = dict( view = 'P-C',   atoms = {'P', 'C'},   rank = 1, dist = 1.87 ),
-                    PsF   = dict( view = 'P-F',   atoms = {'P', 'F'},   rank = 1, dist = 1.56 ),
-                    PsI   = dict( view = 'P-I',   atoms = {'P', 'I'},   rank = 1, dist = 2.46 ),
-                    PsCL  = dict( view = 'P-Cl',  atoms = {'P', 'Cl'},  rank = 1, dist = 2.04 ),
-                    PsBR  = dict( view = 'P-Br',  atoms = {'P', 'Br'},  rank = 1, dist = 2.22 ),
-                    PsSI  = dict( view = 'P-Si',  atoms = {'P', 'Si'},  rank = 1, dist = 2.27 ),
-                    SsS   = dict( view = 'S-S',   atoms = {'S', 'S'},   rank = 1, dist = 2.04 ),  # S-bonds
-                    SsH   = dict( view = 'S-H',   atoms = {'S', 'H'},   rank = 1, dist = 1.34 ),
-                    SsO   = dict( view=  'S-O',   atoms = {'S', 'O'},   rank = 1, dist = 1.55),  # dist = 1.51
-                    SdO   = dict( view=  'S=O',   atoms = {'S', 'O'},   rank = 2, dist = 1.45),
-                    SsF   = dict( view = 'S-F',   atoms = {'S', 'F'},   rank = 1, dist = 1.58 ),
-                    SsI   = dict( view = 'S-I',   atoms = {'S', 'I'},   rank = 1, dist = 2.34 ),
-                    SsCL  = dict( view = 'S-Cl',  atoms = {'S', 'Cl'},  rank = 1, dist = 2.01 ),
-                    SsBR  = dict( view = 'S-Br',  atoms = {'S', 'Br'},  rank = 1, dist = 2.25 ),
-                    FsF   = dict( view = 'F-F',   atoms = {'F', 'F'},   rank = 1, dist = 1.43 ),  # F-bonds
-                    FsI   = dict( view = 'F-I',   atoms = {'F', 'I'},   rank = 1, dist = 1.87 ),
-                    FsCL  = dict( view = 'F-Cl',  atoms = {'F', 'Cl'},  rank = 1, dist = 1.66 ),
-                    FsBR  = dict( view = 'F-Br',  atoms = {'F', 'Br'},  rank = 1, dist = 1.78 ),
-                    CLsCL = dict( view = 'Cl-Cl', atoms = {'Cl', 'Cl'}, rank = 1, dist = 1.99 ),  # Cl-bonds
-                    CLsBR = dict( view = 'Cl-Br', atoms = {'Cl', 'Br'}, rank = 1, dist = 2.14 ),
-                    CLsI  = dict( view = 'Cl-I',  atoms = {'Cl', 'I'},  rank = 1, dist = 2.43 ),
-                    SIsSI = dict( view = 'Si-Si', atoms = {'Si', 'Si'}, rank = 1, dist = 2.34 ), # Si-bonds ...
-                    SIsH  = dict( view = 'Si-H',  atoms = {'Si', 'H'},  rank = 1, dist = 1.48 ),
-                    SIsO  = dict( view = 'Si-O',  atoms = {'Si', 'O'},  rank = 1, dist = 1.61 ),
-                    SIsS  = dict( view = 'Si-S',  atoms = {'Si', 'S'},  rank = 1, dist = 2.10 ),
-                    SIsF  = dict( view = 'Si-F',  atoms = {'Si', 'F'},  rank = 1, dist = 1.56 ),
-                    SIsI  = dict( view = 'Si-I',  atoms = {'Si', 'I'},  rank = 1, dist = 2.40 ),
-                    SIsCL = dict( view = 'Si-Cl', atoms = {'Si', 'Cl'}, rank = 1, dist = 2.04 ),
-                    SIsBR = dict( view = 'Si-Br', atoms = {'Si', 'Br'}, rank = 1, dist = 2.16 ),
-                    BRsBR = dict( view = 'Br-Br', atoms = {'Br', 'Br'}, rank = 1, dist = 2.28 ), # Br-bonds ...
-                    BRsI  = dict( view = 'Br-I',  atoms = {'Br', 'I'},  rank = 1, dist = 2.48 ),
-                    IsI   = dict( view = 'I-I',   atoms = {'I', 'I'},   rank = 1, dist = 2.66 ) #, # I-bonds ...
-                    #Some  = dict( view = 'SoMe',  atoms = {'So', 'Me'}, rank = 1, dist = 1.00 )
+                    CdC   = dict( view = 'C=C',   atoms = {'C', 'C'},   rank = 2.0, dist = 1.34 ),
+                    CtC   = dict( view = 'C#C',   atoms = {'C', 'C'},   rank = 3.0, dist = 1.21 ),
+                    CsH   = dict( view = 'C-H',   atoms = {'C', 'H'},   rank = 1.0, dist = 1.09 ),
+                    CsP   = dict( view = 'C-P',   atoms = {'C', 'P'},   rank = 1.0, dist = 1.87 ),
+                    CsS   = dict( view = 'C-S',   atoms = {'C', 'S'},   rank = 1.0, dist = 1.81 ),
+                    CsF   = dict( view = 'C-F',   atoms = {'C', 'F'},   rank = 1.0, dist = 1.33 ),
+                    CsI   = dict( view = 'C-I',   atoms = {'C', 'I'},   rank = 1.0, dist = 2.13 ),
+                    CsCL  = dict( view = 'C-Cl',  atoms = {'C', 'Cl'},  rank = 1.0, dist = 1.77 ),
+                    CsBR  = dict( view = 'C-Br',  atoms = {'C', 'Br'},  rank = 1.0, dist = 1.94 ),
+                    CsSI  = dict( view = 'C-Si',  atoms = {'C', 'Si'},  rank = 1.0, dist = 1.86 ),
+                    CsO   = dict( view = 'C-O',   atoms = {'C', 'O'},   rank = 1.0, dist = 1.43 ),
+                    CdO   = dict( view = 'C=O',   atoms = {'C', 'O'},   rank = 2.0, dist = 1.23 ),
+                    CtO   = dict( view = 'C#O',   atoms = {'C', 'O'},   rank = 3.0, dist = 1.13 ),
+                    CsN   = dict( view = 'C-N',   atoms = {'C', 'N'},   rank = 1.0, dist = 1.47 ),
+                    CdN   = dict( view = 'C=N',   atoms = {'C', 'N'},   rank = 2.0, dist = 1.27 ),
+                    CtN   = dict( view = 'C#N',   atoms = {'C', 'N'},   rank = 3.0, dist = 1.15 ),
+                    OsO   = dict( view = 'O-O',   atoms = {'O', 'O'},   rank = 1.0, dist = 1.48 ),  # O-bonds
+                    OdO   = dict( view = 'O=O',   atoms = {'O', 'O'},   rank = 2.0, dist = 1.21 ),  # in oxygen O2
+                    OsH   = dict( view = 'O-H',   atoms = {'O', 'H'},   rank = 1.0, dist = 0.96 ),  # in -OH
+                    OsC   = dict( view = 'O-C',   atoms = {'O', 'C'},   rank = 1.0, dist = 1.43 ),
+                    OdC   = dict( view = 'O=C',   atoms = {'O', 'C'},   rank = 2.0, dist = 1.23 ),
+                    OtC   = dict( view = 'O#C',   atoms = {'O', 'C'},   rank = 3.0, dist = 1.13 ),
+                    OsN   = dict( view = 'O-N',   atoms = {'O', 'N'},   rank = 1.0, dist = 1.44 ),
+                    OdN   = dict( view = 'O=N',   atoms = {'O', 'N'},   rank = 2.0, dist = 1.20 ),
+                    OtN   = dict( view = 'O#N',   atoms = {'O', 'N'},   rank = 3.0, dist = 1.06 ),
+                    OsP   = dict( view = 'O-P',   atoms = {'O', 'P'},   rank = 1.0, dist = 1.60 ),
+                    OdP   = dict( view = 'O=P',   atoms = {'O', 'P'},   rank = 2.0, dist = 1.50 ), # just a guess!
+                    OsS   = dict( view = 'O-S',   atoms = {'O', 'S'},   rank = 1.0, dist = 1.55 ), # dist = 1.51
+                    OdS   = dict( view = 'O=S',   atoms = {'O', 'S'},   rank = 2.0, dist = 1.45 ),
+                    OsF   = dict( view = 'O-F',   atoms = {'O', 'F'},   rank = 1.0, dist = 1.42 ),
+                    OsI   = dict( view = 'O-I',   atoms = {'O', 'I'},   rank = 1.0, dist = 1.94 ),
+                    OsCL  = dict( view = 'O-Cl',  atoms = {'O', 'Cl'},  rank = 1.0, dist = 1.64 ),
+                    OsBR  = dict( view = 'O-Br',  atoms = {'O', 'Br'},  rank = 1.0, dist = 1.72 ),
+                    NsN   = dict( view = 'N-N',   atoms = {'N', 'N'},   rank = 1.0, dist = 1.46 ),  # N-bonds
+                    NdN   = dict( view = 'N=N',   atoms = {'N', 'N'},   rank = 2.0, dist = 1.22 ),
+                    NtN   = dict( view = 'N#N',   atoms = {'N', 'N'},   rank = 3.0, dist = 1.10 ),
+                    NsC   = dict( view = 'N-C',   atoms = {'N', 'C'},   rank = 1.0, dist = 1.47 ),
+                    NdC   = dict( view = 'N=C',   atoms = {'N', 'C'},   rank = 2.0, dist = 1.27 ),
+                    NtC   = dict( view = 'N#C',   atoms = {'N', 'C'},   rank = 3.0, dist = 1.15 ),
+                    NsH   = dict( view = 'N-H',   atoms = {'N', 'H'},   rank = 1.0, dist = 1.01 ),
+                    NsO   = dict( view = 'N-O',   atoms = {'N', 'O'},   rank = 1.0, dist = 1.44 ),
+                    NdO   = dict( view = 'N=O',   atoms = {'N', 'O'},   rank = 2.0, dist = 1.20 ),
+                    NtO   = dict( view = 'N#O',   atoms = {'N', 'O'},   rank = 3.0, dist = 1.06 ),
+                    NsP   = dict( view = 'N-P',   atoms = {'N', 'P'},   rank = 1.0, dist = 1.77 ),
+                    NsF   = dict( view = 'N-F',   atoms = {'N', 'F'},   rank = 1.0, dist = 1.39 ),
+                    NsI   = dict( view = 'N-I',   atoms = {'N', 'I'},   rank = 1.0, dist = 2.22 ),
+                    NsCL  = dict( view = 'N-Cl',  atoms = {'N', 'Cl'},  rank = 1.0, dist = 1.91 ),
+                    NsBR  = dict( view = 'N-Br',  atoms = {'N', 'Br'},  rank = 1.0, dist = 2.14 ),
+                    PsP   = dict( view = 'P-P',   atoms = {'P', 'P'},   rank = 1.0, dist = 2.21 ),  # P-bonds
+                    PsH   = dict( view = 'P-H',   atoms = {'P', 'H'},   rank = 1.0, dist = 1.42 ),
+                    PsO   = dict( view = 'P-O',   atoms = {'P', 'O'},   rank = 1.0, dist = 1.60 ),
+                    PdO   = dict( view = 'P=O',   atoms = {'O', 'P'},   rank = 2.0, dist = 1.50),  # just a guess!
+                    PsC   = dict( view = 'P-C',   atoms = {'P', 'C'},   rank = 1.0, dist = 1.87 ),
+                    PsF   = dict( view = 'P-F',   atoms = {'P', 'F'},   rank = 1.0, dist = 1.56 ),
+                    PsI   = dict( view = 'P-I',   atoms = {'P', 'I'},   rank = 1.0, dist = 2.46 ),
+                    PsCL  = dict( view = 'P-Cl',  atoms = {'P', 'Cl'},  rank = 1.0, dist = 2.04 ),
+                    PsBR  = dict( view = 'P-Br',  atoms = {'P', 'Br'},  rank = 1.0, dist = 2.22 ),
+                    PsSI  = dict( view = 'P-Si',  atoms = {'P', 'Si'},  rank = 1.0, dist = 2.27 ),
+                    SsS   = dict( view = 'S-S',   atoms = {'S', 'S'},   rank = 1.0, dist = 2.04 ),  # S-bonds
+                    SsH   = dict( view = 'S-H',   atoms = {'S', 'H'},   rank = 1.0, dist = 1.34 ),
+                    SsO   = dict( view=  'S-O',   atoms = {'S', 'O'},   rank = 1.0, dist = 1.55),  # dist = 1.51
+                    SdO   = dict( view=  'S=O',   atoms = {'S', 'O'},   rank = 2.0, dist = 1.45),
+                    SsF   = dict( view = 'S-F',   atoms = {'S', 'F'},   rank = 1.0, dist = 1.58 ),
+                    SsI   = dict( view = 'S-I',   atoms = {'S', 'I'},   rank = 1.0, dist = 2.34 ),
+                    SsCL  = dict( view = 'S-Cl',  atoms = {'S', 'Cl'},  rank = 1.0, dist = 2.01 ),
+                    SsBR  = dict( view = 'S-Br',  atoms = {'S', 'Br'},  rank = 1.0, dist = 2.25 ),
+                    FsF   = dict( view = 'F-F',   atoms = {'F', 'F'},   rank = 1.0, dist = 1.43 ),  # F-bonds
+                    FsI   = dict( view = 'F-I',   atoms = {'F', 'I'},   rank = 1.0, dist = 1.87 ),
+                    FsCL  = dict( view = 'F-Cl',  atoms = {'F', 'Cl'},  rank = 1.0, dist = 1.66 ),
+                    FsBR  = dict( view = 'F-Br',  atoms = {'F', 'Br'},  rank = 1.0, dist = 1.78 ),
+                    CLsCL = dict( view = 'Cl-Cl', atoms = {'Cl', 'Cl'}, rank = 1.0, dist = 1.99 ),  # Cl-bonds
+                    CLsBR = dict( view = 'Cl-Br', atoms = {'Cl', 'Br'}, rank = 1.0, dist = 2.14 ),
+                    CLsI  = dict( view = 'Cl-I',  atoms = {'Cl', 'I'},  rank = 1.0, dist = 2.43 ),
+                    SIsSI = dict( view = 'Si-Si', atoms = {'Si', 'Si'}, rank = 1.0, dist = 2.34 ), # Si-bonds ...
+                    SIsH  = dict( view = 'Si-H',  atoms = {'Si', 'H'},  rank = 1.0, dist = 1.48 ),
+                    SIsO  = dict( view = 'Si-O',  atoms = {'Si', 'O'},  rank = 1.0, dist = 1.61 ),
+                    SIsS  = dict( view = 'Si-S',  atoms = {'Si', 'S'},  rank = 1.0, dist = 2.10 ),
+                    SIsF  = dict( view = 'Si-F',  atoms = {'Si', 'F'},  rank = 1.0, dist = 1.56 ),
+                    SIsI  = dict( view = 'Si-I',  atoms = {'Si', 'I'},  rank = 1.0, dist = 2.40 ),
+                    SIsCL = dict( view = 'Si-Cl', atoms = {'Si', 'Cl'}, rank = 1.0, dist = 2.04 ),
+                    SIsBR = dict( view = 'Si-Br', atoms = {'Si', 'Br'}, rank = 1.0, dist = 2.16 ),
+                    BRsBR = dict( view = 'Br-Br', atoms = {'Br', 'Br'}, rank = 1.0, dist = 2.28 ), # Br-bonds ...
+                    BRsI  = dict( view = 'Br-I',  atoms = {'Br', 'I'},  rank = 1.0, dist = 2.48 ),
+                    IsI   = dict( view = 'I-I',   atoms = {'I', 'I'},   rank = 1.0, dist = 2.66 ) #, # I-bonds ...
+                    #Some  = dict( view = 'SoMe',  atoms = {'So', 'Me'}, rank = 1.0, dist = 1.00 )
                    )
 
     def __init__(self, smile: str = '', name: str = ''): #, natoms: int = 0
@@ -556,13 +559,14 @@ class Smiles(object):
         # AB: molecule topology
         self.molecule  = None
         self.topology  = []
+        self.molatoms  = []
         self.molrvecs  = []
         self.molbonds  = []
         self.molangles = []
         self.moldiheds = []
         # AB: auxilary / intermediary collections
         self.bonds = []
-        self.tempBonds = None
+        self.bondsAll = None
         self.sbonds = []
         self.dbonds = []
         self.tbonds = []
@@ -1361,8 +1365,10 @@ class Smiles(object):
             return -1
     # end of __parseProperty__()
 
-    def getTopology(self, smile: str = '', name: str = '', verbose=False):
+    def getTopology(self, smile: str = '', name: str = '', withHatoms=True, verbose=False):
         import copy
+
+        iatsh = 1  # shift in the atom indices due to adding hydrogens later on
 
         if len(name) > 0:
             if len(self._mol) > 0:
@@ -1455,7 +1461,6 @@ class Smiles(object):
             isAroma = (se == 'c')
             if isAroma:
                 se = se.upper()
-
             cnum = 0
             if '+' in se:
                 cnum += se.count('+')
@@ -1536,43 +1541,13 @@ class Smiles(object):
 
                     me[1]["hatoms"] = hatoms
 
-
-
                 me[1]["cbonds"] = cbonds
                 me[1]["geometry"] = mbonds
-                #if len(me[1]["rings"]) > 0:
 
-#<<<<<<< HEAD
-#                all_bonds = []
-#                bonded = me[1]["bonds"]
-#                if len(bonded) >= 1:
-#                    central = mi
-#                    all_bonds.append(central)
-#                    for partner in bonded:
-#                        all_bonds.append(partner[0])
-#                else:
-#                    all_bonds.append(central)
-#                    for partner in self.topology[central][1]["bonds"]:
-#                        if partner[0] == mi:
-#                            all_bonds.append(mi)
-#=======
-                # *** MARIAM's code (amended by Andrey) - START ***
+                # *** MARIAM's code for angles amended by Andrey - START ***
 
-                ang_triplet = []
-                ang_bonding = me[1]["bonds"]
-                if len(ang_bonding) >= 1:
-                    central = mi
-                    ang_triplet.append(central)
-                    for ang_bond in ang_bonding:
-                        ang_triplet.append(ang_bond[0])
-                else:
-                    ang_triplet.append(central)
-                    for ang_bond in self.topology[central][1]["bonds"]:
-                        if ang_bond[0] == mi:
-                            ang_triplet.append(mi)
-
-                # *** MARIAM's code - END (see some extras below: extending me[1]["angles"]) ***
-#>>>>>>> progress-ab
+                ang_mean = 0.0
+                ang_func = -1
 
                 if me[1]["isaroma"] and mbonds > 3:
                     print(
@@ -1582,47 +1557,25 @@ class Smiles(object):
                     # if hatoms in {3,4}:  # tetrahedral bonds arrangement
                     print(f"{self.__class__.__name__}.getTopology(): Tetrahedral bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-#<<<<<<< HEAD
-#                    me[1]["angles"].extend((mi, (all_bonds), 109.5))
-#=======
-                    me[1]["angles"].extend((mi, (ang_triplet), 109.5))
-#>>>>>>> progress-ab
+                    ang_mean = 109.5
                 elif mbonds == 3:  # in-plane triplet (equilateral triangle)
                     # elif hatoms == 2:   # in-plane triplet (equilateral triangle)
                     print(f"{self.__class__.__name__}.getTopology(): In-plane triplet bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-#<<<<<<< HEAD
-#                    me[1]["angles"].extend((mi, (all_bonds), 120))
-#=======
-                    me[1]["angles"].extend((mi, (ang_triplet), 120.0))
-#>>>>>>> progress-ab
+                    ang_mean = 120.0
                 elif mbonds == 2:  # linear bonding
                     # elif hatoms == 1:  # linear bonding
                     if me[0] in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
                         print(f"{self.__class__.__name__}.getTopology(): Tetrahedral bonding for atom '{me[0]}' "
                               f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-#<<<<<<< HEAD
-#                        me[1]["angles"].extend((mi, (all_bonds), 109.5))
-#                    else:
-#                        print(f"{self.__class__.__name__}.getTopology(): Linear bonding for atom '{me[0]}' "
-#                              f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-#                        me[1]["angles"].extend((mi, (all_bonds), 180))
-#                elif mbonds == 1:  # final atom without hydrogens
-#                    print(f"{self.__class__.__name__}.getTopology(): Terminal bonding for atom '{me[0]}' "
-#                          f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-#                    me[1]["angles"].extend((mi, (all_bonds)))
-#=======
-                        me[1]["angles"].extend((mi, (ang_triplet), 109.5))
+                        ang_mean = 109.5
                     else:
                         print(f"{self.__class__.__name__}.getTopology(): Linear bonding for atom '{me[0]}' "
                               f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-                        me[1]["angles"].extend((mi, (ang_triplet), 180.0))
+                        ang_mean = 180.0
                 elif mbonds == 1:  # final atom without hydrogens
                     print(f"{self.__class__.__name__}.getTopology(): Terminal bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
-                    me[1]["angles"].extend((mi, (ang_triplet)))
-#>>>>>>> progress-ab
-
                 # elif mbonds > 0:
                 #    print(f"{self.__class__.__name__}.getTopology(): Branch bonding for atom '{me[0]}' "
                 #          f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
@@ -1631,12 +1584,104 @@ class Smiles(object):
                     print(f"{self.__class__.__name__}.getTopology(): No bonding for atom '{me[0]}' "
                           f"({mi}), mbonds / cbonds / hatoms = {mbonds} / {cbonds} / {hatoms} ...")
 
-#<<<<<<< HEAD
-#                self.angles.append(me[1]["angles"])
-#                print("!!!!!!!!! Angles", self.angles, self.tempBonds)
-#=======
-                self.molangles.append(me[1]["angles"])
-#>>>>>>> progress-ab
+                # AB: collect the angles list to define the molecule topology for FF
+                mish = mi + iatsh
+                mhat = me[1]["hatoms"]
+                if withHatoms and mhat > 0:
+                    for ih1 in range(mhat-1):
+                        for ih2 in range(ih1+1, mhat):
+                            mipsh = mish + ih1 + 1
+                            mifsh = mish + ih2 + 1
+                            ang_name = 'H' + str(mi+1) + str(ih1+1)\
+                                       + '-' + me[0] + str(mi+1) \
+                                       + '-H' + str(mi+1) + str(ih2+1) #+ ' (Hcur)'
+                            self.molangles.append( dict(indices=(mipsh, mish, mifsh),
+                                                        function=ang_func,
+                                                        mean=109.5,
+                                                        view=ang_name ))
+                            me[1]["angles"].append((mipsh, mish, mifsh, 109.5))
+                            #self.molangles.append(((mipsh, mish, mifsh, ang_func), 109.5, ang_name))
+                            #me[1]["angles"].append(((mipsh, mish, mifsh, ang_func), 109.5))
+
+                if ang_mean > 0.0:
+                    bnd_hat = []
+                    bnd_bkw = []
+                    bnd_frw = [ bnd[0] for bnd in me[1]["bonds"] ]
+
+                    #if 0 < mi < len(self.topology) and len(bnd_frw) > 0:
+                    if len(bnd_frw) > 0:
+                        #print(f"\nAtom in focus(1): {mi} -> Forward bonds  = {bnd_frw}")
+                        for mip in range(mi):
+                            mebkw = self.topology[mip][0]
+                            mipsh = mip + iatsh - self.topology[mip][1]["hatoms"]
+                            bnd_bkw = [bnd[0] for bnd in self.topology[mip][1]["bonds"]]
+                            #print(f"\nAtom in focus(0): {mip} -> Backward bonds = {bnd_bkw}")
+                            if mi in bnd_bkw:
+                                #print(f"Including angles for backward bond with {mip}")
+                                for mif in bnd_frw:
+                                    mefrw = self.topology[mif][0]
+                                    mifsh = mish + mhat + 1
+                                    ang_name = mebkw + str(mip + 1) \
+                                               + '-' + me[0] + str(mi + 1) \
+                                               + '-' + mefrw + str(mif + 1) #+ ' (Cbkw-Cfrw)'
+                                    self.molangles.append(dict(indices=(mipsh, mish, mifsh),
+                                                               function=ang_func,
+                                                               mean=ang_mean,
+                                                               view=ang_name))
+                                    me[1]["angles"].append((mipsh, mish, mifsh, ang_mean))
+                                    #self.molangles.append(((mipsh, mish, mifsh, ang_func), ang_mean, ang_name))
+                                    #me[1]["angles"].append(((mipsh, mish, mifsh, ang_func), ang_mean))
+                                if withHatoms and mhat > 0:
+                                    for ihat in range(mhat):
+                                        mifsh = mish + ihat + 1
+                                        ang_name = mebkw + str(mip + 1) \
+                                                   + '-' + me[0] + str(mi + 1) \
+                                                   + '-H' + str(mi + 1) + str(ihat + 1) #+ ' (Cbkw-Hcur)'
+                                        self.molangles.append(dict(indices=(mipsh, mish, mifsh),
+                                                                   function=ang_func,
+                                                                   mean=109.5,
+                                                                   view=ang_name))
+                                        me[1]["angles"].append((mipsh, mish, mifsh, 109.5))
+                                        #self.molangles.append(((mipsh, mish, mifsh, ang_func), 109.5, ang_name))
+                                        #me[1]["angles"].append(((mipsh, mish, mifsh, ang_func), 109.5))
+
+                        for ib1 in range(len(bnd_frw)):
+                            mip = bnd_frw[ib1]
+                            mebkw = self.topology[mip][0]
+                            mipsh = mip + iatsh + self.topology[mi][1]["hatoms"]
+                            if withHatoms and mhat > 0:
+                                for ihat in range(mhat):
+                                    mifsh = mish + ihat + 1
+                                    ang_name = 'H' + str(mi + 1) + str(ihat + 1) \
+                                               + '-' + me[0] + str(mi + 1) \
+                                               + '-' + mebkw + str(mip + 1) #+ ' (Hcur-Cfrw)'
+                                    self.molangles.append(dict(indices=(mifsh, mish, mipsh),
+                                                               function=ang_func,
+                                                               mean=109.5,
+                                                               view=ang_name))
+                                    me[1]["angles"].append((mipsh, mish, mifsh, 109.5))
+                                    #self.molangles.append(((mifsh, mish, mipsh, ang_func), 109.5, ang_name))
+                                    #me[1]["angles"].append(((mipsh, mish, mifsh, ang_func), 109.5))
+                            if ib1 < len(bnd_frw):
+                                for ib2 in range(ib1+1, len(bnd_frw)):
+                                    mif = bnd_frw[ib2]
+                                    mefrw = self.topology[mif][0]
+                                    mipsh = mip + iatsh + mhat #+ 1
+                                    mifsh = mif + iatsh + mhat #+ 1
+                                    ang_name = mebkw + str(mip + 1) \
+                                               + '-' + me[0] + str(mi + 1) \
+                                               + '-' + mefrw + str(mif + 1) #+ ' (Cfrw-Cfrw)'
+                                    self.molangles.append(dict(indices=(mipsh, mish, mifsh),
+                                                               function=ang_func,
+                                                               mean=ang_mean,
+                                                               view=ang_name))
+                                    me[1]["angles"].append((mipsh, mish, mifsh, ang_mean))
+                                    #self.molangles.append(((mipsh, mish, mifsh, ang_func), ang_mean, ang_name))
+                                    #me[1]["angles"].append(((mipsh, mish, mifsh, ang_func), ang_mean))
+
+                if withHatoms: iatsh += me[1]['hatoms']
+
+                # *** MARIAM's code for angles amended by Andrey - END ***
 
             meL = [me[0] for me in self.bonds]
             meS = {me[0] for me in self.bonds}
@@ -1648,51 +1693,117 @@ class Smiles(object):
         meS = {me[0] for me in self.topology}
         mhL = [me[1]['hatoms'] for me in self.topology]
         mhS = {me[1]['hatoms'] for me in self.topology}
-        atoms = [(ia, self.topology[ia]) for ia in range(len(self.topology))]
-        print(f"\n{self.__class__.__name__}.getTopology(): Final list of elements for SMILES '{self._spc}' =",
-              *atoms, sep='\n')
-
-        self.tempBonds = copy.deepcopy(self.bonds)
-        bondsIndx = list([x[1][0] for x in self.tempBonds])
-        insrtns = 0
-
-        for num, item in enumerate(self.topology):
-            hbonds = item[1]['hatoms']
-            if hbonds > 0:
-                if num in bondsIndx:
-                    indx = bondsIndx.index(num) + insrtns
-                    heavyAtm = self.tempBonds[indx][1][0]
-                    for h in range(1, hbonds+1):
-                        self.tempBonds.insert(indx+h, [1.0, (heavyAtm, heavyAtm+h+1)])
-                        insrtns += 1
-
-                    for p in range(indx+hbonds+1, len(self.tempBonds)):
-                        new1 = self.tempBonds[p][1][0] + hbonds
-                        new2 = self.tempBonds[p][1][1] + hbonds
-                        self.tempBonds[p][1] = (new1, new2)
-                else:
-                    bondsIndx.append(num)
-                    heavyAtm = len(self.tempBonds)
-                    for h in range(1, hbonds+1):
-                        self.tempBonds.append([1.0, (heavyAtm, heavyAtm+h)])
-
-        tempBonds2 = []
-        for item in self.tempBonds:
-            tempBonds2.append([])
-            tempBonds2[-1].append(item[1])
-            tempBonds2[-1].append(1) #1 is the function
-            tempBonds2[-1].append(item[0])
-        self.tempBonds = tempBonds2
-
-
-        print("\nTemp BOnds", self.tempBonds)
-
-        #sys.exit(0)
-        # print(f"\n{self.__class__.__name__}.getTopology(): List of elements for SMILES '{self._spc}' =",
-        #      *self.topology, sep='\n')
+        print(f"\n{self.__class__.__name__}.getTopology(): List of elements for SMILES '{self._spc}' =",
+                *self.topology, sep='\n')
         print(f"with counts = {[(me, meL.count(me)) for me in meS]}, {len(self.topology)} in total")
         print(f"and H-atoms = {[(mh, mhL.count(mh)) for mh in mhS]}, {sum(mhL)} in total")
-        # print(f"and H-atoms = {[(me, mhL.count(me)) for me in mhS]}, {sum(mhL)} in total")
+
+        #atoms = [(ia+1, self.topology[ia]) for ia in range(len(self.topology))]
+        #print(f"\n{self.__class__.__name__}.getTopology(): Final list of atoms for SMILES '{self._spc}' =",
+        #      *atoms, sep='\n')
+        #sys.exit(0)
+
+        #self.atoms = [ [self.topology[ia][0], self.topology[ia].copy()] for ia in range(len(self.topology))]
+        self.molatoms = [ dict( element=self.topology[ia][0],
+                                retinue='',
+                                type=self.topology[ia][0],
+                                charge=self.topology[ia][1]['charge'],
+                                geometry=self.topology[ia][1]['geometry'],
+                                valency=self.topology[ia][1]['valency'],
+                                hatoms=self.topology[ia][1]['hatoms'],
+                                bonds=self.topology[ia][1]['bonds'],
+                                angles=self.topology[ia][1]['angles']
+                                )
+                                for ia in range(len(self.topology))]
+
+        # MARIAM's code for the bond list (amended by Andrey) - START
+        # ANDREY also added renaming atoms to reflect their bonding environment => atom types
+
+        bondFunc = -1
+        top = self.topology
+        self.bondsAll = [ [ bond[1], bondFunc, bond[0],
+                            (top[bond[1][0]][0], top[bond[1][1]][0]) ] for bond in self.bonds ]
+        #print(f"\nRefactored bonds =\n{array(self.bondsAll)}")
+        #sys.exit(0)
+
+        idBoneAtoms = list([bond[0][0] for bond in self.bondsAll])
+        ibShift = 0
+        for ia in range(len(self.molatoms)):
+            atom = self.molatoms[ia]
+            hbonds = atom['hatoms']
+            atomType = atom['element']
+            bndEnv = ''
+            # AB: figure out the bonding environment for atoms not bonded with hydrogens
+            # AB: and amend atom name to reflect that => atom type
+            batoms = []
+            banums = []
+            baindx = -1
+            if ia > 0:
+                for ib in range(ia):
+                    iab = ia-ib-1
+                    abonds = [bnd[0] for bnd in self.molatoms[iab]["bonds"]]
+                    if ia in abonds:
+                        abname = self.topology[iab][0]
+                        if abname in batoms:
+                            banums[baindx] += 1
+                        else:
+                            batoms.append(abname)
+                            banums.append(1)
+                            baindx += 1
+            if ia < len(self.topology)-1:
+                abonds = [ bnd[0] for bnd in atom["bonds"] ]
+                for iab in abonds:
+                    abname = self.topology[iab][0]
+                    if abname in batoms:
+                        banums[baindx] += 1
+                    else:
+                        batoms.append(abname)
+                        banums.append(1)
+                        baindx += 1
+            for iab in range(len(batoms)):
+                bndEnv += '^' + batoms[iab]
+                if banums[iab] > 1:
+                    bndEnv += str(banums[iab])
+
+            if hbonds > 0:
+                # AB: add hydrogen number to the atom name => atom type
+                bndEnv += ':H'
+                if hbonds > 1:
+                    bndEnv += str(hbonds)
+                if ia in idBoneAtoms:
+                    idBondAtom1 = idBoneAtoms.index(ia) + ibShift
+                    idBondAtomN = self.bondsAll[idBondAtom1][0][0]
+                    for idh in range(1, hbonds + 1):
+                        self.bondsAll.insert(idBondAtom1 + idh,
+                                             [(idBondAtomN, idBondAtomN + idh + 1), bondFunc,
+                                              1.0, (self.bondsAll[idBondAtom1][-1][0], 'H') ] )
+                        ibShift += 1
+                    for p in range(idBondAtom1 + hbonds + 1, len(self.bondsAll)):
+                        new1 = self.bondsAll[p][0][0] + hbonds
+                        new2 = self.bondsAll[p][0][1] + hbonds
+                        self.bondsAll[p][0] = (new1, new2)
+                # else:
+                #     print(f"\n{self.__class__.__name__}.getTopology(): Atom {ia} '{atop[0]}' "
+                #           f"is not found among bonded atom pairs - perhaps, it's an ion?.. ")
+            # else:
+                # AB: figure out the bonding environment for atoms not bonded with hydrogens
+                # AB: and amend atom name to reflect that => atom type (moved up - out of 'else')
+            atom['retinue'] = bndEnv
+            if ':' in bndEnv:
+                ibeg = bndEnv.find(':') + 1
+                atom['type'] += bndEnv[ibeg:]
+            else:
+                atom['type'] += bndEnv.replace('^', '')
+
+        print(f"\n{self.__class__.__name__}.getTopology(): Final list of atoms ({len(self.molatoms)}) =",
+              *self.molatoms, sep='\n')
+        #print(f"\n{self.__class__.__name__}.getTopology(): List of elements for SMILES '{self._spc}' =",
+        #        *self.topology, sep='\n')
+
+        #print(f"\n{self.__class__.__name__}.getTopology(): Final list of bonds({len(self.bondsAll)}) = \n{array(self.bondsAll)}")
+        #sys.exit(0)
+
+        # MARIAM's code for the bond list (amended by Andrey) - END
 
         return self.topology
     # end of getTopology()
@@ -1799,7 +1910,7 @@ class Smiles(object):
         return rvecs
     # end of getTriplet()
 
-    def idBondPair(self, atype: str = '', btype: str = '', brank: int = 1, verbose=False):
+    def idBondPair(self, atype: str = '', btype: str = '', brank: float = 1.0, verbose=False):
         apair = atype + ", " + btype
         if verbose:
             pairs = [pl["atoms"] for pl in self.__ebonds.values()]
@@ -1817,7 +1928,7 @@ class Smiles(object):
                   f" not found in the bonds table - FULL STOP!")
             sys.exit(-10)
         return ipair
-    # end of isBondPair()
+    # end of idBondPair()
 
     def getBondRank(self, ia: int = 0, ib: int = 0):
         if ia > ib:
@@ -3377,6 +3488,10 @@ class Smiles(object):
     # end of genMolBranch()
 
     def getMolecule(self, smile: str = '', aname: str = '', sdkinks = [], putHatoms = False, verbose = False):
+
+        #import importlib.util
+        #import yaml
+
         if self.molecule is not None:
             return self.molecule
 
@@ -3422,7 +3537,6 @@ class Smiles(object):
 
         self.molecule = Molecule(0, aname=self._mol, atype='smiles')
 
-        #blist = [[me[-1]-me[0]-1, (me[0], me[-1]-1)] for me in self.mollinks]
         blist = self.branches
         #self.genMolBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
         self.genBranch(0, 0, len(self.topology), rvecOrg, rvecPrv, blist,
@@ -3430,19 +3544,69 @@ class Smiles(object):
 
         print(f"\n{self.__class__.__name__}.getMolecule(): Obtained molecule '{self._mol}' coords ...")
 
-        # *** MARIAM's code (amended by Andrey) - START ***
+        # *** MARIAM's code for bonds and angles (amended by Andrey) - START ***
 
-        for bond in self.bonds:
-            self.molbonds.append(list(bond[1]))
-        self.molecule.setBonds(self.molbonds)
-        self.molecule.setAngles(self.molangles)
+# AB: reference from GROMACS .itp
+#       [bonds]
+#       ; ai    aj  funct^def=1^   b0  Kb
+#       ; ...
+#       [ pairs ]
+#       ; ai    aj  funct^def=1^   c6  c12
+#       ; ...
+#       [angles]
+#       ; ai	aj^central^	ak	funct^def=5?^	{th0	cth	S0	Kub}^auxilary^
+#       ; ...
 
-        # *** MARIAM's code (amended by Andrey) - END ***
+        # AB: collect the bonds list to define the molecule topology for FF
+
+        ebonds = [ (pl["view"], pl["rank"], pl["dist"]) for pl in self.__ebonds.values() ]
+        #print(f"\n{self.__class__.__name__}.getMolecule(): ebonds = \n{ebonds} ")
+
+        bnd_func = -1
+        for ib in range(len(self.bondsAll)):
+            bond  = self.bondsAll[ib]
+            bdist = 0.0
+            brank = bond[-2]
+            abnd1 = bond[-1][0]
+            abnd2 = bond[-1][1]
+            bdash = '-'
+            if brank == 1.5:
+                bdash = self.__criteria[0][-1]  # ':'
+            elif brank == 2.0:
+                bdash = self.__criteria[1]  # '='
+            elif brank == 3.0:
+                bdash = self.__criteria[2]  # '#'
+            elif brank == 4.0:
+                bdash = self.__criteria[3]  # '$'
+            abond = abnd1+bdash+abnd2
+            isFound = False
+            for eb in ebonds:
+                if abond == eb[0] and brank == eb[1]:
+                    bdist = eb[2]
+                    isFound = True
+                    break
+            if isFound:
+                self.molbonds.append( dict( indices=(bond[0][0]+1,bond[0][1]+1),
+                                            function=bnd_func,
+                                            mean=bdist,
+                                            rank=brank,
+                                            view=abond ))
+            else:
+                print(f"{self.__class__.__name__}.getMolecule(): WARNING! Bond '{abond}' "
+                      f"of rank {brank} not found in ebonds table! - skipping ...")
 
         # AB: for now using numpy.array below to make the ooutput better structured
         # but this appears to be considered 'deprecated'
-        print(f"\n{self.__class__.__name__}.getMolecule(): Assigned bonds = {array(self.molbonds)}")
-        print(f"\n{self.__class__.__name__}.getMolecule(): Assigned angles = {array(self.molangles)}")
+        set_printoptions(threshold=sys.maxsize)
+
+        #print(f"\n{self.__class__.__name__}.getMolecule(): Found bonds ({len(self.molbonds)}) = \n{array(self.molbonds)}")
+        #print(f"\n{self.__class__.__name__}.getMolecule(): Found angles ({len(self.molangles)}) = \n{array(self.molangles)}")
+
+        self.molecule.setTopology(self.molatoms, True)
+        self.molecule.setBonds(self.molbonds, True)
+        self.molecule.setAngles(self.molangles, True)
+
+        # *** MARIAM's code for bonds and angles (amended by Andrey) - END ***
 
         # Align molecule with the OZ axis
         ovec = self.molecule[-1].getRvec().arr3()
@@ -3468,11 +3632,45 @@ class Smiles(object):
         #     print(line)
         # print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
 
-        bondList = []
-        for item in self.bonds:
-            bondList.append(list(item[1]))
-        self.molecule.setBonds(bondList)
-        self.molecule.setAngles(self.angles)
+        # AB: making sure the PyYaml module is found and loading correctly!
+        #yaml = None
+        pyyaml = 'yaml'
+        if pyyaml in sys.modules:
+            print(f"{self.__class__.__name__}.getMolecule(): {pyyaml!r} found in sys.modules sys.modules - proceeding ...")
+            #print(f"{self.__class__.__name__}.getMolecule(): {pyyaml!r} found in sys.modules \n{array(sys.modules)}\n - proceeding ...")
+        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
+            # here we do the actual 'import module'
+            # module = importlib.util.module_from_spec(spec)
+            # sys.modules[pyyaml] = module
+            # spec.loader.exec_module(module)
+            mod_yaml = importlib.util.module_from_spec(spec)
+            sys.modules[pyyaml] = mod_yaml
+            spec.loader.exec_module(mod_yaml)
+            print(
+                f"\n{self.__class__.__name__}.getMolecule(): {pyyaml!r} has been successfully imported - proceeding ...\n")
+        else:
+            print(f"\n{self.__class__.__name__}.getMolecule(): {pyyaml!r} module was not found! - skipping ...\n")
+            #print(f"{self.__class__.__name__}.getMolecule(): Please use command line options instead!..")
+            #sys.exit(0)
+            return self.molecule
+
+        yamlName = self.molecule.getName()+"-top.yaml"
+        if os.path.isfile(yamlName):
+            print(f"\n{self.__class__.__name__}.getMolecule(): File '{yamlName}' exists - overwriting!..")
+
+        with open(yamlName, 'w') as yamlFile:
+            #yamlTop = dict( bonds=self.molbonds, angles=self.molangles)
+            #yaml.dump(yamlTop, yamlFile)
+            #yaml.dump(yamlTop['bonds'], yamlFile)
+            #yaml.dump(yamlTop['angles'], yamlFile)
+            yaml_bonds = yaml.dump(self.molbonds) #, yamlFile) #, default_flow_style=False)
+            yaml_angles = yaml.dump(self.molangles) #, yamlFile) #, default_flow_style=False)
+            yamlFile.write("---\nbonds :\n" + yaml_bonds)
+            yamlFile.write("---\nangles :\n" + yaml_angles)
+            #print(f"\n YAML bonds = {yaml_bonds}")
+            #print(f"\n YAML angles = {yaml_angles}")
+
+        self.molecule.writeTop()
 
         return self.molecule
     # end of getMolecule()

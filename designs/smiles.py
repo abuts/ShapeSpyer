@@ -46,6 +46,8 @@ from math import sqrt, sin, cos  #, acos
 
 from basics.globals import TINY, DMIN, Pi, TwoPi, InvM1
 from basics.functions import vec_align_matrix, get_mins, get_maxs
+from basics.mendeleyev import Chemistry
+
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule
 
@@ -322,7 +324,7 @@ class Smiles(object):
 
     """
 
-    __features = ['bonds', #'sbonds',
+    _features = ['bonds', #'sbonds',
                   'dbonds',
                   'tbonds',
                   'qbonds',
@@ -334,7 +336,8 @@ class Smiles(object):
                   'hccw',
                   'hcw',
                   'runits']
-    __criteria = ["-\/:",
+    
+    _criteria = ["-\/:",
                   '=',
                   '#',
                   '$',
@@ -346,199 +349,6 @@ class Smiles(object):
                   '@@',
                   '+-',
                   '{}']
-
-    __elems = ['C','O','N','P','F','S','B','H','NA','CL','BR','AL','FE']
-
-    __btypes = dict(single=1.0, aromatic=1.5, double=2.0, triple=3.0, quadruple=4.0, nobond=0.0, sccw=1.0, scw=1.0)
-
-    __enames = dict(
-                    Hydrogen   = dict( element='H',  valency = (1,),    mau=1.0078, r=1, c=1 ),
-                    Helium     = dict( element='He', valency = (0,),    mau=4.0026, r=1, c=8 ),
-                    Lithium    = dict( element='Li', valency = (1,),    mau=6.9410, r=2, c=1 ),
-                    Beryllium  = dict( element='Be', valency = (2,),    mau=9.0122, r=2, c=2 ),
-                    Boron      = dict( element='B',  valency = (3,),    mau=10.811, r=2, c=3 ),
-                    Carbon     = dict( element='C',  valency = (4,),    mau=12.011, r=2, c=4 ),
-                    Nitrogen   = dict( element='N',  valency = (-3,),   mau=14.007, r=2, c=5 ),
-                    Oxygen     = dict( element='O',  valency = (-2,),   mau=15.999, r=2, c=6 ),
-                    Fluorine   = dict( element='F',  valency = (-1,),   mau=18.998, r=2, c=7 ),
-                    Neon       = dict( element='Ne', valency = (0,),    mau=20.180, r=2, c=8 ),
-                    Sodium     = dict( element='Na', valency = (1,),    mau=22.990, r=3, c=1 ),
-                    Magnesium  = dict( element='Mg', valency = (2,),    mau=24.305, r=3, c=2 ),
-                    Aluminium  = dict( element='Al', valency = (3,),    mau=26.982, r=3, c=3 ),
-                    Silicon    = dict( element='Si', valency = (4,),    mau=28.086, r=3, c=4 ),
-                    Phosphorus = dict( element='P',  valency = (-5,-3), mau=30.974, r=3, c=5 ),
-                    Sulfur     = dict( element='S',  valency = (-6,-4,-2), mau=32.065, r=3, c=6 ),
-                    Chlorine   = dict( element='Cl', valency = (-1,),   mau=35.453, r=3, c=7 ),
-                    Argon      = dict( element='Ar', valency = (0,),    mau=39.948, r=3, c=8 ),
-                    Potassium  = dict( element='K',  valency = (1,),    mau=39.098, r=4, c=1 ),
-                    Calcium    = dict( element='Ca', valency = (2,),    mau=40.078, r=4, c=2 ),
-                    Scandium   = dict( element='Sc', valency = (0,),    mau=44.956, r=4, c=21 ),
-                    Titanium   = dict( element='Ti', valency = (4,),    mau=47.867, r=4, c=22 ),
-                    Vanadium   = dict( element='V',  valency = (5,4),   mau=50.942, r=4, c=23 ),
-                    Chromium   = dict( element='Cr', valency = (2,),    mau=51.996, r=4, c=24 ),
-                    Manganese  = dict( element='Mn', valency = (7,4,2), mau=54.938, r=4, c=25 ),
-                    Iron       = dict( element='Fe', valency = (2,3),   mau=55.845, r=4, c=26 ),
-                    Cobalt     = dict( element='Co', valency = (3,2),   mau=58.933, r=4, c=27 ),
-                    Nickel     = dict( element='Ni', valency = (2,),    mau=58.693, r=4, c=28 ),
-                    Copper     = dict( element='Cu', valency = (2,1),   mau=63.546, r=4, c=29 ),
-                    Zinc       = dict( element='Zn', valency = (2,),    mau=65.380, r=4, c=30 ),
-                    Gallium    = dict( element='Ga', valency = (3,),    mau=69.723, r=4, c=3 ),
-                    Germanium  = dict( element='Ge', valency = (4,),    mau=72.640, r=4, c=4 ),
-                    Arsenic    = dict( element='As', valency = (-3,),   mau=74.922, r=4, c=5 ),
-                    Selenium   = dict( element='Se', valency = (-2,),   mau=78.960, r=4, c=6 ),
-                    Bromine    = dict( element='Br', valency = (-1,),   mau=79.904, r=4, c=7 ),
-                    Krypton    = dict( element='Kr', valency = (0,),    mau=83.798, r=4, c=8 ),
-                    Silver     = dict( element='Ag', valency = (0,),    mau=107.87, r=5, c=47 ),
-                    Gold       = dict( element='Au', valency = (0,),    mau=196.97, r=4, c=79 )
-                    # = dict( element='', valency= 0, mau=, r=4, c=22 ),
-                    # = dict( element='', valency= 0, mau=, r=4, c=22 ),
-                   )
-
-    __etable = dict(  # ref for r_VdW: https://en.wikipedia.org/wiki/Van_der_Waals_radius
-                      # see also: https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf (slightly larger rvdw's - ???)
-                    H  = dict( name = 'Hydrogen',   valency = (1,),    mau=1.0078, rvdw = 1.20, r=1, c=1 ),
-                    He = dict( name = 'Helium',     valency = (0,),    mau=4.0026, rvdw = 1.40, r=1, c=8 ),
-                    Li = dict( name = 'Lithium',    valency = (1,),    mau=6.9410, rvdw = 1.82, r=2, c=1 ),
-                    Be = dict( name = 'Beryllium',  valency = (2,),    mau=9.0122, rvdw = 1.53, r=2, c=2 ),
-                    B  = dict( name = 'Boron',      valency = (3,),    mau=10.811, rvdw = 1.92, r=2, c=3 ),
-                    C  = dict( name = 'Carbon',     valency = (4,),    mau=12.011, rvdw = 1.70, r=2, c=4 ),
-                    N  = dict( name = 'Nitrogen',   valency =(-3,),    mau=14.007, rvdw = 1.55, r=2, c=5 ),
-                    O  = dict( name = 'Oxygen',     valency =(-2,),    mau=15.999, rvdw = 1.52, r=2, c=6 ),
-                    F  = dict( name = 'Fluorine',   valency =(-1,),    mau=18.998, rvdw = 1.47, r=2, c=7 ),
-                    Ne = dict( name = 'Neon',       valency = (0,),    mau=20.180, rvdw = 1.54, r=2, c=8 ),
-                    Na = dict( name = 'Sodium',     valency = (1,),    mau=22.990, rvdw = 2.27, r=3, c=1 ),
-                    Mg = dict( name = 'Magnesium',  valency = (2,),    mau=24.305, rvdw = 1.73, r=3, c=2 ),
-                    Al = dict( name = 'Aluminium',  valency = (3,),    mau=26.982, rvdw = 1.84, r=3, c=3 ),
-                    Si = dict( name = 'Silicon',    valency = (4,),    mau=28.086, rvdw = 2.10, r=3, c=4 ),
-                    P  = dict( name = 'Phosphorus', valency = (-5,-3), mau=30.974, rvdw = 1.80, r=3, c=5 ),
-                    S  = dict( name = 'Sulfur',     valency = (-6,-4,-2), mau=32.065, rvdw = 1.80, r=3, c=6 ),
-                    Cl = dict( name = 'Chlorine',   valency = (-1,),   mau=35.453, rvdw = 1.75, r=3, c=7 ),
-                    Ar = dict( name = 'Argon',      valency = (0,),    mau=39.948, rvdw = 1.88, r=3, c=8 ),
-                    K  = dict( name = 'Potassium',  valency = (1,),    mau=39.098, rvdw = 2.75, r=4, c=1 ),
-                    Ca = dict( name = 'Calcium',    valency = (2,),    mau=40.078, rvdw = 2.31, r=4, c=2 ),
-                    Sc = dict( name = 'Scandium',   valency = (0,),    mau=44.956, rvdw = 2.11, r=4, c=21 ),
-                    Ti = dict( name = 'Titanium',   valency = (4,),    mau=47.867, rvdw = 2.30, r=4, c=22 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
-                    V  = dict( name = 'Vanadium',   valency = (5,4),   mau=50.942, rvdw = 2.16, r=4, c=23 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
-                    Cr = dict( name = 'Chromium',   valency = (2,),    mau=51.996, rvdw = 2.14, r=4, c=24 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
-                    Mn = dict( name = 'Manganese',  valency = (7,4,2), mau=54.938, rvdw = 2.15, r=4, c=25 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
-                    Fe = dict( name = 'Iron',       valency = (2,3),   mau=55.845, rvdw = 2.16, r=4, c=26 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
-                    Co = dict( name = 'Cobalt',     valency = (3,2),   mau=58.933, rvdw = 2.12, r=4, c=27 ), # https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf
-                    Ni = dict( name = 'Nickel',     valency = (2,),    mau=58.693, rvdw = 1.63, r=4, c=28 ),
-                    Cu = dict( name = 'Copper',     valency = (2,1),   mau=63.546, rvdw = 1.40, r=4, c=29 ),
-                    Zn = dict( name = 'Zinc',       valency = (2,),    mau=65.380, rvdw = 1.39, r=4, c=30 ),
-                    Ga = dict( name = 'Gallium',    valency = (3,),    mau=69.723, rvdw = 1.87, r=4, c=3 ),
-                    Ge = dict( name = 'Germanium',  valency = (4,),    mau=72.640, rvdw = 2.11, r=4, c=4 ),
-                    As = dict( name = 'Arsenic',    valency = (-3,),   mau=74.922, rvdw = 1.85, r=4, c=5 ),
-                    Se = dict( name = 'Selenium',   valency = (-2,),   mau=78.960, rvdw = 1.90, r=4, c=6 ),
-                    Br = dict( name = 'Bromine',    valency = (-1,),   mau=79.904, rvdw = 1.85, r=4, c=7 ),
-                    Kr = dict( name = 'Krypton',    valency = (0,),    mau=83.798, rvdw = 2.02, r=4, c=8 ),
-                    Ag = dict( name = 'Silver',     valency = (0,),    mau=107.87, rvdw = 1.72, r=5, c=47 ),
-                    Au = dict( name = 'Gold',       valency = (0,),    mau=196.97, rvdw = 1.66, r=4, c=79 )
-                    # = dict( name = '', valency= 0, mau=, rvdw = 1.0, r=4, c=22 ),
-                    # = dict( name = '', valency= 0, mau=, rvdw = 1.0, r=4, c=22 ),
-                   )
-
-    __branks = ( (1.0, '-'), (1.5, ':'), (2.0, '='), (3.0, '#'), (4.0, '$') )
-    __brank2dash = { 1.0 : '-', 1.5 : ':', 2.0 : '=', 3.0 : '#', 4.0 : '$' }
-
-    __ebonds = dict(  # lower-case symbols in between element names: 's'=single,'d'=double,'t'=triple etc
-                      # ref: https://www.chegg.com/homework-help/questions-and-answers/table-92-average-bond-energies-kj-mol-bond-lengths-pm-bond-energy-length-bond-energy-lengt-q80336462
-                    HsH   = dict( view = 'H-H',   atoms = {'H', 'H'},   rank = 1.0, dist = 0.75 ),  # H-bonds
-                    HsO   = dict( view = 'H-O',   atoms = {'H', 'O'},   rank = 1.0, dist = 0.96 ),  # in water H2O
-                    HsC   = dict( view = 'H-C',   atoms = {'H', 'C'},   rank = 1.0, dist = 1.09 ),
-                    HsN   = dict( view = 'H-N',   atoms = {'H', 'N'},   rank = 1.0, dist = 1.01 ),
-                    HsF   = dict( view = 'H-F',   atoms = {'H', 'F'},   rank = 1.0, dist = 0.92 ),
-                    HsI   = dict( view = 'H-I',   atoms = {'H', 'I'},   rank = 1.0, dist = 1.61 ),
-                    HsCL  = dict( view = 'H-Cl',  atoms = {'H', 'Cl'},  rank = 1.0, dist = 1.27 ),
-                    HsBR  = dict( view = 'H-Br',  atoms = {'H', 'Br'},  rank = 1.0, dist = 1.41 ),
-                    CsC   = dict( view = 'C-C',   atoms = {'C', 'C'},   rank = 1.0, dist = 1.54 ),  # C-bonds
-                    CaC   = dict( view = 'C:C',   atoms = {'C', 'C'},   rank = 1.5, dist = 1.39 ),
-                    CdC   = dict( view = 'C=C',   atoms = {'C', 'C'},   rank = 2.0, dist = 1.34 ),
-                    CtC   = dict( view = 'C#C',   atoms = {'C', 'C'},   rank = 3.0, dist = 1.21 ),
-                    CsH   = dict( view = 'C-H',   atoms = {'C', 'H'},   rank = 1.0, dist = 1.09 ),
-                    CsP   = dict( view = 'C-P',   atoms = {'C', 'P'},   rank = 1.0, dist = 1.87 ),
-                    CsS   = dict( view = 'C-S',   atoms = {'C', 'S'},   rank = 1.0, dist = 1.81 ),
-                    CsF   = dict( view = 'C-F',   atoms = {'C', 'F'},   rank = 1.0, dist = 1.33 ),
-                    CsI   = dict( view = 'C-I',   atoms = {'C', 'I'},   rank = 1.0, dist = 2.13 ),
-                    CsCL  = dict( view = 'C-Cl',  atoms = {'C', 'Cl'},  rank = 1.0, dist = 1.77 ),
-                    CsBR  = dict( view = 'C-Br',  atoms = {'C', 'Br'},  rank = 1.0, dist = 1.94 ),
-                    CsSI  = dict( view = 'C-Si',  atoms = {'C', 'Si'},  rank = 1.0, dist = 1.86 ),
-                    CsO   = dict( view = 'C-O',   atoms = {'C', 'O'},   rank = 1.0, dist = 1.43 ),
-                    CdO   = dict( view = 'C=O',   atoms = {'C', 'O'},   rank = 2.0, dist = 1.23 ),
-                    CtO   = dict( view = 'C#O',   atoms = {'C', 'O'},   rank = 3.0, dist = 1.13 ),
-                    CsN   = dict( view = 'C-N',   atoms = {'C', 'N'},   rank = 1.0, dist = 1.47 ),
-                    CdN   = dict( view = 'C=N',   atoms = {'C', 'N'},   rank = 2.0, dist = 1.27 ),
-                    CtN   = dict( view = 'C#N',   atoms = {'C', 'N'},   rank = 3.0, dist = 1.15 ),
-                    OsO   = dict( view = 'O-O',   atoms = {'O', 'O'},   rank = 1.0, dist = 1.48 ),  # O-bonds
-                    OdO   = dict( view = 'O=O',   atoms = {'O', 'O'},   rank = 2.0, dist = 1.21 ),  # in oxygen O2
-                    OsH   = dict( view = 'O-H',   atoms = {'O', 'H'},   rank = 1.0, dist = 0.96 ),  # in -OH
-                    OsC   = dict( view = 'O-C',   atoms = {'O', 'C'},   rank = 1.0, dist = 1.43 ),
-                    OdC   = dict( view = 'O=C',   atoms = {'O', 'C'},   rank = 2.0, dist = 1.23 ),
-                    OtC   = dict( view = 'O#C',   atoms = {'O', 'C'},   rank = 3.0, dist = 1.13 ),
-                    OsN   = dict( view = 'O-N',   atoms = {'O', 'N'},   rank = 1.0, dist = 1.44 ),
-                    OdN   = dict( view = 'O=N',   atoms = {'O', 'N'},   rank = 2.0, dist = 1.20 ),
-                    OtN   = dict( view = 'O#N',   atoms = {'O', 'N'},   rank = 3.0, dist = 1.06 ),
-                    OsP   = dict( view = 'O-P',   atoms = {'O', 'P'},   rank = 1.0, dist = 1.60 ),
-                    OdP   = dict( view = 'O=P',   atoms = {'O', 'P'},   rank = 2.0, dist = 1.50 ), # just a guess!
-                    OsS   = dict( view = 'O-S',   atoms = {'O', 'S'},   rank = 1.0, dist = 1.55 ), # dist = 1.51
-                    OdS   = dict( view = 'O=S',   atoms = {'O', 'S'},   rank = 2.0, dist = 1.45 ),
-                    OsF   = dict( view = 'O-F',   atoms = {'O', 'F'},   rank = 1.0, dist = 1.42 ),
-                    OsI   = dict( view = 'O-I',   atoms = {'O', 'I'},   rank = 1.0, dist = 1.94 ),
-                    OsCL  = dict( view = 'O-Cl',  atoms = {'O', 'Cl'},  rank = 1.0, dist = 1.64 ),
-                    OsBR  = dict( view = 'O-Br',  atoms = {'O', 'Br'},  rank = 1.0, dist = 1.72 ),
-                    NsN   = dict( view = 'N-N',   atoms = {'N', 'N'},   rank = 1.0, dist = 1.46 ),  # N-bonds
-                    NdN   = dict( view = 'N=N',   atoms = {'N', 'N'},   rank = 2.0, dist = 1.22 ),
-                    NtN   = dict( view = 'N#N',   atoms = {'N', 'N'},   rank = 3.0, dist = 1.10 ),
-                    NsC   = dict( view = 'N-C',   atoms = {'N', 'C'},   rank = 1.0, dist = 1.47 ),
-                    NdC   = dict( view = 'N=C',   atoms = {'N', 'C'},   rank = 2.0, dist = 1.27 ),
-                    NtC   = dict( view = 'N#C',   atoms = {'N', 'C'},   rank = 3.0, dist = 1.15 ),
-                    NsH   = dict( view = 'N-H',   atoms = {'N', 'H'},   rank = 1.0, dist = 1.01 ),
-                    NsO   = dict( view = 'N-O',   atoms = {'N', 'O'},   rank = 1.0, dist = 1.44 ),
-                    NdO   = dict( view = 'N=O',   atoms = {'N', 'O'},   rank = 2.0, dist = 1.20 ),
-                    NtO   = dict( view = 'N#O',   atoms = {'N', 'O'},   rank = 3.0, dist = 1.06 ),
-                    NsP   = dict( view = 'N-P',   atoms = {'N', 'P'},   rank = 1.0, dist = 1.77 ),
-                    NsF   = dict( view = 'N-F',   atoms = {'N', 'F'},   rank = 1.0, dist = 1.39 ),
-                    NsI   = dict( view = 'N-I',   atoms = {'N', 'I'},   rank = 1.0, dist = 2.22 ),
-                    NsCL  = dict( view = 'N-Cl',  atoms = {'N', 'Cl'},  rank = 1.0, dist = 1.91 ),
-                    NsBR  = dict( view = 'N-Br',  atoms = {'N', 'Br'},  rank = 1.0, dist = 2.14 ),
-                    PsP   = dict( view = 'P-P',   atoms = {'P', 'P'},   rank = 1.0, dist = 2.21 ),  # P-bonds
-                    PsH   = dict( view = 'P-H',   atoms = {'P', 'H'},   rank = 1.0, dist = 1.42 ),
-                    PsO   = dict( view = 'P-O',   atoms = {'P', 'O'},   rank = 1.0, dist = 1.60 ),
-                    PdO   = dict( view = 'P=O',   atoms = {'O', 'P'},   rank = 2.0, dist = 1.50),  # just a guess!
-                    PsC   = dict( view = 'P-C',   atoms = {'P', 'C'},   rank = 1.0, dist = 1.87 ),
-                    PsF   = dict( view = 'P-F',   atoms = {'P', 'F'},   rank = 1.0, dist = 1.56 ),
-                    PsI   = dict( view = 'P-I',   atoms = {'P', 'I'},   rank = 1.0, dist = 2.46 ),
-                    PsCL  = dict( view = 'P-Cl',  atoms = {'P', 'Cl'},  rank = 1.0, dist = 2.04 ),
-                    PsBR  = dict( view = 'P-Br',  atoms = {'P', 'Br'},  rank = 1.0, dist = 2.22 ),
-                    PsSI  = dict( view = 'P-Si',  atoms = {'P', 'Si'},  rank = 1.0, dist = 2.27 ),
-                    SsS   = dict( view = 'S-S',   atoms = {'S', 'S'},   rank = 1.0, dist = 2.04 ),  # S-bonds
-                    SsH   = dict( view = 'S-H',   atoms = {'S', 'H'},   rank = 1.0, dist = 1.34 ),
-                    SsO   = dict( view=  'S-O',   atoms = {'S', 'O'},   rank = 1.0, dist = 1.55),  # dist = 1.51
-                    SdO   = dict( view=  'S=O',   atoms = {'S', 'O'},   rank = 2.0, dist = 1.45),
-                    SsF   = dict( view = 'S-F',   atoms = {'S', 'F'},   rank = 1.0, dist = 1.58 ),
-                    SsI   = dict( view = 'S-I',   atoms = {'S', 'I'},   rank = 1.0, dist = 2.34 ),
-                    SsCL  = dict( view = 'S-Cl',  atoms = {'S', 'Cl'},  rank = 1.0, dist = 2.01 ),
-                    SsBR  = dict( view = 'S-Br',  atoms = {'S', 'Br'},  rank = 1.0, dist = 2.25 ),
-                    FsF   = dict( view = 'F-F',   atoms = {'F', 'F'},   rank = 1.0, dist = 1.43 ),  # F-bonds
-                    FsI   = dict( view = 'F-I',   atoms = {'F', 'I'},   rank = 1.0, dist = 1.87 ),
-                    FsCL  = dict( view = 'F-Cl',  atoms = {'F', 'Cl'},  rank = 1.0, dist = 1.66 ),
-                    FsBR  = dict( view = 'F-Br',  atoms = {'F', 'Br'},  rank = 1.0, dist = 1.78 ),
-                    CLsCL = dict( view = 'Cl-Cl', atoms = {'Cl', 'Cl'}, rank = 1.0, dist = 1.99 ),  # Cl-bonds
-                    CLsBR = dict( view = 'Cl-Br', atoms = {'Cl', 'Br'}, rank = 1.0, dist = 2.14 ),
-                    CLsI  = dict( view = 'Cl-I',  atoms = {'Cl', 'I'},  rank = 1.0, dist = 2.43 ),
-                    SIsSI = dict( view = 'Si-Si', atoms = {'Si', 'Si'}, rank = 1.0, dist = 2.34 ), # Si-bonds ...
-                    SIsH  = dict( view = 'Si-H',  atoms = {'Si', 'H'},  rank = 1.0, dist = 1.48 ),
-                    SIsO  = dict( view = 'Si-O',  atoms = {'Si', 'O'},  rank = 1.0, dist = 1.61 ),
-                    SIsS  = dict( view = 'Si-S',  atoms = {'Si', 'S'},  rank = 1.0, dist = 2.10 ),
-                    SIsF  = dict( view = 'Si-F',  atoms = {'Si', 'F'},  rank = 1.0, dist = 1.56 ),
-                    SIsI  = dict( view = 'Si-I',  atoms = {'Si', 'I'},  rank = 1.0, dist = 2.40 ),
-                    SIsCL = dict( view = 'Si-Cl', atoms = {'Si', 'Cl'}, rank = 1.0, dist = 2.04 ),
-                    SIsBR = dict( view = 'Si-Br', atoms = {'Si', 'Br'}, rank = 1.0, dist = 2.16 ),
-                    BRsBR = dict( view = 'Br-Br', atoms = {'Br', 'Br'}, rank = 1.0, dist = 2.28 ), # Br-bonds ...
-                    BRsI  = dict( view = 'Br-I',  atoms = {'Br', 'I'},  rank = 1.0, dist = 2.48 ),
-                    IsI   = dict( view = 'I-I',   atoms = {'I', 'I'},   rank = 1.0, dist = 2.66 ) #, # I-bonds ...
-                    #Some  = dict( view = 'SoMe',  atoms = {'So', 'Me'}, rank = 1.0, dist = 1.00 )
-                   )
 
     def __init__(self, smile: str = '', name: str = ''): #, natoms: int = 0
         #self.natoms = natoms
@@ -580,8 +390,8 @@ class Smiles(object):
         ipc = [ips,ips,ips,ips]
         while True:
             nend = len(self.sbonds)
-            for ic in range(len(self.__criteria[0])):
-                sc = self.__criteria[0][ic]
+            for ic in range(len(self._criteria[0])):
+                sc = self._criteria[0][ic]
                 ipos = self._spc.find(sc, ipc[ic])
                 if ipos > 0 and ipos < len(self._spc)-1:
                     sp = self._spc[ipos-1]
@@ -618,8 +428,8 @@ class Smiles(object):
 
         ip = ips - 1
         while True:
-            #ip = self._spc.find(self.__criteria[1],ip+1)
-            sc = self.__criteria[1]
+            #ip = self._spc.find(self._criteria[1],ip+1)
+            sc = self._criteria[1]
             ip = self._spc.find(sc, ip+1)
             if ip == 0 or ip == len(self._spc)-1:
                 print(f"{class_method}: Found symbol '{sc}' at wrong position "
@@ -647,8 +457,8 @@ class Smiles(object):
 
         ip = ips - 1
         while True:
-            #ip = self._spc.find(self.__criteria[2],ip+1)
-            sc = self.__criteria[2]
+            #ip = self._spc.find(self._criteria[2],ip+1)
+            sc = self._criteria[2]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc)-1:
                 print(f"{class_method}: Found symbol '{sc}' at wrong position "
@@ -676,8 +486,8 @@ class Smiles(object):
 
         ip = ips - 1
         while True:
-            #ip = self._spc.find(self.__criteria[3], ip+1)
-            sc = self.__criteria[3]
+            #ip = self._spc.find(self._criteria[3], ip+1)
+            sc = self._criteria[3]
             ip = self._spc.find(sc, ip + 1)
             if ip == 0 or ip == len(self._spc)-1:
                 print(f"{class_method}: Found symbol '{sc}' at wrong position "
@@ -703,7 +513,7 @@ class Smiles(object):
     def __parseNonbonded__(self, ips: int = 0):
         ip = ips - 1
         while True:
-            ip = self._spc.find(self.__criteria[4], ip+1)
+            ip = self._spc.find(self._criteria[4], ip+1)
             if ip == -1:
                 return len(self.nobond)
             self.nobond.append(ip)
@@ -736,24 +546,24 @@ class Smiles(object):
             sb = self._spc[ipn-1]
         if sb.isalnum() or sb in {'(',')','[',']','{','}'}:  # in case no specific bond symbol is used
             sb = '-'
-        bt = self.__btypes["single"]
-        if sb in self.__criteria[0]:
-            if sb == self.__criteria[0][0]:
-                bt = self.__btypes["single"]
-            elif sb == self.__criteria[0][1]:
-                bt = self.__btypes["sccw"]
-            elif sb == self.__criteria[0][2]:
-                bt = self.__btypes["scw"]
-            elif sb == self.__criteria[0][3]:
-                bt = self.__btypes["aromatic"]
-        elif sb == self.__criteria[1]:
-            bt = self.__btypes["double"]
-        elif sb == self.__criteria[2]:
-            bt = self.__btypes["triple"]
-        elif sb == self.__criteria[3]:
-            bt = self.__btypes["quadruple"]
-        elif sb == self.__criteria[4]:
-            bt = self.__btypes["nobond"]
+        bt = Chemistry.btypes["single"]
+        if sb in self._criteria[0]:
+            if sb == self._criteria[0][0]:
+                bt = Chemistry.btypes["single"]
+            elif sb == self._criteria[0][1]:
+                bt = Chemistry.btypes["sccw"]
+            elif sb == self._criteria[0][2]:
+                bt = Chemistry.btypes["scw"]
+            elif sb == self._criteria[0][3]:
+                bt = Chemistry.btypes["aromatic"]
+        elif sb == self._criteria[1]:
+            bt = Chemistry.btypes["double"]
+        elif sb == self._criteria[2]:
+            bt = Chemistry.btypes["triple"]
+        elif sb == self._criteria[3]:
+            bt = Chemistry.btypes["quadruple"]
+        elif sb == self._criteria[4]:
+            bt = Chemistry.btypes["nobond"]
             return
         else:
             print(f"{class_method}: Could not find a bond of known type "
@@ -847,12 +657,12 @@ class Smiles(object):
         ipb = ips - 1
         while True:
             ip0 = max(ipb,0)
-            ipb = self._spc.find(self.__criteria[5][0], ipb+1)  # position of opening '['
+            ipb = self._spc.find(self._criteria[5][0], ipb+1)  # position of opening '['
             if ipb == -1:
                 ipe = ip0
                 break
             self.__parseAtoms__(ip0, ipb)
-            ipe = self._spc.find(self.__criteria[5][1], ipb+1)  # position of closing ']'
+            ipe = self._spc.find(self._criteria[5][1], ipb+1)  # position of closing ']'
             if ipe == -1:
                 print(f"{class_method}: Invalid specs for elements, "
                       f" mismatch in numbers of '[' and ']' - FULL STOP!")
@@ -875,17 +685,17 @@ class Smiles(object):
         smile = self._spc
         atpos = [atom[-1] for atom in self.atoms]
         while True:
-            ipe = smile.find(self.__criteria[6][1], ipe+1)  # position of closing ')'
+            ipe = smile.find(self._criteria[6][1], ipe+1)  # position of closing ')'
             if ipe == -1:
                 break
-            ipb = smile.rfind(self.__criteria[6][0], 0, ipe)  # position of opening '('
+            ipb = smile.rfind(self._criteria[6][0], 0, ipe)  # position of opening '('
             if ipb == -1:
                 print(f"{class_method}: Invalid specs for branches, "
                       f" mismatch in numbers of '(' and ')' - FULL STOP!")
                 sys.exit(1)
                 break
             # now find the root element for the branch
-            ipc = self._spc.rfind(self.__criteria[6][0], 0, ipb+1)
+            ipc = self._spc.rfind(self._criteria[6][0], 0, ipb+1)
 
             #print(f"{class_method}: Found branch(0) # {len(self.branches)} = "
             #      f" {[ipb, ipe, ipc]} -> {smile[:ipc] + '*' + smile[ipc + 1:]}")
@@ -893,9 +703,9 @@ class Smiles(object):
             npc = 0
             npp = 0
             while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']') or npp != npc:
-                ipc = self._spc.rfind(self.__criteria[6][0], 0, ipc-1)
-                npc = self._spc[ipc:ipb+1].count(self.__criteria[6][0])-1
-                npp = self._spc[ipc:ipb+1].count(self.__criteria[6][1])
+                ipc = self._spc.rfind(self._criteria[6][0], 0, ipc-1)
+                npc = self._spc[ipc:ipb+1].count(self._criteria[6][0])-1
+                npp = self._spc[ipc:ipb+1].count(self._criteria[6][1])
                 #print(f"{class_method}: while {smile[:ipc] + '*' + smile[ipc + 1:]}"
                 #      f" => {npc} ? {npp}")
 
@@ -1098,12 +908,12 @@ class Smiles(object):
         ipc = [ips,ips,ips,ips,ips,ips,ips,ips,ips,ips]
         while True:
             nend = len(self.rings)
-            for ic in range(len(self.__criteria[7])):
-                sc = self.__criteria[7][ic]
+            for ic in range(len(self._criteria[7])):
+                sc = self._criteria[7][ic]
                 ipos = self._spc.find(sc, ipc[ic])
                 if ipos > 0:
-                    if (not self._spc[ipos-1].isalpha() and not self._spc[ipos-1] in self.__criteria[7]) or \
-                      self._spc[ipos-1] in self.__criteria[11]:
+                    if (not self._spc[ipos-1].isalpha() and not self._spc[ipos-1] in self._criteria[7]) or \
+                      self._spc[ipos-1] in self._criteria[11]:
                         ipos = -1
                         continue
                     ipc[ic] = ipos + 1
@@ -1204,19 +1014,19 @@ class Smiles(object):
         smile = self._spc
         atpos = [atom[-1] for atom in self.atoms]
         while True:
-            ipe = smile.find(self.__criteria[11][1], ipe+1)  # position of closing '}'
+            ipe = smile.find(self._criteria[11][1], ipe+1)  # position of closing '}'
             if ipe == -1:
                 break
-            if ipe+1 < len(smile):  # and smile[ipe+1] == self.__criteria[11][2]:
+            if ipe+1 < len(smile):  # and smile[ipe+1] == self._criteria[11][2]:
                 ipn = ipe+1
-                if smile[ipn] not in self.__criteria[7]:
+                if smile[ipn] not in self._criteria[7]:
                     #scurly = "'}_'"
                     scurly = "'}'"
                     print(f"{class_method}: Invalid specs for repeat-units, "
                           f" missing number of R-units after {scurly} - FULL STOP!")
                     sys.exit(1)
                     break
-                while ipn < len(smile) and smile[ipn] in self.__criteria[7]:
+                while ipn < len(smile) and smile[ipn] in self._criteria[7]:
                     ipn += 1
                 nreps = int(smile[ipe+1:ipn])
             else:
@@ -1228,7 +1038,7 @@ class Smiles(object):
             #          f" missing '_' (underscore) after closing {scurly} - FULL STOP!")
                 sys.exit(1)
                 break
-            ipb = smile.rfind(self.__criteria[11][0], 0, ipe)  # position of opening '{'
+            ipb = smile.rfind(self._criteria[11][0], 0, ipe)  # position of opening '{'
             if ipb == -1:
                 scurly = "'{' and '}'"
                 print(f"{class_method}: Invalid specs for repeat-units, "
@@ -1237,11 +1047,11 @@ class Smiles(object):
                 break
 
             # now find the root element for the r-unit - original version
-            ipc = self._spc.rfind(self.__criteria[11][0], 0, ipb+1)
+            ipc = self._spc.rfind(self._criteria[11][0], 0, ipb+1)
             while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']'
                     or self._spc[ipc-1] == ')'
                     or self._spc[ipc-1] == '}'):
-                ipc = self._spc.rfind(self.__criteria[11][0], 0, ipc)
+                ipc = self._spc.rfind(self._criteria[11][0], 0, ipc)
                 print(f"{class_method}: while {smile[:ipc] + '*' + smile[ipc + 1:]}")
                       #f" => {npc} ? {npp}")
 
@@ -1259,9 +1069,9 @@ class Smiles(object):
             # npc = 0
             # npp = 0
             # while not (self._spc[ipc-1].isalnum() or self._spc[ipc-1] == ']') or self._spc[ipc-1] == ')' : # or npp != npc:
-            #     ipc = self._spc.rfind(self.__criteria[6][0], 0, ipc-1)
-            #     npc = self._spc[ipc:ipb+1].count(self.__criteria[6][0])-1
-            #     npp = self._spc[ipc:ipb+1].count(self.__criteria[6][1])
+            #     ipc = self._spc.rfind(self._criteria[6][0], 0, ipc-1)
+            #     npc = self._spc[ipc:ipb+1].count(self._criteria[6][0])-1
+            #     npp = self._spc[ipc:ipb+1].count(self._criteria[6][1])
             #     print(f"{class_method}: while {smile[:ipc] + '*' + smile[ipc + 1:]}"
             #           f" => {npc} ? {npp}")
 
@@ -1335,8 +1145,8 @@ class Smiles(object):
         class_method = f"{self.__class__.__name__}.parseProperty()"
 
         if isinstance(type,str):
-            if type in self.__features:
-                it = self.__features.index(type)
+            if type in self._features:
+                it = self._features.index(type)
                 if it == 0:
                     self.__parseBonds__()
                     return len(self.bonds)
@@ -1489,8 +1299,8 @@ class Smiles(object):
                     pass
             acharge = float(cnum)
 
-            key = tuple(self.__etable.keys()).index(se)
-            val = self.__etable[se]['valency']
+            key = tuple(Chemistry.etable.keys()).index(se)
+            val = Chemistry.etable[se]['valency']
             abonds  = self.atoms[ia][1]['bonds']
             abranch = self.atoms[ia][1]['branch']
             arings  = self.atoms[ia][1]['rings']
@@ -1540,7 +1350,7 @@ class Smiles(object):
 
                     if cbonds > 0:
                         mbonds = cbonds + hatoms
-                    vals = [ abs(v) for v in self.__etable[se]['valency'] ]
+                    vals = [ abs(v) for v in Chemistry.etable[se]['valency'] ]
 
                     if round(tbonds)+hatoms != valency:  # or hatoms < 0:
                     # if (round(tbonds)+hatoms != valency and valency not in vals ) or hatoms < 0:
@@ -1777,10 +1587,7 @@ class Smiles(object):
               *self.bondsTot, sep='\n') #f"\n{array(self.bondsTot)}")
         #sys.exit(0)
 
-        #branks = [rank[0] for rank in self.__branks]
-        #brsymb = [rank[1] for rank in self.__branks]
         abonds = [bond[0] for bond in self.bondsTot]
-
         angFunc = -1
         for ia in range(len(self.molatoms)):
             atom  = self.molatoms[ia]
@@ -1831,7 +1638,7 @@ class Smiles(object):
                 bpair1 = tuple(sorted([ia, ia1]))
                 ibond1 = abonds.index(bpair1)
                 brank1 = self.bondsTot[ibond1][-2]
-                bdash1 = self.__brank2dash[brank1]
+                bdash1 = Chemistry.brank2dash[brank1]
 
                 for ib2 in range(ib1+1,len(bondsB)):
                     ia2 = bondsB[ib2]
@@ -1845,7 +1652,7 @@ class Smiles(object):
                     bpair2 = tuple(sorted([ia,ia2]))
                     ibond2 = abonds.index(bpair2)
                     brank2 = self.bondsTot[ibond2][-2]
-                    bdash2 = self.__brank2dash[brank2]
+                    bdash2 = Chemistry.brank2dash[brank2]
 
                     aname1 = self.molatoms[ia1]['name']
                     aname2 = self.molatoms[ia2]['name']
@@ -1874,7 +1681,7 @@ class Smiles(object):
 
         # AB: collect the bonds list to define the molecule topology for FF
 
-        ebonds = [(pl["view"], pl["rank"], pl["dist"]) for pl in self.__ebonds.values()]
+        ebonds = [(pl["view"], pl["rank"], pl["dist"]) for pl in Chemistry.ebonds.values()]
         # print(f"\n{class_method}: ebonds = \n{ebonds} ")
 
         bnd_func = -1
@@ -1884,7 +1691,7 @@ class Smiles(object):
             brank = bond[-2]
             abnd1 = bond[-1][0]
             abnd2 = bond[-1][1]
-            bdash = self.__brank2dash[brank]
+            bdash = Chemistry.brank2dash[brank]
             abond = abnd1 + bdash + abnd2
             aname1 = self.molatoms[bond[0][0]]['name']
             aname2 = self.molatoms[bond[0][1]]['name']
@@ -2024,14 +1831,15 @@ class Smiles(object):
 
         apair = atype + ", " + btype
         if verbose:
-            pairs = [pl["atoms"] for pl in self.__ebonds.values()]
+            pairs = [pl["atoms"] for pl in Chemistry.ebonds.values()]
             print(f"\n{class_method}: Seeking bonded atom pair '{apair}' in "
                   f"{pairs}")
         ipair = -1
-        for ip in range(len(self.__ebonds)):
-            pairs = list(self.__ebonds.values())[ip]["atoms"]
-            crank = list(self.__ebonds.values())[ip]["rank"]
-            if {atype, btype} == pairs and brank == crank:
+        for ip in range(len(Chemistry.ebonds)):
+            pairs = list(Chemistry.ebonds.values())[ip]["atoms"]
+            crank = list(Chemistry.ebonds.values())[ip]["rank"]
+            #if (atype, btype) == pairs and brank == crank:
+            if {atype, btype} == set(pairs) and brank == crank:
                 ipair = ip
                 break
         if ipair < 0:
@@ -2063,8 +1871,8 @@ class Smiles(object):
         typej = self.topology[ja][0]
         brank = self.getBondRank(ia, ja)
         nbond = self.idBondPair(typei, typej, brank)
-        bview = list(self.__ebonds.values())[nbond]["view"]
-        bdist = list(self.__ebonds.values())[nbond]["dist"]
+        bview = list(Chemistry.ebonds.values())[nbond]["view"]
+        bdist = list(Chemistry.ebonds.values())[nbond]["dist"]
         if verbose:
             tpair = typei + ", " + typej
             print(f"\n{self.__class__.__name__}.getBondFeatures(): Found forward bonded atom pair "
@@ -3145,8 +2953,8 @@ class Smiles(object):
                         bname = 'H' + str(mio) + str(ir + 1)
                         bpair = atype + ", " + btype
                         ipair = self.idBondPair(atype, btype)
-                        bview = list(self.__ebonds.values())[ipair]["view"]
-                        bdist = list(self.__ebonds.values())[ipair]["dist"]
+                        bview = list(Chemistry.ebonds.values())[ipair]["view"]
+                        bdist = list(Chemistry.ebonds.values())[ipair]["dist"]
                         print(f"\n{class_method}: Found bonded atom pair '{bpair}' as "
                               f"{bview} ... dist = {bdist}")
                         print(f"\n{class_method}: Setting coords for atom # {natoms}, "
@@ -3521,8 +3329,8 @@ class Smiles(object):
                         bname = 'H' + str(mio) + str(ir + 1)  # + str(mi + 1) + str(ir + 1)
                         bpair = atype + ", " + btype
                         ipair = self.idBondPair(atype, btype)
-                        bview = list(self.__ebonds.values())[ipair]["view"]
-                        bdist = list(self.__ebonds.values())[ipair]["dist"]
+                        bview = list(Chemistry.ebonds.values())[ipair]["view"]
+                        bdist = list(Chemistry.ebonds.values())[ipair]["dist"]
                         print(f"\n{class_method}: Found bonded atom pair '{bpair}' as "
                               f"{bview} ... dist = {bdist}")
                         print(f"\n{class_method}: Setting coords for atom # {natoms}, "

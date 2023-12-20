@@ -38,9 +38,8 @@ __version__ = "0.1.4 (Beta)"
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # system modules for parsing arguments & options
-import os, sys, getopt, argparse, yaml
+import os, sys, getopt, argparse #, yaml
 import importlib.util
-#import yaml
 
 from basics.help import *
 
@@ -500,6 +499,26 @@ class InputParser:
         :return: None
         """
 
+        # AB: making sure PyYaml module is found and loading correctly!
+        pyyaml = 'yaml'
+        if pyyaml in sys.modules:
+            print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} found in sys.modules - proceeding ...")
+        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
+            # here we do the actual 'import module'
+            # module = importlib.util.module_from_spec(spec)
+            # sys.modules[pyyaml] = module
+            # spec.loader.exec_module(module)
+            yaml = importlib.util.module_from_spec(spec)
+            sys.modules[pyyaml] = yaml
+            spec.loader.exec_module(yaml)
+            print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} has been successfully imported - proceeding ...")
+        else:
+            print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} module was not found! - FULL STOP!!!")
+            print(f"{self.__class__.__name__}.parseCLI(): Please use command line options instead!..")
+            sys.exit(0)
+
+        yaml = sys.modules[pyyaml]
+
         with open(yamlName, 'r') as yamlFile:
             argd = yaml.safe_load(yamlFile)
             # if len(argd['directory']) == 1:
@@ -714,25 +733,7 @@ class InputParser:
             #       f" TINY = {TINY}, HUGE = {HUGE}\n")
     
         elif argv[1] in ('-y', '--yaml'):
-    
-            # AB: making sure the PyYaml module is found and loading correctly!
-            pyyaml = 'yaml'
-            if pyyaml in sys.modules:
-                print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} found in sys.modules - proceeding ...")
-            elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-                # here we do the actual 'import module'
-                # module = importlib.util.module_from_spec(spec)
-                # sys.modules[pyyaml] = module
-                # spec.loader.exec_module(module)
-                yaml = importlib.util.module_from_spec(spec)
-                sys.modules[pyyaml] = yaml
-                spec.loader.exec_module(yaml)
-                print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} has been successfully imported - proceeding ...")
-            else:
-                print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} module was not found! - FULL STOP!!!")
-                print(f"{self.__class__.__name__}.parseCLI(): Please use command line options instead!..")
-                sys.exit(0)
-    
+
             # MD: Check for flag, and if the third argument is 'yaml' (i.e. follows by file name), read it
             if ('.yaml') or ('.yml') in argv[2]:
                 self.readYaml(argv[2])

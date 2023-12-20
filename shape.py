@@ -507,11 +507,13 @@ def main(argv):
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
 #####
-                print("*** MARIAM's add-on - START ***")
+                print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - START ***")
 
-                mols_in[0][0].assignBonds()
+                #mols_in[0][0].assignBonds()
+                mols_in[0][0].guessBondsFromDistances()
+                mols_in[0][0].guessBondsFromAtomNames()
 
-                print("*** MARIAM's add-on - END ***")
+                print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - END ***\n")
 #####
                 if len(inpPars.getMolMint()) < len(mols_in):
                     inpPars.delMolMint()

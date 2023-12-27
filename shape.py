@@ -93,15 +93,14 @@ if nargs < 1:
 
 def main(argv):
 
-    global Pi    #; Pi = npy.pi
-    global TwoPi #; TwoPi = 2.0 * Pi
-    global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
-    global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
+    #global Pi    #; Pi = npy.pi
+    #global TwoPi #; TwoPi = 2.0 * Pi
+    #global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
+    #global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
+    #print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+    #      f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     sname = os.path.basename(argv[0])
-
-    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-          f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     # DEFAULTS & CONVENTIONS
     dinp = '.'
@@ -131,21 +130,24 @@ def main(argv):
 
     # AB: COMMAND-LINE / YAML INPUT / HELP - START
 
+    #print(f"\n{sname}::main(): Initialising input parser ...")
     inpPars = InputParser()  # AB: initialising with defaults
+
+    print(f"\n{sname}::main(): Parsing input parameters (options and flags) ...")
     inpPars.parseCLI(argv)   # AB: reading-in and parsing command-line input
 
     # AB: COMMAND-LINE / YAML INPUT / HELP - END
 
-### AB: resetting globals just in case
+### AB: resetting globals based on input
 
-    BUFF = inpPars.getSolvBuff()
-    DMIN = inpPars.getMinDist()
+    global DMIN; DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
+    global BUFF; BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
 
     if inpPars.getShapeRadius() < DMIN:
-        print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
+        #print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
         inpPars.setShapeRadius(DMIN)
 
-    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+    print(f"\n{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
           f" TINY = {TINY}, HUGE = {HUGE}\n")
 
 ###
@@ -784,7 +786,7 @@ def main(argv):
 
                 elif ishape == 5:  # spherical vesicle
 
-                    Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               nmols=inpPars.getMolMring(),
                                                               frcl=inpPars.getMolFracs(), # mpick=mpick,
@@ -801,7 +803,9 @@ def main(argv):
 
                 elif ishape == 3:  # ball = spherical micelle
 
-                    Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    #frcl = inpPars.getMolFracs()
+                    #if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
+                    Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               nmols=inpPars.getMolMring(),
                                                               frcl=inpPars.getMolFracs(), # mpick=mpick,
@@ -820,7 +824,7 @@ def main(argv):
 
                     frcl = inpPars.getMolFracs()
                     if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
-                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         mols_inp=mols_in, mols_out=mols_out).make(
                                                              alpha=inpPars.getAlpha(),
                                                              theta=inpPars.getTheta(),
@@ -848,7 +852,7 @@ def main(argv):
 
                     frcl = inpPars.getMolFracs()
                     if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
-                    Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),

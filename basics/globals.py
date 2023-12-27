@@ -49,7 +49,7 @@ from basics.help import DMIN, BUFF #, \
 #                          beauty, help
 
 global HUGE; HUGE = 1.0e100
-global TINY; TINY = 1.0e-8
+global TINY; TINY = 1.0e-10
 
 global Pi; Pi = npy.pi
 global TwoPi; TwoPi = 2.0 * Pi

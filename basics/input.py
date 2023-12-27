@@ -43,20 +43,21 @@ import importlib.util
 
 from basics.help import *
 
-global DMIN; # DMIN = 0.5  # nm - rescale for Angstroms!
-global BUFF; # BUFF = 2.0  # nm - rescale for Angstroms!
+#global DMIN; # DMIN = 0.5  # nm - rescale for Angstroms!
+#global BUFF; # BUFF = 2.0  # nm - rescale for Angstroms!
 
 class InputParser:
 
     """
-    Class **InputParser()** - contains the set of options to create a molecule
+    Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
 
     Parameters
     ----------
-    _options['directory']['input'] : str
+    _options['input']['path'] : str
         Directory containing the input file
-    _options['directory']['output'] : str
+    _options['output']['path'] : str
         Directory containing the output file
+
     _options['input']['file'] : str
         Input file containing structural information
     _options['input']['base'] : str
@@ -65,42 +66,47 @@ class InputParser:
         Extension of input file
     _options['input']['box'] : str
         Input file specifying box dimensions (3 values) or cell matrix (9 values)
+
     _options['output']['file'] : str
         Output configuration file name
     _options['output']['base'] : str
         Basename of the output configuration file
     _options['output']['ext'] : str
         Extension of the output configuration file
+
     _options['shape']['type'] : str
         Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}
     _options['shape']['radius'] : float
-        Radius of internal cavity in the centre of the generated structure
+        Radius of internal cavity in the centre of the output structure
     _options['shape']['turns'] : int
         Number of full turns in a 'rod' (i.e. stack of rings) or a band spiral
-    _options['molecule']['number'] : int
-        Number of molecules to pick up from input
+    _options['shape']['nstep'] : int
+        Number of layer steps per turn in a pitched band
+
+    _options['molecule']['npick'] : int
+        Number of molecules (species) to pick up from input
     _options['molecule']['names'] : list
-        List of residue (molecule) names to pick up from input
+        Name(s) of molecular species to pick up from input
     _options['molecule']['indices'] : list
-        List of molecule (residue) indices to pick up from input
+        Index(ices)  of molecular species to pick up from input
+    _options['molecule']['fracs'] : list
+        Composition: fractions of molecular species in the output structure
+    _options['molecule']['mint'] : list
+        'Interior' atom indices (one per input species), closer to the centre
+    _options['molecule']['mext'] : list
+        'Exterior' atom indices (one per input species), farther from the centre
     _options['molecule']['mring'] : int
         Number of molecules in the largest ring within the output structure
+
     _options['angle']['alpha'] : float
         Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
     _options['angle']['theta'] : float
         Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
+
     _options['other']['minDist'] : float
         Minimum distance between 'bone' atoms in the generated structure
     _options['other']['sbuff'] : float
         Solvation buffer size around the generated structure
-    _options['other']['mint'] : list
-        'Interior' atom indices (one per input species), closer to the centre
-    _options['other']['mext'] : list
-        'Exterior' atom indices (one per input species), farther from the centre
-    _options['other']['fracs'] : list
-        Average fractions of the compounds in the structure
-    _options['other']['nstep'] : int
-        Number of layer steps per turn in a pitched band
     _options['other']['nlatt'] : int
         3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice
     _options['other']['nlatx'] : int
@@ -109,22 +115,22 @@ class InputParser:
         Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice
     _options['other']['nlatz'] : int
         Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice
+
     _options['flags']['rev'] : bool
         Reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
     _options['flags']['pin'] : bool
         Create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
     _options['flags']['fxz'] : bool
         Use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
-    _options['flags']['wav'] : bool
-
     _options['flags']['box'] : bool
         Read box dimensions or a cell matrix from a separate file
     _options['flags']['smiles'] : bool
         SMILES string is specified as molecule shape to create
     _options['flags']['random'] : bool
         Random placement of molecules in a ball or vesicle
-
     """
+    # _options['flags']['wav'] : bool
+    #     Reserved (to be defined)
 
     # DEFAULTS & CONVENTIONS
     _dinp = '.'
@@ -502,7 +508,7 @@ class InputParser:
         # AB: making sure PyYaml module is found and loading correctly!
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
-            print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} found in sys.modules - proceeding ...")
+            print(f"{self.__class__.__name__}.parseYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
         elif (spec := importlib.util.find_spec(pyyaml)) is not None:
             # here we do the actual 'import module'
             # module = importlib.util.module_from_spec(spec)
@@ -511,10 +517,10 @@ class InputParser:
             yaml = importlib.util.module_from_spec(spec)
             sys.modules[pyyaml] = yaml
             spec.loader.exec_module(yaml)
-            print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} has been successfully imported - proceeding ...")
+            print(f"{self.__class__.__name__}.parseYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
         else:
-            print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{self.__class__.__name__}.parseCLI(): Please use command line options instead!..")
+            print(f"{self.__class__.__name__}.parseYaml(): {pyyaml!r} module was not found! - FULL STOP!!!")
+            print(f"{self.__class__.__name__}.parseYaml(): Please use command line options instead!..")
             sys.exit(0)
 
         yaml = sys.modules[pyyaml]
@@ -571,14 +577,12 @@ class InputParser:
         :param argv: a list of the user-specified command-line arguments
         :return: None
         """
-        #global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
-        #global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
+
+        # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+        #       f" TINY = {TINY}, HUGE = {HUGE}\n")
 
         sname = os.path.basename(argv[0])
 
-        #print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-        #      f" TINY = {TINY}, HUGE = {HUGE}\n")
-    
         hlp = help()
         tb  = beauty()
     
@@ -723,7 +727,7 @@ class InputParser:
 
             # TODO: do it poprerly?..
             # AB: have to reassign the global based on the user input
-            DMIN = self.getMinDist()
+            # DMIN = self.getMinDist()
 
             # if self.getShapeRadius() < DMIN:
             #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
@@ -743,7 +747,7 @@ class InputParser:
 
             # TODO: do it poprerly?..
             # AB: have to reassign the global based on the user input
-            DMIN = self.getMinDist()
+            # DMIN = self.getMinDist()
 
             # if self.getShapeRadius() < DMIN:
             #     self.setShapeRadius(DMIN)
@@ -836,7 +840,7 @@ class InputParser:
                                      #"before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
     
             args = parser.parse_args()
-            print(args)
+            #print(f"\n{self.__class__.__name__}.parseCLI(parse_args):\n{args}\n")
     
             if args.dio :
                 dio = args.dio.split(',')
@@ -845,11 +849,11 @@ class InputParser:
                         print(f"\n{self.__class__.__name__}.parseCLI(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
                     self.setInpPath(str(dio[0].rstrip()))
                     self.setOutPath(str(dio[1].rstrip()))
-                    print(f"{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' =?= dir_out = '{self.getOutPath()}'")
+                    print(f"\n{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' =?= dir_out = '{self.getOutPath()}'")
                 else:
                     self.setInpPath(str(args.dio.rstrip()))
                     self.setOutPath(self.getInpPath())
-                print(f"{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' = dir_out = '{self.getOutPath()}'")
+                print(f"\n{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' = dir_out = '{self.getOutPath()}'")
     
             if args.box :
                 self.setFlagBox(True)
@@ -905,7 +909,7 @@ class InputParser:
             # AB: have to reassign the global based on the user input
             if args.dmin :
                 self.setMinDist(float(args.dmin))
-                DMIN = self.getMinDist()
+                # DMIN = self.getMinDist()
 
             # if self.getShapeRadius() < DMIN:
             #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
@@ -984,9 +988,9 @@ class InputParser:
                     self.setNlatz(abs(args.nz)) #abs(int(args.nz))
     
             if args.verbose :
-                print(f"{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
+                print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
             else:
-                print(f"{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
+                print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
     
         # ARGUMENTS & HELP - END
 

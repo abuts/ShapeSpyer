@@ -49,7 +49,7 @@ cat <<EOF
  atoms      - atom name(s), one per solute species (comma-delimited)
 
 ------
-NOTE1: If ony the solvent name is provided, the default solute species 
+NOTE1: If only the solvent name is provided, the default solute species 
        to be treated as a cluster will be the first one found, which 
        corresponds to entry #2 in the <task_name>.ndx file.
 

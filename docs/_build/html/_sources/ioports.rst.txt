@@ -1,13 +1,13 @@
-smio package
+ioports package
 ============
 
 ..
     Submodules----------
 
-smio.iogro module
+ioports.iogro module
 -----------------
 
-.. automodule:: smio.iogro
+.. automodule:: ioports.iogro
     :members:
     :undoc-members:
     :show-inheritance:
@@ -16,4 +16,4 @@ smio.iogro module
     Module contents---------------
 
 ..
-    automodule:: smio    :members:    :undoc-members:    :show-inheritance:
+    automodule:: ioports    :members:    :undoc-members:    :show-inheritance:

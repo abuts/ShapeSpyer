@@ -3496,8 +3496,8 @@ class Smiles(object):
         print(f"\n{class_method}: Obtained molecule '{self._mol}' coords ...")
 
         ### Mariam's latest version - START
-        # self.molecule.setSmlBonds(self.topology)
-        # self.molecule.setSmlAngles(self.topology)
+        self.molecule.setSmlBonds(self.topology)
+        self.molecule.setSmlAngles(self.topology)
         ### Mariam's original version - END
 
         # AB's refactor

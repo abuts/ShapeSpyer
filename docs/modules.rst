@@ -5,5 +5,5 @@
    :maxdepth: 4
 
    designs
-   smio
+   ioports
    stage

@@ -735,7 +735,7 @@ class Molecule(AtomSet):
                     prevElem = atomElem
 
         # print(f"\n{class_method}: "
-        #      f"Found atom groups 1 ({len(molGroups)}) = ",*molGroups, sep='\n')
+        #      f"Found atom groups 0 ({len(molGroups)}) = ",*molGroups, sep='\n')
 
         distMax = 2.7
         distVar = 0.1
@@ -787,234 +787,13 @@ class Molecule(AtomSet):
                           f"(pairDist2) = {pairDist2} is empty(?)")
 
         print(f"\n{class_method}: "
-              f"Found atom groups 2 ({len(molGroups)}) = ", *molGroups, sep='\n')
+              f"Found atom groups ({len(molGroups)}) = ", *molGroups, sep='\n')
 
         print(f"\n{class_method}: "
               f"Found bonds ({len(molBonds)}) =", *molBonds, sep='\n')
     # end of guessBondsFromAtomNames()
 
-    # *** MARIAM's original code (only slightly amended by Andrey) - START ***
-
-    def setSmlBonds(self, topology: list):
-        #class_method = f"{self.__class__.__name__}.setSmlBonds()"
-        class_method = f"{self.setSmlBonds.__qualname__}()"
-
-        # MD: Obtaining bonds to hydrogen and their average distances
-        allBonds = []
-        inserts = 0
-        bondCount = 0
-        self.heavyIDs = []
-        self.totalIDs = {}
-        rankNms = {1: 's', 1.5: 'a', 2: 'd', 3: 't'}
-
-        for mi in range(len(topology)):
-            me = topology[mi]
-            heavyAtm = mi + inserts
-            hatoms = me[1]['hatoms']
-            atmNm1 = me[0]
-            self.totalIDs[mi] = heavyAtm
-
-            if hatoms > 0:
-                for h in range(0, hatoms):
-                    pairNm = atmNm1 + rankNms[1] + 'H'
-                    avgDist = Chemistry.ebonds[pairNm]['dist']
-                    allBonds.append([[heavyAtm, heavyAtm + h + 1], 1, 1.0, avgDist])
-                inserts += hatoms
-
-                if len(me[1]['bonds']) > 0:
-                    # MD: Dealing with existing bonds to heavy atoms
-                    for bndList in me[1]['bonds']:
-                        atmNm2 = topology[bndList[0]][0]
-                        pairNm = atmNm1 + rankNms[1] + atmNm2
-                        avgDist = Chemistry.ebonds[pairNm]['dist']
-                        rank = bndList[1]
-                        allBonds.append([[heavyAtm, bndList[0] + inserts], 1, rank, avgDist])
-
-                        self.heavyIDs.insert(bondCount, [len(allBonds) - 1, mi])
-                        bondCount += 1
-
-                for origIdx, newIdx in enumerate(self.heavyIDs[:mi]):
-                    # MD: Updating original heavy bonds to reflect new indices
-                    origHvy = newIdx[1]
-                    hvyBnds = [x[0] for x in topology[origHvy][1]['bonds']]
-                    partner = allBonds[newIdx[0]][0][1]
-                    if partner == mi and mi in hvyBnds:
-                        allBonds[newIdx[0]][0][1] = heavyAtm
-            else:
-                if len(me[1]['bonds']) > 0:
-                    # MD: Adding bonds to heavy atoms where no hydrogens are present
-                    for bndList in me[1]['bonds']:
-                        atmNm2 = topology[bndList[0]][0]
-                        pairNm = atmNm1 + rankNms[1] + atmNm2
-                        avgDist = Chemistry.ebonds[pairNm]['dist']
-                        rank = bndList[1]
-                        allBonds.append([[heavyAtm, bndList[0]], 1, rank, avgDist])
-                        if mi < len(topology) - 1:
-                            self.heavyIDs.insert(bondCount, [len(allBonds) - 1, mi])
-                            bondCount += 1
-        self.totalBnd = allBonds
-
-        print(f"\n{class_method}: Found bonds ({len(self.totalBnd)}) =",
-              *self.totalBnd, sep='\n')
-    # end of setSmlBonds()
-
-    def getSmlBonds(self):
-        return self.totalBnd
-
-    def setSmlAngles(self, topology: list):
-        #class_method = f"{self.__class__.__name__}.setSmlAngles()"
-        class_method = f"{self.setSmlAngles.__qualname__}()"
-
-        if self.totalBnd is not None:
-            # MD: Obtaining Angle Triplets
-            inserts = 0
-
-            for mi in range(len(topology)):
-                me = topology[mi]
-                mbonds = me[1]["geometry"]
-                hatoms = me[1]['hatoms']
-                updatedAtm = mi + inserts
-                inserts += hatoms
-                bnd_prv = []
-                bnd_fwd = []
-                ang_triplet = []
-
-                if updatedAtm > 0:
-                    for i in range(updatedAtm):
-                        if self.totalBnd[i][0][1] == updatedAtm:
-                            bnd_prv.append(self.totalBnd[i][0][0])
-                else:
-                    pass
-                    #print(f"\n{class_method}: Atom {mi} is the first atom in the molecule. Cannot be central atom in angle.")
-                for i in range(updatedAtm, len(self.totalBnd)):
-                    if self.totalBnd[i][0][0] == updatedAtm and self.totalBnd[i][0][1] not in bnd_fwd:
-                        bnd_fwd.append(self.totalBnd[i][0][1])
-
-                for i in bnd_prv:
-                    for j in bnd_fwd:
-                        ang_triplet.append((i, updatedAtm, j))
-                if len(bnd_prv) > 1:
-                    for i in range(len(bnd_prv) - 1):
-                        for j in range(i + 1, len(bnd_prv)):
-                            ang_triplet.append((bnd_prv[i], updatedAtm, bnd_prv[j]))
-                if len(bnd_fwd) > 1:
-                    for i in range(len(bnd_fwd) - 1):
-                        for j in range(i + 1, len(bnd_fwd)):
-                            ang_triplet.append((bnd_fwd[i], updatedAtm, bnd_fwd[j]))
-
-                #print(f"\n{class_method}: Angle Triplets for atom '{me[0]}' ({mi}): {ang_triplet}")
-
-                ####### Determining Atom triplet names (e.g. H-C-H, C-H-C..) ######
-                # if there are hydrogens in the triplet, the name is e.g. H(21)-C(2)-H(22)
-                for tpl in range(len(ang_triplet)):
-                    trplt = ang_triplet[tpl]  # Gives atom in triplet (i.e. 1, 0 and 5)
-                    #print(trplt)
-
-                    atm1 = trplt[0]
-                    atm2 = trplt[1]
-                    atm3 = trplt[2]
-
-                    atmNm1 = ''
-                    atmNm2 = ''
-                    atmNm3 = ''
-
-                    if me[1]['hatoms'] > 0:
-                        if len(me[1]['bonds']) > 0:
-
-                            for h in range(1,hatoms + 1):
-                                # First get the hydrogens, which will = previous 2 numbers in the bondpair
-                                atmPartner = self.totalBnd[mi + inserts - h][0][1]
-                                # The triplet atm corresponding to atmPartner = 'H'
-                                # Name1 = H
-                                if atm1 == atmPartner:
-                                    atmNm1 = 'H'
-                                if atm2 == atmPartner:
-                                    atmNm2 = 'H'
-                                elif atm2 == mi:
-                                    atmNm2 = me[0]
-                                if atm3 == atmPartner:
-                                    atmNm3 = 'H'
-
-                        else:
-                            for h in range(0, hatoms):
-                                if mi < len(topology) - 1:
-                                    atmPartner = self.totalBnd[mi + inserts + h][0][1]
-                                else:
-                                    atmPartner = self.totalBnd[-1 - h][0][1]
-                                # Looking for all 3 hatoms
-
-                                if atm1 == atmPartner:
-                                    atmNm1 = 'H'
-                                if atm2 == atmPartner:
-                                    atmNm2 = 'H'
-                                if atm3 == atmPartner:
-                                    atmNm3 = 'H'
-
-                        # else - no heavy bonds, then all of updatedInd bonds (which are itself and the ones after?) will be hatoms
-
-                    else:
-                        # if this mi has bonds to heavy atoms, we get each of those heavy atom's new indices
-                        # If the atom in the triplet == newIdx,
-                        # Atom letter = topology[partner][0]
-
-                        if len(me[1]['bonds']) > 0:
-                            for prtnr in range(len(me[1]['bonds'])):
-                                partner = me[1]['bonds'][prtnr][0]  # e.g. 2
-                                newIdx = self.totalIDs[partner]  # e.g. 5
-
-                                if atm1 == newIdx:
-                                    atmNm1 = topology[partner][0]
-                                if atm2 == newIdx:
-                                    atmNm2 = topology[partner][0]
-                                if atm3 == newIdx:
-                                    atmNm3 = topology[partner][0]
-
-                    ang_name = str(atmNm1) + '-' + str(atmNm2) + '-' + str(atmNm3)
-                    # ang_triplet[tpl].append(ang_name)
-
-                # Determining avg bond angles:
-                if me[1]["isaroma"] and mbonds > 3:
-                    print(
-                        f"{class_method}: Incorrect bond number {mbonds} for atom '{me[0]}' "
-                        f"({mi}) that seems to belong to an 'aromatic' ring (isAroma = True)!..")
-                if mbonds == 4 or (
-                        len(me[1]["rings"]) > 0 and not me[1]["isaroma"]):  # tetrahedral bonds arrangement
-                    # if hatoms in {3,4}:  # tetrahedral bonds arrangement
-                    #print(f"{class_method}: Tetrahedral bonding for atom '{me[0]}'")
-                    for triplet in ang_triplet:
-                        self.totalAng.append([triplet, 5, 109.5])
-
-                elif mbonds == 3:  # in-plane triplet (equilateral triangle)
-                    # elif hatoms == 2:   # in-plane triplet (equilateral triangle)
-                    #print(f"{class_method}: In-plane triplet bonding for atom '{me[0]}'")
-                    for triplet in ang_triplet:
-                        self.totalAng.extend([triplet, 5, 120.0])
-
-                elif mbonds == 2:  # linear bonding
-                    # elif hatoms == 1:  # linear bonding
-                    if me[0] in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
-                        #print(f"{class_method}: Tetrahedral bonding for atom '{me[0]}'")
-                        for triplet in ang_triplet:
-                            self.totalAng.extend([triplet, 5, 109.5])
-                    else:
-                        #print(f"{class_method}: Linear bonding for atom '{me[0]}'")
-                        self.totalAng.extend([triplet, 5, 180.0])
-                elif mbonds == 1:  # final atom without hydrogens
-                    #print(f"{class_method}: Terminal bonding for atom '{me[0]}'")
-                    self.totalAng.extend([triplet, 5, 109.5])
-                else:  # loose atom - ion?
-                    print(f"{class_method}: No bonding for atom '{me[0]}'")
-
-        else:
-            print(f"\n{class_method}: No bonds set for molecule")
-
-        print(f"\n{class_method}: Found angles ({len(self.totalAng)}) =",
-              *self.totalAng, sep='\n')
-    # end of setSmlAngles()
-
-    def getSmlAngles(self):
-        # if self.totalAng is not None:
-        return self.totalAng
+    # *** MARIAM's original code (somewhat amended by Andrey) - START ***
 
     def assignBonds(self, crdScale: float = 1.0):
         #class_method = f"{self.__class__.__name__}.assignBonds()"
@@ -1181,6 +960,183 @@ class Molecule(AtomSet):
     def getBondDist(self, aid1, aid2):
         dist = self.getRvecBetween(aid1, aid2).norm()
         return dist
+
+    def setSmlBonds(self, topology: list):
+        #class_method = f"{self.__class__.__name__}.setSmlBonds()"
+        class_method = f"{self.setSmlBonds.__qualname__}()"
+
+        rSymbols = {1.0: ('s','-'), 1.5: ('a',':'), 2.0: ('d','='), 3.0: ('t','#'), 4.0: ('q','$')}
+        bndCount = 0
+        insertsH = 0
+        allBonds = []
+        self.heavyIDs = []
+        self.totalIDs = {}
+        self.topology = []
+
+        for mi in range(len(topology)):
+            me = topology[mi]
+            heavyAtm = mi + insertsH
+            hatoms = me[1]['hatoms']
+            atmNm1 = me[0]
+            self.totalIDs[mi] = heavyAtm
+
+            if hatoms > 0:
+                for h in range(0, hatoms):
+                    pairNm = atmNm1 + rSymbols[1.0][0] + 'H'
+                    avgDist = Chemistry.ebonds[pairNm]['dist']
+                    allBonds.append([[heavyAtm, heavyAtm + h + 1], 1, 1.0, avgDist, #pairNm])
+                                     pairNm.replace(rSymbols[1.0][0], rSymbols[1.0][1])])
+                insertsH += hatoms
+
+                if len(me[1]['bonds']) > 0:
+                    # MD: Dealing with existing bonds to heavy atoms
+                    for bndList in me[1]['bonds']:
+                        atmNm2 = topology[bndList[0]][0]
+                        rank = bndList[1]
+                        pairNm = atmNm1 + rSymbols[rank][0] + atmNm2
+                        avgDist = Chemistry.ebonds[pairNm]['dist']
+                        allBonds.append([[heavyAtm, bndList[0] + insertsH], 1, rank, avgDist, #pairNm])
+                                         pairNm.replace(rSymbols[rank][0], rSymbols[rank][1])])
+                        self.heavyIDs.insert(bndCount, [len(allBonds) - 1, mi])
+                        bndCount += 1
+
+                for origIdx, newIdx in enumerate(self.heavyIDs[:mi]):
+                    # MD: Updating original heavy bonds to reflect new indices
+                    origHvy = newIdx[1]
+                    hvyBnds = [x[0] for x in topology[origHvy][1]['bonds']]
+                    partner = allBonds[newIdx[0]][0][1]
+                    if partner == mi and mi in hvyBnds:
+                        allBonds[newIdx[0]][0][1] = heavyAtm
+            else:
+                if len(me[1]['bonds']) > 0:
+                    # MD: Adding bonds to heavy atoms where no hydrogens are present
+                    for bndList in me[1]['bonds']:
+                        atmNm2 = topology[bndList[0]][0]
+                        rank = bndList[1]
+                        pairNm = atmNm1 + rSymbols[rank][0] + atmNm2
+                        avgDist = Chemistry.ebonds[pairNm]['dist']
+                        allBonds.append([[heavyAtm, bndList[0]], 1, rank, avgDist, #pairNm])
+                                         pairNm.replace(rSymbols[rank][0], rSymbols[rank][1])])
+                        if mi < len(topology) - 1:
+                            self.heavyIDs.insert(bndCount, [len(allBonds) - 1, mi])
+                            bndCount += 1
+        self.totalBnd = allBonds
+
+        print(f"\n{class_method}: Found bonds ({len(self.totalBnd)}) =",
+              *self.totalBnd, sep='\n')
+    # end of setSmlBonds()
+
+    def getSmlBonds(self):
+        return self.totalBnd
+
+    def setSmlAngles(self, topology: list):
+        #class_method = f"{self.__class__.__name__}.setSmlAngles()"
+        class_method = f"{self.setSmlAngles.__qualname__}()"
+
+        rSymbols = {1.0: ('s','-'), 1.5: ('a',':'), 2.0: ('d','='), 3.0: ('t','#'), 4.0: ('q','$')}
+        if self.totalBnd is not None:
+            # MD: Obtaining Angle Triplets
+            insertsH = 0
+
+            for mi in range(len(topology)):
+                me = topology[mi]
+                mbonds = me[1]["geometry"]
+                hatoms = me[1]['hatoms']
+                updatedAtm = mi + insertsH
+                insertsH += hatoms
+                bnd_prv = []
+                bnd_fwd = []
+                ang_triplet = []
+                ang_tplname = []
+
+                atmNm1 = ''
+                atmNm2 = me[0]
+                atmNm3 = ''
+
+                if updatedAtm > 0:
+                    for i in range(updatedAtm):
+                        if self.totalBnd[i][0][1] == updatedAtm:
+                            bsymbol = rSymbols[self.totalBnd[i][2]][1]
+                            bnd_prv.append([self.totalBnd[i][0][0], bsymbol,
+                                            self.totalBnd[i][-1][:self.totalBnd[i][-1].index(bsymbol)]])
+
+                for i in range(updatedAtm, len(self.totalBnd)):
+                    if self.totalBnd[i][0][0] == updatedAtm and self.totalBnd[i][0][1] not in bnd_fwd:
+                        bsymbol = rSymbols[self.totalBnd[i][2]][1]
+                        bnd_fwd.append([self.totalBnd[i][0][1], bsymbol,
+                                        self.totalBnd[i][-1][self.totalBnd[i][-1].index(bsymbol)+1:]])
+
+                if len(bnd_prv) > 1:
+                    for i in range(len(bnd_prv) - 1):
+                        for j in range(i + 1, len(bnd_prv)):
+                            atmNm1 = bnd_prv[i][-1] + bnd_prv[i][1]
+                            atmNm3 = bnd_prv[j][1] + bnd_prv[j][-1]
+                            ang_triplet.append([(bnd_prv[i][0], updatedAtm, bnd_prv[j][0]),
+                                               atmNm1 + atmNm2 + atmNm3])
+
+                for ib in bnd_prv:
+                    for jb in bnd_fwd:
+                        if jb[0] > ib[0]:
+                            atmNm1 = ib[-1] + ib[1]
+                            atmNm3 = jb[1] + jb[-1]
+                            ang_triplet.append([(ib[0], updatedAtm, jb[0]),
+                                               atmNm1 + atmNm2 + atmNm3])
+
+                if len(bnd_fwd) > 1:
+                    for i in range(len(bnd_fwd) - 1):
+                        for j in range(i + 1, len(bnd_fwd)):
+                            atmNm1 = bnd_fwd[i][-1] + bnd_fwd[i][1]
+                            atmNm3 = bnd_fwd[j][1] + bnd_fwd[j][-1]
+                            ang_triplet.append([(bnd_fwd[i][0], updatedAtm, bnd_fwd[j][0]),
+                                               atmNm1 + atmNm2 + atmNm3])
+
+                #print(f"\n{class_method}: Angle Triplets for atom '{me[0]}' ({mi}): {ang_triplet}")
+
+                # Determining avg bond angles:
+                if me[1]["isaroma"] and mbonds > 3:
+                    print(
+                        f"{class_method}: Incorrect bond number {mbonds} for atom '{me[0]}' "
+                        f"({mi}) that seems to belong to an 'aromatic' ring (isAroma = True)!..")
+                if mbonds == 4 or (
+                        len(me[1]["rings"]) > 0 and not me[1]["isaroma"]):  # tetrahedral bonds arrangement
+                    # if hatoms in {3,4}:  # tetrahedral bonds arrangement
+                    #print(f"{class_method}: Tetrahedral bonding for atom '{me[0]}'")
+                    for triplet in ang_triplet:
+                        self.totalAng.append([triplet[0], 5, 109.5, triplet[1]])
+
+                elif mbonds == 3:  # in-plane triplet (equilateral triangle)
+                    # elif hatoms == 2:   # in-plane triplet (equilateral triangle)
+                    #print(f"{class_method}: In-plane triplet bonding for atom '{me[0]}'")
+                    for triplet in ang_triplet:
+                        self.totalAng.append([triplet[0], 5, 120.0, triplet[1]])
+
+                elif mbonds == 2:  # linear bonding
+                    # elif hatoms == 1:  # linear bonding
+                    if me[0] in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
+                        #print(f"{class_method}: Tetrahedral bonding for atom '{me[0]}'")
+                        for triplet in ang_triplet:
+                            self.totalAng.append([triplet[0], 5, 109.5, triplet[1]])
+                    else:
+                        #print(f"{class_method}: Linear bonding for atom '{me[0]}'")
+                        for triplet in ang_triplet:
+                            self.totalAng.append([triplet[0], 5, 180.0, triplet[1]])
+                elif mbonds == 1:  # final atom without hydrogens
+                    #print(f"{class_method}: Terminal bonding for atom '{me[0]}'")
+                    for triplet in ang_triplet:
+                        self.totalAng.append([triplet[0], 5, 109.5, triplet[1]])
+                else:  # loose atom - ion?
+                    print(f"{class_method}: No bonding for atom '{me[0]}'")
+
+        else:
+            print(f"\n{class_method}: No bonds set for molecule")
+
+        print(f"\n{class_method}: Found angles ({len(self.totalAng)}) =",
+              *self.totalAng, sep='\n')
+    # end of setSmlAngles()
+
+    def getSmlAngles(self):
+        # if self.totalAng is not None:
+        return self.totalAng
 
     def setBonds(self, bondList: list, verbose=False):
         self.totalBnd = bondList

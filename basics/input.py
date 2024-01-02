@@ -38,7 +38,7 @@ __version__ = "0.1.4 (Beta)"
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # system modules for parsing arguments & options
-import os, sys, getopt, argparse #, yaml
+import os, sys, getopt, argparse, re #, yaml
 import importlib.util
 
 from basics.help import *
@@ -122,6 +122,8 @@ class InputParser:
         Create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
     _options['flags']['fxz'] : bool
         Use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
+    _options['flags']['alignz'] : bool
+        Align initial molecule configuration along Z axis (only valid with 'smiles' input for shape)
     _options['flags']['box'] : bool
         Read box dimensions or a cell matrix from a separate file
     _options['flags']['smiles'] : bool
@@ -215,6 +217,7 @@ class InputParser:
                                    'wav': False,
                                    'box': False,
                                    'smiles': False,
+                                   'alignz': False,
                                    'random': False  # True
                                    }
                          }
@@ -295,9 +298,14 @@ class InputParser:
     def getMolNames(self) -> (list, str):
         return self._options['molecule']['names']
 
-    def setMolNames(self, value: (list, str), index=None) -> None:
-        if index is not None:
-            self._options['molecule']['names'][index] = value
+    def setMolNames(self, value: (list, str), index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['names']):
+                self._options['molecule']['names'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolNames(): "
+                      f"Trying to reset input molecule name # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['names'].append(value)
 
@@ -470,6 +478,12 @@ class InputParser:
     def setFlagFxz(self, value: bool) -> None:
         self._options['flags']['fxz'] = value
 
+    def getFlagAlignZ(self) -> bool:
+        return self._options['flags']['alignz']
+
+    def setFlagAlignZ(self, value: bool) -> None:
+        self._options['flags']['alignz'] = value
+
     def getFlagWav(self) -> bool:
         return self._options['flags']['wav']
 
@@ -555,7 +569,7 @@ class InputParser:
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
-        if len(self._options['molecule']['fracs']) >= 1:
+        if len(self._options['molecule']['fracs']) > 0:
             self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
             self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
 
@@ -597,7 +611,7 @@ class InputParser:
     
             try:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:w:",
-                             ["rev", "pin", "fxz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
+                             ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
                               "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
@@ -607,7 +621,8 @@ class InputParser:
     
             for opt, arg in opts:
                 if opt in ("-d", "--dio"):
-                    dio = arg.split(',')
+                    #dio = arg.split(',')
+                    dio = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(dio) > 1:
                         if len(dio) > 2:
                             print(f"\n{self.__class__.__name__}.parseCLI(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
@@ -642,7 +657,8 @@ class InputParser:
                 elif opt in ("-n", "--nmols"):
                     self.setMolMring(int(arg))
                 elif opt in ("-m", "--molids"):
-                    idsl = arg.split(',')
+                    #idsl = arg.split(',')
+                    idsl = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(idsl) > 1:
                         self.setMolID(max(abs(int(idsl[0])), 0))
                         for id in idsl:
@@ -650,7 +666,8 @@ class InputParser:
                     else:
                         self.setMolID(max(abs(int(arg)), 0))
                 elif opt in ("-r", "--rnames"):
-                    names = arg.split(',')
+                    #names = arg.replace('[','').replace(']','').split(',')
+                    names = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(names) > 1:
                         self.setMolResnm(str(names[0].rstrip()))
                         for nm in names:
@@ -680,23 +697,28 @@ class InputParser:
                     self.setSolvBuff(float(arg))
                 elif opt in ("--fxz"):
                     self.setFlagFxz(True)
+                elif opt in ("--alignz"):
+                    self.setFlagAlignZ(True)
                 elif opt in ("--pin"):
                     self.setFlagPin(True)
                 elif opt in ("--rev"):
                     self.setFlagRev(True)
                 elif opt in ("--frc"):
                     self.setFlagRandom(True)
-                    frclist = arg.strip().replace('[','').replace(']','').split(',')
+                    #frclist = arg.strip().replace('[','').replace(']','').split(',')
+                    frclist = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     self.setMolFracs([])
                     for frcl in frclist:
                         self.setMolFracs(float(frcl), 0, append=True)
     
                 elif opt in ("--mint"):
-                    nums = arg.split(',')
+                    #nums = arg.split(',')
+                    nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     for num in nums:
                         self.setMolMint((max(abs(int(num)), 0)))
                 elif opt in ("--mext"):
-                    nums = arg.split(',')
+                    #nums = arg.split(',')
+                    nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     for num in nums:
                         self.setMolMext((max(abs(int(num)), 0)))
                 elif opt in ("--nl"):
@@ -837,13 +859,16 @@ class InputParser:
                                 help=hlp.PINNED) #"create a 'pinned-through' vesicle, i.e. with holes on its six sides [OFF]") # a switch!
             parser.add_argument("--fxz", action="store_true", required=False,
                                 help=hlp.FLATTEN) #"use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis "
-                                     #"before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
-    
+                                #"before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
+            parser.add_argument("--alignz", action="store_true", required=False,
+                                help=hlp.ALIGNZ) #"align molecule configuration from SMILES along Z axis"
+
             args = parser.parse_args()
             #print(f"\n{self.__class__.__name__}.parseCLI(parse_args):\n{args}\n")
     
             if args.dio :
-                dio = args.dio.split(',')
+                #dio = args.dio.split(',')
+                dio = re.sub(r'[\[\]\(\)]', '', args.dio).split(',')
                 if len(dio) > 1:
                     if len(dio) > 2:
                         print(f"\n{self.__class__.__name__}.parseCLI(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
@@ -879,7 +904,8 @@ class InputParser:
 
             if args.molids :
                 self.delMolIDs()
-                idsl = args.molids.split(',')
+                #idsl = args.molids.split(',')
+                idsl = re.sub(r'[\[\]\(\)]', '', args.molids).split(',')
                 if len(idsl)>1:
                     self.setMolID(max(abs(int(idsl[0])), 0))
                     for idm in idsl:
@@ -888,7 +914,8 @@ class InputParser:
                     self.setMolID(max(abs(int(idsl[0])), 0))
     
             if args.rnames :
-                names = args.rnames.split(',')
+                #names = args.rnames.replace('[','').replace(']','').split(',')
+                names = re.sub(r'[\[\]\(\)]', '', args.rnames).split(',')
                 if len(names)>1:
                     self.setMolResnm(str(names[0].rstrip()))
                     for nm in names:
@@ -935,7 +962,10 @@ class InputParser:
     
             if args.fxz :
                 self.setFlagFxz(True)
-    
+
+            if args.alignz:
+                self.setFlagAlignZ(True)
+
             if args.pin :
                 self.setFlagPin(True)
     
@@ -944,13 +974,15 @@ class InputParser:
     
             if args.frc :
                 self.setFlagRandom(True)
-                frclist = args.frc.strip().replace('[','').replace(']','').split(',')
+                #frclist = args.frc.strip().replace('[','').replace(']','').split(',')
+                frclist = re.sub(r'[\[\]\(\)]', '', args.frc).split(',')
                 self.setMolFracs([])
                 for frcl in frclist:
                     self.setMolFracs(float(frcl), 0, append=True)
     
             if args.mint :
-                nums = args.mint.split(',')
+                #nums = args.mint.split(',')
+                nums = re.sub(r'[\[\]\(\)]', '', args.mint).split(',')
                 if len(nums)>1:
                     for num in nums:
                         self.setMolMint((max(abs(int(num)), 0)))
@@ -958,7 +990,8 @@ class InputParser:
                     self.setMolMint((max(abs(int(args.mint)), 0)))
     
             if args.mext :
-                nums = args.mext.split(',')
+                #nums = args.mext.split(',')
+                nums = re.sub(r'[\[\]\(\)]', '', args.mext).split(',')
                 if len(nums)>1:
                     for num in nums:
                         self.setMolMext((max(abs(int(num)), 0)))

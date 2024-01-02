@@ -390,9 +390,12 @@ class Molecule(AtomSet):
         self.totalBnd = []
         self.totalAng = []
         self.totalDih = []
+        self.topBonds = None
+        self.topAngls = None
+        self.topDihds = None
         # AB: atom indices (deprecate?)
-        self.heavyIDs = []
-        self.totalIDs = {}
+        #self.heavyIDs = []
+        #self.totalIDs = {}
         #self.name = super(Molecule, self).name
         #self.type = super(Molecule, self).type
 
@@ -403,8 +406,6 @@ class Molecule(AtomSet):
         #    del self.items[len(self)-1]
         #del self.items
         #del self.rvec
-
-    # *** MARIAM's code (amended by Andrey, still needs testing!) - START ***
 
     def guessBondsFromDistances(self, crdScale: float = 1.0):
         #class_method = f"{self.__class__.__name__}.guessBondsFromDistances()"
@@ -469,6 +470,7 @@ class Molecule(AtomSet):
         distVar = 0.1  # for CTAB10 from CHARMM-GUI (to include the lengthy 'N-C(H2)' bond)
         # distVar = 0.055 # for SDS from CHARMM-GUI (to exclude the misnomer 'O-O' bond)
         for ia1 in range(len(self.items) - 1):
+            nbonds = 0
             pairDist1 = [pdist for pdist in listAtomDist if atomElems[ia1] == pdist[0][0]]
             for ia2 in range(ia1 + 1, len(self.items)):
                 pairList2 = [pdist for pdist in pairDist1 if atomElems[ia2] == pdist[0][1]]
@@ -479,26 +481,27 @@ class Molecule(AtomSet):
                     distMin = min(pairDist2) - distVar
                     if distMin < dist12 < distMax:
                         brank = 1.0
-                        minVar = 10.0
-                        for pdist in pairList2:
-                            var12 = abs(dist12 - pdist[1])
-                            if var12 < minVar:
-                                minVar = var12
-                                brank = float(pdist[-1])
-                        atomGroup[ia1].append(
-                            [ia1, ia2, dist12, atomElems[ia1], atomElems[ia2], brank, distMin, distMax, minVar])
-                        # atomGroup[ia2].append([ia2,ia1,dist12,atomElems[ia2],atomElems[ia1],brank,distMin, distMax, minVar])
-                        molBonds.append([(ia1, ia2), -1, brank, (atomElems[ia1], atomElems[ia2])])
+                        bdist = pairList2[0][1]
+                        minVar = abs(dist12 - bdist)
+                        if (nbonds + brank) < abs(atomValen[ia1][0]):
+                            minVar = 10.0
+                            for pdist in pairList2:
+                                var12 = abs(dist12 - pdist[1])
+                                if var12 < minVar:
+                                    minVar = var12
+                                    brank = float(pdist[-1])
+                                    bdist = pdist[1] # pairDist2[pairList2.index(pdist)]
+                        nbonds += brank
+                        atomGroup[ia1].append([ia1, ia2, dist12, atomElems[ia1], atomElems[ia2],
+                                               brank, distMin, distMax, minVar])
+                        molBonds.append([(ia1, ia2), -1, bdist, brank,
+                                         (atomElems[ia1], atomElems[ia2]), dist12])
 
         # print(f"\n{class_method}: "
-        #       f"atomGroup ({len(atomGroup)}) = ", *atomGroup, sep='\n')
+        #       f"atomGroups ({len(atomGroup)}) = ", *atomGroup, sep='\n')
 
-        #print(f"\n{class_method}: atomGroup ({len(atomGroup)}) =")
-
-        # for agrp0 in atomGroup:
-        for iagrp0 in range(len(atomGroup)):
-            agrp0 = atomGroup[iagrp0]
-
+        # for iagrp0 in range(len(atomGroup)):
+        #     agrp0 = atomGroup[iagrp0]
             # AB: Attempted indentifying and excluding misnomer bonds based on atom valencies
             # - does not work in general (without info on charged atoms, like 'N+' or 'O-')!
             #
@@ -542,17 +545,14 @@ class Molecule(AtomSet):
             #             print(''.join('{:>5}{:>5}{:>8.3f}{:>5}{:>5}{:>5}{:>8.3f}{:>8.3f}{:>8.3f}'.format(*agrp1))
             #                   + ' {:>5}'.format(bsumN) + ' (updated) ')
 
-            # agrp0 = atomGroup[iagrp0]
+        for iagrp0 in range(len(atomGroup)):
+            agrp0 = atomGroup[iagrp0]
             bsum = 0
-            # for agrp1 in agrp0:
             for iagrp1 in range(len(agrp0)):
                 agrp1 = atomGroup[iagrp0][iagrp1]
                 bsum += agrp1[5]
-                #print(''.join('{:>5}{:>5}{:>8.3f}{:>5}{:>5}{:>5}{:>8.3f}{:>8.3f}{:>8.3f}'.format(*agrp1))
-                #      + ' {:>5}'.format(bsum))
-
-        # print(f"\n{class_method}: "
-        #      f"Found atom groups ({len(atomGroup)}) = ", *atomGroup, sep='\n')
+                print(''.join('{:>5}{:>5}{:>8.3f}{:>5}{:>5}{:>5}{:>8.3f}{:>8.3f}{:>8.3f}'.format(*agrp1))
+                      + ' {:>5}'.format(bsum))
 
         print(f"\n\n{class_method}: "
               f"Found bonds ({len(molBonds)}) = ", *molBonds, sep='\n')
@@ -569,9 +569,8 @@ class Molecule(AtomSet):
         atomElems = []
         atomValen = []
         atomBonds = []
-        # atomGroup = []
         molGroups = []
-        molBonds = []
+        molBonds  = []
 
         listBonds = list(Chemistry.ebonds.items())
         listAtomDist = [(list(eb)[1]['atoms'], list(eb)[1]['dist'], list(eb)[1]['rank']) for eb in listBonds]
@@ -586,7 +585,7 @@ class Molecule(AtomSet):
         #      f"atomGroup ({len(atomGroup)}) = ", *atomGroup, sep='\n')
         # sys.exit(0)
 
-        # AB: collecting atom details into lists
+        # AB: collecting atoms' details
         for atom in self.items:
             atomNames.append(atom.getName())
             atomName = re.sub(r'[0-9]', '', atom.getName())
@@ -613,7 +612,6 @@ class Molecule(AtomSet):
             atomRvecs.append(atom.getRvec())
             atomElems.append(atomElem)
             atomValen.append(dictValences[atomElem])
-            # atomGroup.append([])
             atomBonds.append(0)
 
         # AB: Indentifying bonded atomic groups within molecule:
@@ -755,9 +753,7 @@ class Molecule(AtomSet):
                     group.append(molGroups[igrp + 1][0])
 
             ia1 = group[0][0]
-            # for ia1 in range(len(self.items) - 1):
             pairDist1 = [pdist for pdist in listAtomDist if atomElems[ia1] == pdist[0][0]]
-            # for ia2 in range(ia1 + 1, len(self.items)):
             for ig2 in range(1, len(group)):
                 ia2 = group[ig2][0]
                 pairList2 = [pdist for pdist in pairDist1 if atomElems[ia2] == pdist[0][1]]
@@ -894,7 +890,6 @@ class Molecule(AtomSet):
 
                                 molValence[aindx1][2] -= eb[2]
                                 molValence[aindx2][2] -= eb[2]
-
                                 break
                             else:
                                 continue
@@ -961,66 +956,52 @@ class Molecule(AtomSet):
         dist = self.getRvecBetween(aid1, aid2).norm()
         return dist
 
+    # AB: The two (Mariam's) methods below - setSmlBonds() & setSmlAngles() -
+    # produce the same lists as the more elaborate (Andrey's) method setSmilesTopology():
+    # self.totalBnd & self.totalAng and set self.smileTop = topology obtained from Smiles
+    # However, setSmilesTopology() also creates dictionaries: self.topBonds & self.topAngls
+    # and self.topology which contain extra info/details and are more convenient
+    # for printing out the molecular topology in YAML and Gromacs .itp formats (see below)
+
     def setSmlBonds(self, topology: list):
         #class_method = f"{self.__class__.__name__}.setSmlBonds()"
         class_method = f"{self.setSmlBonds.__qualname__}()"
 
-        rSymbols = {1.0: ('s','-'), 1.5: ('a',':'), 2.0: ('d','='), 3.0: ('t','#'), 4.0: ('q','$')}
-        bndCount = 0
+        # bondChar = {1.0: ('s','-'), 1.5: ('a',':'), 2.0: ('d','='), 3.0: ('t','#'), 4.0: ('q','$')}
+        bondChar = Chemistry.brank2char
+        bondFunc = 1
+        bondsTot = []
         insertsH = 0
-        allBonds = []
-        self.heavyIDs = []
-        self.totalIDs = {}
-        self.topology = []
-
         for mi in range(len(topology)):
             me = topology[mi]
-            heavyAtm = mi + insertsH
+            atomElem1 = me[0]
             hatoms = me[1]['hatoms']
-            atmNm1 = me[0]
-            self.totalIDs[mi] = heavyAtm
-
+            mindex = mi + insertsH
             if hatoms > 0:
-                for h in range(0, hatoms):
-                    pairNm = atmNm1 + rSymbols[1.0][0] + 'H'
-                    avgDist = Chemistry.ebonds[pairNm]['dist']
-                    allBonds.append([[heavyAtm, heavyAtm + h + 1], 1, 1.0, avgDist, #pairNm])
-                                     pairNm.replace(rSymbols[1.0][0], rSymbols[1.0][1])])
+                # MD: Dealing with missing hydrogen atoms to be added
+                bondRank  = 1.0
+                bondChar0 = bondChar[bondRank][0]
+                bondChar1 = bondChar[bondRank][1]
+                for ih in range(0, hatoms):
+                    bondType = atomElem1 + bondChar0 + 'H'
+                    bondDist = Chemistry.ebonds[bondType]['dist']
+                    bondsTot.append([[mindex, mindex + ih + 1], bondFunc, bondDist, bondRank,
+                                     bondType.replace(bondChar0, bondChar1)])
                 insertsH += hatoms
-
-                if len(me[1]['bonds']) > 0:
-                    # MD: Dealing with existing bonds to heavy atoms
-                    for bndList in me[1]['bonds']:
-                        atmNm2 = topology[bndList[0]][0]
-                        rank = bndList[1]
-                        pairNm = atmNm1 + rSymbols[rank][0] + atmNm2
-                        avgDist = Chemistry.ebonds[pairNm]['dist']
-                        allBonds.append([[heavyAtm, bndList[0] + insertsH], 1, rank, avgDist, #pairNm])
-                                         pairNm.replace(rSymbols[rank][0], rSymbols[rank][1])])
-                        self.heavyIDs.insert(bndCount, [len(allBonds) - 1, mi])
-                        bndCount += 1
-
-                for origIdx, newIdx in enumerate(self.heavyIDs[:mi]):
-                    # MD: Updating original heavy bonds to reflect new indices
-                    origHvy = newIdx[1]
-                    hvyBnds = [x[0] for x in topology[origHvy][1]['bonds']]
-                    partner = allBonds[newIdx[0]][0][1]
-                    if partner == mi and mi in hvyBnds:
-                        allBonds[newIdx[0]][0][1] = heavyAtm
-            else:
-                if len(me[1]['bonds']) > 0:
-                    # MD: Adding bonds to heavy atoms where no hydrogens are present
-                    for bndList in me[1]['bonds']:
-                        atmNm2 = topology[bndList[0]][0]
-                        rank = bndList[1]
-                        pairNm = atmNm1 + rSymbols[rank][0] + atmNm2
-                        avgDist = Chemistry.ebonds[pairNm]['dist']
-                        allBonds.append([[heavyAtm, bndList[0]], 1, rank, avgDist, #pairNm])
-                                         pairNm.replace(rSymbols[rank][0], rSymbols[rank][1])])
-                        if mi < len(topology) - 1:
-                            self.heavyIDs.insert(bndCount, [len(allBonds) - 1, mi])
-                            bndCount += 1
-        self.totalBnd = allBonds
+            if len(me[1]['bonds']) > 0:
+                # MD: Dealing with backbone bonds between heavy atoms
+                for bondList in me[1]['bonds']:
+                    atomElem2 = topology[bondList[0]][0]
+                    insertsH2 = insertsH + \
+                                int(sum([topology[ib][1]['hatoms'] for ib in range(mi+1,bondList[0])]))
+                    bondRank = bondList[1]
+                    bondType = atomElem1 + bondChar[bondRank][0] + atomElem2
+                    bondDist = Chemistry.ebonds[bondType]['dist']
+                    bondsTot.append([[mindex, bondList[0] + insertsH2], bondFunc, bondDist, bondRank,
+                                     bondType.replace(bondChar[bondRank][0], bondChar[bondRank][1])])
+        self.smileTop = topology
+        #self.totalBnd = bondsTot
+        self.setBonds(bondsTot)  #, True)
 
         print(f"\n{class_method}: Found bonds ({len(self.totalBnd)}) =",
               *self.totalBnd, sep='\n')
@@ -1033,7 +1014,9 @@ class Molecule(AtomSet):
         #class_method = f"{self.__class__.__name__}.setSmlAngles()"
         class_method = f"{self.setSmlAngles.__qualname__}()"
 
-        rSymbols = {1.0: ('s','-'), 1.5: ('a',':'), 2.0: ('d','='), 3.0: ('t','#'), 4.0: ('q','$')}
+        # bondChar = {1.0: ('s','-'), 1.5: ('a',':'), 2.0: ('d','='), 3.0: ('t','#'), 4.0: ('q','$')}
+        bondChar = Chemistry.brank2char
+
         if self.totalBnd is not None:
             # MD: Obtaining Angle Triplets
             insertsH = 0
@@ -1042,57 +1025,75 @@ class Molecule(AtomSet):
                 me = topology[mi]
                 mbonds = me[1]["geometry"]
                 hatoms = me[1]['hatoms']
-                updatedAtm = mi + insertsH
-                insertsH += hatoms
-                bnd_prv = []
-                bnd_fwd = []
-                ang_triplet = []
-                ang_tplname = []
+                mindex = mi + insertsH
+                insertsH  += hatoms
+                bondsBckwd = []
+                bondsForwd = []
+                angTriplet = []
 
-                atmNm1 = ''
-                atmNm2 = me[0]
-                atmNm3 = ''
+                atomElem1 = ''
+                atomElem2 = me[0]
+                atomElem3 = ''
 
-                if updatedAtm > 0:
-                    for i in range(updatedAtm):
-                        if self.totalBnd[i][0][1] == updatedAtm:
-                            bsymbol = rSymbols[self.totalBnd[i][2]][1]
-                            bnd_prv.append([self.totalBnd[i][0][0], bsymbol,
-                                            self.totalBnd[i][-1][:self.totalBnd[i][-1].index(bsymbol)]])
+                if mindex > 0:
+                    for i in range(mindex):
+                        if self.totalBnd[i][0][1] == mindex:
+                            bchar = bondChar[self.totalBnd[i][3]][1]
+                            bondsBckwd.append([self.totalBnd[i][0][0], bchar,
+                                               self.totalBnd[i][-1][:self.totalBnd[i][-1].index(bchar)]])
 
-                for i in range(updatedAtm, len(self.totalBnd)):
-                    if self.totalBnd[i][0][0] == updatedAtm and self.totalBnd[i][0][1] not in bnd_fwd:
-                        bsymbol = rSymbols[self.totalBnd[i][2]][1]
-                        bnd_fwd.append([self.totalBnd[i][0][1], bsymbol,
-                                        self.totalBnd[i][-1][self.totalBnd[i][-1].index(bsymbol)+1:]])
+                for i in range(mindex, len(self.totalBnd)):
+                    if self.totalBnd[i][0][0] == mindex: #and self.totalBnd[i][0][1] not in bondsForwd:
+                        bchar = bondChar[self.totalBnd[i][3]][1]
+                        bondsForwd.append([self.totalBnd[i][0][1], bchar,
+                                           self.totalBnd[i][-1][self.totalBnd[i][-1].index(bchar)+1:]])
 
-                if len(bnd_prv) > 1:
-                    for i in range(len(bnd_prv) - 1):
-                        for j in range(i + 1, len(bnd_prv)):
-                            atmNm1 = bnd_prv[i][-1] + bnd_prv[i][1]
-                            atmNm3 = bnd_prv[j][1] + bnd_prv[j][-1]
-                            ang_triplet.append([(bnd_prv[i][0], updatedAtm, bnd_prv[j][0]),
-                                               atmNm1 + atmNm2 + atmNm3])
+                # if len(bondsBckwd) > 1:
+                #     for i in range(len(bondsBckwd) - 1):
+                #         for j in range(i + 1, len(bondsBckwd)):
+                #             atomElem1 = bondsBckwd[i][-1] + bondsBckwd[i][1]
+                #             atomElem3 = bondsBckwd[j][1] + bondsBckwd[j][-1]
+                #             angTriplet.append([(bondsBckwd[i][0], mindex, bondsBckwd[j][0]),
+                #                                atomElem1 + atomElem2 + atomElem3])
 
-                for ib in bnd_prv:
-                    for jb in bnd_fwd:
-                        if jb[0] > ib[0]:
-                            atmNm1 = ib[-1] + ib[1]
-                            atmNm3 = jb[1] + jb[-1]
-                            ang_triplet.append([(ib[0], updatedAtm, jb[0]),
-                                               atmNm1 + atmNm2 + atmNm3])
+                if len(bondsBckwd) > 1:
+                    i = -1
+                    for ib in bondsBckwd[:-1]:
+                        i += 1
+                        atomElem1 = ib[-1] + ib[1]
+                        for jb in bondsBckwd[i+1:]:
+                            atomElem3 = jb[1] + jb[-1]
+                            angTriplet.append([(ib[0], mindex, jb[0]),
+                                               atomElem1 + atomElem2 + atomElem3])
 
-                if len(bnd_fwd) > 1:
-                    for i in range(len(bnd_fwd) - 1):
-                        for j in range(i + 1, len(bnd_fwd)):
-                            atmNm1 = bnd_fwd[i][-1] + bnd_fwd[i][1]
-                            atmNm3 = bnd_fwd[j][1] + bnd_fwd[j][-1]
-                            ang_triplet.append([(bnd_fwd[i][0], updatedAtm, bnd_fwd[j][0]),
-                                               atmNm1 + atmNm2 + atmNm3])
+                for ib in bondsBckwd:
+                    atomElem1 = ib[-1] + ib[1]
+                    for jb in bondsForwd:
+                        atomElem3 = jb[1] + jb[-1]
+                        angTriplet.append([(ib[0], mindex, jb[0]),
+                                           atomElem1 + atomElem2 + atomElem3])
 
-                #print(f"\n{class_method}: Angle Triplets for atom '{me[0]}' ({mi}): {ang_triplet}")
+                if len(bondsForwd) > 1:
+                    i = -1
+                    for ib in bondsForwd[:-1]:
+                        i += 1
+                        atomElem1 = ib[-1] + ib[1]
+                        for jb in bondsForwd[i+1:]:
+                            atomElem3 = jb[1] + jb[-1]
+                            angTriplet.append([(ib[0], mindex, jb[0]),
+                                               atomElem1 + atomElem2 + atomElem3])
 
-                # Determining avg bond angles:
+                # if len(bondsForwd) > 1:
+                #     for i in range(len(bondsForwd) - 1):
+                #         for j in range(i + 1, len(bondsForwd)):
+                #             atomElem1 = bondsForwd[i][-1] + bondsForwd[i][1]
+                #             atomElem3 = bondsForwd[j][1] + bondsForwd[j][-1]
+                #             angTriplet.append([(bondsForwd[i][0], mindex, bondsForwd[j][0]),
+                #                                atomElem1 + atomElem2 + atomElem3])
+
+                # print(f"\n{class_method}: Angle Triplets for atom '{me[0]}' ({mi}): {angTriplet}")
+
+                # MD: Determining mean bond angles:
                 if me[1]["isaroma"] and mbonds > 3:
                     print(
                         f"{class_method}: Incorrect bond number {mbonds} for atom '{me[0]}' "
@@ -1101,28 +1102,28 @@ class Molecule(AtomSet):
                         len(me[1]["rings"]) > 0 and not me[1]["isaroma"]):  # tetrahedral bonds arrangement
                     # if hatoms in {3,4}:  # tetrahedral bonds arrangement
                     #print(f"{class_method}: Tetrahedral bonding for atom '{me[0]}'")
-                    for triplet in ang_triplet:
+                    for triplet in angTriplet:
                         self.totalAng.append([triplet[0], 5, 109.5, triplet[1]])
 
                 elif mbonds == 3:  # in-plane triplet (equilateral triangle)
                     # elif hatoms == 2:   # in-plane triplet (equilateral triangle)
                     #print(f"{class_method}: In-plane triplet bonding for atom '{me[0]}'")
-                    for triplet in ang_triplet:
+                    for triplet in angTriplet:
                         self.totalAng.append([triplet[0], 5, 120.0, triplet[1]])
 
                 elif mbonds == 2:  # linear bonding
                     # elif hatoms == 1:  # linear bonding
                     if me[0] in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
                         #print(f"{class_method}: Tetrahedral bonding for atom '{me[0]}'")
-                        for triplet in ang_triplet:
+                        for triplet in angTriplet:
                             self.totalAng.append([triplet[0], 5, 109.5, triplet[1]])
                     else:
                         #print(f"{class_method}: Linear bonding for atom '{me[0]}'")
-                        for triplet in ang_triplet:
+                        for triplet in angTriplet:
                             self.totalAng.append([triplet[0], 5, 180.0, triplet[1]])
                 elif mbonds == 1:  # final atom without hydrogens
                     #print(f"{class_method}: Terminal bonding for atom '{me[0]}'")
-                    for triplet in ang_triplet:
+                    for triplet in angTriplet:
                         self.totalAng.append([triplet[0], 5, 109.5, triplet[1]])
                 else:  # loose atom - ion?
                     print(f"{class_method}: No bonding for atom '{me[0]}'")
@@ -1141,22 +1142,44 @@ class Molecule(AtomSet):
     def setBonds(self, bondList: list, verbose=False):
         self.totalBnd = bondList
         if verbose:
-            print(f"\n{self.__class__.__name__}.setBonds({len(self.totalBnd)}): \n{array(self.totalBnd)}")
+            print(f"\n{self.__class__.__name__}.setBonds({len(self.totalBnd)}): ",
+                  *self.totalBnd, sep='\n')
 
     def getBonds(self):
         #if self.totalBnd is not None:
         return self.totalBnd
 
+    def setTopBonds(self, bndDictList: list, verbose=False):
+        self.topBonds = bndDictList
+        if verbose:
+            print(f"\n{self.__class__.__name__}.setTopBonds({len(self.topBonds)}): ",
+                  *self.topBonds, sep='\n')
+
+    def getTopBonds(self):
+        #if self.totalAng is not None:
+        return self.topBonds
+
     def setAngles(self, angleList: list, verbose=False):
         self.totalAng = angleList
         if verbose:
-            print(f"\n{self.__class__.__name__}.setAngles({len(self.totalAng)}): \n{array(self.totalAng)}")
+            print(f"\n{self.__class__.__name__}.setAngles({len(self.totalAng)}): ",
+                  *self.totalAng, sep='\n')
 
     def getAngles(self):
         #if self.totalAng is not None:
         return self.totalAng
 
-    # *** MARIAM's original code (only slightly amended by Andrey) - END ***
+    def setTopAngles(self, angDictList: list, verbose=False):
+        self.topAngls = angDictList
+        if verbose:
+            print(f"\n{self.__class__.__name__}.setTopAngles({len(self.topAngls)}): ",
+                  *self.topAngls, sep='\n')
+
+    def getTopAngles(self):
+        #if self.totalAng is not None:
+        return self.topAngls
+
+    # *** MARIAM's original code (somewhat amended by Andrey) - END ***
 
     def setBonesFromSmiles(self, smilesTopology: list, verbose=False):
         #class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
@@ -1166,14 +1189,14 @@ class Molecule(AtomSet):
             return
         else:
             if self.smileTop is not None and verbose:
-                print(f"\n{class_method}: Redefining SMILES topology for molecule "
-                      f"'{self.getName()}' # {self.getIndex} ...")
+                print(f"\n{class_method}: New SMILES topology for molecule "
+                      f"'{self.getName()}' # {self.getIndex()} ...")
             self.smileTop = smilesTopology
             if verbose:
                 print(f"\n{class_method}: Setting SMILES topology ({len(self.smileTop)}) = ",
                       *self.smileTop, sep='\n')
-        if verbose:
-            print(f"\n{class_method}: Working out bonds, angles, etc ...")
+        # if verbose:
+        #     print(f"\n{class_method}: Working out bonds, angles, etc ...")
 
         # AB: The input for this method is the backbone topology generated upon
         # parsing molecule's SMILES string, i.e. a list of heavy (non-hydrogen) atoms:
@@ -1184,20 +1207,17 @@ class Molecule(AtomSet):
         if self.bonesBnd is not None and len(self.bonesBnd) > 0:  self.bonesBnd = []
         if self.bonesAng is not None and len(self.bonesAng) > 0:  self.bonesAng = []
         if self.bonesDih is not None and len(self.bonesDih) > 0:  self.bonesDih = []
-        if self.totalBnd is not None and len(self.totalBnd) > 0:  self.totalBnd = []
-        if self.totalAng is not None and len(self.totalAng) > 0:  self.totalAng = []
-        if self.totalDih is not None and len(self.totalDih) > 0:  self.totalDih = []
 
         topol = self.smileTop
-        #bonesAtoms = [dict( indices=(ia, [atm[0] for atm in topol[:ia+1]].count(atop[0])),
         self.bonesTop = [ dict( indices=(ia, [atm[0] for atm in topol[:ia+1]].count(atop[0])),
-                                element=atop[0],
-                                retinue='',
-                                type=atop[0],
-                                name=atop[0],
+                                element=atop[0], # atom's base chemical element
+                                retinue='',   # atom's bonding environment (used internally)
+                                type=atop[0], # atom's type in .itp and .gro files
+                                name=atop[0], # atom's name in .itp and .gro files
+                                isaroma=atop[1]['isaroma'], # flag for 'aromatic' neighbourhood
                                 charge=atop[1]['charge'],
-                                geometry=atop[1]['geometry'],
                                 valency=atop[1]['valency'],
+                                geometry=atop[1]['geometry'],
                                 hatoms=atop[1]['hatoms'],
                                 bonds=atop[1]['bonds'],
                                 angles=atop[1]['angles']
@@ -1205,27 +1225,130 @@ class Molecule(AtomSet):
                                 for ia, atop in enumerate(topol) ]
 
         if verbose:
-            print(f"\n{class_method}: Initial list of bone atoms ({len(self.bonesTop)}) =",
+            print(f"\n{class_method}: Initial list of backbone atoms ({len(self.bonesTop)}) =",
                   *self.bonesTop, sep='\n')
-
-        bondFunc = -1
-        self.bonesBnd = []
-        for ia, atop in enumerate(topol):
-            #print(f"\n{class_method}: For atom {ia} found bond list = {atop[1]['bonds']}")
-            ib = 0
-            for tbond in atop[1]['bonds']:
-                ib += 1
-                #print(f"{class_method}: For atom {ia} bond # {ib} to  atom {tbond[0]}")
-                self.bonesBnd.append([ (ia, tbond[0]),  bondFunc, tbond[1],
-                                     (atop[0], topol[tbond[0]][0]) ])
-
-        if verbose:
-            print(f"\n{class_method}: Initial list of bone bonds ({len(self.bonesBnd)}) =",
-                  *self.bonesBnd, sep='\n')
-
     # end of setBonesFromSmiles
 
-    def setSmilesTopology(self, smilesTopology: list, verbose=False):
+    def setBonesBnd(self, verbose=False):
+        # class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
+        class_method = f"{self.setBonesBnd.__qualname__}()"
+        if self.bonesTop is None:
+            print(f"\n{class_method}: Backbone topology has not been set yet, "
+                  f"so no bonding info! - skipping ...\n")
+            return
+        if self.bonesBnd is not None and len(self.bonesBnd) > 0:  self.bonesBnd = []
+
+        bondFunc = -1
+        for ia, atop in enumerate(self.bonesTop):
+            element1 = atop['element']
+            ib = 0
+            for tbond in atop['bonds']:
+                ib += 1
+                element2 = self.bonesTop[tbond[0]]['element']
+                bondRank = tbond[1]
+                bondType = element1 + Chemistry.brank2char[bondRank][0] + element2
+                bondDist = Chemistry.ebonds[bondType]['dist']
+                self.bonesBnd.append([ (ia, tbond[0]),  bondFunc, bondDist, bondRank,
+                                       bondType.replace(Chemistry.brank2char[bondRank][0],
+                                                        Chemistry.brank2char[bondRank][1]) ])
+                #atop['bonds'][ib-1]=(tbond[0], tbond[1], bondDist)
+
+        #if verbose:
+        print(f"\n{class_method}: Backbone bonds ({len(self.bonesBnd)}) =",
+              *self.bonesBnd, sep='\n')
+    # end of setBonesBnd
+
+    def _AtomGeometry(self, mi: int = 0):
+        #mi = atop['indices'][1]
+        #atom = self.bonesTop[mi]
+        me = self.smileTop[mi]
+        if me[0] == 'H':
+            return 1, 0.0
+        isAroma = me[1]['isaroma']
+        mbonds = me[1]['geometry']
+        # cbonds = me[1]['cbonds']
+        # hatoms = me[1]['hatoms']
+        if (mbonds == 4 or # AB: 'aromatic' atoms correspond to mbonds == 3
+                (len(me[1]['rings']) > 0 and not me[1]['isaroma'])):
+            # tetrahedral bonds arrangement
+            angMean = 109.5
+            #atom['geometry'] = 4
+        elif mbonds == 3:  # in-plane triplet
+            angMean = 120.0
+            #atom['geometry'] = 3
+        elif mbonds == 2:  # linear bonding
+            if me[0] in {'O', 'S'}:  # -O- & -S- bonds are 'tetrahedral'
+                angMean = 109.5
+                #atom['geometry'] = 4
+            else:
+                angMean = 180.0
+                #atom['geometry'] = 2
+        elif mbonds == 1:  # final atom without hydrogens
+            angMean = 0.0
+            #atom['geometry'] = 1
+        else:
+            angMean = 0.0
+            #atom['geometry'] = 0
+        return mbonds, angMean
+    # end of _AtomGeometry():
+
+    def setBonesAng(self, verbose=False):
+        # class_method = f"{self.__class__.__name__}.setBonesFromSmiles()"
+        class_method = f"{self.setBonesAng.__qualname__}()"
+        if self.bonesTop is None:
+            print(f"\n{class_method}: Backbone topology has not been set yet, "
+                  f"so no bonding info! - skipping ...\n")
+            return
+        if self.bonesBnd is None:
+            print(f"\n{class_method}: Backbone bonds have not been set yet, "
+                  f"so no bonding nor angles info! - skipping ...\n")
+            return
+        elif len(self.bonesBnd) < 1:
+            print(f"\n{class_method}: Backbone bonds have not been set yet, "
+                  f"so no bonding nor angles info! - skipping ...\n")
+            return
+        if self.bonesAng is not None and len(self.bonesAng) > 0:  self.bonesAng = []
+        #if self.bonesDih is not None and len(self.bonesDih) > 0:  self.bonesDih = []
+
+        angFunc = -1
+        bondList = [bond[0] for bond in self.bonesBnd]
+        for ia, atom in enumerate(self.bonesTop):
+            atype = atom['element']
+            mbonds, angMean = self._AtomGeometry(ia)
+
+            bondsT = []
+            for ib in range(ia):
+                bondsT.extend([ ib for bond in self.bonesTop[ib]["bonds"] if ia == bond[0]])
+            bondsT.extend([ bond[0] for bond in atom["bonds"] ])
+
+            for ib1 in range(len(bondsT)-1):
+                ia1 = bondsT[ib1]
+                bpair1 = tuple(sorted([ia, ia1]))
+                ibond1 = bondList.index(bpair1)
+                brank1 = self.bonesBnd[ibond1][3]
+                bchar1 = Chemistry.brank2char[brank1][-1]
+
+                for ib2 in range(ib1+1,len(bondsT)):
+                    ia2 = bondsT[ib2]
+                    atype1 = self.bonesTop[ia1]['element']
+                    atype2 = self.bonesTop[ia2]['element']
+                    bpair2 = tuple(sorted([ia,ia2]))
+                    ibond2 = bondList.index(bpair2)
+                    brank2 = self.bonesBnd[ibond2][3]
+                    bchar2 = Chemistry.brank2char[brank2][-1]
+                    # aname1 = self.bonesTop[ia1]['name']
+                    # aname2 = self.bonesTop[ia2]['name']
+                    # angName = aname1 + bchar1 + aname + bchar2 + aname2
+                    angtype= atype1 + bchar1 + atype + bchar2 + atype2
+                    self.bonesAng.append([(ia1, ia, ia2), angFunc, angMean, angtype])
+                    atom["angles"].append((ia1, ia, ia2, angMean))  # , angName))
+
+        #if verbose:
+        print(f"\n{class_method}: Backbone angles ({len(self.bonesAng)}) =",
+              *self.bonesAng, sep='\n')
+    # end of setBonesAng
+
+    def setSmilesTopology(self, smilesTopology: list, atomStyle: int = 0, verbose=False):
         #class_method = f"{self.__class__.__name__}.setSmilesTopology()"
         class_method = f"{self.setSmilesTopology.__qualname__}()"
 
@@ -1238,114 +1361,85 @@ class Molecule(AtomSet):
         # The method creates a full list of atoms, including hydrogens, in a similar format
         # but skipping details of 'branch', 'rings' and 'runits'.
 
-        # AB: the commented block below has been promoted to a method (setBonesFromSmiles)
-        #
-        # if smilesTopology is None:
-        #     print(f"\n{class_method}: Input SMILES topology is None! - skipping ...\n")
-        #     return
-        # else:
-        #     self.smileTop = smilesTopology
-        #     if verbose:
-        #         print(f"\n{class_method}: Setting SMILES topology ({len(self.smileTop)}) = ",
-        #               *self.smileTop, sep='\n')
-        # if verbose:
-        #     print(f"\n{class_method}: Working out bonds, angles, etc ...")
-        #
-        # if self.totalBnd is not None and len(self.totalBnd) > 0:  self.totalBnd = []
-        # if self.totalAng is not None and len(self.totalAng) > 0:  self.totalAng = []
-        # if self.totalDih is not None and len(self.totalDih) > 0:  self.totalDih = []
-        #
-        # topol = self.smileTop
-        # bonesAtoms = [dict( indices=(ia, [atm[0] for atm in topol[:ia+1]].count(atop[0])),
-        #                     element=atop[0],
-        #                     retinue='',
-        #                     type=atop[0],
-        #                     name=atop[0],
-        #                     charge=atop[1]['charge'],
-        #                     geometry=atop[1]['geometry'],
-        #                     valency=atop[1]['valency'],
-        #                     hatoms=atop[1]['hatoms'],
-        #                     bonds=atop[1]['bonds'],
-        #                     angles=atop[1]['angles']
-        #                     )
-        #                     for ia, atop in enumerate(topol)]
-        #
-        # print(f"\n{class_method}: Initial list of bone atoms ({len(bonesAtoms)}) =",
-        #       *bonesAtoms, sep='\n')
-        #
-        # bondFunc = -1
-        # # bonds = [ [ bond[1], bondFunc, bond[0],
-        # #                (topol[bond[1][0]][0], topol[bond[1][1]][0]) ]
-        # #                for bond in self.totalBnd ]
-        # bonesBnd = []
-        # for ia, atop in enumerate(topol):
-        #     #print(f"\n{class_method}: For atom {ia} found bond list = {atop[1]['bonds']}")
-        #     ib = 0
-        #     for tbond in atop[1]['bonds']:
-        #         ib += 1
-        #         #print(f"{class_method}: For atom {ia} bond # {ib} to  atom {tbond[0]}")
-        #         bonesBnd.append([ (ia, tbond[0]),  bondFunc, tbond[1], \
-        #                        (atop[0], topol[tbond[0]][0]) ])
-        #
-        # print(f"\n{class_method}: Initial list of bone bonds ({len(bonesBnd)}) =",
-        #       *bonesBnd, sep='\n')
-        #sys.exit(0)
-
         if smilesTopology is None:
             print(f"\n{class_method}: Input SMILES topology is None! - skipping ...\n")
             return
         else:
             self.setBonesFromSmiles(smilesTopology, verbose)
+            self.setBonesBnd(verbose)
+            self.setBonesAng(verbose)
+            print(f"\n{class_method}: Backbone atoms ({len(self.bonesTop)}) =",
+                  *self.bonesTop, sep='\n')
+
+        if verbose:
+            print(f"\n{class_method}: Working out bonds, angles, etc ...")
+
+        if self.totalBnd is not None and len(self.totalBnd) > 0:  self.totalBnd = []
+        if self.totalAng is not None and len(self.totalAng) > 0:  self.totalAng = []
+        if self.totalDih is not None and len(self.totalDih) > 0:  self.totalDih = []
 
         #topol = self.smileTop
-        bonesAtoms = self.bonesTop
+        bonesAtm = self.bonesTop
         bonesBnd = self.bonesBnd
 
+        # AB: lists of dictionaries (for topology representation)
         molAtoms = []
         molBonds = []
         molAngls = []
         molDihds = []
 
-        bondsTot = []
+        # AB: ordinary lists (possibly mixed)
+        bondsTot  = []
         anglesTot = []
-        atmTypes = []
-        atmStyle = 1
+        atomElems = []
+
+        atomStyle = 0 # 2 #1
         bondFunc = -1
         ibShift  = 0
-        for ia in range(len(bonesAtoms)):
-            atom = bonesAtoms[ia]
+        for ia in range(len(bonesAtm)):
+            atom = bonesAtm[ia]
             hbonds = atom['hatoms']
-            atomType = atom['element']
-            atmIndex = 1
-            atypes = [ tp[0] for tp in atmTypes]
-            if atomType not in atypes:
-                atmTypes.append([atomType,1])
-                atmIndex = len(atmTypes)-1
+            atomElem = atom['element']
+            elemIndx = 1
+            molElems = [ elem[0] for elem in atomElems]
+
+            # AB: keep track of elements' indexing within the molecule
+            if atomElem not in molElems:
+                atomElems.append([atomElem, 1])
+                elemIndx = len(atomElems) - 1
             else:
-                atmIndex = atypes.index(atomType)
-                atmTypes[atmIndex][1] += 1
+                elemIndx = molElems.index(atomElem)
+                atomElems[elemIndx][1] += 1
+
             # AB: figure out bonding environment for atoms not bonded with hydrogens
-            # AB: and amend atom name to reflect it in atom type
+            bndAtm = ''
             bndEnv = ''
+            bondsB = []
             batoms = []
             banums = []
             baindx = -1
             if ia > 0:
                 for ib in range(ia):
                     iab = ia-ib-1
-                    abonds = [bond[0] for bond in bonesAtoms[iab]["bonds"]]
-                    if ia in abonds:
-                        abname = self.bonesTop[iab]['element'] # topol[iab][0]
+                    bondList = [bond[0] for bond in self.bonesTop[iab]["bonds"]]
+                    bondsB.extend(bondList)
+                    if ia in bondList:
+                        abname = self.bonesTop[iab]['element']
+                        if ia-iab > 1 or abname != 'C':
+                            if atomStyle == 2:
+                                bndAtm+= abname+str(self.bonesTop[iab]['indices'][1])
+                            elif atomStyle == 1:
+                                bndAtm+= abname+str(iab+1)
                         if abname in batoms:
                             banums[baindx] += 1
                         else:
                             batoms.append(abname)
                             banums.append(1)
                             baindx += 1
-            if ia < len(self.bonesTop): # len(topol)-1:
-                abonds = [ bond[0] for bond in atom["bonds"] ]
-                for iab in abonds:
-                    abname = self.bonesTop[iab]['element'] # topol[iab][0]
+            if ia < len(self.bonesTop):
+                bondList = [ bond[0] for bond in atom["bonds"] ]
+                for iab in bondList:
+                    abname = self.bonesTop[iab]['element']
                     if abname in batoms:
                         banums[baindx] += 1
                     else:
@@ -1357,62 +1451,100 @@ class Molecule(AtomSet):
                 if banums[iab] > 1:
                     bndEnv += str(banums[iab])
 
-            atomName = atomType
-            if atmStyle != 1:
-                atomName += str(atmTypes[atmIndex][1]+1)
+            atomName = atomElem
+            if atomStyle == 0:
+                atomName += str(ia+1)
+            elif atomStyle == 1:
+                atomName += str(atomElems[elemIndx][1])
+            elif atomStyle == 2:
+                atomName += str(atomElems[elemIndx][1]) + bndAtm
             else:
                 atomName += str(ia+1)
-            atom['name'] = atomName
 
-            # AB: collect the total bonds list, including bonds with hydrogens
-            molAtoms.append( dict( indices=(ia+ibShift, ia, atmTypes[atmIndex][1]),
-                                   element=atomType, #topol[ia][0],
+            # AB: create an extended (total) list of atoms, including hydrogens
+            molAtoms.append( dict( indices=(ia+ibShift, ia, atomElems[elemIndx][1]),
+                                   element=atomElem, #topol[ia][0],
                                    retinue='',
-                                   type=atomType, #topol[ia][0],
+                                   type=atomElem, #topol[ia][0],
                                    name=atomName, #topol[ia][0],
+                                   isaroma=self.bonesTop[ia]['isaroma'],
                                    charge= self.bonesTop[ia]['charge'], # topol[ia][1]['charge'],
-                                   geometry= self.bonesTop[ia]['geometry'], # topol[ia][1]['geometry'],
                                    valency= self.bonesTop[ia]['valency'], # topol[ia][1]['valency'],
+                                   geometry= self.bonesTop[ia]['geometry'], # topol[ia][1]['geometry'],
                                    hatoms= self.bonesTop[ia]['hatoms'], # topol[ia][1]['hatoms'],
                                    bonds=[],
                                    angles=[]
                                    ))
+            
+            # AB: collect the total bonds list, including bonds with hydrogens
             ib = ia + ibShift
             if hbonds > 0:
                 for idh in range(hbonds):
                     atomNameH = 'H'
-                    if atmStyle != 1:
-                        atomNameH += str(atmTypes[atmIndex][1]+1)
+                    if atomStyle == 0:
+                        atomNameH += str(ia + 1)
+                    elif atomStyle == 1:
+                        atomNameH += str(atomElems[elemIndx][1])  # +1)
+                    elif atomStyle == 2:
+                        atomNameH += atomElems[elemIndx][0]+str(atomElems[elemIndx][1]) #+1)
                     else:
-                        atomNameH += str(ia+1)
+                        atomNameH += str(ia + 1)
                     atomNameH += str(idh+1)
-                    bondsTot.append([(ib, ib+idh+1), bondFunc, 1.0, (atomType, 'H')])
-                    molAtoms.append( dict( indices=(ib+idh+1,-(ia+idh+1),-(atmTypes[atmIndex][1]+idh+1)),
+                    #bondsTot.append([(ib, ib+idh+1), bondFunc, 1.0, (atomElem, 'H')])
+                    bondType = atomElem + Chemistry.brank2char[1.0][0] + 'H'
+                    bondDist = Chemistry.ebonds[bondType]['dist']
+                    bondType = bondType.replace(Chemistry.brank2char[1.0][0],
+                                                Chemistry.brank2char[1.0][1])
+                    bondsTot.append([(ib, ib+idh+1), bondFunc, bondDist, 1.0,bondType])
+                                      # bondType.replace(Chemistry.brank2char[1.0][0],
+                                      #                  Chemistry.brank2char[1.0][1])])
+                    molBonds.append(dict( indices=(ib, ib+idh+1),
+                                          function=bondFunc,
+                                          mean=bondDist,
+                                          rank=1.0,
+                                          view=bondType ))
+
+                    molAtoms.append( dict( indices=(ib+idh+1,-(ia+idh+1),-(atomElems[elemIndx][1]+idh+1)),
                                            element='H',
-                                           retinue='-' + self.bonesTop[ia]['element'], # topol[ia][0],
-                                           type='H' + self.bonesTop[ia]['element'], # topol[ia][0],
+                                           retinue='-' + self.bonesTop[ia]['element'],
+                                           type='H' + self.bonesTop[ia]['element'],
                                            name=atomNameH,
                                            charge=0.0,
-                                           geometry= self.bonesTop[ia]['geometry'], # topol[ia][1]['geometry'],
+                                           isaroma=False,
                                            valency=1,
+                                           geometry=1,
                                            hatoms=0,
                                            bonds=[],
                                            angles=[]
                                            ))
-                    molAtoms[-idh-2]['bonds'].append((ib+idh+1, 1.0))
+                    molAtoms[-idh-2]['bonds'].append((ib+idh+1, 1.0, bondDist))
 
                 ibShift += hbonds
                 # AB: add hydrogen number to the atom name => atom type
                 bndEnv += ':H'
                 if hbonds > 1:
                     bndEnv += str(hbonds)
+            
             for bond in atom['bonds']:
-                ibhShift = 0
+                ibhShift = ibShift
                 for iab in range(ia + 1,bond[0]):
-                    ibhShift += bonesAtoms[iab]['hatoms']
-                bondsTot.append([(ib, bond[0] + ibShift + ibhShift), bondFunc, bond[1],
-                                      (atomType, bonesAtoms[bond[0]]['element'])])
-                molAtoms[-hbonds-1]['bonds'].append((bond[0] + ibShift + ibhShift, bond[1]))
+                    ibhShift += bonesAtm[iab]['hatoms']
+                #bondsTot.append([(ib, bond[0] + ibhShift), bondFunc, bond[1],
+                #                (atomElem, bonesAtm[bond[0]]['element'])])
+                bondRank = bond[1]
+                bondType = atomElem + Chemistry.brank2char[bondRank][0] + bonesAtm[bond[0]]['element']
+                bondDist = Chemistry.ebonds[bondType]['dist']
+                bondType = bondType.replace(Chemistry.brank2char[bondRank][0],
+                                            Chemistry.brank2char[bondRank][1])
+                bondsTot.append([(ib, bond[0] + ibhShift), bondFunc, bondDist, bondRank, bondType ])
+                                 # bondType.replace(Chemistry.brank2char[bondRank][0],
+                                 #                  Chemistry.brank2char[bondRank][1])])
+                molBonds.append(dict( indices=(ib, bond[0] + ibhShift),
+                                      function=bondFunc,
+                                      mean=bondDist,
+                                      rank=bondRank,
+                                      view=bondType ))
+                molAtoms[-hbonds-1]['bonds'].append((bond[0] + ibhShift, bond[1], bondDist))
 
             atom['retinue'] = bndEnv
             molAtoms[-hbonds-1]['retinue'] = bndEnv
@@ -1424,88 +1556,71 @@ class Molecule(AtomSet):
                 atom['type'] += bndEnv.replace('^', '')
                 molAtoms[-hbonds-1]['type'] += bndEnv.replace('^', '')
 
-        #print(f"\n{class_method}: List of bone atoms ({len(bonesAtoms)}) =",
-        #      *bonesAtoms, sep='\n')
+        #print(f"\n{class_method}: List of bone atoms ({len(bonesAtm)}) =",
+        #      *bonesAtm, sep='\n')
 
-        print(f"\n{class_method}: Total list of atoms ({len(molAtoms)}) =",
-              *molAtoms, sep='\n')
-
-        print(f"\n{class_method}: Total list of bonds({len(bondsTot)}) =",
-              *bondsTot, sep='\n')
+        if verbose:
+            print(f"\n{class_method}: Total list of atoms ({len(molAtoms)}) =",
+                  *molAtoms, sep='\n')
+            print(f"\n{class_method}: Total list of bonds({len(bondsTot)}) =",
+                  *bondsTot, sep='\n')
         #sys.exit(0)
 
         topol = self.smileTop
-        abonds = [bond[0] for bond in bondsTot]
+        bondList = [bond[0] for bond in bondsTot]
         angFunc = -1
         for ia in range(len(molAtoms)):
             atom  = molAtoms[ia]
             atype = atom['element']
             aname = atom['name']
-            angMean = 109.5  # default (tetrahedral geometry)
+            if atomStyle == 2:
+                aname = re.match("([A-Z]+)\d", aname).group()
+
+            mbonds  = 1
+            angMean = 0.0  # 109.5  # default (tetrahedral geometry)
             if atype != 'H':
-                mi = molAtoms[ia]['indices'][1]
+                mi = atom['indices'][1]  # molAtoms[ia]['indices'][1]
                 me = topol[mi]
-                mbonds = atom['geometry']
-                #cbonds = topol[mi][1]['cbonds']
-                #hatoms = topol[mi][1]['hatoms']
-                # isAroma = topol[molAtoms[ia]['indices'][1]][1]["isaroma"]
-                if (mbonds == 4 or
-                        (len(me[1]["rings"]) > 0 and not me[1]["isaroma"]) ):
-                    # tetrahedral bonds arrangement
-                    angMean = 109.5
-                    atom['geometry'] = 4
-                elif mbonds == 3:  # in-plane triplet (equilateral triangle)
-                    angMean = 120.0
-                    atom['geometry'] = 3
-                elif mbonds == 2:  # linear bonding
-                    if me[0] in {'O', 'S'}:  # -O- & -S- bonds are 'tetrahedral'
-                        angMean = 109.5
-                        atom['geometry'] = 4
-                    else:
-                        angMean = 180.0
-                        atom['geometry'] = 2
-                elif mbonds == 1:  # final atom without hydrogens
-                    angMean = 0.0
-                    atom['geometry'] = 1
-                else:
-                    angMean = 0.0
-                    atom['geometry'] = 0
+                mbonds, angMean = self._AtomGeometry(atom['indices'][1])
 
-            bondsF = [ bond[0] for bond in atom["bonds"] ]
-            bondsB = []
+            bondsT = []
             for ib in range(ia):
-                bondsB.extend([ ib for bond in molAtoms[ib]["bonds"] if ia == bond[0]])
-                #bonds = [ bond[0] for bond in molAtoms[ib]["bonds"]]
-                #if ia in bonds:
-                #    bondsB.append(ib)
-            bondsB.extend(bondsF)
-            for ib1 in range(len(bondsB)-1):
-                ia1 = bondsB[ib1]
-                # bpair1  = (ia,ia1)
-                # if ia > ia1: bpair1 = (ia1,ia)
-                bpair1 = tuple(sorted([ia, ia1]))
-                ibond1 = abonds.index(bpair1)
-                brank1 = bondsTot[ibond1][-2]
-                bdash1 = Chemistry.brank2dash[brank1]
+                bondsT.extend([ ib for bond in molAtoms[ib]["bonds"] if ia == bond[0]])
+            bondsT.extend([ bond[0] for bond in atom["bonds"] ])
 
-                for ib2 in range(ib1+1,len(bondsB)):
-                    ia2 = bondsB[ib2]
-                    #if ia2 > ia1:
+            for ib1 in range(len(bondsT)-1):
+                ia1 = bondsT[ib1]
+                bpair1 = tuple(sorted([ia, ia1]))
+                ibond1 = bondList.index(bpair1)
+                brank1 = bondsTot[ibond1][3]
+                bchar1 = Chemistry.brank2char[brank1][-1]
+                aname1 = molAtoms[ia1]['name']
+                if atomStyle == 2:
+                    aname1 = re.match("([A-Z]+)\d", aname1).group()
+                if ia > ia1:
+                    molBonds[ibond1]['view'] = aname1 + bchar1 + aname
+                else:
+                    molBonds[ibond1]['view'] = aname + bchar1 + aname1
+                isLast = ( ib1 == len(bondsT)-2 )
+
+                for ib2 in range(ib1+1,len(bondsT)):
+                    ia2 = bondsT[ib2]
                     atype1 = molAtoms[ia1]['element']
                     atype2 = molAtoms[ia2]['element']
-                    anglesTot.append([(ia1, ia, ia2), angFunc, (atype1, atype, atype2)])
-
-                    #bpair2  = (ia,ia2)
-                    #if ia > ia2: bpair2 = (ia2,ia)
+                    #anglesTot.append([(ia1, ia, ia2), angFunc, (atype1, atype, atype2)])
                     bpair2 = tuple(sorted([ia,ia2]))
-                    ibond2 = abonds.index(bpair2)
-                    brank2 = bondsTot[ibond2][-2]
-                    bdash2 = Chemistry.brank2dash[brank2]
-
-                    aname1 = molAtoms[ia1]['name']
+                    ibond2 = bondList.index(bpair2)
+                    brank2 = bondsTot[ibond2][3]
+                    bchar2 = Chemistry.brank2char[brank2][-1]
                     aname2 = molAtoms[ia2]['name']
-                    angName = aname1 + bdash1 + aname + bdash2 + aname2
-                    #angName = aname1 + '-' + aname + '-' + aname2
+                    if atomStyle == 2:
+                        aname2 = re.match("([A-Z]+)\d", aname2).group()
+                    if isLast:
+                        molBonds[ibond2]['view'] = aname + bchar2 + aname2
+
+                    angName = aname1 + bchar1 + aname + bchar2 + aname2
+                    angtype = atype1 + bchar1 + atype + bchar2 + atype2
+                    anglesTot.append([(ia1, ia, ia2), angFunc, angMean, angtype])
 
                     molAngls.append( dict( indices=(ia1, ia, ia2),
                                            function=angFunc,
@@ -1519,67 +1634,51 @@ class Molecule(AtomSet):
                         ab1 = abs(molAtoms[ia1]['indices'][1])
                         ab2 = abs(molAtoms[ia2]['indices'][1])
                         me[1]["angles"].append((ab1, ab0, ab2, angMean)) #, angName))
-                        #me[1]["angles"].append((ab1-1, ab0-1, ab2-1, angMean)) #, angName))
-
-        print(f"\n{class_method}: Total list of angles({len(anglesTot)}) =",
-                *anglesTot, sep='\n')
-        #sys.exit(0)
-
-        ebonds = [(pl["view"], pl["rank"], pl["dist"]) for pl in Chemistry.ebonds.values()]
-        # print(f"\n{class_method}: ebonds = \n{ebonds} ")
-
-        bnd_func = -1
-        for ib in range(len(bondsTot)):
-            bond = bondsTot[ib]
-            bdist = 0.0
-            brank = bond[-2]
-            abnd1 = bond[-1][0]
-            abnd2 = bond[-1][1]
-            bdash = Chemistry.brank2dash[brank]
-            abond = abnd1 + bdash + abnd2
-            aname1 = molAtoms[bond[0][0]]['name']
-            aname2 = molAtoms[bond[0][1]]['name']
-            bname = aname1 + bdash + aname2
-            isFound = False
-            for eb in ebonds:
-                if abond == eb[0] and brank == eb[1]:
-                    bdist = eb[2]
-                    isFound = True
-                    break
-            if isFound:
-                #molBonds.append(dict(indices=(bond[0][0] + 1, bond[0][1] + 1),
-                molBonds.append(dict( indices=(bond[0][0], bond[0][1]),
-                                      function=bnd_func,
-                                      mean=bdist,
-                                      rank=brank,
-                                      view=bname))
-                                      #view=abond))
-            else:
-                print(f"{class_method}: WARNING! Bond '{abond}' "
-                      f"of rank {brank} not found in ebonds table! - skipping ...")
-
-        self.topology = molAtoms
-        self.totalBnd = molBonds
-        self.totalAng = molAngls
 
         if verbose:
-            #set_printoptions(threshold=sys.maxsize)
-            print(f"\n{class_method}: Final list of bonds* ({len(molBonds)}) =",
-                  *self.totalBnd, sep='\n') # *molBonds, sep='\n')
-            print(f"\n{class_method}: Final list of angles* ({len(molAngls)}) =",
-                  *self.totalAng, sep='\n') # *molAngls, sep='\n')
-            print(f"\n{class_method}: Final molecule topology ({len(self.topology)}) =",
-                  *self.topology, sep='\n') # *molAtoms, sep='\n')
-            # print(f"\n{class_method}: Final SMILES topology ({len(self.smileTop)}) =",
-            #         *self.smileTop, sep='\n')
-            #sys.exit(0)
+            print(f"\n{class_method}: Total list of angles({len(anglesTot)}) =",
+                    *anglesTot, sep='\n')
 
+        self.totalBnd = bondsTot
+        self.totalAng = anglesTot
+        self.topology = molAtoms
+        self.topBonds = molBonds
+        self.topAngls = molAngls
+
+        #if verbose:
+        print(f"\n{class_method}: Final list of bonds ({len(self.topBonds)}) =",
+              *self.getTopBonds(), sep='\n') # *molBonds, sep='\n')
+              #*self.topBonds, sep = '\n')  # *molBonds, sep='\n')
+        print(f"\n{class_method}: Final list of angles ({len(self.topAngls)}) =",
+              *self.topAngls, sep='\n') # *molAngls, sep='\n')
+        print(f"\n{class_method}: Final molecule topology ({len(self.topology)}) =",
+              *self.topology, sep='\n') # *molAtoms, sep='\n')
+        # print(f"\n{class_method}: Final SMILES topology ({len(self.smileTop)}) =",
+        #         *self.smileTop, sep='\n')
+        #sys.exit(0)
+
+        if atomStyle > 0:
+            self.resetAtomNamesFromTop()
         #return self.topology
     # end of setSmilesTopology()
 
     def getTopology(self):
         #if self.topology is not None:
         return self.topology
+
+    def resetAtomNamesFromTop(self):
+        #class_method = f"{self.__class__.__name__}.resetAtomNamesFromTop()"
+        class_method = f"{self.resetAtomNamesFromTop.__qualname__}()"
+        if self.topology is None:
+            print(f"\n{class_method}: Molecule topology has not been set yet! - skipping ...\n")
+            return
+        if len(self.items) != len(self.topology):
+            print(f"\n{class_method}: Number of atoms in molecule is different from topology! - skipping ...\n")
+            return
+
+        for ia in range(len(self.items)):
+            self.items[ia].name = self.topology[ia]['name']
+    # end of resetAtomNamesFromTop
 
     # AB: reference from GROMACS .itp
     # [ moleculetype ]
@@ -1647,20 +1746,12 @@ class Molecule(AtomSet):
                 itpline = '{:>6}{:>11}{:>7}{:>9}{:>7}{:>7}{:>13}{:>11}'.format(ia, atomType,
                           self.getIndex()+1, self.getName(), atomName, ic, atomCharge, atomMass)
                 tplFile.write('\n' + itpline + '  ; qtot = ' + str(qtot))
-                # AB: free formatting
-                # tplFile.write('\n' + str(ia)
-                #               + '   ' + str(atomType)
-                #               + '   ' + str(self.getIndex()+1)
-                #               + '   ' + str(self.getName())
-                #               + '   ' + str(atomName)
-                #               + '   ' + str(ic)
-                #               + '   ' + str(atomCharge)
-                #               + '   ' + str(atomMass) #)
-                #               + '  ; qtot = ' + str(qtot))
-                if qtot == 0.0: ic += 1
+                ic += 1  # comment out if charge groups are needed
+                #if qtot == 0.0: ic += 1  # uncomment if charge groups are needed
+
             tplFile.write("\n\n[ bonds ]")
             tplFile.write("\n; ai	aj	funct	b0	Kb")
-            for bond in self.getBonds():
+            for bond in self.getTopBonds(): # self.getBonds():
                 bndFunction = bond['function']
                 if bndFunction < 1: bndFunction = 1
                 # AB: Gromacs .itp formatting
@@ -1672,7 +1763,7 @@ class Molecule(AtomSet):
             tplFile.write("\n; ai	aj	funct	c6	c12")
             tplFile.write("\n\n[ angles ]")
             tplFile.write("\n; ai	aj	ak	funct	th0	cth	S0	Kub")
-            for angle in self.getAngles():
+            for angle in self.getTopAngles(): # self.getAngles():
                 angFunction = angle['function']
                 if angFunction < 1: angFunction = 5
                 # AB: Gromacs .itp formatting
@@ -1688,16 +1779,10 @@ class Molecule(AtomSet):
         class_method = f"{self.writeTop2YAML.__qualname__}()"
         if self.getTopology() is not None:
             # AB: making sure the PyYaml module is found and loading correctly!
-            #yaml = None
             pyyaml = 'yaml'
             if pyyaml in sys.modules:
                 print(f"{class_method}: {pyyaml!r} found in sys.modules sys.modules - proceeding ...")
-                #print(f"{class_method}: {pyyaml!r} found in sys.modules \n{array(sys.modules)}\n - proceeding ...")
             elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-                # here we do the actual 'import module'
-                # module = importlib.util.module_from_spec(spec)
-                # sys.modules[pyyaml] = module
-                # spec.loader.exec_module(module)
                 mod_yaml = importlib.util.module_from_spec(spec)
                 sys.modules[pyyaml] = mod_yaml
                 spec.loader.exec_module(mod_yaml)
@@ -1705,8 +1790,6 @@ class Molecule(AtomSet):
                     f"\n{class_method}: {pyyaml!r} has been successfully imported - proceeding ...\n")
             else:
                 print(f"\n{class_method}: {pyyaml!r} module was not found! - skipping ...\n")
-                #print(f"{class_method}: Please use command line options instead!..")
-                #sys.exit(0)
                 return
 
             yaml = sys.modules[pyyaml]
@@ -1718,22 +1801,36 @@ class Molecule(AtomSet):
                 print(f"\n{class_method}: File '{yamlName}' exists - overwriting!..")
 
             with open(yamlName, 'w') as yamlFile:
-                yaml_bonds = yaml.dump(self.totalBnd) #, yamlFile) #, default_flow_style=False)
-                yaml_angles = yaml.dump(self.totalAng) #, yamlFile) #, default_flow_style=False)
+                #topol = [ dict(atom=atop['name'], props=atop) for atop in self.topology ]
+                topol = [ dict(atom=re.match("([A-Z]+)\d",atop['name']).group(),
+                               props=atop) for atop in self.topology ]
+                yaml_topol = yaml.dump(topol) #, yamlFile) #, default_flow_style=False)
+                yaml_bonds = yaml.dump(self.topBonds) #, yamlFile) #, default_flow_style=False)
+                yaml_angles = yaml.dump(self.topAngls) #, yamlFile) #, default_flow_style=False)
+                yamlFile.write("---\ntopology :\n" + yaml_topol)
                 yamlFile.write("---\nbonds :\n" + yaml_bonds)
                 yamlFile.write("---\nangles :\n" + yaml_angles)
+                #yaml.dump(self.topology, yamlFile, default_flow_style=False)
+                #yaml.dump(self.topBonds, yamlFile, default_flow_style=False)
+                #yaml.dump(self.topAngls, yamlFile, default_flow_style=False)
+                #yaml_topol = yaml.dump(self.topology) #, yamlFile) #, default_flow_style=False)
                 #yamlTop = dict( bonds=self.molbonds, angles=self.molangles)
                 #yaml.dump(yamlTop, yamlFile)
                 #yaml.dump(yamlTop['bonds'], yamlFile)
                 #yaml.dump(yamlTop['angles'], yamlFile)
                 #print(f"\n YAML bonds = {yaml_bonds}")
                 #print(f"\n YAML angles = {yaml_angles}")
+    # end of writeTop2YAML()
 
     def copy(self, mindx: int = -1):
-        if mindx > -1:
-            return Molecule(mindx, self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
-        else:
-            return Molecule(self.indx, self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
+        molIndex = mindx
+        if molIndex < 0:
+            molIndex = self.indx
+        return Molecule(molIndex, self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
+        # if mindx > -1:
+        #     return Molecule(mindx, self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
+        # else:
+        #     return Molecule(self.indx, self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
 
     def setBoneIntAsBegAt(self, bi: int = 0):
         if -1 < bi < len(self.items):

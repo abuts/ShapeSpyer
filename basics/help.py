@@ -199,6 +199,8 @@ class help:
    PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
    opt_fxz    = "    n/a     | --fxz             : "
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
+   opt_alignz = "    n/a     | --alignz             : "
+   ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
@@ -240,6 +242,7 @@ class help:
        print(self.opt_rev + self.REVERSE)
        print(self.opt_pin + self.PINNED)
        print(self.opt_fxz + self.FLATTEN)
+       print(self.opt_alignz + self.ALIGNZ)
        print("============\n")
 
    def disclaimer(self):

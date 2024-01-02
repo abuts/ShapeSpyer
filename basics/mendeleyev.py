@@ -135,11 +135,11 @@ class Chemistry(object):
                     CsC   = dict( view = 'C-C',   atoms = ('C', 'C'),   rank = 1.0, dist = 1.54 ),  # C-bonds
                     CaC   = dict( view = 'C:C',   atoms = ('C', 'C'),   rank = 1.5, dist = 1.39 ),
                     CdC   = dict( view = 'C=C',   atoms = ('C', 'C'),   rank = 2.0, dist = 1.34 ),
-                    CtC   = dict( view = 'C#C',   atoms = ('C', 'C'),   rank = 3.0, dist = 1.21 ),
+                    CtC   = dict( view = 'C#C',   atoms = ('C', 'C'),   rank = 3.0, dist = 1.20 ),
                     CsH   = dict( view = 'C-H',   atoms = ('C', 'H'),   rank = 1.0, dist = 1.09 ),
                     CsP   = dict( view = 'C-P',   atoms = ('C', 'P'),   rank = 1.0, dist = 1.87 ),
                     CsS   = dict( view = 'C-S',   atoms = ('C', 'S'),   rank = 1.0, dist = 1.81 ),
-                    CsF   = dict( view = 'C-F',   atoms = ('C', 'F'),   rank = 1.0, dist = 1.33 ),
+                    CsF   = dict( view = 'C-F',   atoms = ('C', 'F'),   rank = 1.0, dist = 1.34 ),
                     CsI   = dict( view = 'C-I',   atoms = ('C', 'I'),   rank = 1.0, dist = 2.13 ),
                     CsCL  = dict( view = 'C-Cl',  atoms = ('C', 'Cl'),  rank = 1.0, dist = 1.77 ),
                     CsBR  = dict( view = 'C-Br',  atoms = ('C', 'Br'),  rank = 1.0, dist = 1.94 ),
@@ -222,7 +222,4 @@ class Chemistry(object):
                    )
 
     btypes = dict(single=1.0, aromatic=1.5, double=2.0, triple=3.0, quadruple=4.0, nobond=0.0, sccw=1.0, scw=1.0)
-    branks = ( (1.0, '-'), (1.5, ':'), (2.0, '='), (3.0, '#'), (4.0, '$') )
-    brank2dash = { 1.0 : '-', 1.5 : ':', 2.0 : '=', 3.0 : '#', 4.0 : '$' }
-
-
+    brank2char = { 1.0: ('s', '-'), 1.5: ('a', ':'), 2.0: ('d', '='), 3.0: ('t', '#'), 4.0: ('q', '$')}

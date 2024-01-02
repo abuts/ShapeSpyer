@@ -93,15 +93,14 @@ if nargs < 1:
 
 def main(argv):
 
-    global Pi    #; Pi = npy.pi
-    global TwoPi #; TwoPi = 2.0 * Pi
-    global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
-    global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
+    #global Pi    #; Pi = npy.pi
+    #global TwoPi #; TwoPi = 2.0 * Pi
+    #global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
+    #global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
+    #print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+    #      f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     sname = os.path.basename(argv[0])
-
-    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-          f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     # DEFAULTS & CONVENTIONS
     dinp = '.'
@@ -131,21 +130,24 @@ def main(argv):
 
     # AB: COMMAND-LINE / YAML INPUT / HELP - START
 
+    #print(f"\n{sname}::main(): Initialising input parser ...")
     inpPars = InputParser()  # AB: initialising with defaults
+
+    print(f"\n{sname}::main(): Parsing input parameters (options and flags) ...")
     inpPars.parseCLI(argv)   # AB: reading-in and parsing command-line input
 
     # AB: COMMAND-LINE / YAML INPUT / HELP - END
 
-### AB: resetting globals just in case
+### AB: resetting globals based on input
 
-    BUFF = inpPars.getSolvBuff()
-    DMIN = inpPars.getMinDist()
+    global DMIN; DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
+    global BUFF; BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
 
     if inpPars.getShapeRadius() < DMIN:
-        print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
+        #print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
         inpPars.setShapeRadius(DMIN)
 
-    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
+    print(f"\n{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
           f" TINY = {TINY}, HUGE = {HUGE}\n")
 
 ###
@@ -432,7 +434,8 @@ def main(argv):
                 smiles = []  # SMILES style input for molecules to be generated from scratch (no input config file then!)
 
                 fsml = smlFile(dfinp)
-                fsml.readInSmiles(rems_inp, smiles, snames, gbox, inpPars.getMolNames(), inpPars.getMolIDs())
+                fsml.readInSmiles(rems_inp, smiles, snames, gbox,
+                                  inpPars.getMolNames(), inpPars.getMolIDs()) #, verbose=True)
 
                 #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
                 dbkinks = ['C','O','P']
@@ -446,13 +449,15 @@ def main(argv):
                 for i in range(len(smiles)):
                     smile = ''
                     if isinstance(smiles[i], list):
+                        # AB: in case of more than one SMILES string
                         for j in range(len(smiles[i])):
+                            # AB: in case of more than one isomer(s) with the same chemical formula
                             smile = smiles[i][j][0]
                             smlnm = smiles[i][j][1]
                             chemf = smiles[i][j][2]
 
-                            if j == 0:
-                                mols_out.append(MolSet(0, 0, sname=smlnm, stype='output'))
+                            if j == 0:  # create only one MoleculeSet per chemical formula
+                                mols_out.append(MolSet(i, 0, sname=smlnm, stype='output'))
                                 print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
                             print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
@@ -460,11 +465,14 @@ def main(argv):
                                                                                                 aname = smlnm[:5],
                                                                                                 sdkinks = dbkinks,
                                                                                                 putHatoms = True,
+                                                                                                withTopology = False,
+                                                                                                alignZ = inpPars.getFlagAlignZ(),
                                                                                                 verbose = False))
                             print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                                   f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
-                            sys.exit(0)
+                            #sys.exit(0)
                     else:
+                        # AB: in case of only one SMILES string (seems to be deprecated)
                         smile = smiles[i][0]
                         smlnm = smiles[i][1]
                         chemf = smiles[i][2]
@@ -481,7 +489,8 @@ def main(argv):
                         print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                               f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
 
-                if inpPars.getOutFile()[-4:] == sgro:
+                #if inpPars.getOutFile()[-4:] == sgro:
+                if inpPars.getOutExt() == sgro:
                     for mset in mols_out:
                         for mol in mset:
                             for atom in mol.items:
@@ -491,6 +500,11 @@ def main(argv):
                     cbox = Vec3(10.0, 10.0, 10.0)
                     fgrow = iogro.groFile(dfout, 'w')
                     fgrow.writeOutMols(rem, cbox, mols_out)
+                    #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{inpPars.getOutFile()}' ...")
+                else:
+                    print(f"\n{sname}::main(): Output file extension "
+                          f"{inpPars.getOutFile()[-4:]} =?= {inpPars.getOutExt()} =?= {sgro} "
+                          f"- nothing is stored!!!")
 
                 #AB: for now we only read-in SMILES and write-out coords accordingly
                 sys.exit(0)
@@ -501,11 +515,13 @@ def main(argv):
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
 #####
-                print("*** MARIAM's add-on - START ***")
-
-                mols_in[0][0].assignBonds()
-
-                print("*** MARIAM's add-on - END ***")
+                # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - START ***")
+                #
+                # #mols_in[0][0].assignBonds()
+                # mols_in[0][0].guessBondsFromDistances()
+                # mols_in[0][0].guessBondsFromAtomNames()
+                #
+                # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - END ***\n")
 #####
                 if len(inpPars.getMolMint()) < len(mols_in):
                     inpPars.delMolMint()
@@ -776,7 +792,7 @@ def main(argv):
 
                 elif ishape == 5:  # spherical vesicle
 
-                    Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               nmols=inpPars.getMolMring(),
                                                               frcl=inpPars.getMolFracs(), # mpick=mpick,
@@ -793,7 +809,9 @@ def main(argv):
 
                 elif ishape == 3:  # ball = spherical micelle
 
-                    Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    #frcl = inpPars.getMolFracs()
+                    #if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
+                    Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               nmols=inpPars.getMolMring(),
                                                               frcl=inpPars.getMolFracs(), # mpick=mpick,
@@ -812,7 +830,7 @@ def main(argv):
 
                     frcl = inpPars.getMolFracs()
                     if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
-                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         mols_inp=mols_in, mols_out=mols_out).make(
                                                              alpha=inpPars.getAlpha(),
                                                              theta=inpPars.getTheta(),
@@ -840,7 +858,7 @@ def main(argv):
 
                     frcl = inpPars.getMolFracs()
                     if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
-                    Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),

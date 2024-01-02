@@ -23,7 +23,7 @@
    modules
 
 ..
-   automodule:: smio   :members: __all__
+   automodule:: ioports   :members: __all__
 
 ..
    autoclass:: groFile   :members:

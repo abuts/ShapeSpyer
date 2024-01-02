@@ -4,6 +4,7 @@
 .. toctree::
    :maxdepth: 4
 
+   basics
    designs
-   smio
+   ioports
    stage

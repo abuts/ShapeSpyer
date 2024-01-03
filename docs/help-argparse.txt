@@ -52,7 +52,7 @@ optional arguments:
   -r RNAMES, --rnames RNAMES
                         list of residue (molecule) names to pick up from input
                         {ANY*}; example: 'SDS,CTAB'
-  -n NMOLS, --nmols NMOLS
+  -l LRING, --lring LRING
                         number of molecules in the largest ring within the
                         output structure (>9) {10*}
   -c CAVR, --cavr CAVR  radius of internal cavity in the centre of the
@@ -70,6 +70,8 @@ optional arguments:
                         placed closest to the centre {1*}; example: '5,16'
   --mext MEXT           'external' atom indices (for each picked-up molecule),
                         placed farther from the centre {2*}; example: '42,44'
+  --frc FRC             average fractions of the compounds in the structure;
+                        example: [0.4,0.6]
   --nl NL               3D lattice number, i.e. same number of nodes in each
                         dimension on a cubic 3D lattice {1*}
   --nx NX               lattice number in X, i.e. number of nodes in X
@@ -84,3 +86,5 @@ optional arguments:
                         holes on its sides
   --fxz                 use 'XZ-flattened' initial molecule orientation to
                         minimise its 'spread' along Y axis
+  --alignz              align initial molecule configuration along Z axis
+                        (only valid with 'smiles' input)

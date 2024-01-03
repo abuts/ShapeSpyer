@@ -34,7 +34,7 @@ Using this file as input we can generate a mixed molecular assembly with a speci
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+  $ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -l 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
 
 where the option ``--frc=[50,50]`` sets the average fractions of the two compounds in the resulting 
 structure, i.e. 50/50 in this case.
@@ -66,7 +66,7 @@ Let's reduce its inner cavity by alowing for smaller distance between the termin
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+  $ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -l 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
   $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
   shape.py::main(): Molecule distribution = [83, 85]

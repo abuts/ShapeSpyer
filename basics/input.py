@@ -78,6 +78,8 @@ class InputParser:
         Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}
     _options['shape']['radius'] : float
         Radius of internal cavity in the centre of the output structure
+    _options['shape']['lring'] : int
+        Number of molecules in the largest ring within the output structure
     _options['shape']['turns'] : int
         Number of full turns in a 'rod' (i.e. stack of rings) or a band spiral
     _options['shape']['nstep'] : int
@@ -87,7 +89,7 @@ class InputParser:
         Number of molecules (species) to pick up from input
     _options['molecule']['names'] : list
         Name(s) of molecular species to pick up from input
-    _options['molecule']['indices'] : list
+    _options['molecule']['molids'] : list
         Index(ices)  of molecular species to pick up from input
     _options['molecule']['fracs'] : list
         Composition: fractions of molecular species in the output structure
@@ -95,8 +97,6 @@ class InputParser:
         'Interior' atom indices (one per input species), closer to the centre
     _options['molecule']['mext'] : list
         'Exterior' atom indices (one per input species), farther from the centre
-    _options['molecule']['mring'] : int
-        Number of molecules in the largest ring within the output structure
 
     _options['angle']['alpha'] : float
         Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
@@ -183,18 +183,18 @@ class InputParser:
                          # MOLECULE(s) to pick up from the input and use for creating the shape
                          'molecule': {'resnm'  : 'ANY',  # {'ANY', 'ALL'}
                                       'names'  : [],  # names of molecules / species to pick up
-                                      'indices': [],  # indices of molecules / species to pick up
+                                      'molids' : [],  # indices of molecules / species to pick up
                                       'fracs'  : [],  # fractions of molecular species in the shape
                                       'mint'   : [],  # indices of interior atoms (one per molecule)
                                       'mext'   : [],  # indices of exterior atoms (one per molecule)
-                                      'molid'  : -1,  # index of the first (or single) molecule to pick up
-                                      'mring'  : 1,   # max number of molecules in equatorial ring
+                                      'molid'  : -1,  # index of the first input molecule to pick up (deprecated?)
                                       'npick'  : 1    # how many molecules to pick up (deprecated?)
                                       #'smiles' : []  # AB: consider adding SMILES directly in YAML input
                                       },
                          # SHAPE specs
                          'shape': {'type'  : 'ring',    # default (see _shapes above)
                                    'radius': 0.5*DMIN,
+                                   'lring' : 10,  # number of molecules in the largest (equatorial) ring
                                    'turns' : 1,
                                    'nstep' : 0
                                    },
@@ -315,11 +315,17 @@ class InputParser:
     def getMolFracs(self) -> list:
         return self._options['molecule']['fracs']
 
-    def setMolFracs(self, value: (list, int), index=None, append=True) -> None:
-        if index is not None and append is True:
-            self._options['molecule']['fracs'][index].append(value)
-        elif index is not None and not append:
-            self._options['molecule']['fracs'][index] = value
+    def setMolFracs(self, value: (list, int), index: int = -1, append=True) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['fracs']):
+                if append:
+                    self._options['molecule']['fracs'][index].append(value)
+                else:
+                    self._options['molecule']['fracs'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolFracs(): "
+                      f"Trying to reset input molecule fraction # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['fracs'].append(value)
 
@@ -329,9 +335,14 @@ class InputParser:
     def getMolMint(self) -> list:
         return self._options['molecule']['mint']
 
-    def setMolMint(self, value: (list, int), index=None) -> None:
-        if index is not None:
-            self._options['molecule']['mint'][index] = value
+    def setMolMint(self, value: (list, int), index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['mint']):
+                self._options['molecule']['mint'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolMint(): "
+                      f"Trying to reset input molecule mint # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['mint'].append(value)
 
@@ -341,9 +352,14 @@ class InputParser:
     def getMolMext(self) -> list:
         return self._options['molecule']['mext']
 
-    def setMolMext(self, value: (list, int), index=None) -> None:
-        if index is not None:
-            self._options['molecule']['mint'][index] = value
+    def setMolMext(self, value: (list, int), index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['mext']):
+                self._options['molecule']['mext'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolMext(): "
+                      f"Trying to reset input molecule mext # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['mext'].append(value)
 
@@ -351,28 +367,27 @@ class InputParser:
         self._options['molecule']['mext'].clear()
 
     def getMolIDs(self) -> int:
-        return self._options['molecule']['indices']
+        return self._options['molecule']['molids']
 
-    def setMolIDs(self, value: int, index=None) -> None:
-        if index is not None:
-            self._options['molecule']['indices'][index] = value
+    def setMolIDs(self, value: int, index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['molids']):
+                self._options['molecule']['molids'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolIDs(): "
+                      f"Trying to reset input molecule ID # {index} - out of range!")
+                sys.exit(1)
         else:
-            self._options['molecule']['indices'].append(value)
+            self._options['molecule']['molids'].append(value)
 
     def delMolIDs(self) -> None:
-        self._options['molecule']['indices'].clear()
+        self._options['molecule']['molids'].clear()
 
     def getMolID(self) -> int:
         return self._options['molecule']['molid']
 
     def setMolID(self, value: int) -> None:
         self._options['molecule']['molid'] = value
-
-    def getMolMring(self) -> int:
-        return self._options['molecule']['mring']
-
-    def setMolMring(self, value: int) -> None:
-        self._options['molecule']['mring'] = value
 
     def getMolNpick(self) -> int:
         return self._options['molecule']['npick']
@@ -393,6 +408,12 @@ class InputParser:
 
     def setShapeRadius(self, value: float) -> None:
         self._options['shape']['radius'] = value
+
+    def getShapeLring(self) -> int:
+        return self._options['shape']['lring']
+
+    def setShapeLring(self, value: int) -> None:
+        self._options['shape']['lring'] = value
 
     def getShapeTurns(self) -> int:
         return self._options['shape']['turns']
@@ -565,7 +586,7 @@ class InputParser:
         #self._options['output']['ext'] = self._options['output']['file'][-4:]
 
         self._options['molecule']['npick'] = max(abs(int(self._options['molecule']['npick'])), 1)
-        self._options['molecule']['mring'] = int(self._options['molecule']['mring'])
+        self._options['shape']['lring'] = int(self._options['shape']['lring'])
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
@@ -610,9 +631,9 @@ class InputParser:
                 sys.exit(0)
     
             try:
-                opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:w:",
+                opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                              "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
+                              "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
                               "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
@@ -654,8 +675,8 @@ class InputParser:
                     self.setShapeType(arg.rstrip())
                 elif opt in ("-p", "--npick"):
                     self.setMolNpick(max(abs(int(arg)), 1))
-                elif opt in ("-n", "--nmols"):
-                    self.setMolMring(int(arg))
+                elif opt in ("-n", "--lring"):
+                    self.setShapeLring(int(arg))
                 elif opt in ("-m", "--molids"):
                     #idsl = arg.split(',')
                     idsl = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -710,7 +731,6 @@ class InputParser:
                     self.setMolFracs([])
                     for frcl in frclist:
                         self.setMolFracs(float(frcl), 0, append=True)
-    
                 elif opt in ("--mint"):
                     #nums = arg.split(',')
                     nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -818,9 +838,9 @@ class InputParser:
                                 help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
             parser.add_argument('-r', '--rnames', default='ANY', required=False,
                                 help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-            parser.add_argument("-n", "--nmols", type=int, default=1,
-                                help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument("-c", "--cavr", type=float, default=0.0,
+            parser.add_argument("-l", "--lring", type=int, default=10,
+                                help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
+            parser.add_argument("-c", "--cavr", type=float, default=1.0,
                                 help=hlp.CAVR) #"radius of internal cavity {1.0*}")
             parser.add_argument("-t", "--turns", type=int, default=1,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
@@ -837,12 +857,12 @@ class InputParser:
                                 help=hlp.SBUFF) #
             parser.add_argument("--dmin", type=float, default=0.5,
                                 help=hlp.DMIN) #
-            parser.add_argument("--frc", default=[], required=False, #type=list,
-                                help=hlp.FRC)
             parser.add_argument("--mint", default='', required=False, #type=list,
                                 help=hlp.MINT) #
             parser.add_argument("--mext", default='', required=False, #type=list,
                                 help=hlp.MEXT) #
+            parser.add_argument("--frc", default=[], required=False, #type=list,
+                                help=hlp.FRC)
             parser.add_argument("--nl", type=int, default=1,
                                 help=hlp.NL) #
             parser.add_argument("--nx", type=int, default=1,
@@ -899,8 +919,8 @@ class InputParser:
             if args.npick :
                 self.setMolNpick(max(abs(int(args.npick)), 1))
     
-            if args.nmols :
-                self.setMolMring(int(args.nmols))
+            if args.lring :
+                self.setShapeLring(int(args.lring))
 
             if args.molids :
                 self.delMolIDs()

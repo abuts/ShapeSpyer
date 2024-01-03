@@ -156,8 +156,8 @@ class help:
    SHAPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}"
    opt_npick  = "-p <NPICK>  | --npick=<NPICK>   : "
    NPICK      = "number of molecules to pick up from input {1*}"
-   opt_nmols  = "-n <NMOLS>  | --nmols=<NMOLS>   : "
-   NMOLS      = "number of molecules in the largest ring within the output structure (>9) {10*}"
+   opt_lring  = "-l <LRING>  | --lring=<LRING>   : "
+   LRING      = "number of molecules in the largest ring within the output structure (>9) {10*}"
    opt_molids = "-m <MOLIDS> | --molids=<MOLIDS> : "
    MOLIDS     = "list of molecule (residue) indices to pick up from input {1*}; example: '1,3'"
    opt_rnames = "-r <RNAMES> | --rnames=<RNAMES> : "
@@ -176,12 +176,12 @@ class help:
    SBUFF      = "solvation buffer size around the generated structure {2.0* nm}"
    opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
    DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{{DMIN} * nm}}"
-   opt_frc    = "    n/a     | --frc=<FRC>     : "
-   FRC        = "average fractions of the compounds in the structure; example: '[50,50]'"
    opt_mint   = "    n/a     | --mint=<MINT>     : "
    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
    opt_mext   = "    n/a     | --mext=<MEXT>     : "
    MEXT       = "'exterior' atom indices (one per input species), farther from the centre {2*}; example: '0,16'"
+   opt_frc    = "    n/a     | --frc=<FRC>       : "
+   FRC        = "average fractions of the compounds in the structure; example: [0.4,0.6]"
    opt_nlat   = "    n/a     | --nl=<NL>         : "
    NL         = "3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}"
    opt_nlatx  = "    n/a     | --nx=<NX>         : "
@@ -199,7 +199,7 @@ class help:
    PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
    opt_fxz    = "    n/a     | --fxz             : "
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
-   opt_alignz = "    n/a     | --alignz             : "
+   opt_alignz = "    n/a     | --alignz          : "
    ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
@@ -222,7 +222,7 @@ class help:
        print(self.opt_xout + self.FOEXT)
        print(self.opt_shape + self.SHAPE)
        print(self.opt_npick + self.NPICK)
-       print(self.opt_nmols + self.NMOLS)
+       print(self.opt_lring + self.LRING)
        print(self.opt_molids + self.MOLIDS)
        print(self.opt_rnames + self.RNAMES)
        print(self.opt_cavr + self.CAVR)
@@ -235,6 +235,7 @@ class help:
        print(self.opt_dmin + self.DMIN)
        print(self.opt_mint + self.MINT)
        print(self.opt_mext + self.MEXT)
+       print(self.opt_frc + self.FRC)
        print(self.opt_nlat + self.NL)
        print(self.opt_nlatx + self.NX)
        print(self.opt_nlaty + self.NY)

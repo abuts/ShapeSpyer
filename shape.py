@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+#!/usr/bin/env python3
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
@@ -189,13 +190,13 @@ def main(argv):
     if abs(ishape) == 3 or abs(ishape) == 5 or ishape == 2:
         inpPars.setFlagPin(ishape < 0)
         ishape = abs(ishape)
-        if inpPars.getMolMring() < 2:
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getMolMring()) / TwoPi)) # min radius of the interior surface
-            inpPars.setMolMring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
+        if inpPars.getShapeLring() < 2:
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi)) # min radius of the interior surface
+            inpPars.setShapeLring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
         else:
-            inpPars.setMolMring(max(abs(inpPars.getMolMring()), 1))
+            inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
     else:
-        inpPars.setMolMring(max(abs(inpPars.getMolMring()), 1))
+        inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
     iext = inpPars.getInpFile()[-4:]
     print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
@@ -346,14 +347,14 @@ def main(argv):
             elif ishape in {-1,-2}:
                 inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getMolNpick()))
             else:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getMolNpick()) + '_mr-' + str(inpPars.getMolMring()))
+                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getMolNpick()) + '_mr-' + str(inpPars.getShapeLring()))
         elif ishape in {-1,-2}:
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif abs(ishape) > 5:
             inpPars.setOutBase(inpPars.getOutBase() + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         else:
-            inpPars.setOutBase(inpPars.getOutBase()+ '_mr-' + str(inpPars.getMolMring()))
+            inpPars.setOutBase(inpPars.getOutBase()+ '_mr-' + str(inpPars.getShapeLring()))
 
         if inpPars.getShapeTurns() == -1: inpPars.setShapeTurns(1)
         if inpPars.getShapeTurns() > 1:
@@ -640,7 +641,7 @@ def main(argv):
                 # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
 
                 rem = rems_inp[0]
-                rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getMolMring() / TwoPi)  # min radius of the interior surface
+                rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)  # min radius of the interior surface
 
                 print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
                 print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
@@ -794,7 +795,7 @@ def main(argv):
 
                     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getMolMring(),
+                                                              nmols=inpPars.getShapeLring(),
                                                               frcl=inpPars.getMolFracs(), # mpick=mpick,
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
@@ -813,7 +814,7 @@ def main(argv):
                     #if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
                     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getMolMring(),
+                                                              nmols=inpPars.getShapeLring(),
                                                               frcl=inpPars.getMolFracs(), # mpick=mpick,
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
@@ -834,7 +835,7 @@ def main(argv):
                         mols_inp=mols_in, mols_out=mols_out).make(
                                                              alpha=inpPars.getAlpha(),
                                                              theta=inpPars.getTheta(),
-                                                             nmols=inpPars.getMolMring(),
+                                                             nmols=inpPars.getShapeLring(),
                                                              frcs=frcl,
                                                              is_flatxz=inpPars.getFlagFxz(),
                                                              is_invert=inpPars.getFlagRev(),
@@ -862,7 +863,7 @@ def main(argv):
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),
-                                                              nmols=inpPars.getMolMring(),
+                                                              nmols=inpPars.getShapeLring(),
                                                               frcs=frcl,
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),

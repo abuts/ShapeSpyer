@@ -135,7 +135,7 @@ structure and store the output file with the coordinates in subdirectory ``out``
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -n 16
+  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -l 16
 
 Here we use the following options:
 
@@ -153,7 +153,7 @@ configuration;
 **-r** stands for the *residue name(s)* to be found and matched in the input configuration file
 (**SDS** in this case);
 
-**-n** takes a whole number as an argument, specifying the number of molecules in the ring.
+**-l** takes a whole number as an argument, specifying the number of molecules in the ring.
 
 By default, the command given above will throw some information on the screen, related
 to the progress made by the script (plus error messages if any), which might clutter the terminal
@@ -180,7 +180,7 @@ Compare this configuration with the one generated for the second SDS sample inpu
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single2.gro -o config -x .gro --shape='ring' -r 'SDS' -n 16
+  $ shape.py --dio=inp,out -i SDS-single2.gro -o config -x .gro --shape='ring' -r 'SDS' -l 16
 
 a) In the XY plane (from above):
 
@@ -202,8 +202,8 @@ the molecules' thickness in Z dimension, even when the original molecular config
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r 'SDS' -n 16 --fxz
-  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r 'SDS' -n 16 --fxz
+  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r 'SDS' -l 16 --fxz
+  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r 'SDS' -l 16 --fxz
 
 a) Sample 1 along the Z axiz:
 
@@ -221,7 +221,7 @@ Compare the previous configurations with the outcome of the following command:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro --shape='ring' -r 'SDS' -n 16 --mint=41 --mext=0
+  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro --shape='ring' -r 'SDS' -l 16 --mint=41 --mext=0
 
 a) In the XY plane (from above):
 
@@ -259,7 +259,7 @@ the ``--dmin`` option to reduce the minimal distance between the interior 'bone'
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s ball -r SDS -n 16 --fxz --dmin=0.4 > shapeS-SDS-ball-16-dmin4A-fxz.log
+  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz --dmin=0.4 > shapeS-SDS-ball-16-dmin4A-fxz.log
 
 Note that here ``-n 16`` corresponds to the *max number of molecules on the equatorial ring* in the ball arrangement.
 Since the script does not take in the total number of molecules from the input, some trial and error might be necessary 
@@ -283,7 +283,7 @@ to form the caps is automatically adjusted to fit the arrangement.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s rod -r SDS -n 16 -t 10 --fxz --dmin=0.4 > shapeS-SDS-rod-16-dmin4A-fxz-t10.log
+  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz --dmin=0.4 > shapeS-SDS-rod-16-dmin4A-fxz-t10.log
 
 The resulting molecular structure ``configS-rod_SDS-16-fxz_ndte-10.gro`` is illustrated below.
 
@@ -521,7 +521,7 @@ To monitor the progress of execution, enter:
 
 .. code-block:: text
 
-  $ tail -n 11 nohup.out; echo
+  $ tail -l 11 nohup.out; echo
   Using 16 MPI threads
   Using 1 OpenMP thread per tMPI thread
 
@@ -641,7 +641,7 @@ utility called ``ana-solvent.py3``:
     Usage:
     ======
 
-    ana-solvent.py3 [-d <dio>] -i <inp> -o <out> -x <ext> -s <solvent> -n <nsatm> -r <rs> [-c <cluster> -a <atoms>]
+    ana-solvent.py3 [-d <dio>] -i <inp> -o <out> -x <ext> -s <solvent> -l <nsatm> -r <rs> [-c <cluster> -a <atoms>]
 
     --dio=<dio> : in/out directory (optional) {.}
     --box=<box> : input  file with box dimensions: Lx Ly Lz {config.box}
@@ -674,7 +674,7 @@ very little from the box center:
 
 .. code-block:: text
 
-  $ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -s TIP3 -n 3 -r 1.0
+  $ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -s TIP3 -l 3 -r 1.0
 
   Input file extension: '.gro'
 

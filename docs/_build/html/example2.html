@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Example 2: CTAB &#8212; shapespyer 0.1.4 (Beta) documentation</title>
+    <title>Example 2: CTAB &#8212; shapespyer 0.1.5 (Beta) documentation</title>
     <link rel="stylesheet" href="_static/nature.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="example1.html" title="Example 1: SDS"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li> 
       </ul>
     </div>  
 
@@ -156,7 +156,7 @@ the main ‘<em>building blocks</em>’ when creating other assemblies, such as 
 Therefore, it is important to master shaping up rings to perfection.</p>
 <p>The following command will take file <code class="docutils literal notranslate"><span class="pre">inp/CTA10-single.gro</span></code> as input , create a molecular ring
 structure and store the output file with the coordinates in subdirectory <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -n 10  &gt; out/shape_CTA10_ring_n10.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10  &gt; out/shape_CTA10_ring_n10.log
 </pre></div>
 </div>
 <p>Here we use the following options:</p>
@@ -186,7 +186,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 </ol>
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N10-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N10-z.png" style="width: 300px;" /></a>
 <p>To reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -n 10 --dmin=0.4  &gt; out/shape_CTA10_ring_n10-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10 --dmin=0.4  &gt; out/shape_CTA10_ring_n10-dmin04.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -194,7 +194,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 </ol>
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N10-dmin04.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N10-dmin04.png" style="width: 300px;" /></a>
 <p>Generate a 15-membered ring of C(10)TAB:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -n 15  &gt; out/shape_CTA10_ring_n15.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15  &gt; out/shape_CTA10_ring_n15.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -206,7 +206,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 </ol>
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N15-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N15-z.png" style="width: 300px;" /></a>
 <p>To flatten the ring and reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -n 15 --dmin=0.4 --fxz  &gt; out/shape_CTA10_ring_n15-fxz-dmin=04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4 --fxz  &gt; out/shape_CTA10_ring_n15-fxz-dmin=04.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -218,7 +218,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 </ol>
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz-z0.png"><img alt="CTAB ring configuration 2 viewed along Z axiz" src="_images/CTAB10-ring-N15-fxz-z0.png" style="width: 300px;" /></a>
 <p>Generate a 15-membered ring with ‘idealised’ (stretched out) CTAB molecules:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -n 15 --dmin=0.4  &gt; out/shape_CTA10_ringS_n15-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ringS_n15-dmin04.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -242,14 +242,14 @@ convention in the input files at hand and, if necessary, redefine the ‘bone’
 <p>To generate a spherical micelle, we simply replace the argument <code class="docutils literal notranslate"><span class="pre">ring</span></code> for <code class="docutils literal notranslate"><span class="pre">ball</span></code> and increase
 the number of molecules to 16. Note that this number corresponds to the <em>max number of molecules
 in the largest ring</em> fitting the required <em>ball arrangement</em>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -n 15 --dmin=0.4  &gt; out/shape_CTA10_ballS_n15-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ballS_n15-dmin04.log
 </pre></div>
 </div>
 <p>The number of molecules that were generated can be found in the last line of the log file -
 it is 52 in this case (at this stage the script cannot take in the total number of molecules from the input,
 so some trial and error might be necessary to obtain the micelle size close to the desired one).</p>
 <p>Generate a ‘ball’ with 16  molecules on its ‘<em>equator</em>’:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -n 16 --dmin=0.4  &gt; out/shape_CTA10_ballS_n16-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -l 16 --dmin=0.4  &gt; out/shape_CTA10_ballS_n16-dmin04.log
 </pre></div>
 </div>
 <p>Upon checking the output file ‘out/configS_rod_CTA-15_ndte-8.gro’ (look for the index of the last molecule), the resulting structure contains 62 molecules.</p>
@@ -261,7 +261,7 @@ so some trial and error might be necessary to obtain the micelle size close to t
 <p>This time we use keyword <code class="docutils literal notranslate"><span class="pre">rod</span></code> (instead of <code class="docutils literal notranslate"><span class="pre">ring</span></code> or <code class="docutils literal notranslate"><span class="pre">ball</span></code>) and add the number of <em>turns</em>
 along its length by using an extra option ‘<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10</span></code>’. Note that the number of molecules necessary
 to form the caps is automatically adjusted to fit the arrangement.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;CTA&#39; -n 15 -t 8 --dmin=0.4  &gt; out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;CTA&#39; -l 15 -t 8 --dmin=0.4  &gt; out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
 </pre></div>
 </div>
 <p>Upon checking the output file <code class="docutils literal notranslate"><span class="pre">out/configS_rod_CTA-15_ndte-8.gro</span></code> (look for the index of the last molecule), the resulting structure contains 168 molecules.</p>
@@ -426,7 +426,7 @@ PID    USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM  TIME+ COMMAND
 as one of the currently executed programs with high priority. If it is not found in the table, then
 something went wrong!</p>
 <p>To monitor the progress of execution, enter:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ tail -n 11 nohup.out; echo
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ tail -l 11 nohup.out; echo
 Using 16 MPI threads
 Using 1 OpenMP thread per tMPI thread
 
@@ -586,11 +586,11 @@ We also notice how the radius of gyration around the OX axis drops revealing the
         <li class="right" >
           <a href="example1.html" title="Example 1: SDS"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2021, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
     </div>
   </body>

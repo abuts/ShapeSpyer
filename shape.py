@@ -11,7 +11,7 @@
 #  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: MSc Mariam Demir (c) October 2023    #
+#  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 # (reading input from YAML file via InputParser) #
 #                                                #
@@ -19,7 +19,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.5 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)

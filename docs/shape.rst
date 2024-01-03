@@ -55,6 +55,8 @@ Usage
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  ``-g``            | ``--gopt``            | use 'getopt' for parsing the script arguments (parameters); if not present, use 'argparser'                   |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  ``-y``            | ``--yaml``            | use a .yaml file to configure options                                                                         |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  ``-d <IODIR>``    | ``--dio=<IODIR>``     | directory or list of (two) directories for input/output files {'.'\*}; example: 'input,output'                |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  ``-b <IBOX>``     | ``--box=<IBOX>``      | input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box\*/<name>.box}            |
@@ -69,7 +71,7 @@ Usage
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  ``-p <NPICK>``    | ``--npick=<NPICK>``   | number of molecules to pick up from input {1\*}                                                               |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  ``-n <NMOLS>``    | ``--nmols=<NMOLS>``   | number of molecules in the largest ring within the output structure (>9) {10\*}                               |
+|  ``-l <LRING>``    | ``--lring=<LRING>``   | number of molecules in the largest ring within the output structure (>9) {10\*}                               |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  ``-m <MOLIDS>``   | ``--molids=<MOLIDS>`` | list of molecule (residue) indices to pick up from input {1\*}; example: '1,3'                                |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
@@ -91,6 +93,8 @@ Usage
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--mext=<MEXT>``     | 'external' atom indices (for each picked-up molecule), placed farther from the centre {2\*}; example: '0,16'  |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--frc=<FRC>``       | average fractions of the compounds in the structure; example: [0.4,0.6]                                       |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--nl=<NL>``         | 3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1\*}                    |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--nl=<NX>``         | lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}                     |
@@ -104,6 +108,8 @@ Usage
 |  n\/a              | ``--pin``             | create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)                              |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--fxz``             | use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis                         |
++--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
+|  n\/a              | ``--alignz``          | align initial molecule configuration along Z axis (only valid with 'smiles' input)                            |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 
 Help
@@ -143,6 +149,7 @@ In order to see the help page, type the following command and press 'Enter'.
      options :
     ------------
     -h          | --help            : show this help message and exit
+    -y          | --yaml            : use a .yaml file to configure options
     -g          | --gopt            : use 'getopt' for parsing the script arguments (parameters); if not present, use 'argparser'
     -d <IODIR>  | --dio=<IODIR>     : directory or list of (two) directories for input/output files {'.'*}; example: 'input,output'
     -b <IBOX>   | --box=<IBOX>      : input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}
@@ -151,7 +158,7 @@ In order to see the help page, type the following command and press 'Enter'.
     -x <OEXT>   | --xout=<OEXT>     : output configuration file extension {.gro*/.xyz/.pdb?/.dlp?/.dlm?/.dpd?}
     -s <SHAPE>  | --shape=<SHAPE>   : geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3}
     -p <NPICK>  | --npick=<NPICK>   : number of molecules to pick up from input {1*}
-    -n <NMOLS>  | --nmols=<NMOLS>   : number of molecules in the largest ring within the output structure (>9) {10*}
+    -l <LRING>  | --lring=<LRING>   : number of molecules in the largest ring within the output structure (>9) {10*}
     -m <MOLIDS> | --molids=<MOLIDS> : list of molecule (residue) indices to pick up from input {1*}; example: '1,3'
     -r <RNAMES> | --rnames=<RNAMES> : list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'
     -c <CAVR>   | --cavr=<CAVR>     : radius of internal cavity in the centre of the generated structure {1.0* nm}
@@ -162,6 +169,7 @@ In order to see the help page, type the following command and press 'Enter'.
         n/a     | --dmin=<DMIN>     : minimum distance between 'bone' atoms in the generated structure {0.5 * nm}
         n/a     | --mint=<MINT>     : 'internal' atom indices (for each picked-up molecule), placed closest to the centre {1*}; example: '41,40'
         n/a     | --mext=<MEXT>     : 'external' atom indices (for each picked-up molecule), placed farther from the centre {2*}; example: '0,16'
+        n/a     | --frc=<FRC>       : average fractions of the compounds in the structure; example: [0.4,0.6]
         n/a     | --nl=<NL>         : 3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}
         n/a     | --nx=<NX>         : lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
         n/a     | --ny=<NY>         : lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
@@ -169,6 +177,7 @@ In order to see the help page, type the following command and press 'Enter'.
         n/a     | --rev             : reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
         n/a     | --pin             : create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
         n/a     | --fxz             : use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
+        n/a     | --alignz          : align initial molecule configuration along Z axis (only valid with 'smiles' input)
     ============
 
 ..

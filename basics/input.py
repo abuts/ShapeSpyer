@@ -24,7 +24,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.5 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -675,7 +675,7 @@ class InputParser:
                     self.setShapeType(arg.rstrip())
                 elif opt in ("-p", "--npick"):
                     self.setMolNpick(max(abs(int(arg)), 1))
-                elif opt in ("-n", "--lring"):
+                elif opt in ("-l", "--lring"):
                     self.setShapeLring(int(arg))
                 elif opt in ("-m", "--molids"):
                     #idsl = arg.split(',')

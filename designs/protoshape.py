@@ -39,7 +39,6 @@ from math import sqrt, sin, cos  #, acos
 from numpy import array, dot, random  #, cross, double
 from numpy.linalg import norm
 
-from basics.help import DMIN, BUFF
 from basics.globals import TINY, Pi, TwoPi, InvM1
 from basics.functions import vec_align_matrix, get_mins, get_maxs
 from stage.protovector import Vec3
@@ -64,7 +63,7 @@ class Ring(object):
 
     """
 
-    def __init__(self, nmols: int = 0, rint: float = 0.0, dmin: float = DMIN, ovec: Vec3 = None,
+    def __init__(self, nmols: int = 0, rint: float = 0.0, dmin: float = 0.5, ovec: Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nmols = nmols
         self.rint  = rint
@@ -339,7 +338,6 @@ class Ring(object):
             nmols = self.nmols
         else :
             self.nmols = nmols
-        #print(f"\n{self.__class__.__name__}.make(warn): dmin = {self.dmin} =?= DMIN = {DMIN}")
         # internal radius of a ring / disc = distance from the origin to the centre of the nearest 'bone' atom
         rmin = self.rint
         if rint > 0.0: rmin = rint
@@ -496,7 +494,6 @@ class Ball(Ring):
         else :
             self.nturns = nturns
         if rmin < TINY : rmin = self.rint
-        #print(f"\n{self.__class__.__name__}.make(warn): dmin = {self.dmin} =?= DMIN = {DMIN}")
         # start from the bottom with just one molecule and build up to the top symmetrically if possible
         zsorg = -rmin
         alpha = 0.0    # initial rotation angle of molecule bones on XY plane   (azimuth)

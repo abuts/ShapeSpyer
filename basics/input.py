@@ -43,9 +43,6 @@ import importlib.util
 
 from basics.help import *
 
-#global DMIN; # DMIN = 0.5  # nm - rescale for Angstroms!
-#global BUFF; # BUFF = 2.0  # nm - rescale for Angstroms!
-
 class InputParser:
 
     """
@@ -168,7 +165,7 @@ class InputParser:
                                    'base': None,  # 'config_inp'  # default
                                    'ext' : None,  # '.gro'        # default
                                    'box' : None,  # 'config.box'  # default
-                                   'isbase': False                # default
+                                   'isbase': False                # default (auxilary)
                                    },
                          # OUTPUT path/file
                          # AB: if the full file name is given, use it as is, i.e. don't add any suffices
@@ -178,23 +175,23 @@ class InputParser:
                                     'file': None,  # 'config_out.gro'  # default
                                     'base': 'config_out',  # default => 'config_out_<suffices>.gro'
                                     'ext' : '.gro',        # default => 'config_out_<suffices>.gro'
-                                    'isbase': True         # default
+                                    'isbase': True         # default (auxilary)
                                     },
                          # MOLECULE(s) to pick up from the input and use for creating the shape
-                         'molecule': {'resnm'  : 'ANY',  # {'ANY', 'ALL'}
+                         'molecule': {'resnm'  : 'ANY',  # default (auxilary) {'ANY', 'ALL'}
                                       'names'  : [],  # names of molecules / species to pick up
-                                      'molids' : [],  # indices of molecules / species to pick up
-                                      'fracs'  : [],  # fractions of molecular species in the shape
                                       'mint'   : [],  # indices of interior atoms (one per molecule)
                                       'mext'   : [],  # indices of exterior atoms (one per molecule)
+                                      'fracs'  : [],  # fractions of molecular species in the shape
+                                      'molids' : [],  # indices of molecules / species to pick up
                                       'molid'  : -1,  # index of the first input molecule to pick up (deprecated?)
                                       'npick'  : 1    # how many molecules to pick up (deprecated?)
                                       #'smiles' : []  # AB: consider adding SMILES directly in YAML input
                                       },
                          # SHAPE specs
-                         'shape': {'type'  : 'ring',    # default (see _shapes above)
-                                   'radius': 0.5*DMIN,
-                                   'lring' : 10,  # number of molecules in the largest (equatorial) ring
+                         'shape': {'type'  : 'ring',  # default (see _shapes above)
+                                   'radius': 0.25,    # default internal radius of the shape / nm
+                                   'lring' : 10,      # default number of molecules in the largest (equatorial) ring
                                    'turns' : 1,
                                    'nstep' : 0
                                    },
@@ -203,8 +200,8 @@ class InputParser:
                                    'theta': 0.0
                                    },
                          # AUXILARY parameters
-                         'other': {'minDist': DMIN,
-                                   'slvBuff': BUFF,
+                         'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
+                                   'slvBuff': 1.0,    # default solvation buffer around the shape / nm
                                    'nlatt'  : 1,
                                    'nlatx'  : 1,
                                    'nlaty'  : 1,
@@ -613,9 +610,6 @@ class InputParser:
         :return: None
         """
 
-        # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-        #       f" TINY = {TINY}, HUGE = {HUGE}\n")
-
         sname = os.path.basename(argv[0])
 
         hlp = help()
@@ -767,17 +761,6 @@ class InputParser:
                 self.setOutBase(self.getOutFile()[:-4])
                 self.setOutExt(self.getOutFile()[-4:])
 
-            # TODO: do it poprerly?..
-            # AB: have to reassign the global based on the user input
-            # DMIN = self.getMinDist()
-
-            # if self.getShapeRadius() < DMIN:
-            #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            #     self.setShapeRadius(DMIN)
-            #
-            # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-            #       f" TINY = {TINY}, HUGE = {HUGE}\n")
-    
         elif argv[1] in ('-y', '--yaml'):
 
             # MD: Check for flag, and if the third argument is 'yaml' (i.e. follows by file name), read it
@@ -787,17 +770,6 @@ class InputParser:
             if self.getMolIDs() == 1:
                 self.setMolIDs([1])
 
-            # TODO: do it poprerly?..
-            # AB: have to reassign the global based on the user input
-            # DMIN = self.getMinDist()
-
-            # if self.getShapeRadius() < DMIN:
-            #     self.setShapeRadius(DMIN)
-            #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            #
-            # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-            #           f" TINY = {TINY}, HUGE = {HUGE}\n")
-    
         else:
             #argv.pop(1)
             #print(f"{self.__class__.__name__}.parseCLI(): Using 'argparser' ...\n")
@@ -840,8 +812,8 @@ class InputParser:
                                 help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
             parser.add_argument("-l", "--lring", type=int, default=10,
                                 help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument("-c", "--cavr", type=float, default=1.0,
-                                help=hlp.CAVR) #"radius of internal cavity {1.0*}")
+            parser.add_argument("-c", "--cavr", type=float, default=0.25,
+                                help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-t", "--turns", type=int, default=1,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
     
@@ -853,7 +825,7 @@ class InputParser:
                                 help=hlp.ALPHA) #"initial azimuth for each molecule in degrees {0.0*}")
             parser.add_argument("--theta", type=float, default=0.0,
                                 help=hlp.THETA) #"initial altitude for each molecule in degrees {0.0*}")
-            parser.add_argument("--sbuff", type=float, default=2.0,
+            parser.add_argument("--sbuff", type=float, default=1.0,
                                 help=hlp.SBUFF) #
             parser.add_argument("--dmin", type=float, default=0.5,
                                 help=hlp.DMIN) #
@@ -949,21 +921,10 @@ class InputParser:
                 self.setShapeRadius(float(args.cavr))
 
             if args.turns :
-                # shape = 'ring'
                 self.setShapeTurns(args.turns)
 
-            # TODO: do it poprerly?..
-            # AB: have to reassign the global based on the user input
             if args.dmin :
                 self.setMinDist(float(args.dmin))
-                # DMIN = self.getMinDist()
-
-            # if self.getShapeRadius() < DMIN:
-            #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            #     self.setShapeRadius(DMIN)
-            #
-            # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-            #       f" TINY = {TINY}, HUGE = {HUGE}\n")
 
             # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #if args.tstep :  # elif opt in ("--tstep"):

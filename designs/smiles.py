@@ -37,15 +37,15 @@ __version__ = "0.1.4 (Beta)"
 import sys, re #, os, yaml
 #import importlib.util
 
-import numpy as np
-from numpy import array, dot, set_printoptions, random, cross, double
+#import numpy as npy
+from numpy import array, dot #, set_printoptions, random, cross, double
 from numpy.linalg import norm
 #numpy.set_printoptions(threshold=sys.maxsize)
 
 from math import sqrt, sin, cos  #, acos
 
-from basics.globals import TINY, DMIN, Pi, TwoPi, InvM1
-from basics.functions import vec_align_matrix, get_mins, get_maxs
+from basics.globals import TINY, Pi, InvM1  #, TwoPi
+from basics.functions import vec_align_matrix  #, get_mins, get_maxs
 from basics.mendeleyev import Chemistry
 
 from stage.protovector import Vec3
@@ -2462,7 +2462,9 @@ class Smiles(object):
                       f"[{mi}; {iring}, {cring}] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
 
                 self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
-                self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
+                self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
+                                      aindx=natoms, arvec=rvecO))
+                #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
                 rvecsT = []
                 if cring == 0:
@@ -2530,7 +2532,9 @@ class Smiles(object):
                       f"[mi] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
 
                 self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
-                self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
+                self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
+                                      aindx=natoms, arvec=rvecO))
+                #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
                 if mbonds == 4:  # tetrahedral bonding
                     rvecsT = self.getTetraT(zsign, xsign, zsign)
@@ -2716,7 +2720,9 @@ class Smiles(object):
                         print(f"\n{class_method}: Setting coords for atom # {natoms}, "
                               f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
-                        self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
+                        self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
+                                                   aindx=natoms, arvec=self.molrvecs[-1]))
+                        #self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
                             dist = (self.molrvecs[-1] - self.molrvecs[-1 - ih]).norm()
                             print(f"\n{class_method}: Distance for atom pair "
@@ -2929,7 +2935,9 @@ class Smiles(object):
                   f"name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
 
             self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
-            self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
+            self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
+                                       aindx=natoms, arvec=rvecO))
+            #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
             if mbonds == 4:  # tetrahedral bonding
                 rvecsT = self.getTetraT(zsign, 1.0, zsign)
@@ -3095,7 +3103,9 @@ class Smiles(object):
                         print(f"\n{class_method}: Setting coords for atom # {natoms}, "
                               f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
-                        self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
+                        self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
+                                                   aindx=natoms, arvec=self.molrvecs[-1]))
+                        #self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
                             dist = (self.molrvecs[-1] - self.molrvecs[-1 - ih]).norm()
                             print(f"\n{class_method}: Distance for atom pair "
@@ -3258,7 +3268,8 @@ class Smiles(object):
             # Align molecule with the OZ axis
             ovec = self.molecule[-1].getRvec().arr3()
             bvec = self.molecule[0].getRvec().arr3() - ovec
-            zvec = np.array([0.0, 0.0, 1.0])
+            #zvec = npy.array([0.0, 0.0, 1.0])
+            zvec = array([0.0, 0.0, 1.0])
             rotM = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
             for ia in range(len(self.molecule.items)):
                 vec1 = self.molecule[ia].getRvec().arr3() - ovec

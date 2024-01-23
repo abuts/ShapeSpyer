@@ -44,9 +44,8 @@ import os, sys, getopt
 import numpy as npy
 from numpy import sin, cos, double, random
 
-from basics.help import DMIN, BUFF #, \
-#                          UnitM, InvM0, InvM1, InvM2, mnmol, mnatm, molnm, \
-#                          beauty, help
+#global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
+#global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
 
 global HUGE; HUGE = 1.0e100
 global TINY; TINY = 1.0e-10

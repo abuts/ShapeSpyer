@@ -41,10 +41,6 @@ __version__ = "0.1.4 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
-global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
-global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
-
-
 class beauty:
    END     = '\033[0m' # STOP BEAUTIFYING
    BOLD    = '\033[1m' # BOLD
@@ -171,11 +167,11 @@ class help:
    opt_theta  = "    n/a     | --theta=<THETA>   : "
    THETA      = "initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}"
    opt_cavr   = "-c <CAVR>   | --cavr=<CAVR>     : "
-   CAVR       = "radius of internal cavity in the centre of the generated structure {1.0* nm}"
+   CAVR       = "radius of internal cavity in the centre of the generated structure {0.25* nm}"
    opt_sbuff  = "    n/a     | --sbuff=<SBUFF>   : "
-   SBUFF      = "solvation buffer size around the generated structure {2.0* nm}"
+   SBUFF      = "solvation buffer size around the generated structure {1.0* nm}"
    opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
-   DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{{DMIN} * nm}}"
+   DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{0.5 * nm}}"
    opt_mint   = "    n/a     | --mint=<MINT>     : "
    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
    opt_mext   = "    n/a     | --mext=<MEXT>     : "

@@ -37,7 +37,6 @@ __version__ = "0.1.4 (Beta)"
 from basics.globals import *
 #from ioports.ioxyz import *
 #from ioports.iofiles import *
-#from basics.iofiles import *
 
 def vec_align_matrix(fi, ti, invM=InvM0):
     f = fi / npy.linalg.norm(fi)
@@ -73,18 +72,21 @@ def get_mins(axyz):
         mini = []
 
         vmin[0] = min(axyz, key=lambda x: x[0])[0]
-        mini.append([i for i, xxx in enumerate(axyz) if vmin[0] in xxx])
-        # print("gen_lattice(): Min(x) = "+str(vmin[0])+" @ "+str(mini[0]))#+"\n")
+        mini.append([i for i, xxx in enumerate(axyz) if vmin[0] == xxx[0]])
+        #mini.append([i for i, xxx in enumerate(axyz) if vmin[0] in xxx])
+        print("\ngen_mins(0): Min(x) = "+str(vmin[0])+" @ "+str(mini[0])) #+"\n")
         # " @ " +str( [(i, xxx.index(xmin)) for i, xxx in enumerate(axyz) if xmin in xxx] )+"\n")
 
         vmin[1] = min(axyz, key=lambda y: y[1])[1]
-        mini.append([i for i, yyy in enumerate(axyz) if vmin[1] in yyy])
-        # print("gen_lattice(): Min(y) = "+str(vmin[1])+" @ "+str(mini[1]))#+"\n")
+        mini.append([i for i, yyy in enumerate(axyz) if vmin[1] == yyy[1]])
+        #mini.append([i for i, yyy in enumerate(axyz) if vmin[1] in yyy])
+        print("gen_mins(1): Min(y) = "+str(vmin[1])+" @ "+str(mini[1])) #+"\n")
         # " @ " +str( [(i, yyy.index(ymin)) for i, yyy in enumerate(axyz) if ymin in yyy] )+"\n")
 
         vmin[2] = min(axyz, key=lambda z: z[2])[2]
-        mini.append([i for i, zzz in enumerate(axyz) if vmin[2] in zzz])
-        # print("gen_lattice(): Min(z) = "+str(vmin[2])+" @ "+str(mini[2])+"\n")
+        mini.append([i for i, zzz in enumerate(axyz) if vmin[2] == zzz[2]])
+        #mini.append([i for i, zzz in enumerate(axyz) if vmin[2] in zzz])
+        print("gen_mins(2): Min(z) = "+str(vmin[2])+" @ "+str(mini[2])+"\n")
         # " @ " +str( [(i, zzz.index(zmin)) for i, zzz in enumerate(axyz) if zmin in zzz] )+"\n")
 
         for k in range(len(mini)):
@@ -106,18 +108,21 @@ def get_maxs(axyz):
         maxi = []
 
         vmax[0] = max(axyz, key=lambda x: x[0])[0]
-        maxi.append([i for i, xxx in enumerate(axyz) if vmax[0] in xxx])
-        # print("gen_lattice(): Max(x) = "+str(vmax[0])+" @ "+str(maxi[0]))#+"\n")
+        maxi.append([i for i, xxx in enumerate(axyz) if vmax[0] == xxx[0]])
+        #maxi.append([i for i, xxx in enumerate(axyz) if vmax[0] in xxx])
+        print("\ngen_maxs(0): Max(x) = "+str(vmax[0])+" @ "+str(maxi[0])) #+"\n")
         # " @ " +str( [(i, xxx.index(xmax)) for i, xxx in enumerate(axyz) if xmax in xxx] )+"\n")
 
         vmax[1] = max(axyz, key=lambda y: y[1])[1]
-        maxi.append([i for i, yyy in enumerate(axyz) if vmax[1] in yyy])
-        # print("gen_lattice(): Max(y) = "+str(vmax[1])+" @ "+str(maxi[1]))#+"\n")
+        maxi.append([i for i, yyy in enumerate(axyz) if vmax[1] == yyy[1]])
+        #maxi.append([i for i, yyy in enumerate(axyz) if vmax[1] in yyy])
+        print("gen_maxs(1): Max(y) = "+str(vmax[1])+" @ "+str(maxi[1])) #+"\n")
         # " @ " +str( [(i, yyy.index(ymax)) for i, yyy in enumerate(axyz) if ymax in yyy] )+"\n")
 
         vmax[2] = max(axyz, key=lambda z: z[2])[2]
-        maxi.append([i for i, zzz in enumerate(axyz) if vmax[2] in zzz])
-        # print("gen_lattice(): Max(z) = "+str(vmax[2])+" @ "+str(maxi[2])+"\n")
+        maxi.append([i for i, zzz in enumerate(axyz) if vmax[2] == zzz[2]])
+        #maxi.append([i for i, zzz in enumerate(axyz) if vmax[2] in zzz])
+        print("gen_maxs(2): Max(z) = "+str(vmax[2])+" @ "+str(maxi[2])+"\n")
         # " @ " +str( [(i, zzz.index(zmax)) for i, zzz in enumerate(axyz) if zmax in zzz] )+"\n")
 
         for k in range(len(maxi)):

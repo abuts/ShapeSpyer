@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-#!/usr/bin/env python3
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
@@ -65,6 +64,7 @@ from ioports import iogro
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protospecies import MoleculeSet as MolSet
+from stage.protospecies import MolecularSystem as MolSys
 from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
 from designs.smiles import smlFile, Smiles
 
@@ -93,13 +93,6 @@ if nargs < 1:
 ### MAIN ###
 
 def main(argv):
-
-    #global Pi    #; Pi = npy.pi
-    #global TwoPi #; TwoPi = 2.0 * Pi
-    #global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
-    #global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
-    #print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-    #      f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     sname = os.path.basename(argv[0])
 
@@ -134,28 +127,24 @@ def main(argv):
     #print(f"\n{sname}::main(): Initialising input parser ...")
     inpPars = InputParser()  # AB: initialising with defaults
 
-    print(f"\n{sname}::main(): Parsing input parameters (options and flags) ...")
-    inpPars.parseCLI(argv)   # AB: reading-in and parsing command-line input
+    print(f"\n{sname}::main(): Parsing input parameters (from CLI or YAML) ...")
+    inpPars.parseCLI(argv)
+    print(f"\n{sname}::main(): Parsing input parameters - DONE\n")
 
     # AB: COMMAND-LINE / YAML INPUT / HELP - END
 
-### AB: resetting globals based on input
-
-    global DMIN; DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
-    global BUFF; BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
-
-    if inpPars.getShapeRadius() < DMIN:
-        #print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-        inpPars.setShapeRadius(DMIN)
-
-    print(f"\n{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-          f" TINY = {TINY}, HUGE = {HUGE}\n")
-
-###
-
     # AB: ARGUMENTS ANALYSIS - START
 
-    print(f"{sname}::main(): Parsing the arguments, options and parameters - DONE\n")
+    BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
+    DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
+
+    if inpPars.getShapeRadius() < DMIN:
+        print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
+        inpPars.setShapeRadius(DMIN)
+
+    print(f"{sname}::main(): Check globals & defaults:\n"
+          f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
+          f"BUFF = {BUFF}, DMIN = {DMIN}, RMIN = {inpPars.getShapeRadius()},\n")
 
     if len(inpPars.getMolIDs()) >= 1:
         inpPars.setMolID(inpPars.getMolIDs()[0])
@@ -492,15 +481,35 @@ def main(argv):
 
                 #if inpPars.getOutFile()[-4:] == sgro:
                 if inpPars.getOutExt() == sgro:
-                    for mset in mols_out:
-                        for mol in mset:
-                            for atom in mol.items:
-                                rvec = atom.getRvec()*0.1
-                                atom.setRvec(rvec, be_verbose=True)
+                    #AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
+                    molsys = MolSys(sname='mols_out', stype='output',
+                                    molsets=mols_out, vbox=gbox)
+                    #rcom = molsys.getRcomScaled(rscale=1.0, isupdate=True)
+                    #rcog = molsys.getRcog(isupdate=True)
+                    rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
+
+                    print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
+                    print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+
+                    #AB: center the system at the origin and apply solvation buffer
+                    vmin, vmax = molsys.getDims()
+                    vbox = (npy.array(vmax) - npy.array(vmin)
+                            + npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()]))
+                    vcog = npy.array(vmax) + npy.array(vmin)
+                    bcog = Vec3(-vcog[0]/2.0, -vcog[1]/2.0, -vcog[2]/2.0)
+                    print(f"\n{sname}::main(): MolSys vbox {gbox} -> {vbox}; bcog = {bcog}")
+
+                    molsys.moveBy(bcog)
+                    rcom, rcog = molsys.getRvecs()
+                    print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
+                    print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+                    # rcom0 = molsys.getRcom()
+                    # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
+
+                    #AB: store the coordinates in .gro file
                     rem = "GRO coords for molecule set " + setname[:-1] + " from SMILES"
-                    cbox = Vec3(10.0, 10.0, 10.0)
                     fgrow = iogro.groFile(dfout, 'w')
-                    fgrow.writeOutMols(rem, cbox, mols_out)
+                    fgrow.writeOutMols(rem, vbox, mols_out)
                     #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{inpPars.getOutFile()}' ...")
                 else:
                     print(f"\n{sname}::main(): Output file extension "

@@ -42,7 +42,7 @@ from numpy import array, dot, sum #, cross, random, double
 from numpy.linalg import norm
 
 from basics.globals import TINY, Pi, InvM1
-from basics.functions import vec_align_matrix
+from basics.functions import vec_align_matrix, get_mins, get_maxs
 from basics.mendeleyev import Chemistry
 from stage.protovector import Vec3
 
@@ -139,6 +139,7 @@ class AtomSet(Atom):
         self.mass = 0.0
         self.chrg = 0.0
         self.rvec = None
+        self.rcog = None
         self.nitems = 0
         self.items = []
 
@@ -168,10 +169,12 @@ class AtomSet(Atom):
         mass = 0.0
         chrg = 0.0
         ntot = 0
-        rcur = Vec3()
+        rcog = Vec3()
+        rcom = Vec3()
         for i in range(self.nitems):
             if isinstance(self.items[i].rvec, Vec3):
-                rcur = rcur + self.items[i].rvec * self.items[i].mass
+                rcog = rcog + self.items[i].rvec
+                rcom = rcom + self.items[i].rvec * self.items[i].mass
                 mass += self.items[i].mass
                 chrg += self.items[i].chrg
                 ntot += 1
@@ -180,14 +183,17 @@ class AtomSet(Atom):
                       f"does not have rvec assigned - skipped!")
         if ntot < self.nitems and be_verbose:
             print(f"{self.__class__.__name__}.init('{aname}'): {self.nitems-ntot} atoms are incomplete!")
+        if ntot > 0:
+            rcog = rcog / float(ntot)
         if mass > 0.0:
-            rcur = rcur / mass
+            rcom = rcom / mass
         elif be_verbose:
             print(f"{self.__class__.__name__}.init('{aname}'): atom masses sum up to zero!")
         self.mass = mass
         self.chrg = chrg
+        self.rcog = rcog
         super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
-                                      arvec=rcur, be_verbose=be_verbose)
+                                      arvec=rcom, be_verbose=be_verbose)
         self.bone_beg = 0
         self.bone_end = self.nitems-1
 
@@ -196,6 +202,7 @@ class AtomSet(Atom):
             del self.items[len(self)-1]
         del self.items
         del self.rvec
+        del self.rcog
 
     def getBoneBeg(self, ib : int = 0):
         return self.bone_beg
@@ -254,7 +261,7 @@ class AtomSet(Atom):
             print(f"{self.__class__.__name__}.delslice(): cannot remove items [{i}:{j}] "
                   f"outside range [0,{len(self.items)-1}] - skipped!" )
 
-    def setMass(self, amass=None) -> None:
+    def setMass(self) -> None:
         self.mass = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -266,7 +273,7 @@ class AtomSet(Atom):
             self.setMass()
         return self.mass
 
-    def setCharge(self, achrg=None) -> None:
+    def setCharge(self) -> None:
         self.chrg = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -279,9 +286,8 @@ class AtomSet(Atom):
         return self.chrg
 
     def refresh(self) -> None:
-        #self.rvec[0] = 0.0
-        #self.rvec[1] = 0.0
-        #self.rvec[2] = 0.0
+        if self.rcog is not None:
+            del self.rcog
         if self.rvec is not None:
             del self.rvec
         self.mass = 0.0
@@ -289,16 +295,16 @@ class AtomSet(Atom):
         self.nitems = len(self.items)
         if self.nitems > 0:
             self.rvec = Vec3()
+            self.rcog = Vec3()
             for atom in self.items:
                 self.mass += atom.mass
                 self.chrg += atom.chrg
+                self.rcog += atom.rvec
                 self.rvec += atom.rvec * atom.mass
             self.rvec = self.rvec / self.mass
+            self.rcog = self.rcog / float(self.nitems)
 
-    def updateRvec(self) -> None:
-        # self.rvec[0] = 0.0
-        # self.rvec[1] = 0.0
-        # self.rvec[2] = 0.0
+    def updateRcom(self) -> None: # center of mass
         if self.rvec is not None:
             del self.rvec
         self.mass = 0.0
@@ -310,10 +316,50 @@ class AtomSet(Atom):
                 self.rvec += atom.rvec * atom.mass
             self.rvec = self.rvec / self.mass
 
-    def getRvec(self, isupdate=False):
+    def getRvec(self, isupdate=False): # center of mass
         if isupdate:
-            self.updateRvec()
+            self.updateRcom()
         return self.rvec
+
+    def getRcom(self, isupdate=False): # center of mass
+        return self.getRvec(isupdate)
+
+    def updateRcog(self) -> None: # center of geometry
+        if self.rcog is not None:
+            del self.rcog
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rcog = Vec3()
+            for atom in self.items:
+                self.rcog += atom.rvec
+            self.rcog = self.rcog / float(self.nitems)
+
+    def getRcog(self, isupdate=False): # center of geometry
+        if isupdate:
+            self.updateRcog()
+        return self.rcog
+
+    def updateRvecs(self) -> None:
+        if self.rcog is not None:
+            del self.rcog
+        if self.rvec is not None:
+            del self.rvec
+        self.mass = 0.0
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rvec = Vec3()
+            self.rcog = Vec3()
+            for atom in self.items:
+                self.mass += atom.mass
+                self.rcog += atom.rvec
+                self.rvec += atom.rvec * atom.mass
+            self.rvec = self.rvec / self.mass
+            self.rcog = self.rcog / float(self.nitems)
+
+    def getRvecs(self, isupdate=False): # center of mass
+        if isupdate:
+            self.updateRvecs()
+        return self.rvec, self.rcog
 
     def getRvecBetween(self, i: int, j: int, be_verbose=False):
         rvec = None  # Vec3()
@@ -334,24 +380,47 @@ class AtomSet(Atom):
                   f" - skipped!" )
         return rvec
 
+    def moveBy(self, dvec=None, be_verbose=False) -> None:
+        if isinstance(dvec, Vec3):
+            self.rcog += dvec
+            self.rvec += dvec
+            for atom in self.items:
+                atom.rvec += dvec
+        elif be_verbose:
+            print(f"{self.__class__.__name__}.moveBy(): The input (list?) does not qualify "
+                  f"as Vec3(float, float, float) - skipped!")
+
     def setRvecAt(self, arvec=None, be_verbose=False) -> None:
         if isinstance(arvec, Vec3):
             rcur = Vec3()
             if isinstance(self.rvec,Vec3):
                 rcur = self.rvec
             super(AtomSet, self).setRvec(arvec, be_verbose)
-            rcur = self.rvec - rcur
-            for i in range(len(self.items)):
-                self.items[i].rvec += rcur
+            dvec = self.rvec - rcur
+            for atom in self.items:
+                atom.rvec += dvec
         elif be_verbose:
             print(f"{self.__class__.__name__}.setRvecAt(): The input (list?) does not qualify "
+                  f"as Vec3(float, float, float) - skipped!")
+
+    def setRcogAt(self, arvec=None, be_verbose=False) -> None:
+        if isinstance(arvec, Vec3):
+            rcur = Vec3()
+            if isinstance(self.rcog,Vec3):
+                rcur = self.rcog
+            self.rcog = arvec.copy()
+            dvec = self.rcog - rcur
+            for atom in self.items:
+                atom.rvec += dvec
+        elif be_verbose:
+            print(f"{self.__class__.__name__}.setRcogAt(): The input (list?) does not qualify "
                   f"as Vec3(float, float, float) - skipped!")
 
     def setRvecFor(self, aindx, arvec=None, be_verbose=False) -> None:
         if isinstance(arvec, Vec3):
             if isinstance(self.items[aindx].rvec, Vec3):
                 self.items[aindx].setRvec(arvec, be_verbose)
-                self.updateRvec()
+                self.updateRvecs()
         elif be_verbose:
             print(f"{self.__class__.__name__}.setRvecFor(): The input for atom # {aindx} "
                   f"does not qualify as Vec3(float, float, float) - skipped!")
@@ -360,7 +429,7 @@ class AtomSet(Atom):
         if isinstance(arvecs, list) and len(arvecs) >= (last - first + 1) and isinstance(arvecs[0], Vec3):
             for i in range(last - first + 1):
                 self.items[first + i].setRvec(arvecs[i], be_verbose)
-            self.updateRvec()
+            self.updateRvecs()
         elif be_verbose:
             print(f"{self.__class__.__name__}.setRvecsFor(): The input for atoms # {first} ... {last} "
                   f"does not qualify as [Vec3(float, float, float)]*{last-first+1} - skipped!")
@@ -406,6 +475,9 @@ class Molecule(AtomSet):
         #    del self.items[len(self)-1]
         #del self.items
         #del self.rvec
+
+    # def updateRvec(self):
+    #     super(Molecule,self).updateRcom()
 
     def guessBondsFromDistances(self, crdScale: float = 1.0):
         #class_method = f"{self.__class__.__name__}.guessBondsFromDistances()"
@@ -2006,6 +2078,7 @@ class MoleculeSet(object):
         self.items = []
         self.nitems = 0
         self.rvec   = None
+        self.rcog   = None
         self.sample = None
         if mols is not None:
             try:
@@ -2092,17 +2165,22 @@ class MoleculeSet(object):
     def refresh(self) -> None:
         if self.rvec is not None:
             del self.rvec
+        if self.rcog is not None:
+            del self.rcog
         self.mass = 0.0
         self.chrg = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
             self.rvec = Vec3()
+            self.rcog = Vec3()
             for mol in self.items:
                 mol.refresh()
                 self.mass += mol.mass
                 self.chrg += mol.chrg
+                self.rcog += mol.rcog
                 self.rvec += mol.rvec * mol.mass
             self.rvec /= self.mass
+            self.rcog /= float(self.nitems)
 
     def setMass(self, isupdate=False):
         self.mass = 0.0
@@ -2128,7 +2206,7 @@ class MoleculeSet(object):
             self.setCharge(isupdate)
         return self.chrg
 
-    def updateRvec(self):
+    def updateRcom(self): # center of mass
         if self.rvec is not None:
             del self.rvec
         self.mass = 0.0
@@ -2136,14 +2214,259 @@ class MoleculeSet(object):
         if self.nitems > 0:
             self.rvec = Vec3()
             for mol in self.items:
-                mol.updateRvec()
+                mol.updateRcom()
                 self.mass += mol.mass
                 self.rvec += mol.rvec * mol.mass
             self.rvec /= self.mass
 
-    def getRvec(self, isupdate=False):
+    def getRvec(self, isupdate=False): # center of mass
         if isupdate:
-            self.updateRvec()
+            self.updateRcom()
         return self.rvec
 
+    def getRcom(self, isupdate=False): # center of mass
+        return self.getRvec(isupdate)
+
+    def updateRcog(self): # center of geometry
+        if self.rcog is not None:
+            del self.rcog
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rcog = Vec3()
+            for mol in self.items:
+                mol.updateRcog()
+                self.rcog += mol.rcog
+            self.rcog /= float(self.nitems)
+
+    def getRcog(self, isupdate=False): # center of geometry
+        if isupdate:
+            self.updateRcog()
+        return self.rcog
+
 # end of class MoleculeSet
+
+
+class MolecularSystem(object):
+
+    def __init__(self, sname='empty', stype='empty', molsets=[], vbox=Vec3()) -> None:
+        self.name = sname
+        self.type = stype
+        self.mass = 0.0
+        self.chrg = 0.0
+        self.vbox = None
+        self.rcom = None
+        self.rcog = None
+        self.items = molsets
+        self.nitems = len(self.items)
+        self.refresh()
+        self.isBoxSet = False
+        if isinstance(vbox, Vec3):
+            self.vbox = vbox
+            self.isBoxSet = True
+        elif isinstance(vbox, list):
+            if len(vbox) == 3:
+                self.vbox = Vec3(vbox[0],vbox[1],vbox[2])
+                self.isBoxSet = True
+        if not self.isBoxSet:
+            print(f"{self.__class__.__name__}.init(): Input for box does not qualify as Vec3() - skipping ...")
+
+    def getNitems(self):
+        self.nitems = len(self.items)
+        return self.nitems
+
+    def getNspecies(self):
+        return self.getNitems()
+
+    def getSpecies(self, i: int = 0) -> list:  # i-th unique Mol. Set
+        # if i > len(self.items)-1:
+        #     print(f"\n{self.__class__.__name__}.getSpecies(): Species index {i} > {len(self.items)} - 1")
+        return self.items[i]
+
+    def getMass(self, isupdate: bool = False):
+        if isupdate:
+            self.mass = sum([ mol.getMass() for mol in self.items ])
+        return self.mass
+
+    def getCharge(self, isupdate: bool = False):
+        if isupdate:
+            self.chrg = sum([ mol.getCharge() for mol in self.items ])
+        return self.chrg
+
+    def refresh(self) -> None:
+        if self.rcog is not None:
+            del self.rcog
+        if self.rcom is not None:
+            del self.rcom
+        self.mass = 0.0
+        self.chrg = 0.0
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rcog = Vec3()
+            self.rcom = Vec3()
+            for molset in self.items:
+                molset.refresh()
+                self.mass += molset.getMass()
+                self.chrg += molset.getCharge()
+                self.rcog += molset.getRcog()
+                self.rcom += molset.getRvec() * molset.getMass()
+            self.rcom /= self.mass
+            self.rcog /= float(self.nitems)
+
+    def refreshScaled(self, rscale: float = 1.0) -> None:
+        if self.rcog is not None:
+            del self.rcog
+        if self.rcom is not None:
+            del self.rcom
+        self.mass = 0.0
+        self.chrg = 0.0
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rcog = Vec3()
+            self.rcom = Vec3()
+            ntot = 0
+            for molset in self.items:
+                for mol in molset.items:
+                    for atom in mol.items:
+                        self.mass += atom.getMass()
+                        self.chrg += atom.getCharge()
+                        rvec = atom.getRvec() * rscale
+                        atom.setRvec(rvec)
+                        self.rcom += atom.getRvec() * atom.getMass()
+                        self.rcog += atom.getRvec()
+                        ntot += 1
+            self.rcom /= self.mass
+            self.rcog /= float(ntot)
+
+    def moveBy(self, dvec: Vec3 = Vec3(), be_verbose: bool = False) -> None:
+        if isinstance(dvec, Vec3):
+            self.nitems = len(self.items)
+            if self.nitems > 0:
+                for molset in self.items:
+                    for mol in molset.items:
+                        for atom in mol.items:
+                            rvec  = atom.getRvec() + dvec
+                            atom.setRvec(rvec)
+                        #mol.updateRvecs()
+                    #molset.refresh()
+                self.refresh()
+        elif be_verbose:
+            print(f"{self.__class__.__name__}.moveBy(): The input (list?) does not qualify "
+                  f"as Vec3(float, float, float) - skipped!")
+
+    def updateRcom(self) -> None:
+        if self.rcom is not None:
+            del self.rcom
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rcom = Vec3()
+            self.mass = 0.0
+            for molset in self.items:
+                molset.updateRcom()
+                self.mass += molset.getMass()
+                self.rcom += molset.getRcom() * molset.getMass()
+            self.rcom = self.rcom / self.mass
+
+    def updateRcomScaled(self, rscale: float = 1.0) -> None:
+        if self.rcom is not None:
+            del self.rcom
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            rcom = Vec3()
+            mass = 0.0
+            for molset in self.items:
+                for mol in molset.items:
+                    for atom in mol.items:
+                        mass += atom.getMass()
+                        rvec  = atom.getRvec() * rscale
+                        atom.setRvec(rvec)
+                        rcom += atom.getRvec() * atom.getMass() # * rscale
+                molset.updateRcom()
+            self.mass = mass
+            self.rcom = rcom / mass
+
+    def getRcom(self, isupdate: bool = False) -> Vec3:
+        if isupdate:
+            self.updateRcom()
+        return self.rcom
+
+    def getRcomScaled(self, rscale: float = 1.0, isupdate: bool = False) -> Vec3:
+        if isupdate:
+            self.updateRcomScaled(rscale)
+        return self.rcom
+
+    def updateRcog(self) -> None:
+        if self.rcog is not None:
+            del self.rcog
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            self.rcog = Vec3()
+            for molset in self.items:
+                molset.updateRcog()
+                self.rcog += molset.getRcog()
+            self.rcog = self.rcog / float(self.nitems)
+
+    def updateRcogScaled(self, rscale: float = 1.0) -> None:
+        if self.rcog is not None:
+            del self.rcog
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            rcog = Vec3()
+            ntot = 0.0
+            for molset in self.items:
+                for mol in molset.items:
+                    for atom in mol.items:
+                        ntot += 1
+                        rvec  = atom.getRvec() * rscale
+                        atom.setRvec(rvec)
+                        rcog += atom.getRvec() # * rscale
+                molset.updateRcog()
+            self.rcog = rcog / float(ntot)
+
+    def getRcog(self, isupdate: bool = False) -> Vec3:
+        if isupdate:
+            self.updateRcog()
+        return self.rcog
+
+    def getRcogScaled(self, rscale: float = 1.0, isupdate: bool = False) -> Vec3:
+        if isupdate:
+            self.updateRcogScaled(rscale)
+        return self.rcog
+
+    def getRvecs(self, isupdate: bool = False):
+        if isupdate:
+            self.refresh()
+        return self.rcom, self.rcog
+
+    def getRvecsScaled(self, rscale: float = 1.0, isupdate: bool = False):
+        if isupdate:
+            self.refreshScaled(rscale)
+        return self.rcom, self.rcog
+
+    def getDims(self):
+        # atoms  = [a for molset in self.items for mol in molset.items for a in mol.items]
+        # matms = len(atoms)
+        # anames = [a.getName() for a in atoms]
+        # arvecs = [a.getRvec() for a in atoms]
+        # xyz_min = [0., 0., 0.]
+        # ids_min = [-1, -1, -1]
+        # xyz_max = [0., 0., 0.]
+        # ids_max = [-1, -1, -1]
+        # xyz_min, ids_min = get_mins(arvecs)
+        # print(f"{self.__class__.__name__}.getDims(): xyz_min, ids_min = {xyz_min} @ {ids_min}")
+        # xyz_max, ids_max = get_maxs(arvecs)
+        # print(f"{self.__class__.__name__}.getDims(): xyz_max, ids_max = {xyz_max} @ {ids_max}")
+
+        arvecs = [a.getRvec() for molset in self.items for mol in molset.items for a in mol.items]
+        rvecs0 = [rv[0] for rv in arvecs]
+        rvecs1 = [rv[1] for rv in arvecs]
+        rvecs2 = [rv[2] for rv in arvecs]
+        rvmins = [min(rvecs0), min(rvecs1), min(rvecs2)]
+        idsmin = (rvecs0.index(rvmins[0]), rvecs1.index(rvmins[1]), rvecs2.index(rvmins[2]))
+        print(f"\n{self.__class__.__name__}.getDims(): min_xyz, min_ids = {rvmins} @ {idsmin}")
+        rvmaxs = [max(rvecs0), max(rvecs1), max(rvecs2)]
+        idsmax = (rvecs0.index(rvmaxs[0]), rvecs1.index(rvmaxs[1]), rvecs2.index(rvmaxs[2]))
+        print(f"{self.__class__.__name__}.getDims(): min_xyz, min_ids = {rvmaxs} @ {idsmax}")
+
+        return rvmins, rvmaxs
+
+# end of class MolecularSystem

@@ -484,6 +484,7 @@ def main(argv):
                     #AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
                     molsys = MolSys(sname='mols_out', stype='output',
                                     molsets=mols_out, vbox=gbox)
+
                     #rcom = molsys.getRcomScaled(rscale=1.0, isupdate=True)
                     #rcog = molsys.getRcog(isupdate=True)
                     rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
@@ -499,7 +500,19 @@ def main(argv):
                     bcog = Vec3(-vcog[0]/2.0, -vcog[1]/2.0, -vcog[2]/2.0)
                     print(f"\n{sname}::main(): MolSys vbox {gbox} -> {vbox}; bcog = {bcog}")
 
-                    molsys.moveBy(bcog)
+                    if inpPars.getShapeOrigin() == 'box':
+                        molsys.moveBy(bcog)
+                    elif inpPars.getShapeOrigin() == 'cog':
+                        molsys.moveBy(rcog*(-1.0))
+                    elif inpPars.getShapeOrigin() == 'com':
+                        molsys.moveBy(rcom*(-1.0))
+
+                    mtot = molsys.getMass()
+                    isElemMass = molsys.setMassElems()
+                    if not isElemMass:
+                        print(f"\n{sname}::main(): MolSys failed to reset Elem.Mass!.. "
+                              f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+
                     rcom, rcog = molsys.getRvecs()
                     print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
                     print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
@@ -925,6 +938,58 @@ def main(argv):
                                 rcom0 += rvec-rcom+cbox*0.5
                     rcom0 /= float(ntot)
                     print(f"{sname}::main(): overall Rcom = {rcom0} (new style - final)\n")
+
+                    #AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
+                    molsys = MolSys(sname='mols_out', stype='output',
+                                    molsets=mols_out, vbox=gbox)
+
+                    mtot = molsys.getMass()
+                    isElemMass = molsys.setMassElems()
+                    if not isElemMass:
+                        print(f"\n{sname}::main(): MolSys failed to reset Elem.Mass!.. "
+                              f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+                    else:
+                        print(f"\n{sname}::main(): MolSys resetting Elem.Mass... "
+                              f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+
+                    #rcom = molsys.getRcomScaled(rscale=1.0, isupdate=True)
+                    #rcog = molsys.getRcog(isupdate=True)
+                    rcom, rcog = molsys.getRvecs(isupdate=True)
+
+                    print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
+                    print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+
+                    #AB: center the system at the origin and apply solvation buffer
+                    vmin, vmax = molsys.getDims()
+                    vbox = (npy.array(vmax) - npy.array(vmin)
+                            + npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()]))
+                    vcog = npy.array(vmax) + npy.array(vmin)
+                    bcog = Vec3(-vcog[0]/2.0, -vcog[1]/2.0, -vcog[2]/2.0)
+                    print(f"\n{sname}::main(): MolSys vbox {gbox} -> {vbox}; bcog = {bcog}")
+
+                    if inpPars.getShapeOrigin() == 'box':
+                        molsys.moveBy(bcog)
+                        print(f"\n{sname}::main(): MolSys placing bounding box at origin...")
+                    elif inpPars.getShapeOrigin() == 'cog':
+                        molsys.moveBy(rcog*(-1.0))
+                        print(f"\n{sname}::main(): MolSys placing structure COG at origin...")
+                    elif inpPars.getShapeOrigin() == 'com':
+                        molsys.moveBy(rcom*(-1.0))
+                        print(f"\n{sname}::main(): MolSys placing structure COM at origin...")
+
+                    cbox = vbox
+
+                    rcom, rcog = molsys.getRvecs()
+                    print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
+                    print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+                    # rcom0 = molsys.getRcom()
+                    # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
+
+                    #AB: store the coordinates in .gro file
+                    rem = "GRO coords for molecule set " + setname[:-1] + " from SMILES"
+                    fgrow = iogro.groFile(dfout, 'w')
+                    fgrow.writeOutMols(rem, vbox, mols_out)
+                    #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{inpPars.getOutFile()}' ...")
 
                 #AB: output the final structure
 

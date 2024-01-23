@@ -46,6 +46,7 @@ from basics.functions import vec_align_matrix, get_mins, get_maxs
 from basics.mendeleyev import Chemistry
 from stage.protovector import Vec3
 
+_etypes = list(Chemistry.etable.keys())
 
 class Atom(object):
 
@@ -58,6 +59,7 @@ class Atom(object):
         self.indx = aindx
         self.rvec = None
         self.setRvec(arvec, be_verbose)
+        self.isMassElem = False
 
     def __del__(self):
         del self.rvec
@@ -86,6 +88,18 @@ class Atom(object):
 
     def getType(self):
         return self.type
+
+    def setMassElem(self) -> bool:
+        atype = self.name
+        if len(atype) > 1:
+            atype = atype[0:2].capitalize()
+            if atype not in _etypes:
+                atype = atype[0]
+        self.isMassElem = False
+        if atype in _etypes:
+            self.mass = Chemistry.etable[atype]['mau']
+            self.isMassElem = True
+        return self.isMassElem
 
     def setMass(self, amass: float):
         self.mass = amass
@@ -142,6 +156,7 @@ class AtomSet(Atom):
         self.rcog = None
         self.nitems = 0
         self.items = []
+        self.isMassElems = False
 
         if atoms is not None:
             try:
@@ -267,6 +282,22 @@ class AtomSet(Atom):
         if self.nitems > 0:
             for atom in self.items:
                 self.mass += atom.mass
+
+    def setMassElems(self) -> bool:
+        success = False
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            success = True
+            mass = 0.0
+            for atom in self.items:
+                if not atom.setMassElem():
+                    success = False
+                    break
+                mass += atom.getMass()
+            if success:
+                self.mass = mass
+        self.isMassElems = success
+        return success
 
     def getMass(self, isupdate=False):
         if isupdate:
@@ -2189,6 +2220,22 @@ class MoleculeSet(object):
             for mol in self.items:
                 self.mass += mol.getMass(isupdate)
 
+    def setMassElems(self) -> bool:
+        success = False
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            success = True
+            mass = 0.0
+            for mol in self.items:
+                if not mol.setMassElems():
+                    success = False
+                    break
+                mass += mol.getMass()
+            if success:
+                self.mass = mass
+        self.isMassElems = success
+        return success
+
     def getMass(self, isupdate=False):
         if isupdate:
             self.setMass(isupdate)
@@ -2259,6 +2306,7 @@ class MolecularSystem(object):
         self.items = molsets
         self.nitems = len(self.items)
         self.refresh()
+        self.isMassElems = False
         self.isBoxSet = False
         if isinstance(vbox, Vec3):
             self.vbox = vbox
@@ -2286,6 +2334,22 @@ class MolecularSystem(object):
         if isupdate:
             self.mass = sum([ mol.getMass() for mol in self.items ])
         return self.mass
+
+    def setMassElems(self) -> bool:
+        success = False
+        self.nitems = len(self.items)
+        if self.nitems > 0:
+            success = True
+            mass = 0.0
+            for molset in self.items:
+                if not molset.setMassElems():
+                    success = False
+                    break
+                mass += molset.getMass()
+            if success:
+                self.mass = mass
+        self.isMassElems = success
+        return success
 
     def getCharge(self, isupdate: bool = False):
         if isupdate:

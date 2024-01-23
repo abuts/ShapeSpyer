@@ -142,6 +142,7 @@ class InputParser:
     _iexts  = {_sgro, _sxyz, _ssml} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
     _oexts  = {_sgro, _sxyz} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
     _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
+    _origin = {'box', 'cog', 'com'}
 
     # AB: default surface XYZ file
     _fwav = 'config_wav.xyz'
@@ -193,7 +194,8 @@ class InputParser:
                                    'radius': 0.25,    # default internal radius of the shape / nm
                                    'lring' : 10,      # default number of molecules in the largest (equatorial) ring
                                    'turns' : 1,
-                                   'nstep' : 0
+                                   'nstep' : 0,
+                                   'origin': 'box'  # center structure by bounding 'box', 'COG' or 'COM'
                                    },
                          # PITCH ANGLES for molecules or other subunits within the shape
                          'angle': {'alpha': 0.0,
@@ -424,6 +426,23 @@ class InputParser:
     def setShapeNstep(self, value: int) -> None:
         self._options['shape']['nstep'] = value
 
+    def getShapeOrigin(self) -> str:
+        return self._options['shape']['origin']
+
+    def setShapeOrigin(self, value: str = 'box') -> None:
+        if isinstance(value, str):
+            value = value.lower()
+            if value not in self._origin:
+                print(f"\n{self.__class__.__name__}.setShapeOrigin(): "
+                      f"Unknown input value for 'origin' = '{value}' - setting to 'box' ...")
+                value = 'box'
+        else:
+            print(f"\n{self.__class__.__name__}.setShapeOrigin(): "
+                  f"Incorrect input value for 'origin' = '{value}' - setting to 'box' ...")
+            value = 'box'
+
+        self._options['shape']['origin'] = value
+
     # PITCH ANGLES
 
     def getAlpha(self) -> float:
@@ -628,7 +647,7 @@ class InputParser:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
-                              "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
+                              "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -695,13 +714,14 @@ class InputParser:
                     self.setShapeRadius(float(arg))
                 elif opt in ("-t", "--turns"):
                     self.setShapeTurns(int(arg))
-    
+
+                elif opt in ("--origin"):
+                    self.setShapeOrigin(arg.rstrip())
                 #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
                 #elif opt in ("--tstep"):
                 #    shape = 'ring'
                 #    nstep = int(arg)
                 #    if abs(nstep) > 0: shape = 'band'
-    
                 elif opt in ("--alpha"):
                     self.setAlpha(float(arg))
                 elif opt in ("--theta"):
@@ -816,7 +836,9 @@ class InputParser:
                                 help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-t", "--turns", type=int, default=1,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-    
+            parser.add_argument("--origin", type=str, default='box',
+                                help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
+
             #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #parser.add_argument("--tstep", type=int, default=1,
             #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
@@ -925,6 +947,9 @@ class InputParser:
 
             if args.dmin :
                 self.setMinDist(float(args.dmin))
+
+            if args.origin:
+                self.setShapeOrigin(args.origin.rstrip())
 
             # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #if args.tstep :  # elif opt in ("--tstep"):

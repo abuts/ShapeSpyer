@@ -160,6 +160,8 @@ class help:
    RNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
    opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
    TURNS      = "number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1* => a single ring}"
+   opt_origin = "    n/a     | --origin=<ORIGIN> : "
+   ORIGIN     = "center the structure by using either bounding 'box', 'COG' or 'COM' {'box'*}"
    #opt_tstep  = "    n/a     | --tstep=<TSTEP>   : "
    #TSTEP      = "number of steps (open rings) per a full turn in a band spiral {1* => a single ring}"
    opt_alpha  = "    n/a     | --alpha=<ALPHA>   : "
@@ -223,6 +225,7 @@ class help:
        print(self.opt_rnames + self.RNAMES)
        print(self.opt_cavr + self.CAVR)
        print(self.opt_turns + self.TURNS)
+       print(self.opt_origin + self.origin)
        #print(self.opt_smiles + self.SMILES)
        #print(self.opt_tstep + self.TSTEP)
        print(self.opt_alpha + self.ALPHA)

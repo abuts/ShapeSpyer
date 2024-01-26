@@ -3,30 +3,13 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2022     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
-shape.py::main(): Check globals:
- DMIN = 0.5, BUFF = 2.0,
- Pi = 3.141592653589793, 2*pi = 6.283185307179586
- TINY = 1e-08, HUGE = 1e+100
-
-shape.py::main(): 'yaml' found in sys.modules - proceeding ...
-
-InputParser.readYaml(0): argd = {'directory': {'input': 'inp', 'output': '.'}, 'input': {'file': 'smiles_SDS.sml'}, 'output': {'file': 'config_smiles_SDS.gro'}, 'molecule': {'names': 'SO4C12'}, 'shape': {'type': 'smiles'}}
-
-InputParser.readYaml(1): options = {'directory': {'input': 'inp', 'output': '.'}, 'input': {'file': 'smiles_SDS.sml', 'base': 'config_inp', 'ext': None, 'box': 'config.box'}, 'output': {'file': 'config_smiles_SDS.gro', 'base': 'config_out', 'ext': None}, 'shape': {'type': 'smiles', 'radius': 0.25, 'turns': 1}, 'molecule': {'number': 1, 'resnm': 'ANY', 'names': ['SO4C12'], 'indices': [], 'molid': -1, 'mring': 1}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'sbuff': 2.0, 'mint': [], 'mext': [], 'fracs': [], 'nstep': 0, 'nlatt': 1, 'nlatx': 1, 'nlaty': 1, 'nlatz': 1}, 'flags': {'rev': False, 'pin': False, 'fxz': False, 'wav': False, 'box': False, 'random': False}}
-
-InputParser.readYaml(2): options = {'directory': {'input': 'inp', 'output': '.'}, 'input': {'file': 'smiles_SDS.sml', 'base': 'config_inp', 'ext': None, 'box': 'config.box'}, 'output': {'file': 'config_smiles_SDS.gro', 'base': 'config_smiles_SDS', 'ext': None, 'extension': '.gro'}, 'shape': {'type': 'smiles', 'radius': 0.25, 'turns': 1}, 'molecule': {'number': 1, 'resnm': 'ANY', 'names': ['SO4C12'], 'indices': [], 'molid': -1, 'mring': 1}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'sbuff': 2.0, 'mint': [], 'mext': [], 'fracs': [], 'nstep': 0, 'nlatt': 1, 'nlatx': 1, 'nlaty': 1, 'nlatz': 1}, 'flags': {'rev': False, 'pin': False, 'fxz': False, 'wav': False, 'box': False, 'random': False}}
-shape.py::main(): Input cavity radius < 0.5 nm - reset!
-
-shape.py::main(): Check globals:
- DMIN = 0.5, BUFF = 2.0,
- Pi = 3.141592653589793, 2*pi = 6.283185307179586
- TINY = 1e-08, HUGE = 1e+100
-
+shape.py::main(): Got dir_inp = 'inp' =?= dir_out = '.'
+shape.py::main(): Verbose mode is OFF
 shape.py::main(): Parsing the arguments, options and parameters - DONE
 
 shape.py::main(): Input file extension: '.sml'
@@ -36,22 +19,15 @@ shape.py::main(): Requested molecule names and ids: ['SO4C12'] -> SO4C12 & [-1] 
 shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
 
 
-shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
-
-shape.py::main(): names suffix = 'SO4C12' =?= 'SO4C12' (rnames) ...
+shape.py::main(): Number of surfaces to generate msurf = 1 0 -> [] ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
-
-shape.py::main(): base name = 'config_smiles_SDS_SO4C12_smiles' => 'config_smiles_SDS_SO4C12_smiles.gro' (fout) ...
-
-shape.py::main(): user-provided output file name = 'config_smiles_SDS.gro'
-shape.py::main(): Doing: input 'smiles_SDS.sml' => output 'config_smiles_SDS.gro'
+shape.py::main(): Doing: input 'smiles_SDS.sml' => output 'config_smiles_SO4C12.gro'
 
 smlFile.readInSmiles(): Reading Smiles file 'inp/smiles_SDS.sml' from line # 0 (file is_open = True)...
-smlFile.readInSmiles(): reading in 1 SMILES strings ...
 
 smlFile.readInSmiles(): Read-in Mmols = 1, Msmiles = 1, MolNames = ['SO4C12']
-smlFile.readInSmiles(): File 'inp/smiles_SDS.sml' successfully read: lines = 9 & Mmols = 1
+smlFile.readInSmiles(): File 'inp/smiles_SDS.sml' successfully read: lines = 10 & Mmols = 1
 
 shape.py::main(): Will generate molecules from scratch with SMILES: [[('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS', 'SO4C12')]] with double bond 'kinks' for atoms ['C', 'O', 'P']
 
@@ -239,7 +215,7 @@ Smiles.getTopology(): Final list of elements for SMILES 'S([O-])(=O)(=O)OCCCCCCC
 (14, ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0)], 'branch': [], 'rings': [], 'runits': []}])
 (15, ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(16, 1.0)], 'branch': [], 'rings': [], 'runits': []}])
 (16, ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'branch': [], 'rings': [], 'runits': []}])
-with counts = [('S', 1), ('O', 4), ('C', 12)], 17 in total
+with counts = [('O', 4), ('C', 12), ('S', 1)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 56 ...
@@ -616,8 +592,8 @@ Smiles.getMolecule(): Obtained molecule 'SDS' coords ...
 shape.py::main(): Added new molecule 0 based on SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC' - 
  name = 'Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 42.0, charge: 0.0, nitems: 42; rvec: Vec3 => [ 7.135158730158729 5.28677630773884e-18 -4.4963012149735055 ] }', chemf = 'SO4C12', natoms = 42) ...
 
-groFile.writeOutMols(): Ready for writing GRO file './config_smiles_SDS.gro' ...
-groFile.writeOutMols(): Writing GRO file './config_smiles_SDS.gro' from line # 0 ...
-groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './config_smiles_SDS.gro' ...
-groFile.writeOutMols(): File './config_smiles_SDS.gro' successfully written: lines = 45 : n_mols = 1 & n_atms = 42 / 42
+groFile.writeOutMols(): Ready for writing GRO file './config_smiles_SO4C12.gro' ...
+groFile.writeOutMols(): Writing GRO file './config_smiles_SO4C12.gro' from line # 0 ...
+groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './config_smiles_SO4C12.gro' ...
+groFile.writeOutMols(): File './config_smiles_SO4C12.gro' successfully written: lines = 45 : n_mols = 1 & n_atms = 42 / 42
 

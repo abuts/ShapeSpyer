@@ -161,7 +161,7 @@ class help:
    opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
    TURNS      = "number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1* => a single ring}"
    opt_origin = "    n/a     | --origin=<ORIGIN> : "
-   ORIGIN     = "center the structure by using either bounding 'box', 'COG' or 'COM' {'box'*}"
+   ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
    #opt_tstep  = "    n/a     | --tstep=<TSTEP>   : "
    #TSTEP      = "number of steps (open rings) per a full turn in a band spiral {1* => a single ring}"
    opt_alpha  = "    n/a     | --alpha=<ALPHA>   : "

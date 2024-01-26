@@ -1,0 +1,8 @@
+39c39
+<   base: configC_C12SO4_smiles_az_cog
+---
+>   base: configY_C12SO4_smiles_az_cog
+41c41
+<   file: configC_C12SO4_smiles_az_cog.gro
+---
+>   file: configY_C12SO4_smiles_az_cog.gro

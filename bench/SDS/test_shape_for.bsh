@@ -1,0 +1,109 @@
+#!/bin/bash
+
+# check the options
+if [ $# -lt 5 ]; then
+
+  echo
+  echo "Five parameters are expected: <mname> <mconf> <shape> <opts> <suffix>! - TEST FAILED"
+  echo
+  exit 1
+
+fi
+
+MNAME=$1
+MCONF=$2
+SHAPE=$3
+OTHER="$4"
+SUFFX="$5"
+CONFIG="${MCONF}.gro"
+
+echo
+echo "> shape.py -i inp/${CONFIG} -o configC -x .gro -s ${SHAPE} -r ${MNAME} ${OTHER} > shapeC_${MCONF}_${SHAPE}_${SUFFX}.log"
+
+shape.py -i inp/${CONFIG} -o configC -x .gro -s ${SHAPE} -r ${MNAME} ${OTHER} > shapeC_${MCONF}_${SHAPE}_${SUFFX}.log
+
+[[ -f ./input-dump.yaml ]] && mv input-dump.yaml input-dumpC_${MCONF}_${SHAPE}_${SUFFX}.yaml
+
+echo
+echo "> shape.py -y input-${MCONF}-${MNAME}-${SUFFX}.yaml > shapeY_${MCONF}_${SHAPE}_${SUFFX}.log"
+
+shape.py -y input-${MCONF}_${SHAPE}_${SUFFX}.yaml > shapeY_${MCONF}_${SHAPE}_${SUFFX}.log
+
+[[ -f ./input-dump.yaml ]] && mv input-dump.yaml input-dumpY_${MCONF}_${SHAPE}_${SUFFX}.yaml
+
+diff input-dumpC_${MCONF}_${SHAPE}_${SUFFX}.yaml input-dumpY_${MCONF}_${SHAPE}_${SUFFX}.yaml > CLI_YAML.diff
+
+if [ -f ./configC_${MNAME}_${SHAPE}_${SUFFX}.gro ] && [ -f ./configY_${MNAME}_${SHAPE}_${SUFFX}.gro ]; then
+
+  DIFF="$(diff -q configC_${MNAME}_${SHAPE}_${SUFFX}.gro configY_${MNAME}_${SHAPE}_${SUFFX}.gro | grep differ)"
+
+  if [[ "$DIFF" != "" ]]; then
+    echo
+    echo "Generated configurations '$DIFF'! - TEST FAILED"
+    echo
+
+    exit 1
+  fi
+
+else
+
+  if ! [ -f ./configC_${MNAME}_${SHAPE}_${SUFFX}.gro ]; then
+    echo
+    echo "Output file 'configC_${MNAME}_${SHAPE}_${SUFFX}.gro' not found!"
+  fi
+  if ! [ -f ./configY_${MNAME}_${SHAPE}_${SUFFX}.gro ]; then
+    echo
+    echo "Output file 'configY_${MNAME}_${SHAPE}_${SUFFX}.gro' not found!"
+  fi
+  echo
+  echo "Some of the output files are missing! - TEST FAILED"
+  echo
+
+  exit 1
+fi
+
+if [ -f ./out/configC_${MNAME}_${SHAPE}_${SUFFX}.gro ]; then
+
+  DIFF="$(diff -q configC_${MNAME}_${SHAPE}_${SUFFX}.gro out/configC_${MNAME}_${SHAPE}_${SUFFX}.gro | grep differ)"
+
+  if [[ "$DIFF" != "" ]]; then
+    echo
+    echo "New and old configurations 'configC_${MNAME}_${SHAPE}_${SUFFX}.gro' differ! - TEST FAILED"
+    echo
+
+    exit 1
+  fi
+else
+  echo
+  echo "Output file 'out/configC_${MNAME}_${SHAPE}_${SUFFX}.gro' not found! - TEST FAILED"
+  echo
+
+  exit 1
+fi
+
+if [ -f ./out/configY_${MNAME}_${SHAPE}_${SUFFX}.gro ]; then
+
+  DIFF="$(diff -q configY_${MNAME}_${SHAPE}_${SUFFX}.gro out/configY_${MNAME}_${SHAPE}_${SUFFX}.gro | grep differ)"
+
+  if [[ "$DIFF" != "" ]]; then
+    echo
+    echo "New and old configurations 'configY_${MNAME}_${SHAPE}_${SUFFX}.gro' differ! - TEST FAILED"
+    echo
+
+    exit 1
+  fi
+else
+  echo
+  echo "Output file 'out/configY_${MNAME}_${SHAPE}_${SUFFX}.gro' not found! - TEST FAILED"
+  echo
+
+  exit 1
+fi
+
+echo
+echo "Output files have not changed - TEST PASSED"
+echo
+
+rm -fv config* *log *input-dump*yaml *diff
+
+exit 0

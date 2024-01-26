@@ -142,7 +142,7 @@ class InputParser:
     _iexts  = {_sgro, _sxyz, _ssml} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
     _oexts  = {_sgro, _sxyz} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
     _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
-    _origin = {'box', 'cog', 'com'}
+    _origin = {'cog', 'com', 'cob'}
 
     # AB: default surface XYZ file
     _fwav = 'config_wav.xyz'
@@ -195,7 +195,7 @@ class InputParser:
                                    'lring' : 10,      # default number of molecules in the largest (equatorial) ring
                                    'turns' : 1,
                                    'nstep' : 0,
-                                   'origin': 'box'  # center structure by bounding 'box', 'COG' or 'COM'
+                                   'origin': 'cog'  # the origin is either COG, COM or COB (center of bounding box)
                                    },
                          # PITCH ANGLES for molecules or other subunits within the shape
                          'angle': {'alpha': 0.0,
@@ -429,17 +429,17 @@ class InputParser:
     def getShapeOrigin(self) -> str:
         return self._options['shape']['origin']
 
-    def setShapeOrigin(self, value: str = 'box') -> None:
+    def setShapeOrigin(self, value: str = 'cog') -> None:
         if isinstance(value, str):
             value = value.lower()
             if value not in self._origin:
                 print(f"\n{self.__class__.__name__}.setShapeOrigin(): "
-                      f"Unknown input value for 'origin' = '{value}' - setting to 'box' ...")
-                value = 'box'
+                      f"Unknown input value for 'origin' = '{value}' - setting to 'cog' ...")
+                value = 'cog'
         else:
             print(f"\n{self.__class__.__name__}.setShapeOrigin(): "
-                  f"Incorrect input value for 'origin' = '{value}' - setting to 'box' ...")
-            value = 'box'
+                  f"Incorrect input value for 'origin' = '{value}' - setting to 'cog' ...")
+            value = 'cog'
 
         self._options['shape']['origin'] = value
 
@@ -545,9 +545,38 @@ class InputParser:
     def setFlagRandom(self, value: bool) -> None:
         self._options['flags']['random'] = value
 
+    def dumpYaml(self, fname: str = 'input-dump.yaml') -> None:
+        # AB: making sure PyYaml module is found and loading correctly!
+        pyyaml = 'yaml'
+        if pyyaml in sys.modules:
+            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
+        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
+            # here we do the actual 'import module'
+            # module = importlib.util.module_from_spec(spec)
+            # sys.modules[pyyaml] = module
+            # spec.loader.exec_module(module)
+            yaml = importlib.util.module_from_spec(spec)
+            sys.modules[pyyaml] = yaml
+            spec.loader.exec_module(yaml)
+            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+        else:
+            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} module was not found! - FULL STOP!!!")
+            print(f"{self.__class__.__name__}.dumpYaml(): Please use command line options instead!..")
+            sys.exit(0)
+        yaml = sys.modules[pyyaml]
+
+        yamlName = "input-dump.yaml"
+        if fname != '':
+            yamlName = fname
+        if os.path.isfile(yamlName):
+            print(f"\n{self.__class__.__name__}.dumpYaml(): : File '{yamlName}' exists - overwriting!..")
+
+        with open(yamlName, 'w') as yamlFile:
+            yaml.dump(self._options, yamlFile, default_flow_style=False)
+
     # Reading YAML input file
 
-    def readYaml(self, yamlName):
+    def readYaml(self, fname: str = 'input.yaml') -> None:
         """
         Takes a .yaml file containing a set of parameters, and updates the options dictionary (``self``)
         with these parameters accordingly.
@@ -559,7 +588,7 @@ class InputParser:
         # AB: making sure PyYaml module is found and loading correctly!
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
-            print(f"{self.__class__.__name__}.parseYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
+            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
         elif (spec := importlib.util.find_spec(pyyaml)) is not None:
             # here we do the actual 'import module'
             # module = importlib.util.module_from_spec(spec)
@@ -568,18 +597,20 @@ class InputParser:
             yaml = importlib.util.module_from_spec(spec)
             sys.modules[pyyaml] = yaml
             spec.loader.exec_module(yaml)
-            print(f"{self.__class__.__name__}.parseYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
         else:
-            print(f"{self.__class__.__name__}.parseYaml(): {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{self.__class__.__name__}.parseYaml(): Please use command line options instead!..")
+            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} module was not found! - FULL STOP!!!")
+            print(f"{self.__class__.__name__}.readYaml(): Please use command line options instead!..")
             sys.exit(0)
 
         yaml = sys.modules[pyyaml]
 
+        yamlName = "input.yaml"
+        if fname != '':
+            yamlName = fname
+
         with open(yamlName, 'r') as yamlFile:
             argd = yaml.safe_load(yamlFile)
-            # if len(argd['directory']) == 1:
-            #     argd['output']['path'] = argd['input']['path']
 
         print(f"\n{self.__class__.__name__}.readYaml(0): argd = {argd}")
 
@@ -620,7 +651,7 @@ class InputParser:
 
     # CLI parsing
 
-    def parseCLI(self, argv):
+    def parseCLI(self, argv) -> None:
         """
         Takes a set of command-line arguments, and updates the options dictionary (``self``)
         with the parameters accordingly.
@@ -836,7 +867,7 @@ class InputParser:
                                 help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-t", "--turns", type=int, default=1,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-            parser.add_argument("--origin", type=str, default='box',
+            parser.add_argument("--origin", type=str, default='cog',
                                 help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
 
             #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns

@@ -223,6 +223,7 @@ def main(argv):
 
     fmax  = 0
     msurf = len(inpPars.getMolFracs())
+    print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
     if msurf > 2:
         print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
               f"are not supported yet - FULL STOP!!!")
@@ -840,7 +841,7 @@ def main(argv):
                     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               nmols=inpPars.getShapeLring(),
-                                                              frcl=inpPars.getMolFracs(), # mpick=mpick,
+                                                              frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())
@@ -854,12 +855,10 @@ def main(argv):
 
                 elif ishape == 3:  # ball = spherical micelle
 
-                    #frcl = inpPars.getMolFracs()
-                    #if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
                     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               nmols=inpPars.getShapeLring(),
-                                                              frcl=inpPars.getMolFracs(), # mpick=mpick,
+                                                              frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())
@@ -873,14 +872,12 @@ def main(argv):
 
                 elif ishape == 2:  # rod/cylinder with caps
 
-                    frcl = inpPars.getMolFracs()
-                    if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
                     Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         mols_inp=mols_in, mols_out=mols_out).make(
                                                              alpha=inpPars.getAlpha(),
                                                              theta=inpPars.getTheta(),
                                                              nmols=inpPars.getShapeLring(),
-                                                             frcs=frcl,
+                                                             frcs=inpPars.getMolFracs(),
                                                              is_flatxz=inpPars.getFlagFxz(),
                                                              is_invert=inpPars.getFlagRev(),
                                                              is_pinned=inpPars.getFlagPin())
@@ -903,14 +900,12 @@ def main(argv):
 
                 else:  # ring/stack/spiral (depending on input)
 
-                    frcl = inpPars.getMolFracs()
-                    if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),
-                                                              frcs=frcl,
+                                                              frcs=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())

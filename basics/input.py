@@ -328,6 +328,18 @@ class InputParser:
         else:
             self._options['molecule']['fracs'].append(value)
 
+    def setMolFracsFromStr(self, arg: str) -> None:
+        fracs = []
+        frclist = arg.strip().replace('[', '').replace(']', '').split(';')
+        for frcl in frclist:
+            fracs.append([])
+            frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+            for frc in frcs:
+                fracs[-1].append(float(frc))
+        self._options['molecule']['fracs'] = fracs
+        print(f"{self.__class__.__name__}.setMolFracsFromStr(): Species' fractions = "
+              f"{self._options['molecule']['fracs']}")
+
     def delMolFracs(self) -> None:
         self._options['molecule']['fracs'].clear()
 
@@ -637,7 +649,10 @@ class InputParser:
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
-        if len(self._options['molecule']['fracs']) > 0:
+
+        if isinstance(self._options['molecule']['fracs'],str):
+            self.setMolFracsFromStr(self._options['molecule']['fracs'])
+        elif len(self._options['molecule']['fracs']) > 0:
             self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
             self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
 
@@ -771,11 +786,24 @@ class InputParser:
                     self.setFlagRev(True)
                 elif opt in ("--frc"):
                     self.setFlagRandom(True)
-                    #frclist = arg.strip().replace('[','').replace(']','').split(',')
-                    frclist = re.sub(r'[\[\]\(\)]', '', arg).split(',')
-                    self.setMolFracs([])
-                    for frcl in frclist:
-                        self.setMolFracs(float(frcl), 0, append=True)
+                    if isinstance(arg, str):
+                        self.setMolFracsFromStr(arg)
+                        # fracs = []
+                        # frclist = arg.strip().replace('[', '').replace(']', '').split(';')
+                        # for frcl in frclist:
+                        #     fracs.append([])
+                        #     frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+                        #     for frc in frcs:
+                        #         fracs[-1].append(float(frc))
+                        # self._options['molecule']['fracs'] = fracs
+                        #print(f"{self.__class__.__name__}.parseCLI(gopt): Species' fractions = "
+                        #      f"{self._options['molecule']['fracs']}")
+                    else:
+                        #frclist = arg.strip().replace('[','').replace(']','').split(',')
+                        frclist = re.sub(r'[\[\]\(\)]', '', arg).split(',')
+                        self.setMolFracs([])
+                        for frcl in frclist:
+                            self.setMolFracs(float(frcl), 0, append=True)
                 elif opt in ("--mint"):
                     #nums = arg.split(',')
                     nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -1011,11 +1039,25 @@ class InputParser:
     
             if args.frc :
                 self.setFlagRandom(True)
-                #frclist = args.frc.strip().replace('[','').replace(']','').split(',')
-                frclist = re.sub(r'[\[\]\(\)]', '', args.frc).split(',')
-                self.setMolFracs([])
-                for frcl in frclist:
-                    self.setMolFracs(float(frcl), 0, append=True)
+                if isinstance(args.frc, str):
+                    self.setMolFracsFromStr(args.frc)
+                    # fracs = []
+                    # frclist = args.frc.strip().replace('[', '').replace(']', '').split(';')
+                    # print(f"{self.__class__.__name__}.parseCLI(argp): Species' fractions list = {frclist}")
+                    # for frcl in frclist:
+                    #     fracs.append([])
+                    #     frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+                    #     for frc in frcs:
+                    #         fracs[-1].append(float(frc))
+                    # self._options['molecule']['fracs'] = fracs
+                    # print(f"{self.__class__.__name__}.parseCLI(argp): Species' fractions = "
+                    #       f"{self._options['molecule']['fracs']}")
+                else:
+                    #frclist = args.frc.strip().replace('[','').replace(']','').split(',')
+                    frclist = re.sub(r'[\[\]\(\)]', '', args.frc).split(',')
+                    self.setMolFracs([])
+                    for frcl in frclist:
+                        self.setMolFracs(float(frcl), 0, append=True)
     
             if args.mint :
                 #nums = args.mint.split(',')

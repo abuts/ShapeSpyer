@@ -176,12 +176,18 @@ def main(argv):
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
 
-    if abs(ishape) == 3 or abs(ishape) == 5 or ishape == 2:
+    if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         inpPars.setFlagPin(ishape < 0)
         ishape = abs(ishape)
         if inpPars.getShapeLring() > 1:
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi)) # min radius of the interior surface
-            inpPars.setShapeLring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
+            # min radius of the interior surface
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
+            lring = int(TINY + inpPars.getShapeRadius() * TwoPi / DMIN)
+            if lring != inpPars.getShapeLring():
+                print(f"\n{sname}::main(): WARNING! resetting largest ring number "
+                      f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
+            inpPars.setShapeLring(lring)
+            #inpPars.setShapeLring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
         else:
             inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
     else:
@@ -219,8 +225,8 @@ def main(argv):
               f"number of given molecule indices ({len(inpPars.getMolIDs())}) - "
               f"setting it to {mpick}")
         inpPars.setMolNpick(mpick)
-        #sys.exit(1)
 
+    sfrc  = ''
     fmax  = 0
     msurf = len(inpPars.getMolFracs())
     print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
@@ -241,10 +247,15 @@ def main(argv):
                 for frc in frcs:
                     fsum += frc
                 frcs[0] /= fsum
+                sfrc1 = '-'
+                for frc in frcs:
+                    sfrc += sfrc1+str(int(frc*100.0))
+                    sfrc1 = 'x'
                 for i in range(1, len(frcs)):
                     frcs[i] = frcs[i-1] + frcs[i]/fsum
+            sfrc = sfrc[1:]
             print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()} / "
-                  f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]}")
+                  f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]} -> '{sfrc}'")
         else:
             print(f"{sname}::main(): Min number of species' fractions ({fmin}) < 2 "
                   f"does not make sense for random placement ({inpPars.getMolNpick()}) - FULL STOP!!!")
@@ -348,7 +359,7 @@ def main(argv):
 
         if inpPars.getShapeTurns() == -1: inpPars.setShapeTurns(1)
 
-        if abs(inpPars.getShapeTurns()) > 1:
+        if abs(inpPars.getShapeTurns()) > 1:  # non-default TURNS (for a 'rod')
             inpPars.setOutBase(inpPars.getOutBase() + '_nt' + str(inpPars.getShapeTurns()))
         # AB: deprecated - ?
         # if inpPars.getShapeTurns() > 1:
@@ -361,33 +372,50 @@ def main(argv):
         # elif inpPars.getShapeNstep() < 0:
         #     inpPars.setOutBase(inpPars.getOutBase() + '_nstd' + str(abs(inpPars.getShapeNstep())))
 
-        if inpPars.getAlpha() > TINY:
+        if inpPars.getAlpha() > TINY:  # non-default LEFT
             inpPars.setOutBase(inpPars.getOutBase() + '_azml' + str(inpPars.getAlpha()))
-        elif inpPars.getAlpha() < -TINY:
+        elif inpPars.getAlpha() < -TINY:  # non-default RIGHT
             inpPars.setOutBase(inpPars.getOutBase() + '_azmr' + str(abs(inpPars.getAlpha())))
         else:
             inpPars.setAlpha(0.0)
 
-        if inpPars.getTheta() > TINY:
+        if inpPars.getTheta() > TINY:  # non-default UP
             inpPars.setOutBase(inpPars.getOutBase() + '_altu' + str(inpPars.getTheta()))
-        elif inpPars.getTheta() < -TINY:
+        elif inpPars.getTheta() < -TINY:  # non-default DOWN
             inpPars.setOutBase(inpPars.getOutBase() + '_altd' + str(abs(inpPars.getTheta())))
         else:
             inpPars.setTheta(0.0)
 
+        if inpPars.getMolFracs():
+            inpPars.setOutBase(inpPars.getOutBase() + '_frc' + sfrc)
+        if inpPars.getFlagRandom():
+            inpPars.setOutBase(inpPars.getOutBase() + '_rnd')
         if inpPars.getFlagFxz():
             inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
         if inpPars.getFlagRev():
             inpPars.setOutBase(inpPars.getOutBase() + '_rev')
-        if inpPars.getFlagRandom():
-            inpPars.setOutBase(inpPars.getOutBase() + '_frc')
         if inpPars.getFlagPin():
             inpPars.setOutBase(inpPars.getOutBase() + '_pin')
 
-        if inpPars.getFlagAlignZ():
+        if inpPars.getFlagAlignZ():  # aligning along OZ
             inpPars.setOutBase(inpPars.getOutBase() + '_az')
 
-        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeOrigin())
+        if inpPars.getShapeOrigin() != 'cog':  # non-default origin
+            inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeOrigin())
+
+        if inpPars.getMinDist() != 0.5:  # non-default DMIN
+            dm = DMIN
+            if dm < 1.0:
+                dm *= 10.0
+            sdm = "{:<5}".format(dm).strip().rstrip('0')
+            if sdm[-1:] == '.': sdm = sdm[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_dm' + sdm + 'A')
+
+        if inpPars.getSolvBuff() != 1.0:  # non-default BUFF
+            sb = inpPars.getSolvBuff()*10.0
+            sbf = "{:<5}".format(sb).strip().rstrip('0')
+            if sbf[-1:] == '.': sbf = sbf[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_sb' + sbf + 'A')
 
         fout = str(inpPars.getOutBase() + inpPars.getOutExt())
         if len(inpPars.getOutExt()) < 1:

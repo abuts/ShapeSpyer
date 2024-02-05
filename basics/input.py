@@ -44,7 +44,6 @@ import importlib.util
 from basics.help import *
 
 class InputParser:
-
     """
     Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
 
@@ -56,53 +55,51 @@ class InputParser:
         Directory containing the output file
 
     _options['input']['file'] : str
-        Input file containing structural information
+        Full name of input file containing structural information (to be only used per se)
     _options['input']['base'] : str
-        Basename of input file
+        Basename of input file (to be only used with ``ext`` option)
     _options['input']['ext'] : str
-        Extension of input file
+        Extension of input file (to be only used with ``base`` option)
     _options['input']['box'] : str
         Input file specifying box dimensions (3 values) or cell matrix (9 values)
 
     _options['output']['file'] : str
-        Output configuration file name
+        Full name of output configuration file (to be only used per se)
     _options['output']['base'] : str
-        Basename of the output configuration file
+        Basename of the output configuration file (to be only used with 'ext' option)
     _options['output']['ext'] : str
-        Extension of the output configuration file
+        Extension of the output configuration file (to be only used with 'base' option)
+
+    _options['molecule']['names'] : list
+        Name(s) of molecules (species) to pick up from input
+    _options['molecule']['mint'] : list
+        Interior atom indices (one per input species), placed closer to the center
+    _options['molecule']['mext'] : list
+        Exterior atom indices (one per input species), placed farther from the center
+    _options['molecule']['fracs'] : list
+        Fractions of molecular species in the output structure (i.e. its composition)
+    _options['molecule']['molids'] : list
+        Index(ices) of molecular species to pick up from input (only if 'names' unspecified)
+    _options['molecule']['npick'] : int
+        Number of molecules (species) to pick up from input (only used internally)
 
     _options['shape']['type'] : str
         Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}
     _options['shape']['radius'] : float
-        Radius of internal cavity in the centre of the output structure
+        Radius of the internal cavity in the centre of the output structure
     _options['shape']['lring'] : int
-        Number of molecules in the largest ring within the output structure
+        Number of molecules in the largest ring within the output structure (e.g. equator in a ball)
     _options['shape']['turns'] : int
-        Number of full turns in a 'rod' (i.e. stack of rings) or a band spiral
-    _options['shape']['nstep'] : int
-        Number of layer steps per turn in a pitched band
-
-    _options['molecule']['npick'] : int
-        Number of molecules (species) to pick up from input
-    _options['molecule']['names'] : list
-        Name(s) of molecular species to pick up from input
-    _options['molecule']['molids'] : list
-        Index(ices)  of molecular species to pick up from input
-    _options['molecule']['fracs'] : list
-        Composition: fractions of molecular species in the output structure
-    _options['molecule']['mint'] : list
-        'Interior' atom indices (one per input species), closer to the centre
-    _options['molecule']['mext'] : list
-        'Exterior' atom indices (one per input species), farther from the centre
+        Number of full turns in a 'rod' (i.e. stack of rings)
 
     _options['angle']['alpha'] : float
-        Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
+        Initial azimuth angle (in XY plane)
     _options['angle']['theta'] : float
-        Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
+        Initial altitude angle (w.r.t. OZ axis)
 
     _options['other']['minDist'] : float
         Minimum distance between 'bone' atoms in the generated structure
-    _options['other']['sbuff'] : float
+    _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
     _options['other']['nlatt'] : int
         3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice
@@ -113,23 +110,25 @@ class InputParser:
     _options['other']['nlatz'] : int
         Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice
 
-    _options['flags']['rev'] : bool
-        Reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
-    _options['flags']['pin'] : bool
-        Create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
     _options['flags']['fxz'] : bool
-        Use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
+        Flag for using XZ-flattened initial molecule orientation to minimise its spread along Y axis
+    _options['flags']['rev'] : bool
+        Flag for reversing the order of 'bone' atoms (i.e. 'mint' becomes 'mext' and vice versa)
     _options['flags']['alignz'] : bool
         Align initial molecule configuration along Z axis (only valid with 'smiles' input for shape)
-    _options['flags']['box'] : bool
-        Read box dimensions or a cell matrix from a separate file
     _options['flags']['smiles'] : bool
-        SMILES string is specified as molecule shape to create
-    _options['flags']['random'] : bool
-        Random placement of molecules in a ball or vesicle
+        Flag for using SMILES string from input file (set ON with the option 'shape=smiles')
     """
+    # _options['shape']['nstep'] : int
+    #     Number of layer steps per turn in a pitched band (ad hoc, do not use!)
     # _options['flags']['wav'] : bool
     #     Reserved (to be defined)
+    # _options['flags']['pin'] : bool
+    #     Flag for creating a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc, do not use!)
+    # _options['flags']['inpbox'] : bool
+    #     Flag for box dimensions or a cell matrix read from a separate input file 'shape.box' (not implemented yet)
+    # _options['flags']['random'] : bool
+    #     Flag for random population of molecular species in a multicomponent structure (the only option for now)
 
     # DEFAULTS & CONVENTIONS
     _dinp = '.'
@@ -185,7 +184,7 @@ class InputParser:
                                       'mext'   : [],  # indices of exterior atoms (one per molecule)
                                       'fracs'  : [],  # fractions of molecular species in the shape
                                       'molids' : [],  # indices of molecules / species to pick up
-                                      'molid'  : -1,  # index of the first input molecule to pick up (deprecated?)
+                                      'molid'  : 1,   # index of the first input molecule to pick up (deprecated?)
                                       'npick'  : 1    # how many molecules to pick up (deprecated?)
                                       #'smiles' : []  # AB: consider adding SMILES directly in YAML input
                                       },
@@ -204,19 +203,19 @@ class InputParser:
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
                                    'slvBuff': 1.0,    # default solvation buffer around the shape / nm
-                                   'nlatt'  : 1,
-                                   'nlatx'  : 1,
-                                   'nlaty'  : 1,
-                                   'nlatz'  : 1
+                                   'nlatt'  : 0,
+                                   'nlatx'  : 0,
+                                   'nlaty'  : 0,
+                                   'nlatz'  : 0
                                    },
                          # FLAGS
-                         'flags':{ 'rev': False,
+                         'flags':{ 'fxz': False,
+                                   'rev': False,
                                    'pin': False,
-                                   'fxz': False,
                                    'wav': False,
-                                   'box': False,
-                                   'smiles': False,
                                    'alignz': False,
+                                   'smiles': False,
+                                   'inpbox': False,
                                    'random': False  # True
                                    }
                          }
@@ -540,10 +539,10 @@ class InputParser:
         self._options['flags']['wav'] = value
 
     def getFlagBox(self) -> bool:
-        return self._options['flags']['box']
+        return self._options['flags']['inpbox']
 
     def setFlagBox(self, value: bool) -> None:
-        self._options['flags']['box'] = value
+        self._options['flags']['inpbox'] = value
 
     def getFlagSmiles(self) -> bool:
         return self._options['flags']['smiles']
@@ -668,10 +667,10 @@ class InputParser:
 
     def parseCLI(self, argv) -> None:
         """
-        Takes a set of command-line arguments, and updates the options dictionary (``self``)
-        with the parameters accordingly.
+        Takes a set of command-line arguments, and updates the options dictionary
+        with the parameters accordingly (see ``self._options``).
 
-        :param argv: a list of the user-specified command-line arguments
+        :param argv: a list of the user-specified command-line arguments (ref ``shape.py --help``)
         :return: None
         """
 
@@ -869,7 +868,7 @@ class InputParser:
     
             parser.add_argument('-d','--dio', default='.', required=False, metavar='IODIR',
                                 help=hlp.DIRIO) #"directory(ies) for input/output files {'.'*}")
-            parser.add_argument('-b','--box', default='shape.box', required=False, metavar='IBOX',
+            parser.add_argument('-b','--box', default=None, required=False, metavar='IBOX',
                                 help=hlp.BOXINP) #"input file specifying box dimensions (3 values) or cell matrix (9 values) "
                                      #"{shape.box*/<name>.box}")
             parser.add_argument('-i','--inp', default='config_inp.gro', required=True, metavar='IFILE',
@@ -885,7 +884,7 @@ class InputParser:
                                 help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
             parser.add_argument("-p", "--npick", type=int, default=1,
                                 help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
-            parser.add_argument("-m", "--molids", default='-1',
+            parser.add_argument("-m", "--molids", default='1',
                                 help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
             parser.add_argument('-r', '--rnames', default='ANY', required=False,
                                 help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
@@ -916,13 +915,13 @@ class InputParser:
                                 help=hlp.MEXT) #
             parser.add_argument("--frc", default=[], required=False, #type=list,
                                 help=hlp.FRC)
-            parser.add_argument("--nl", type=int, default=1,
+            parser.add_argument("--nl", type=int, default=0,
                                 help=hlp.NL) #
-            parser.add_argument("--nx", type=int, default=1,
+            parser.add_argument("--nx", type=int, default=0,
                                 help=hlp.NX) #
-            parser.add_argument("--ny", type=int, default=1,
+            parser.add_argument("--ny", type=int, default=0,
                                 help=hlp.NY) #
-            parser.add_argument("--nz", type=int, default=1,
+            parser.add_argument("--nz", type=int, default=0,
                                 help=hlp.NZ) #
     
             # switches

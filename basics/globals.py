@@ -58,9 +58,9 @@ global InvM0; InvM0 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]
 global InvM1; InvM1 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]
 global InvM2; InvM2 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 0.0]]
 
-global mnmol; mnmol = []
-global mnatm; mnatm = []
-global molnm; molnm = []
+#global mnmol; mnmol = []
+#global mnatm; mnatm = []
+#global molnm; molnm = []
 
 random.seed(127)
 # random.seed()

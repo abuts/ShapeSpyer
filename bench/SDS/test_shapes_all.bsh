@@ -1,0 +1,27 @@
+#!/bin/bash
+
+./test_shape_for.bsh SDS.sml ".gro" C12SO4 smiles "--alignz"
+
+./test_shape_for.bsh SDS.sml ".gro" SO4C12 smiles "--alignz"
+
+./test_shape_for.bsh SDS-single2.gro ".gro" SDS ring "-l 15 --fxz"
+
+./test_shape_for.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz"
+
+./test_shape_for.bsh SDS-single2.gro ".gro" SDS rod "-l 15 -t 10 --fxz"
+
+./test_shape_for.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz"
+
+./test_shape_for.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 15 --fxz --mint=41 --mext=0"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 15 --fxz --mint=41 --mext=0 --dmin=0.4 --sbuff=1.1"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 15 --fxz --mint=41 --mext=0 --dmin=0.45 --sbuff=1.1"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 16 --fxz --mint=41 --mext=0 --dmin=0.4 --sbuff=1.1"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 16 --fxz --mint=41 --mext=0 --dmin=0.45 --sbuff=1.1"
+
+

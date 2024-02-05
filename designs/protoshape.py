@@ -56,9 +56,9 @@ class Ring(object):
         Radius of the *interior* circle on which each molecule's 'bone' *internal* atoms are placed
     ovec : [float,float,float]
         Radius-vector for the *origin* (centre) of the created 'ring'
-    mols_inp : MoleculeSet
+    mols_inp : MoleculeSet list
         A minimal set of *distinct* molecular species (input)
-    mols_out : list
+    mols_out : MoleculeSet list
         The *final* set (list) of molecules arranged in a ring configuration in XY plane (output)
 
     """
@@ -226,6 +226,7 @@ class Ring(object):
         # rotation angle in the XY plane
         aphi0 = 0.0
 
+        #if len(frcs) > 0: frcs = frcs[0]
         mplace = len(frcs)
         mlast = 0
         # the loop produces one ring (disc) of molecules (each rotated around Z axis)
@@ -366,6 +367,11 @@ class Ring(object):
         # rotation angle in the XY plane
         aphi0 = 0.0
         natms = 0
+
+        # flatten the fraction list, if necessary
+        if isinstance(frcs,list) and len(frcs) > 0:
+            if isinstance(frcs[0],list):
+                frcs = frcs[0]
         mplace = len(frcs)
         #dzstp = dzmove / float(nmols)
         # the loop produces one ring (disc) of molecules (each rotated around Z axis)
@@ -502,8 +508,13 @@ class Ball(Ring):
         rminc = 0.0
         mmols = 1
         ipick = 0
+
         fracs = frcl
-        if len(frcl) > 1: fracs = frcl[0]
+        # flatten the fractions list if necessary
+        if isinstance(frcl,list) and len(frcl) > 0:
+            if isinstance(frcl[0],list):
+                fracs = frcl[0]
+
         for i in range(nturns):
             print(f"{self.__class__.__name__}.make(inner): "
                   f"Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
@@ -553,7 +564,12 @@ class Ball(Ring):
             rminc = 0.0
             mmols = 1
             ipick = 1
-            if len(frcl) > 1: fracs = frcl[1]
+
+            # flatten the fractions list if necessary
+            if isinstance(frcl, list) and len(frcl) > 1:
+                if isinstance(frcl[1], list):
+                    fracs = frcl[1]
+
             for i in range(nturns):
                 print(f"{self.__class__.__name__}.make(outer): "
                       f"Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
@@ -638,6 +654,11 @@ class Rod(Ring):
         else :
             self.nturns = nturns
         if rmin < TINY : rmin   = self.rint
+
+        # flatten the fractions list if necessary
+        if isinstance(frcs,list) and len(frcs) > 0:
+            if isinstance(frcs[0],list):
+                frcs = frcs[0]
 
         # start from the bottom with just one molecule and build up to the top symmetrically if possible
 

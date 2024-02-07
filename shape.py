@@ -595,29 +595,52 @@ def main(argv):
                 #
                 # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - END ***\n")
 #####
+                isreset_mint = False
                 if len(inpPars.getMolMint()) < len(mols_in):
+                    print(f"\n{sname}::main(): WARNING! number of mint indices {len(inpPars.getMolMint())} "
+                          f"< {len(mols_in)} (number of species read in) - resetting ...")
                     inpPars.delMolMint()
+                    isreset_mint = True
+                isreset_mext = False
                 if len(inpPars.getMolMext()) < len(mols_in):
+                    print(f"\n{sname}::main(): WARNING! number of mext indices {len(inpPars.getMolMext())} "
+                          f"< {len(mols_in)} (number of species read in) - resetting ...")
                     inpPars.delMolMext()
+                    isreset_mext = True
                 if ishape != 4 and abs(ishape) < 6:
                     for m in range(len(mols_in)):
                         for n in range(len(mols_in[m])):
-                            if mols_in[m][n].name in inpPars.getMolNames():
-                                if len(inpPars.getMolMint()) < m+1 :  # len(mols_in) :
+                            if not isreset_mext: mols_in[m][n].setBoneBeg(inpPars.getMolMext()[m])
+                            if not isreset_mext: mols_in[m][n].setBoneEnd(inpPars.getMolMint()[m])
+                    #if (isreset_mint or isreset_mext):
+                    for m in range(len(mols_in)):
+                        for n in range(len(mols_in[m])):
+                            if mols_in[m][n].name == 'SDS':
+                                if isreset_mext : mols_in[m][n].setBoneBeg(0)  # S-atom # 5 for the first C(H2) on SDS
+                                if isreset_mint : mols_in[m][n].setBoneEnd(38) # terminal C(H3)
+                            elif mols_in[m][n].name == 'CTA':
+                                if isreset_mext : mols_in[m][n].setBoneBeg(0)  # N-atom # 13 for the first C(H2) on C(10)TAB
+                                if isreset_mint : mols_in[m][n].setBoneEnd(40) # terminal C(H3) on C(10)TAB
+                            elif mols_in[m][n].name == 'DTA':
+                                if isreset_mext : mols_in[m][n].setBoneBeg(0)  # N-atom # 13 for the first C(H2) on C(12)TAB=DTAB
+                                if isreset_mint : mols_in[m][n].setBoneEnd(46) # terminal C(H3) on C(12)TAB=DTAB
+                            elif mols_in[m][n].name in inpPars.getMolNames():
+                                #if len(inpPars.getMolMint()) < m+1 or isreset_mint:  # len(mols_in) :
+                                if isreset_mint:
                                     mend = mols_in[m][n].nitems-1
                                     for ia in range(mols_in[m][n].nitems):
-                                        if mols_in[m][n][mend-ia].name[0] in {'C', 'N', 'S'}:
+                                        if mols_in[m][n][mend-ia].name[0:1] in ['C', 'N', 'S']:
                                             mend -= ia
                                             break
                                     inpPars.setMolMint(mend)
-                                if len(inpPars.getMolMext()) < m+1 :  # len(mols_in):
+                                #if len(inpPars.getMolMext()) < m+1 or isreset_mext:  # len(mols_in):
+                                if isreset_mext:
                                     mbeg = 1
                                     for ia in range(mols_in[m][n].nitems):
-                                        if mols_in[m][ia].name[0] in {'S','C','N'}:
+                                        if mols_in[m][n][ia].name[0:1] in ['S', 'N', 'C']:
                                             mbeg = ia
                                             break
                                     inpPars.setMolMext(mbeg)
-
                                 if inpPars.getMolMint()[m] < inpPars.getMolMext()[m]:
                                     mend = inpPars.getMolMext()[m]
                                     inpPars.setMolMext(inpPars.getMolMint()[m], m) #Need to be able to change items @ Mint and Mex indices
@@ -625,12 +648,6 @@ def main(argv):
                                     inpPars.setFlagRev(not inpPars.getFlagRev())
                                 mols_in[m][n].setBoneBeg(inpPars.getMolMext()[m])
                                 mols_in[m][n].setBoneEnd(inpPars.getMolMint()[m])
-                            elif mols_in[m][n].name == 'SDS':
-                                mols_in[m][n].setBoneBeg(5)  # for SDS
-                                mols_in[m][n].setBoneEnd(38) # for SDS
-                            elif mols_in[m][n].name == 'CTA':
-                                mols_in[m][n].setBoneBeg(16) # for CTAB10
-                                mols_in[m][n].setBoneEnd(40) # for CTAB10
                             if mols_in[m][n].getBoneBeg() > mols_in[m][n].getBoneEnd():
                                 mend = mols_in[m][n].getBoneBeg()
                                 mols_in[m][n].setBoneBeg(mols_in[m][n].getBoneEnd())

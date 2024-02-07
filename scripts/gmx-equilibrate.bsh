@@ -184,17 +184,31 @@ while [ ${iter} -le ${itermax} ]; do
             echo "Found a macro for restraints ..."
             if [ ! -f ${SNAME}-posres.gro ] ; then
                 echo
-                echo "The input file '${SNAME}-posres.gro' not found @ stage $iter - will try to substitute ..."
-                if [ -f ${TNAME}-posres.gro ] ; then
-                    echo "The input file '${TNAME}-posres.gro' found so doing:"
-                    echo "cp ${TNAME}-posres.gro  ${SNAME}-posres.gro"
-                    cp ${TNAME}-posres.gro  ${SNAME}-posres.gro
-                else
-                    echo "The input file '${TNAME}-posres.gro' not found so doing:"
-                    echo "cp ${SNAME}.gro  ${SNAME}-posres.gro"
-                    cp ${SNAME}.gro  ${SNAME}-posres.gro
-                fi
+                echo "The input file '${SNAME}-posres.gro' not found @ stage $iter - will try to create ..."
+                
+                MNAME="$(sed '3q;d' ${TNAME}.gro | sed -E 's/^[[:blank:]]+[0-9]+//1' | sed 's/ .*//' )"
+                
                 echo
+                echo "Doing: gmx-posres-gro.bsh ${SNAME}.gro '${MNAME}'"
+                
+                gmx-posres-gro.bsh ${SNAME}.gro "${MNAME}"
+                
+                let "status = $?"
+                
+                if [ $status -ne 0 ]; then
+                  echo
+                  echo "The input file '${SNAME}-posres.gro' still not found - will try to substitute ..."
+                  if [ -f ${TNAME}-posres.gro ] ; then
+                      echo "The input file '${TNAME}-posres.gro' found so doing:"
+                      echo "cp ${TNAME}-posres.gro  ${SNAME}-posres.gro"
+                      cp ${TNAME}-posres.gro  ${SNAME}-posres.gro
+                  else
+                      echo "The input file '${TNAME}-posres.gro' not found so doing:"
+                      echo "cp ${SNAME}.gro  ${SNAME}-posres.gro"
+                      cp ${SNAME}.gro  ${SNAME}-posres.gro
+                  fi
+                  echo
+                fi
             fi
             echo "Found a macro for restraints so doing:"
             echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-posres.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"

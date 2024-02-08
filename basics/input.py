@@ -1061,21 +1061,15 @@ class InputParser:
             if args.mint :
                 #nums = args.mint.split(',')
                 nums = re.sub(r'[\[\]\(\)]', '', args.mint).split(',')
-                if len(nums)>1:
-                    for num in nums:
-                        self.setMolMint((max(abs(int(num)), 0)))
-                else:
-                    self.setMolMint((max(abs(int(args.mint)), 0)))
-    
+                for num in nums:
+                    self.setMolMint((max(abs(int(num)), 0)))
+
             if args.mext :
                 #nums = args.mext.split(',')
                 nums = re.sub(r'[\[\]\(\)]', '', args.mext).split(',')
-                if len(nums)>1:
-                    for num in nums:
-                        self.setMolMext((max(abs(int(num)), 0)))
-                else:
-                    self.setMolMext((max(abs(int(args.mext)), 0)))
-    
+                for num in nums:
+                    self.setMolMext((max(abs(int(num)), 0)))
+
             if args.nl :
                 self.setNlatt(abs(args.nl)) #abs(int(args.nl))
                 self.setNlatx(self.getNlatt())

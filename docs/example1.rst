@@ -9,7 +9,8 @@ First, change to ``shapespyer/examples/SDS``. If starting from ``shapespyer`` di
 
   $ cd examples/SDS
   $ ls inp
-  config_smiles_C12SO4.gro  config_smiles_SO4C12.gro  SDS-single1.gro  SDS-single2.gro  smiles_SDS.sml
+  config_C12SO4_smiles.gro  config_SDS_smiles.gro  config_SO4C12_smiles.gro  config_SO4C12_smiles_az.gro  
+  SDS-single1.gro  SDS-single2.gro  smiles_SDS.sml
 
 
 A few sample coordinate files are provided (in Gromacs format) as well as an ``*.sml`` file containing 
@@ -93,23 +94,48 @@ command from within the current directory:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r 'SDS' > shape_smiles_for_SDS.log
+  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r SDS > shape_smiles_for_SDS.log
 
-In this case the fist SMILES string with name 'SDS' is used.
+In this case the fist SMILES string with name SDS is used, which corresponds to formula 'C12SO4'.
 
-Alternatively, user could specify a specific SMILES string with the chemical formula:
+Alternatively, user could pick up a specific SMILES string corresponding to a specific chemical formula 
+found in ``inp/smiles_SDS.sml``:
 
 .. code-block:: text
 
+  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r 'C12SO4' > shape_smiles_for_C12SO4.log
   $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r 'SO4C12' > shape_smiles_for_SO4C12.log
+
+In order to align the generated molecule along the OZ axis, one can use option ``--alignz``:
+
+.. code-block:: text
+
+  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r SO4C12 --alignz > shape_smiles_for_SO4C12_az.log
 
 In each case the resulting coordinate file is saved in the current directory (``./``):
 
 .. code-block:: text
 
   $ ls *smiles*
-  shape_smiles_for_SDS.log  config_smiles_SDS.gro
-  shape_smiles_for_SO4C12.log  config_smiles_SO4C12.gro
+  shape_smiles_for_SDS.log  config_SDS_smiles.gro
+  shape_smiles_for_SO4C12.log  config_SO4C12_smiles.gro 
+  shape_smiles_for_SO4C12_az.log  config_SO4C12_smiles_az.gro
+
+.. note::
+  The canonical SMILES string for SDS starts with the terminal CH3 group, whereas the Gromacs topology file 
+  'SDS.itp' used below follows a different convention - indexing atoms starting with S-atom. Therefore, 
+  below we are using 'config_SO4C12_smiles.gro' generated for 'SO4C12' SMILES string.
+
+.. note::
+  Another caveat about the Gromacs topology file 'SDS.itp' is that the O-atoms ordering in the sulfate (SO4) group 
+  is still different, even based on the SMILES string 'SO4C12': the O-atom connecting to the hydrocarbon tail is 
+  the 4-th within the SO4 group in SMILES, whereas it is the first O-atom in 'SDS.itp' topology file. Therefore, 
+  for the simulations below to proceed well, it is *crucial to swap the two lines for the corresponfing O-atoms!*
+
+.. code-block:: text
+
+  $ printf '%s\n' 4m7 7-m4- w q | ed -s config_SO4C12_smiles.gro
+  $ printf '%s\n' 4m7 7-m4- w q | ed -s config_SO4C12_smiles_az.gro
 
 It is advisable to store the newly created coordinate files in a separate directory to possibly use them later on:
 
@@ -117,10 +143,6 @@ It is advisable to store the newly created coordinate files in a separate direct
 
   $ mkdir outsml
   $ mv *smiles* outsml/
-
-.. note::
-  The canonical SMILES string for SDS starts with the terminal CH3 group, whereas the Gromacs topology files (.itp)
-  follow a different convention - indexing atoms starting with 'S-' atom.
 
 
 1. Generating a ring
@@ -135,7 +157,7 @@ structure and store the output file with the coordinates in subdirectory ``out``
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -l 16
+  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -l 16 > shape_ring_for_SDS-single1_l16.log
 
 Here we use the following options:
 
@@ -161,7 +183,7 @@ view. It is, however, easy to redirect this output to a *log file* by appending 
 '**2&>1 > shape.log**' instruction (both **stdout** and **stderr** outputs will be flushed into
 **shape.log** file).
 
-The generated structure (``out/config_ring_SDS-10.gro``) can be checked in a graphical
+The generated structure (``out/config1_SDS_ring_lr16.gro``) can be checked in a graphical
 MD visualisation software like **VMD**. Below we show its two views.
 
 a) In the XY plane (from above):
@@ -180,7 +202,7 @@ Compare this configuration with the one generated for the second SDS sample inpu
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single2.gro -o config -x .gro --shape='ring' -r 'SDS' -l 16
+  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 > shape_ring_for_SDS-single2_l16.log
 
 a) In the XY plane (from above):
 
@@ -195,15 +217,16 @@ b) Along the Z axiz:
   :alt: SDS ring configuration 2 viewed along Z axiz
 
 .. note::
-  If the original molecular configuration is not straight, the resulting structure will bear its 'orientation footprint'.
+  If the original molecular configuration is not straight, the resulting 
+  structure will bear its 'orientation footprint'.
 
-There is, however, an option ``--fxz`` that allows for automatically flattening the ring(s) by minimizing 
+There is, however, option ``--fxz`` that allows for automatically flattening the ring(s) by minimizing 
 the molecules' thickness in Z dimension, even when the original molecular configuration is not straight:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r 'SDS' -l 16 --fxz
-  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r 'SDS' -l 16 --fxz
+  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single1_l16_fxz.log
+  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single2_l16_fxz.log
 
 a) Sample 1 along the Z axiz:
 
@@ -221,7 +244,7 @@ Compare the previous configurations with the outcome of the following command:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro --shape='ring' -r 'SDS' -l 16 --mint=41 --mext=0
+  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape='ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_l16_mint41.log
 
 a) In the XY plane (from above):
 
@@ -235,38 +258,45 @@ b) Along the Z axiz:
   :width: 300
   :alt: SDS ring configuration 3 viewed along Z axiz
 
-In the latter case we used the perfectly straight configuration generated from SMILES starting with the head 'S' atom (index 0)
-and finishing with the end 'H' atom (index 41), so that the vector connecting them is almost perfectly aligned with the backbone.
+In the latter case we used the perfectly straight configuration generated 
+from SMILES starting with the head S-atom (index 0) and finishing with 
+the end H-atom (index 41), so that the vector connecting them is almost 
+perfectly aligned with the backbone (so we did not need to use ``--fxz`` option).
 
 .. note::
-  The two extra options in the latter command (``--mint=41 --mext=0``) allow for specifying the indices of the two atoms that 
-  define the molecule's 'bone' vector bridging between the 'interior' and 'exterior' surfaces of the generated structure. 
-  This convention adopted in Shapespyer enables additional flexibility for fine tuning the resulting molecular shape(s).
+  The two extra options in the latter command (``--mint=41 --mext=0``) allow for 
+  specifying the indices of the two atoms that define the molecule's 'bone' vector 
+  bridging between the 'interior' and 'exterior' surfaces of the generated structure. 
+  This convention adopted in Shapespyer enables additional flexibility for fine 
+  tuning the resulting molecular shape(s).
 
 .. note::
 
-  By default, Shapespyer uses the following 'bone' indices for SDS: ``--mint=38 --mext=0``, starting with 0 for 'S' atom 
-  and 38 for the last heavy atom, i.e. 'C' in the terminal 'CH3' group. User is advised to always check the indexing convention 
-  in the input files at hand and, if necessary, redefine the 'bone' vector by specifying --mint and --mext explicitly.
+  By default, Shapespyer uses the following 'bone' indices for SDS: ``--mint=38 --mext=0``, 
+  starting with 0 for 'S' atom and 38 for the last heavy atom, i.e. 'C' in the terminal 
+  'CH3' group. User is advised to always check the indexing convention in the input files 
+  at hand and, if necessary, redefine the 'bone' vector by specifying ``--mint`` and 
+  ``--mext`` explicitly.
 
 
 2. Generating a ball
 --------------------
 
-To generate a spherical micelle, we simply replace the argument ``ring`` for ``ball``. Noting that the straightened 
-molecular configuration above allows for placing SDS molecules closer to each other around the center, we can use 
-the ``--dmin`` option to reduce the minimal distance between the interior 'bone' atoms:
+To generate a spherical micelle, we simply replace the argument ``ring`` for ``ball``. 
+Noting that the straightened molecular configuration above allows for placing SDS molecules 
+closer to each other around the center, we can use the ``--dmin`` option to reduce 
+the minimal distance between the interior 'bone' atoms:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz --dmin=0.4 > shapeS-SDS-ball-16-dmin4A-fxz.log
+  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz --dmin=0.4 > shapeS-SDS-ball-16-dmin4A-fxz.log
 
-Note that here ``-n 16`` corresponds to the *max number of molecules on the equatorial ring* in the ball arrangement.
+Note that here ``-l 16`` corresponds to the *max number of molecules on the equatorial ring* in the ball arrangement.
 Since the script does not take in the total number of molecules from the input, some trial and error might be necessary 
 to obtain the micelle size close to the desired one. The number of molecules that were generated can be found in 
-the last line of the log file - it is 62 in this case. 
+the last line of the log file - it is 80 in this case. 
 
-The resulting molecular structure ``configS-ball_SDS-16-fxz.gro`` is illustrated below.
+The resulting molecular structure ``configS-ball_SDS-lr16-fxz.gro`` is illustrated below.
 
 .. image:: images/SDS62-NAT62-wTIP3-eq0-ini.png
   :width: 300
@@ -283,7 +313,7 @@ to form the caps is automatically adjusted to fit the arrangement.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz --dmin=0.4 > shapeS-SDS-rod-16-dmin4A-fxz-t10.log
+  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz --dmin=0.4 > shapeS-SDS-rod-16-dmin4A-fxz-t10.log
 
 The resulting molecular structure ``configS-rod_SDS-16-fxz_ndte-10.gro`` is illustrated below.
 
@@ -324,7 +354,7 @@ The specs for 'position restraints' are given at the end of the force-field file
 In this case the position restraining potential is applied atom-wise to 'S' atoms on SDS molecules and has 
 a spherically symmetric 'flat-bottom' form where a harmonic restraining force only acts on an atom if it is 
 found too far away from its *reference position*, i.e. outside of a sphere of the user-defined radius (2.0 nm). 
-The reference positions for all affected atoms are specified in a separate file: ``equil0/SDS62-NAT62-wTIP3-prest.gro``,
+The reference positions for all affected atoms are specified in a separate file: ``equil0/SDS62-NAT62-wTIP3-posres.gro``,
 in our case all being placed in the center of the simulation box, i.e. coinciding with the center of the micelle. 
 The restraints are activated in the simulation control ``.mdp`` file. For example, check the first line in 
 ``equil0/toppar/equil1.mdp``:
@@ -413,7 +443,7 @@ Now we are ready to prepare the solvated SDS system. For guidance on the usage o
    salt_ion2    - the negative salt ion name (must be found in the topology database; def: CLA)
 
 
-Thus, the setup with Na+ ions (counter-ions for S- atoms on SDS head groups) and water (flexible TIP3 model) 
+Thus, the setup with Na+ ions (counter-ions for S-atoms on SDS head groups) and water (flexible TIP3 model) 
 can be done as follows (one can check the number of atoms per SDS molecule either in ``SDS.itp`` or ``SDS62.gro``):
 
 .. code-block:: text
@@ -441,7 +471,7 @@ and to accomplish the setup for position restraints:
 
 .. code-block:: text
 
-  $ cp ../eqil0/SDS62-NAT62-wTIP3-prest.gro ./
+  $ cp ../eqil0/SDS62-NAT62-wTIP3-posres.gro ./
 
 For the equilibration script to work correctly, we also need to copy the initial ``.gro`` file for the system
 under the name corresponding to the 0-th (energy minimization) step:

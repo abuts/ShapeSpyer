@@ -196,8 +196,10 @@ class groFile(ioFile):
                 if is_another or resix != resip:
                 #if resnm != resnp or resix != resip:
                     # another molecule / residue found in input
-                    is_molin = ((resnm in resnames or resname == 'ANY') or resix in resids) \
-                               or resname == 'ALL'
+                    #is_molin = ((resnm in resnames or resname == 'ANY') or resix in resids) \
+                    is_molin = resnm in resnames or resname == 'ALL' or \
+                               (resname == 'ANY' and resix in resids)
+
                     if is_molin:
                         if is_another:
                         #AB: a species with a name different from the previous one

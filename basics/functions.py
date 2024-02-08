@@ -43,11 +43,11 @@ def vec_align_matrix(fi, ti, invM=InvM0):
     t = ti / npy.linalg.norm(ti)
     c = npy.dot(f, t)
     if (1.0 - c) < 2.0 * TINY:
-        #c = 1.0 - 2.0 * TINY
-        return npy.array(UnitM)
+        c = 1.0 - 2.0 * TINY
+        #return npy.array(UnitM)
     if (1.0 + c) < 2.0 * TINY:
-        #c = 2.0 * TINY - 1.0
-        return npy.array(invM)
+        c = 2.0 * TINY - 1.0
+        #return npy.array(invM)
     h = (1.0 - c) / (1.0 - c ** 2)
     v = npy.cross(f, t)
     #u = v / npy.linalg.norm(v)

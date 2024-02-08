@@ -373,6 +373,7 @@ class Ring(object):
             if isinstance(frcs[0],list):
                 frcs = frcs[0]
         mplace = len(frcs)
+        mpick  = len(mols_inp)
         #dzstp = dzmove / float(nmols)
         # the loop produces one ring (disc) of molecules (each rotated around Z axis)
         for k in range(nmols):
@@ -382,6 +383,8 @@ class Ring(object):
                 frnd = random.random()
                 while frnd > frcs[m]:
                     m += 1
+            elif mpick > 1:
+                m = k % mpick
 
             mlast = len(mols_out[m].items)
             mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))

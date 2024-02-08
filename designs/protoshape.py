@@ -249,12 +249,12 @@ class Ring(object):
             # else :
             #     m = 0
 
-            mint = mols_inp[m][0].bone_end  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-            mext = mols_inp[m][0].bone_beg  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+            mint = mols_inp[m][0].getBoneInt()  # .bone_end  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+            mext = mols_inp[m][0].getBoneExt()  # .bone_beg  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
 
             if is_invert:
-                mint = mols_inp[m][0].bone_beg
-                mext = mols_inp[m][0].bone_end
+                mint = mols_inp[m][0].getBoneExt()  # .bone_beg
+                mext = mols_inp[m][0].getBoneInt()  # .bone_end
 
             mmint = mint
             mmext = mext
@@ -389,8 +389,8 @@ class Ring(object):
             mlast = len(mols_out[m].items)
             mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
 
-            mint = mols_inp[m][0].bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-            # mext = mols_inp[m][0].bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+            mint = mols_inp[m][0].getBoneInt()  # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+            #mext = mols_inp[m][0].getBoneExt()  # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
 
             # shift vector along radial direction + Z-shift
             #vecz[2] += dzstp
@@ -547,6 +547,7 @@ class Ball(Ring):
             mmols = len(mols_inp)
             for m in range(mmols):
                 for n in range(len(mols_inp[m])):
+                    mols_inp[m][n].revBoneOrder()
                     mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=True)
                     rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
                     if rbmax < rblen[m]: rbmax = rblen[m]

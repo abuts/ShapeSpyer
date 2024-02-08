@@ -49,20 +49,24 @@ else
     exit 1
 fi
 
-if [ -f ./"input_${BNAME}_${SHAPE}.yaml" ]; then
 
-  mv -v input_${BNAME}_${SHAPE}.yaml input_${BNAME}_${SUFFIX}.yaml
+if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
+
+  cp -v ${INPDIR}/input_${BNAME}_${SUFFIX}.yaml ./
+
+elif [ -f ./"input_${BNAME}_${MNAME}_${SHAPE}.yaml" ]; then
+
+  cp -v input_${BNAME}_${MNAME}_${SHAPE}.yaml input_${BNAME}_${SUFFIX}.yaml
   cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
 
-elif [ ! -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
+else
+#if [ ! -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
     echo
     echo "Input file 'input_${BNAME}_${SHAPE}.yaml' not found (needed for a new test)!"
     echo "Input file '${INPDIR}/input_${BNAME}_${SUFFIX}.yaml' not found either!"
     echo
 
     exit 1
-else
-    cp -v ${INPDIR}/input_${BNAME}_${SUFFIX}.yaml ./
 fi
 
 echo
@@ -171,7 +175,7 @@ echo "TEST PASSED"
 #if [[ $REPLY == "Y" || $REPLY == "Yes" || $REPLY == "y" || $REPLY == "yes" ]]
 #then
 
-rm -fv *${BNAME}* *log *yaml *diff
+rm -fv *${BNAME}_${SUFFIX}* *log *diff
 
 #echo "All done!"
 #fi

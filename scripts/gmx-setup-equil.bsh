@@ -96,12 +96,10 @@ MNAME="$2"
 MATMS="$3"
 
 # take the first word in the seocnd line of $CONFI (must be the atom number in a .gro file)
-NATMS="$(sed -n '2{p;q}' $CONFI | cut -d' ' -f1)"
-#MATMS="$(sed -n '2{p;q}' $CONFI | cut -d' ' -f2)"
+NATMS="$(sed -n '2{p;q}' $CONFI)"
 #NATMS="$(head -2 $CONFI | tail -1 | cut -d' ' -f1)" - slower ???
 
-#let "NFATM = $(grep -c ${MNAME} ${CONFI})"
-let "NFATM = $(cat ${CONFI} | grep "${MNAME}" | wc -l)"
+let "NFATM = $(sed -e '1,2d' ${CONFI} | grep -c ${MNAME})"
 
 if [ $NATMS -ne $NFATM ]; then
   #echo
@@ -333,7 +331,7 @@ if [ $NIONS -gt 0 ]; then
       CNAME="$CNAME-${INAME}${NIONS}-w${WNAME}"
     fi
 
-    let "NFATM = $(cat ${CNAME}.gro | grep ${INAME} | wc -l)"
+    let "NFATM = $(sed -e '1,2d' ${CNAME}.gro | grep -c ${INAME})"
     if [ $NFATM -lt $NIONS ]; then
       #echo
       echo "The number of added ions '$INAME' ${NFATM} =/= ${NIONS} requested - FULL STOP!"
@@ -357,7 +355,7 @@ if [ $NSALT -gt 0 ]; then
     mv -v ${CNAME}-ions${NSALT}.gro ${CNAME}-${PNAME}${NSALT}.gro
     CNAME="$CNAME-${PNAME}${NSALT}"
 
-    let "NFATM = $(cat ${CNAME}.gro | grep ${PNAME} | wc -l)"
+    let "NFATM = $(sed -e '1,2d' ${CNAME}.gro | grep -c ${PNAME})"
     if [ $NFATM -lt $NSALT ]; then
       #echo
       echo "The number of added ions '$PNAME' ${NFATM} =/= ${NSALT} requested - FULL STOP!"
@@ -374,7 +372,7 @@ if [ $NSALT -gt 0 ]; then
     mv -v ${CNAME}-ions${NSALT}-w${WNAME}.gro ${CNAME}-${NNAME}${NSALT}-w${WNAME}.gro
     CNAME="$CNAME-${NNAME}${NSALT}-w${WNAME}"
 
-    let "NFATM = $(cat ${CNAME}.gro | grep ${NNAME} | wc -l)"
+    let "NFATM = $(sed -e '1,2d' ${CNAME}.gro | grep -c ${NNAME})"
     if [ $NFATM -lt $NSALT ]; then
       #echo
       echo "The number of added ions '$NNAME' ${NFATM} =/= ${NSALT} requested - FULL STOP!"
@@ -389,9 +387,14 @@ if [ $NSALT -gt 0 ]; then
   fi
 fi
 
-NATMS="$(sed -n '2{p;q}' ${CNAME}.gro | cut -d' ' -f1)"
+NATMS="$(sed -n '2{p;q}' ${CNAME}.gro)"
+echo
+echo "Number of atoms in file '${CNAME}.gro ' = $NATMS"
+echo "Number of atoms in solute = $MATMS * $NMOLS"
+echo "Number of ions added = $NIONS + 2 * $NSALT"
+
 let "NWATM = $NATMS - $MATMS * $NMOLS - $NIONS - $NSALT - $NSALT"
-let "NFATM = $(cat ${CNAME}.gro | grep TIP3 | wc -l)"
+let "NFATM = $(sed -e '1,2d' ${CNAME}.gro | grep -c TIP3)"
 if [ $NFATM -ne $NWATM ]; then
   #echo
   echo "The number of found atoms '$WNAME' ${NFATM} =/= ${NWATM} calculated - FULL STOP!"

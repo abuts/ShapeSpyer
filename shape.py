@@ -334,6 +334,19 @@ def main(argv):
         # AB: add unique solute (residue) names as a suffix to the output file name
         inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm() + '_' + inpPars.getShapeType())
 
+        if len(inpPars.getMolMint()) > 0:
+            smint = ''
+            for m in inpPars.getMolMint():
+                smint +=str(m) + '-'
+            smint = smint[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_mi' + smint)
+        if len(inpPars.getMolMext()) > 0:
+            smext = ''
+            for m in inpPars.getMolMext():
+                smext +=str(m) + '-'
+            smext = smext[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_mx' + smext)
+
         if inpPars.getMolNpick() > 1:
             #if npick != len(mint):
             #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "

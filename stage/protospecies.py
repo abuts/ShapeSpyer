@@ -1998,12 +1998,25 @@ class Molecule(AtomSet):
         if is_inverted:  # invert the bone vector
             self.setBoneOrderBegToEnd()
 
+    def revBoneOrder(self):
+        mint = self.bone_int
+        self.bone_int = self.bone_ext
+        self.bone_ext = mint
+
     def getBoneRvecIntToExt(self, be_verbose=False):
         rvec = None  # Vec3()
         if len(self.items) > 0:
             rvec = self.items[self.bone_ext].getRvec(be_verbose) - self.items[self.bone_int].getRvec(be_verbose)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.getBoneRvecIntExt(): no items set yet - skipping ..." )
+            print(f"{self.__class__.__name__}.getBoneRvecIntToExt(): no items set yet - skipping ..." )
+        return rvec
+
+    def getBoneRvecExtToInt(self, be_verbose=False):
+        rvec = None  # Vec3()
+        if len(self.items) > 0:
+            rvec = self.items[self.bone_int].getRvec(be_verbose) - self.items[self.bone_ext].getRvec(be_verbose)
+        elif be_verbose:
+            print(f"{self.__class__.__name__}.getBoneRvecExtToInt(): no items set yet - skipping ..." )
         return rvec
 
     #def alignBoneWithVec(self, avec=(1.0, 0.0, 0.0), norms=0.0, is_invert=False, be_verbose=False):
@@ -2015,7 +2028,8 @@ class Molecule(AtomSet):
         # if is_invert:  # invert the bone vector if required
         #     mint = self.bone_beg
         #     mext = self.bone_end
-        self.setBoneOrder(is_invert)
+        #self.setBoneOrder(is_invert)
+
         mint = self.bone_int
         mext = self.bone_ext
         vorg = self.items[mint].rvec.arr3()

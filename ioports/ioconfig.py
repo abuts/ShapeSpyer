@@ -136,15 +136,30 @@ class CONFIGFile(ioFile):
 
 
         # read in particle data: name (type), index and position
+        # and keep track of maximum extent of positions for box size if needed
 
+        min_x = max_x = min_y = max_y = min_z = max_z = 0.0
         for i in range(natms):
             words = content[headersize+(levcfg+2)*i].replace(',',' ').replace('\t',' ').split()
             name = words[0]
             gindex = int(words[1])
             atms.append(name)
-            words = content[headersize+(levcfg+2)*i+1].replace(',',' ').replace('\t',' ').lower().split() 
+            words = content[headersize+(levcfg+2)*i+1].replace(',',' ').replace('\t',' ').lower().split()
+            min_x = min(min_x, float(words[0]))
+            max_x = max(max_x, float(words[0])) 
+            min_y = min(min_y, float(words[1]))
+            max_y = max(max_y, float(words[1])) 
+            min_z = min(min_z, float(words[2]))
+            max_z = max(max_z, float(words[2])) 
             axyz.append([float(words[0]), float(words[1]), float(words[2])])
 
+        # if boundary condition = 0, set box dimensions using maximum particle position extents
+        
+        if incom==0:
+            box.append(2.0*max(max_x, abs(min_x)))
+            box.append(2.0*max(max_y, abs(min_y)))
+            box.append(2.0*max(max_z, abs(min_z)))
+            
         # error checking and message if completed successfully
             
         if ierr == 0:
@@ -174,14 +189,12 @@ class CONFIGFile(ioFile):
                 nout += len(mol)
 
         ierr  = 0
-        nlines = 0
         natms  = 0
         #resid  = 0
 
         # write simulation title (remark)
 
-        line = rem
-        self._fio.write('{0:s}\n'.format(rem))
+        self._fio.write('{0:80s}\n'.format(rem))
 
         # write information level (fixed to positions only), boundary condition 
         # (set to orthorhombic box) and number of particles

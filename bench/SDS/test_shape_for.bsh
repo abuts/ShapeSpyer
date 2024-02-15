@@ -12,7 +12,7 @@ fi
 
 FNAME=$1
 OFEXT=$2
-MNAME=$3
+MNAME="$3"
 SHAPE=$4
 OTHER="$5"
 
@@ -30,12 +30,16 @@ if [ -f ${INPDIR}/${CONFINP} ]; then
 
   shape.py --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
 
-  CONFOUT="$(ls CLI_${BNAME}_${MNAME}*${OFEXT})"
+  PATTERN="$(sed 's/\,/-/g' <<< CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
+  echo "Looking for pattern: 'CLI_${BNAME}_${MNAME}*${OFEXT}' -> ${PATTERN} ..."
+  CONFOUT="$(ls ${PATTERN})"
+  echo "CONFOUT = ${CONFOUT}"
+  #CONFOUT="$(ls CLI_${BNAME}_${MNAME}*${OFEXT})"
   #echo "CONFOUT = ${CONFOUT}"
 
   SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CLI_${BNAME}'//g' )"
   SUFFIX="${SUFFIX:1:${#SUFFIX}}"
-  #echo "SUFFIX = ${SUFFIX}"
+  echo "SUFFIX = ${SUFFIX}"
 
   mv -v ${BNAME}.log CLI_${BNAME}_${SUFFIX}.log
 
@@ -54,7 +58,11 @@ if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
 
   cp -v ${INPDIR}/input_${BNAME}_${SUFFIX}.yaml ./
 
-elif [ -f ./"input_${BNAME}_${MNAME}_${SHAPE}.yaml" ]; then
+elif [ -f ./"input_${BNAME}_${SUFFIX}.yaml" ]; then
+
+  cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+
+elif [ -f ./input_${BNAME}_${MNAME}_${SHAPE}.yaml ]; then
 
   cp -v input_${BNAME}_${MNAME}_${SHAPE}.yaml input_${BNAME}_${SUFFIX}.yaml
   cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
@@ -62,11 +70,22 @@ elif [ -f ./"input_${BNAME}_${MNAME}_${SHAPE}.yaml" ]; then
 else
 #if [ ! -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
     echo
-    echo "Input file 'input_${BNAME}_${SHAPE}.yaml' not found (needed for a new test)!"
-    echo "Input file '${INPDIR}/input_${BNAME}_${SUFFIX}.yaml' not found either!"
+    echo "Input file 'input_${BNAME}_${SUFFIX}.yaml' not found in ./ nor './${INPDIR}'!"
+    echo "Input file 'input_${BNAME}_${SHAPE}.yaml'  not found in ./ neither!"
     echo
 
-    exit 1
+    if [ -f ./dumpC_${BNAME}_${SUFFIX}.yaml ]; then
+        echo
+        echo "Will use 'dumpC_${BNAME}_${SUFFIX}.yaml' found in ./' ..."
+        echo
+
+        cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
+        sed -i 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+
+    else
+        exit 1
+    fi
 fi
 
 echo
@@ -159,8 +178,8 @@ if [[ "${NEWTEST1}" == "TRUE" ]] && [[ "${NEWTEST2}" == "TRUE" ]]; then
   echo "Output file '${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW TEST CASE CREATED"
   echo
 
-  mv -v *C*${BNAME}_${SUFFIX}* ./${REFDIR}/
-  mv -v *Y*${BNAME}_${SUFFIX}* ./${REFDIR}/
+  mv -v *C*${BNAME}_${SUFFIX}.* ./${REFDIR}/
+  mv -v *Y*${BNAME}_${SUFFIX}.* ./${REFDIR}/
 
   exit 0
 fi
@@ -175,7 +194,7 @@ echo "TEST PASSED"
 #if [[ $REPLY == "Y" || $REPLY == "Yes" || $REPLY == "y" || $REPLY == "yes" ]]
 #then
 
-rm -fv *${BNAME}_${SUFFIX}* *log *diff
+rm -fv *${BNAME}_${SUFFIX}.* *log *diff
 
 #echo "All done!"
 #fi

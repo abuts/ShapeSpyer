@@ -1,0 +1,202 @@
+#!/bin/bash
+
+# check the options
+if [ $# -lt 5 ]; then
+
+  echo
+  echo 'Five parameters are expected: <inp_file> <out_ext> <rname(s)> <shape> "<options>"! - TEST FAILED'
+  echo
+  exit 1
+
+fi
+
+FNAME=$1
+OFEXT=$2
+MNAME="$3"
+SHAPE=$4
+OTHER="$5"
+
+#CONFINP="${BNAME}.gro"
+CONFINP="${FNAME}"
+BNAME="${FNAME%.*}"
+
+INPDIR="inp"
+REFDIR="ref"
+
+if [ -f ${INPDIR}/${CONFINP} ]; then
+
+  echo
+  echo "> shape.py --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+
+  shape.py --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+
+  PATTERN="$(sed 's/\,/-/g' <<< CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
+  echo "Looking for pattern: 'CLI_${BNAME}_${MNAME}*${OFEXT}' -> ${PATTERN} ..."
+  CONFOUT="$(ls ${PATTERN})"
+  echo "CONFOUT = ${CONFOUT}"
+  #CONFOUT="$(ls CLI_${BNAME}_${MNAME}*${OFEXT})"
+  #echo "CONFOUT = ${CONFOUT}"
+
+  SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CLI_${BNAME}'//g' )"
+  SUFFIX="${SUFFIX:1:${#SUFFIX}}"
+  echo "SUFFIX = ${SUFFIX}"
+
+  mv -v ${BNAME}.log CLI_${BNAME}_${SUFFIX}.log
+
+  [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
+
+else
+    echo
+    echo "Input file '${INPDIR}/${CONFINP}' not found! - TEST FAILED"
+    echo
+
+    exit 1
+fi
+
+
+if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
+
+  cp -v ${INPDIR}/input_${BNAME}_${SUFFIX}.yaml ./
+
+elif [ -f ./"input_${BNAME}_${SUFFIX}.yaml" ]; then
+
+  cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+
+elif [ -f ./input_${BNAME}_${MNAME}_${SHAPE}.yaml ]; then
+
+  cp -v input_${BNAME}_${MNAME}_${SHAPE}.yaml input_${BNAME}_${SUFFIX}.yaml
+  cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+
+else
+#if [ ! -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
+    echo
+    echo "Input file 'input_${BNAME}_${SUFFIX}.yaml' not found in ./ nor './${INPDIR}'!"
+    echo "Input file 'input_${BNAME}_${SHAPE}.yaml'  not found in ./ neither!"
+    echo
+
+    if [ -f ./dumpC_${BNAME}_${SUFFIX}.yaml ]; then
+        echo
+        echo "Will use 'dumpC_${BNAME}_${SUFFIX}.yaml' found in ./' ..."
+        echo
+
+        cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
+        sed -i 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
+
+    else
+        exit 1
+    fi
+fi
+
+echo
+echo "> shape.py -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
+
+shape.py -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
+
+[[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
+
+diff dumpC_${BNAME}_${SUFFIX}.yaml dumpY_${BNAME}_${SUFFIX}.yaml > CLI_YAML.diff
+
+if [ -f ./CLI_${BNAME}_${SUFFIX}${OFEXT} ] && [ -f ./YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
+
+  DIFF="$(diff -q CLI_${BNAME}_${SUFFIX}${OFEXT} YAML_${BNAME}_${SUFFIX}${OFEXT} | grep differ)"
+
+  if [[ "$DIFF" != "" ]]; then
+    echo
+    echo "Generated configurations ${DIFF}! - TEST FAILED"
+    echo
+
+    exit 1
+  fi
+
+else
+
+  if [ ! -f ./CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
+    echo
+    echo "Output file 'CLI_${BNAME}_${SUFFIX}${OFEXT}' not found!"
+  fi
+  if [ ! -f ./YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
+    echo
+    echo "Output file 'YAML_${BNAME}_${SUFFIX}${OFEXT}' not found!"
+  fi
+  echo
+  echo "Some of the output files are missing! - TEST FAILED"
+  echo
+
+  exit 1
+fi
+
+NEWTEST1="FALSE"
+NEWTEST2="FALSE"
+
+if [ -f ./${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
+
+  DIFF="$(diff -q CLI_${BNAME}_${SUFFIX}${OFEXT} ${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} | grep differ)"
+
+  if [[ "$DIFF" != "" ]]; then
+    echo
+    echo "New and old configurations 'CLI_${BNAME}_${SUFFIX}${OFEXT}' ${DIFF}! - CLI TEST FAILED"
+    echo
+
+    exit 1
+  fi
+else
+  echo
+  echo "Output file '${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW CLI TEST PENDING"
+  echo
+
+  NEWTEST1="TRUE"
+
+  #mv -v *C*${BNAME}_${SUFFIX}* ./${REFDIR}/
+  #exit 1
+fi
+
+if [ -f ./${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
+
+  DIFF="$(diff -q YAML_${BNAME}_${SUFFIX}${OFEXT} ${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT} | grep differ)"
+
+  if [[ "$DIFF" != "" ]]; then
+    echo
+    echo "New and old configurations 'YAML_${BNAME}_${SUFFIX}${OFEXT}' ${DIFF}! - YAML TEST FAILED"
+    echo
+
+    exit 1
+  fi
+else
+  echo
+  echo "Output file '${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW YAML TEST PENDING"
+  echo
+
+  NEWTEST2="TRUE"
+
+  #mv -v *Y*${BNAME}_${SUFFIX}* ./${REFDIR}/
+  #exit 1
+fi
+
+if [[ "${NEWTEST1}" == "TRUE" ]] && [[ "${NEWTEST2}" == "TRUE" ]]; then
+  echo
+  echo "Output file '${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW TEST CASE CREATED"
+  echo
+
+  mv -v *C*${BNAME}_${SUFFIX}.* ./${REFDIR}/
+  mv -v *Y*${BNAME}_${SUFFIX}.* ./${REFDIR}/
+
+  exit 0
+fi
+
+echo
+echo "TEST PASSED"
+
+#echo
+#echo "Remove temporary test files? [Yes/No]"
+#read
+#
+#if [[ $REPLY == "Y" || $REPLY == "Yes" || $REPLY == "y" || $REPLY == "yes" ]]
+#then
+
+rm -fv *${BNAME}_${SUFFIX}.* *log *diff
+
+#echo "All done!"
+#fi
+
+exit 0

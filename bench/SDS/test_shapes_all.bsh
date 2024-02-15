@@ -20,32 +20,161 @@
 
 ./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 --mext=0  --rev"
 
-diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15_rev.gro
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15_rev.gro"
+  #echo
+fi
 
 ./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 --mext=0"
 
-diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15.gro
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15.gro"
+  #echo
+fi
 
 ./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --mext=38"
 
-diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15.gro
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15.gro"
+  #echo
+fi
 
 ./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --mext=38 --rev"
 
-diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15_rev.gro
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15_rev.gro"
+  #echo
+fi
 
 ./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --dmin=0.4 --sbuff=1.2"
 
+./test_shape_for.bsh0 "SO4C12_smiles_az.gro" .gro SDS ball "-l 16 --fxz"
 
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=38 --mext=0"
 
-#./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 15 --fxz --mint=41 --mext=0"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro)"
 
-#./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 15 --fxz --mint=41 --mext=0 --dmin=0.4 --sbuff=1.1"
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro"
+  #echo
+fi
 
-#./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 15 --fxz --mint=41 --mext=0 --dmin=0.45 --sbuff=1.1"
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --rev"
 
-#./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 16 --fxz --mint=41 --mext=0 --dmin=0.4 --sbuff=1.1"
+./test_shape_for.bsh0 SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=0 --mext=38"
 
-#./test_shape_for.bsh SO4C12_smiles_az.gro ".gro" SDS ball "-l 16 --fxz --mint=41 --mext=0 --dmin=0.45 --sbuff=1.1"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro)"
 
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro"
+  #echo
+fi
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=0 --mext=38 --rev"
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro"
+  #echo
+fi
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=38 --mext=0 --rev"
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro"
+  #echo
+fi
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --rev"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=0 --mext=38"
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ves_mi0_mx38_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ves_mi0_mx38_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev.gro"
+  #echo
+fi
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=38 --mext=0"
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ves_mi38_mx0_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ves_mi38_mx0_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz.gro"
+  #echo
+fi
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev"
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0"
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_rev_dm4A_sb20A.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_rev_dm4A_sb20A.gro"
+  #echo
+fi
+
+./test_shape_for.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev"
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_rev_dm4A_sb20A.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "WARNING! Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_rev_dm4A_sb20A.gro"
+  #echo
+fi
+
+exit 0
 

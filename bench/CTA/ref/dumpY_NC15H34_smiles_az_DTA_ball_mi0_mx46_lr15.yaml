@@ -1,0 +1,52 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  random: false
+  rev: false
+  smiles: false
+  wav: false
+input:
+  base: null
+  box: null
+  ext: null
+  file: NC15H34_smiles_az.gro
+  isbase: false
+  path: inp
+molecule:
+  fracs: []
+  mext:
+  - 46
+  mint:
+  - 0
+  molid: 1
+  molids:
+  - 1
+  names:
+  - DTA
+  npick: 1
+  resnm: DTA
+other:
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15
+  ext: .gro
+  file: YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro
+  isbase: true
+  path: .
+shape:
+  lring: 15
+  nstep: 0
+  origin: cog
+  radius: 1.1936620731892151
+  turns: 1
+  type: ball

@@ -1,0 +1,50 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+flags:
+  alignz: true
+  fxz: false
+  inpbox: false
+  pin: false
+  random: false
+  rev: false
+  smiles: true
+  wav: false
+input:
+  base: null
+  box: null
+  ext: null
+  file: CTA.sml
+  isbase: false
+  path: inp
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
+  names:
+  - NC19H42
+  npick: 1
+  resnm: NC19H42
+other:
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: CLI_CTA_NC19H42_smiles_az
+  ext: .gro
+  file: CLI_CTA_NC19H42_smiles_az.gro
+  isbase: true
+  path: .
+shape:
+  lring: 10
+  nstep: 0
+  origin: cog
+  radius: 0.5
+  turns: 1
+  type: smiles

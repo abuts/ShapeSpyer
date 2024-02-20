@@ -178,7 +178,7 @@ class CONFIGFile(ioFile):
                   f"for writing file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
-        print(f"{self.__class__.__name__}.writeOutMols(): Writing CONTROL file '{self._fname}' ...")
+        print(f"{self.__class__.__name__}.writeOutMols(): Writing CONFIG file '{self._fname}' ...")
 
         imols = len(mols)                    # mnmol[0] - number of molecule types / sets of unique molecules
         mmols = sum(len(ms) for ms in mols)  # mnmol[len(mnmol) - 1] - total number of molecules in all sets

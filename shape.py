@@ -725,9 +725,15 @@ def main(argv):
 
             # read_mol_pdb(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
 
-            # elif finp=='CONFIG-MOL' :
+            # elif finp == 'CONFIG-MOL':
 
-            # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
+            #    fdlp = ioconfig.CONFIGFile(dfinp)
+            #    fdlp.readInMols(rems_inp, atms_inp, axyz_inp, gbox)
+
+            # elif finp == 'FIELD':
+            
+            #    fdlm = iodlmfield.FIELDFile(dfinp)
+            #    fdlm.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
             else:
                 print(f"{sname}::main(): Unrecongnised input format: '" +
@@ -739,6 +745,9 @@ def main(argv):
             if inpPars.getOutFile()[-4:] == sgro:
                 # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
 
+# MS: All of the following to at least line 980 should not depend on the output file format! Can we move this all out of the if statement in line 745 
+#     so it does not matter which output format is used to generate the configuration? (i.e. move the above if statement to line 981 or so)  
+                
                 rem = rems_inp[0]
                 # rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)  # min radius of the interior surface
                 # print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")

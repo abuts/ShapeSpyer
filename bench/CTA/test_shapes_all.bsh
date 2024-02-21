@@ -1,5 +1,37 @@
 #!/bin/bash
 
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multi-component systems    //
+//   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+//   Aggregator for CI/CD testing of shape.py - sctructure generation script     //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+ The script aggregates all the test runs of 'shape.py' via calls 
+ of 'test_shape_for.bsh' from within the current directory. 
+ In some cases extra comparisons of equivivalent outputs are done.
+
+ Adding new tests must be done as follows:
+
+ 1. Run shape.py with arguments not covered by the current set of tests.
+
+ 2. If all goes alright and the developer is satisfied that the outputs 
+ are correct to the best of their judgement, then run 'test_shape_for.bsh' 
+ with the same arguments which will create a NEW TEST. - Then run it again 
+ by repeating the same command, to ascertain that the test would pass next time.
+
+ 3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
+ can be added to this script.
+
+EOF
+   exit 0
+fi
+
 ./test_shape_for.bsh DTA.sml ".gro" NC15H34 smiles ""
 
 ./test_shape_for.bsh DTA.sml ".gro" NC15H34 smiles "--alignz"
@@ -36,7 +68,7 @@ DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ring_mi0_mx46_lr15.gro ref/YAML_N
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_NC15H34_smiles_az_DTA_ring_mi0_mx46_lr15.gro"
   echo "ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro"
   #echo
@@ -52,7 +84,7 @@ DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro ref/YAML_N
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro"
   echo "ref/YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro"
   #echo
@@ -68,7 +100,7 @@ DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz.gro ref/YAM
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz"
   echo "ref/YAML_NC15H34_smiles_az_DTA_rod_lr16_fxz_rev.gro"
   #echo
@@ -84,7 +116,7 @@ DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ves_mi0_mx46_lr16_fxz.gro ref/YAM
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_NC15H34_smiles_az_DTA_ves_mi0_mx46_lr16_fxz"
   echo "ref/YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz_rev.gro"
   #echo

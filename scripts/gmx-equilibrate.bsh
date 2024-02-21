@@ -133,13 +133,13 @@ if [ $iter -eq 0 ] ; then
     echo
     echo "The initial configuration file '${TNAME}.gro' is missing - FULL STOP!"
     echo
-    exit -1
+    exit 1
   fi
   if [ ! -f ${TNAME}.top ] ; then
     echo
     echo "The initial topology file '${TNAME}.top' is missing - FULL STOP!"
     echo
-    exit -2
+    exit 2
   fi
 fi
 
@@ -173,7 +173,7 @@ while [ ${iter} -le ${itermax} ]; do
             echo
             echo "No suitable configuration found (check for ${TNAME}.gro or ./${STAGE}${piter}/${TNAME}-${STAGE}${piter}.gro ) - FULL STOP!"
             echo
-            exit -1
+            exit 1
         fi # if [ -f ${SNAME}-ini.gro ] ... DONE
 
     fi # if [ ! -f ${SNAME}.gro ] ... DONE
@@ -273,7 +273,7 @@ while [ ${iter} -le ${itermax} ]; do
         echo
         echo "The input file '${SNAME}.tpr' not found (or 'gmx grompp' failed) - FULL STOP!"
         echo
-        exit -2
+        exit 2
     fi
 
     let iter++

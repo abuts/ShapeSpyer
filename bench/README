@@ -1,0 +1,16 @@
+
+################################################
+#                                              #
+#  Setup workflow for creating Gromacs inputs  #
+#  based on initial configuration file (.gro)  #
+#  for a complex multi-component system:       #
+#  solutes [+ couter-ions] [+ salt] + solvent  #
+#                                              #
+#  Author: Andrey Brukhno, DL/STFC, 2020-2024  #
+#                                              #
+################################################
+
+For instructions on creating and running tests
+run the provided scripts without arguments or 
+with '-h' or '--help' options.
+

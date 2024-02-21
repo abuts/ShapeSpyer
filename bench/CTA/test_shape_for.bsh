@@ -1,13 +1,74 @@
 #!/bin/bash
 
-# check the options
-if [ $# -lt 5 ]; then
+################################################
+#                                              #
+#  Setup workflow for creating Gromacs inputs  #
+#  based on initial configuration file (.gro)  #
+#  for a complex multi-component system:       #
+#  solutes [+ couter-ions] [+ salt] + solvent  #
+#                                              #
+#  Author: Andrey Brukhno, DL/STFC, July 2020  #
+#  amended: June 2023, February 2024           #
+#                                              #
+################################################
 
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multi-component systems    //
+//   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+//   Helper script for CI/CD testing of shape.py - sctructure generation script  //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+Assuming the input file is found in './inp/', The script runs shape.py with the given
+arguments (see below) and does the following (provided a successful run of shape.py):
+
+0. Searches for the reference output(s) generated previously for the same arguments
+(i.e. the same output file names in './ref/').
+
+1. If no relevant output files are found in './ref/' and the current run of shape.py
+succeeded creating identical outputs for CLI and YAML inputs, the new outputs are
+considered the reference for a NEW TEST and stored in './ref/'.
+
+2. If relevant outputs are found in './ref/' (e.g. CLI_*.gro, YAML_*.gro), the current
+outputs in './' are compared with those in './ref/' by using 'diff' command.
+If 'diff' produces empty output(s), 'TEST PASSED' message is produced, and all
+the current outputs (CLI_*.gro, YAML_*.gro, dumpC*yaml, dumpY*yaml) are removed.
+
+3. Produce 'TEST FAILED' message if any argument is missing or anything goes wrong.
+In the case of failure all the produced output files are left in './' for checking.
+
+=============
+ Main usage:
+=============
+
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} <inp_file> <out_ext> <mol_name(s)> <shape> "<args>"
+
+-----------------------
+ mandatory parameters: these are fed to shape.py
+-----------------------
+ inp_file  - input file for structure generation, either .sml or .gro (must be found in './inp/')
+ out_ext   - output file extension, use '.gro' (the output(s) will be found in './')
+ mol_names - molecule (solute) names found in inp_file (e.g. "SDS,CTA" or [SDS,CTA])
+ args      - a double-quoted string of all the other arguments to be fed to shape.py
+
+EOF
+   exit 0
+fi
+
+# check the script arguments
+# Produce 'TEST FAILED' if anything is missing
+if [ $# -lt 5 ]; then
   echo
   echo 'Five parameters are expected: <inp_file> <out_ext> <rname(s)> <shape> "<options>"! - TEST FAILED'
   echo
   exit 1
-
 fi
 
 FNAME=$1

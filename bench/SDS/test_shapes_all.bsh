@@ -1,5 +1,37 @@
 #!/bin/bash
 
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multi-component systems    //
+//   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+//   Aggregator for CI/CD testing of shape.py - sctructure generation script     //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+ The script aggregates all the test runs of 'shape.py' via calls 
+ of 'test_shape_for.bsh' from within the current directory. 
+ In some cases extra comparisons of equivivalent outputs are done.
+
+ Adding new tests must be done as follows:
+
+ 1. Run shape.py with arguments not covered by the current set of tests.
+
+ 2. If all goes alright and the developer is satisfied that the outputs 
+ are correct to the best of their judgement, then run 'test_shape_for.bsh' 
+ with the same arguments which will create a NEW TEST. - Then run it again 
+ by repeating the same command, to ascertain that the test would pass next time.
+
+ 3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
+ can be added to this script.
+
+EOF
+   exit 0
+fi
+
 ./test_shape_for.bsh SDS.sml ".gro" C12SO4 smiles "--alignz"
 
 ./test_shape_for.bsh SDS.sml ".gro" SO4C12 smiles "--alignz"
@@ -24,7 +56,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_s
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15_rev.gro"
   #echo
@@ -36,7 +68,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smile
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15.gro"
   #echo
@@ -48,7 +80,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_s
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15.gro"
   #echo
@@ -60,7 +92,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smile
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15_rev.gro"
   #echo
@@ -76,7 +108,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz.gro ref/CLI
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro"
   #echo
@@ -90,7 +122,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro ref/CLI
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro"
   #echo
@@ -102,7 +134,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz_rev.gro ref
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz_rev.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro"
   #echo
@@ -114,7 +146,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz_rev.gro ref
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz_rev.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro"
   #echo
@@ -128,7 +160,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ves_mi0_mx38_lr16_fxz.gro ref/CLI_
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ves_mi0_mx38_lr16_fxz.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev.gro"
   #echo
@@ -142,7 +174,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ves_mi38_mx0_lr16_fxz.gro ref/CLI_
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ves_mi38_mx0_lr16_fxz.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz.gro"
   #echo
@@ -158,7 +190,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_rev_dm4A_sb20A.gro"
   #echo
@@ -170,7 +202,7 @@ DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.
 
 if [ "$DIFF" != "" ]; then 
   echo
-  echo "WARNING! Files must not differ: "
+  echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro"
   echo "ref/CLI_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_rev_dm4A_sb20A.gro"
   #echo

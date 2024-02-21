@@ -195,7 +195,7 @@ cat > template.top <<EOF
 #include "${TOPDIR}/forcefield.itp"
 EOF
 
-if ! [ -d ${TOPDIR} ]; then
+if [ ! -d ${TOPDIR} ]; then
   echo
   echo "WARNING: '${TOPDIR}' subdirectory not found here - to be resolved later on (not by this script)."
   echo
@@ -314,7 +314,7 @@ for i in $(seq 0 $(expr ${#STIONS[@]} - 1)); do
 
   TNAME="${TNAME}-${INAME}${NIONS}"
 
-  if ! [ -f ${TOPDIR}/${INAME}.itp ]; then
+  if [ ! -f ${TOPDIR}/${INAME}.itp ]; then
     echo
     echo "WARNING: force-field file '${PNAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
     echo

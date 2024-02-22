@@ -106,7 +106,9 @@ groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMols(): File 'inp/SDS-single2.gro' successfully read: lines = 44 & natms = 42
 
-shape.py::main(): Read-in molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1 / 0)
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1 / 0)
 
 shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'SDS', type: 'input', nitems: 1 }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
@@ -123,27 +125,27 @@ Ball.make(inner): Placing 4-th disc of 14 mols at zorg = 0.2656147993542949, the
 Ball.make(inner): Placing 5-th disc of 11 mols at zorg = 0.7442361294990291, theta = 38.571428571428584, rmin = 0.9332425882473858
 Ball.make(inner): Placing 6-th disc of 6 mols at zorg = 1.0754523667393419, theta = 64.2857142857143, rmin = 0.5179105635581528
 Ball.make(inner): Placing 7-th disc of 1 mols at zorg = 1.1936620731892151, theta = 90.00000000000003, rmin = -4.570017250508478e-16
-Ball.make(outer): rmin = 1.1936620731892151 + 1.437228583072296 + 0.5 = 3.130890656261511
-Ball.make(outer): Placing 0-th disc of 1 mols at zorg = -3.130890656261511, theta = -90.0, rmin = 0.0
-Ball.make(outer): Placing 1-th disc of 6 mols at zorg = -3.0881893885215086, theta = -80.52631578947368, rmin = 0.5153276647811417
-Ball.make(outer): Placing 2-th disc of 12 mols at zorg = -2.961250364571552, theta = -71.05263157894737, rmin = 1.016598534226016
-Ball.make(outer): Placing 3-th disc of 18 mols at zorg = -2.753536150079657, theta = -61.578947368421055, rmin = 1.4901392457317986
-Ball.make(outer): Placing 4-th disc of 24 mols at zorg = -2.4707126473466174, theta = -52.10526315789474, rmin = 1.9230328431171169
-Ball.make(outer): Placing 5-th disc of 28 mols at zorg = -2.120494544261144, theta = -42.631578947368425, rmin = 2.303471117514686
-Ball.make(outer): Placing 6-th disc of 32 mols at zorg = -1.7124348777249498, theta = -33.15789473684211, rmin = 2.621076704527506
-Ball.make(outer): Placing 7-th disc of 36 mols at zorg = -1.2576644517089821, theta = -23.684210526315795, rmin = 2.8671861516778394
-Ball.make(outer): Placing 8-th disc of 38 mols at zorg = -0.7685882179369337, theta = -14.21052631578948, rmin = 3.0350862348068732
-Ball.make(outer): Placing 9-th disc of 39 mols at zorg = -0.25854690113951695, theta = -4.736842105263165, rmin = 3.1201970773296974
-Ball.make(outer): Placing 10-th disc of 39 mols at zorg = 0.25854690113951617, theta = 4.73684210526315, rmin = 3.1201970773296974
-Ball.make(outer): Placing 11-th disc of 38 mols at zorg = 0.7685882179369328, theta = 14.210526315789465, rmin = 3.0350862348068737
-Ball.make(outer): Placing 12-th disc of 36 mols at zorg = 1.2576644517089812, theta = 23.68421052631578, rmin = 2.86718615167784
-Ball.make(outer): Placing 13-th disc of 32 mols at zorg = 1.7124348777249492, theta = 33.157894736842096, rmin = 2.621076704527506
-Ball.make(outer): Placing 14-th disc of 28 mols at zorg = 2.120494544261143, theta = 42.63157894736841, rmin = 2.303471117514687
-Ball.make(outer): Placing 15-th disc of 24 mols at zorg = 2.4707126473466174, theta = 52.105263157894726, rmin = 1.9230328431171175
-Ball.make(outer): Placing 16-th disc of 18 mols at zorg = 2.753536150079657, theta = 61.57894736842104, rmin = 1.4901392457317986
-Ball.make(outer): Placing 17-th disc of 12 mols at zorg = 2.9612503645715518, theta = 71.05263157894736, rmin = 1.0165985342260166
-Ball.make(outer): Placing 18-th disc of 6 mols at zorg = 3.0881893885215086, theta = 80.52631578947367, rmin = 0.5153276647811424
-Ball.make(outer): Placing 19-th disc of 1 mols at zorg = 3.130890656261511, theta = 89.99999999999999, rmin = 8.869091398666099e-16
+Ball.make(outer): rmin = 1.1936620731892151 + 1.4372285830722975 + 0.5 = 3.1308906562615126
+Ball.make(outer): Placing 0-th disc of 1 mols at zorg = -3.1308906562615126, theta = -90.0, rmin = 0.0
+Ball.make(outer): Placing 1-th disc of 6 mols at zorg = -3.0881893885215104, theta = -80.52631578947368, rmin = 0.515327664781142
+Ball.make(outer): Placing 2-th disc of 12 mols at zorg = -2.9612503645715536, theta = -71.05263157894737, rmin = 1.0165985342260166
+Ball.make(outer): Placing 3-th disc of 18 mols at zorg = -2.7535361500796585, theta = -61.578947368421055, rmin = 1.4901392457317995
+Ball.make(outer): Placing 4-th disc of 24 mols at zorg = -2.470712647346619, theta = -52.10526315789474, rmin = 1.923032843117118
+Ball.make(outer): Placing 5-th disc of 28 mols at zorg = -2.1204945442611454, theta = -42.631578947368425, rmin = 2.3034711175146874
+Ball.make(outer): Placing 6-th disc of 32 mols at zorg = -1.7124348777249507, theta = -33.15789473684211, rmin = 2.6210767045275074
+Ball.make(outer): Placing 7-th disc of 36 mols at zorg = -1.2576644517089828, theta = -23.684210526315795, rmin = 2.867186151677841
+Ball.make(outer): Placing 8-th disc of 38 mols at zorg = -0.768588217936934, theta = -14.21052631578948, rmin = 3.035086234806875
+Ball.make(outer): Placing 9-th disc of 39 mols at zorg = -0.25854690113951706, theta = -4.736842105263165, rmin = 3.120197077329699
+Ball.make(outer): Placing 10-th disc of 39 mols at zorg = 0.25854690113951634, theta = 4.73684210526315, rmin = 3.120197077329699
+Ball.make(outer): Placing 11-th disc of 38 mols at zorg = 0.7685882179369332, theta = 14.210526315789465, rmin = 3.0350862348068754
+Ball.make(outer): Placing 12-th disc of 36 mols at zorg = 1.257664451708982, theta = 23.68421052631578, rmin = 2.8671861516778416
+Ball.make(outer): Placing 13-th disc of 32 mols at zorg = 1.71243487772495, theta = 33.157894736842096, rmin = 2.621076704527508
+Ball.make(outer): Placing 14-th disc of 28 mols at zorg = 2.1204945442611445, theta = 42.63157894736841, rmin = 2.3034711175146882
+Ball.make(outer): Placing 15-th disc of 24 mols at zorg = 2.4707126473466188, theta = 52.105263157894726, rmin = 1.9230328431171186
+Ball.make(outer): Placing 16-th disc of 18 mols at zorg = 2.7535361500796585, theta = 61.57894736842104, rmin = 1.4901392457317995
+Ball.make(outer): Placing 17-th disc of 12 mols at zorg = 2.9612503645715536, theta = 71.05263157894736, rmin = 1.0165985342260173
+Ball.make(outer): Placing 18-th disc of 6 mols at zorg = 3.0881893885215104, theta = 80.52631578947367, rmin = 0.5153276647811427
+Ball.make(outer): Placing 19-th disc of 1 mols at zorg = 3.1308906562615126, theta = 89.99999999999999, rmin = 8.869091398666105e-16
 
 shape.py::main(): Total number of molecules = 532
 shape.py::main(): Molecule distribution = [532]
@@ -151,19 +153,19 @@ shape.py::main(): Molecule distribution = [532]
 
 shape.py::main(): MolSys resetting Elem.Mass... 22344.0 -> 141186.41600000163 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 8.627001228875649e-05 2.5358891128202435e-05 -0.026256250364206743 ], Mass = 141186.41600000163
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.00013887952694515346 5.084250536327165e-05 -0.0461586277809854 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 8.627001228876464e-05 2.535889112833444e-05 -0.02625625036422412 ], Mass = 141186.41600000163
+shape.py::main(): MolSys Rcog = Vec3 => [ 0.00013887952694522122 5.084250536330867e-05 -0.04615862778100747 ], Ntot = 1
 
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-4.647821565700815, -4.657724527207289, -4.676872294930488] @ (13396, 12136, 2728)
-MolecularSystem.getDims(): min_xyz, min_ids = [4.661174062227818, 4.658275684061423, 4.676872294930488] @ (12556, 12976, 22342)
+MolecularSystem.getDims(): min_xyz, min_ids = [-4.647821565700816, -4.657724527207295, -4.676872294930491] @ (13396, 12136, 2728)
+MolecularSystem.getDims(): min_xyz, min_ids = [4.66117406222782, 4.658275684061425, 4.67687229493049] @ (12556, 12976, 22342)
 
-shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [10.30899563 10.31600021 10.35374459]; rcob = Vec3 => [ -0.006676248263501883 -0.0002755784270669359 -0.0 ]
+shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [10.30899563 10.31600021 10.35374459]; rcob = Vec3 => [ -0.006676248263501883 -0.00027557842706515956 4.440892098500626e-16 ]
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -5.2609514656428684e-05 -2.5483614234964062e-05 0.019902377416782545 ], Mass = 141186.41600000163
-shape.py::main(): MolSys Rcog = Vec3 => [ -1.0611812180862633e-16 8.592750571229477e-17 -8.965259612386603e-16 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -5.2609514656463785e-05 -2.5483614234969358e-05 0.01990237741678592 ], Mass = 141186.41600000163
+shape.py::main(): MolSys Rcog = Vec3 => [ -4.77375031734971e-17 1.6419875066971445e-16 1.549303709552098e-15 ], Ntot = 1
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_SDS-single2_SDS_ves_lr15_fxz.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_SDS-single2_SDS_ves_lr15_fxz.gro' from line # 0 ...

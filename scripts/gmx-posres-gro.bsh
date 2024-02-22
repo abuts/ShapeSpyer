@@ -18,10 +18,16 @@ COORDS=""
 
 if [ $# -gt 1 ]; then
   MNAMES="$2"
+  if [ $(grep -c "|" <<< $MNAMES) -gt 0 ] && [ $(grep -c "(" <<< $MNAMES) -lt 1 ]; then
+      MNAMES="($2)"
+  fi
 fi
 
 if [ $# -gt 2 ]; then
   ANAMES="$3"
+  if [ $(grep -c "|" <<< $ANAMES) -gt 0 ] && [ $(grep -c "(" <<< $ANAMES) -lt 1 ]; then
+      ANAMES="($3)"
+  fi
 fi
 
 if [ $# -gt 3 ]; then

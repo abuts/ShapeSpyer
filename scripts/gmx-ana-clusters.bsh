@@ -32,7 +32,7 @@ TNAME="$1"
 
 ## required: *mdp no water, *top no water
 
-if ! [ -f ${TNAME}_noSOL.mdp ]; then
+if [ ! -f ${TNAME}_noSOL.mdp ]; then
 
   if [ -f ${TNAME}.mdp ]; then
     cp -v ${TNAME}.mdp ${TNAME}_noSOL.mdp
@@ -54,7 +54,7 @@ if ! [ -f ${TNAME}_noSOL.mdp ]; then
 
 fi
 
-if ! [ -f ${TNAME}_noSOL.top ]; then
+if [ ! -f ${TNAME}_noSOL.top ]; then
 
   # by default, take the 3 leading charaters of the TNAME as the name of molecules for cluster analysis
   CMOL=$(echo "$TNAME" | sed 's/.//4g')
@@ -89,7 +89,7 @@ fi
 
 ## create .gro file containing only the molecules for cluster analysis
 
-if ! [ -f ${TNAME}-CC_noSOL.gro ]; then
+if [ ! -f ${TNAME}-CC_noSOL.gro ]; then
 
   # presuming that the molecules for cluster analysis correspond to the second entry (species) in the original .ndx and .tpr files
 
@@ -110,7 +110,7 @@ fi
 
 ## create .xtc file containing only the molecules for cluster analysis
 
-if ! [ -f ${TNAME}-CC_noSOL.xtc ]; then
+if [ ! -f ${TNAME}-CC_noSOL.xtc ]; then
 
   # presuming that the molecules for cluster analysis correspond to the second entry (species) in the original .ndx and .tpr files
 
@@ -133,7 +133,7 @@ fi
 
 ## create tpr no water
 
-if ! [ -f ${TNAME}-noSOL.tpr ]; then
+if [ ! -f ${TNAME}-noSOL.tpr ]; then
 
   gmx grompp -f ${TNAME}_noSOL.mdp -c ${TNAME}-CC_noSOL.gro -p ${TNAME}_noSOL.top -o ${TNAME}_noSOL.tpr -maxwarn 4
 

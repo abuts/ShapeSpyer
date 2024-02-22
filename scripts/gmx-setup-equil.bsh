@@ -183,14 +183,14 @@ cat > template.top <<EOF
 #include "${TOPDIR}/${MNAME}.itp"
 EOF
 
-if ! [ -d ${TOPDIR} ]; then
+if [ ! -d ${TOPDIR} ]; then
   #echo
   echo "WARNING: '${TOPDIR}' subdirectory not found here - to be resolved later on (not by this script)."
   echo
   let NWARN++
 fi
 
-if ! [ -f ${TOPDIR}/${MNAME}.itp ]; then
+if [ ! -f ${TOPDIR}/${MNAME}.itp ]; then
   #echo
   echo "WARNING: force-field file '${MNAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
   echo
@@ -209,7 +209,7 @@ if [ $NIONS -gt 0 ]; then
 #include "${TOPDIR}/${INAME}.itp"
 EOF
 
-  if ! [ -f ${TOPDIR}/${INAME}.itp ]; then
+  if [ ! -f ${TOPDIR}/${INAME}.itp ]; then
     #echo
     echo "WARNING: force-field file '${INAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
     echo
@@ -226,14 +226,14 @@ if [ $NSALT -gt 0 ]; then
 #include "${TOPDIR}/${NNAME}.itp"
 EOF
 
-  if ! [ -f ${TOPDIR}/${PNAME}.itp ]; then
+  if [ ! -f ${TOPDIR}/${PNAME}.itp ]; then
     #echo
     echo "WARNING: force-field file '${PNAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
     echo
     let NWARN++
   fi
 
-  if ! [ -f ${TOPDIR}/${NNAME}.itp ]; then
+  if [ ! -f ${TOPDIR}/${NNAME}.itp ]; then
     #echo
     echo "WARNING: force-field file '${NNAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
     echo
@@ -252,7 +252,7 @@ fi
 
 WNAME="TIP3"
 
-if ! [ -f ${TOPDIR}/${NNAME}.itp ]; then
+if [ ! -f ${TOPDIR}/${NNAME}.itp ]; then
   #echo
   echo "WARNING: force-field file '${WNAME}.itp' included but not found! - Check '${TOPDIR}' subdirectory."
   echo

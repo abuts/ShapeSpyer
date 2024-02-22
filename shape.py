@@ -347,22 +347,25 @@ def main(argv):
             smext = smext[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_mx' + smext)
 
-        if inpPars.getMolNpick() > 1:
-            #if npick != len(mint):
-            #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-            #          f"number of 'bone' internal indices ({len(mint)})")
-            #    sys.exit(1)
-            #if npick != len(mext):
-            #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-            #          f"number of 'bone' external indices ({len(mext)})")
-            #    sys.exit(1)
-            if abs(ishape) > 5:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-            elif ishape in {-1,-2}:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()))
-            else:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lr' + str(inpPars.getShapeLring()))
-        elif ishape in {-1,-2}:
+        # AB: commenting this out because npick should be deprecated as an input parameter
+        # AB: npick is now determined from the lengths of input lists, so is still used 'internally'
+        # if inpPars.getMolNpick() > 1:
+        #     #if npick != len(mint):
+        #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+        #     #          f"number of 'bone' internal indices ({len(mint)})")
+        #     #    sys.exit(1)
+        #     #if npick != len(mext):
+        #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+        #     #          f"number of 'bone' external indices ({len(mext)})")
+        #     #    sys.exit(1)
+        #     if abs(ishape) > 5:
+        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+        #     elif ishape in {-1,-2}:
+        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()))
+        #     else:
+        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lr' + str(inpPars.getShapeLring()))
+        # elif ishape in {-1,-2}:
+        if ishape in {-1, -2}:
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif abs(ishape) > 5:

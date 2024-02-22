@@ -50,6 +50,12 @@ cat <<EOF
  <task_name>-<stage#1>.gro or <task_name>-<stage#1>-ini.gro
  <task_name>-<stage#1>.mdp [... <task_name>-<stage#2>.mdp]
 
+NOTE: For applying position restraints to more than one (first) solute species in the system,
+input file 'solutes-posres.txt' must be found in the working directory, containing only 
+one line with a correctly formatted list of species, e.g. "SDS|CTA". If this file not found,
+positions restraints (if any specified in .itp and .mdp files) will only be applied to the 
+first species found in .gro (and .top) files.
+
 EOF
    exit 0
 fi
@@ -127,13 +133,13 @@ if [ $iter -eq 0 ] ; then
     echo
     echo "The initial configuration file '${TNAME}.gro' is missing - FULL STOP!"
     echo
-    exit -1
+    exit 1
   fi
   if [ ! -f ${TNAME}.top ] ; then
     echo
     echo "The initial topology file '${TNAME}.top' is missing - FULL STOP!"
     echo
-    exit -2
+    exit 2
   fi
 fi
 
@@ -167,7 +173,7 @@ while [ ${iter} -le ${itermax} ]; do
             echo
             echo "No suitable configuration found (check for ${TNAME}.gro or ./${STAGE}${piter}/${TNAME}-${STAGE}${piter}.gro ) - FULL STOP!"
             echo
-            exit -1
+            exit 1
         fi # if [ -f ${SNAME}-ini.gro ] ... DONE
 
     fi # if [ ! -f ${SNAME}.gro ] ... DONE
@@ -186,7 +192,14 @@ while [ ${iter} -le ${itermax} ]; do
                 echo
                 echo "The input file '${SNAME}-posres.gro' not found @ stage $iter - will try to create ..."
                 
-                MNAME="$(sed '3q;d' ${TNAME}.gro | sed -E 's/^[[:blank:]]+[0-9]+//1' | sed 's/ .*//' )"
+                if [ -f ./solutes-posres.txt ]; then
+                    MNAMES=$(sed '1q;d' ./solutes-posres.txt | grep -E "^[[:blank:]]*(\w+\|)+")
+                fi
+                if [ "$MNAMES" == "" ]; then
+                    MNAMES="$(sed '3q;d' ${TNAME}.gro | sed -E 's/^[[:blank:]]+[0-9]+//1' | sed 's/ .*//' )"
+                    echo
+                    echo "Input file ./solutes-posres.txt not found - using position restraints for only for species '$MNAMES' ..."
+                fi
                 
                 echo
                 echo "Doing: gmx-posres-gro.bsh ${SNAME}.gro '${MNAME}'"
@@ -260,7 +273,7 @@ while [ ${iter} -le ${itermax} ]; do
         echo
         echo "The input file '${SNAME}.tpr' not found (or 'gmx grompp' failed) - FULL STOP!"
         echo
-        exit -2
+        exit 2
     fi
 
     let iter++

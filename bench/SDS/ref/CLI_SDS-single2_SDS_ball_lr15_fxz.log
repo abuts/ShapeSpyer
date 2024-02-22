@@ -106,7 +106,9 @@ groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMols(): File 'inp/SDS-single2.gro' successfully read: lines = 44 & natms = 42
 
-shape.py::main(): Read-in molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1 / 0)
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1 / 0)
 
 shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'SDS', type: 'input', nitems: 1 }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
@@ -130,19 +132,19 @@ shape.py::main(): Molecule distribution = [64]
 
 shape.py::main(): MolSys resetting Elem.Mass... 2688.0 -> 16984.83200000002 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 0.0007147082448903675 0.0002084335820678696 -0.01593199527398933 ], Mass = 16984.83200000002
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.0011507311601117788 0.0004184936096114785 -0.029619387176048728 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.0007147082448903909 0.000208433582067801 -0.01593199527398914 ], Mass = 16984.83200000002
+shape.py::main(): MolSys Rcog = Vec3 => [ 0.0011507311601117497 0.0004184936096113871 -0.02961938717604855 ], Ntot = 1
 
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.7092897449244706, -2.647718244798814, -2.771409013869099] @ (1053, 1221, 3)
-MolecularSystem.getDims(): min_xyz, min_ids = [2.7092897449244706, 2.647718244798814, 2.771409013869098] @ (759, 927, 2649)
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.7092897449244715, -2.6477182447988143, -2.7714090138690994] @ (1053, 1221, 3)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.7092897449244715, 2.6477182447988143, 2.7714090138691008] @ (759, 927, 2649)
 
-shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [6.41857949 6.29543649 6.54281803]; rcob = Vec3 => [ -0.0 -0.0 4.440892098500626e-16 ]
+shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [6.41857949 6.29543649 6.54281803]; rcob = Vec3 => [ -0.0 -0.0 -6.661338147750939e-16 ]
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -0.0004360229152214184 -0.00021006002754368823 0.013687391902059446 ], Mass = 16984.83200000002
-shape.py::main(): MolSys Rcog = Vec3 => [ -6.613633252161577e-18 4.954803928258755e-17 -5.065392549852277e-16 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -0.00043602291522142246 -0.00021006002754358311 0.013687391902059476 ], Mass = 16984.83200000002
+shape.py::main(): MolSys Rcog = Vec3 => [ 2.0599841277224584e-17 5.193328406205566e-17 -2.185751579730777e-16 ], Ntot = 1
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_SDS-single2_SDS_ball_lr15_fxz.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_SDS-single2_SDS_ball_lr15_fxz.gro' from line # 0 ...

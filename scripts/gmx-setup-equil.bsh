@@ -411,7 +411,7 @@ EOF
 
   TNAME="${TNAME}-w${WNAME}"
 
-  if ! [ $TNAME == $CNAME ]; then
+  if [ "$TNAME" != "$CNAME" ]; then
     echo "The task-name and config-name mismatch: '$TNAME' =/= ${CNAME} - check the contents!"
     echo
     #exit

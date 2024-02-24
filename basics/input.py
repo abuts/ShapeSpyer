@@ -651,9 +651,9 @@ class InputParser:
 
         if isinstance(self._options['molecule']['fracs'],str):
             self.setMolFracsFromStr(self._options['molecule']['fracs'])
-        elif len(self._options['molecule']['fracs']) > 0:
-            self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
-            self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
+        # elif len(self._options['molecule']['fracs']) > 0:
+        #     self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
+        #     self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
 
         self._options['other']['nlatx'] = self._options['other']['nlatt']
         self._options['other']['nlaty'] = self._options['other']['nlatt']
@@ -829,15 +829,15 @@ class InputParser:
                     print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
                     sys.exit(1)
 
-            if self.getOutIsBase():
-                #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
-                if self.getOutExt() not in self._oexts:
-                    print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
-                          f"- FULL STOP!!!\n")
-                    sys.exit(0)
-            else:
-                self.setOutBase(self.getOutFile()[:-4])
-                self.setOutExt(self.getOutFile()[-4:])
+            # if self.getOutIsBase():
+            #     #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
+            #     if self.getOutExt() not in self._oexts:
+            #         print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
+            #               f"- FULL STOP!!!\n")
+            #         sys.exit(0)
+            # else:
+            #     self.setOutBase(self.getOutFile()[:-4])
+            #     self.setOutExt(self.getOutFile()[-4:])
 
         elif argv[1] in ('-y', '--yaml'):
 
@@ -960,11 +960,22 @@ class InputParser:
                 self.setInpFile(args.inp)
     
             if args.out :
-                self.setOutBase(args.out.rstrip())
-    
+                fout = args.out.rstrip()
+                if len(fout) > 4 and fout[-4:] in self._oexts:
+                    # AB: user provided the full file name
+                    self.setOutFile(fout)
+                    self.setOutIsBase(False)
+                else:
+                    # AB: user provided the file name base (make sure the '-x/--xout' is not used)
+                    self.setOutBase(fout)  # OutBase + OutExt = OutFile
+                    self.setOutIsBase(True)
+
             if args.xout :
                 self.setOutExt(args.xout.rstrip())
-    
+                self.setOutIsBase(True)
+            else:
+                self.setOutIsBase(False)
+
             if args.shape :
                 self.setShapeType(args.shape.rstrip())
     
@@ -1091,13 +1102,37 @@ class InputParser:
                     self.setNlatx(self.getNlatt())
                 else:
                     self.setNlatz(abs(args.nz)) #abs(int(args.nz))
-    
+
             if args.verbose :
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
             else:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
     
         # ARGUMENTS & HELP - END
+
+        if self.getOutIsBase():
+            #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
+            if self.getOutExt() not in self._oexts:
+                print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
+                      f"- FULL STOP!!!\n")
+                sys.exit(1)
+        elif isinstance(self.getOutFile(),str) and len(self.getOutFile()) > 4:
+            self.setOutBase(self.getOutFile()[:-4])
+            self.setOutExt(self.getOutFile()[-4:])
+        elif isinstance(self.getOutBase(), str) and len(self.getOutBase()) > 0 and self.getOutExt() in self._oexts:
+            self.setOutIsBase(True)
+        else:
+            print(f"{self.__class__.__name__}.parseCLI(): Inconsistent input for "
+                  f"output file name base and/or extension: '{self.getOutFile()}' =?= "
+                  f"'{self.getOutBase()}' + '{self.getOutExt()}' - FULL STOP!!!\n")
+            sys.exit(1)
+
+        if isinstance(self.getOutBase(),str) and len(self.getOutBase()) > 4:
+            if self.getOutBase()[-4:] in self._oexts and self.getOutIsBase():
+                print(f"{self.__class__.__name__}.parseCLI(): Inconsistent input for "
+                      f"output file name base and extension: '{self.getOutBase()}' +"
+                      f"'{self.getOutExt()}' - FULL STOP!!!\n")
+                sys.exit(1)
 
     # end of parseCLI
 

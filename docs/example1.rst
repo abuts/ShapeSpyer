@@ -448,7 +448,7 @@ can be done as follows (one can check the number of atoms per SDS molecule eithe
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh SDS80.gro SDS 42 NAT
+  $ gmx-setup-equil.bsh configS_SDS_ball_lr16_fxz.gro SDS 42 NAT
 
 As a result of executing this command, a number of new files will be generated:
 

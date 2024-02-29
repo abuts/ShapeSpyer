@@ -244,7 +244,7 @@ Compare the previous configurations with the outcome of the following command:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape='ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_l16_mint41.log
+  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape='ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_lr16_mint41.log
 
 a) In the XY plane (from above):
 
@@ -289,16 +289,16 @@ the minimal distance between the interior 'bone' atoms:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz --dmin=0.4 > shapeS-SDS-ball-16-dmin4A-fxz.log
+  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz > shapeS-SDS-ball-lr16-fxz.log
 
 Note that here ``-l 16`` corresponds to the *max number of molecules on the equatorial ring* in the ball arrangement.
 Since the script does not take in the total number of molecules from the input, some trial and error might be necessary 
 to obtain the micelle size close to the desired one. The number of molecules that were generated can be found in 
 the last line of the log file - it is 80 in this case. 
 
-The resulting molecular structure ``configS-ball_SDS-lr16-fxz.gro`` is illustrated below.
+The resulting molecular structure ``configS_SDS_ball_lr16_fxz.gro`` is illustrated below.
 
-.. image:: images/SDS62-NAT62-wTIP3-eq0-ini.png
+.. image:: images/SDS80-NAT80-wTIP3-eq0-ini.png
   :width: 300
   :alt: SDS ball configuration
 
@@ -313,9 +313,9 @@ to form the caps is automatically adjusted to fit the arrangement.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz --dmin=0.4 > shapeS-SDS-rod-16-dmin4A-fxz-t10.log
+  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz > shapeS-SDS-rod-lr16-nt10-fxz.log
 
-The resulting molecular structure ``configS-rod_SDS-16-fxz_ndte-10.gro`` is illustrated below.
+The resulting molecular structure ``configS_SDS_rod_lr16_nt10_fxz.gro`` is illustrated below.
 
 .. image:: images/SDS-rodS-N16-dmin4A-fxz.png
   :width: 300
@@ -354,7 +354,7 @@ The specs for 'position restraints' are given at the end of the force-field file
 In this case the position restraining potential is applied atom-wise to 'S' atoms on SDS molecules and has 
 a spherically symmetric 'flat-bottom' form where a harmonic restraining force only acts on an atom if it is 
 found too far away from its *reference position*, i.e. outside of a sphere of the user-defined radius (2.0 nm). 
-The reference positions for all affected atoms are specified in a separate file: ``equil0/SDS62-NAT62-wTIP3-posres.gro``,
+The reference positions for all affected atoms are specified in a separate file: ``equil0/SDS80-NAT80-wTIP3-posres.gro``,
 in our case all being placed in the center of the simulation box, i.e. coinciding with the center of the micelle. 
 The restraints are activated in the simulation control ``.mdp`` file. For example, check the first line in 
 ``equil0/toppar/equil1.mdp``:
@@ -388,10 +388,10 @@ an equilibration simulation.
 .. code-block:: text
 
   $ ls out/configS*ball*
-  configS_ball_SDS-16-fxz.gro
+  configS_SDS_ball_lr16_fxz.gro
 
   $ mkdir equil
-  $ cp out/configS_ball_SDS-16-fxz.gro equil/SDS62.gro
+  $ cp out/configS_SDS_ball_lr16_fxz.gro equil/
 
 In order to set up staged equilibration one needs, first, to collect the force-field and topology files for 
 each component of the system. For this example all the necessary .itp files are provided in ``equil0/toppar``: 
@@ -444,41 +444,41 @@ Now we are ready to prepare the solvated SDS system. For guidance on the usage o
 
 
 Thus, the setup with Na+ ions (counter-ions for S-atoms on SDS head groups) and water (flexible TIP3 model) 
-can be done as follows (one can check the number of atoms per SDS molecule either in ``SDS.itp`` or ``SDS62.gro``):
+can be done as follows (one can check the number of atoms per SDS molecule either in ``SDS.itp`` or ``SDS80.gro``):
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh SDS62.gro SDS 42 NAT
+  $ gmx-setup-equil.bsh configS_SDS_ball_lr16_fxz.gro SDS 42 NAT
 
 As a result of executing this command, a number of new files will be generated:
 
 .. code-block:: text
 
   $ ls
-  SDS62.gro  SDS62-NAT62.gro  SDS62-NAT62-wspce.gro  SDS62-NAT62-wTIP3.gro SDS62-NAT62-wTIP3.top toppar
+  SDS80.gro  SDS80-NAT80.gro  SDS80-NAT80-wspce.gro  SDS80-NAT80-wTIP3.gro SDS80-NAT80-wTIP3.top toppar
 
 Finally, before launching the equilibration runs we need to copy ``.mdp`` files from ``toppar`` to the current directory:
 
 .. code-block:: text
 
-  $ for i in {0..6}; do cp toppar/equil${i}.mdp SDS62-NAT62-wTIP3-eq${i}.mdp; done
+  $ for i in {0..6}; do cp toppar/equil${i}.mdp SDS80-NAT80-wTIP3-eq${i}.mdp; done
 
   $ ls *mdp
-  SDS62-NAT62-wTIP3-eq0.mdp  SDS62-NAT62-wTIP3-eq1.mdp  SDS62-NAT62-wTIP3-eq2.mdp  SDS62-NAT62-wTIP3-eq3.mdp  
-  SDS62-NAT62-wTIP3-eq4.mdp  SDS62-NAT62-wTIP3-eq5.mdp  SDS62-NAT62-wTIP3-eq6.mdp
+  SDS80-NAT80-wTIP3-eq0.mdp  SDS80-NAT80-wTIP3-eq1.mdp  SDS80-NAT80-wTIP3-eq2.mdp  SDS80-NAT80-wTIP3-eq3.mdp  
+  SDS80-NAT80-wTIP3-eq4.mdp  SDS80-NAT80-wTIP3-eq5.mdp  SDS80-NAT80-wTIP3-eq6.mdp
 
 and to accomplish the setup for position restraints:
 
 .. code-block:: text
 
-  $ cp ../eqil0/SDS62-NAT62-wTIP3-posres.gro ./
+  $ cp ../eqil0/SDS80-NAT80-wTIP3-posres.gro ./
 
 For the equilibration script to work correctly, we also need to copy the initial ``.gro`` file for the system
 under the name corresponding to the 0-th (energy minimization) step:
 
 .. code-block:: text
 
-  $ cp SDS62-NAT62-wTIP3.gro SDS62-NAT62-wTIP3-eq0-ini.gro
+  $ cp SDS80-NAT80-wTIP3.gro SDS80-NAT80-wTIP3-eq0-ini.gro
 
 Now we have all the files necessary for the 5 stages of a short equilibration round (under one nanosecond). 
 It is advisable, however, to backup the initial setup files to be able to restore them if necessary:
@@ -532,7 +532,7 @@ the following command (which can take a while, depending on your computer power 
 
 .. code-block:: text
 
-  $ gmx-equilibrate.bsh -nohup 'SDS62-NAT62-wTIP3' 0 5 16 'eq'
+  $ gmx-equilibrate.bsh -nohup 'SDS80-NAT80-wTIP3' 0 5 16 'eq'
   nohup: appending output to 'nohup.out'
 
 To check if the simulation has started successfully, use command 'top':
@@ -599,7 +599,7 @@ the user can utilise the script called ``gmx-ana-gyration.bsh``:
   > gmx-ana-gyration.bsh --help
   > gmx-ana-gyration.bsh <task_name> [<species_index> <config_extension>]
 
-  Example: gmx-ana-gyration.bsh SDS62-NAT62-wTIP3-eq1 2 gro
+  Example: gmx-ana-gyration.bsh SDS80-NAT80-wTIP3-eq1 2 gro
 
 In order to use it on the results from a particular simulation stage, one has to switch to the corresponding subdirectory, 
 for example:
@@ -607,7 +607,7 @@ for example:
 .. code-block:: text
 
   $ cd eq0
-  $ gmx-ana-gyration.bsh SDS62-NAT62-wTIP3-eq0 2 gro
+  $ gmx-ana-gyration.bsh SDS80-NAT80-wTIP3-eq0 2 gro
 
 .. note::
   The second argument for the script specifies the index of the species to be analysed as defined in the Gromacs index file (``.ndx``). 
@@ -634,22 +634,22 @@ Another helper script called ``gmx-ana-gyration-dirs.bsh`` automates this analys
   > gmx-ana-gyration-dirs.bsh --help
   > gmx-ana-gyration-dirs.bsh <dir_pattern> <task_name> [<species_index> <config_extension>]
 
-  Example: gmx-ana-gyration-dirs.bsh eq? SDS62-NAT62-wTIP3-eq1 2 gro
+  Example: gmx-ana-gyration-dirs.bsh eq? SDS80-NAT80-wTIP3-eq1 2 gro
 
 As the help page suggests, the script will go through all subdirectories matching the given pattern
 and call for ``gmx-ana-gyration.bsh`` accordingly. As a result of running either of the scripts over
 all the subdirs ``eq?``, we find the following two files generated in each of the subdirectories:
 
-  ``SDS62-NAT62-wTIP3-eq?-GyrRXYZ.xvg`` - the radius of gyration data
+  ``SDS80-NAT80-wTIP3-eq?-GyrRXYZ.xvg`` - the radius of gyration data
 
-  ``SDS62-NAT62-wTIP3-eq?-GyrRXYZ-ACF.xvg`` - the corresponding autocorrelation functions data
+  ``SDS80-NAT80-wTIP3-eq?-GyrRXYZ-ACF.xvg`` - the corresponding autocorrelation functions data
 
 Both files can be directly opened and processed in Grace (xmgrace) plotting software.
 
 The radius of gyration evolution through the final configurations from each of the equilibration
 stages is illustrated below.
 
-.. image:: images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png
+.. image:: images/SDS80-NAT80-wTIP3-eq05-GyrRXYZ.png
   :width: 600
   :alt: Rg equilibration for SDS micelle
 
@@ -704,30 +704,30 @@ very little from the box center:
 
 .. code-block:: text
 
-  $ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -s TIP3 -l 3 -r 1.0
+  $ ana-solvent.py3 -d eq0 -b SDS80-NAT80-wTIP3-eq0-box.gro -i SDS80-NAT80-wTIP3-eq0.gro -o SDS80-NAT80-wTIP3-eq0 -x .gro -s TIP3 -l 3 -r 1.0
 
   Input file extension: '.gro'
 
-  Doing: input 'SDS62-NAT62-wTIP3-eq0.gro' => output 'SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro'
+  Doing: input 'SDS80-NAT80-wTIP3-eq0.gro' => output 'SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro'
 
-  Reading GRO (box) file 'eq0/SDS62-NAT62-wTIP3-eq0-box.gro' ...
-  File 'eq0/SDS62-NAT62-wTIP3-eq0-box.gro' successfully read: nlines = 1
+  Reading GRO (box) file 'eq0/SDS80-NAT80-wTIP3-eq0-box.gro' ...
+  File 'eq0/SDS80-NAT80-wTIP3-eq0-box.gro' successfully read: nlines = 1
 
-  Reading GRO file 'eq0/SDS62-NAT62-wTIP3-eq0.gro' ...
+  Reading GRO file 'eq0/SDS80-NAT80-wTIP3-eq0.gro' ...
   Extracting solvent 'TIP3' molecules of 3 atoms within a spherical slice, R = [-1e-12, 1.0] ...
 
   Title: 'SDS solution with NAT counterions'
 
-  File 'eq0/SDS62-NAT62-wTIP3-eq0.gro' successfully read: nlines = 40375; natms = 252 / 3 = nmols = 84.0; Rc(rest) = 0.0035703150797072123 =?= 0.0035703150797072123
+  File 'eq0/SDS80-NAT80-wTIP3-eq0.gro' successfully read: nlines = 40375; natms = 252 / 3 = nmols = 84.0; Rc(rest) = 0.0035703150797072123 =?= 0.0035703150797072123
 
-  Writing molecule 1TIP3 into GRO file 'eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro' ...
-  File 'eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro' successfully written: nlines = 254 & natms = 252 / 252
+  Writing molecule 1TIP3 into GRO file 'eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro' ...
+  File 'eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro' successfully written: nlines = 254 & natms = 252 / 252
 
-As we see, the script created a new configuration file ``SDS62-NAT62-wTIP3-eq0_TIP3_1.0-nm.gro``
+As we see, the script created a new configuration file ``SDS80-NAT80-wTIP3-eq0_TIP3_1.0-nm.gro``
 containing only the extracted water molecules. Below we visualise its contents overlayed on top
 of the cross-sectional view of SDS micelle:
 
-.. image:: images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png
+.. image:: images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png
   :width: 400
   :alt: Water content in the 1 nm interior of SDS micelle
 
@@ -810,21 +810,21 @@ which automates the job by calling the above script in a few useful scenarios.
      Examples
     ----------
     1. Single round of extraction of water molecules bound by sphere of radius 3.0 nm:
-       gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP3 3 3.0
+       gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq1 TIP3 3 3.0
 
     2. Stepwise extraction of water molecules in spheres of radii in [1.0,3.0] with dR=0.5:
-       gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP3 3 3,1,0.5
+       gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq1 TIP3 3 3,1,0.5
 
     3. Single round of extraction of water in solvation shells within 0.5 nm by C17 atoms
        on SDS species within spherical layer between Rint=1.0 and Rext=3.0 nm:
-       gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq1 TIP3 3 3,1,0.5 SDS C17
+       gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq1 TIP3 3 3,1,0.5 SDS C17
 
 One can automate this routine even further by running the script in a loop over all
 the subdirectories ``eq*``:
 
 .. code-block:: text
 
-  $ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS62-NAT62-wTIP3-eq${i} TIP3 3  3.0,0.5,0.25; cd - ; done
+  $ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq${i} TIP3 3  3.0,0.5,0.25; cd - ; done
 
 This command results in a number of configuration files created in each of the subdirectories,
 corresponding to the given cavity sizes. Check it, for example, in ``eq0``:
@@ -832,21 +832,21 @@ corresponding to the given cavity sizes. Check it, for example, in ``eq0``:
 .. code-block:: text
 
   $ ls eq0/*_TIP3_*gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_0.5nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.0nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_0.75nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.25nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.0nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.5nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.25nm.gro  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_2.75nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.5nm.gro   eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_3.0nm.gro
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc_1.75nm.gro  eq0/SDS62-NAT62-wTIP3-eq0_TIP3_Rc_1.0nm.gro
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_0.5nm.gro   eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_2.0nm.gro
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_0.75nm.gro  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_2.25nm.gro
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_1.0nm.gro   eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_2.5nm.gro
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_1.25nm.gro  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_2.75nm.gro
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_1.5nm.gro   eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_3.0nm.gro
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc_1.75nm.gro  eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro
 
 Additionally, the data for the number of water molecules and the corresponding number of atoms for each Rc have also been collected:
 
 .. code-block:: text
 
   $ ls eq0/*_TIP3_*dat
-  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc-Natms.dat  eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3_Rc-Nmols.dat
+  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc-Natms.dat  eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3_Rc-Nmols.dat
 
-  $ cat eq0/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
+  $ cat eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
   # Radius of spherical cavity / nm       # Number of solvent molecules 'TIP3' in cavity
   .500    20
   .750    63
@@ -862,7 +862,7 @@ Additionally, the data for the number of water molecules and the corresponding n
 
 The data collected over all the equilibration stages are illustarted in the following graph.
 
-.. image:: images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png
+.. image:: images/SDS80-NAT80-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png
   :width: 600
   :alt: Water content witin SDS micelle (2 nm)
 
@@ -871,25 +871,25 @@ at stages ``eq0`` and ``eq1`` are displaced towards its exterior in the final co
 
 **eq0:** Water content within 2 nm of the SDS micelle
 
-.. image:: images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq0
 
 **eq1:**
 
-.. image:: images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS80-NAT80-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq1
 
 **eq2:**
 
-.. image:: images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS80-NAT80-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq2
 
 **eq3:**
 
-.. image:: images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS80-NAT80-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq3
 

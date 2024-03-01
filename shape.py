@@ -296,7 +296,12 @@ def main(argv):
     oext = ''
     print(f"{sname}::main(): Initial user-provided output name = {inpPars.getOutFile()}")
     if isinstance(inpPars.getOutFile(),str):
-        if len(inpPars.getOutFile()) > 4:
+        # MS: need to check name here *and* in basics/input.py - added condition for CONFIG files
+        if inpPars.getOutFile() == 'CONFIG':
+            print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
+            # MS: 'dummy' extension added here to avoid full file name construction below 
+            oext = '.dlp' 
+        elif len(inpPars.getOutFile()) > 4:
             oext = inpPars.getOutFile()[-4:]
             print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
             if (oext not in exts):  # and inpPars.getOutFile() != 'CONFIG-MOL':
@@ -306,9 +311,8 @@ def main(argv):
             inpPars.setOutExt(oext)
     else:
         print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
-
-    fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-    inpPars.setOutFile(fout)
+        fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+        inpPars.setOutFile(fout)
 
     if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
         if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
@@ -444,12 +448,16 @@ def main(argv):
 
         print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
 
-    if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
+        # MS: Following condition should only apply if user's file name does not
+        #     include an extension *or* is a CONFIG file (moved inside section to 
+        #     construct filename from base and extension)? 
+
+        if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
         # if inpPars.getOutFile() != 'config_out.gro':
         #     print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
         # else:
-        inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
-        print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
+            inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
+            print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
 ### - Output file naming - DONE
 

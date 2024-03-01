@@ -199,13 +199,13 @@ class CONFIGFile(ioFile):
         # write information level (fixed to positions only), boundary condition 
         # (set to orthorhombic box) and number of particles
 
-        self._flo.write('0\t2\t{0:d}\n'.format(nout))
+        self._fio.write('0\t2\t{0:d}\n'.format(nout))
                         
         # write simulation box size as unit vectors
 
-        self._flo.write('{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(gbox[0], 0.0, 0.0))
-        self._flo.write('{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(0.0, gbox[1], 0.0))
-        self._flo.write('{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(0.0, 0.0, gbox[2]))
+        self._fio.write('{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(gbox[0], 0.0, 0.0))
+        self._fio.write('{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(0.0, gbox[1], 0.0))
+        self._fio.write('{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(0.0, 0.0, gbox[2]))
 
         nlines = 5
 
@@ -229,7 +229,7 @@ class CONFIGFile(ioFile):
 
         if ierr == 0 and is_fin:
             print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
-                  f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
+                  f"successfully written: lines = {str(nlines)} : n_mols = {str(nmols)} "
                   f"& n_atms = {str(natms)} / {str(nout)}\n")
         return (ierr == 0)
 

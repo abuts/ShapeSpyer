@@ -199,7 +199,7 @@ class CONFIGFile(ioFile):
         # write information level (fixed to positions only), boundary condition 
         # (set to orthorhombic box) and number of particles
 
-        self._fio.write('0\t2\t{0:d}\n'.format(nout))
+        self._fio.write('0\t\t\t2\t\t\t{0:d}\n'.format(nout))
                         
         # write simulation box size as unit vectors
 

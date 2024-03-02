@@ -1055,7 +1055,11 @@ def main(argv):
 
                 #rcom = molsys.getRcomScaled(rscale=1.0, isupdate=True)
                 #rcog = molsys.getRcog(isupdate=True)
-                rcom, rcog = molsys.getRvecsScaled(rscale=10.0, isupdate=True)
+
+                if inpPars.getFlagSmiles():
+                    rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
+                else:
+                    rcom, rcog = molsys.getRvecs(isupdate=True)
 
                 print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
                 print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
@@ -1083,6 +1087,10 @@ def main(argv):
                 print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
                 # rcom0 = molsys.getRcom()
                 # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
+                
+                #MS: rescale positions/vectors and box size from nm to angstroms
+                rcom, rcog = molsys.getRvecsScaled(rscale=10.0, isupdate=True)
+                cbox = [x*10.0 for x in cbox]
 
                 #AB: output the final structure
                 rem = "CONFIG coords for molecule set " + setname[:-1]

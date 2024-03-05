@@ -174,6 +174,10 @@ class help:
    SBUFF      = "solvation buffer size around the generated structure {1.0* nm}"
    opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
    DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{0.5 * nm}}"
+   opt_linp   = "    n/a     | --linp=<LINP>     : "
+   LINP       = "length scale of input configuration file in nm {0.1 nm} (fixed to 1.0 nm for .gro files)"
+   opt_lout   = "    n/a     | --lout=<LOUT>     : "
+   LOUT       = "length scale of output configuration file in nm {0.1 nm} (fixed to 1.0 nm for .gro files)"
    opt_mint   = "    n/a     | --mint=<MINT>     : "
    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
    opt_mext   = "    n/a     | --mext=<MEXT>     : "
@@ -216,8 +220,10 @@ class help:
        print(self.opt_dir + self.DIRIO)
        print(self.opt_boxi + self.BOXINP)
        print(self.opt_finp + self.FINAME)
+       print(self.opt_linp + self.LINP)
        print(self.opt_fout + self.FONAME)
        print(self.opt_xout + self.FOEXT)
+       print(self.opt_lout + self.LOUT)
        print(self.opt_shape + self.SHAPE)
        print(self.opt_npick + self.NPICK)
        print(self.opt_lring + self.LRING)

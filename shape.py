@@ -101,10 +101,12 @@ def main(argv):
     dout = '.'
     sxyz = '.xyz'
     spdb = '.pdb'
+    sdlp = '.dlp'
+    sdlm = '.dlm'
     sgro = '.gro'
     ssml = '.sml'
 
-    exts = [sgro, sxyz, ssml] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
     shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
@@ -195,11 +197,11 @@ def main(argv):
 
     iext = inpPars.getInpFile()[-4:]
     print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in exts) and inpPars.getInpFile() != 'CONFIG-MOL':
+    if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG':
         if iext[1] == '.':
-            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY/DL_MESO CONFIG]\n")
         else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY 'CONFIG-MOL']\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG']\n")
         sys.exit(2)
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
@@ -297,14 +299,15 @@ def main(argv):
     print(f"{sname}::main(): Initial user-provided output name = {inpPars.getOutFile()}")
     if isinstance(inpPars.getOutFile(),str):
         # MS: need to check name here *and* in basics/input.py - added condition for CONFIG files
-        if inpPars.getOutFile() == 'CONFIG':
+        if inpPars.getOutFile()[:6] == 'CONFIG':
             print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
-            # MS: 'dummy' extension added here to avoid full file name construction below 
-            oext = '.dlp' 
+            # MS: 'dummy' extension added here to avoid full file name construction below
+            #     but distinguishing between DL_POLY/DL_MESO based on length unit (useful for writing FIELD files?) 
+            oext = sdlp if inpPars.getOutLen()==0.1 else sdlm
         elif len(inpPars.getOutFile()) > 4:
             oext = inpPars.getOutFile()[-4:]
             print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
-            if (oext not in exts):  # and inpPars.getOutFile() != 'CONFIG-MOL':
+            if (oext not in exts):  # and inpPars.getOutFile()[:6] != 'CONFIG':
                 print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
                 sys.exit(0)
             inpPars.setOutBase(inpPars.getOutFile()[:-4])
@@ -330,10 +333,10 @@ def main(argv):
 
         if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
             print(
-                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY/DL_MESO CONFIG]\n")
             sys.exit(3)
-        elif len(inpPars.getOutExt()) < 1 and fout != 'CONFIG':
-            print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
+        elif len(inpPars.getOutExt()) < 1 and fout[:6] != 'CONFIG':
+            print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY/DL_MESO 'CONFIG']\n")
             sys.exit(3)
         # else :
         #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
@@ -620,13 +623,13 @@ def main(argv):
 
             # read_mol_pdb(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
 
-            # elif finp=='CONFIG-MOL' :
+            # elif finp[:6]=='CONFIG' :
 
             # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
 
             else:
                 print(f"{sname}::main(): Unrecongnised input format: '" +
-                      inpPars.getOutFile() + "' [no extension => DL_POLY CONFIG]\n")
+                      inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(2)
 
             if not inpPars.getFlagSmiles():
@@ -1038,9 +1041,8 @@ def main(argv):
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => XYZ output '" + inpPars.getOutFile() + "'\n")
             elif inpPars.getOutFile()[-4:] == spdb:
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
-            elif inpPars.getOutFile() == 'CONFIG':
+            elif inpPars.getOutFile()[:6] == 'CONFIG' or inpPars.getOutFile()[-4:] == sdlp or inpPars.getOutFile()[-4:] == sdlm:
                 #print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => DLP output '" + inpPars.getOutFile() + "'\n")
-                #MS: Rescale to angstroms and get Rcom & Rcog for the entire molecular system
                 molsys = MolSys(sname='mols_out', stype='output',
                                 molsets=mols_out, vbox=gbox)
 
@@ -1088,9 +1090,13 @@ def main(argv):
                 # rcom0 = molsys.getRcom()
                 # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
                 
-                #MS: rescale positions/vectors and box size from nm to angstroms
-                rcom, rcog = molsys.getRvecsScaled(rscale=10.0, isupdate=True)
-                cbox = [x*10.0 for x in cbox]
+                #MS: rescale positions/vectors and box size from nm to angstroms 
+                #    (or to DPD length units if value given in user input)
+
+                lenscale = inpPars.getOutLen() # defaults to 0.1nm = 1 angstrom for DL_POLY: otherwise user chooses value for DL_MESO (DPD)
+                rlen = 1.0/lenscale 
+                rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
+                cbox = [x*rlen for x in cbox]
 
                 #AB: output the final structure
                 rem = "CONFIG coords for molecule set " + setname[:-1]
@@ -1098,7 +1104,7 @@ def main(argv):
                 fconfw.writeOutMols(rem, cbox, mols_out)
 
             else:
-                print(f"{sname}::main(): Unrecognised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY CONFIG]\n")
+                print(f"{sname}::main(): Unrecognised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(3)
 ##### - Output - DONE
 

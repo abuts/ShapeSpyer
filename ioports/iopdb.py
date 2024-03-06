@@ -1,0 +1,350 @@
+"""
+"
+.. module:: iopdb
+   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
+   :synopsis: abstraction classes for PDB oriented input/output
+
+.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+
+
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.4 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
+
+#import os
+#import sys
+
+#import array
+#import time
+#import struct
+#import math
+
+"""
+
+from basics.globals import *
+from ioports.iofiles import ioFile
+from stage.protospecies import Atom, Molecule
+from stage.protospecies import MoleculeSet as MolSet
+# from stage.protovector import Vec3, Point3, PointArr3
+
+
+
+class pdbFile(ioFile):
+
+    """
+    Class **pdbFile(ioFile)** abstracts I/O operations on PDB files.
+
+    Parameters
+    ----------
+    fname : string
+        Full name of the file, possibly including the path to it
+    fmode : string
+        Mode for file operations, must be in ['r','w','a']
+    try_open : boolean
+        Flag to open the file upon creating the file object
+
+    """
+    #def __init__(self, fname: str, fmode='r', try_open=False):
+    def __init__(self, *args, **keys):
+        super(pdbFile, self).__init__( *args, **keys)
+
+        if self._ext != '.pdb':
+            print("{self.__class__.__name__}:: Wrong extension '" +
+                  self._ext + "' for PDB file '" + self._fname + "' - FULL STOP!!!")
+            sys.exit(1)
+        self._lnum = 0
+        self._lfrm = 0
+        self._remark = ''
+
+        if self._fmode not in ['r','w','a']:
+            print(f"{self.__class__.__name__}.readInMols(): Oops! Unkown mode '{self._fmode}' "
+                  f"for file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
+
+    #end of __init__()
+
+
+
+
+    def readInMols(self, rems=[], mols=[], resnames=(), resids=()):
+        
+
+
+        if not self.is_open():
+            self.open(fmode='r')
+            print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
+        if not self.is_rmode():
+            print(f"{self.__class__.__name__}.readInMols(): Oops! Wrong mode '{self._fmode}' "
+                  f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
+
+        print(f"{self.__class__.__name__}.readInMols(): Reading PDB file '{self._fname}' "
+              f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...")
+        if self._lnum == 0:
+            line = self._fio.readline().strip()
+            if "REMARK" in line:
+
+                self._remark = line
+                self._lnum += 1
+                print(f"{self.__class__.__name__}.readInMols(): PDB title: '{self._remark}'\n")
+                rems.append(line)
+
+
+        matms = 300 #
+
+        ierr  = 0
+        nout  = 1
+        nrems = len(rems)
+        natms = 0
+        mmols = 0
+        nmols = 0
+        mspec = 0
+        resip = 0
+        resix = 0
+        resnp = "none"
+        resnm = "none"
+
+        resname = resnames[0]
+        resid   = resids[0]
+        mres   = len(resnames)
+        mids   = len(resids)
+        mfound = 0
+
+        # AB: helper lists for molecular species
+        # previously declared in globals.py, now only used locally here, in iopdb.readInMols()
+        mnatm = []  # helper list of atom numbers per molecule
+        molnm = []  # helper list of molecule names
+        mnmol = []  # helper list of molecular species to be read in
+
+
+        # arrange for abnormal EOF handling
+    #    if self._lnum == nrems + 1:
+        if self._lnum == nrems:
+            mlast = 0
+            for i in range(matms):
+                # do not lstrip here - relaying on field widths in PDB files!
+                line = self._fio.readline().rstrip()
+                if not line:  # or len(line.split())!=4 :
+                    break
+                self._lnum += 1
+
+                resip = resix
+                resix = int(line[22:26].lstrip().rstrip())
+                resnp = resnm
+                resnm = line[17:22].lstrip().rstrip()
+                is_another = (resnm != resnp) #another molecular species
+
+                # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
+
+                if is_another or resix != resip:
+                #if resnm != resnp or resix != resip:
+                    # another molecule / residue found in input
+
+                        if is_another:
+                        #AB: a species with a name different from the previous one
+
+                            if nmols > 0:
+                                print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
+                                      f"molecule(s) of {natms} atom(s) found ... ")
+
+                            if len(molnm) > 0 and resnm in molnm:
+                                # AB: a previously encountered molecular species
+                                mspec = molnm.index(resnm)
+                                nmols = mnmol[mspec]
+                                print(f"{self.__class__.__name__}.readInMols(): It's not a new species "
+                                      f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
+                            else:
+                            #AB: another molecular species encountered
+                                print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
+                                      f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
+                                molnm.append(resnm)
+                                if natms > 0:
+                                    mnatm.append(natms)
+                                #if nmols > 0:
+                                mnmol.append(nmols)
+                                nmols = 0
+                                mspec += 1
+                                mfound += 1
+                                mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
+                        else:
+                            nmols += 1
+                        mols[mspec-1].addItem(Molecule(nmols, resnm, 'input'))
+                        mlast  = len(mols[mspec-1].items)-1
+                        mmols += 1
+
+                        natms = 0
+
+
+                natms += 1
+                atmix = int(line[6:11].lstrip().rstrip())
+                    # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    #      ", atmid = "+str(atmix)+"\n")
+
+                latm = line[30:54].split()
+                    # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
+
+                atype = line[11:16].strip()
+                aname = line[11:16].strip()
+                aindx = int(line[6:11].lstrip().rstrip())
+                mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                                                           arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))
+
+                if nmols <= nout:
+                        print(f"{self.__class__.__name__}.readInMols(): "
+                              f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
+                elif nmols == nout+1 and natms < 2:
+                        print(f"{self.__class__.__name__}.readInMols(): "
+                              f"More than {nout} '{resnm}' molecule(s) ... ")
+            if mmols > 0:
+                mnmol[0] =  sum(mnmol[1:])
+                if natms > 0 :
+                    mnatm.append(natms)
+                    print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
+                          f"of {natms} atom(s) found ... ")
+                natms = sum(mnatm)
+
+                print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, "
+                      f"Matms = {str(mnatm)}, MolNames = {str(molnm)}")
+            else:
+                print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, "
+                      f"no molecule '{resname}' with resid in {str(resids)} found - FULL STOP!!!")
+                sys.exit(2)
+
+
+
+        natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
+        if matms != natms:
+            print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
+            #print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            #      f" - FULL STOP!!!")
+            #sys.exit(4)
+
+        if ierr == 0:
+            print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
+                  f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
+
+        return (ierr == 0)
+
+#   end of readInMols(...)
+
+
+    def writeOutMols(self, rem,  mols):
+    ### NEED TO REFACTOR - ??? ###
+
+        if not self._is_open:
+            self.open(fmode='w')
+            print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing PDB file '{self._fname}' ...")
+        if not self._is_wmode:
+            print(f"{self.__class__.__name__}.writeOutMols(): Oops! Wrong mode '{self._fmode}' "
+                  f"for writing file '{self._fname}' - FULL STOP!!!")
+            sys.exit(1)
+
+        print(f"{self.__class__.__name__}.writeOutMols(): Writing PDB file '{self._fname}' "
+              f"from line # {str(self._lnum)} ...")
+
+        imols = len(mols)                    # mnmol[0] - number of molecule types / sets of unique molecules
+        mmols = sum(len(ms) for ms in mols)  # mnmol[len(mnmol) - 1] - total number of molecules in all sets
+
+        nout = 0  # total number of atoms to output
+        for mts in mols:
+            for mol in mts:
+                nout += len(mol)
+
+        ierr  = 0
+        nlines = 0
+        natms  = 0
+        resid  = 0
+        is_fin = False
+        for m in range(imols):
+            #matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
+            nmols = len(mols[m])     # int(len(atms[m]) / matms) - number of molecules of type / in set m
+            for k in range(nmols):
+                resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
+                resid += 1
+                if resid == 1:
+                    print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule '{str(resid)+resnm}' "
+                          f"into PDB file '{self._fname}' ...")
+                    self._fio.write(rem + "\n")
+                   # self._fio.write(str(nout) + "\n")
+                    nlines += 2
+                    rem = None
+                elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
+                    (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
+                    print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
+                          f"to file '" + self._fname + "' ...")
+
+
+
+
+                matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
+
+
+
+
+
+
+                for i in range(matms):
+                    nlines += 1
+                    natms += 1
+                    iprn = natms % 100000
+
+                    #rvec = mols[m][k][i].rvec.arr3() + npy.array(gbox)*0.5
+
+                    rvec = mols[m][k][i].rvec
+                  #  line = "ATOM  " + '{:>5}{:>5}{:>5}{:>5}'.format(iprn,  mols[m][k][i].name, resnm, resid) + \
+                      #     ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    line = "ATOM  " + '{:>5}{:>5}'.format(iprn,  mols[m][k][i].name) + \
+                    " " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    self._fio.write(line + "\n")
+
+                    # print("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
+                    #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
+
+
+
+        if ierr == 0 and is_fin:
+            print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
+                  f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
+                  f"& n_atms = {str(natms)} / {str(nout)}\n")
+        return (ierr == 0)
+
+    #end of writeOutMols()
+
+
+    def close(self):
+        super(pdbFile, self).close()
+        #self._fio.close()
+        self._lnum = 0
+        self._lfrm = 0
+        self._remark = ''
+
+    def __del__(self):
+        #super(ioFile, self).__del__()
+        self.close()
+
+#end of Class pdbFile

@@ -60,12 +60,12 @@ from basics.input import *
 from basics.globals import *
 
 from ioports.ioxyz import *
-from ioports import iogro
+from ioports import iogro, iopdb
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protospecies import MoleculeSet as MolSet
 from stage.protospecies import MolecularSystem as MolSys
-from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
+from designs.protoshape import Ring, Ball, Rod, Lattice, Bilayer  #, Vesicle, Lattice
 from designs.smiles import smlFile, Smiles
 
 
@@ -104,10 +104,10 @@ def main(argv):
     sgro = '.gro'
     ssml = '.sml'
 
-    exts = [sgro, sxyz, ssml] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml, spdb] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
 
     # AB: default surface XYZ file
     fwav = 'config_wav.xyz'
@@ -137,6 +137,7 @@ def main(argv):
 
     BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
     DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
+
 
     if inpPars.getShapeRadius() < DMIN:
         print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
@@ -172,6 +173,8 @@ def main(argv):
     if inpPars.getShapeType() == 'lat3': ishape = 7
     if inpPars.getShapeType() == 'waves': ishape = -2
     if inpPars.getShapeType() == 'smiles': ishape = -1
+    if inpPars.getShapeType() == 'bilayer': ishape = 8
+
     if abs(ishape) > 5 or ishape in {4, -1}:
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
@@ -306,10 +309,9 @@ def main(argv):
             inpPars.setOutExt(oext)
     else:
         print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
-
+        oext = inpPars.getOutExt()
     fout = str(inpPars.getOutBase() + inpPars.getOutExt())
     inpPars.setOutFile(fout)
-
     if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
         if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
             print(f"{sname}::main(): User-provided output file name base "
@@ -371,7 +373,7 @@ def main(argv):
         if ishape in {-1, -2}:
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
-        elif abs(ishape) > 5:
+        elif abs(ishape) > 5 and (ishape != 8) :
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         else:
             inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
@@ -452,7 +454,6 @@ def main(argv):
         print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
 ### - Output file naming - DONE
-
     rmin = inpPars.getShapeRadius()  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
     print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min separation between heavy atoms")  # \n")
@@ -608,9 +609,11 @@ def main(argv):
                 matms = len(atms_inp)
                 natms = matms
 
-            # elif finp[-4:]==spdb :
-
-            # read_mol_pdb(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
+            elif dfinp[-4:]==spdb :
+             
+                                                                   
+                  fpdb = iopdb.pdbFile(dfinp)                      
+                  fpdb.readInMols(rems_inp, mols_in,  tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
             # elif finp=='CONFIG-MOL' :
 
@@ -628,7 +631,8 @@ def main(argv):
                 mols_inp = []
                 for i in range(len(inpPars.getMolNames())):
                     for j in range(len(mols_in)):
-                        if inpPars.getMolNames()[i] == mols_in[j][0].getName():
+                         
+                        if (inpPars.getMolNames()[i])[:4] == (mols_in[j][0].getName())[:4]:
                             mols_inp.append(mols_in[j])
                             mols_inp[-1].indx = i
                             break
@@ -931,7 +935,7 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                elif abs(ishape) > 5:  # lattice(s)
+                elif abs(ishape) > 5 and (ishape != 8):  # lattice(s)
 
                     Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
                             ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
@@ -943,6 +947,15 @@ def main(argv):
                         print(mols, len(mols))
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+
+                elif ishape == 8:
+                    print(f"{sname}::main(): PDB input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
+                    Bilayer(nside=inpPars.getNside()).make(
+                            mols_inp=mols_in, mols_out=mols_out)
+                    print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+                    print(f"{sname}::main(): PDB input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
+
 
                 else:  # ring/stack/spiral (depending on input)
 
@@ -1028,8 +1041,9 @@ def main(argv):
 
             elif inpPars.getOutFile()[-4:] == sxyz:
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => XYZ output '" + inpPars.getOutFile() + "'\n")
-            elif inpPars.getOutFile()[-4:] == spdb:
-                print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
+            elif oext == spdb:
+                fpdb = iopdb.pdbFile(dfout,'w')
+                fpdb.writeOutMols("REMARKS",  mols_out)
             elif inpPars.getOutFile() == 'CONFIG':
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => DLP output '" + inpPars.getOutFile() + "'\n")
             else:

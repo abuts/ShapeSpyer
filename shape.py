@@ -611,8 +611,7 @@ def main(argv):
 
             elif dfinp[-4:]==spdb :
              
-                                                                   
-                  fpdb = iopdb.pdbFile(dfinp)                      
+                  fpdb = iopdb.pdbFile(dfinp) 
                   fpdb.readInMols(rems_inp, mols_in,  tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
             # elif finp=='CONFIG-MOL' :

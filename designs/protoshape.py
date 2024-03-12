@@ -57,7 +57,7 @@ class Bilayer (object):
     mols_inp : MoleculeSet
         A minimal set of *distinct* molecular species (input)
     mols_out : list
-        The *final* set (list) of molecules arranged in a ring configuration in XY plane (output)
+        The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
 
     """
 
@@ -79,8 +79,6 @@ class Bilayer (object):
         :param nside: as above
         :param mols_inp: as above
         :param mols_out: as above
-        :param is_invert: **True** inverts the molecule 'bone' orientation
-        :param is_pinned: **True** creates holes through the structure along axes
         :return: None (``mols_out = self.mols_out``)
         """
         # use internal references to molecule sets
@@ -92,11 +90,9 @@ class Bilayer (object):
         # create upper monolayer from single molecule input
         self.create_monolayer(nside, mols_inp, mols_out, 10.000)
 
-
         # VL: rotate initial molecule
         # VL: populate the input for the lower monolayer by rotating the 
         # VL: initial input around the x axis
-
         mols_inp_rotated = mols_inp
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
@@ -121,23 +117,22 @@ class Bilayer (object):
         # create lower monolayer
         self.create_monolayer(nside, mols_inp_rotated, mols_out, 10.000)
 
-
+    # end of make()
 
     def create_monolayer(self, nside, mols_inp, mols_out, d = 10.000):
 
         mmols = len(mols_inp)
         natms = 0
         for m in range(mmols):
-            print ("m=", m)
+               for n in mols_inp[m]:
+                   matms = len(n.items)
+
         for k in range(nside): # iterate over molecules on each side of the monolayer
             mlast = len(mols_out[m].items)
             mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
-            for m in range(mmols):
-               for n in mols_inp[m]:
-                   matms = len(n.items)
+
             for i in range(matms):
                 vec0 = mols_inp[m][0].items[i].rvec
-
                 # replicate over x 
                 vec1 = Vec3([(k+1)*d, 0, 0])
                 v0 = Vec3(vec0)
@@ -147,13 +142,12 @@ class Bilayer (object):
                          aindx=natms, arvec=[vec2[0][0], vec2[0][1], vec2[0][2]]))
                 natms += 1
 
-            for k1 in range (nside-1):
+            for k1 in range (nside-1): # expand along y
                     mlast = len(mols_out[m].items)
                     mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].rvec
-
-                        #replicate all the molecules in x over y  
+                        # replicate all the molecules in x over y  
                         vec1 = Vec3([(k+1)*d, (k1+1)*d, 0])
                         v0 = Vec3(vec0)
                         vec2 = Vec3.__add__(v0, vec1)
@@ -164,7 +158,6 @@ class Bilayer (object):
     # end of create_monolayer
 
 # end of class Bilayer
-
 
 
 class Ring(object):

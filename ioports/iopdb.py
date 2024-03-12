@@ -1,23 +1,22 @@
 """
-"
 .. module:: iopdb
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
    :synopsis: abstraction classes for PDB oriented input/output
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
-
+"""
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
 ##################################################
-#                                                #
-#  Shapespyer - soft matter structure generator  #
-#                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
+#                                                # 
+#  Shapespyer - soft matter structure generator  # 
+#                                                # 
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     # 
+#          Daresbury Laboratory, SCD, STFC/UKRI  # 
+#                                                # 
 ##################################################
 
 ##from __future__ import absolute_import
@@ -35,15 +34,13 @@ __version__ = "0.1.4 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
-#import os
-#import sys
+# import os
+# import sys
 
-#import array
-#import time
-#import struct
-#import math
-
-"""
+# import array
+# import time
+# import struct
+# import math
 
 from basics.globals import *
 from ioports.iofiles import ioFile
@@ -68,7 +65,7 @@ class pdbFile(ioFile):
         Flag to open the file upon creating the file object
 
     """
-    #def __init__(self, fname: str, fmode='r', try_open=False):
+    # def __init__(self, fname: str, fmode='r', try_open=False):
     def __init__(self, *args, **keys):
         super(pdbFile, self).__init__( *args, **keys)
 
@@ -85,15 +82,9 @@ class pdbFile(ioFile):
                   f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
-    #end of __init__()
-
-
-
+    # end of __init__()
 
     def readInMols(self, rems=[], mols=[], resnames=(), resids=()):
-        
-
-
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -106,19 +97,20 @@ class pdbFile(ioFile):
               f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...")
         if self._lnum == 0:
             line = self._fio.readline().strip()
-            if "REMARK" in line:
+            if "REMARK" in line: # checking if the file starts with comments 
 
                 self._remark = line
                 self._lnum += 1
                 print(f"{self.__class__.__name__}.readInMols(): PDB title: '{self._remark}'\n")
                 rems.append(line)
 
-
-        matms = 300 #
+        matms = 300 
+        # VL: can't read matms in pdb files unless going to the end of file. Assuming no single 
+        # VL: phospholipid molecule has more than 300 atoms!
 
         ierr  = 0
         nout  = 1
-        nrems = len(rems)
+        nrems = len(rems) 
         natms = 0
         mmols = 0
         nmols = 0
@@ -142,8 +134,8 @@ class pdbFile(ioFile):
 
 
         # arrange for abnormal EOF handling
-    #    if self._lnum == nrems + 1:
         if self._lnum == nrems:
+            is_molin = False   
             mlast = 0
             for i in range(matms):
                 # do not lstrip here - relaying on field widths in PDB files!
@@ -155,17 +147,20 @@ class pdbFile(ioFile):
                 resip = resix
                 resix = int(line[22:26].lstrip().rstrip())
                 resnp = resnm
-                resnm = line[17:22].lstrip().rstrip()
-                is_another = (resnm != resnp) #another molecular species
+                resnm = line[17:21].lstrip().rstrip()
+                is_another = (resnm != resnp) # another molecular species
 
                 # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
 
                 if is_another or resix != resip:
-                #if resnm != resnp or resix != resip:
+                # if resnm != resnp or resix != resip:
                     # another molecule / residue found in input
+                    is_molin = resnm in resnames or resname == 'ALL' or \
+                               (resname == 'ANY' and resix in resids)
+                    if is_molin:
 
                         if is_another:
-                        #AB: a species with a name different from the previous one
+                        # AB: a species with a name different from the previous one
 
                             if nmols > 0:
                                 print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
@@ -178,13 +173,13 @@ class pdbFile(ioFile):
                                 print(f"{self.__class__.__name__}.readInMols(): It's not a new species "
                                       f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
                             else:
-                            #AB: another molecular species encountered
+                            # AB: another molecular species encountered
                                 print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
                                       f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
-                                #if nmols > 0:
+                                # if nmols > 0:
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
@@ -198,26 +193,26 @@ class pdbFile(ioFile):
 
                         natms = 0
 
-
-                natms += 1
-                atmix = int(line[6:11].lstrip().rstrip())
+                if is_molin: 
+                    natms += 1
+                    atmix = int(line[6:11].lstrip().rstrip())
                     # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", atmid = "+str(atmix)+"\n")
 
-                latm = line[30:54].split()
+                    latm = line[30:54].split()
                     # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
-                atype = line[11:16].strip()
-                aname = line[11:16].strip()
-                aindx = int(line[6:11].lstrip().rstrip())
-                mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
+                    atype = line[11:16].strip()
+                    aname = line[11:16].strip()
+                    aindx = int(line[6:11].lstrip().rstrip())
+                    mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                            arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))
 
-                if nmols <= nout:
+                    if nmols <= nout:
                         print(f"{self.__class__.__name__}.readInMols(): "
                               f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
-                elif nmols == nout+1 and natms < 2:
+                    elif nmols == nout+1 and natms < 2:
                         print(f"{self.__class__.__name__}.readInMols(): "
                               f"More than {nout} '{resnm}' molecule(s) ... ")
             if mmols > 0:
@@ -240,9 +235,9 @@ class pdbFile(ioFile):
         natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
         if matms != natms:
             print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
-            #print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            # print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
             #      f" - FULL STOP!!!")
-            #sys.exit(4)
+            # sys.exit(4)
 
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
@@ -254,7 +249,7 @@ class pdbFile(ioFile):
 
 
     def writeOutMols(self, rem,  mols):
-    ### NEED TO REFACTOR - ??? ###
+    # # # NEED TO REFACTOR - ??? ### 
 
         if not self._is_open:
             self.open(fmode='w')
@@ -281,7 +276,7 @@ class pdbFile(ioFile):
         resid  = 0
         is_fin = False
         for m in range(imols):
-            #matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
+            # matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
             nmols = len(mols[m])     # int(len(atms[m]) / matms) - number of molecules of type / in set m
             for k in range(nmols):
                 resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
@@ -298,26 +293,14 @@ class pdbFile(ioFile):
                     print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
                           f"to file '" + self._fname + "' ...")
 
-
-
-
                 matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
-
-
-
-
-
 
                 for i in range(matms):
                     nlines += 1
                     natms += 1
                     iprn = natms % 100000
 
-                    #rvec = mols[m][k][i].rvec.arr3() + npy.array(gbox)*0.5
-
                     rvec = mols[m][k][i].rvec
-                  #  line = "ATOM  " + '{:>5}{:>5}{:>5}{:>5}'.format(iprn,  mols[m][k][i].name, resnm, resid) + \
-                      #     ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     line = "ATOM  " + '{:>5}{:>5}'.format(iprn,  mols[m][k][i].name) + \
                     " " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
@@ -325,26 +308,24 @@ class pdbFile(ioFile):
                     # print("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
                     #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
 
-
-
         if ierr == 0 and is_fin:
             print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
                   f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
                   f"& n_atms = {str(natms)} / {str(nout)}\n")
         return (ierr == 0)
 
-    #end of writeOutMols()
+    # end of writeOutMols()
 
 
     def close(self):
         super(pdbFile, self).close()
-        #self._fio.close()
+        # self._fio.close()
         self._lnum = 0
         self._lfrm = 0
         self._remark = ''
 
     def __del__(self):
-        #super(ioFile, self).__del__()
+        # super(ioFile, self).__del__()
         self.close()
 
-#end of Class pdbFile
+# end of Class pdbFile

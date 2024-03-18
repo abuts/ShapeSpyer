@@ -483,7 +483,7 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
     echo "# Number of atoms in species '${SOLVT}' inside cavity" > "${TNAME}-CC-PBC_${SOLVT}_Natms.dat"
 
     shopt -s extglob
-    for f in $(ls ${TNAME}-CC-PBC_${SOLVT}_Rc_!(*-*)nm.gro); do
+    for f in $(ls -rt ${TNAME}-CC-PBC_${SOLVT}_Rc_!(*-*)nm.gro); do
       sed -n 2p $f >> "${TNAME}-CC-PBC_${SOLVT}_Natms.dat"
     done
 

@@ -654,7 +654,7 @@ class InputParser:
 
         self._options['molecule']['npick'] = max(abs(int(self._options['molecule']['npick'])), 1)
         self._options['shape']['lring'] = int(self._options['shape']['lring'])
-        self._options['shape']['nside'] = int(self._options['shape']['nside'])
+        
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'

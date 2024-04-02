@@ -23,7 +23,7 @@ shape.py::main(): Parsing input parameters - DONE
 shape.py::main(): Input cavity radius < 0.5 nm - reset!
 
 shape.py::main(): Check globals & defaults:
-Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-10, HUGE = 1e+100
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
 
 shape.py::main(): Input file extension: '.gro'
@@ -41,9 +41,10 @@ shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
 
+shape.py::main(): Initial user-provided output name = None
 shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
 shape.py::main(): User-provided output file name base 'YAML_SO4C12_smiles_az' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately)
+shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
 
 shape.py::main(): base name = 'YAML_SO4C12_smiles_az_SDS_ring_lr15_rev' => 'YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro' (fout) ...
 
@@ -107,16 +108,22 @@ groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMols(): File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44 & natms = 42
 
+shape.py::main(): Read-in GRO box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
+shape.py::main(): Read-in INI box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
 shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
 shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
 shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] ->  [0] ... [38] & (1 / 0)
 
-shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'SDS', type: 'input', nitems: 1 }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
-shape.py::main(): Read-in GRO box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
-shape.py::main(): Read-in INI box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.06500000000000006 0.0 -1.628 ]
 
+Molecule.alignBoneWithVec(): Vmax = [ 0.          0.089      -0.14373499]; Pmax = 0.1690584137007166
+
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.06500000000000006 0.0 -1.628 ]
 
 shape.py::main(): Total number of molecules = 15
 
@@ -126,18 +133,18 @@ shape.py::main(): Molecule distribution = [15]
 shape.py::main(): MolSys resetting Elem.Mass... 630.0 -> 3980.8199999999993 (True)
 
 shape.py::main(): MolSys Rcom = Vec3 => [ -3.284244537051624e-16 4.997763425948123e-17 -0.0017583868715972126 ], Mass = 3980.8199999999993
-shape.py::main(): MolSys Rcog = Vec3 => [ -3.404683942183813e-16 -1.4062824978585316e-16 -0.004404850151622167 ], Ntot = 1
+shape.py::main(): MolSys Rcog = Vec3 => [ -3.9968028886505636e-16 -1.4062824978585316e-16 -0.004404850151622167 ], Ntot = 1
 
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.8447427165430197, -2.892364011493788, -0.14373498962675252] @ (377, 503, 36)
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.8447427165430197, -2.892364011493788, -0.1437349896267525] @ (377, 503, 36)
 MolecularSystem.getDims(): min_xyz, min_ids = [2.90829596106855, 2.8923640114937883, 0.13703823672493687] @ (41, 209, 9)
 
-shape.py::main(): MolSys cbox [1.23644, 1.23678, 2.84059] -> [6.75303868 6.78472802 1.28077323]; rcob = Vec3 => [ -0.03177662226276512 -2.220446049250313e-16 0.003348376450907825 ]
+shape.py::main(): MolSys cbox [1.23644, 1.23678, 2.84059] -> [6.75303868 6.78472802 1.28077323]; rcob = Vec3 => [ -0.03177662226276512 -2.220446049250313e-16 0.0033483764509078112 ]
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 7.139662037068746e-17 2.2132952314913113e-16 0.0026464632800249463 ], Mass = 3980.8199999999993
-shape.py::main(): MolSys Rcog = Vec3 => [ 1.0362081563168128e-16 -7.401486830834377e-17 -1.9825411154020648e-18 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 8.567594444482497e-17 2.2132952314913113e-16 0.0026464632800249476 ], Mass = 3980.8199999999993
+shape.py::main(): MolSys Rcog = Vec3 => [ 1.0362081563168128e-16 -7.401486830834377e-17 -1.6521175961683878e-18 ], Ntot = 1
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro' from line # 0 ...

@@ -37,9 +37,13 @@ fi
 if [ -z ${COORDS} ]; then
   read -ra BOXDIMS <<< "$(tail -n 1 $FNAME)"
   #COORDS=" "
-  for dim in ${BOXDIMS[@]}; do
-    COORDS="${COORDS}$(echo "scale=3 ; $dim / 2.0" | bc)   "
-  done
+  #for dim in ${BOXDIMS[@]}; do
+  #  COORDS="${COORDS}$(echo "scale=3 ; $dim / 2.0" | bc)   "
+  #done
+  #COORDS=$(awk '{ printf ( "%8.3f%8.3f%8.3f", $1, $2, $3 ); }' <<< ${COORDS})
+
+  COORDS=$(awk '{ printf ( "%8.3f%8.3f%8.3f", $1/2 , $2/2, $3/2 ); }' <<< ${BOXDIMS[@]}})
+  echo "BOXDIMS = (${BOXDIMS[@]}) * 0.5 -> COORDS = '${COORDS}'"
 fi
 
 #echo
@@ -49,17 +53,17 @@ fi
 if [ -z "${COORDS}" ]; then
 
   echo
-  echo "$sname: POSRES coordinates are not set properly: '${COORDS::-3}'"
+  echo "$sname: POSRES coordinates are not set properly: '${COORDS}'"
   echo
 
   exit 1
 else
 
   echo
-  echo "> sed -E 's/(^[[:blank:]]+[0-9]+'"${MNAMES}"'[[:blank:]]+'"${ANAMES}"'[[:blank:]]+(\w+[[:blank:]]+)*)(([[:blank:]]+[-0-9.]+){3}$)/\1 '"${COORDS::-3}"'/' ${FNAME} > ${BNAME}-posres.gro"
+  echo "> sed -E 's/(^[[:blank:]]+[0-9]+'"${MNAMES}"'[[:blank:]]+'"${ANAMES}"'([[:blank:]]+\w+)*)(([[:blank:]]+[-0-9.]+){3}$)/\1'"${COORDS}"'/' ${FNAME} > ${BNAME}-posres.gro"
   echo
 
-  sed -E 's/(^[[:blank:]]+[0-9]+'"${MNAMES}"'[[:blank:]]+'"${ANAMES}"'[[:blank:]]+(\w+[[:blank:]]+)*)(([[:blank:]]+[-0-9.]+){3})/\1 '"${COORDS::-3}"'/' ${FNAME} > ${BNAME}-posres.gro
+  sed -E 's/(^[[:blank:]]+[0-9]+'"${MNAMES}"'[[:blank:]]+'"${ANAMES}"'([[:blank:]]+\w+)*)(([[:blank:]]+[-0-9.]+){3})/\1'"${COORDS}"'/' ${FNAME} > ${BNAME}-posres.gro
 
   #sed -E 's/(^[[:blank:]]+[0-9]+'"${MNAMES}"'[[:blank:]]+(\w+[[:blank:]]+)+)(([[:blank:]]+[0-9.]+){3})/\1'"$COORDS"'/' 
 

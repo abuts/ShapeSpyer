@@ -14,7 +14,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -36,6 +36,8 @@ __version__ = "0.1.4 (Beta)"
 
 from basics.globals import *
 from ioports.iofiles import ioFile
+from stage.protospecies import Atom, Molecule
+from stage.protospecies import MoleculeSet as MolSet
 
 class CONFIGFile(ioFile):
     """
@@ -64,7 +66,7 @@ class CONFIGFile(ioFile):
     #end of __init__()
 
 
-    def readInMols(self, rems=[], atms=[], axyz=[], box=[]):
+    def readInMols(self, lenscale, rems=[], mols=[], box=[], mol_name=()):
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading CONFIG file '{self._fname}' ...")
@@ -73,18 +75,19 @@ class CONFIGFile(ioFile):
                   f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
-        print(f"{self.__class__.__name__}.readInMols(): Reading CONFIG file '{self._fname}' ")
 
-        # read in all lines
-
-        content = self._fio.readlines()
-        self._lnum = len(content)
+        print(f"{self.__class__.__name__}.readInMols(): Reading CONFIG file '{self._fname}' "
+              f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...")
 
         # first line is simulation name (remark) to identify file contents
 
-        simname = content[0][0:80]
-        self._remark = line
-        rems.append(line)
+        if self._lnum == 0:
+            line = self._fio.readline().strip()
+            self._remark = line
+            self._lnum += 1
+            print(f"{self.__class__.__name__}.readInMols(): CONFIG title: '{self._remark}'\n")
+            rems.append(line)
+
 
         # the second line gives information level and 
         # boundary conditions (box shape): it might
@@ -94,12 +97,21 @@ class CONFIGFile(ioFile):
         natms = 0
         levcfg = 0
         incom = 0
-        words = content[1].replace(',',' ').replace('\t',' ').lower().split()
+
+        line = self._fio.readline()
+        self._lnum += 1
+
+        words = line.replace(',',' ').replace('\t',' ').lower().split()
         if len(words)>1:
             levcfg = int(words[0])
             incom = int(words[1])
             if len(words)>2:
                 natms = int(words[2])
+            else:
+                print(f"\n{self.__class__.__name__}.readInMols(): "
+                    f"no number of atoms/particles found - FULL STOP!!!")
+                sys.exit(2)
+
         else:
             print(f"\n{self.__class__.__name__}.readInMols(): "
                 f"no information level or boundary conditions found - FULL STOP!!!")
@@ -111,47 +123,67 @@ class CONFIGFile(ioFile):
         # ignore tilt if using parallelpiped
             
         if incom !=0:
-            words = content[2].replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[0]))
-            words = content[3].replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[1]))
-            words = content[4].replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[2]))
+            line = self._fio.readline()
+            words = line.replace(',',' ').replace('\t',' ').lower().split()
+            box.append(float(words[0])*lenscale)
+            self._lnum +=1
+            line = self._fio.readline()
+            words = line.replace(',',' ').replace('\t',' ').lower().split()
+            box.append(float(words[1])*lenscale)
+            self._lnum +=1
+            line = self._fio.readline()
+            words = line.replace(',',' ').replace('\t',' ').lower().split()
+            box.append(float(words[2])*lenscale)
+            self._lnum +=1
   
-        # prepare for particle data lines and (if unknown) get
-        # total number of particles in file
+        # read in particle data: name (type) based on input (first name only), 
+        # index and position: keep track of maximum extent of positions for 
+        # box size if needed and check number of available atoms 
+        # (against value read in header)
 
-        headersize = 5 if incom>0 else 2
-        if natms==0:
-            natms = (len(content) - headersize) // (levcfg+2)
-        
-        # check for I/O irregularities (i.e. mismatch of number
-        # of particles with number of data lines)
-            
-        if (levcfg+2)*natms != len(content)-headersize:
-            ierr = 1
-            print(f"\n{self.__class__.__name__}.readInMols(): Oops! Incorrect number of particles or lines in '{self._fname}' "
-                  f"- FULL STOP!!!")
-            sys.exit(4)
-
-
-        # read in particle data: name (type), index and position
-        # and keep track of maximum extent of positions for box size if needed
+        mols.append(MolSet(1, 0, sname=mol_name[0], stype='input'))
+        mols[0].addItem(Molecule(1, mol_name[0], 'input'))
 
         min_x = max_x = min_y = max_y = min_z = max_z = 0.0
+        matms = 0
         for i in range(natms):
-            words = content[headersize+(levcfg+2)*i].replace(',',' ').replace('\t',' ').split()
+            line = self._fio.readline().rstrip()
+            if not line or len(line.split())<2:
+                break
+            self._lnum += 1
+            words = line.replace(',',' ').replace('\t',' ').split()
             name = words[0]
             gindex = int(words[1])
-            atms.append(name)
-            words = content[headersize+(levcfg+2)*i+1].replace(',',' ').replace('\t',' ').lower().split()
-            min_x = min(min_x, float(words[0]))
-            max_x = max(max_x, float(words[0])) 
-            min_y = min(min_y, float(words[1]))
-            max_y = max(max_y, float(words[1])) 
-            min_z = min(min_z, float(words[2]))
-            max_z = max(max_z, float(words[2])) 
-            axyz.append([float(words[0]), float(words[1]), float(words[2])])
+            line = self._fio.readline().rstrip()
+            if not line or len(line.split())<3:
+                break
+            self._lnum += 1
+            words = line.replace(',',' ').replace('\t',' ').lower().split()
+            min_x = min(min_x, float(words[0])*lenscale)
+            max_x = max(max_x, float(words[0])*lenscale) 
+            min_y = min(min_y, float(words[1])*lenscale)
+            max_y = max(max_y, float(words[1])*lenscale) 
+            min_z = min(min_z, float(words[2])*lenscale)
+            max_z = max(max_z, float(words[2])*lenscale) 
+            mols[0].items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
+            matms +=1
+            # skip past velocities and forces if supplied in CONFIG file
+            if levcfg>0:
+                line = self._fio.readline().rstrip()
+                if not line:
+                    break
+                self._lnum +=1
+            if levcfg>1:
+                line = self._fio.readline().rstrip()
+                if not line:
+                    break
+                self._lnum +=1
+
+        # check number of atoms/particles read in against value obtained in header
+        
+        if matms != natms:
+            print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
+            ierr = 1
 
         # if boundary condition = 0, set box dimensions using maximum particle position extents
         

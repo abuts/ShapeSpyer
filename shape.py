@@ -60,7 +60,7 @@ from basics.input import *
 from basics.globals import *
 
 from ioports.ioxyz import *
-from ioports import iogro, ioconfig
+from ioports import iogro, ioconfig, iofield
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protospecies import MoleculeSet as MolSet
@@ -196,12 +196,13 @@ def main(argv):
         inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
     iext = inpPars.getInpFile()[-4:]
-    print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG':
+    if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
+        print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
+    if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
         if iext[1] == '.':
             print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY/DL_MESO CONFIG]\n")
         else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG']\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
         sys.exit(2)
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
@@ -618,6 +619,31 @@ def main(argv):
 
                 matms = len(atms_inp)
                 natms = matms
+
+            elif inpPars.getInpFile()[:6] == 'CONFIG' or inpPars.getInpFile()[-4:] == sdlp or inpPars.getInpFile()[-4:] == sdlm:
+                #MS: currently assumes entire CONFIG file contains a single template molecule
+                #MS: molecule name either taken from user input (if provided) or given default name
+                #TODO: REFACTOR to read in FIELD file to separate out and name individual molecules
+
+                fconf = ioconfig.CONFIGFile(dfinp)
+                mol_name = tuple(inpPars.getMolNames()) if len(inpPars.getMolNames())>0 else ('MOLECULE')
+
+                # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
+
+                lenscale = inpPars.getInpLen()
+                fconf.readInMols(lenscale, rems_inp, mols_in, gbox, mol_name)
+
+            elif inpPars.getInpFile()[:5] == 'FIELD':
+                #MS: reads DL_MESO FIELD file to find template molecule
+                #MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
+                #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file
+
+                ffld = iofield.FIELDFile(dfinp)
+
+                # rescale positions to nm according to user input
+
+                lenscale = inpPars.getInpLen()
+                ffld.readInMols(lenscale, rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()))
 
             # elif finp[-4:]==spdb :
 

@@ -294,6 +294,9 @@ removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro
+SUFFIX = SDS_ball_lr16_fxz
 renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_lr16_fxz.yaml'
 'inp/input_SO4C12_smiles_az_SDS_ball_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ball_lr16_fxz.yaml'
@@ -354,6 +357,9 @@ removed 'YAML_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro
+SUFFIX = SDS_ball_mi0_mx38_lr16_fxz
 renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.yaml'
 'inp/input_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.yaml'

@@ -470,7 +470,7 @@ class Ring(object):
         mmols = len(mols_inp)
         for m in range(mmols):
           for n in range(len(mols_inp[m])):
-            mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=True)
+            mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
             rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
             if rbmax < rblen[m]: rbmax = rblen[m]
         # END OF for m in range(mmols):
@@ -618,6 +618,7 @@ class Ball(Ring):
                 nturns = self.nturns
         else :
             self.nturns = nturns
+
         if rmin < TINY : rmin = self.rint
         # start from the bottom with just one molecule and build up to the top symmetrically if possible
         zsorg = -rmin
@@ -664,7 +665,7 @@ class Ball(Ring):
             for m in range(mmols):
                 for n in range(len(mols_inp[m])):
                     mols_inp[m][n].revBoneOrder()
-                    mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=True)
+                    mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
                     rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
                     if rbmax < rblen[m]: rbmax = rblen[m]
             # END OF for m in range(mmols):

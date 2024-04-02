@@ -83,6 +83,27 @@ removed 'YAML_DTA_C15H34N_smiles_az.gro'
 removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'CLI_YAML.diff'
 
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SDS,DTA  > SDS-DTA.log
+Looking for pattern: 'CLI_SDS-DTA_SDS,DTA*.gro' -> CLI_SDS-DTA_SDS-DTA*.gro ...
+CONFOUT = CLI_SDS-DTA_SDS-DTA_smiles.gro
+SUFFIX = SDS-DTA_smiles
+renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+'inp/input_SDS-DTA_SDS-DTA_smiles.yaml' -> './input_SDS-DTA_SDS-DTA_smiles.yaml'
+
+> shape.py -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-DTA_SDS-DTA_smiles.gro'
+removed 'CLI_SDS-DTA_SDS-DTA_smiles.log'
+removed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'YAML_SDS-DTA_SDS-DTA_smiles.gro'
+removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
+removed 'CLI_YAML.diff'
+
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SO4C12,NC15H34  > SDS-DTA.log
 Looking for pattern: 'CLI_SDS-DTA_SO4C12,NC15H34*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
 CONFOUT = CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro

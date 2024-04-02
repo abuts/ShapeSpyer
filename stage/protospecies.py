@@ -2007,16 +2007,20 @@ class Molecule(AtomSet):
         rvec = None  # Vec3()
         if len(self.items) > 0:
             rvec = self.items[self.bone_ext].getRvec(be_verbose) - self.items[self.bone_int].getRvec(be_verbose)
+            if be_verbose:
+                print(f"\n{self.__class__.__name__}.getBoneRvecIntToExt({self.bone_int} -> {self.bone_ext}): Rvec[{self.indx}] = {rvec}")
         elif be_verbose:
-            print(f"{self.__class__.__name__}.getBoneRvecIntToExt(): no items set yet - skipping ..." )
+            print(f"\n{self.__class__.__name__}.getBoneRvecIntToExt({self.bone_int} -> {self.bone_ext}): no items set yet - skipping ..." )
         return rvec
 
     def getBoneRvecExtToInt(self, be_verbose=False):
         rvec = None  # Vec3()
         if len(self.items) > 0:
             rvec = self.items[self.bone_int].getRvec(be_verbose) - self.items[self.bone_ext].getRvec(be_verbose)
+            if be_verbose:
+                print(f"\n{self.__class__.__name__}.getBoneRvecExtToInt({self.bone_ext} <- {self.bone_int}): Rvec[{self.indx}] = {rvec}")
         elif be_verbose:
-            print(f"{self.__class__.__name__}.getBoneRvecExtToInt(): no items set yet - skipping ..." )
+            print(f"\n{self.__class__.__name__}.getBoneRvecExtToInt({self.bone_ext} <- {self.bone_int}): no items set yet - skipping ..." )
         return rvec
 
     #def alignBoneWithVec(self, avec=(1.0, 0.0, 0.0), norms=0.0, is_invert=False, be_verbose=False):
@@ -2051,13 +2055,15 @@ class Molecule(AtomSet):
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
-                    print("Warning: vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
+                    print(f"\n{self.__class__.__name__}.alignBoneWithVec(): Warning! Vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
             # find the max deviation from the OX axis
             pox2 = vec2[1] ** 2 + vec2[2] ** 2
-            if pox2 > pmax:
+            if pox2 - pmax > TINY:
                 pmax = pox2
                 vmax[1] = vec2[1]
                 vmax[2] = vec2[2]
+        if be_verbose:
+            print(f"\n{self.__class__.__name__}.alignBoneWithVec(): Vmax = {vmax}; Pmax = {sqrt(pmax)}")
         if is_flatxz:
             # cos & sin of rotation angle towards OZ, to reorient the molecule as flat in the XZ plane as possible
             cmax = dot(vmax, [0.0, 0.0, 1.0]) / norm(vmax)
@@ -2071,7 +2077,7 @@ class Molecule(AtomSet):
                     # check the norm of the rotated vector for consistency
                     diff = norm(vec1) - norm(vec2)
                     if diff * diff > TINY:
-                        print("Warning: vector diff upon rotation about Z: (" + str(i) + ") = " + str(diff) + "\n")
+                        print(f"\n{self.__class__.__name__}.alignBoneWithVec(): Warning! Vector diff upon rotation about Z: (" + str(i) + ") = " + str(diff) + "\n")
                 self.items[i].setRvec(list(vec2))
         # place the first molecule in correct orientation
         vorg = self.items[mint].rvec.arr3()
@@ -2087,7 +2093,7 @@ class Molecule(AtomSet):
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
-                    print("Warning: vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
+                    print(f"\n{self.__class__.__name__}.alignBoneWithVec(): Warning! Vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
             self.items[i].setRvec(list(vec2))
 
     # debugging: output a single molecules sample

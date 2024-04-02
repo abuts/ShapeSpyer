@@ -28,8 +28,19 @@ cat <<EOF
  3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
  can be added to this script.
 
+ NOTE: In case any files remain after unsuccessful test runs, clean current directory
+ as follows:
+
+ > test_shapes_all.bsh --clean
+
 EOF
    exit 0
+
+elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
+
+  rm CLI* YAML* *yaml *log *diff
+  exit 0
+
 fi
 
 ./test_shape_for.bsh DTA.sml ".gro" NC15H34 smiles ""
@@ -39,6 +50,8 @@ fi
 ./test_shape_for.bsh DTA.sml ".gro" C15H34N smiles " "
 
 ./test_shape_for.bsh DTA.sml ".gro" C15H34N smiles "--alignz"
+
+./test_shape_for.bsh SDS-DTA.sml ".gro" "SDS,DTA" smiles ""
 
 ./test_shape_for.bsh SDS-DTA.sml ".gro" 'SO4C12,NC15H34' smiles ""
 

@@ -61,7 +61,7 @@ class Bilayer (object):
 
     """
 
-    def __init__(self, nside: int = 0, Vec3 = None,
+    def __init__(self, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp

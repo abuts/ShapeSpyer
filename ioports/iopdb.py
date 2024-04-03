@@ -84,7 +84,7 @@ class pdbFile(ioFile):
 
     # end of __init__()
 
-    def readInMols(self, rems=[], mols=[], resnames=(), resids=()):
+    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=()):
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -95,22 +95,40 @@ class pdbFile(ioFile):
 
         print(f"{self.__class__.__name__}.readInMols(): Reading PDB file '{self._fname}' "
               f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...")
+
+        line  = ""
+        nrems = 0
+        isread= True
         if self._lnum == 0:
-            line = self._fio.readline().strip()
-            if "REMARK" in line: # checking if the file starts with comments 
-
-                self._remark = line
+            line = self._fio.readline().rstrip()
+            while line[:6] in {"HEADER", "TITLE ", "REMARK"}:
+                #if "REMARK" in line: # checking if the file starts with comments
+                self._remark += line[9:].lstrip() + ' '
                 self._lnum += 1
+                nrems += 1
                 print(f"{self.__class__.__name__}.readInMols(): PDB title: '{self._remark}'\n")
-                rems.append(line)
+                rems.append(line[9:].lstrip())
+                line = self._fio.readline().rstrip()
+                isread = False
+            if line[:5] == "CRYST":
+                nrems += 1
+                self._lnum += 1
+                lbox = line[6:].split()
+                for lb in range(min(6,len(lbox))):
+                    box.append(float(lbox[lb]))
+                if len(lbox) > 6:
+                    lb = line.rfind(str(lbox[5]))
+                    box.append(line[lb:])
+                # box.append(float(lbox[0]))
+                # box.append(float(lbox[1]))
+                # box.append(float(lbox[2]))
+                print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (box): '{box}'\n")
+                line = self._fio.readline().rstrip()
+                isread = False
 
-        matms = 300 
-        # VL: can't read matms in pdb files unless going to the end of file. Assuming no single 
-        # VL: phospholipid molecule has more than 300 atoms!
-
+        matms = 0
         ierr  = 0
         nout  = 1
-        nrems = len(rems) 
         natms = 0
         mmols = 0
         nmols = 0
@@ -132,25 +150,40 @@ class pdbFile(ioFile):
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
 
-
         # arrange for abnormal EOF handling
         if self._lnum == nrems:
             is_molin = False   
             mlast = 0
-            for i in range(matms):
+            #for i in range(matms):
+            while True:
                 # do not lstrip here - relaying on field widths in PDB files!
-                line = self._fio.readline().rstrip()
+                if isread:
+                    line = self._fio.readline().rstrip()
                 if not line:  # or len(line.split())!=4 :
                     break
+                if not (line[:4] == "ATOM" or line[:6] == "HETATM"):
+                    continue
+                isread = True
                 self._lnum += 1
+                matms += 1
+
+                # AB: reference for 'ATOM' / 'HETATM' records:
+                # https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html#ATOM
 
                 resip = resix
-                resix = int(line[22:26].lstrip().rstrip())
+                resix = int(line[22:26].strip())
+
+                # AB: PDB format expects residue name of only 3 characters [18-20]
+                # AB: but we allow for residue names of 5 characters [17-21],
+                # AB: including 'altLoc' character before it [17] (Alternate location indicator)
+                # AB: and a space after it = before 'chainID' character [22] (Chain identifier)
                 resnp = resnm
-                resnm = line[17:21].lstrip().rstrip()
+                #resnm = line[16:22].strip()
+                resnm = line[16:21].strip()
                 is_another = (resnm != resnp) # another molecular species
 
-                # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
+                #print(f"{self.__class__.__name__}.readInMols(): Read-in resix = {resix} "
+                #      f", resnm = {resnm} at line # {self._lnum}\n")
 
                 if is_another or resix != resip:
                 # if resnm != resnp or resix != resip:
@@ -196,16 +229,22 @@ class pdbFile(ioFile):
                 if is_molin: 
                     natms += 1
                     atmix = int(line[6:11].lstrip().rstrip())
+                    #aindx = int(line[6:11].lstrip().rstrip())
                     # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", atmid = "+str(atmix)+"\n")
 
+                    # AB: PDB format expects atom names of only 4 characters [13-16]
+                    # AB: but we allow for an extra character in atom names [12-16]
+                    # AB: which otherwise would be taken by space before it
+                    #atype = line[12:16].strip()
+                    atype = line[11:16].strip()
+                    aname = line[11:16].strip()
+
+                    # AB: atom coordinates in format Real(8:3) [31-54]
                     latm = line[30:54].split()
                     # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
-                    atype = line[11:16].strip()
-                    aname = line[11:16].strip()
-                    aindx = int(line[6:11].lstrip().rstrip())
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                            arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))
 
@@ -230,8 +269,6 @@ class pdbFile(ioFile):
                       f"no molecule '{resname}' with resid in {str(resids)} found - FULL STOP!!!")
                 sys.exit(2)
 
-
-
         natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
         if matms != natms:
             print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
@@ -248,7 +285,7 @@ class pdbFile(ioFile):
 #   end of readInMols(...)
 
 
-    def writeOutMols(self, rem,  mols):
+    def writeOutMols(self, rems=[], gbox=[],  mols=[]):
     # # # NEED TO REFACTOR - ??? ### 
 
         if not self._is_open:
@@ -284,10 +321,33 @@ class pdbFile(ioFile):
                 if resid == 1:
                     print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule '{str(resid)+resnm}' "
                           f"into PDB file '{self._fname}' ...")
-                    self._fio.write(rem + "\n")
-                   # self._fio.write(str(nout) + "\n")
-                    nlines += 2
-                    rem = None
+                    if isinstance(rems, list):
+                        if len(rems) > 0:
+                            self._fio.write("HEADER    " + rems[0] + "\n")
+                            st = ' '
+                            ns = 1
+                            for rem in rems[1:]:
+                                self._fio.write("TITLE    " + st + rem + "\n")
+                                ns += 1
+                                st = str(ns) + ' '
+                            nlines += len(rems)
+                    elif isinstance(rems, str):
+                        self._fio.write("HEADER    " + rems + "\n")
+                        nlines += 1
+
+                    if isinstance(gbox, list): #or isinstance(gbox, npy.array):
+                        self._fio.write('CRYST1')
+                        if len(gbox) == 3:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*gbox)) # + "\n")
+                            self._fio.write("  90.00  90.00  90.00 P 1           1\n")
+                        elif len(gbox) >= 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*gbox[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*gbox[3:6]))
+                            if len(gbox) > 6:
+                                lend = str(gbox[7:]).join(' ')
+                                self._fio.write(lend + "\n")
+                        nlines += 1
+                    rems = None
                 elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
                     (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
                     print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
@@ -302,7 +362,8 @@ class pdbFile(ioFile):
 
                     rvec = mols[m][k][i].rvec
                     line = "ATOM  " + '{:>5}{:>5}'.format(iprn,  mols[m][k][i].name) + \
-                    " " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    '{:>5} {:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
 
                     # print("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \

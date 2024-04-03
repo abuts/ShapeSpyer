@@ -1,0 +1,51 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  random: false
+  rev: false
+  smiles: false
+  wav: false
+input:
+  base: null
+  box: null
+  ext: null
+  file: POPC-single.pdb
+  isbase: false
+  path: inp
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
+  names:
+  - POPC
+  npick: 1
+  resnm: POPC
+other:
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  nside: 10
+  slvBuff: 1.0
+output:
+  base: CLI_POPC-single_POPC_bilayer_ns10_cob
+  ext: .pdb
+  file: CLI_POPC-single_POPC_bilayer_ns10_cob.pdb
+  isbase: true
+  path: .
+shape:
+  lring: 10
+  nstep: 0
+  origin: cob
+  radius: 0.5
+  turns: 1
+  type: bilayer

@@ -66,7 +66,7 @@ class Atom(object):
 
     def __repr__(self):
         return '{self.__class__.__name__} => {{ index: {self.indx}, name: \'{self.name}\', type: \'{self.type}\', '\
-               'mass: {self.mass}, charge: {self.chrg}; rvec: {self.rvec} }}'.format(self=self)
+               'mass: {self.mass}, charge: {self.chrg};\n rvec: {self.rvec} }}'.format(self=self)
 
     def copy(self):
         return Atom(self.name, self.type, self.mass, self.chrg, self.indx, self.rvec)
@@ -211,6 +211,11 @@ class AtomSet(Atom):
                                       arvec=rcom, be_verbose=be_verbose)
         self.bone_beg = 0
         self.bone_end = self.nitems-1
+        if be_verbose:
+            print(f"{self.__class__.__name__}.init('{aname},{type}'): Check mass = {self.mass}, "
+                  f"charge = {self.chrg}; beg = {self.bone_beg}, end = {self.bone_end}\n"
+                  f" Rcom = {self.rvec}\n"
+                  f" Rcog = {self.rcog}\n")
 
     def __del__(self):
         while len(self.items) > 0:
@@ -255,6 +260,9 @@ class AtomSet(Atom):
             self.chrg += atom.chrg
             self.rvec += atom.rvec * atom.mass
             self.rvec /= self.mass
+            self.rcog *= self.nitems-1
+            self.rcog += atom.rvec
+            self.rcog /= self.nitems
 
     def popItem(self, indx: int, do_refresh=True): #*args, **keys):
         self.nitems = len(self.items)
@@ -468,7 +476,7 @@ class AtomSet(Atom):
     def __repr__(self):
         #return "{self.__class__.__name__} => {{ ids: {self.items[0].indx} ... {self.items[self.nitems-1].indx}, " \
         return "{self.__class__.__name__} => {{ name: '{self.name}', type: '{self.type}', " \
-               "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems}; rvec: {self.rvec} }}".format(self=self)
+               "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}".format(self=self)
 
 # end of class AtomSet
 
@@ -743,10 +751,12 @@ class Molecule(AtomSet):
         prevElem = ''
         for iatm, gatomName in enumerate(atomNames):
             atomName = re.sub(r'[0-9]', '', gatomName)
-            atomNums = re.sub('\D', '', gatomName)
+            atomNums = re.sub('[^0-9]', '', gatomName)
+            #atomNums = re.sub('\D', '', gatomName)
             aprvNums = ''
             if iatm > 0:
-                aprvNums = re.sub('\D', '', atomNames[iatm - 1])
+                aprvNums = re.sub('[^0-9]', '', atomNames[iatm - 1])
+                #aprvNums = re.sub('\D', '', atomNames[iatm - 1])
             if atomNums == '':
                 atomNums = 0
                 aprvNums = -1
@@ -916,8 +926,10 @@ class Molecule(AtomSet):
 
         for idx, gname in enumerate(molAtoms):
             atom = re.sub(r'[0-9]', '', gname)
-            digit = re.sub('\D', '', gname)
-            prevDigit = re.sub('\D', '', molAtoms[idx-1])
+            digit = re.sub('[^0-9]', '', gname)
+            #digit = re.sub('\D', '', gname)
+            prevDigit = re.sub('[^0-9]', '', molAtoms[idx-1])
+            #prevDigit = re.sub('\D', '', molAtoms[idx-1])
             if digit == '':
                 digit = 0
                 prevDigit = 100
@@ -1677,7 +1689,8 @@ class Molecule(AtomSet):
             atype = atom['element']
             aname = atom['name']
             if atomStyle == 2:
-                aname = re.match("([A-Z]+)\d", aname).group()
+                aname = re.match("([A-Z]+)[0-9]", aname).group()
+                #aname = re.match("([A-Z]+)\d", aname).group()
 
             mbonds  = 1
             angMean = 0.0  # 109.5  # default (tetrahedral geometry)
@@ -1699,7 +1712,8 @@ class Molecule(AtomSet):
                 bchar1 = Chemistry.brank2char[brank1][-1]
                 aname1 = molAtoms[ia1]['name']
                 if atomStyle == 2:
-                    aname1 = re.match("([A-Z]+)\d", aname1).group()
+                    aname1 = re.match("([A-Z]+)[0-9]", aname1).group()
+                    #aname1 = re.match("([A-Z]+)\d", aname1).group()
                 if ia > ia1:
                     molBonds[ibond1]['view'] = aname1 + bchar1 + aname
                 else:
@@ -1717,7 +1731,8 @@ class Molecule(AtomSet):
                     bchar2 = Chemistry.brank2char[brank2][-1]
                     aname2 = molAtoms[ia2]['name']
                     if atomStyle == 2:
-                        aname2 = re.match("([A-Z]+)\d", aname2).group()
+                        aname2 = re.match("([A-Z]+)[0-9]", aname2).group()
+                        #aname2 = re.match("([A-Z]+)\d", aname2).group()
                     if isLast:
                         molBonds[ibond2]['view'] = aname + bchar2 + aname2
 
@@ -1905,7 +1920,7 @@ class Molecule(AtomSet):
 
             with open(yamlName, 'w') as yamlFile:
                 #topol = [ dict(atom=atop['name'], props=atop) for atop in self.topology ]
-                topol = [ dict(atom=re.match("([A-Z]+)\d",atop['name']).group(),
+                topol = [ dict(atom=re.match("([A-Z]+)[0-9]",atop['name']).group(),
                                props=atop) for atop in self.topology ]
                 yaml_topol = yaml.dump(topol) #, yamlFile) #, default_flow_style=False)
                 yaml_bonds = yaml.dump(self.topBonds) #, yamlFile) #, default_flow_style=False)
@@ -2114,7 +2129,7 @@ class Molecule(AtomSet):
 
     def __repr__(self):
         return '{self.__class__.__name__} => {{ index: {self.indx}, name: \'{self.name}\', type: \'{self.type}\', '\
-               'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems}; rvec: {self.rvec} }}'.format(self=self)
+               'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}'.format(self=self)
 
 # end of class Molecule
 
@@ -2176,7 +2191,7 @@ class MoleculeSet(object):
 
     def __repr__(self):
         return '{self.__class__.__name__} => {{ index: {self.indx}, name: \'{self.name}\', type: \'{self.type}\', '\
-               'nitems: {self.nitems} }}'.format(self=self)
+               'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}'.format(self=self)
                #'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems}; rvec: {self.rvec} }}'.format(self=self)
 
     def __len__(self):

@@ -545,8 +545,11 @@ def main(argv):
                                                                                                 withTopology = False,
                                                                                                 alignZ = inpPars.getFlagAlignZ(),
                                                                                                 verbose = False))
-                            print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
-                                  f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
+                            print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' \n"
+                                  f" {mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])} ...\n")
+                            #mols_out[i][-1].refresh() #updateRvecs()
+                            #print(f"\n{sname}::main(): Refreshed molecule {i} based on SMILES '{smile}' \n"
+                            #      f" {mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])} ...\n")
                             #sys.exit(0)
                     else:
                         # AB: in case of only one SMILES string (seems to be deprecated)
@@ -564,7 +567,7 @@ def main(argv):
                                                                                             putHatoms = True,
                                                                                             verbose = False))
                         print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
-                              f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
+                              f" name = '{mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])} ...\n")
 
             elif inpPars.getInpFile()[-4:] == sgro:
 

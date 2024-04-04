@@ -28,8 +28,19 @@ cat <<EOF
  3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
  can be added to this script.
 
+ NOTE: In case any files remain after unsuccessful test runs, clean current directory
+ as follows:
+
+ > test_shapes_all.bsh --clean
+
 EOF
-   exit 0
+  exit 0
+
+elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
+
+  rm CLI* YAML* *yaml *log *diff
+  exit 0
+
 fi
 
 #./test_shape_for.bsh <inp_file_1> <out_ext_1> <mol_name(s)_1> <shape_1> "<shape_parameters_1>"

@@ -99,6 +99,8 @@ class InputParser:
 
     _options['other']['minDist'] : float
         Minimum distance between 'bone' atoms in the generated structure
+    _options['other']['nside'] : int
+        Number of molecules on the side of a bilayer
     _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
     _options['other']['nlatt'] : int
@@ -139,8 +141,8 @@ class InputParser:
     _ssml = '.sml'
 
     _iexts  = {_sgro, _sxyz, _ssml} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
-    _oexts  = {_sgro, _sxyz} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
-    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
+    _oexts  = {_sgro, _sxyz, _spdb} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
+    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
     _sfill  = ['rings','area','fibo','mesh']
     _origin = {'cog', 'com', 'cob'}
 
@@ -209,7 +211,8 @@ class InputParser:
                                    'nlatt'  : 0,
                                    'nlatx'  : 0,
                                    'nlaty'  : 0,
-                                   'nlatz'  : 0
+                                   'nlatz'  : 0,
+                                   'nside'  : 10
                                    },
                          # FLAGS
                          'flags':{ 'fxz': False,
@@ -595,6 +598,12 @@ class InputParser:
     def setNlatt(self, value: int) -> None:
         self._options['other']['nlatt'] = value
 
+    def getNside(self) -> int:
+        return self._options['other']['nside']
+
+    def setNside(self, value: int) -> None:
+        self._options['other']['nside'] = value
+
     def getNlatx(self) -> int:
         return self._options['other']['nlatx']
 
@@ -752,6 +761,7 @@ class InputParser:
 
         self._options['molecule']['npick'] = max(abs(int(self._options['molecule']['npick'])), 1)
         self._options['shape']['lring'] = int(self._options['shape']['lring'])
+        
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
@@ -799,7 +809,7 @@ class InputParser:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
-                              "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "fill=",
+                              "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "fill=",
                               "origin=", "offset=", "shift="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
@@ -843,6 +853,8 @@ class InputParser:
                     self.setMolNpick(max(abs(int(arg)), 1))
                 elif opt in ("-l", "--lring"):
                     self.setShapeLring(int(arg))
+                elif opt in ("-ns", "--nside"):                  
+                    self.setNside(int(arg))   
                 elif opt in ("-m", "--molids"):
                     #idsl = arg.split(',')
                     idsl = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -884,6 +896,8 @@ class InputParser:
                 #    if abs(nstep) > 0: shape = 'band'
                 elif opt in ("--alpha"):
                     self.setAlpha(float(arg))
+                elif opt in ("--nside"):                         
+                    self.setNside(int(arg))         
                 elif opt in ("--theta"):
                     self.setTheta(float(arg))
                 elif opt in ("--dmin"):
@@ -1005,6 +1019,8 @@ class InputParser:
                                 help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
             parser.add_argument("-l", "--lring", type=int, default=0,
                                 help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
+            parser.add_argument("-ns", "--nside", type=int, default=10,
+                                help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
             parser.add_argument("-c", "--cavr", type=float, default=0.25,
                                 help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-t", "--turns", type=int, default=0,
@@ -1161,6 +1177,9 @@ class InputParser:
     
             if args.alpha :
                 self.setAlpha(float(args.alpha))
+            if args.nside :                                          
+                self.setNside(int(args.nside))   
+
     
             if args.theta :
                 self.setTheta(float(args.theta))
@@ -1240,6 +1259,13 @@ class InputParser:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
             else:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
+
+            if args.nside :
+                 if self.getNside() > 1:
+                     self.setNside(self.getNside())
+                 else:
+                     self.setNside(abs(args.nside))
+
     
         # ARGUMENTS & HELP - END
 

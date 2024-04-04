@@ -40,7 +40,7 @@ If 'diff' produces empty output(s), 'TEST PASSED' message is produced, and all
 the current outputs (CLI_*.gro, YAML_*.gro, dumpC*yaml, dumpY*yaml) are removed.
 
 3. Produce 'TEST FAILED' message if any argument is missing or anything goes wrong.
-In the case of failure all the produced output files are left in './' for checking.
+In the case of failure all the produced output files are moved to './fails/' for checking.
 
 =============
  Main usage:
@@ -56,6 +56,7 @@ In the case of failure all the produced output files are left in './' for checki
  inp_file  - input file for structure generation, either .sml or .gro (must be found in './inp/')
  out_ext   - output file extension, use '.gro' (the output(s) will be found in './')
  mol_names - molecule (solute) names found in inp_file (e.g. "SDS,CTA" or [SDS,CTA])
+ shape     - shape of the aggregate to generate
  args      - a double-quoted string of all the other arguments to be fed to shape.py
 
 EOF
@@ -141,7 +142,7 @@ else
         echo
 
         cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
-        sed -i 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+        sed -i"" 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
         cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
 
     else
@@ -164,8 +165,12 @@ if [ -f ./CLI_${BNAME}_${SUFFIX}${OFEXT} ] && [ -f ./YAML_${BNAME}_${SUFFIX}${OF
 
   if [[ "$DIFF" != "" ]]; then
     echo
-    echo "Generated configurations ${DIFF}! - TEST FAILED"
+    echo "Generated configurations (CLI* and YAML*) ${DIFF}! - TEST FAILED"
     echo
+
+    [[ ! -d ./fails ]] && mkdir ./fails
+
+    mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
 
     exit 1
   fi
@@ -184,11 +189,17 @@ else
   echo "Some of the output files are missing! - TEST FAILED"
   echo
 
+  [[ ! -d ./fails ]] && mkdir ./fails
+
+  mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
+
   exit 1
 fi
 
 NEWTEST1="FALSE"
 NEWTEST2="FALSE"
+
+[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
 
 if [ -f ./${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
 
@@ -198,6 +209,10 @@ if [ -f ./${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
     echo
     echo "New and old configurations 'CLI_${BNAME}_${SUFFIX}${OFEXT}' ${DIFF}! - CLI TEST FAILED"
     echo
+
+    [[ ! -d ./fails ]] && mkdir ./fails
+
+    mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
 
     exit 1
   fi
@@ -221,6 +236,10 @@ if [ -f ./${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
     echo "New and old configurations 'YAML_${BNAME}_${SUFFIX}${OFEXT}' ${DIFF}! - YAML TEST FAILED"
     echo
 
+    [[ ! -d ./fails ]] && mkdir ./fails
+
+    mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
+
     exit 1
   fi
 else
@@ -241,6 +260,7 @@ if [[ "${NEWTEST1}" == "TRUE" ]] && [[ "${NEWTEST2}" == "TRUE" ]]; then
 
   mv -v *C*${BNAME}_${SUFFIX}.* ./${REFDIR}/
   mv -v *Y*${BNAME}_${SUFFIX}.* ./${REFDIR}/
+  rm -v *yaml *diff
 
   exit 0
 fi
@@ -261,3 +281,4 @@ rm -fv *${BNAME}_${SUFFIX}.* *log *diff
 #fi
 
 exit 0
+

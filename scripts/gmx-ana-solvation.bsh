@@ -426,7 +426,7 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
       sed -n 2p $f >> "${f%.gro}_Natms.dat"
 
       echo "# Number of solvent molecules '${SOLVT}' within ${RSHL} nm from atoms ${ATOMS} on species ${CLUST0} for R = [${RINT}, ${REXT}]" > "${f%.gro}_Nmols.dat"
-      awk 'NR!=1 {print $1/3;}' "${f%.gro}_Natms.dat" >> "${f%.gro}_Nmols.dat"
+      awk 'NR!=1 {print $1/'"$NATMS"';}' "${f%.gro}_Natms.dat" >> "${f%.gro}_Nmols.dat"
 
     done
 
@@ -444,7 +444,7 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
 
     #touch "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
     echo "# Number of solvent molecules '${SOLVT}' for R = [${RINT}, ${REXT}]" > "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
-    awk 'NR!=1 {print $1/3;}' "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
+    awk 'NR!=1 {print $1/'"$NATMS"';}' "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
 
   elif (( $(echo "${NSUB} > 1" | bc -l) )); then
 
@@ -483,13 +483,13 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
     echo "# Number of atoms in species '${SOLVT}' inside cavity" > "${TNAME}-CC-PBC_${SOLVT}_Natms.dat"
 
     shopt -s extglob
-    for f in $(ls ${TNAME}-CC-PBC_${SOLVT}_Rc_!(*-*)nm.gro); do
+    for f in $(ls -rt ${TNAME}-CC-PBC_${SOLVT}_Rc_!(*-*)nm.gro); do
       sed -n 2p $f >> "${TNAME}-CC-PBC_${SOLVT}_Natms.dat"
     done
 
     #touch "${TNAME}-CC-PBC_${SOLVT}_Nmols.dat"
     echo "# Number of solvent molecules '${SOLVT}' in cavity" > "${TNAME}-CC-PBC_${SOLVT}_Nmols.dat"
-    awk 'NR!=1 {print $1/3;}' "${TNAME}-CC-PBC_${SOLVT}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_Nmols.dat"
+    awk 'NR!=1 {print $1/'"$NATMS"';}' "${TNAME}-CC-PBC_${SOLVT}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_Nmols.dat"
 
     paste Rcavity.dat "${TNAME}-CC-PBC_${SOLVT}_Nmols.dat" > "${TNAME}-CC-PBC_${SOLVT}_Rc-Nmols.dat"
 
@@ -518,7 +518,8 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
 
     #touch "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
     echo "# Number of solvent molecules '${SOLVT}' for R = [${RINT}, ${REXT}]" > "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
-    awk 'NR!=1 {print $1/3;}' "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
+    awk 'NR!=1 {print $1/'"$NATMS"';}' "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
+    #awk 'NR!=1 {print $1/3;}' "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Natms.dat" >> "${TNAME}-CC-PBC_${SOLVT}_${RNAME}_Nmols.dat"
 
   else
 

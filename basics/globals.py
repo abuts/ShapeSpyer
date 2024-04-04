@@ -48,7 +48,7 @@ from numpy import sin, cos, double, random
 #global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
 
 global HUGE; HUGE = 1.0e100
-global TINY; TINY = 1.0e-10
+global TINY; TINY = 1.0e-12
 
 global Pi; Pi = npy.pi
 global TwoPi; TwoPi = 2.0 * Pi

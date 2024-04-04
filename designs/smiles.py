@@ -2463,6 +2463,7 @@ class Smiles(object):
 
                 self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
                 self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
+                #self.molecule.addItem(Atom(aname, atype, amass=1.0,
                                       aindx=natoms, arvec=rvecO))
                 #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
@@ -2533,6 +2534,7 @@ class Smiles(object):
 
                 self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
                 self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
+                #self.molecule.addItem(Atom(aname, atype, amass=1.0,
                                       aindx=natoms, arvec=rvecO))
                 #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
@@ -2721,6 +2723,7 @@ class Smiles(object):
                               f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
                         self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
+                        #self.molecule.addItem(Atom(bname, btype, amass=1.0,
                                                    aindx=natoms, arvec=self.molrvecs[-1]))
                         #self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
@@ -2937,6 +2940,7 @@ class Smiles(object):
 
             self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
             self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
+            #self.molecule.addItem(Atom(aname, atype, amass=1.0,
                                        aindx=natoms, arvec=rvecO))
             #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
@@ -3105,6 +3109,7 @@ class Smiles(object):
                               f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
                         self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
+                        #self.molecule.addItem(Atom(bname, btype, amass=1.0,
                                                    aindx=natoms, arvec=self.molrvecs[-1]))
                         #self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
@@ -3276,6 +3281,7 @@ class Smiles(object):
                 vec1 = self.molecule[ia].getRvec().arr3() - ovec
                 vec2 = dot(rotM, vec1)
                 self.molecule[ia].setRvec(list(vec2))
+            self.molecule.refresh()
 
         # Output the coordinates to stdout
         # print(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")

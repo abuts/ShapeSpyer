@@ -119,8 +119,10 @@ echo "Requested solute name(s): [${SNAMES[*]}] # ${#SNAMES[@]}"
 echo "Solute(s) atom number(s): [${SATOMS[*]}] # ${#SATOMS[@]}"
 
 # ion name for the primary solute counter-ions (NAT for SDS; BRA for CTAB)
-STIONS=""
+STIONS=()
 NTIONS=()
+echo "Initially species C-ions: # ${#STIONS[@]} - [${STIONS[*]}] # (${NTIONS[*]} ${#NTIONS[@]} )"
+
 if [ $# -gt 3 ]; then
   IFS=',' read -ra STIONS <<< "$(echo $4 | sed 's/^\[//;s/\]$//')"
   echo "Requested counter-ion(s): [${STIONS[*]}] # ${#STIONS[@]}"
@@ -141,7 +143,7 @@ if [ $# -gt 3 ]; then
 fi
 unset IFS
 
-#echo "Species C-ions: [${STIONS[*]}] # (${NTIONS[*]})"
+echo "Species C-ions: # ${#STIONS[@]} - [${STIONS[*]}] # (${NTIONS[*]} ${#NTIONS[@]} )"
 
 # number of the salt pairs
 let "NSALT = 0"
@@ -240,10 +242,12 @@ for i in $(seq 0 $(expr ${#SNAMES[@]} - 1)); do
 EOF
 
   INAME=""
-  if [ ${#STIONS[@]} -gt 0 ]; then
+  if [[ ${#STIONS[@]} -gt 0 ]]; then
     INAME="${STIONS[${i}]}"
+    #echo "INAME = $INAME -> NTIONS = ${NTIONS[$i]}"
     [[ ${NTIONS[$i]} -eq 0 ]] && let "NTIONS[$i] = $NMOLS"
     [[ $(grep -c "$INAME" <<< "$ADDON") -lt 1 ]] && ADDON="${ADDON} ${INAME}"
+    echo "#STIONS = ${#STIONS[@]} => INAME = $INAME -> NTIONS = ${NTIONS[$i]} ..."
   fi
 done
 
@@ -439,6 +443,12 @@ for i in $(seq 0 ${MTIONS}); do
   fi
 done
 
+if [ ${MIONS} -eq 0 ]; then
+  # add solvent only!
+  gmx-add-ions-solvN.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+  CNAME="$CNAME-w${WNAME}"
+fi
+
 NATMS="$(sed -n '2{p;q}' ${CNAME}.gro)"
 echo
 echo "Number of atoms in file '${CNAME}.gro ' = $NATMS"
@@ -451,6 +461,11 @@ for i in $(seq 0 $(expr ${#SNAMES[@]} - 1)); do
 done
 echo "Number of atoms in solutes = ${SNATOMS::-3} = $MNATOMS"
 echo "Number of ions added = $MIONS"
+
+#if [ $MIONS -eq 0 ]; then 
+#  # add solvent only!
+#  gmx-add-ions-solvN.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+#fi
 
 let "NWATM = $NATMS - $MNATOMS - $MIONS"
 let "NFATM = $(sed -e '1,2d' ${CNAME}.gro | grep -c TIP3)"

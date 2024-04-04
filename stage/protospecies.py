@@ -48,6 +48,18 @@ from stage.protovector import Vec3
 
 _etypes = list(Chemistry.etable.keys())
 
+def isElement(aname: str = '') -> bool:
+    atype = aname
+    if len(atype) > 1:
+        atype = atype[0:2].capitalize()
+        if atype not in _etypes:
+            atype = atype[0]
+    if atype in _etypes:
+        return True, atype
+    else:
+        return False, None
+
+
 class Atom(object):
 
     # def __init__(self, aname='none', atype='none', amass=1.0, achrg=0.0, arvec=Vec3D(0.0, 0.0, 0.0)):
@@ -1808,7 +1820,7 @@ class Molecule(AtomSet):
         if len(fname) > 0:
             tplName = fname  # self.molecule.getName()+".tpl"
         if os.path.isfile(tplName):
-            print(f"\n{self.__class__.__name__}.writeTop(): File '{tplName}' exists - overwriting!..")
+            print(f"\n{self.__class__.__name__}.writeITP(): File '{tplName}' exists - overwriting!..")
         with open(tplName, 'w') as tplFile:
             tplFile.write(";\n; GROMACS style topology file\n;")
             tplFile.write("\n\n[ moleculetype ]")
@@ -1924,6 +1936,228 @@ class Molecule(AtomSet):
                 #print(f"\n YAML bonds = {yaml_bonds}")
                 #print(f"\n YAML angles = {yaml_angles}")
     # end of writeTop2YAML()
+
+    def readSF(self, fname: str = '') -> None:
+        #sfName = self.getName() + ".sf"
+        if len(fname) > 0:
+            sfName = fname  # self.molecule.getName()+".dlf"
+        else:
+            sfName = "CHARMM36_lipid.sf0"
+        if os.path.isfile(sfName):
+            print(f"\n{self.__class__.__name__}.readSF(): File '{sfName}' found - reading ...")
+        else:
+            print(f"\n{self.__class__.__name__}.readSF(): File '{sfName}' not found - FULL STOP!!!")
+            sys.exit(1)
+        elems = {}
+        molAtoms = {}
+        with open(sfName, 'r') as sfFile:
+            #lines = []
+            isMolecule = False
+            molName = ""
+            molAtms = -1
+            molChrg = 0.0
+            atmIndx = -1
+            for sfLine in sfFile:
+                sfLine = sfLine.strip()
+                #lines.append(sfLine)
+                sfList = sfLine.split()
+                if len(sfList) < 2:
+                    #print(f"... too few values ...")
+                    continue
+                # if len(sfList) < 3:
+                #     print(f"... too few values: {sfList} ...")
+                #     continue
+                if sfList[0] == 'MOLECULE':
+                    isMolecule = True
+                    molName = sfList[1]
+                    molAtms = int(sfList[2])
+                    molChrg = float(sfList[3])
+                    atmIndx = 0
+                    molAtoms = {}
+                    print(f"\n{self.__class__.__name__}.readSF(): Molecule {molName} - "
+                          f"reading ({isMolecule}) ...")
+                elif sfList[0]=='END' and sfList[1] == 'MOLECULE':
+                    print(f"\n{self.__class__.__name__}.readSF(): Molecule {molName} "
+                          f"- read-in atoms: {molAtoms}")
+                          #*molAtoms, sep="\n")
+                    isMolecule = False
+                    molName = ""
+                    molAtms =-1
+                    molChrg = 0.0
+                    atmIndx =-1
+                    molAtoms = {}
+                elif isMolecule:
+                    if -1 < atmIndx < molAtms:  # AB: atom specs
+                        atmSpec = sfList[:3]
+                        atmSpec[2] = float(atmSpec[2])
+                        isElem, element = isElement(atmSpec[0])
+                        if isElem:
+                            #elemKeys = [ elem.keys() for elem in elems ]
+                            #if element in elemKeys:
+                            if element in elems.keys():
+                                elemTypes = [ elem['type'] for elem in elems[element]]
+                                if atmSpec[1] in elemTypes:
+                                #if atmSpec[1] in elems[element][:]['type']:
+                                    sameTypeIDs = [ ie for ie in range(len(elems[element]))
+                                                    if atmSpec[1] == elems[element][ie]['type'] ]
+                                    elemTypeID = sameTypeIDs[0]
+                                    if len(sameTypeIDs) > 1:
+                                        elemType = elems[element][elemTypeID]['type']
+                                        print(f"\n{self.__class__.__name__}.readSF(): WARNING! "
+                                              f"Atom '{atmSpec[0]}' -> {element} -> {elemType} "
+                                              f"found {len(sameTypeIDs)} times - only one/first instance used ...")
+                                    if atmSpec[2] not in elems[element][elemTypeID]['charge']:
+                                        elems[element][elemTypeID]['charge'].append(atmSpec[2])
+                                    elems[element][elemTypeID]['natoms'] += 1
+                                    atmName = atmSpec[0]
+                                    #molAtoms.append(dict(atmName=
+                                    molAtoms[atmName] =  dict(elem  = (element, elemTypeID),
+                                                              type  = (atmSpec[1], atmSpec[2]),
+                                                              bonds = [] )
+                                else:
+                                    atmName = atmSpec[0]
+                                    #molAtoms.append(dict(atmName=
+                                    molAtoms[atmName] =  dict(elem  = (element, len(elems[element])),
+                                                              type  = (atmSpec[1], atmSpec[2]),
+                                                              bonds = [] )
+                                    #elems[element] = dict(type   = atmSpec[1],
+                                    elems[element].append(dict(type   = atmSpec[1],
+                                                               charge = [atmSpec[2]],
+                                                               bonds  = [],
+                                                               natoms = 1 ))
+                            else:
+                                #elems.append(dict(element =
+                                elems[element] = [ dict(type   = atmSpec[1],
+                                                        charge = [atmSpec[2]],
+                                                        bonds  = [],
+                                                        natoms = 1 ) ]
+                                atmName = atmSpec[0]
+                                #molAtoms.append(dict(atmName =
+                                molAtoms[atmName] =  dict( elem  = (element, 0),
+                                                           type  = (atmSpec[1], atmSpec[2]),
+                                                           bonds = [] )
+                            #pass
+                        else:
+                            print(f"\n{self.__class__.__name__}.readSF(): WARNING! "
+                                  f"Atom '{atmSpec[0]}' is not recognised as an element! - skipping ...")
+                        atmIndx+= 1
+                    elif sfList[0] == "CONNECT":  # AB: bonding specs for atom
+                        atmName = sfList[1]
+                        isElem, element = isElement(atmName)
+                        if isElem:
+                            if element != molAtoms[atmName]['elem'][0]:
+                                print(f"\n{self.__class__.__name__}.readSF(): WARNING! "
+                                      f"Atom '{atmName}' -> {element} =?= "
+                                      f"{molAtoms[atmName]['elem'][0]} "
+                                      f"(earlier defined element) ...")
+                            atmElemID = molAtoms[atmName]['elem'][1]
+                            atmBonds  = sfList[3:]
+                            #elems[element][atmElemID]['bonds'].append([])
+                            elemBonds = []
+                            for bndAtom in atmBonds:
+                                isElemB, elemB = isElement(bndAtom)
+                                if isElemB:
+                                    molAtoms[atmName]['bonds'].append(bndAtom)
+                                    if elemB != molAtoms[bndAtom]['elem'][0]:
+                                        print(f"\n{self.__class__.__name__}.readSF(): WARNING! "
+                                              f"Bonded atom '{bndAtom}' -> {elemB} =?= "
+                                              f"{molAtoms[bndAtom]['elem'][0]} "
+                                              f"(earlier defined element) ...")
+                                    bndElemID = molAtoms[bndAtom]['elem'][1]
+                                    elemBonds.append(elemB)
+                                    #elems[element][atmElemID]['bonds'][-1].append(elemB)
+                            if elemBonds not in elems[element][atmElemID]['bonds']:
+                                elems[element][atmElemID]['bonds'].append(elemBonds)
+                        else:
+                            print(f"\n{self.__class__.__name__}.readSF(): WARNING! "
+                                  f"Atom '{atmSpec[0]}' is not recognised as an element! - skipping ...")
+                        pass
+                    elif sfList[0] == "IMPROPER":  # improper dihedral quartet
+                        pass
+                    elif sfList[0] == "RIGID":
+                        pass
+
+        #print(f"\n{self.__class__.__name__}.readSF(): Read-in elements: {elems}")
+        print("\n{self.__class__.__name__}.readSF(): Read-in elements: \n")
+        for elem in elems.keys():
+            print(f"\n{self.__class__.__name__}.readSF(): Read-in element {elem}:")
+            for ie in range(len(elems[elem])):
+                print(f"\n{self.__class__.__name__}.readSF(): {elem}[{ie}] types: "
+                      f"{elems[elem][ie]['type']} <-> {elems[elem][ie]['charge']}"
+                      f"\n{self.__class__.__name__}.readSF(): {elem}[{ie}] "
+                      f"atoms: {elems[elem][ie]['natoms']}")
+                # if elems[elem][ie]['natoms'] != len(elems[elem][ie]['bonds']):
+                #     print(f"\n{self.__class__.__name__}.readSF(): WARNING! Element instances # "
+                #           f"{elems[elem][ie]['natoms']} =/= {len(elems[elem][ie]['bonds'])} # bond lists")
+                for ib, bonds in enumerate(elems[elem][ie]['bonds']):
+                    print(f"{self.__class__.__name__}.readSF(): Bonds {ib}: {bonds}")
+        # *molAtoms, sep="\n")
+
+    # end of readSF()
+
+    # def writeDLF(self, fname: str = '') -> None:
+    #     tplName = self.getName() + ".dlf"
+    #     if len(fname) > 0:
+    #         tplName = fname  # self.molecule.getName()+".dlf"
+    #     if os.path.isfile(tplName):
+    #         print(f"\n{self.__class__.__name__}.writeDLF(): File '{tplName}' exists - overwriting!..")
+    #     with open(tplName, 'w') as tplFile:
+    #         tplFile.write("#\n; DL_FIELD style topology \n;")
+    #         tplFile.write("\n\nMOLECULE "+self.getName()+"  "+str(self.nitems)+"  "+
+    #                       str(self.getCharge()))
+    #         tplFile.write("\n; name	nrexcl")
+    #         tplFile.write("\n;a# atype res# resnm aname cgnr charge mass ; qtot")
+    #         ia = 0
+    #         ib = 0
+    #         ic = 1
+    #         qtot = 0.0
+    #         for atom in self.items:
+    #             ia += 1
+    #             atomType = atom.getType()
+    #             atomName = atom.getName()
+    #             atomMass = atom.getMass()
+    #             atomCharge = atom.getCharge()
+    #             if self.topology is not None:
+    #                 atomType = self.topology[ia - 1]['type']
+    #                 atomName = self.topology[ia - 1]['name']
+    #                 atomCharge = self.topology[ia - 1]['charge']
+    #                 #atomMass = self.topology[ia - 1]['mass']
+    #                 # else:
+    #                 #     atomType += self.topology[ia - 1]['element']  # +str(ib)
+    #             # AB: below is a 'fix' for self.topology not containing hydrogens (i.e. from SMILES)
+    #             # if atomType != 'H':
+    #             #     ib += 1
+    #             #     if self.topology is not None:
+    #             #         atomType = self.topology[ia-1]['type']
+    #             #         atomCharge = self.topology[ia-1]['charge']
+    #             # else:
+    #             #     atomType += self.topology[ia-1]['element'] #+str(ib)
+    #             qtot += atomCharge
+    #             # AB: Gromacs .gro formatting (for reference)
+    #             # groline = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm, mols[m][k][i].name, iprn) + \
+    #             #           ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+    #             # AB: Gromacs .itp formatting
+    #             itpline = '{:>6}{:>11}{:>7}{:>9}{:>7}{:>7}{:>13}{:>11}'.format(ia, atomType,
+    #                       self.getIndex()+1, self.getName(), atomName, ic, atomCharge, atomMass)
+    #             tplFile.write('\n' + itpline + '  ; qtot = ' + str(qtot))
+    #             ic += 1  # comment out if charge groups are needed
+    #             #if qtot == 0.0: ic += 1  # uncomment if charge groups are needed
+    #
+    #         tplFile.write("\n\n[ bonds ]")
+    #         tplFile.write("\n; ai	aj	funct	b0	Kb")
+    #         for bond in self.getTopBonds(): # self.getBonds():
+    #             bndFunction = bond['function']
+    #             if bndFunction < 1: bndFunction = 1
+    #             # AB: Gromacs .itp formatting
+    #             tplFile.write('\n'+''.join('{:>5}{:>6}'.format(*map(str,
+    #                             [iab+1 for iab in bond['indices']]))+'{:>6}'.format(bndFunction)))
+    #             # AB: free formatting
+    #             #tplFile.write('\n'+'   '.join(map(str,bond['indices']))+'   '+str(bond['function']))
+    #         tplFile.write("\n\n;[ pairs ]")
+    #         tplFile.write("\n; ai	aj	funct	c6	c12")
+    #         tplFile.write("\n\n[ angles ]")
+    #         tplFile.write("\n; ai	aj	ak	funct	th0	cth	S0	Kub")
+    # end of writeDLF()
 
     def copy(self, mindx: int = -1):
         molIndex = mindx

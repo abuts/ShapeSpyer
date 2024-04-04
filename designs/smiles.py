@@ -3291,6 +3291,256 @@ class Smiles(object):
         #     print(line)
         # print('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
 
+        elif len(sdkinks) < 1 and self._mol in {'DLinK', 'DSPC2', 'DSPE2', 'PASM2', #'DPPE2',
+                                              'POPI2', 'POPS2', 'POPC2', 'DOPC2', 'DLPC2',
+                                              'DPPC2', 'DPPA2', 'POPE2', 'DLPE2', 'PEGDS',
+                                              'PEGPO', 'PEGDT', 'PEGDT', 'ALC01','ALC31'}:
+            # Align molecule with the OZ axis
+            ibeg = 0
+            iend = -1
+            if self._mol in {'DLinK'}:
+                ibeg = -3
+                iend = -8
+            print(f"\n{self.__class__.__name__}.getMolecule(): Start and end = "
+                  f"{ibeg} ({self.molecule[ibeg].name}) : {iend} ({self.molecule[iend].name})")
+            ovec = self.molecule[iend].getRvec().arr3()
+            bvec = self.molecule[ibeg].getRvec().arr3() - ovec
+            zvec = array([0.0, 0.0, 1.0])
+            rotM = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
+            for ia in range(len(self.molecule.items)):
+                vec1 = self.molecule[ia].getRvec().arr3() - ovec
+                vec2 = dot(rotM, vec1)
+                self.molecule[ia].setRvec(list(vec2))
+
+            rbonds = []
+            if self._mol in {'ALC31'}:
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append(( 5,  6, 29, 120.0))
+                rbonds.append(( 5, 30, 53, 120.0))
+                rbonds.append(( 6,  7, 29,  70.0)) # 35.0))
+                rbonds.append(( 7,  8, 29,-137.0))
+                rbonds.append(( 8,  9, 29,-125.0)) # -155.0)) -115.0
+                rbonds.append((10, 11, 29, 180.0))
+                rbonds.append((12, 13, 29,  45.0))
+                #rbonds.append((13, 15, 29,  10.0))
+                rbonds.append((15, 16, 21,  10.0)) # 60.0
+                rbonds.append((15, 22, 29,-120.0))
+                rbonds.append((30, 31, 53,  70.0)) # 35.0))
+                rbonds.append((31, 32, 53,-137.0))
+                rbonds.append((32, 33, 53,-125.0)) # -155.0)) -115.0
+                rbonds.append((34, 35, 53, 180.0))
+                rbonds.append((36, 37, 53,  45.0))
+                rbonds.append((39, 40, 45,  -40.0)) # 30.0
+                rbonds.append((39, 46, 53,-120.0))
+            elif self._mol in {'ALC01'}:
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append((137, 154, 167,  40.0))
+                rbonds.append((139, 154, 167, -10.0))
+            elif self._mol in {'PEGDT'}:
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append((151, 152, 172, 40.0))
+                rbonds.append((152, 153, 172, 60.0))
+                rbonds.append((153, 154, 172, 70.0))
+            elif self._mol in {'PEGDS', 'PEGDO'}:
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append((31, 32, 52, 100.0))
+                rbonds.append((32, 33, 52,  10.0))
+                rbonds.append((33, 34, 52, 180.0))
+                rbonds.append((33, 36, 52,  20.0))
+                rbonds.append((34, 36, 52, -65.0))
+                rbonds.append((36, 39, 52, -15.0))
+                rbonds.append((38, 39, 52, -20.0))
+                rbonds.append((39, 40, 52, -20.0))
+            elif self._mol == 'PEGPO':
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append((31, 32, 50, 100.0))
+                rbonds.append((32, 33, 50,  10.0))
+                rbonds.append((33, 34, 50, 180.0))
+                rbonds.append((33, 36, 50,  20.0))
+                rbonds.append((34, 36, 50, -65.0))
+                rbonds.append((36, 39, 50, -15.0))
+                rbonds.append((38, 39, 50, -20.0))
+                rbonds.append((39, 40, 50, -20.0))
+            elif self._mol == 'DLinK':
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append((7,  8, 25, 5.0))
+                rbonds.append((8, 10, 25, 15.0))
+                #rbonds.append((9, 11, 25, -5.0))
+                rbonds.append((26, 28, 43, 20.0))
+                rbonds.append((28, 30, 43, -15.0))
+            elif self._mol == 'DSPC2':
+                # rbonds.append((bond_atom1, bond_atom2, end_atom, rot_angle)) -> rotating branch [bond_atom2+1, end_atom]
+                # straighten first tail
+                rbonds.append((12, 13, 33, -20.0))
+                rbonds.append((15, 17, 33, -12.0))
+                rbonds.append((18, 19, 33, -12.0))
+            elif self._mol == 'PASM2':
+                # straighten short tail
+                rbonds.append((12, 31, 47, 120.0))
+                rbonds.append((31, 33, 47, -54.0))
+                rbonds.append((33, 34, 47, -90.0))
+                # straighten long tail
+                rbonds.append((12, 13, 30, 120.0))
+                rbonds.append((13, 14, 30, -20.0))
+                rbonds.append((14, 16, 30, -50.0))
+                rbonds.append((16, 17, 30, 190.0))
+                rbonds.append((17, 18, 30, -97.0))
+            elif self._mol == 'POPI2':
+                # avoid bad H-contacts
+                #rbonds.append((0, 1, 1,  90.0))
+                rbonds.append((12, 13, 13, 90.0))
+                # straighten long tail
+                rbonds.append((17, 18, 36, 90.0))
+                rbonds.append((18, 19, 36, 60.0))
+                rbonds.append((19, 20, 36, 60.0))
+                rbonds.append((20, 21, 36, 15.0))
+                #rbonds.append((21, 23, 36,  -4.0))
+                #rbonds.append((23, 24, 36, -20.0))
+            elif self._mol == 'POPS2':
+                # straighten long tail
+                rbonds.append((12, 13, 31,  50.0))
+                rbonds.append((13, 14, 31,  30.0))
+                rbonds.append((14, 15, 31, -60.0))
+                rbonds.append((15, 17, 31, -33.0))
+                rbonds.append((17, 18, 31, -6.0))
+            elif self._mol == 'POPC2':
+                # straighten long tail
+                rbonds.append((12, 13, 31,  54.0))
+                rbonds.append((13, 14, 31,  54.0))
+                rbonds.append((14, 15, 31, -12.0))
+                rbonds.append((15, 17, 31, -10.0))
+                rbonds.append((17, 18, 31,  12.0))
+            elif self._mol == 'DOPC2':
+                # straighten long tail
+                rbonds.append((12, 13, 33,  54.0))
+                rbonds.append((13, 14, 33,  54.0))
+                rbonds.append((14, 15, 33, -12.0))
+                rbonds.append((15, 17, 33, -10.0))
+                rbonds.append((17, 18, 33,  12.0))
+            elif self._mol == 'DPPC2':
+                # straighten long tail
+                rbonds.append((12, 13, 31,  54.0))
+                rbonds.append((13, 14, 31,  54.0))
+                rbonds.append((14, 15, 31, -12.0))
+                rbonds.append((15, 17, 31, -10.0))
+                rbonds.append((17, 18, 31,  12.0))
+            elif self._mol == 'DLPC2':
+                # straighten long tail
+                rbonds.append((12, 13, 33, 54.0))
+                rbonds.append((13, 14, 33, 54.0))
+                rbonds.append((14, 15, 33, -12.0))
+                rbonds.append((15, 17, 33, -10.0))
+                rbonds.append((17, 18, 33, 12.0))
+            elif self._mol == 'DPPA2':
+                # straighten long tail
+                rbonds.append((6,   7, 25,  27.0))
+                rbonds.append((7,   8, 25,   8.0))
+                rbonds.append((8,   9, 25, -38.0))
+                rbonds.append((9,  11, 25,  -4.0))
+                rbonds.append((11, 12, 25, -20.0))
+            elif self._mol == 'POPE2':
+                # straighten long tail
+                rbonds.append((9,  10, 28,  27.0))
+                rbonds.append((10, 11, 28,   8.0))
+                rbonds.append((11, 12, 28, -38.0))
+                rbonds.append((12, 14, 28,  -4.0))
+                rbonds.append((14, 15, 28, -20.0))
+            elif self._mol == 'DLPE2':
+                # straighten long tail
+                # rbonds.append(( 9, 10, 30, -45.0))
+                # rbonds.append((10, 11, 30, -15.0))
+                # rbonds.append((12, 14, 30, -15.0))
+                # rbonds.append((15, 16, 30, -15.0))
+
+                # # straighten long tail
+                rbonds.append((9,  10, 28,  27.0))
+                rbonds.append((10, 11, 28,   8.0))
+                rbonds.append((11, 12, 28, -38.0))
+                rbonds.append((12, 14, 28,  -4.0))
+                rbonds.append((14, 15, 28, -20.0))
+            elif self._mol == 'DSPE2':
+                # straighten first tail
+                rbonds.append(( 9, 10, 30, -45.0))
+                rbonds.append((10, 11, 30, -15.0))
+                rbonds.append((12, 14, 30, -15.0))
+                rbonds.append((15, 16, 30, -15.0))
+            elif self._mol == 'DPPE2':
+                # straighten first tail
+                rbonds.append(( 9, 10, 30, -45.0))
+                rbonds.append((10, 11, 30, -15.0))
+                rbonds.append((12, 14, 30, -15.0))
+                rbonds.append((15, 16, 30, -15.0))
+
+
+            rbm = []
+            nb = 0
+            for rb in rbonds:
+                nb += 1
+                na = -1
+                rbm.append([0, 0, rb[2]])
+                for ia in range(len(self.molecule.items)):
+                    if self.molecule.items[ia].type != 'H':
+                        na += 1
+                        if na == rb[0]:
+                            rbm[-1][0] = ia
+                        elif na == rb[1]:
+                            rbm[-1][1] = ia
+                            if na == rb[2]:
+                                if self.molecule.items[ia].type == 'O':
+                                    rbm[-1][2] = ia + 1
+                                elif self.molecule.items[ia].type == 'C':
+                                    rbm[-1][2] = ia + 3
+                                break
+                        elif na == rb[2]:
+                            if self.molecule.items[ia].type == 'O':
+                                rbm[-1][2] = ia + 1
+                            elif self.molecule.items[ia].type == 'C':
+                                rbm[-1][2] = ia + 3
+                            break
+                print(f"\n{self.__class__.__name__}.getMolecule(): Got rbond[{nb}] = {rb} -> {rbm[-1]}")
+
+                vec0 = self.molecule[rbm[-1][1]].getRvec().arr3()
+                ovec = self.molecule[rbm[-1][1]].getRvec().arr3()
+                bvec = self.molecule[rbm[-1][0]].getRvec().arr3() - ovec
+                zvec = array([0.0, 0.0, 1.0])
+                #zphi = 200.0*Pi/180.0
+                zphi = rb[3]*Pi/180.0
+                cphi = cos(zphi)
+                sphi = sin(zphi)
+                rotZ = array(([cphi, -sphi, 0.0],[sphi, cphi, 0.0],[0.0, 0.0, 1.0]))
+                rotF = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
+                rotB = vec_align_matrix(zvec, bvec, InvM1)  # rotation matrix to align zvec -> bvec
+                #rotM = vec_align_matrix(bvec, zvec, InvM1) * rotZ * vec_align_matrix(zvec, bvec, InvM1)  # rotation matrix to align bvec -> zvec
+                for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
+                    vec1 = self.molecule[ia].getRvec().arr3() - ovec
+                    vec2 = dot(rotF, vec1)
+                    vec1 = dot(rotZ, vec2)
+                    vec2 = dot(rotB, vec1) + ovec
+                    self.molecule[ia].setRvec(list(vec2))
+
+                # for ia in range(len(self.molecule.items)):
+                #     vec1 = self.molecule[ia].getRvec().arr3() - ovec
+                #     vec2 = dot(rotF, vec1)
+                #     self.molecule[ia].setRvec(list(vec2))
+                # ovec = self.molecule[rbm[-1][1]].getRvec().arr3()
+                # for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
+                #     vec2 = self.molecule[ia].getRvec().arr3() - ovec
+                #     #vec2 = dot(rotF, vec1)
+                #     vec1 = dot(rotZ, vec2)
+                #     #vec2 = dot(rotB, vec1) + ovec
+                #     self.molecule[ia].setRvec(list(vec1))
+                # #ovec = vec0
+                # for ia in range(len(self.molecule.items)):
+                #     vec1 = self.molecule[ia].getRvec().arr3() - ovec
+                #     vec2 = dot(rotB, vec1)
+                #     self.molecule[ia].setRvec(list(vec2))
+
         return self.molecule
     # end of getMolecule()
 

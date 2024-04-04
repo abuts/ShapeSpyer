@@ -96,6 +96,9 @@ def main(argv):
 
     sname = os.path.basename(argv[0])
 
+    # Molecule.readSF(argv[1])
+    # sys.exit(0)
+
     # DEFAULTS & CONVENTIONS
     dinp = '.'
     dout = '.'
@@ -135,7 +138,7 @@ def main(argv):
 
 ##### - ARGUMENTS ANALYSIS - START
 
-    BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
+    BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!
     DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
 
     if inpPars.getShapeRadius() < DMIN:
@@ -188,7 +191,7 @@ def main(argv):
                       f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
             inpPars.setShapeLring(lring)
             #inpPars.setShapeLring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
-        else:
+        elif inpPars.getShapeFill() == 'rings':
             inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
     else:
         inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
@@ -373,8 +376,13 @@ def main(argv):
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif abs(ishape) > 5:
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-        else:
+        elif inpPars.getShapeLring() > 1:
             inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
+        else:
+            rm = inpPars.getShapeRadius() * 10.
+            srm = "{:<5}".format(rm).strip().rstrip('0')
+            if srm[-1:] == '.': srm = srm[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_cr' + srm + 'A')
 
         if inpPars.getShapeTurns() == -1: inpPars.setShapeTurns(1)
 
@@ -422,6 +430,15 @@ def main(argv):
         if inpPars.getShapeOrigin() != 'cog':  # non-default origin
             inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeOrigin())
 
+        if len(inpPars.getShapeOffset()) > 1:
+            print(f"{sname}::main(): Required origin offset = {inpPars.getShapeOffset()}\n")
+            soff = ''
+            for val in inpPars.getShapeOffset():
+                sval = "{:<5}".format(val).strip().rstrip('0')
+                soff += sval + '-'
+            soff = soff[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_off')
+
         if inpPars.getMinDist() != 0.5:  # non-default DMIN
             dm = DMIN
             if dm < 1.0:
@@ -455,9 +472,9 @@ def main(argv):
 
     rmin = inpPars.getShapeRadius()  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
-    print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min separation between heavy atoms")  # \n")
-    print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius (if applicable)")  # \n")
-    print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer\n")
+    print(f"{sname}::main(): Using Dmin = " + str(DMIN) + " for min separation between heavy atoms")  # \n")
+    print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
+    print(f"{sname}::main(): Using Rbuf = " + str(inpPars.getSolvBuff()) + " for solvation buffer\n")
 
     # AB: dump the input for reference
     inpPars.dumpYaml()
@@ -507,8 +524,8 @@ def main(argv):
                 # if inpPars.getOutExt() == sgro:
                 #    rscale = 0.1  # Angstroem -> nm
 
-                #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
-                dbkinks = ['C','O','P']
+                dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
+                #dbkinks = ['C','O','P'] # ['C'] #  ['C','O','P']
                 if len(dbkinks) > 0:
                     print(f"{sname}::main(): Will generate molecules from scratch with SMILES: {smiles} "
                           f"with double bond 'kinks' for atoms {dbkinks}\n")
@@ -535,7 +552,7 @@ def main(argv):
                                                                                                 aname = smlnm[:5],
                                                                                                 sdkinks = dbkinks,
                                                                                                 putHatoms = True,
-                                                                                                withTopology = False,
+                                                                                                withTopology = False, #True,
                                                                                                 alignZ = inpPars.getFlagAlignZ(),
                                                                                                 verbose = False))
                             print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
@@ -884,14 +901,24 @@ def main(argv):
 
                 elif ishape == 5:  # spherical vesicle
 
+                    # ballO = Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                    #         mols_inp=mols_in, mols_out=mols_out)
                     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(
+                         mols_inp=mols_in, mols_out=mols_out).makeNew(
+                                                              alpha=inpPars.getAlpha(),
+                                                              theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),
                                                               frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())
                                                               # AB: irrelevant here: alpha=alpha, theta=theta)
+                    sfx = 'nmr'
+                    sub = '_' + inpPars.getShapeType() + '_'
+                    sfx += str(sum([len(ms) for ms in mols_out]))
+                    dfout = dfout.replace(sub, sub + sfx + '_')
+                    print(f"{sname}::main(): Replacing '{sub}' -> '{sub + sfx}_' "
+                          f"in the output file name ...")
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -900,15 +927,65 @@ def main(argv):
                     for j in range(len(gbox)): gbox[j] = bmax
 
                 elif ishape == 3:  # ball = spherical micelle
+                    # mols_ipt = mols_in.copy()
+                    # mols_opt = mols_out.copy()
+                    # Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                    #          mols_inp=mols_ipt, mols_out=mols_opt).alignMolsOX(
+                    #          inpPars.getAlpha(), inpPars.getTheta(), mols_in,
+                    #          inpPars.getFlagFxz(), inpPars.getFlagRev())
+                    # fgrow = iogro.groFile("config_mols_inp.gro", 'w')
+                    # fgrow.writeOutMols(rems_inp[0], cbox, mols_inp)
 
-                    Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getShapeLring(),
-                                                              frcl=inpPars.getMolFracs(),
-                                                              is_flatxz=inpPars.getFlagFxz(),
-                                                              is_invert=inpPars.getFlagRev(),
-                                                              is_pinned=inpPars.getFlagPin())
-                                                              # AB: irrelevant here: alpha=alpha, theta=theta)
+                    if inpPars.getShapeFill() == 'rings':
+                        Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                             mols_inp=mols_in, mols_out=mols_out).makeNew(
+                                                                  alpha=inpPars.getAlpha(),
+                                                                  theta=inpPars.getTheta(),
+                                                                  nmols=inpPars.getShapeLring(),
+                                                                  frcl=inpPars.getMolFracs(),
+                                                                  is_flatxz=inpPars.getFlagFxz(),
+                                                                  is_invert=inpPars.getFlagRev(),
+                                                                  is_pinned=inpPars.getFlagPin())
+                                                                  # AB: irrelevant here: alpha=alpha, theta=theta)
+                        sfx = 'nmr'
+
+                    #elif inpPars.getShapeFill() == 'rings':
+                    else:
+                        rmin0 = rmin
+                        # Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        #      mols_inp=mols_in, mols_out=mols_out).makeUniArea(rmin=rmin,
+                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                      mols_inp=mols_in, mols_out=mols_out)
+                        ballO.makeUniArea(nmols=inpPars.getShapeLring(),
+                                          frcl=inpPars.getMolFracs(),
+                                          is_flatxz=inpPars.getFlagFxz(),
+                                          is_invert=inpPars.getFlagRev(),
+                                          is_pinned=inpPars.getFlagPin())
+                                          # AB: irrelevant here: alpha=alpha, theta=theta)
+                        sfx = 'nma'
+                        rmin = ballO.rint  # getRint()
+                        if abs(rmin - rmin0) > TINY and inpPars.getShapeLring() < 2:
+                        #if abs(rmin - rmin0) > TINY:
+                            subr = '_'+inpPars.getShapeType()+'_cr'
+                            if subr in dfout:
+                                rm = round(rmin * 10., 2)
+                                srm = "{:<5}".format(rm).strip().rstrip('0')
+                                if srm[-1:] == '.': srm = srm[:-1]
+                                sfr = '_cr' + srm + 'A'
+                                idx0 = dfout.index('_'+inpPars.getShapeType()+'_cr')
+                                idx1 = dfout[idx0+1:].index('_')+idx0+1
+                                idx2 = dfout[idx1+1:].index('_')+idx1+1
+                                subr = dfout[idx1:idx2]
+                                subn = '_cr'+srm+'A'
+                                print(f"\n{sname}::main(): Replacing '{subr}' -> '{subn}' "
+                                      f"in the output file name ...")
+                                dfout = dfout.replace(subr, subn)
+
+                    sub   = '_'+inpPars.getShapeType()+'_'
+                    sfx  += str(sum([len(ms) for ms in mols_out]))
+                    dfout = dfout.replace(sub, sub + sfx+'_')
+                    print(f"{sname}::main(): Replacing '{sub}' -> '{sub+sfx}_' "
+                          f"in the output file name ...")
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -919,7 +996,7 @@ def main(argv):
                 elif ishape == 2:  # rod/cylinder with caps
 
                     Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                        mols_inp=mols_in, mols_out=mols_out).make(
+                        mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                              alpha=inpPars.getAlpha(),
                                                              theta=inpPars.getTheta(),
                                                              nmols=inpPars.getShapeLring(),
@@ -947,9 +1024,9 @@ def main(argv):
                 else:  # ring/stack/spiral (depending on input)
 
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(
-                                                              alpha=inpPars.getAlpha(),
-                                                              theta=inpPars.getTheta(),
+                         mols_inp=mols_in, mols_out=mols_out).makeNew(
+                                                              alpha=[inpPars.getAlpha()],
+                                                              theta=[inpPars.getTheta()],
                                                               nmols=inpPars.getShapeLring(),
                                                               frcs=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
@@ -967,12 +1044,6 @@ def main(argv):
 ###
 # AB: Shape generation bits have been moved above!
 ###
-                # cbox = gbox
-                # AB: allow for BUFF=0.0 (exactly)
-                cbox = npy.array([0.0, 0.0, 0.0])
-                if inpPars.getSolvBuff() > 0.00001:
-                    cbox = npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()])
-
                 # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
                 molsys = MolSys(sname='mols_out', stype='output',
                                 molsets=mols_out, vbox=gbox)
@@ -980,42 +1051,96 @@ def main(argv):
                 mtot = molsys.getMass()
                 isElemMass = molsys.setMassElems()
                 if not isElemMass:
-                    print(f"\n{sname}::main(): MolSys failed to reset Elem.Mass!.. "
-                          f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+                    print(f"\n{sname}::main(): MolSys failed to reset mass (a.u.) of all "
+                          f"{int(mtot)} atoms -> {molsys.getMass()} (isMassElems = {molsys.isMassElems})")
                 else:
-                    print(f"\n{sname}::main(): MolSys resetting Elem.Mass... "
-                          f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+                    print(f"\n{sname}::main(): MolSys resetting mass (a.u.) of all "
+                          f"{int(mtot)} atoms -> {molsys.getMass()} (isMassElems = {molsys.isMassElems})")
 
                 if inpPars.getFlagSmiles():
                     rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
                 else:
                     rcom, rcog = molsys.getRvecs(isupdate=True)
 
-                print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
-                print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+                print(f"\n{sname}::main(): MolSys initial Rcom = {rcom}")
+                      #f", Mass = {molsys.getMass()}")
+                print(f"{sname}::main(): MolSys initial Rcog = {rcog}")
+                      #f", Ntot = {sum([len(atms) for mols in mols_out for atms in mols])}")
 
                 # AB: center the system at the origin and apply solvation buffer
                 bmin, bmax = molsys.getDims()
-                cbox += npy.array(bmax) - npy.array(bmin)
+                bbox = npy.array(bmax) - npy.array(bmin)
+                borg = (npy.array(bmax) + npy.array(bmin))*0.5
+                rcob = Vec3(borg[0], borg[1], borg[2])
+
+                # cbox = gbox
                 # cbox = (npy.array(bmax) - npy.array(bmin)
                 #         + npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()]))
-                borg = npy.array(bmax) + npy.array(bmin)
-                rcob = Vec3(-borg[0]/2.0, -borg[1]/2.0, -borg[2]/2.0)
-                print(f"\n{sname}::main(): MolSys cbox {gbox} -> {cbox}; rcob = {rcob}")
+                cbox = bbox.copy()
+                box0 = cbox.copy()
+                # AB: allow for BUFF=0.0 (exactly)
+                sbuf = abs(inpPars.getSolvBuff())
+                if sbuf > 0.00001:
+                    cbox += npy.array([sbuf, sbuf, sbuf])
+                    #cbox += npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()])
+                    box0 = cbox.copy()
+                    if inpPars.getSolvBuff() < -TINY:
+                        # AB: set box size(s) to max (only if max differs < 1%)
+                        maxb = max(cbox)
+                        maxr = 1.01
+                        if maxb / cbox[0] < maxr:
+                            cbox[0] = maxb
+                        if maxb / cbox[1] < maxr:
+                            cbox[1] = maxb
+                        if maxb / cbox[2] < maxr:
+                            cbox[2] = maxb
+
+                hbox = cbox * 0.5
+                obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
+
+                if len(inpPars.getShapeOffset()) == 3:
+                    rvoff = inpPars.getShapeOffset()
+                    if abs(rvoff[0])+abs(rvoff[1])+abs(rvoff[2]) < TINY:
+                        shift =Vec3(-obox[0],-obox[1],-obox[2])
+                    else:
+                        shift =Vec3(rvoff[0], rvoff[1], rvoff[2])
+                    # print(f"\n{sname}::main(): MolSys will move structure "
+                    #       f"by offset {npy.array(shift)} ...")
+                          #f"by offset {shift} => rcog -> {rcog-obox} ...")
+                          #f"by offset {inpPars.getShapeOffset()}...")
+                else:
+                    shift = Vec3(0., 0., 0.)
+
+                print(f"\n{sname}::main(): MolSys rcob = {list(rcob)}\n"
+                      f"{sname}::main(): MolSys bbox = {bbox}\n"
+                      f"{sname}::main(): MolSys sbox = {box0} -> {cbox}\n"
+                      f"{sname}::main(): MolSys hbox = {hbox}\n"
+                      f"{sname}::main(): MolSys orig = {obox} + {list(shift)}")
 
                 if inpPars.getShapeOrigin() == 'cob':
-                    molsys.moveBy(rcob)
-                    print(f"\n{sname}::main(): MolSys placing bounding box at origin...")
+                    molsys.moveBy(shift-rcob)
+                    print(f"\n{sname}::main(): MolSys placing bounding box "
+                          f"at {npy.array(shift+obox)} ...")
+                    rcom +=shift-rcob
+                    rcog +=shift-rcob
                 elif inpPars.getShapeOrigin() == 'cog':
-                    molsys.moveBy(rcog*(-1.0))
-                    print(f"\n{sname}::main(): MolSys placing structure COG at origin...")
+                    molsys.moveBy(shift-rcog)
+                    print(f"\n{sname}::main(): MolSys placing structure COG "
+                          f"at {npy.array(shift+obox)} ...")
+                    rcob += shift-rcog
+                    rcom += shift-rcog
                 elif inpPars.getShapeOrigin() == 'com':
-                    molsys.moveBy(rcom*(-1.0))
-                    print(f"\n{sname}::main(): MolSys placing structure COM at origin...")
+                    molsys.moveBy(shift-rcom)
+                    print(f"\n{sname}::main(): MolSys placing structure COM "
+                          f"at {npy.array(shift+obox)} ...")
+                    rcob +=shift-rcom
+                    rcog +=shift-rcom
 
-                rcom, rcog = molsys.getRvecs()
-                print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
-                print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+                # obox = cbox * 0.5  # set to [0.,0.,0.] in non-Gromacs cases
+                rcom, rcog = molsys.getRvecs(isupdate=True)
+                print(f"\n{sname}::main(): MolSys final Rcob = {rcob+obox}")
+                print(f"{sname}::main(): MolSys final Rcom = {rcom+obox}")
+                print(f"{sname}::main(): MolSys final Rcog = {rcog+obox}\n")
                 # rcom0 = molsys.getRcom()
                 # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
 

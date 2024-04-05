@@ -134,17 +134,3 @@ if [ "$DIFF" != "" ]; then
   echo "ref/YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz_rev.gro"
   #echo
 fi
-
-./test_shape_for_config.bsh DTA.sml NC15H34 smiles ""
-
-./test_shape_for_config.bsh DTA.sml C15H34N smiles "--alignz"
-
-./test_shape_for_config.bsh SDS-DTA.sml "SDS,DTA" smiles ""
-
-./test_shape_for_config.bsh CONFIG_NC15H34_smiles_az DTA ring "-l 15"
-
-./test_shape_for_config.bsh CONFIG_NC15H34_smiles_az DTA ball "-l 15 --rev"
-
-./test_shape_for_config.bsh CONFIG_NC15H34_smiles_az DTA rod "-l 16 --fxz  --mint=0 --mext=46"
-
-./test_shape_for_config.bsh NC15H34_smiles_az.gro DTA ves "-l 16 --fxz"

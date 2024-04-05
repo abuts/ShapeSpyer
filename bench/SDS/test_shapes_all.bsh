@@ -21,8 +21,7 @@ cat <<EOF
  1. Run shape.py with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
- are correct to the best of their judgement, then run 'test_shape_for.bsh' 
- (or 'test_shape_for_config.bsh' for DL_POLY/DL_MESO CONFIG files) with the 
+ are correct to the best of their judgement, then run 'test_shape_for.bsh' with the 
  same arguments which will create a NEW TEST. - Then run it again by 
  repeating the same command, to ascertain that the test would pass next time.
 
@@ -39,7 +38,7 @@ EOF
 
 elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
 
-  rm CLI* YAML* CONFIG* *yaml *log *diff 
+  rm CLI* YAML* *yaml *log *diff 
   exit 0
 
 fi
@@ -50,14 +49,6 @@ fi
 #[[ $? -gt 0 ]] && exit 1
 
 ./test_shape_for.bsh SDS.sml ".gro" SO4C12 smiles "--alignz"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh SDS.sml C12SO4 smiles "--alignz"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh SDS.sml ".gro" SO4C12 smiles "--alignz"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -78,22 +69,6 @@ fi
 #[[ $? -gt 0 ]] && exit 1
 
 ./test_shape_for.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh SDS-single2.gro SDS ring "-l 15 --fxz"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh SDS-single2.gro SDS ball "-l 15 --fxz"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh SDS-single2.gro SDS rod "-l 15 -t 10 --fxz"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh SDS-single2.gro SDS ves "-l 15 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -312,22 +287,6 @@ if [ "$DIFF" != "" ]; then
   #echo
   #exit 1
 fi
-
-./test_shape_for_config.bsh CONFIG_SO4C12_smiles_az SDS ring "-l 15"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh "CONFIG_SO4C12_smiles_az" SDS ball "-l 16 --fxz"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh CONFIG_SO4C12_smiles_az SDS ves "-l 16 --fxz --rev"
-
-#[[ $? -gt 0 ]] && exit 1
-
-./test_shape_for_config.bsh CONFIG_SO4C12_smiles_az SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0"
-
-#[[ $? -gt 0 ]] && exit 1
 
 exit 0
 

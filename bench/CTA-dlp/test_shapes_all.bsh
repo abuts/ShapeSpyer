@@ -21,7 +21,7 @@ cat <<EOF
  1. Run shape.py with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
- are correct to the best of their judgement, then run 'test_shape_for.bsh' 
+ are correct to the best of their judgement, then run 'test_shape_for_config.bsh' 
  with the same arguments which will create a NEW TEST. - Then run it again 
  by repeating the same command, to ascertain that the test would pass next time.
 
@@ -34,29 +34,25 @@ cat <<EOF
  > test_shapes_all.bsh --clean
 
 EOF
-  exit 0
+   exit 0
 
 elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
 
-  rm CLI* YAML* *yaml *log *diff
+  rm CONFIG* CLI* YAML* *yaml *log *diff
   exit 0
 
 fi
 
-#./test_shape_for.bsh <inp_file_1> <out_ext_1> <mol_name(s)_1> <shape_1> "<shape_parameters_1>"
+./test_shape_for_config.bsh DTA.sml NC15H34 smiles ""
 
-#./test_shape_for.bsh <inp_file_2> <out_ext_2> <mol_name(s)_2> <shape_2> "<shape_parameters_2>"
+./test_shape_for_config.bsh DTA.sml C15H34N smiles "--alignz"
 
-# Add in cases where the two previous tests (with different inputs) must generate identical outputs:
-#DIFF="$(diff -q ref/YAML_<out_file_1> ref/CLI_<out_file_2>)"
-#
-#if [ "$DIFF" != "" ]; then 
-#  echo
-#  echo "TEST FAILED! - Files must not differ: "
-#  echo "ref/YAML_<out_file_1>"
-#  echo "ref/CLI_<out_file_2>"
-#  #echo
-#fi
+./test_shape_for_config.bsh SDS-DTA.sml "SDS,DTA" smiles ""
 
-exit 0
+./test_shape_for_config.bsh CONFIG_NC15H34_smiles_az DTA ring "-l 15"
 
+./test_shape_for_config.bsh CONFIG_NC15H34_smiles_az DTA ball "-l 15 --rev"
+
+./test_shape_for_config.bsh CONFIG_NC15H34_smiles_az DTA rod "-l 16 --fxz  --mint=0 --mext=46"
+
+./test_shape_for_config.bsh NC15H34_smiles_az.gro DTA ves "-l 16 --fxz"

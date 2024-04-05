@@ -1,0 +1,98 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+
+InputParser.parseCLI(): Got dir_inp = 'inp' =?= dir_out = '.'
+
+InputParser.parseCLI(): Got dir_inp = 'inp' = dir_out = '.'
+
+InputParser.parseCLI(): Verbose mode is OFF
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Input cavity radius < 0.5 nm - reset!
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
+
+shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
+
+shape.py::main(): Initial user-provided output name = None
+shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape.py::main(): User-provided output file name base 'CLI_CONFIG_SO4C12_smiles_az' (given separately)
+shape.py::main(): User-provided output file extension '.dlp' (given separately or by default)
+
+shape.py::main(): base name = 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' => 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' (fout) ...
+
+shape.py::main(): input-based output file name = 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15'
+shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
+shape.py::main(): Using Rmin = '1.1936620731892151' for internal radius (if applicable)
+shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
+shape.py::main(): Doing: input 'CONFIG_SO4C12_smiles_az' => output 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15'
+
+CONFIGFile.readInMols(): Ready for reading CONFIG file 'inp/CONFIG_SO4C12_smiles_az' ...
+CONFIGFile.readInMols(): Reading CONFIG file 'inp/CONFIG_SO4C12_smiles_az' from line # 0 (file is_open = True)...
+CONFIGFile.readInMols(): CONFIG title: 'CONFIG coords for molecule set SO4C12 from SMILES'
+
+CONFIGFile.readInMols(): File 'inp/CONFIG_SO4C12_smiles_az' successfully read: lines = 89 & natms = 42
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1 / 0)
+
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[1] = Vec3 => [ -0.06462660760000001 0.0 1.6280002257200001 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[1] = Vec3 => [ -0.06462660760000001 0.0 1.6280002257200001 ]
+
+shape.py::main(): Total number of molecules = 15
+
+shape.py::main(): Molecule distribution = [15]
+
+
+shape.py::main(): MolSys resetting Elem.Mass... 630.0 -> 3980.8199999999993 (True)
+
+shape.py::main(): MolSys Rcom = Vec3 => [ -2.570278333344749e-16 8.567594444482497e-17 0.0019091064694579496 ], Mass = 3980.8199999999993
+shape.py::main(): MolSys Rcog = Vec3 => [ -3.2566542055671256e-16 -8.881784197001253e-17 0.004515889355089057 ], Ntot = 1
+
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.8796844175640492, -2.9278906402978215, -0.13678719190705627] @ (337, 463, 9)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.9440182804759853, 2.927890640297822, 0.1441836903528885] @ (1, 169, 36)
+
+shape.py::main(): MolSys cbox [1.23644037636, 1.23678400847, 2.8405922097400005] -> [6.8237027  6.85578128 1.28097088]; rcob = Vec3 => [ -0.03216693145596805 -2.220446049250313e-16 -0.003698249222916117 ]
+
+shape.py::main(): MolSys placing structure COG at origin...
+
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.0 9.28156064818937e-17 -0.002606782885631101 ], Mass = 3980.8199999999993
+shape.py::main(): MolSys Rcog = Vec3 => [ 4.4408920985006264e-17 3.700743415417188e-17 0.0 ], Ntot = 1
+
+CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' ...
+CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' ...
+CONFIGFile.writeOutMols(): File './CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' successfully written: lines = 1265 : n_mols = 15 & n_atms = 630 / 630
+

@@ -1,0 +1,54 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  random: false
+  rev: false
+  smiles: false
+  wav: false
+input:
+  base: null
+  box: null
+  ext: null
+  file: CONFIG_SO4C12_smiles_az
+  isbase: false
+  len: 0.1
+  path: inp
+molecule:
+  fracs: []
+  mext:
+  - 5
+  mint:
+  - 41
+  molid: 1
+  molids:
+  - 1
+  names:
+  - SDS
+  npick: 1
+  resnm: SDS
+other:
+  minDist: 0.4
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 2.0
+output:
+  base: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A
+  ext: .dlp
+  file: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A
+  isbase: true
+  len: 0.1
+  path: .
+shape:
+  lring: 15
+  nstep: 0
+  origin: cog
+  radius: 0.954929658551372
+  turns: 10
+  type: rod

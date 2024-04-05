@@ -299,27 +299,39 @@ def main(argv):
     oext = ''
     print(f"{sname}::main(): Initial user-provided output name = {inpPars.getOutFile()}")
     if isinstance(inpPars.getOutFile(),str):
-        # MS: need to check name here *and* in basics/input.py - added condition for CONFIG files
-        if inpPars.getOutFile()[:6] == 'CONFIG':
-            print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
-            # MS: 'dummy' extension added here to avoid full file name construction below
-            #     but distinguishing between DL_POLY/DL_MESO based on length unit (useful for writing FIELD files?) 
-            oext = sdlp if inpPars.getOutLen()==0.1 else sdlm
-        elif len(inpPars.getOutFile()) > 4:
-            oext = inpPars.getOutFile()[-4:]
-            print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
-            if (oext not in exts):  # and inpPars.getOutFile()[:6] != 'CONFIG':
+        if len(inpPars.getOutFile()) > 4:
+            # MS: if directly calling file CONFIG or starts as such, assume it is DL_POLY or DL_MESO
+            if inpPars.getOutFile()[:6] == 'CONFIG':
+                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
+                # MS: 'dummy' extension added here to avoid full file name construction below
+                #     but distinguishing between DL_POLY/DL_MESO based on length unit 
+                oext = sdlp if inpPars.getOutLen()==0.1 else sdlm
+                inpPars.setOutBase(inpPars.getOutFile())
+            else:
+                oext = inpPars.getOutFile()[-4:]
+                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
+                inpPars.setOutBase(inpPars.getOutFile()[:-4])
+            if (oext not in exts):
                 print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
                 sys.exit(0)
-            inpPars.setOutBase(inpPars.getOutFile()[:-4])
             inpPars.setOutExt(oext)
     else:
         print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
-        fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            fout = 'CONFIG_' + str(inpPars.getOutBase())
+        else: 
+            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
         inpPars.setOutFile(fout)
 
     if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
+        # MS: first check if base name starts with 'CONFIG' - if so, assume DL_POLY or DL_MESO based on
+        #     provided length scale and set extension accordingly (but not actually used!)
         if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
+            if inpPars.getOutBase()[:6] == 'CONFIG':
+                if inpPars.getOutLen()==0.1:
+                    inpPars.setOutExt(sdlp)
+                else:
+                    inpPars.setOutExt(sdlm)
             print(f"{sname}::main(): User-provided output file name base "
                   f"'{inpPars.getOutBase()}' (given separately)")
             if isinstance(inpPars.getOutExt(),str) and len(inpPars.getOutExt()) > 0 and inpPars.getOutExt()[0] == '.':
@@ -334,10 +346,7 @@ def main(argv):
 
         if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
             print(
-                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY/DL_MESO CONFIG]\n")
-            sys.exit(3)
-        elif len(inpPars.getOutExt()) < 1 and fout[:6] != 'CONFIG':
-            print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY/DL_MESO 'CONFIG']\n")
+                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n")
             sys.exit(3)
         # else :
         #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
@@ -444,11 +453,17 @@ def main(argv):
             if sbf[-1:] == '.': sbf = sbf[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_sb' + sbf + 'A')
 
-        fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-        if len(inpPars.getOutExt()) < 1:
-            inpPars.setOutExt(fout[-4:])
-            if '.' not in inpPars.getOutExt():
-                inpPars.setOutExt('')
+        # MS: add 'CONFIG_' to beginning of output file name if for DL_POLY/DL_MESO (don't use extension in filename)
+        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            if inpPars.getOutBase()[:6] != 'CONFIG':
+                inpPars.setOutBase('CONFIG_'+str(inpPars.getOutBase()))
+            fout = str(inpPars.getOutBase())
+        else:
+            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+            if len(inpPars.getOutExt()) < 1:
+                inpPars.setOutExt(fout[-4:])
+                if '.' not in inpPars.getOutExt():
+                    inpPars.setOutExt('')
 
         print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
 
@@ -460,7 +475,10 @@ def main(argv):
         # if inpPars.getOutFile() != 'config_out.gro':
         #     print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
         # else:
-            inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
+            if inpPars.getOutExt() == sdlp or inpPars.getOutExt()==sdlm:
+                inpPars.setOutFile(inpPars.getOutBase())
+            else:
+                inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
             print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
 ### - Output file naming - DONE

@@ -1,0 +1,98 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+
+InputParser.parseCLI(): Got dir_inp = 'inp' =?= dir_out = '.'
+
+InputParser.parseCLI(): Got dir_inp = 'inp' = dir_out = '.'
+
+InputParser.parseCLI(): Verbose mode is OFF
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Input cavity radius < 0.5 nm - reset!
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
+
+shape.py::main(): Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'DTA' =?= 'DTA' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', nitems: 0 } to the output list of species
+
+shape.py::main(): Initial user-provided output name = None
+shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape.py::main(): User-provided output file name base 'CLI_CONFIG_NC15H34_smiles_az' (given separately)
+shape.py::main(): User-provided output file extension '.dlp' (given separately or by default)
+
+shape.py::main(): base name = 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15' => 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15' (fout) ...
+
+shape.py::main(): input-based output file name = 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15'
+shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
+shape.py::main(): Using Rmin = '1.1936620731892151' for internal radius (if applicable)
+shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
+shape.py::main(): Doing: input 'CONFIG_NC15H34_smiles_az' => output 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15'
+
+CONFIGFile.readInMols(): Ready for reading CONFIG file 'inp/CONFIG_NC15H34_smiles_az' ...
+CONFIGFile.readInMols(): Reading CONFIG file 'inp/CONFIG_NC15H34_smiles_az' from line # 0 (file is_open = True)...
+CONFIGFile.readInMols(): CONFIG title: 'CONFIG coords for molecule set NC15H34'
+
+CONFIGFile.readInMols(): File 'inp/CONFIG_NC15H34_smiles_az' successfully read: lines = 105 & natms = 50
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0] & (1 / 0)
+
+
+Molecule.getBoneRvecIntToExt(46 -> 0): Rvec[1] = Vec3 => [ 0.059423902490000007 -0.00020245514999999575 1.46424689116 ]
+
+Molecule.getBoneRvecIntToExt(46 -> 0): Rvec[1] = Vec3 => [ 0.059423902490000007 -0.00020245514999999575 1.46424689116 ]
+
+shape.py::main(): Total number of molecules = 15
+
+shape.py::main(): Molecule distribution = [15]
+
+
+shape.py::main(): MolSys resetting Elem.Mass... 750.0 -> 3426.5579999999995 (True)
+
+shape.py::main(): MolSys Rcom = Vec3 => [ -2.32247014073981e-16 -1.078289708200626e-16 -0.025891307873171697 ], Mass = 3426.5579999999995
+shape.py::main(): MolSys Rcog = Vec3 => [ -1.7763568394002506e-16 1.1102230246251565e-16 -0.026051909093812473 ], Ntot = 1
+
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.7752907609789665, -2.8028121079483856, -0.18879997638906917] @ (410, 557, 3)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.818224614353304, 2.812163010881214, 0.15665475529652484] @ (10, 210, 14)
+
+shape.py::main(): MolSys cbox [1.35308845899, 1.37293754307, 2.7188072035400004] -> [6.59351538 6.61497512 1.34545473]; rcob = Vec3 => [ -0.021466926687168764 -0.004675451466414238 0.016072610546272167 ]
+
+shape.py::main(): MolSys placing structure COG at origin...
+
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.0 -1.161235070369905e-16 0.00016060122064077666 ], Mass = 3426.5579999999995
+shape.py::main(): MolSys Rcog = Vec3 => [ -8.881784197001253e-17 -7.401486830834377e-18 1.387778780781446e-18 ], Ntot = 1
+
+CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15' ...
+CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15' ...
+CONFIGFile.writeOutMols(): File './CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15' successfully written: lines = 1505 : n_mols = 15 & n_atms = 750 / 750
+

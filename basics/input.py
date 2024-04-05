@@ -744,8 +744,8 @@ class InputParser:
                     self.setInpFile(arg.rstrip())
                 elif opt in ("-o", "--out"):
                     fout = arg.rstrip()
-                    if fout == 'CONFIG':
-                        # MS: user provided standard name for DL_POLY/DL_MESO output (on its own): use as full file name
+                    if fout[:6] == 'CONFIG':
+                        # MS: user provided standard name for DL_POLY/DL_MESO output (on its own or at start): use as full file name
                         self.setOutFile(fout)
                         self.setOutIsBase(False)
                     elif len(fout) > 4 and fout[-4:] in self._oexts:
@@ -1003,8 +1003,8 @@ class InputParser:
 
             if args.out :
                 fout = args.out.rstrip()
-                if fout == 'CONFIG':
-                    # MS: user provided CONFIG as full file name for DL_POLY/DL_MESO
+                if fout[:6] == 'CONFIG':
+                    # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
                     self.setOutFile(fout)
                     self.setOutIsBase(False)
                 elif len(fout) > 4 and fout[-4:] in self._oexts:
@@ -1165,7 +1165,7 @@ class InputParser:
                 print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
                       f"- FULL STOP!!!\n")
                 sys.exit(1)
-        elif self.getOutFile()=='CONFIG':
+        elif self.getOutFile()[:6]=='CONFIG':
             # MS: no need to do anything to setOutBase or setOutExt for CONFIG files,
             #     but need to make sure nothing is actually done and no error is thrown!
             pass

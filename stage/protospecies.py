@@ -743,10 +743,10 @@ class Molecule(AtomSet):
         prevElem = ''
         for iatm, gatomName in enumerate(atomNames):
             atomName = re.sub(r'[0-9]', '', gatomName)
-            atomNums = re.sub('\D', '', gatomName)
+            atomNums = re.sub(r'\D', '', gatomName)
             aprvNums = ''
             if iatm > 0:
-                aprvNums = re.sub('\D', '', atomNames[iatm - 1])
+                aprvNums = re.sub(r'\D', '', atomNames[iatm - 1])
             if atomNums == '':
                 atomNums = 0
                 aprvNums = -1
@@ -916,8 +916,8 @@ class Molecule(AtomSet):
 
         for idx, gname in enumerate(molAtoms):
             atom = re.sub(r'[0-9]', '', gname)
-            digit = re.sub('\D', '', gname)
-            prevDigit = re.sub('\D', '', molAtoms[idx-1])
+            digit = re.sub(r'\D', '', gname)
+            prevDigit = re.sub(r'\D', '', molAtoms[idx-1])
             if digit == '':
                 digit = 0
                 prevDigit = 100
@@ -1677,7 +1677,7 @@ class Molecule(AtomSet):
             atype = atom['element']
             aname = atom['name']
             if atomStyle == 2:
-                aname = re.match("([A-Z]+)\d", aname).group()
+                aname = re.match("([A-Z]+)"+r"\d", aname).group()
 
             mbonds  = 1
             angMean = 0.0  # 109.5  # default (tetrahedral geometry)
@@ -1699,7 +1699,7 @@ class Molecule(AtomSet):
                 bchar1 = Chemistry.brank2char[brank1][-1]
                 aname1 = molAtoms[ia1]['name']
                 if atomStyle == 2:
-                    aname1 = re.match("([A-Z]+)\d", aname1).group()
+                    aname1 = re.match("([A-Z]+)"+r"\d", aname1).group()
                 if ia > ia1:
                     molBonds[ibond1]['view'] = aname1 + bchar1 + aname
                 else:
@@ -1717,7 +1717,7 @@ class Molecule(AtomSet):
                     bchar2 = Chemistry.brank2char[brank2][-1]
                     aname2 = molAtoms[ia2]['name']
                     if atomStyle == 2:
-                        aname2 = re.match("([A-Z]+)\d", aname2).group()
+                        aname2 = re.match("([A-Z]+)"+r"\d", aname2).group()
                     if isLast:
                         molBonds[ibond2]['view'] = aname + bchar2 + aname2
 
@@ -1905,7 +1905,7 @@ class Molecule(AtomSet):
 
             with open(yamlName, 'w') as yamlFile:
                 #topol = [ dict(atom=atop['name'], props=atop) for atop in self.topology ]
-                topol = [ dict(atom=re.match("([A-Z]+)\d",atop['name']).group(),
+                topol = [ dict(atom=re.match("([A-Z]+)"+r"\d",atop['name']).group(),
                                props=atop) for atop in self.topology ]
                 yaml_topol = yaml.dump(topol) #, yamlFile) #, default_flow_style=False)
                 yaml_bonds = yaml.dump(self.topBonds) #, yamlFile) #, default_flow_style=False)

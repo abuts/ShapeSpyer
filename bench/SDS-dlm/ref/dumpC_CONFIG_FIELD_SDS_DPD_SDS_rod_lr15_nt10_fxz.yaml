@@ -1,0 +1,52 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+flags:
+  alignz: false
+  fxz: true
+  inpbox: false
+  pin: false
+  random: false
+  rev: false
+  smiles: false
+  wav: false
+input:
+  base: null
+  box: null
+  ext: null
+  file: FIELD_SDS_DPD
+  isbase: false
+  len: 0.564622
+  path: inp
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
+  names:
+  - SDS
+  npick: 1
+  resnm: SDS
+other:
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz
+  ext: .dlm
+  file: CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz
+  isbase: true
+  len: 0.564622
+  path: .
+shape:
+  lring: 15
+  nstep: 0
+  origin: cog
+  radius: 1.1936620731892151
+  turns: 10
+  type: rod

@@ -39,9 +39,9 @@ shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape.py::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'
 shape.py::main(): User-provided output file name base 'CLI_SDS' (given separately)
-shape.py::main(): User-provided output file extension '.dlp' (given separately or by default)
+shape.py::main(): User-provided output file extension '.dlp' (given separately: will append 'CONFIG_' to beginning of file name)
 
 shape.py::main(): base name = 'CONFIG_CLI_SDS_SO4C12_smiles_az' => 'CONFIG_CLI_SDS_SO4C12_smiles_az' (fout) ...
 
@@ -246,7 +246,7 @@ Smiles.getTopology(): Partial topology for SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC'
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(16, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('S', 1), ('O', 4), ('C', 12)], 17 in total
+with counts = [('O', 4), ('S', 1), ('C', 12)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -696,5 +696,6 @@ shape.py::main(): MolSys Rcog = Vec3 => [ 4.295505750037808e-18 0.0 6.1062266354
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_SDS_SO4C12_smiles_az' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_SDS_SO4C12_smiles_az' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('SDS') into CONFIG file './CONFIG_CLI_SDS_SO4C12_smiles_az' ...
 CONFIGFile.writeOutMols(): File './CONFIG_CLI_SDS_SO4C12_smiles_az' successfully written: lines = 89 : n_mols = 1 & n_atms = 42 / 42
 

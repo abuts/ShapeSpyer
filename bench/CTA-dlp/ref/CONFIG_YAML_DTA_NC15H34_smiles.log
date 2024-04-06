@@ -229,7 +229,7 @@ Smiles.getTopology(): Partial topology for SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' =
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(14, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('N', 1), ('C', 15)], 16 in total
+with counts = [('C', 15), ('N', 1)], 16 in total
 and H-atoms = [(0, 1), (2, 11), (3, 4)], 34 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 50 ...
@@ -738,5 +738,6 @@ shape.py::main(): MolSys Rcog = Vec3 => [ -3.9968028886505634e-17 1.942890293094
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_DTA_NC15H34_smiles' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_DTA_NC15H34_smiles' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('DTA') into CONFIG file './CONFIG_YAML_DTA_NC15H34_smiles' ...
 CONFIGFile.writeOutMols(): File './CONFIG_YAML_DTA_NC15H34_smiles' successfully written: lines = 105 : n_mols = 1 & n_atms = 50 / 50
 

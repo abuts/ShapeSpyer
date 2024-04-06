@@ -78,6 +78,9 @@ class FIELDFile(ioFile):
 
 
     def readInMols(self, lenscale, rems=[], mols=[], box=[], resnames=()):
+        # note lenscale is scaling factor to convert distances to nm 
+        # (set to 0.1 by default for DL_POLY to convert from angstroms,
+        # can be any value set by user for DL_MESO to use its arbitrary length units)
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading FIELD file '{self._fname}' ...")
@@ -129,11 +132,33 @@ class FIELDFile(ioFile):
             print(f"\n{self.__class__.__name__}.readInMols(): Cannot find molecule definitions in '{self._fname}' - searching through single particle species")
 
 
+        # currently only reading FIELD files for DL_MESO: will quit with a message
+        # if thought to be formatted for DL_POLY - may come back at a later date
+        # to enable these files to be used together with CONFIG files
+            
         if dlmeso:
             print(f"{self.__class__.__name__}.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied")
         else:
             print(f"{self.__class__.__name__}.readInMols(): FIELD file formatted for DL_POLY, would need CONFIG file for molecular coordinates - FULL STOP!!!")
             sys.exit(1)
+
+        # first find particle/bead definitions to identify available
+        # species and get hold of masses and charges for assignment in molecules
+        
+        species = []
+        speciesnames = []
+        for i in range(len(content)):
+            words = content[i].replace(',',' ').replace('\t',' ').lower().split()
+            if len(words)>0:
+                if words[0].startswith('species'):
+                    numspe = int(words[1])
+                    for j in range(numspe):
+                        words = content [i+j+1].replace(',',' ').replace('\t',' ').split()
+                        aname = words[0][0:8].rstrip()
+                        mass = float(words[1]) if len(words)>1 else 0.0
+                        charge = float(words[2]) if len(words)>2 else 0.0
+                        species.append([aname, mass, charge])
+                        speciesnames.append(aname)
 
         # look for molecule definitions and then try and find required
         # molecules based on user inputs
@@ -152,67 +177,89 @@ class FIELDFile(ioFile):
                     startmol = i+1
                     break
         
+        xbox = ybox = zbox = 0.0
         line = startmol
         for j in range(moldef):
-            resnm = content[line][0:8]
+            resnm = content[line].rstrip()
             is_molin = resnm in resnames or resname == 'ALL'
             if is_molin:
+                print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
+                        f"- {len(mols)}, mspec = {mspec}")
                 mspec += 1
                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
                 mols[mspec-1].addItem(Molecule(1, resnm, 'input'))
             line += 1
-            while True:
+            while line<len(content):
                 words = content[line].replace(',',' ').replace('\t',' ').split()
-                if words[0].lower().startswith('nummol'):
-                    molpop = int(words[1]) # number of molecules of given type in FIELD file (ignoring for now)
-                    line += 1
-                elif words[0].lower().startswith('bead'):
+                if words[0].lower().startswith('bead'):
                     numbead = int(words[1])
-                    line += 1
+                    # find centre-of-mass for molecule (to subtract from positions of particles on assignment)
                     x0 = y0 = z0 = 0.0
                     for k in range(numbead):
-                        words = content[line+k].replace(',',' ').replace('\t',' ').split()
+                        words = content[line+k+1].replace(',',' ').replace('\t',' ').split()
                         x0 += float(words[1])*lenscale if len(words)>1 else 0.0
                         y0 += float(words[2])*lenscale if len(words)>2 else 0.0
                         z0 += float(words[3])*lenscale if len(words)>3 else 0.0
+                    x0 = x0 / float(numbead)
+                    y0 = y0 / float(numbead)
+                    z0 = z0 / float(numbead)
+                    # read in names and positions for all particles in molecule
                     for k in range(numbead):
-                        words = content[line+k].replace(',',' ').replace('\t',' ').split()
-                        aname = words[0][0:8]
+                        words = content[line+k+1].replace(',',' ').replace('\t',' ').split()
+                        aname = words[0][0:8].rstrip()
                         x = float(words[1])*lenscale if len(words)>1 else 0.0
                         y = float(words[2])*lenscale if len(words)>2 else 0.0
                         z = float(words[3])*lenscale if len(words)>3 else 0.0
                         if is_molin:
-                            mols[mspec-1].items[0].addItem(Atom(aname, resnm, aindx=k+1, arvec=[x-x0, y-y0, z-z0]))
+                            # check particle name corresponds with available species
+                            # and find mass and charge for particle (to assign with position)
+                            if aname not in speciesnames:
+                                print(f"\n{self.__class__.__name__}.readInMols(): Read-in molecule {resnm}, "
+                                    f"unknown particle type '{aname}' found - FULL STOP!!!")
+                                sys.exit(2)
+                            else:
+                                ind = speciesnames.index(aname)
+                                mass = species[ind][1]
+                                charge = species[ind][2]
+                            mols[mspec-1].items[0].addItem(Atom(aname, resnm, amass=mass, achrg=charge, aindx=k+1, arvec=[x-x0, y-y0, z-z0]))
+                            print(f"{self.__class__.__name__}.readInMols(): "
+                                f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}")
+                            # find maximum extent of particle positions to determine box size
+                            xbox = max(xbox, abs(x-x0))
+                            ybox = max(ybox, abs(y-y0))
+                            zbox = max(zbox, abs(z-z0))
+                    # skip ahead by number of particles in molecule to continue
                     line += numbead
+                    # report finding molecule type if it has been read in
                     if is_molin:
                         print(f"{self.__class__.__name__}.readInMols(): Molecule type '{resnm}' "
                                       f"with {numbead} particle(s) found ... ")
 
-                elif words[0].lower().startswith('finish'):
-                    line +=1
+                line += 1
+                # all molecule definitions should finish with 'finish': if found, go to next molecule
+                if words[0].lower().startswith('finish'):
                     break
 
         # if need all possible molecule types or not yet found all required types,
-        # have a look through particle species as one-particle molecules 
+        # have a look through particle species to use as one-particle molecules
                 
         if resname == 'ALL' or mspec<mres:
-            for i in range(len(content)):
-                words = content[i].replace(',',' ').replace('\t',' ').lower().split()
-                if len(words)>0:
-                    if words[0].startswith('species'):
-                        numspe = int(words[1])
-                        for j in range(numspe):
-                            words = content [i+j+1].replace(',',' ').replace('\t',' ').split()
-                            aname = words[0][0:8]
-                            is_molin = aname in resnames or resname == 'ALL'
-                            if is_molin:
-                                mspec += 1
-                                mols.append(MolSet(mspec, 0, sname=aname, stype='input'))
-                                mols[mspec-1].addItem(Molecule(1, aname, 'input'))
-                                mols[mspec-1].items[0].addItem(Atom(aname, aname, aindx=1, arvec=[0.0, 0.0, 0.0]))
-                                print(f"{self.__class__.__name__}.readInMols(): Molecule type '{aname}' "
+            for i in range(len(species)):
+                aname = species[i][0]
+                is_molin = aname in resnames or resname == 'ALL'
+                if is_molin:
+                    print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
+                            f"- {len(mols)}, mspec = {mspec}")
+                    mspec += 1
+                    mols.append(MolSet(mspec, 0, sname=aname, stype='input'))
+                    mols[mspec-1].addItem(Molecule(1, aname, 'input'))
+                    # assign species name as molecule name, mass, charge, single index and zero vector
+                    # (since zero vectors, no need to update extents for box size!)
+                    mols[mspec-1].items[0].addItem(Atom(aname, aname, amass=species[i][1], achrg=species[i][2], aindx=1, arvec=[0.0, 0.0, 0.0]))
+                    print(f"{self.__class__.__name__}.readInMols(): "
+                            f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}")
+                    print(f"{self.__class__.__name__}.readInMols(): Molecule type '{aname}' "
                                       f"with 1 particle found ... ")
-                        break
 
         # check number of molecule types read in matches those required
 
@@ -221,6 +268,12 @@ class FIELDFile(ioFile):
                 print(f"\n{self.__class__.__name__}.readInMols(): Oops! Could not find all '{mres}' "
                       f"molecule types in FIELD file - FULL STOP!!!")
                 sys.exit(4)
+
+        # put in largest available box size for molecules
+                
+        box.append(2.0*xbox)
+        box.append(2.0*ybox)
+        box.append(2.0*zbox)
 
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "

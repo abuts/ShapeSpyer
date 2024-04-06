@@ -233,7 +233,7 @@ Smiles.getTopology(): Partial topology for SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O-]' =
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': -1.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('S', 1), ('C', 12), ('O', 4)], 17 in total
+with counts = [('C', 12), ('O', 4), ('S', 1)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -678,5 +678,6 @@ shape.py::main(): MolSys Rcog = Vec3 => [ 1.4869058365515489e-18 0.0 5.286776307
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_SDS_C12SO4_smiles_az' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_SDS_C12SO4_smiles_az' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('SDS') into CONFIG file './CONFIG_YAML_SDS_C12SO4_smiles_az' ...
 CONFIGFile.writeOutMols(): File './CONFIG_YAML_SDS_C12SO4_smiles_az' successfully written: lines = 89 : n_mols = 1 & n_atms = 42 / 42
 

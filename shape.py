@@ -200,7 +200,7 @@ def main(argv):
         print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
     if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
         if iext[1] == '.':
-            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY/DL_MESO CONFIG]\n")
+            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG/FIELD]\n")
         else:
             print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
         sys.exit(2)
@@ -316,10 +316,11 @@ def main(argv):
                 sys.exit(0)
             inpPars.setOutExt(oext)
     else:
-        print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
         if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            print(f"{sname}::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'")
             fout = 'CONFIG_' + str(inpPars.getOutBase())
         else: 
+            print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
             fout = str(inpPars.getOutBase() + inpPars.getOutExt())
         inpPars.setOutFile(fout)
 
@@ -328,8 +329,12 @@ def main(argv):
             print(f"{sname}::main(): User-provided output file name base "
                   f"'{inpPars.getOutBase()}' (given separately)")
             if isinstance(inpPars.getOutExt(),str) and len(inpPars.getOutExt()) > 0 and inpPars.getOutExt()[0] == '.':
-                print(f"{sname}::main(): User-provided output file extension "
-                      f"'{inpPars.getOutExt()}' (given separately or by default)")
+                if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+                    print(f"{sname}::main(): User-provided output file extension "
+                          f"'{inpPars.getOutExt()}' (given separately: will append 'CONFIG_' to beginning of file name)")
+                else: 
+                    print(f"{sname}::main(): User-provided output file extension "
+                          f"'{inpPars.getOutExt()}' (given separately or by default)")
             else:
                 print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
                 sys.exit(0)
@@ -693,7 +698,7 @@ def main(argv):
                           ", N_mols = " + str([len(molset) for molset in mols_in]) +
                           ", N_atms = " + str([len(molset[0]) for molset in mols_in]) +
                           ", M_atms = " + str(sum(len(mols) for molset in mols_in for mols in molset)) + "\n")
-
+                
 ##### - Figuring out bonding connections within molecule(s) - experimental!
                 # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - START ***")
                 #
@@ -740,12 +745,16 @@ def main(argv):
                             inpPars.setMolMext(mbeg)
                         else:
                             mbeg = inpPars.getMolMext()[m]
+                        # MS: if using full atom model of known molecules, can immediately identify last
+                        #     'heavy' atom in (back)-bone - otherwise (especially for CG representations)
+                        #     need to scan through particles (backwards) to find last one with a 'heavy' atom
                         if isreset_mint:
-                            if mols_in[m][0].name == 'SDS':
-                                mend = 38  # terminal C(H3) on SDS
-                            elif mols_in[m][0].name == 'CTA':
+                            mlen = len(mols_in[m][0])
+                            if mols_in[m][0].name == 'SDS' and mlen == 42:
+                                mend = 38 # terminal C(H3) on SDS
+                            elif mols_in[m][0].name == 'CTA' and mlen == 44:
                                 mend = 40  # terminal C(H3) on C(10)TAB
-                            elif mols_in[m][0].name == 'DTA':
+                            elif mols_in[m][0].name == 'DTA' and mlen == 50:
                                 mend = 46  # terminal C(H3) on C(12)TAB=DTAB
                             elif mols_in[m][0].name in inpPars.getMolNames():
                                 for ia in range(mols_in[m][0].nitems):

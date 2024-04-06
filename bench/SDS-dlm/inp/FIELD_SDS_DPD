@@ -1,0 +1,53 @@
+Alkyl sulphate simulation (SDS)
+
+SPECIES 5
+H2O      1.0  0.0 22200 0
+CH2CH2   1.0  0.0     0 0
+CH3      1.0  0.0     0 0
+SO3OCH2  1.0 -1.0     0 0
+NA       1.0  1.0   360 0
+
+INTERACTIONS 15
+H2O      H2O      dpd  25.0 1.0 4.5
+H2O      CH2CH2   dpd  45.0 1.037 4.5
+H2O      CH3      dpd  45.0 0.9775 4.5
+H2O      SO3OCH2  dpd  17.9 1.117 4.5
+H2O      NA       dpd  25.0 1.0 4.5
+CH2CH2   CH2CH2   dpd  22.0 1.074 4.5
+CH2CH2   CH3      dpd  23.0 1.0145 4.5
+CH2CH2   SO3OCH2  dpd  28.5 1.154 4.5
+CH2CH2   NA       dpd  45.0 1.037 4.5
+CH3      CH3      dpd  24.0 0.955 4.5
+CH3      SO3OCH2  dpd  28.5 1.0945 4.5
+CH3      NA       dpd  45.0 0.9775 4.5
+SO3OCH2  SO3OCH2  dpd  13.3 1.234 4.5
+SO3OCH2  NA       dpd  17.9 1.117 4.5
+NA       NA       dpd  25.0 1.0 4.5
+
+MOLECULES 1
+SDS     
+nummols 360
+beads 7
+SO3OCH2  -0.047182 0.0  1.420922
+CH2CH2    0.025060 0.0  0.948905
+CH2CH2    0.016518 0.0  0.280932
+CH2CH2    0.007975 0.0 -0.164384
+CH2CH2   -0.000568 0.0 -0.609691
+CH2CH2   -0.013388 0.0 -1.277672
+CH3       0.063203 0.0 -1.390511 
+bonds 6
+harm  1 2 150.0 0.59
+harm  2 3 150.0 0.39
+harm  3 4 150.0 0.39
+harm  4 5 150.0 0.39
+harm  5 6 150.0 0.39
+harm  6 7 150.0 0.39
+angles 5
+harm  1 2 3 5.0 180.0
+harm  2 3 4 5.0 180.0
+harm  3 4 5 5.0 180.0
+harm  4 5 6 5.0 180.0
+harm  5 6 7 5.0 180.0
+finish
+
+close

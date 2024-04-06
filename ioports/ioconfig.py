@@ -67,6 +67,9 @@ class CONFIGFile(ioFile):
 
 
     def readInMols(self, lenscale, rems=[], mols=[], box=[], mol_name=()):
+        # note lenscale is scaling factor to convert distances to nm 
+        # (set to 0.1 by default for DL_POLY to convert from angstroms,
+        # can be any value set by user for DL_MESO to use its arbitrary length units)
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading CONFIG file '{self._fname}' ...")
@@ -141,6 +144,8 @@ class CONFIGFile(ioFile):
         # box size if needed and check number of available atoms 
         # (against value read in header)
 
+        print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
+             f"- {len(mols)}, mspec = 0, nmols = 0")
         mols.append(MolSet(1, 0, sname=mol_name[0], stype='input'))
         mols[0].addItem(Molecule(1, mol_name[0], 'input'))
 
@@ -166,6 +171,8 @@ class CONFIGFile(ioFile):
             min_z = min(min_z, float(words[2])*lenscale)
             max_z = max(max_z, float(words[2])*lenscale) 
             mols[0].items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
+            print(f"{self.__class__.__name__}.readInMols(): "
+                              f"{mols[0].items[0].items[len(mols[0].items[0].items)-1]}")
             matms +=1
             # skip past velocities and forces if supplied in CONFIG file
             if levcfg>0:
@@ -179,6 +186,9 @@ class CONFIGFile(ioFile):
                     break
                 self._lnum +=1
 
+        print(f"{self.__class__.__name__}.readInMols(): In total 1 '{mol_name[0]}' "
+                f"of {matms} atom(s) found ... ")
+        
         # check number of atoms/particles read in against value obtained in header
         
         if matms != natms:
@@ -193,8 +203,10 @@ class CONFIGFile(ioFile):
             box.append(2.0*max(max_z, abs(min_z)))
             
         # error checking and message if completed successfully
-            
-        if ierr == 0:
+
+        if ierr == 0:            
+            print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = 1, "
+                      f"Matms = {str(matms)}, MolNames = {mol_name[0]}")            
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
 
@@ -244,10 +256,21 @@ class CONFIGFile(ioFile):
         # loop through molecule types to add to file
         
         is_fin = False
+        resid = 0
         for m in range(imols):
             #matms = len(mols[m][0])  # mnatm[m] - number of atoms per molecule of type m
             nmols = len(mols[m])     # int(len(atms[m]) / matms) - number of molecules of type / in set m
             for k in range(nmols):
+                resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
+                resid += 1
+                if resid == 1:
+                    print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule {resid} ('{resnm}') "
+                          f"into CONFIG file '{self._fname}' ...")
+                elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
+                    (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
+                    print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule {resid} ('{resnm}') "
+                          f"to file '" + self._fname + "' ...")
+
                 matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
                 for i in range(matms):
                     nlines += 2

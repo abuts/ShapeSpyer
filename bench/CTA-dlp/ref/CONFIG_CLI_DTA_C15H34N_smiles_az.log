@@ -39,9 +39,9 @@ shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape.py::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'
 shape.py::main(): User-provided output file name base 'CLI_DTA' (given separately)
-shape.py::main(): User-provided output file extension '.dlp' (given separately or by default)
+shape.py::main(): User-provided output file extension '.dlp' (given separately: will append 'CONFIG_' to beginning of file name)
 
 shape.py::main(): base name = 'CONFIG_CLI_DTA_C15H34N_smiles_az' => 'CONFIG_CLI_DTA_C15H34N_smiles_az' (fout) ...
 
@@ -734,5 +734,6 @@ shape.py::main(): MolSys Rcog = Vec3 => [ 4.3021142204224816e-18 -1.026956297778
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_DTA_C15H34N_smiles_az' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_DTA_C15H34N_smiles_az' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('DTA') into CONFIG file './CONFIG_CLI_DTA_C15H34N_smiles_az' ...
 CONFIGFile.writeOutMols(): File './CONFIG_CLI_DTA_C15H34N_smiles_az' successfully written: lines = 105 : n_mols = 1 & n_atms = 50 / 50
 

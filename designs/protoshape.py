@@ -43,6 +43,123 @@ from basics.globals import TINY, Pi, TwoPi, InvM1
 from basics.functions import vec_align_matrix, get_mins, get_maxs
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule, MoleculeSet
+#from ioports.iopdb import *
+
+class Bilayer (object):
+
+    """
+    Class **Bilayer(object)** - generates a set of molecules arranged in a 'bilayer' configuration.
+
+    Parameters
+    ----------
+    nside : int
+        Number of molecules on each side of the bilayer
+    mols_inp : MoleculeSet
+        A minimal set of *distinct* molecular species (input)
+    mols_out : list
+        The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
+
+    """
+
+    def __init__(self, nside: int = 0, #Vec3 = None,
+                 mols_inp: [] = None, mols_out: [] = None):
+        self.nside = nside
+        self.mols_inp = mols_inp
+        self.mols_out = mols_out
+
+    def __del__(self):
+        if self.mols_inp is not None: del self.mols_inp
+        if self.mols_out is not None: del self.mols_out
+
+    def make(self, nside: int = 0, mols_inp: [] = None, mols_out: [] = None):
+        """
+        Takes a minimal set of distinct molecules as input and populates a Bilayer object (``self``)
+        with molecules placed accordingly.
+
+        :param nside: as above
+        :param mols_inp: as above
+        :param mols_out: as above
+        :return: None (``mols_out = self.mols_out``)
+        """
+        # use internal references to molecule sets
+
+        if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
+        if isinstance(self.mols_out, list): mols_out = self.mols_out
+        if isinstance(self.nside, int): nside = self.nside
+
+        # create upper monolayer from single molecule input
+        # MS: converting all distances from angstroems to nm
+        self.create_monolayer(nside, mols_inp, mols_out, 1.000)
+
+        # VL: rotate initial molecule
+        # VL: populate the input for the lower monolayer by rotating the 
+        # VL: initial input around the x axis
+        mols_inp_rotated = mols_inp
+        for i in range (len(mols_inp_rotated[0][0])):
+            vec0 = mols_inp_rotated[0][0].items[i].rvec
+            rotation_matrix = array([[1, 0, 0],
+                               [0, -1, 0],
+                               [0, 0, -1]])
+            vec2 = dot(vec0, rotation_matrix)
+
+            # shift 5 Angstrom along x and y to avoid clashes
+            vec_shift_xy = [0.5000, 0.5000, 0]
+            vec3 = Vec3.__add__(vec2, vec_shift_xy)
+            vec3 = list(vec3)
+
+            # VL: shift -15 Angstrom along z to get the two monolayers
+            # VL: closer to each other
+            vec_shift_z = [0, 0, -1.5000]
+            vec4 = Vec3.__add__(vec3, vec_shift_z)
+
+            # assign the new values to the new input
+            mols_inp_rotated[0][0].items[i].rvec = vec4
+
+        # create lower monolayer
+        self.create_monolayer(nside, mols_inp_rotated, mols_out, 1.0000)
+
+    # end of make()
+
+    def create_monolayer(self, nside, mols_inp, mols_out, d = 1.0000):
+
+        mmols = len(mols_inp)
+        natms = 0
+        for m in range(mmols):
+               for n in mols_inp[m]:
+                   matms = len(n.items)
+
+        for k in range(nside): # iterate over molecules on each side of the monolayer
+            mlast = len(mols_out[m].items)
+            mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
+
+            for i in range(matms):
+                vec0 = mols_inp[m][0].items[i].rvec
+                # replicate over x 
+                vec1 = Vec3([(k+1)*d, 0, 0])
+                v0 = Vec3(vec0)
+                vec2 = Vec3.__add__(v0, vec1)
+                mols_out[m].items[mlast].addItem(
+                    Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
+                         aindx=natms, arvec=[vec2[0][0], vec2[0][1], vec2[0][2]]))
+                natms += 1
+
+            for k1 in range (nside-1): # expand along y
+                    mlast = len(mols_out[m].items)
+                    mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
+                    for i in range(matms):
+                        vec0 = mols_inp[m][0].items[i].rvec
+                        # replicate all the molecules in x over y  
+                        vec1 = Vec3([(k+1)*d, (k1+1)*d, 0])
+                        v0 = Vec3(vec0)
+                        vec2 = Vec3.__add__(v0, vec1)
+                        mols_out[m].items[mlast].addItem(
+                             Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
+                                 aindx=natms, arvec=[vec2[0][0], vec2[0][1], vec2[0][2]]))
+                    natms += 1
+    # end of create_monolayer
+
+# end of class Bilayer
+
 
 class Ring(object):
     """

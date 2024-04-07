@@ -260,6 +260,7 @@ if [[ "${NEWTEST1}" == "TRUE" ]] && [[ "${NEWTEST2}" == "TRUE" ]]; then
 
   mv -v *C*${BNAME}_${SUFFIX}.* ./${REFDIR}/
   mv -v *Y*${BNAME}_${SUFFIX}.* ./${REFDIR}/
+  rm -v *yaml *diff
 
   exit 0
 fi

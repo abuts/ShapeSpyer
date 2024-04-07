@@ -60,12 +60,12 @@ from basics.input import *
 from basics.globals import *
 
 from ioports.ioxyz import *
-from ioports import iogro, ioconfig, iofield
+from ioports import iogro, iopdb, ioconfig, iofield
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protospecies import MoleculeSet as MolSet
 from stage.protospecies import MolecularSystem as MolSys
-from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
+from designs.protoshape import Ring, Ball, Rod, Lattice, Bilayer  #, Vesicle, Lattice
 from designs.smiles import smlFile, Smiles
 
 
@@ -106,10 +106,10 @@ def main(argv):
     sgro = '.gro'
     ssml = '.sml'
 
-    exts = [sgro, sxyz, ssml, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
 
     # AB: default surface XYZ file
     fwav = 'config_wav.xyz'
@@ -174,6 +174,8 @@ def main(argv):
     if inpPars.getShapeType() == 'lat3': ishape = 7
     if inpPars.getShapeType() == 'waves': ishape = -2
     if inpPars.getShapeType() == 'smiles': ishape = -1
+    if inpPars.getShapeType() == 'bilayer': ishape = 8
+
     if abs(ishape) > 5 or ishape in {4, -1}:
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
@@ -386,7 +388,9 @@ def main(argv):
         if ishape in {-1, -2}:
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
-        elif abs(ishape) > 5:
+        elif ishape == 8:
+            inpPars.setOutBase(inpPars.getOutBase()+ '_ns' + str(inpPars.getNside()))
+        elif abs(ishape) > 5: # and (ishape != 8):
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         else:
             inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
@@ -476,7 +480,9 @@ def main(argv):
                 inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
             print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
-### - Output file naming - DONE
+    #oext = inpPars.getOutExt()
+
+    ### - Output file naming - DONE
 
     rmin = inpPars.getShapeRadius()  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
@@ -636,7 +642,7 @@ def main(argv):
             elif inpPars.getInpFile()[:6] == 'CONFIG' or inpPars.getInpFile()[-4:] == sdlp or inpPars.getInpFile()[-4:] == sdlm:
                 #MS: currently assumes entire CONFIG file contains a single template molecule
                 #MS: molecule name either taken from user input (if provided) or given default name
-                #TODO: REFACTOR to read in FIELD file to separate out and name individual molecules
+                #TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
                 fconf = ioconfig.CONFIGFile(dfinp)
                 mol_name = tuple(inpPars.getMolNames()) if len(inpPars.getMolNames())>0 else ('MOLECULE')
@@ -649,7 +655,7 @@ def main(argv):
             elif inpPars.getInpFile()[:5] == 'FIELD':
                 #MS: reads DL_MESO FIELD file to find template molecule
                 #MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
-                #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file
+                #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
 
                 ffld = iofield.FIELDFile(dfinp)
 
@@ -658,13 +664,34 @@ def main(argv):
                 lenscale = inpPars.getInpLen()
                 ffld.readInMols(lenscale, rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()))
 
-            # elif finp[-4:]==spdb :
+            elif inpPars.getInpFile()[-4:]==spdb :
 
-            # read_mol_pdb(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
+                fpdb = iopdb.pdbFile(dfinp)
+                
+                # MS: rescale positions and box size from angstroems to nm
+                #     (removes restriction to only use PDB files for bilayers)
+                
+                lenscale = inpPars.getInpLen() # should be 0.1 nm = 1 angstroem when using defaults
+                fpdb.readInMols(lenscale, rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
-            # elif finp[:6]=='CONFIG' :
-
-            # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
+                #if ishape != 8:  # AB: any better solution?
+                #    DMIN *= 10.0
+                #    rmin *= 10.0
+                
+                #     for mols in mols_in:
+                #         for mol in mols:
+                #             for atm in mol.items:
+                #                 atm.setRvec(atm.getRvec()*0.1)
+                #     if isinstance(gbox, list) and len(gbox) > 2:
+                #         gbox[0] *= 0.1
+                #         gbox[1] *= 0.1
+                #         gbox[2] *= 0.1
+                #         cbox = npy.array(gbox)
+                #         inpPars.setFlagBox(True)
+                #         if not inpPars.getFlagBox():
+                #             gbox[0] = 0.0
+                #             gbox[1] = 0.0
+                #             gbox[2] = 0.0
 
             else:
                 print(f"{sname}::main(): Unrecongnised input format: '" +
@@ -675,10 +702,13 @@ def main(argv):
 
 ##### - Ordering species - START
                 # AB: making sure the order of species is as specified in the input
+                slen = -1
+                if inpPars.getOutExt() == spdb: slen = 4
                 mols_inp = []
                 for i in range(len(inpPars.getMolNames())):
                     for j in range(len(mols_in)):
-                        if inpPars.getMolNames()[i] == mols_in[j][0].getName():
+                        if (inpPars.getMolNames()[i])[:slen] == (mols_in[j][0].getName())[:slen]:
+                        #if inpPars.getMolNames()[i] == mols_in[j][0].getName():
                             mols_inp.append(mols_in[j])
                             mols_inp[-1].indx = i
                             break
@@ -950,8 +980,8 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                    bmax = max(gbox)
-                    for j in range(len(gbox)): gbox[j] = bmax
+                    bmax = max(gbox[:3])
+                    for j in range(min(3,len(gbox))): gbox[j] = bmax
 
                 elif ishape == 3:  # ball = spherical micelle
 
@@ -967,8 +997,9 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                    bmax = max(gbox)
-                    for j in range(len(gbox)): gbox[j] = bmax
+                    bmax = max(gbox[:3])
+                    for j in range(min(3,len(gbox))): gbox[j] = bmax
+                    #for j in range(len(gbox)): gbox[j] = bmax
 
                 elif ishape == 2:  # rod/cylinder with caps
 
@@ -985,7 +1016,14 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                elif abs(ishape) > 5:  # lattice(s)
+                elif ishape == 8:
+
+                    Bilayer(nside=inpPars.getNside()).make(
+                            mols_inp=mols_in, mols_out=mols_out)
+                    print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+
+                elif abs(ishape) > 5: #and (ishape != 8):  # lattice(s)
 
                     Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
                             ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
@@ -1015,17 +1053,17 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 ##### - Shape generation - DONE
 
-##### - Output - START
-            if inpPars.getOutFile()[-4:] == sgro:
-                # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
-###
-# AB: Shape generation bits have been moved above!
-###
+##### - Structure placement - START
+            if abs(ishape) < 6 or ishape == 8: # not for the lattice cases (???)
                 # cbox = gbox
                 # AB: allow for BUFF=0.0 (exactly)
                 cbox = npy.array([0.0, 0.0, 0.0])
-                if inpPars.getSolvBuff() > 0.00001:
-                    cbox = npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()])
+                sbuf = inpPars.getSolvBuff()
+                if sbuf > 0.00001:
+                    if ishape == 8:
+                        cbox[2] = sbuf
+                    else:
+                        cbox = npy.array([sbuf, sbuf, sbuf])
 
                 # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
                 molsys = MolSys(sname='mols_out', stype='output',
@@ -1041,10 +1079,30 @@ def main(argv):
                           f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
 
                 if inpPars.getFlagSmiles():
-                    rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
+                    # MS: convert angstroems used for SMILES creation to appropriate lengthscale for
+                    #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
+                    #     (lenscale will retain angstroems for xyz, PDB and DL_POLY CONFIG)
+                    if inpPars.getOutFile()[-4:]==sgro:
+                        rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
+                    else:
+                        lenscale = inpPars.getOutLen()
+                        rlen = 1.0/lenscale
+                        rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
+                        cbox *= rlen
                 else:
-                    rcom, rcog = molsys.getRvecs(isupdate=True)
+                    if inpPars.getOutFile()[-4:] != sgro:
+                    # MS: if not using GRO file as output, convert nm to angstroems
+                    #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
+                        lenscale = inpPars.getOutLen()
+                        rlen = 1.0/lenscale
+                        rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
+                        cbox *= rlen
+                    else:
+                    # MS: if using GRO file as output, retain nm as lengthscale
+                    #     but still calculate Rcom and Rcog for entire system
+                        rcom, rcog = molsys.getRvecs(isupdate=True)
 
+                # MS: all distances and box sizes from this point onwards using and reporting in correct units for output file
                 print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
                 print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
 
@@ -1072,7 +1130,14 @@ def main(argv):
                 print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
                 # rcom0 = molsys.getRcom()
                 # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
+##### - Structure placement - DONE
 
+##### - Output - START
+            if inpPars.getOutFile()[-4:] == sgro:
+                # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
+###
+# AB: Shape generation and structure placement bits have been moved above!
+###
                 # AB: output the final structure
                 # rems = rems_inp[0]
                 rems = "GRO coords for molecule set " + setname[:-1] + rems_add
@@ -1083,69 +1148,14 @@ def main(argv):
             elif inpPars.getOutFile()[-4:] == sxyz:
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => XYZ output '" + inpPars.getOutFile() + "'\n")
             elif inpPars.getOutFile()[-4:] == spdb:
-                print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
+                rems = "PDB coords for molecule set " + setname[:-1] + rems_add
+                fpdb = iopdb.pdbFile(dfout,'w')
+                fpdb.writeOutMols(rems, list(cbox), mols_out)
+                #fpdb.writeOutMols("REMARKS",  mols_out)
             elif inpPars.getOutFile()[:6] == 'CONFIG' or inpPars.getOutFile()[-4:] == sdlp or inpPars.getOutFile()[-4:] == sdlm:
-                #print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => DLP output '" + inpPars.getOutFile() + "'\n")
-                molsys = MolSys(sname='mols_out', stype='output',
-                                molsets=mols_out, vbox=gbox)
-
-                mtot = molsys.getMass()
-                isElemMass = molsys.setMassElems()
-                if not isElemMass:
-                    print(f"\n{sname}::main(): MolSys failed to reset Elem.Mass!.. "
-                          f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
-                else:
-                    print(f"\n{sname}::main(): MolSys resetting Elem.Mass... "
-                          f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
-
-                #rcom = molsys.getRcomScaled(rscale=1.0, isupdate=True)
-                #rcog = molsys.getRcog(isupdate=True)
-
-                if inpPars.getFlagSmiles():
-                    rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
-                else:
-                    rcom, rcog = molsys.getRvecs(isupdate=True)
-
-                print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
-                print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
-
-                #AB: center the system at the origin and apply solvation buffer
-                bmin, bmax = molsys.getDims()
-                cbox = (npy.array(bmax) - npy.array(bmin)
-                        + npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()]))
-                borg = npy.array(bmax) + npy.array(bmin)
-                rcob = Vec3(-borg[0]/2.0, -borg[1]/2.0, -borg[2]/2.0)
-                print(f"\n{sname}::main(): MolSys cbox {gbox} -> {cbox}; rcob = {rcob}")
-
-                if inpPars.getShapeOrigin() == 'cob':
-                    molsys.moveBy(rcob)
-                    print(f"\n{sname}::main(): MolSys placing bounding box at origin...")
-                elif inpPars.getShapeOrigin() == 'cog':
-                    molsys.moveBy(rcog*(-1.0))
-                    print(f"\n{sname}::main(): MolSys placing structure COG at origin...")
-                elif inpPars.getShapeOrigin() == 'com':
-                    molsys.moveBy(rcom*(-1.0))
-                    print(f"\n{sname}::main(): MolSys placing structure COM at origin...")
-
-                rcom, rcog = molsys.getRvecs()
-                print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
-                print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
-                # rcom0 = molsys.getRcom()
-                # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
-                
-                #MS: rescale positions/vectors and box size from nm to angstroms 
-                #    (or to DPD length units if value given in user input)
-
-                lenscale = inpPars.getOutLen() # defaults to 0.1nm = 1 angstrom for DL_POLY: otherwise user chooses value for DL_MESO (DPD)
-                rlen = 1.0/lenscale 
-                rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
-                cbox = [x*rlen for x in cbox]
-
-                #AB: output the final structure
-                rem = "CONFIG coords for molecule set " + setname[:-1]
+                rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
                 fconfw = ioconfig.CONFIGFile(dfout,'w')
                 fconfw.writeOutMols(rem, cbox, mols_out)
-
             else:
                 print(f"{sname}::main(): Unrecognised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(3)

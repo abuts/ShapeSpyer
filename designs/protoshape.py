@@ -89,7 +89,7 @@ class Bilayer (object):
 
         # create upper monolayer from single molecule input
         # MS: converting all distances from angstroems to nm
-        self.create_monolayer(nside, mols_inp, mols_out, 1.000)
+        self.create_monolayer(nside, mols_inp, mols_out, 1.0000)
 
         # VL: rotate initial molecule
         # VL: populate the input for the lower monolayer by rotating the 

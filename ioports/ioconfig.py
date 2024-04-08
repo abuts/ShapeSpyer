@@ -66,7 +66,7 @@ class CONFIGFile(ioFile):
     #end of __init__()
 
 
-    def readInMols(self, lenscale, rems=[], mols=[], box=[], mol_name=()):
+    def readInMols(self, rems=[], mols=[], box=[], mol_name=(), lenscale=0.1):
         # note lenscale is scaling factor to convert distances to nm 
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
         # can be any value set by user for DL_MESO to use its arbitrary length units)

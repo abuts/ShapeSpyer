@@ -77,7 +77,7 @@ class FIELDFile(ioFile):
             sys.exit(1)
 
 
-    def readInMols(self, lenscale, rems=[], mols=[], box=[], resnames=()):
+    def readInMols(self, rems=[], mols=[], box=[], resnames=(), lenscale=0.1):
         # note lenscale is scaling factor to convert distances to nm 
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
         # can be any value set by user for DL_MESO to use its arbitrary length units)

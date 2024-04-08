@@ -84,7 +84,7 @@ class pdbFile(ioFile):
 
     # end of __init__()
 
-    def readInMols(self, lenscale, rems=[], mols=[], box=[], resnames=(), resids=()):
+    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=0.1):
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")

@@ -650,7 +650,7 @@ def main(argv):
                 # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
                 lenscale = inpPars.getInpLen()
-                fconf.readInMols(lenscale, rems_inp, mols_in, gbox, mol_name)
+                fconf.readInMols(rems_inp, mols_in, gbox, mol_name, lenscale)
 
             elif inpPars.getInpFile()[:5] == 'FIELD':
                 #MS: reads DL_MESO FIELD file to find template molecule
@@ -662,7 +662,7 @@ def main(argv):
                 # rescale positions to nm according to user input
 
                 lenscale = inpPars.getInpLen()
-                ffld.readInMols(lenscale, rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()))
+                ffld.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), lenscale)
 
             elif inpPars.getInpFile()[-4:]==spdb :
 
@@ -672,7 +672,7 @@ def main(argv):
                 #     (removes restriction to only use PDB files for bilayers)
                 
                 lenscale = inpPars.getInpLen() # should be 0.1 nm = 1 angstroem when using defaults
-                fpdb.readInMols(lenscale, rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
+                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()), lenscale)
 
                 #if ishape != 8:  # AB: any better solution?
                 #    DMIN *= 10.0

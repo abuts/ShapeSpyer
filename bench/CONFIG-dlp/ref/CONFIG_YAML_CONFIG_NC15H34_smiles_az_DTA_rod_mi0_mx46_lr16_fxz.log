@@ -1,0 +1,201 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'CONFIG_NC15H34_smiles_az', 'isbase': False, 'len': 0.1, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [46], 'mint': [0], 'molid': 1, 'molids': [1], 'names': ['DTA'], 'npick': 1, 'resnm': 'DTA'}, 'other': {'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz', 'ext': '.dlp', 'file': 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz', 'isbase': True, 'len': 0.1, 'path': '.'}, 'shape': {'lring': 16, 'nstep': 0, 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 1, 'type': 'rod'}}
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'CONFIG_NC15H34_smiles_az', 'base': None, 'ext': None, 'box': None, 'len': 0.1, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz', 'base': 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz', 'ext': '.dlp', 'len': 0.1, 'isbase': True}, 'molecule': {'resnm': 'DTA', 'names': ['DTA'], 'mint': [0], 'mext': [46], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'CONFIG_NC15H34_smiles_az', 'base': None, 'ext': None, 'box': None, 'len': 0.1, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz', 'base': 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz', 'ext': '.dlp', 'len': 0.1, 'isbase': True}, 'molecule': {'resnm': 'DTA', 'names': ['DTA'], 'mint': [0], 'mext': [46], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.2732395447351628,
+
+shape.py::main(): Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [0] ... [46] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'DTA' =?= 'DTA' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', nitems: 0 } to the output list of species
+
+shape.py::main(): Initial user-provided output name = CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz
+shape.py::main(): User-provided output file name 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' => DL_POLY/DL_MESO format
+shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
+shape.py::main(): Using Rmin = '1.2732395447351628' for internal radius (if applicable)
+shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' found in sys.modules - proceeding ...
+shape.py::main(): Doing: input 'CONFIG_NC15H34_smiles_az' => output 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz'
+
+CONFIGFile.readInMols(): Ready for reading CONFIG file 'inp/CONFIG_NC15H34_smiles_az' ...
+CONFIGFile.readInMols(): Reading CONFIG file 'inp/CONFIG_NC15H34_smiles_az' from line # 0 (file is_open = True)...
+CONFIGFile.readInMols(): CONFIG title: 'CONFIG coords for molecule set NC15H34'
+
+CONFIGFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+CONFIGFile.readInMols(): Atom => { index: 1, name: 'N1', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.00252116526 -0.02710456917 0.58043096746 ] }
+CONFIGFile.readInMols(): Atom => { index: 2, name: 'C2', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.14400861621000002 -0.016714214010000002 0.5749479336600001 ] }
+CONFIGFile.readInMols(): Atom => { index: 3, name: 'H21', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.17676578220000003 -0.019478563400000003 0.47102331459 ] }
+CONFIGFile.readInMols(): Atom => { index: 4, name: 'H22', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.18840653359 -0.10013516608 0.62926892122 ] }
+CONFIGFile.readInMols(): Atom => { index: 5, name: 'H23', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.17550486743000002 0.07717550045 0.6204859142600001 ] }
+CONFIGFile.readInMols(): Atom => { index: 6, name: 'C3', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.057731090580000005 0.09259043589 0.6454999301900001 ] }
+CONFIGFile.readInMols(): Atom => { index: 7, name: 'H31', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.023628262770000002 0.15946380832 0.6735998889700001 ] }
+CONFIGFile.readInMols(): Atom => { index: 8, name: 'H32', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11305937747000001 0.0632021679 0.7346969613800001 ] }
+CONFIGFile.readInMols(): Atom => { index: 9, name: 'H33', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.12470012886 0.14385877058000002 0.57645135475 ] }
+CONFIGFile.readInMols(): Atom => { index: 10, name: 'C4', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.040331595850000006 -0.14653495842 0.65734490288 ] }
+CONFIGFile.readInMols(): Atom => { index: 11, name: 'H41', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09996043813 -0.1168196709 0.7436142650900001 ] }
+CONFIGFile.readInMols(): Atom => { index: 12, name: 'H42', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.04962886827 -0.19786869702 0.6913001996300001 ] }
+CONFIGFile.readInMols(): Atom => { index: 13, name: 'H43', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09869952336 -0.21347373475999998 0.59415166541 ] }
+CONFIGFile.readInMols(): Atom => { index: 14, name: 'C5', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.056030590840000005 -0.037759540130000005 0.44393110311 ] }
+CONFIGFile.readInMols(): Atom => { index: 15, name: 'H51', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.16468192541 -0.045463953140000006 0.44799675402 ] }
+CONFIGFile.readInMols(): Atom => { index: 16, name: 'H52', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.01509261901 -0.12651297926000002 0.39568268856 ] }
+CONFIGFile.readInMols(): Atom => { index: 17, name: 'C6', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.016419663560000002 0.08735801051 0.36335459933 ] }
+CONFIGFile.readInMols(): Atom => { index: 18, name: 'H61', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.04194826395 0.15429678684000003 0.4265478368 ] }
+CONFIGFile.readInMols(): Atom => { index: 19, name: 'H62', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.10638012768 0.13869174911 0.32939930258 ] }
+CONFIGFile.readInMols(): Atom => { index: 20, name: 'C7', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.06782659067 0.04537494374000001 0.24146944539000004 ] }
+CONFIGFile.readInMols(): Atom => { index: 21, name: 'H71', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.12041895482000001 -0.047430081740000005 0.26388083710000004 ] }
+CONFIGFile.readInMols(): Atom => { index: 22, name: 'H72', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.14024701301 0.12358567149 0.21867987556000001 ] }
+CONFIGFile.readInMols(): Atom => { index: 23, name: 'C8', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.02455072502 0.024011343480000003 0.12011859813000002 ] }
+CONFIGFile.readInMols(): Atom => { index: 24, name: 'H81', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09839712752000002 0.10408495973000001 0.11612800690000001 ] }
+CONFIGFile.readInMols(): Atom => { index: 25, name: 'H82', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.07544288208 -0.07190727198 0.12963739845 ] }
+CONFIGFile.readInMols(): Atom => { index: 26, name: 'C9', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.059308089290000005 0.025034255840000005 -0.00904274637 ] }
+CONFIGFile.readInMols(): Atom => { index: 27, name: 'H91', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.12895606391 -0.05880269649 -0.0078078151000000005 ] }
+CONFIGFile.readInMols(): Atom => { index: 28, name: 'H92', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.11504878921 0.11848551178 -0.01543314039 ] }
+CONFIGFile.readInMols(): Atom => { index: 29, name: 'C10', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.033987737489999996 0.012473656690000001 -0.13092022605 ] }
+CONFIGFile.readInMols(): Atom => { index: 30, name: 'H101', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.10301383409 0.09681398128000002 -0.13268307504000001 ] }
+CONFIGFile.readInMols(): Atom => { index: 31, name: 'H102', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09042166875 -0.08052608711 -0.12404570381 ] }
+CONFIGFile.readInMols(): Atom => { index: 32, name: 'C11', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.049971887920000006 0.01214746633 -0.26001970281000003 ] }
+CONFIGFile.readInMols(): Atom => { index: 33, name: 'H111', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.11913041533 -0.07208245953 -0.25817100661 ] }
+CONFIGFile.readInMols(): Atom => { index: 34, name: 'H112', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.10625961218 0.10522868783 -0.2669895164 ] }
+CONFIGFile.readInMols(): Atom => { index: 35, name: 'C12', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.04330447525 -0.00068422431 -0.38188383941000004 ] }
+CONFIGFile.readInMols(): Atom => { index: 36, name: 'H121', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11248211603000001 0.08353035957 -0.38371629055 ] }
+CONFIGFile.readInMols(): Atom => { index: 37, name: 'H122', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09957095659000001 -0.09377939462000001 -0.37492881668 ] }
+CONFIGFile.readInMols(): Atom => { index: 38, name: 'C13', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.04065214148 -0.00096903136 -0.5109853707500001 ] }
+CONFIGFile.readInMols(): Atom => { index: 39, name: 'H131', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.10982572319 -0.08518700662 -0.50915555181 ] }
+CONFIGFile.readInMols(): Atom => { index: 40, name: 'H132', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.09692311032 0.09212364497 -0.5179374697 ] }
+CONFIGFile.readInMols(): Atom => { index: 41, name: 'C14', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.05262482696000001 -0.013792406909999999 -0.63284991931 ] }
+CONFIGFile.readInMols(): Atom => { index: 42, name: 'H141', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.12179782240000002 0.07042603906 -0.63468023653 ] }
+CONFIGFile.readInMols(): Atom => { index: 43, name: 'H142', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.10889644745 -0.10688465544000002 -0.6258973665900001 ] }
+CONFIGFile.readInMols(): Atom => { index: 44, name: 'C15', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.03133188214 -0.014078483400000001 -0.76195138777 ] }
+CONFIGFile.readInMols(): Atom => { index: 45, name: 'H151', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.10050500209 -0.09829682534 -0.76012098981 ] }
+CONFIGFile.readInMols(): Atom => { index: 46, name: 'H152', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.08760336497 0.07901384165000001 -0.7689040301800001 ] }
+CONFIGFile.readInMols(): Atom => { index: 47, name: 'C16', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.061945067750000006 -0.026902114020000003 -0.8838159237 ] }
+CONFIGFile.readInMols(): Atom => { index: 48, name: 'H161', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.13111820569 0.057316213490000004 -0.88564630637 ] }
+CONFIGFile.readInMols(): Atom => { index: 49, name: 'H162', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1182165306 -0.11999445219 -0.8768632952100002 ] }
+CONFIGFile.readInMols(): Atom => { index: 50, name: 'H163', type: 'DTA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.00252116526 -0.02710456917 -0.9751929384500001 ] }
+CONFIGFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ... 
+
+CONFIGFile.readInMols(): Read-in Mmols = 1, Matms = 50, MolNames = DTA
+CONFIGFile.readInMols(): File 'inp/CONFIG_NC15H34_smiles_az' successfully read: lines = 105 & natms = 50
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+
+shape.py::main(): Setting molecule 'bone' indices: [0] ... [46] ->  [0] ... [46] & (1 / 0)
+
+Rod.make(warn): Number of turns per cap in a rod 0 too small - reset to 9
+Rod.make(cap1): Placing 0-th disc of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 0.0
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ -0.059423902490000007 0.00020245514999999575 -1.46424689116 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ -0.059423902490000007 -1.01238857270515 1.057869735419178 ]
+Rod.make(cap1): Placing 1-th disc of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 9.60043698608537e-17 5.971805968683609e-17 -1.4654522167054622 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 9.60043698608537e-17 -1.1150493457756663 0.9509022851651012 ]
+Rod.make(cap1): Placing 2-th disc of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 0.5608042842558756 2.8631384091255564e-17 -1.3539013088874712 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 0.5608042842558756 -1.3460337853451285 -0.1457456788953696 ]
+Rod.make(cap1): Placing 3-th disc of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.0362311999372902 5.96733887113038e-17 -1.0362311999372902 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.0362311999372902 -0.69712105353259 0.7666794222131491 ]
+Rod.make(tube): Placing 0-th disc of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.3539013088874712 1.3275498796484446e-17 -0.5608042842558756 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.3539013088874712 -0.06597572911197318 -0.5569099104953048 ]
+Rod.make(cap2): Placing 0-th disc of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.4654522167054622 -2.395835266912983e-18 -7.428044987630963e-17 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.4654522167054622 -1.5026538034677847e-17 -7.278412199886395e-17 ]
+Rod.make(cap2): Placing 1-th disc of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.3539013088874714 -1.4229140845015725e-34 0.5608042842558756 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.3539013088874714 1.4229140845015725e-34 0.5608042842558756 ]
+Rod.make(cap2): Placing 2-th disc of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.0362311999372906 -2.3686731552213097e-50 1.0362311999372904 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 1.0362311999372906 2.3686731552213097e-50 1.0362311999372904 ]
+Rod.make(cap2): Placing 3-th disc of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 0.5608042842558757 -9.998686238372083e-67 1.3539013088874716 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[1] = Vec3 => [ 0.5608042842558757 9.998686238372083e-67 1.3539013088874716 ]
+
+shape.py::main(): Total number of molecules = 80
+shape.py::main(): Molecule distribution = [80]
+
+
+shape.py::main(): MolSys resetting Elem.Mass... 4000.0 -> 18274.976000000017 (True)
+
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.007588068213975605 -0.0035015849252007527 -0.2194855489074446 ], Mass = 18274.975999999417
+shape.py::main(): MolSys Rcog = Vec3 => [ 0.00758853499479791 -0.003501800325574034 -0.21761608289471795 ], Ntot = 1
+
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-28.275839594331316, -28.275839594331316, -28.275839594331316] @ (2049, 2249, 49)
+MolecularSystem.getDims(): min_xyz, min_ids = [28.275839594331316, 28.275839594331316, 28.275839594331323] @ (1649, 1849, 3999)
+
+shape.py::main(): MolSys cbox [1.35308845899, 1.37293754307, 2.7188072035400004] -> [66.55167919 66.55167919 66.55167919]; rcob = Vec3 => [ -0.0 -0.0 -3.552713678800501e-15 ]
+
+shape.py::main(): MolSys placing structure COG at origin...
+
+shape.py::main(): MolSys Rcom = Vec3 => [ -4.667808224241397e-07 2.154003719167869e-07 -0.0018694660126903032 ], Mass = 18274.976000000017
+shape.py::main(): MolSys Rcog = Vec3 => [ 5.093148125467906e-16 3.182393584766352e-15 6.341593916658895e-14 ], Ntot = 1
+
+CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('DTA') into CONFIG file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 2 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 3 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 4 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 5 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 6 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 7 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 8 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 9 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 10 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 20 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 30 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 40 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 50 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 60 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 70 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 80 ('DTA') to file './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' ...
+CONFIGFile.writeOutMols(): File './CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz' successfully written: lines = 8005 : n_mols = 80 & n_atms = 4000 / 4000
+

@@ -1,0 +1,315 @@
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --fxz --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz
+SUFFIX = SDS_ring_lr15_fxz
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 15 --fxz --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr15_fxz
+SUFFIX = SDS_ball_lr15_fxz
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr15_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_lr15_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr15_fxz'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr15_fxz.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_lr15_fxz'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_lr15_fxz.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr15_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --fxz --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz
+SUFFIX = SDS_rod_lr15_nt10_fxz
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_rod_lr15_nt10_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 15 --fxz --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr15_fxz
+SUFFIX = SDS_ves_lr15_fxz
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr15_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr15_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr15_fxz'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr15_fxz.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr15_fxz'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr15_fxz.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr15_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A
+SUFFIX = SDS_ring_lr15_dm4A_sb12A
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 16 --fxz --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr16_fxz
+SUFFIX = SDS_ball_lr16_fxz
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr16_fxz'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_lr16_fxz.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_lr16_fxz'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_lr16_fxz.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_ball_lr16_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 16 --fxz --rev --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev
+SUFFIX = SDS_ves_lr16_fxz_rev
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --linp 0.564622 --lout 0.564622 > FIELD_SDS_DPD.log
+Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
+CONFOUT = CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A
+SUFFIX = SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A
+renamed 'FIELD_SDS_DPD.log' -> 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml'
+'inp/input_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml' -> './input_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml'
+
+> shape.py -y input_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml > CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A'
+removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.log'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A'
+removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.log'
+removed 'dumpC_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml'
+removed 'dumpY_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml'
+removed 'input_CONFIG_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -s bilayer -r POPC --nside 10 --origin=cob --linp 0.711431 --lout 0.711431 > FIELD_POPC.log
+Looking for pattern: 'CONFIG_CLI_FIELD_POPC_POPC*' -> CONFIG_CLI_FIELD_POPC_POPC* ...
+CONFOUT = CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_cob
+SUFFIX = POPC_bilayer_ns10_cob
+renamed 'FIELD_POPC.log' -> 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_cob.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml'
+'inp/input_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml' -> './input_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml'
+
+> shape.py -y input_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml > CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_cob.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_cob'
+removed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_cob.log'
+removed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_cob'
+removed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_cob.log'
+removed 'dumpC_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml'
+removed 'dumpY_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml'
+removed 'input_CONFIG_FIELD_POPC_POPC_bilayer_ns10_cob.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ring -r DTA -l 15 --linp 0.564622 --lout 0.564622 > FIELD_CTA_DTA.log
+Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
+CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15
+SUFFIX = DTA_ring_lr15
+renamed 'FIELD_CTA_DTA.log' -> 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
+'inp/input_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml' -> './input_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
+
+> shape.py -y input_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml > CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15'
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15.log'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15.log'
+removed 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
+removed 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
+removed 'input_CONFIG_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ball -r DTA -l 15 --rev --linp 0.564622 --lout 0.564622 > FIELD_CTA_DTA.log
+Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
+CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_lr15_rev
+SUFFIX = DTA_ball_lr15_rev
+renamed 'FIELD_CTA_DTA.log' -> 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_lr15_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml'
+'inp/input_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml' -> './input_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml'
+
+> shape.py -y input_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml > CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_lr15_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_lr15_rev'
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_lr15_rev.log'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_lr15_rev'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_lr15_rev.log'
+removed 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml'
+removed 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml'
+removed 'input_CONFIG_FIELD_CTA_DTA_DTA_ball_lr15_rev.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s rod -r DTA -l 16 --fxz  --mint=0 --mext=6 --linp 0.564622 --lout 0.564622 > FIELD_CTA_DTA.log
+Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
+CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz
+SUFFIX = DTA_rod_mi0_mx6_lr16_fxz
+renamed 'FIELD_CTA_DTA.log' -> 'CONFIG_CLI_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml'
+'inp/input_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml' -> './input_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml > CONFIG_YAML_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz'
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.log'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.log'
+removed 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml'
+removed 'input_CONFIG_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r DTA -l 16 --fxz --linp 0.564622 --lout 0.564622 > FIELD_CTA_DTA.log
+Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
+CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_lr16_fxz
+SUFFIX = DTA_ves_lr16_fxz
+renamed 'FIELD_CTA_DTA.log' -> 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml'
+'inp/input_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml' -> './input_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml > CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_lr16_fxz'
+removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_lr16_fxz.log'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_lr16_fxz'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_lr16_fxz.log'
+removed 'dumpC_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml'
+removed 'input_CONFIG_FIELD_CTA_DTA_DTA_ves_lr16_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --linp 0.564622 --lout 0.564622 > FIELD_CTA_DTA.log
+Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_CTA*' -> CONFIG_CLI_FIELD_CTA_DTA_CTA* ...
+CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz
+SUFFIX = CTA_ves_lr16_fxz
+renamed 'FIELD_CTA_DTA.log' -> 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml'
+'inp/input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml' -> './input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml'
+
+> shape.py -y input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml > CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz'
+removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz.log'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_fxz'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_fxz.log'
+removed 'dumpC_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml'
+removed 'dumpY_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml'
+removed 'input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+> shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --rev --linp 0.564622 --lout 0.564622 > FIELD_CTA_DTA.log
+Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_CTA*' -> CONFIG_CLI_FIELD_CTA_DTA_CTA* ...
+CONFOUT = CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev
+SUFFIX = CTA_ves_lr16_fxz_rev
+renamed 'FIELD_CTA_DTA.log' -> 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml'
+'inp/input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml' -> './input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml'
+
+> shape.py -y input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml > CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev'
+removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.log'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev'
+removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.log'
+removed 'dumpC_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml'
+removed 'dumpY_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml'
+removed 'input_CONFIG_FIELD_CTA_DTA_CTA_ves_lr16_fxz_rev.yaml'
+removed 'CLI_YAML.diff'

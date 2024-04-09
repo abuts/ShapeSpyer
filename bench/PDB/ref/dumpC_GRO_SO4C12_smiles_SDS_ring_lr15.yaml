@@ -16,6 +16,7 @@ input:
   ext: null
   file: GRO_SO4C12_smiles.gro
   isbase: false
+  len: 0.1
   path: inp
 molecule:
   fracs: []
@@ -41,6 +42,7 @@ output:
   ext: .pdb
   file: CLI_GRO_SO4C12_smiles_SDS_ring_lr15.pdb
   isbase: true
+  len: 0.1
   path: .
 shape:
   lring: 15

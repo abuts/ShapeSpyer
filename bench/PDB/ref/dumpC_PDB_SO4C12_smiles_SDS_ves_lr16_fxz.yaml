@@ -16,6 +16,7 @@ input:
   ext: null
   file: PDB_SO4C12_smiles.pdb
   isbase: false
+  len: 0.1
   path: inp
 molecule:
   fracs: []
@@ -41,6 +42,7 @@ output:
   ext: .gro
   file: CLI_PDB_SO4C12_smiles_SDS_ves_lr16_fxz.gro
   isbase: true
+  len: 0.1
   path: .
 shape:
   lring: 16

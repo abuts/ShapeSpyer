@@ -12,8 +12,8 @@ cat <<EOF
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
- The script aggregates all the test runs of 'shape.py' via calls 
- of 'test_shape_for_config.bsh' from within the current directory. 
+  The script aggregates all the test runs of 'shape.py' via calls 
+ of 'test_shape_for.bsh' from within the current directory. 
  In some cases extra comparisons of equivivalent outputs are done.
 
  Adding new tests must be done as follows:
@@ -21,11 +21,11 @@ cat <<EOF
  1. Run shape.py with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
- are correct to the best of their judgement, then run 'test_shape_for_config.bsh' 
- with the same arguments which will create a NEW TEST. - Then run it again by 
+ are correct to the best of their judgement, then run 'test_shape_for.bsh' with the 
+ same arguments which will create a NEW TEST. - Then run it again by 
  repeating the same command, to ascertain that the test would pass next time.
 
- 3. Finally, the command that generated the new test ('test_shape_for_config.bsh ...') 
+ 3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
  can be added to this script.
 
  NOTE: In case any files remain after unsuccessful test runs, clean current directory
@@ -43,51 +43,51 @@ elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
 
 fi
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS ring "-l 15 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS ring "-l 15 --fxz --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS ball "-l 15 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS ball "-l 15 --fxz --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS rod "-l 15 -t 10 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS rod "-l 15 -t 10 --fxz --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS ves "-l 15 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS ves "-l 15 --fxz --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS ring "-l 15 --dmin=0.4 --sbuff=1.2 --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS ring "-l 15 --dmin=0.4 --sbuff=1.2 --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS ball "-l 16 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS ball "-l 16 --fxz --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS ves "-l 16 --fxz --rev --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS ves "-l 16 --fxz --rev --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_SDS_DPD SDS rod "-l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_SDS_DPD .dlm SDS rod "-l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --linp 0.564622 --lout 0.564622"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for_config.bsh FIELD_POPC POPC bilayer "--nside 10 --origin=cob --linp 0.711431 --lout 0.711431"
+./test_shape_for.bsh FIELD_POPC .dlm POPC bilayer "--nside 10 --origin=cob --linp 0.711431 --lout 0.711431"
 
-./test_shape_for_config.bsh FIELD_CTA_DTA DTA ring "-l 15 --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_CTA_DTA .dlm DTA ring "-l 15 --linp 0.564622 --lout 0.564622"
 
-./test_shape_for_config.bsh FIELD_CTA_DTA DTA ball "-l 15 --rev --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_CTA_DTA .dlm DTA ball "-l 15 --rev --linp 0.564622 --lout 0.564622"
 
-./test_shape_for_config.bsh FIELD_CTA_DTA DTA rod "-l 16 --fxz  --mint=0 --mext=6 --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_CTA_DTA .dlm DTA rod "-l 16 --fxz  --mint=0 --mext=6 --linp 0.564622 --lout 0.564622"
 
-./test_shape_for_config.bsh FIELD_CTA_DTA DTA ves "-l 16 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_CTA_DTA .dlm DTA ves "-l 16 --fxz --linp 0.564622 --lout 0.564622"
 
-./test_shape_for_config.bsh FIELD_CTA_DTA CTA ves "-l 16 --fxz --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_CTA_DTA .dlm CTA ves "-l 16 --fxz --linp 0.564622 --lout 0.564622"
 
-./test_shape_for_config.bsh FIELD_CTA_DTA CTA ves "-l 16 --fxz --rev --linp 0.564622 --lout 0.564622"
+./test_shape_for.bsh FIELD_CTA_DTA .dlm CTA ves "-l 16 --fxz --rev --linp 0.564622 --lout 0.564622"
 
 exit 0
 

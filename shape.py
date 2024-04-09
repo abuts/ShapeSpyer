@@ -137,8 +137,8 @@ def main(argv):
 
 ##### - ARGUMENTS ANALYSIS - START
 
-    BUFF = inpPars.getSolvBuff() # nm - rescale for Angstroems!
-    DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
+    BUFF = inpPars.getSolvBuff() # nm - rescale for angstroms!
+    DMIN = inpPars.getMinDist() # nm - rescale for angstroms!
 
     if inpPars.getShapeRadius() < DMIN:
         print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
@@ -536,7 +536,7 @@ def main(argv):
                 rems_add = " from SMILES"
 
                 # if inpPars.getOutExt() == sgro:
-                #    rscale = 0.1  # Angstroem -> nm
+                #    rscale = 0.1  # angstrom -> nm
 
                 #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
                 dbkinks = ['C','O','P']
@@ -668,10 +668,10 @@ def main(argv):
 
                 fpdb = iopdb.pdbFile(dfinp)
                 
-                # MS: rescale positions and box size from angstroems to nm
+                # MS: rescale positions and box size from angstroms to nm
                 #     (removes restriction to only use PDB files for bilayers)
                 
-                lenscale = inpPars.getInpLen() # should be 0.1 nm = 1 angstroem when using defaults
+                lenscale = inpPars.getInpLen() # should be 0.1 nm = 1 angstrom when using defaults
                 fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()), lenscale)
 
                 #if ishape != 8:  # AB: any better solution?
@@ -835,10 +835,10 @@ def main(argv):
                     print(f"{sname}::main(): Total number of mesh atoms  = {matms} read-in from '{dfinp}'")
                     print(f"{sname}::main(): Total number of mesh points = {natms} read-in from '{dfinp}'")
 
-                    # dimin = 7.0  # Angstroem
+                    # dimin = 7.0  # angstrom
                     # DMIN2 = dimin*dimin
                     # DMIN4 = 0.25 # nm
-                    inpPars.setMinDist(7.0)  # Angstroem
+                    inpPars.setMinDist(7.0)  # angstrom
                     DMIN2 = inpPars.getMinDist() * inpPars.getMinDist()
                     DMIN4 = 0.25 # nm
                     atms_inc = []
@@ -1079,9 +1079,9 @@ def main(argv):
                           f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
 
                 if inpPars.getFlagSmiles():
-                    # MS: convert angstroems used for SMILES creation to appropriate lengthscale for
+                    # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
                     #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
-                    #     (lenscale will retain angstroems for xyz, PDB and DL_POLY CONFIG)
+                    #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
                     if inpPars.getOutFile()[-4:]==sgro:
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
                     else:
@@ -1091,7 +1091,7 @@ def main(argv):
                         cbox *= rlen
                 else:
                     if inpPars.getOutFile()[-4:] != sgro:
-                    # MS: if not using GRO file as output, convert nm to angstroems
+                    # MS: if not using GRO file as output, convert nm to angstroms
                     #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
                         lenscale = inpPars.getOutLen()
                         rlen = 1.0/lenscale

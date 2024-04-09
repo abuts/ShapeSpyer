@@ -63,8 +63,8 @@ class InputParser:
     _options['input']['box'] : str
         Input file specifying box dimensions (3 values) or cell matrix (9 values)
     _options['input']['len'] : float
-        Length scale for input file in nm (to be used for xyz/DL_POLY/DL_MESO inputs,
-        defaults to 0.1 for xyz/DL_POLY to convert angstroms to nm)
+        Length scale for input file in nm (to be used for xyz/PDB/DL_POLY/DL_MESO inputs,
+        defaults to 0.1 for xyz/PDB/DL_POLY to convert angstroms to nm)
 
     _options['output']['file'] : str
         Full name of output configuration file (to be only used per se)
@@ -73,8 +73,8 @@ class InputParser:
     _options['output']['ext'] : str
         Extension of the output configuration file (to be only used with 'base' option)
     _options['output']['len'] : float
-        Length scale for output configuration file in nm (to be used for xyz/DL_POLY/DL_MESO outputs, 
-        defaults to 0.1 for xyz/DL_POLY to convert nm to angstroms)
+        Length scale for output configuration file in nm (to be used for xyz/PDB/DL_POLY/DL_MESO outputs, 
+        defaults to 0.1 for xyz/PDB/DL_POLY to convert nm to angstroms)
 
     _options['molecule']['names'] : list
         Name(s) of molecules (species) to pick up from input
@@ -170,25 +170,25 @@ class InputParser:
         self._options = {# INPUT path/file
                          # AB: default: the full file name is expected
                          # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
-                         # MS: added 'len' to specify length scale for xyz, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
+                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'input': {'path': '.',  # 'inp'          # default
                                    'file': 'config_inp.gro',      # default
                                    'base': None,  # 'config_inp'  # default
                                    'ext' : None,  # '.gro'        # default
                                    'box' : None,  # 'config.box'  # default
-                                   'len' : 0.1,                   # default length scale / nm (for xyz/DL_POLY)
+                                   'len' : 0.1,                   # default length scale / nm (for xyz/PDB/DL_POLY)
                                    'isbase': False                # default (auxilary)
                                    },
                          # OUTPUT path/file
                          # AB: if the full file name is given, use it as is, i.e. don't add any suffices
                          # AB: if the file name base and extension are given separately, add specs-inspired suffices
                          # AB: default - the file name base and extension are dealt with separately
-                         # MS: added 'len' to specify length scale for xyz, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
+                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'output': {'path': '.',   # 'out'             # default
                                     'file': None,  # 'config_out.gro'  # default
                                     'base': 'config_out',  # default => 'config_out_<suffices>.gro'
                                     'ext' : '.gro',        # default => 'config_out_<suffices>.gro'
-                                    'len' : 0.1,           # default length scale / nm (for xyz/DL_POLY)
+                                    'len' : 0.1,           # default length scale / nm (for xyz/PDB/DL_POLY)
                                     'isbase': True         # default (auxilary)
                                     },
                          # MOLECULE(s) to pick up from the input and use for creating the shape

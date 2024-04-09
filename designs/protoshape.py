@@ -88,7 +88,7 @@ class Bilayer (object):
         if isinstance(self.nside, int): nside = self.nside
 
         # create upper monolayer from single molecule input
-        # MS: converting all distances from angstroems to nm
+        # MS: converting all distances from angstroms to nm
         self.create_monolayer(nside, mols_inp, mols_out, 1.0000)
 
         # VL: rotate initial molecule

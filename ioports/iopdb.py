@@ -246,7 +246,7 @@ class pdbFile(ioFile):
                     # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
-                    # MS: convert atom coordinates from angstroems to nm for assignment
+                    # MS: convert atom coordinates from angstroms to nm for assignment
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                            arvec=[lenscale*float(latm[0]), lenscale*float(latm[1]), lenscale*float(latm[2])]))
 

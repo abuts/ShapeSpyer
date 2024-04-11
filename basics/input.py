@@ -166,7 +166,6 @@ class InputParser:
         self._options = {# INPUT path/file
                          # AB: default: the full file name is expected
                          # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
-                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'input': {'path': '.',  # 'inp'          # default
                                    'file': 'config_inp.gro',      # default
                                    'base': None,  # 'config_inp'  # default
@@ -178,7 +177,6 @@ class InputParser:
                          # AB: if the full file name is given, use it as is, i.e. don't add any suffices
                          # AB: if the file name base and extension are given separately, add specs-inspired suffices
                          # AB: default - the file name base and extension are dealt with separately
-                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'output': {'path': '.',   # 'out'             # default
                                     'file': None,  # 'config_out.gro'  # default
                                     'base': 'config_out',  # default => 'config_out_<suffices>.gro'

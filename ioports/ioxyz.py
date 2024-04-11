@@ -39,7 +39,10 @@ __version__ = "0.1.4 (Beta)"
 from basics.globals import *
 
 
-def read_mol_xyz(fname: str, rems, atms, axyz):
+def read_mol_xyz(fname: str, rems, atms, axyz, lenscale=0.1):
+    # MS: Added optional lengthscale parameter to rescale angstroms to nm
+    #     (temporary measure before refactoring module along lines of ioports/iogro.py)
+     
     ierr = 0
     nlines = 0
     nrems = 1
@@ -78,7 +81,7 @@ def read_mol_xyz(fname: str, rems, atms, axyz):
                         break
                     latm = line.split()
                     atms.append(latm[0])
-                    axyz.append([float(latm[1]), float(latm[2]), float(latm[3])])
+                    axyz.append([lenscale*float(latm[1]), lenscale*float(latm[2]), lenscale*float(latm[3])])
                     # axyz.append(latm[1:])
                     nlines += 1
 

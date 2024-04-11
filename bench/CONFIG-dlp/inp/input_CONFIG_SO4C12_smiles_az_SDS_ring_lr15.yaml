@@ -16,7 +16,6 @@ input:
   ext: null
   file: CONFIG_SO4C12_smiles_az
   isbase: false
-  len: 0.1
   path: inp
 molecule:
   fracs: []
@@ -30,6 +29,7 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0
@@ -42,7 +42,6 @@ output:
   ext: .dlp
   file: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15
   isbase: true
-  len: 0.1
   path: .
 shape:
   lring: 15

@@ -306,8 +306,8 @@ def main(argv):
             if inpPars.getOutFile()[:6] == 'CONFIG':
                 print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
                 # MS: 'dummy' extension added here to avoid full file name construction below
-                #     but distinguishing between DL_POLY/DL_MESO based on length unit 
-                oext = sdlp if inpPars.getOutLen()==0.1 else sdlm
+                #     but distinguishing between DL_POLY/DL_MESO based on any specified DPD length unit 
+                oext = sdlp if inpPars.getLenDPD()==0.1 else sdlm
                 inpPars.setOutBase(inpPars.getOutFile())
             else:
                 oext = inpPars.getOutFile()[-4:]
@@ -649,7 +649,7 @@ def main(argv):
 
                 # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
-                lenscale = inpPars.getInpLen()
+                lenscale = inpPars.getLenDPD()
                 fconf.readInMols(rems_inp, mols_in, gbox, mol_name, lenscale)
 
             elif inpPars.getInpFile()[:5] == 'FIELD':
@@ -661,18 +661,17 @@ def main(argv):
 
                 # rescale positions to nm according to user input
 
-                lenscale = inpPars.getInpLen()
+                lenscale = inpPars.getLenDPD()
                 ffld.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), lenscale)
 
-            elif inpPars.getInpFile()[-4:]==spdb :
+            elif inpPars.getInpFile()[-4:]==spdb:
 
                 fpdb = iopdb.pdbFile(dfinp)
                 
-                # MS: rescale positions and box size from angstroms to nm
+                # MS: automatically rescales positions and box size from angstroms to nm
                 #     (removes restriction to only use PDB files for bilayers)
                 
-                lenscale = inpPars.getInpLen() # should be 0.1 nm = 1 angstrom when using defaults
-                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()), lenscale)
+                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
                 #if ishape != 8:  # AB: any better solution?
                 #    DMIN *= 10.0
@@ -1085,7 +1084,7 @@ def main(argv):
                     if inpPars.getOutFile()[-4:]==sgro:
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
                     else:
-                        lenscale = inpPars.getOutLen()
+                        lenscale = inpPars.getLenDPD()
                         rlen = 1.0/lenscale
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
                         cbox *= rlen
@@ -1093,7 +1092,7 @@ def main(argv):
                     if inpPars.getOutFile()[-4:] != sgro:
                     # MS: if not using GRO file as output, convert nm to angstroms
                     #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
-                        lenscale = inpPars.getOutLen()
+                        lenscale = inpPars.getLenDPD()
                         rlen = 1.0/lenscale
                         rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
                         cbox *= rlen

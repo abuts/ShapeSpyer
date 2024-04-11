@@ -120,8 +120,6 @@ shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0]
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.8040000000000003 -0.2669999999999999 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.27380015  0.21234408]; Pmax = 0.34649175120588427
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.28173830880607087 0.7989546453654898 ]
 
 shape.py::main(): Total number of molecules = 15

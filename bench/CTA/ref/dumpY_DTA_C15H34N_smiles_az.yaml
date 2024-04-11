@@ -29,11 +29,13 @@ molecule:
   npick: 1
   resnm: C15H34N
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0
   nlaty: 0
   nlatz: 0
+  nside: 10
   slvBuff: 1.0
 output:
   base: YAML_DTA_C15H34N_smiles_az

@@ -16,7 +16,6 @@ input:
   ext: null
   file: PDB_SO4C12_smiles.pdb
   isbase: false
-  len: 0.1
   path: inp
 molecule:
   fracs: []
@@ -32,6 +31,7 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.4
   nlatt: 0
   nlatx: 0
@@ -44,7 +44,6 @@ output:
   ext: .gro
   file: YAML_PDB_SO4C12_smiles_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.gro
   isbase: true
-  len: 0.1
   path: .
 shape:
   lring: 15

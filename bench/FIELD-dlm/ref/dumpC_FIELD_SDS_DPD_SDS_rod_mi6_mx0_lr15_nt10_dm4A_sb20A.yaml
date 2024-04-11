@@ -16,7 +16,6 @@ input:
   ext: null
   file: FIELD_SDS_DPD
   isbase: false
-  len: 0.564622
   path: inp
 molecule:
   fracs: []
@@ -32,6 +31,7 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.564622
   minDist: 0.4
   nlatt: 0
   nlatx: 0
@@ -44,7 +44,6 @@ output:
   ext: .dlm
   file: CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_mi6_mx0_lr15_nt10_dm4A_sb20A
   isbase: true
-  len: 0.564622
   path: .
 shape:
   lring: 15

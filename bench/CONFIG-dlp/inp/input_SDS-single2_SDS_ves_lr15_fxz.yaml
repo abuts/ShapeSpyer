@@ -16,7 +16,6 @@ input:
   ext: null
   file: SDS-single2.gro
   isbase: false
-  len: 0.1
   path: inp
 molecule:
   fracs: []
@@ -30,6 +29,7 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0
@@ -42,7 +42,6 @@ output:
   ext: .dlp
   file: CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz
   isbase: true
-  len: 0.1
   path: .
 shape:
   lring: 15

@@ -12,19 +12,17 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'input': {'path': 'inp', 'file': 'SDS-single2.gro'}, 'output': {'path': '.', 'base': 'YAML_SDS-single2'}, 'molecule': {'names': 'SDS'}, 'shape': {'type': 'ball', 'lring': 15}, 'flags': {'fxz': True}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SDS-single2.gro', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_SDS-single2_SDS_ball_lr15_fxz', 'ext': '.gro', 'file': 'YAML_SDS-single2_SDS_ball_lr15_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'lring': 15, 'nstep': 0, 'origin': 'cog', 'radius': 1.1936620731892151, 'turns': 1, 'type': 'ball'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': None, 'base': 'YAML_SDS-single2', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'ANY', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 0.25, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SDS-single2_SDS_ball_lr15_fxz.gro', 'base': 'YAML_SDS-single2_SDS_ball_lr15_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': None, 'base': 'YAML_SDS-single2', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'ANY', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 0.25, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SDS-single2_SDS_ball_lr15_fxz.gro', 'base': 'YAML_SDS-single2_SDS_ball_lr15_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
 
-shape.py::main(): Input cavity radius < 0.5 nm - reset!
-
 shape.py::main(): Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
-BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151,
 
 shape.py::main(): Input file extension: '.gro'
 
@@ -41,14 +39,9 @@ shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
 
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'YAML_SDS-single2' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
+shape.py::main(): Initial user-provided output name = YAML_SDS-single2_SDS_ball_lr15_fxz.gro
+shape.py::main(): User-provided output file name 'YAML_SDS-single2_SDS_ball_lr15_fxz.gro' => extension '.gro'
 
-shape.py::main(): base name = 'YAML_SDS-single2_SDS_ball_lr15_fxz' => 'YAML_SDS-single2_SDS_ball_lr15_fxz.gro' (fout) ...
-
-shape.py::main(): input-based output file name = 'YAML_SDS-single2_SDS_ball_lr15_fxz.gro'
 shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
 shape.py::main(): Using Rmin = '1.1936620731892151' for internal radius (if applicable)
 shape.py::main(): Using Rbuf = '1.0' for solvation buffer
@@ -123,56 +116,40 @@ Ball.make(inner): Placing 0-th disc of 1 mols at zorg = -1.1936620731892151, the
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.8040000000000003 -0.2669999999999999 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.27380015  0.21234408]; Pmax = 0.34649175120588427
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.28173830880607087 0.7989546453654898 ]
 Ball.make(inner): Placing 1-th disc of 6 mols at zorg = -1.0754523667393416, theta = -64.28571428571428, rmin = 0.5179105635581532
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -3.80201726753132e-17 4.2854070010825517e-17 -1.4372285830722962 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.28942579 -0.19049736]; Pmax = 0.3464917512058843
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -3.80201726753132e-17 -1.2005221455849424 -0.7901724988634611 ]
 Ball.make(inner): Placing 2-th disc of 11 mols at zorg = -0.7442361294990286, theta = -38.57142857142856, rmin = 0.933242588247386
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6235901115900383 -5.828131850481862e-17 -1.2948982094076444 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.32696696 -0.1146697 ]; Pmax = 0.34649175120588427
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6235901115900383 -1.2219307651180902 -0.42854005411984814 ]
 Ball.make(inner): Placing 3-th disc of 14 mols at zorg = -0.26561479935429444, theta = -12.857142857142847, rmin = 1.1637344728649885
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1236705537488394 1.0344320871289964e-16 -0.896097364485454 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.12919331 -0.32150525]; Pmax = 0.3464917512058842
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1236705537488394 -0.3341198743328818 -0.8314772373393969 ]
 Ball.make(inner): Placing 4-th disc of 14 mols at zorg = 0.2656147993542949, theta = 12.857142857142868, rmin = 1.1637344728649885
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4011942618227142 -1.4054583455122717e-17 -0.31981344661395744 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.23256358 -0.25684764]; Pmax = 0.3464917512058842
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4011942618227142 -0.2146572359034206 -0.2370715328954572 ]
 Ball.make(inner): Placing 5-th disc of 11 mols at zorg = 0.7442361294990291, theta = 38.571428571428584, rmin = 0.9332425882473858
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4011942618227142 2.0888032503088935e-17 0.3198134466139579 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.00596053 -0.34644048]; Pmax = 0.34649175120588416
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4011942618227142 0.005501600045841769 0.3197661223957824 ]
 Ball.make(inner): Placing 6-th disc of 6 mols at zorg = 1.0754523667393419, theta = 64.2857142857143, rmin = 0.5179105635581528
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.123670553748839 -7.169034017893289e-19 0.8960973644854544 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.00045217 -0.34649146]; Pmax = 0.34649175120588416
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.123670553748839 0.0011694146599787398 0.8960966014371053 ]
 Ball.make(inner): Placing 7-th disc of 1 mols at zorg = 1.1936620731892151, theta = 90.00000000000003, rmin = -4.570017250508478e-16
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6235901115900376 -4.1543138590127695e-20 1.2948982094076444 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.00074135 -0.34649096]; Pmax = 0.34649175120588416
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6235901115900376 0.0027705535566820674 1.2948952454774532 ]
 

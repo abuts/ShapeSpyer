@@ -16,7 +16,6 @@ input:
   ext: null
   file: DTA.sml
   isbase: false
-  len: 0.1
   path: inp
 molecule:
   fracs: []
@@ -30,6 +29,7 @@ molecule:
   npick: 1
   resnm: C15H34N
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0
@@ -42,7 +42,6 @@ output:
   ext: .dlp
   file: CONFIG_CLI_DTA_C15H34N_smiles_az
   isbase: true
-  len: 0.1
   path: .
 shape:
   lring: 10

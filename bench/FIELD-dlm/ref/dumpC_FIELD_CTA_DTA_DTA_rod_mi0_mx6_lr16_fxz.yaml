@@ -16,7 +16,6 @@ input:
   ext: null
   file: FIELD_CTA_DTA
   isbase: false
-  len: 0.564622
   path: inp
 molecule:
   fracs: []
@@ -32,6 +31,7 @@ molecule:
   npick: 1
   resnm: DTA
 other:
+  ldpd: 0.564622
   minDist: 0.5
   nlatt: 0
   nlatx: 0
@@ -44,7 +44,6 @@ output:
   ext: .dlm
   file: CONFIG_CLI_FIELD_CTA_DTA_DTA_rod_mi0_mx6_lr16_fxz
   isbase: true
-  len: 0.564622
   path: .
 shape:
   lring: 16

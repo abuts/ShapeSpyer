@@ -27,13 +27,13 @@ sys.path.insert(0, os.path.abspath('..'))
 # -- Project information -----------------------------------------------------
 
 project = 'shapespyer'
-copyright = '2021, Dr Andrey Brukhno'
+copyright = '2020-2023, Dr Andrey Brukhno'
 author = 'Dr Andrey Brukhno'
 
 # The short X.Y version
-version = '0.1.4.dev'
+version = '0.1.5.dev'
 # The full version, including alpha/beta/rc tags
-release = '0.1.4 (Beta)'
+release = '0.1.5 (Beta)'
 
 
 # -- General configuration ---------------------------------------------------

@@ -44,12 +44,11 @@ import os, sys, getopt
 import numpy as npy
 from numpy import sin, cos, double, random
 
-from basics.help import DMIN, BUFF #, \
-#                          UnitM, InvM0, InvM1, InvM2, mnmol, mnatm, molnm, \
-#                          beauty, help
+#global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
+#global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
 
 global HUGE; HUGE = 1.0e100
-global TINY; TINY = 1.0e-8
+global TINY; TINY = 1.0e-12
 
 global Pi; Pi = npy.pi
 global TwoPi; TwoPi = 2.0 * Pi
@@ -59,9 +58,9 @@ global InvM0; InvM0 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]
 global InvM1; InvM1 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]
 global InvM2; InvM2 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 0.0]]
 
-global mnmol; mnmol = []
-global mnatm; mnatm = []
-global molnm; molnm = []
+#global mnmol; mnmol = []
+#global mnatm; mnatm = []
+#global molnm; molnm = []
 
 random.seed(127)
 # random.seed()

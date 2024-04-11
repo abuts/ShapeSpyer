@@ -135,7 +135,7 @@ structure and store the output file with the coordinates in subdirectory ``out``
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -n 10  > out/shape_CTA10_ring_n10.log
+  $ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -l 10  > out/shape_CTA10_ring_n10.log
 
 Here we use the following options:
 
@@ -180,7 +180,7 @@ To reduce the minimum distance between molecules on the inner radius from 0.5 (d
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -n 10 --dmin=0.4  > out/shape_CTA10_ring_n10-dmin04.log
+  $ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -l 10 --dmin=0.4  > out/shape_CTA10_ring_n10-dmin04.log
 
 a) In the XY plane (from above):
 
@@ -192,7 +192,7 @@ Generate a 15-membered ring of C(10)TAB:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -n 15  > out/shape_CTA10_ring_n15.log
+  $ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -l 15  > out/shape_CTA10_ring_n15.log
 
 a) In the XY plane (from above):
 
@@ -210,7 +210,7 @@ To flatten the ring and reduce the minimum distance between molecules on the inn
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -n 15 --dmin=0.4 --fxz  > out/shape_CTA10_ring_n15-fxz-dmin=04.log
+  $ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -l 15 --dmin=0.4 --fxz  > out/shape_CTA10_ring_n15-fxz-dmin=04.log
 
 a) In the XY plane (from above):
 
@@ -228,7 +228,7 @@ Generate a 15-membered ring with 'idealised' (stretched out) CTAB molecules:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ring' -r 'CTA' -n 15 --dmin=0.4  > out/shape_CTA10_ringS_n15-dmin04.log
+  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ring' -r 'CTA' -l 15 --dmin=0.4  > out/shape_CTA10_ringS_n15-dmin04.log
 
 a) In the XY plane (from above):
 
@@ -258,7 +258,7 @@ in the largest ring* fitting the required *ball arrangement*.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -n 15 --dmin=0.4  > out/shape_CTA10_ballS_n15-dmin04.log
+  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -l 15 --dmin=0.4  > out/shape_CTA10_ballS_n15-dmin04.log
 
 The number of molecules that were generated can be found in the last line of the log file -
 it is 52 in this case (at this stage the script cannot take in the total number of molecules from the input, 
@@ -268,7 +268,7 @@ Generate a 'ball' with 16  molecules on its '*equator*':
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -n 16 --dmin=0.4  > out/shape_CTA10_ballS_n16-dmin04.log
+  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -l 16 --dmin=0.4  > out/shape_CTA10_ballS_n16-dmin04.log
 
 Upon checking the output file 'out/configS_rod_CTA-15_ndte-8.gro' (look for the index of the last molecule), the resulting structure contains 62 molecules.
 
@@ -287,7 +287,7 @@ to form the caps is automatically adjusted to fit the arrangement.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='rod' -r 'CTA' -n 15 -t 8 --dmin=0.4  > out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
+  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='rod' -r 'CTA' -l 15 -t 8 --dmin=0.4  > out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
 
 Upon checking the output file ``out/configS_rod_CTA-15_ndte-8.gro`` (look for the index of the last molecule), the resulting structure contains 168 molecules.
 
@@ -487,7 +487,7 @@ To monitor the progress of execution, enter:
 
 .. code-block:: text
 
-  $ tail -n 11 nohup.out; echo
+  $ tail -l 11 nohup.out; echo
   Using 16 MPI threads
   Using 1 OpenMP thread per tMPI thread
 

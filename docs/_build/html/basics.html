@@ -1,0 +1,627 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>basics package &#8212; shapespyer 0.1.5 (Beta) documentation</title>
+    <link rel="stylesheet" href="_static/nature.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <script type="text/javascript" src="_static/language_data.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="designs package" href="designs.html" />
+    <link rel="prev" title="Library / API" href="modules.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="designs.html" title="designs package"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="modules.html" title="Library / API"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="basics-package">
+<h1>basics package<a class="headerlink" href="#basics-package" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="module-basics.input">
+<span id="basics-input-module"></span><h2>basics.input module<a class="headerlink" href="#module-basics.input" title="Permalink to this headline">¶</a></h2>
+<span class="target" id="module-input"></span><dl class="class">
+<dt id="basics.input.InputParser">
+<em class="property">class </em><code class="descclassname">basics.input.</code><code class="descname">InputParser</code><a class="headerlink" href="#basics.input.InputParser" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Class <strong>InputParser()</strong> - parses and stores the input (arguments and flags) from CLI or Yaml file</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>_options</strong><strong>[</strong><strong>'input'</strong><strong>]</strong><strong>[</strong><strong>'path'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Directory containing the input file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'output'</strong><strong>]</strong><strong>[</strong><strong>'path'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Directory containing the output file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'input'</strong><strong>]</strong><strong>[</strong><strong>'file'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Input file containing structural information</li>
+<li><strong>_options</strong><strong>[</strong><strong>'input'</strong><strong>]</strong><strong>[</strong><strong>'base'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Basename of input file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'input'</strong><strong>]</strong><strong>[</strong><strong>'ext'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Extension of input file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'input'</strong><strong>]</strong><strong>[</strong><strong>'box'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Input file specifying box dimensions (3 values) or cell matrix (9 values)</li>
+<li><strong>_options</strong><strong>[</strong><strong>'output'</strong><strong>]</strong><strong>[</strong><strong>'file'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Output configuration file name</li>
+<li><strong>_options</strong><strong>[</strong><strong>'output'</strong><strong>]</strong><strong>[</strong><strong>'base'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Basename of the output configuration file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'output'</strong><strong>]</strong><strong>[</strong><strong>'ext'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Extension of the output configuration file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'shape'</strong><strong>]</strong><strong>[</strong><strong>'type'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.12)"><em>str</em></a>) – Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}</li>
+<li><strong>_options</strong><strong>[</strong><strong>'shape'</strong><strong>]</strong><strong>[</strong><strong>'radius'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Radius of internal cavity in the centre of the output structure</li>
+<li><strong>_options</strong><strong>[</strong><strong>'shape'</strong><strong>]</strong><strong>[</strong><strong>'lring'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of molecules in the largest ring within the output structure</li>
+<li><strong>_options</strong><strong>[</strong><strong>'shape'</strong><strong>]</strong><strong>[</strong><strong>'turns'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of full turns in a ‘rod’ (i.e. stack of rings) or a band spiral</li>
+<li><strong>_options</strong><strong>[</strong><strong>'shape'</strong><strong>]</strong><strong>[</strong><strong>'nstep'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of layer steps per turn in a pitched band</li>
+<li><strong>_options</strong><strong>[</strong><strong>'molecule'</strong><strong>]</strong><strong>[</strong><strong>'npick'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of molecules (species) to pick up from input</li>
+<li><strong>_options</strong><strong>[</strong><strong>'molecule'</strong><strong>]</strong><strong>[</strong><strong>'names'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – Name(s) of molecular species to pick up from input</li>
+<li><strong>_options</strong><strong>[</strong><strong>'molecule'</strong><strong>]</strong><strong>[</strong><strong>'molids'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – Index(ices)  of molecular species to pick up from input</li>
+<li><strong>_options</strong><strong>[</strong><strong>'molecule'</strong><strong>]</strong><strong>[</strong><strong>'fracs'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – Composition: fractions of molecular species in the output structure</li>
+<li><strong>_options</strong><strong>[</strong><strong>'molecule'</strong><strong>]</strong><strong>[</strong><strong>'mint'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – ‘Interior’ atom indices (one per input species), closer to the centre</li>
+<li><strong>_options</strong><strong>[</strong><strong>'molecule'</strong><strong>]</strong><strong>[</strong><strong>'mext'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – ‘Exterior’ atom indices (one per input species), farther from the centre</li>
+<li><strong>_options</strong><strong>[</strong><strong>'angle'</strong><strong>]</strong><strong>[</strong><strong>'alpha'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Initial azimuth angle (in XY plane), for molecules on the ‘equator’ ring</li>
+<li><strong>_options</strong><strong>[</strong><strong>'angle'</strong><strong>]</strong><strong>[</strong><strong>'theta'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Initial altitude angle (w.r.t. OZ axis), for molecules on the ‘equator’ ring</li>
+<li><strong>_options</strong><strong>[</strong><strong>'other'</strong><strong>]</strong><strong>[</strong><strong>'minDist'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Minimum distance between ‘bone’ atoms in the generated structure</li>
+<li><strong>_options</strong><strong>[</strong><strong>'other'</strong><strong>]</strong><strong>[</strong><strong>'sbuff'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Solvation buffer size around the generated structure</li>
+<li><strong>_options</strong><strong>[</strong><strong>'other'</strong><strong>]</strong><strong>[</strong><strong>'nlatt'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – 3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice</li>
+<li><strong>_options</strong><strong>[</strong><strong>'other'</strong><strong>]</strong><strong>[</strong><strong>'nlatx'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice</li>
+<li><strong>_options</strong><strong>[</strong><strong>'other'</strong><strong>]</strong><strong>[</strong><strong>'nlaty'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice</li>
+<li><strong>_options</strong><strong>[</strong><strong>'other'</strong><strong>]</strong><strong>[</strong><strong>'nlatz'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'rev'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – Reverse order of atom counting (as opposed to head-to-tail in amphiphiles)</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'pin'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – Create a ‘pinned-through’ ball or vesicle, i.e. with holes on its sides (ad hoc)</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'fxz'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – Use ‘XZ-flattened’ initial molecule orientation to minimise its ‘spread’ along Y axis</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'alignz'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – Align initial molecule configuration along Z axis (only valid with ‘smiles’ input for shape)</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'box'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – Read box dimensions or a cell matrix from a separate file</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'smiles'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – SMILES string is specified as molecule shape to create</li>
+<li><strong>_options</strong><strong>[</strong><strong>'flags'</strong><strong>]</strong><strong>[</strong><strong>'random'</strong><strong>]</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – Random placement of molecules in a ball or vesicle</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<dl class="method">
+<dt id="basics.input.InputParser.getOptions">
+<code class="descname">getOptions</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; dict<a class="headerlink" href="#basics.input.InputParser.getOptions" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getInpPath">
+<code class="descname">getInpPath</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getInpPath" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setInpPath">
+<code class="descname">setInpPath</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setInpPath" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getOutPath">
+<code class="descname">getOutPath</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getOutPath" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setOutPath">
+<code class="descname">setOutPath</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setOutPath" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getInpFile">
+<code class="descname">getInpFile</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getInpFile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setInpFile">
+<code class="descname">setInpFile</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setInpFile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getInpBase">
+<code class="descname">getInpBase</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getInpBase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setInpBase">
+<code class="descname">setInpBase</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setInpBase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getInpExt">
+<code class="descname">getInpExt</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getInpExt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setInpExt">
+<code class="descname">setInpExt</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setInpExt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getInpBox">
+<code class="descname">getInpBox</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getInpBox" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setInpBox">
+<code class="descname">setInpBox</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setInpBox" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getOutIsBase">
+<code class="descname">getOutIsBase</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getOutIsBase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setOutIsBase">
+<code class="descname">setOutIsBase</code><span class="sig-paren">(</span><em>val: bool = True</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setOutIsBase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getOutFile">
+<code class="descname">getOutFile</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getOutFile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setOutFile">
+<code class="descname">setOutFile</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setOutFile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getOutBase">
+<code class="descname">getOutBase</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getOutBase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setOutBase">
+<code class="descname">setOutBase</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setOutBase" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getOutExt">
+<code class="descname">getOutExt</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getOutExt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setOutExt">
+<code class="descname">setOutExt</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setOutExt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolResnm">
+<code class="descname">getMolResnm</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getMolResnm" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolResnm">
+<code class="descname">setMolResnm</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolResnm" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolNames">
+<code class="descname">getMolNames</code><span class="sig-paren">(</span><em>) -&gt; (&lt;class 'list'&gt;</em>, <em>&lt;class 'str'&gt;</em><span class="sig-paren">)</span><a class="headerlink" href="#basics.input.InputParser.getMolNames" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolNames">
+<code class="descname">setMolNames</code><span class="sig-paren">(</span><em>value: (&lt;class 'list'&gt;</em>, <em>&lt;class 'str'&gt;)</em>, <em>index: int = -1</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolNames" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.delMolNames">
+<code class="descname">delMolNames</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.delMolNames" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolFracs">
+<code class="descname">getMolFracs</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; list<a class="headerlink" href="#basics.input.InputParser.getMolFracs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolFracs">
+<code class="descname">setMolFracs</code><span class="sig-paren">(</span><em>value: (&lt;class 'list'&gt;</em>, <em>&lt;class 'int'&gt;)</em>, <em>index: int = -1</em>, <em>append=True</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolFracs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.delMolFracs">
+<code class="descname">delMolFracs</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.delMolFracs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolMint">
+<code class="descname">getMolMint</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; list<a class="headerlink" href="#basics.input.InputParser.getMolMint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolMint">
+<code class="descname">setMolMint</code><span class="sig-paren">(</span><em>value: (&lt;class 'list'&gt;</em>, <em>&lt;class 'int'&gt;)</em>, <em>index: int = -1</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolMint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.delMolMint">
+<code class="descname">delMolMint</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.delMolMint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolMext">
+<code class="descname">getMolMext</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; list<a class="headerlink" href="#basics.input.InputParser.getMolMext" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolMext">
+<code class="descname">setMolMext</code><span class="sig-paren">(</span><em>value: (&lt;class 'list'&gt;</em>, <em>&lt;class 'int'&gt;)</em>, <em>index: int = -1</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolMext" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.delMolMext">
+<code class="descname">delMolMext</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.delMolMext" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolIDs">
+<code class="descname">getMolIDs</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getMolIDs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolIDs">
+<code class="descname">setMolIDs</code><span class="sig-paren">(</span><em>value: int</em>, <em>index: int = -1</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolIDs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.delMolIDs">
+<code class="descname">delMolIDs</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.delMolIDs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolID">
+<code class="descname">getMolID</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getMolID" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolID">
+<code class="descname">setMolID</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolID" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMolNpick">
+<code class="descname">getMolNpick</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getMolNpick" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMolNpick">
+<code class="descname">setMolNpick</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMolNpick" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getShapeType">
+<code class="descname">getShapeType</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; str<a class="headerlink" href="#basics.input.InputParser.getShapeType" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setShapeType">
+<code class="descname">setShapeType</code><span class="sig-paren">(</span><em>value: str</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setShapeType" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getShapeRadius">
+<code class="descname">getShapeRadius</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; float<a class="headerlink" href="#basics.input.InputParser.getShapeRadius" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setShapeRadius">
+<code class="descname">setShapeRadius</code><span class="sig-paren">(</span><em>value: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setShapeRadius" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getShapeLring">
+<code class="descname">getShapeLring</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getShapeLring" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setShapeLring">
+<code class="descname">setShapeLring</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setShapeLring" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getShapeTurns">
+<code class="descname">getShapeTurns</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getShapeTurns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setShapeTurns">
+<code class="descname">setShapeTurns</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setShapeTurns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getShapeNstep">
+<code class="descname">getShapeNstep</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getShapeNstep" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setShapeNstep">
+<code class="descname">setShapeNstep</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setShapeNstep" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getAlpha">
+<code class="descname">getAlpha</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; float<a class="headerlink" href="#basics.input.InputParser.getAlpha" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setAlpha">
+<code class="descname">setAlpha</code><span class="sig-paren">(</span><em>value: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setAlpha" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getTheta">
+<code class="descname">getTheta</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; float<a class="headerlink" href="#basics.input.InputParser.getTheta" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setTheta">
+<code class="descname">setTheta</code><span class="sig-paren">(</span><em>value: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setTheta" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getSolvBuff">
+<code class="descname">getSolvBuff</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; float<a class="headerlink" href="#basics.input.InputParser.getSolvBuff" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setSolvBuff">
+<code class="descname">setSolvBuff</code><span class="sig-paren">(</span><em>value: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setSolvBuff" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getMinDist">
+<code class="descname">getMinDist</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; float<a class="headerlink" href="#basics.input.InputParser.getMinDist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setMinDist">
+<code class="descname">setMinDist</code><span class="sig-paren">(</span><em>value: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setMinDist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getNlatt">
+<code class="descname">getNlatt</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getNlatt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setNlatt">
+<code class="descname">setNlatt</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setNlatt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getNlatx">
+<code class="descname">getNlatx</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getNlatx" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setNlatx">
+<code class="descname">setNlatx</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setNlatx" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getNlaty">
+<code class="descname">getNlaty</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; int<a class="headerlink" href="#basics.input.InputParser.getNlaty" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setNlaty">
+<code class="descname">setNlaty</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setNlaty" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getNlatz">
+<code class="descname">getNlatz</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#basics.input.InputParser.getNlatz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setNlatz">
+<code class="descname">setNlatz</code><span class="sig-paren">(</span><em>value: int</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setNlatz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagRev">
+<code class="descname">getFlagRev</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagRev" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagRev">
+<code class="descname">setFlagRev</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagRev" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagPin">
+<code class="descname">getFlagPin</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagPin" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagPin">
+<code class="descname">setFlagPin</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagPin" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagFxz">
+<code class="descname">getFlagFxz</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagFxz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagFxz">
+<code class="descname">setFlagFxz</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagFxz" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagAlignZ">
+<code class="descname">getFlagAlignZ</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagAlignZ" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagAlignZ">
+<code class="descname">setFlagAlignZ</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagAlignZ" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagWav">
+<code class="descname">getFlagWav</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagWav" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagWav">
+<code class="descname">setFlagWav</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagWav" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagBox">
+<code class="descname">getFlagBox</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagBox" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagBox">
+<code class="descname">setFlagBox</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagBox" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagSmiles">
+<code class="descname">getFlagSmiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagSmiles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagSmiles">
+<code class="descname">setFlagSmiles</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagSmiles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.getFlagRandom">
+<code class="descname">getFlagRandom</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; bool<a class="headerlink" href="#basics.input.InputParser.getFlagRandom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.setFlagRandom">
+<code class="descname">setFlagRandom</code><span class="sig-paren">(</span><em>value: bool</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#basics.input.InputParser.setFlagRandom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.readYaml">
+<code class="descname">readYaml</code><span class="sig-paren">(</span><em>yamlName</em><span class="sig-paren">)</span><a class="headerlink" href="#basics.input.InputParser.readYaml" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a .yaml file containing a set of parameters, and updates the options dictionary (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with these parameters accordingly.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>yamlName</strong> – a file containing a set of parameters</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">None</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="basics.input.InputParser.parseCLI">
+<code class="descname">parseCLI</code><span class="sig-paren">(</span><em>argv</em><span class="sig-paren">)</span><a class="headerlink" href="#basics.input.InputParser.parseCLI" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a set of command-line arguments, and updates the options dictionary (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with the parameters accordingly.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>argv</strong> – a list of the user-specified command-line arguments</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">None</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">basics package</a><ul>
+<li><a class="reference internal" href="#module-basics.input">basics.input module</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="modules.html"
+                        title="previous chapter"><strong>Library / API</strong></a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="designs.html"
+                        title="next chapter">designs package</a></p>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/basics.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="designs.html" title="designs package"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="modules.html" title="Library / API"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
+    </div>
+  </body>
+</html>

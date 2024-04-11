@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Example 1: SDS &#8212; shapespyer 0.1.4 (Beta) documentation</title>
+    <title>Example 1: SDS &#8212; shapespyer 0.1.5 (Beta) documentation</title>
     <link rel="stylesheet" href="_static/nature.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="examples.html" title="Examples"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li> 
       </ul>
     </div>  
 
@@ -154,7 +154,7 @@ the main ‘<em>building blocks</em>’ when creating other assemblies, such as 
 Therefore, it is important to master shaping up rings to perfection.</p>
 <p>The following command will take file <code class="docutils literal notranslate"><span class="pre">inp/SDS-single1.gro</span></code> as input, create a molecular ring
 structure and store the output file with the coordinates in subdirectory <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -n 16
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -l 16
 </pre></div>
 </div>
 <p>Here we use the following options:</p>
@@ -167,7 +167,7 @@ configuration;</p>
 <p><strong>-s</strong> stands for the <em>shape</em> specification, which takes <strong>ring</strong> as an argument in this case;</p>
 <p><strong>-r</strong> stands for the <em>residue name(s)</em> to be found and matched in the input configuration file
 (<strong>SDS</strong> in this case);</p>
-<p><strong>-n</strong> takes a whole number as an argument, specifying the number of molecules in the ring.</p>
+<p><strong>-l</strong> takes a whole number as an argument, specifying the number of molecules in the ring.</p>
 <p>By default, the command given above will throw some information on the screen, related
 to the progress made by the script (plus error messages if any), which might clutter the terminal
 view. It is, however, easy to redirect this output to a <em>log file</em> by appending the command with
@@ -184,7 +184,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 </ol>
 <a class="reference internal image-reference" href="_images/SDS-ring1-N16-z0.png"><img alt="SDS ring configuration viewed along Z axiz" src="_images/SDS-ring1-N16-z0.png" style="width: 300px;" /></a>
 <p>Compare this configuration with the one generated for the second SDS sample input:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single2.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -n 16
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single2.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -l 16
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -201,8 +201,8 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 </div>
 <p>There is, however, an option <code class="docutils literal notranslate"><span class="pre">--fxz</span></code> that allows for automatically flattening the ring(s) by minimizing
 the molecules’ thickness in Z dimension, even when the original molecular configuration is not straight:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -n 16 --fxz
-$ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -n 16 --fxz
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -l 16 --fxz
+$ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -l 16 --fxz
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -214,7 +214,7 @@ $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring
 </ol>
 <a class="reference internal image-reference" href="_images/SDS-ring2-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring2-N16-fxz-z0.png" style="width: 300px;" /></a>
 <p>Compare the previous configurations with the outcome of the following command:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -n 16 --mint=41 --mext=0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;SDS&#39; -l 16 --mint=41 --mext=0
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -245,7 +245,7 @@ in the input files at hand and, if necessary, redefine the ‘bone’ vector by 
 <p>To generate a spherical micelle, we simply replace the argument <code class="docutils literal notranslate"><span class="pre">ring</span></code> for <code class="docutils literal notranslate"><span class="pre">ball</span></code>. Noting that the straightened
 molecular configuration above allows for placing SDS molecules closer to each other around the center, we can use
 the <code class="docutils literal notranslate"><span class="pre">--dmin</span></code> option to reduce the minimal distance between the interior ‘bone’ atoms:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s ball -r SDS -n 16 --fxz --dmin=0.4 &gt; shapeS-SDS-ball-16-dmin4A-fxz.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz --dmin=0.4 &gt; shapeS-SDS-ball-16-dmin4A-fxz.log
 </pre></div>
 </div>
 <p>Note that here <code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">16</span></code> corresponds to the <em>max number of molecules on the equatorial ring</em> in the ball arrangement.
@@ -261,7 +261,7 @@ the last line of the log file - it is 62 in this case.</p>
 This time we use keyword <code class="docutils literal notranslate"><span class="pre">rod</span></code> (instead of <code class="docutils literal notranslate"><span class="pre">ring</span></code> or <code class="docutils literal notranslate"><span class="pre">ball</span></code>) and add the number of <em>turns</em>
 along its length by using an extra option ‘<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10</span></code>’. Note that the number of molecules necessary
 to form the caps is automatically adjusted to fit the arrangement.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s rod -r SDS -n 16 -t 10 --fxz --dmin=0.4 &gt; shapeS-SDS-rod-16-dmin4A-fxz-t10.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SO4C12.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz --dmin=0.4 &gt; shapeS-SDS-rod-16-dmin4A-fxz-t10.log
 </pre></div>
 </div>
 <p>The resulting molecular structure <code class="docutils literal notranslate"><span class="pre">configS-rod_SDS-16-fxz_ndte-10.gro</span></code> is illustrated below.</p>
@@ -453,7 +453,7 @@ PID    USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM  TIME+ COMMAND
 as one of the currently executed programs with high priority. If it is not found in the table, then
 something went wrong!</p>
 <p>To monitor the progress of execution, enter:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ tail -n 11 nohup.out; echo
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ tail -l 11 nohup.out; echo
 Using 16 MPI threads
 Using 1 OpenMP thread per tMPI thread
 
@@ -559,7 +559,7 @@ utility called <code class="docutils literal notranslate"><span class="pre">ana-
   Usage:
   ======
 
-  ana-solvent.py3 [-d &lt;dio&gt;] -i &lt;inp&gt; -o &lt;out&gt; -x &lt;ext&gt; -s &lt;solvent&gt; -n &lt;nsatm&gt; -r &lt;rs&gt; [-c &lt;cluster&gt; -a &lt;atoms&gt;]
+  ana-solvent.py3 [-d &lt;dio&gt;] -i &lt;inp&gt; -o &lt;out&gt; -x &lt;ext&gt; -s &lt;solvent&gt; -l &lt;nsatm&gt; -r &lt;rs&gt; [-c &lt;cluster&gt; -a &lt;atoms&gt;]
 
   --dio=&lt;dio&gt; : in/out directory (optional) {.}
   --box=&lt;box&gt; : input  file with box dimensions: Lx Ly Lz {config.box}
@@ -589,7 +589,7 @@ rearrange the original configuration so that a cluster of solute molecules is pl
 <p>For the purpose of illustarting the usage of the script, we can run it on the final configuration
 of the energy minimisation stage (i.e. in <code class="docutils literal notranslate"><span class="pre">eq0</span></code>) where the micelle’s center of mass deviates
 very little from the box center:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -s TIP3 -n 3 -r 1.0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ana-solvent.py3 -d eq0 -b SDS62-NAT62-wTIP3-eq0-box.gro -i SDS62-NAT62-wTIP3-eq0.gro -o SDS62-NAT62-wTIP3-eq0 -x .gro -s TIP3 -l 3 -r 1.0
 
 Input file extension: &#39;.gro&#39;
 
@@ -818,11 +818,11 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
         <li class="right" >
           <a href="examples.html" title="Examples"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2021, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
     </div>
   </body>

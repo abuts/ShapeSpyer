@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>stage package &#8212; shapespyer 0.1.4 (Beta) documentation</title>
+    <title>stage package &#8212; shapespyer 0.1.5 (Beta) documentation</title>
     <link rel="stylesheet" href="_static/nature.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -16,7 +16,7 @@
     <script type="text/javascript" src="_static/language_data.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="smio package" href="smio.html" /> 
+    <link rel="prev" title="ioports package" href="ioports.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>Navigation</h3>
@@ -28,9 +28,9 @@
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="smio.html" title="smio package"
+          <a href="ioports.html" title="ioports package"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li> 
       </ul>
     </div>  
@@ -220,6 +220,126 @@
 <dt id="stage.protospecies.Molecule">
 <em class="property">class </em><code class="descclassname">stage.protospecies.</code><code class="descname">Molecule</code><span class="sig-paren">(</span><em>mindx: int = 0</em>, <em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#stage.protospecies.AtomSet" title="stage.protospecies.AtomSet"><code class="xref py py-class docutils literal notranslate"><span class="pre">stage.protospecies.AtomSet</span></code></a></p>
+<dl class="method">
+<dt id="stage.protospecies.Molecule.guessBondsFromDistances">
+<code class="descname">guessBondsFromDistances</code><span class="sig-paren">(</span><em>crdScale: float = 1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.guessBondsFromDistances" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.guessBondsFromAtomNames">
+<code class="descname">guessBondsFromAtomNames</code><span class="sig-paren">(</span><em>crdScale: float = 1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.guessBondsFromAtomNames" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.assignBonds">
+<code class="descname">assignBonds</code><span class="sig-paren">(</span><em>crdScale: float = 1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.assignBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getBondDist">
+<code class="descname">getBondDist</code><span class="sig-paren">(</span><em>aid1</em>, <em>aid2</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBondDist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setSmlBonds">
+<code class="descname">setSmlBonds</code><span class="sig-paren">(</span><em>topology: list</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmlBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getSmlBonds">
+<code class="descname">getSmlBonds</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getSmlBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setSmlAngles">
+<code class="descname">setSmlAngles</code><span class="sig-paren">(</span><em>topology: list</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmlAngles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getSmlAngles">
+<code class="descname">getSmlAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getSmlAngles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setBonds">
+<code class="descname">setBonds</code><span class="sig-paren">(</span><em>bondList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getBonds">
+<code class="descname">getBonds</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setTopBonds">
+<code class="descname">setTopBonds</code><span class="sig-paren">(</span><em>bndDictList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setTopBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getTopBonds">
+<code class="descname">getTopBonds</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopBonds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setAngles">
+<code class="descname">setAngles</code><span class="sig-paren">(</span><em>angleList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setAngles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getAngles">
+<code class="descname">getAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getAngles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setTopAngles">
+<code class="descname">setTopAngles</code><span class="sig-paren">(</span><em>angDictList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setTopAngles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getTopAngles">
+<code class="descname">getTopAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopAngles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setBonesFromSmiles">
+<code class="descname">setBonesFromSmiles</code><span class="sig-paren">(</span><em>smilesTopology: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesFromSmiles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setBonesBnd">
+<code class="descname">setBonesBnd</code><span class="sig-paren">(</span><em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesBnd" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setBonesAng">
+<code class="descname">setBonesAng</code><span class="sig-paren">(</span><em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesAng" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.setSmilesTopology">
+<code class="descname">setSmilesTopology</code><span class="sig-paren">(</span><em>smilesTopology: list</em>, <em>atomStyle: int = 0</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmilesTopology" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.getTopology">
+<code class="descname">getTopology</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopology" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.resetAtomNamesFromTop">
+<code class="descname">resetAtomNamesFromTop</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.resetAtomNamesFromTop" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.writeITP">
+<code class="descname">writeITP</code><span class="sig-paren">(</span><em>fname: str = ''</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.Molecule.writeITP" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="method">
+<dt id="stage.protospecies.Molecule.writeTop2YAML">
+<code class="descname">writeTop2YAML</code><span class="sig-paren">(</span><em>fname: str = ''</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.Molecule.writeTop2YAML" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="method">
 <dt id="stage.protospecies.Molecule.copy">
 <code class="descname">copy</code><span class="sig-paren">(</span><em>mindx: int = -1</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.copy" title="Permalink to this definition">¶</a></dt>
@@ -489,8 +609,8 @@
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="smio.html"
-                        title="previous chapter">smio package</a></p>
+  <p class="topless"><a href="ioports.html"
+                        title="previous chapter">ioports package</a></p>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
     <ul class="this-page-menu">
@@ -524,14 +644,14 @@
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="smio.html" title="smio package"
+          <a href="ioports.html" title="ioports package"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2021, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
     </div>
   </body>

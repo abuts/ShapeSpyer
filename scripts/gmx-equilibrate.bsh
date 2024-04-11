@@ -46,9 +46,15 @@ cat <<EOF
  The following files must be found in the current directory:
 
  <task_name>.top
- <task_name>.gro [<task_name>-prest.gro as reference for position restraints]
+ <task_name>.gro [<task_name>-posres.gro as reference for position restraints]
  <task_name>-<stage#1>.gro or <task_name>-<stage#1>-ini.gro
  <task_name>-<stage#1>.mdp [... <task_name>-<stage#2>.mdp]
+
+NOTE: For applying position restraints to more than one (first) solute species in the system,
+input file 'solutes-posres.txt' must be found in the working directory, containing only 
+one line with a correctly formatted list of species, e.g. "SDS|CTA". If this file not found,
+positions restraints (if any specified in .itp and .mdp files) will only be applied to the 
+first species found in .gro (and .top) files.
 
 EOF
    exit 0
@@ -120,20 +126,20 @@ fi
 
 if [ $iter -eq 0 ] ; then
   if [ -f ${TNAME}.gro ] ; then
-    if ! [ -f ${TNAME}.ndx ] ; then
+    if [ ! -f ${TNAME}.ndx ] ; then
       echo "q" | gmx make_ndx -f ${TNAME}.gro -o ${TNAME}.ndx
     fi
   else
     echo
     echo "The initial configuration file '${TNAME}.gro' is missing - FULL STOP!"
     echo
-    exit -1
+    exit 1
   fi
-  if ! [ -f ${TNAME}.top ] ; then
+  if [ ! -f ${TNAME}.top ] ; then
     echo
     echo "The initial topology file '${TNAME}.top' is missing - FULL STOP!"
     echo
-    exit -2
+    exit 2
   fi
 fi
 
@@ -143,11 +149,11 @@ while [ ${iter} -le ${itermax} ]; do
 
     SNAME="${TNAME}-${STAGE}${iter}"
 
-    if ! [ -f ${SNAME}.top ] ; then 
+    if [ ! -f ${SNAME}.top ] ; then 
         cp -v ${TNAME}.top ${SNAME}.top
     fi
 
-    if ! [ -f ${SNAME}.gro ] ; then
+    if [ ! -f ${SNAME}.gro ] ; then
 
         if [ -f ${SNAME}-ini.gro ] ; then
             cp -v ${SNAME}-ini.gro ${SNAME}.gro
@@ -163,39 +169,64 @@ while [ ${iter} -le ${itermax} ]; do
             echo
             cp -v ${STAGE}${piter}/${TNAME}-${STAGE}${piter}.gro ${SNAME}-ini.gro
             cp -v ${SNAME}-ini.gro ${SNAME}.gro
-        elif ! [ -f ${STAGE}${piter}/${TNAME}-${STAGE}${piter}.gro ] ; then
+        elif [ ! -f ${STAGE}${piter}/${TNAME}-${STAGE}${piter}.gro ] ; then
             echo
             echo "No suitable configuration found (check for ${TNAME}.gro or ./${STAGE}${piter}/${TNAME}-${STAGE}${piter}.gro ) - FULL STOP!"
             echo
-            exit -1
+            exit 1
         fi # if [ -f ${SNAME}-ini.gro ] ... DONE
 
-    fi # if ! [ -f ${SNAME}.gro ] ... DONE
+    fi # if [ ! -f ${SNAME}.gro ] ... DONE
 
-    if ! [ -f ${SNAME}.tpr ]; then
+    if [ ! -f ${SNAME}.tpr ]; then
         #if grep -c "^define" ${SNAME}.mdp ; then # to count inclusions of the string "define" in the beginning of any line
         #if [ echo "$(grep '^define' ${SNAME}.mdp | grep -c DPOSRES)" ] ; then # to count inclusions of the string "define" in the beginning of any line
         if grep "^define" ${SNAME}.mdp | grep -c DPOSRES ; then # to count inclusions of the string "define" in the beginning of any line
+            #sed  -i -E 's/(([^[:space:]]+[[:space:]]+){3})[^[:space:]]+/\13.000/' SLT#-ION#-w#-prest.gro
+            #sed  -i -E 's/(([[:blank:]]+[0-9.]+){3}$)/   3\.000   3\.000   3\.000/1' SLT#-ION#-w#-prest.gro
+            #sed  -i -E 's/(^[[:blank:]]+[0-9]+SLT[[:blank:]]+(\w+[[:blank:]]+){2})(([[:blank:]]+[^[:space:]]+){3})/\1 3\.000   3\.000   3\.000/' SLT#-ION#-w#-prest.gro
+            #sed  -i -E 's/(\w+[[:blank:]]+C##[[:blank:]]+\w+[[:blank:]]+)(([[:blank:]]+[^[:space:]]+){3})/\1 3\.000   3\.000   3\.000/' SLT#-ION#-w#-prest.gro
             #echo
             echo "Found a macro for restraints ..."
-            if ! [ -f ${SNAME}-prest.gro ] ; then
+            if [ ! -f ${SNAME}-posres.gro ] ; then
                 echo
-                echo "The input file '${SNAME}-prest.gro' not found @ stage $iter - will try to substitute ..."
-                if [ -f ${TNAME}-prest.gro ] ; then
-                    echo "The input file '${TNAME}-prest.gro' found so doing:"
-                    echo "cp ${TNAME}-prest.gro  ${SNAME}-prest.gro"
-                    cp ${TNAME}-prest.gro  ${SNAME}-prest.gro
-                else
-                    echo "The input file '${TNAME}-prest.gro' not found so doing:"
-                    echo "cp ${SNAME}.gro  ${SNAME}-prest.gro"
-                    cp ${SNAME}.gro  ${SNAME}-prest.gro
+                echo "The input file '${SNAME}-posres.gro' not found @ stage $iter - will try to create ..."
+                
+                if [ -f ./solutes-posres.txt ]; then
+                    MNAMES=$(sed '1q;d' ./solutes-posres.txt | grep -E "^[[:blank:]]*(\w+\|)+")
                 fi
+                if [ "$MNAMES" == "" ]; then
+                    MNAMES="$(sed '3q;d' ${TNAME}.gro | sed -E 's/^[[:blank:]]+[0-9]+//1' | sed 's/ .*//' )"
+                    echo
+                    echo "Input file ./solutes-posres.txt not found - using position restraints for only for species '$MNAMES' ..."
+                fi
+                
                 echo
+                echo "Doing: gmx-posres-gro.bsh ${SNAME}.gro '${MNAME}'"
+                
+                gmx-posres-gro.bsh ${SNAME}.gro "${MNAME}"
+                
+                let "status = $?"
+                
+                if [ $status -ne 0 ]; then
+                  echo
+                  echo "The input file '${SNAME}-posres.gro' still not found - will try to substitute ..."
+                  if [ -f ${TNAME}-posres.gro ] ; then
+                      echo "The input file '${TNAME}-posres.gro' found so doing:"
+                      echo "cp ${TNAME}-posres.gro  ${SNAME}-posres.gro"
+                      cp ${TNAME}-posres.gro  ${SNAME}-posres.gro
+                  else
+                      echo "The input file '${TNAME}-posres.gro' not found so doing:"
+                      echo "cp ${SNAME}.gro  ${SNAME}-posres.gro"
+                      cp ${SNAME}.gro  ${SNAME}-posres.gro
+                  fi
+                  echo
+                fi
             fi
             echo "Found a macro for restraints so doing:"
-            echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-prest.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
+            echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-posres.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
             echo
-            gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-prest.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
+            gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}-posres.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4
         else
             echo "No macro for restraints found so doing:"
             echo "gmx grompp -f ${SNAME}.mdp -o ${SNAME}.tpr -c ${SNAME}.gro -r ${SNAME}.gro -p ${SNAME}.top > ${SNAME}-grompp.log -maxwarn 4"
@@ -242,7 +273,7 @@ while [ ${iter} -le ${itermax} ]; do
         echo
         echo "The input file '${SNAME}.tpr' not found (or 'gmx grompp' failed) - FULL STOP!"
         echo
-        exit -2
+        exit 2
     fi
 
     let iter++

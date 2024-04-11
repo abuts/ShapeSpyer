@@ -1,0 +1,252 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+
+InputParser.parseCLI(): Got dir_inp = 'inp' =?= dir_out = '.'
+
+InputParser.parseCLI(): Got dir_inp = 'inp' = dir_out = '.'
+
+InputParser.parseCLI(): Verbose mode is OFF
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Input cavity radius < 0.5 nm - reset!
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
+
+shape.py::main(): Input file extension: '.pdb'
+
+shape.py::main(): Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'POPC' =?= 'POPC' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', nitems: 0 } to the output list of species
+
+shape.py::main(): Initial user-provided output name = None
+shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape.py::main(): User-provided output file name base 'CLI_POPC-single' (given separately)
+shape.py::main(): User-provided output file extension '.pdb' (given separately or by default)
+
+shape.py::main(): base name = 'CLI_POPC-single_POPC_bilayer_ns10_cob' => 'CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' (fout) ...
+
+shape.py::main(): input-based output file name = 'CLI_POPC-single_POPC_bilayer_ns10_cob.pdb'
+shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
+shape.py::main(): Using Rmin = '0.5' for internal radius (if applicable)
+shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
+shape.py::main(): Doing: input 'POPC-single.pdb' => output 'CLI_POPC-single_POPC_bilayer_ns10_cob.pdb'
+
+pdbFile.readInMols(): Ready for reading PDB file 'inp/POPC-single.pdb' ...
+pdbFile.readInMols(): Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
+pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates '
+
+pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates  '
+
+pdbFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+pdbFile.readInMols(): Atom => { index: 1, name: 'N', type: 'N', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1628 -0.17620000000000002 1.1597 ] }
+pdbFile.readInMols(): Atom => { index: 2, name: 'C12', type: 'C12', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2376 -0.3129 1.1317000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 3, name: 'H12A', type: 'H12A', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.22940000000000002 -0.37250000000000005 1.2214 ] }
+pdbFile.readInMols(): Atom => { index: 4, name: 'H12B', type: 'H12B', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1904 -0.365 1.0498 ] }
+pdbFile.readInMols(): Atom => { index: 5, name: 'C13', type: 'C13', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0222 -0.20179999999999998 1.1969 ] }
+pdbFile.readInMols(): Atom => { index: 6, name: 'H13A', type: 'H13A', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.022500000000000003 -0.2752 1.2761 ] }
+pdbFile.readInMols(): Atom => { index: 7, name: 'H13B', type: 'H13B', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0347 -0.24780000000000002 1.1174 ] }
+pdbFile.readInMols(): Atom => { index: 8, name: 'H13C', type: 'H13C', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.032100000000000004 -0.119 1.2400000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 9, name: 'C14', type: 'C14', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1612 -0.07900000000000001 1.0423 ] }
+pdbFile.readInMols(): Atom => { index: 10, name: 'H14A', type: 'H14A', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.26389999999999997 -0.0829 1.0093 ] }
+pdbFile.readInMols(): Atom => { index: 11, name: 'H14B', type: 'H14B', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.136 0.023100000000000002 1.0669000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 12, name: 'H14C', type: 'H14C', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0912 -0.11020000000000002 0.9662000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 13, name: 'C15', type: 'C15', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2242 -0.1134 1.2850000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 14, name: 'H15A', type: 'H15A', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1837 -0.0154 1.3056 ] }
+pdbFile.readInMols(): Atom => { index: 15, name: 'H15B', type: 'H15B', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.20910000000000004 -0.17420000000000002 1.3730000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 16, name: 'H15C', type: 'H15C', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.33020000000000005 -0.098 1.2715 ] }
+pdbFile.readInMols(): Atom => { index: 17, name: 'C11', type: 'C11', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.38870000000000005 -0.2848 1.1003 ] }
+pdbFile.readInMols(): Atom => { index: 18, name: 'H11A', type: 'H11A', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.4232 -0.2484 1.1995 ] }
+pdbFile.readInMols(): Atom => { index: 19, name: 'H11B', type: 'H11B', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.4385 -0.3812 1.0768000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 20, name: 'P', type: 'P', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.5348 -0.1753 0.9168 ] }
+pdbFile.readInMols(): Atom => { index: 21, name: 'O13', type: 'O13', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.5595 -0.0383 0.9566000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 22, name: 'O14', type: 'O14', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.6302 -0.2795 0.9531000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 23, name: 'O12', type: 'O12', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.397 -0.1995 0.9851000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 24, name: 'O11', type: 'O11', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.4981 -0.1795 0.764 ] }
+pdbFile.readInMols(): Atom => { index: 25, name: 'C1', type: 'C1', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.3932 -0.252 0.7052 ] }
+pdbFile.readInMols(): Atom => { index: 26, name: 'HA', type: 'HA', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.42850000000000005 -0.2725 0.6018 ] }
+pdbFile.readInMols(): Atom => { index: 27, name: 'HB', type: 'HB', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.3682 -0.3511 0.7486 ] }
+pdbFile.readInMols(): Atom => { index: 28, name: 'C2', type: 'C2', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.26230000000000003 -0.1763 0.6939000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 29, name: 'HS', type: 'HS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2582 -0.1208 0.79 ] }
+pdbFile.readInMols(): Atom => { index: 30, name: 'O21', type: 'O21', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2777 -0.0772 0.5947 ] }
+pdbFile.readInMols(): Atom => { index: 31, name: 'C21', type: 'C21', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1865 0.019700000000000002 0.5973 ] }
+pdbFile.readInMols(): Atom => { index: 32, name: 'O22', type: 'O22', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0973 0.0362 0.6813 ] }
+pdbFile.readInMols(): Atom => { index: 33, name: 'C22', type: 'C22', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2267 0.1169 0.48840000000000006 ] }
+pdbFile.readInMols(): Atom => { index: 34, name: 'H2R', type: 'H2R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.3173 0.17300000000000001 0.52 ] }
+pdbFile.readInMols(): Atom => { index: 35, name: 'H2S', type: 'H2S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2425 0.049 0.40190000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 36, name: 'C3', type: 'C3', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1452 -0.2658 0.6753 ] }
+pdbFile.readInMols(): Atom => { index: 37, name: 'HX', type: 'HX', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1422 -0.3386 0.7592 ] }
+pdbFile.readInMols(): Atom => { index: 38, name: 'HY', type: 'HY', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.049600000000000005 -0.2096 0.6829000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 39, name: 'O31', type: 'O31', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.15400000000000003 -0.3417 0.553 ] }
+pdbFile.readInMols(): Atom => { index: 40, name: 'C31', type: 'C31', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.07690000000000001 -0.30710000000000004 0.45320000000000005 ] }
+pdbFile.readInMols(): Atom => { index: 41, name: 'O32', type: 'O32', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.014000000000000002 -0.22410000000000002 0.45670000000000005 ] }
+pdbFile.readInMols(): Atom => { index: 42, name: 'C32', type: 'C32', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11200000000000002 -0.386 0.3307 ] }
+pdbFile.readInMols(): Atom => { index: 43, name: 'H2X', type: 'H2X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2149 -0.42800000000000005 0.33170000000000005 ] }
+pdbFile.readInMols(): Atom => { index: 44, name: 'H2Y', type: 'H2Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0534 -0.4803 0.3256 ] }
+pdbFile.readInMols(): Atom => { index: 45, name: 'C23', type: 'C23', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1275 0.23330000000000004 0.45740000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 46, name: 'H3R', type: 'H3R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0955 0.2762 0.5548000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 47, name: 'H3S', type: 'H3S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1895 0.3064 0.4013 ] }
+pdbFile.readInMols(): Atom => { index: 48, name: 'C24', type: 'C24', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.012400000000000001 0.1785 0.37120000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 49, name: 'H4R', type: 'H4R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.055900000000000005 0.11160000000000002 0.2939 ] }
+pdbFile.readInMols(): Atom => { index: 50, name: 'H4S', type: 'H4S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0599 0.12050000000000001 0.43250000000000005 ] }
+pdbFile.readInMols(): Atom => { index: 51, name: 'C25', type: 'C25', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0703 0.2846 0.30190000000000006 ] }
+pdbFile.readInMols(): Atom => { index: 52, name: 'H5R', type: 'H5R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0961 0.3668 0.37210000000000004 ] }
+pdbFile.readInMols(): Atom => { index: 53, name: 'H5S', type: 'H5S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.009800000000000001 0.33640000000000003 0.22450000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 54, name: 'C26', type: 'C26', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.20110000000000003 0.2311 0.2397 ] }
+pdbFile.readInMols(): Atom => { index: 55, name: 'H6R', type: 'H6R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.18610000000000002 0.15080000000000002 0.1645 ] }
+pdbFile.readInMols(): Atom => { index: 56, name: 'H6S', type: 'H6S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.2727 0.19590000000000002 0.3171 ] }
+pdbFile.readInMols(): Atom => { index: 57, name: 'C27', type: 'C27', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.2556 0.3461 0.14880000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 58, name: 'H7R', type: 'H7R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.2957 0.42380000000000007 0.2174 ] }
+pdbFile.readInMols(): Atom => { index: 59, name: 'H7S', type: 'H7S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.17300000000000001 0.3855 0.0859 ] }
+pdbFile.readInMols(): Atom => { index: 60, name: 'C28', type: 'C28', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.36450000000000005 0.2891 0.054900000000000004 ] }
+pdbFile.readInMols(): Atom => { index: 61, name: 'H8R', type: 'H8R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.3113 0.22160000000000002 -0.015600000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 62, name: 'H8S', type: 'H8S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.4359 0.23090000000000002 0.1169 ] }
+pdbFile.readInMols(): Atom => { index: 63, name: 'C29', type: 'C29', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.4225 0.41769999999999996 -0.0063 ] }
+pdbFile.readInMols(): Atom => { index: 64, name: 'H91', type: 'H91', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.46840000000000004 0.4845 0.068 ] }
+pdbFile.readInMols(): Atom => { index: 65, name: 'C210', type: 'C210', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.42850000000000005 0.44580000000000003 -0.1342 ] }
+pdbFile.readInMols(): Atom => { index: 66, name: 'H101', type: 'H101', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.46740000000000004 0.5455 -0.1597 ] }
+pdbFile.readInMols(): Atom => { index: 67, name: 'C211', type: 'C211', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.375 0.3728 -0.24950000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 68, name: 'H11R', type: 'H11R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.2722 0.41440000000000005 -0.25630000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 69, name: 'H11S', type: 'H11S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.37120000000000003 0.2629 -0.23370000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 70, name: 'C212', type: 'C212', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.4281 0.40690000000000004 -0.394 ] }
+pdbFile.readInMols(): Atom => { index: 71, name: 'H12R', type: 'H12R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.422 0.516 -0.4141 ] }
+pdbFile.readInMols(): Atom => { index: 72, name: 'H12S', type: 'H12S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.3663 0.3642 -0.4758 ] }
+pdbFile.readInMols(): Atom => { index: 73, name: 'C213', type: 'C213', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.5721 0.3534 -0.40030000000000004 ] }
+pdbFile.readInMols(): Atom => { index: 74, name: 'H13R', type: 'H13R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.5766 0.2477 -0.36650000000000005 ] }
+pdbFile.readInMols(): Atom => { index: 75, name: 'H13S', type: 'H13S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6405000000000001 0.4132 -0.33630000000000004 ] }
+pdbFile.readInMols(): Atom => { index: 76, name: 'C214', type: 'C214', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6377 0.35190000000000005 -0.5402 ] }
+pdbFile.readInMols(): Atom => { index: 77, name: 'H14R', type: 'H14R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6042000000000001 0.2618 -0.5957 ] }
+pdbFile.readInMols(): Atom => { index: 78, name: 'H14S', type: 'H14S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.7451 0.3467 -0.512 ] }
+pdbFile.readInMols(): Atom => { index: 79, name: 'C215', type: 'C215', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6143000000000001 0.47550000000000003 -0.6334 ] }
+pdbFile.readInMols(): Atom => { index: 80, name: 'H15R', type: 'H15R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6438 0.5637 -0.5726 ] }
+pdbFile.readInMols(): Atom => { index: 81, name: 'H15S', type: 'H15S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.5058 0.4771 -0.6571 ] }
+pdbFile.readInMols(): Atom => { index: 82, name: 'C216', type: 'C216', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6921 0.47800000000000004 -0.7565000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 83, name: 'H16R', type: 'H16R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.796 0.4556 -0.7241 ] }
+pdbFile.readInMols(): Atom => { index: 84, name: 'H16S', type: 'H16S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6924000000000001 0.5793 -0.8021000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 85, name: 'C217', type: 'C217', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6396000000000001 0.3829 -0.8671 ] }
+pdbFile.readInMols(): Atom => { index: 86, name: 'H17R', type: 'H17R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.5405000000000001 0.40900000000000003 -0.91 ] }
+pdbFile.readInMols(): Atom => { index: 87, name: 'H17S', type: 'H17S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.6183000000000001 0.28450000000000003 -0.8201 ] }
+pdbFile.readInMols(): Atom => { index: 88, name: 'C218', type: 'C218', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.7419 0.3731 -0.987 ] }
+pdbFile.readInMols(): Atom => { index: 89, name: 'H18R', type: 'H18R', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.7080000000000001 0.2929 -1.056 ] }
+pdbFile.readInMols(): Atom => { index: 90, name: 'H18S', type: 'H18S', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.8445 0.3522 -0.9496000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 91, name: 'H18T', type: 'H18T', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.7406 0.47150000000000003 -1.0385 ] }
+pdbFile.readInMols(): Atom => { index: 92, name: 'C33', type: 'C33', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.083 -0.30000000000000004 0.20400000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 93, name: 'H3X', type: 'H3X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.027800000000000005 -0.292 0.20350000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 94, name: 'H3Y', type: 'H3Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1222 -0.19720000000000001 0.21930000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 95, name: 'C34', type: 'C34', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1345 -0.3608 0.0766 ] }
+pdbFile.readInMols(): Atom => { index: 96, name: 'H4X', type: 'H4X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2431 -0.384 0.07970000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 97, name: 'H4Y', type: 'H4Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.08310000000000001 -0.45730000000000004 0.056999999999999995 ] }
+pdbFile.readInMols(): Atom => { index: 98, name: 'C35', type: 'C35', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.10320000000000001 -0.2798 -0.057499999999999996 ] }
+pdbFile.readInMols(): Atom => { index: 99, name: 'H5X', type: 'H5X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0045 -0.253 -0.05330000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 100, name: 'H5Y', type: 'H5Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1525 -0.18020000000000003 -0.0574 ] }
+pdbFile.readInMols(): Atom => { index: 101, name: 'C36', type: 'C36', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1505 -0.3426 -0.19110000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 102, name: 'H6X', type: 'H6X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2602 -0.353 -0.1765 ] }
+pdbFile.readInMols(): Atom => { index: 103, name: 'H6Y', type: 'H6Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1091 -0.44470000000000004 -0.20470000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 104, name: 'C37', type: 'C37', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1115 -0.2553 -0.31610000000000005 ] }
+pdbFile.readInMols(): Atom => { index: 105, name: 'H7X', type: 'H7X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0009 -0.2544 -0.3264 ] }
+pdbFile.readInMols(): Atom => { index: 106, name: 'H7Y', type: 'H7Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1622 -0.15660000000000002 -0.31220000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 107, name: 'C38', type: 'C38', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1761 -0.3094 -0.4443 ] }
+pdbFile.readInMols(): Atom => { index: 108, name: 'H8X', type: 'H8X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.28550000000000003 -0.32160000000000005 -0.42960000000000004 ] }
+pdbFile.readInMols(): Atom => { index: 109, name: 'H8Y', type: 'H8Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1491 -0.41630000000000006 -0.4579 ] }
+pdbFile.readInMols(): Atom => { index: 110, name: 'C39', type: 'C39', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1349 -0.21880000000000002 -0.5648 ] }
+pdbFile.readInMols(): Atom => { index: 111, name: 'H9X', type: 'H9X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.026400000000000003 -0.22130000000000002 -0.5886 ] }
+pdbFile.readInMols(): Atom => { index: 112, name: 'H9Y', type: 'H9Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1654 -0.1168 -0.5331 ] }
+pdbFile.readInMols(): Atom => { index: 113, name: 'C310', type: 'C310', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.21480000000000002 -0.2523 -0.6913 ] }
+pdbFile.readInMols(): Atom => { index: 114, name: 'H10X', type: 'H10X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.3214 -0.2565 -0.6604000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 115, name: 'H10Y', type: 'H10Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.17390000000000003 -0.3469 -0.7329 ] }
+pdbFile.readInMols(): Atom => { index: 116, name: 'C311', type: 'C311', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1814 -0.142 -0.7906 ] }
+pdbFile.readInMols(): Atom => { index: 117, name: 'H11X', type: 'H11X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0721 -0.12440000000000001 -0.8005000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 118, name: 'H11Y', type: 'H11Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2343 -0.0478 -0.7646000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 119, name: 'C312', type: 'C312', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2433 -0.17070000000000002 -0.9284000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 120, name: 'H12X', type: 'H12X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.33730000000000004 -0.2283 -0.9151 ] }
+pdbFile.readInMols(): Atom => { index: 121, name: 'H12Y', type: 'H12Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1656 -0.22719999999999999 -0.9842000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 122, name: 'C313', type: 'C313', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2615 -0.0439 -1.0124000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 123, name: 'H13X', type: 'H13X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1617 0.0048000000000000004 -1.0151000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 124, name: 'H13Y', type: 'H13Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.34990000000000004 0.007000000000000001 -0.9683999999999999 ] }
+pdbFile.readInMols(): Atom => { index: 125, name: 'C314', type: 'C314', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.28740000000000004 -0.0832 -1.1560000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 126, name: 'H14X', type: 'H14X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.376 -0.14770000000000003 -1.1742000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 127, name: 'H14Y', type: 'H14Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.20040000000000002 -0.1385 -1.1976000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 128, name: 'C315', type: 'C315', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.3135 0.0378 -1.2459 ] }
+pdbFile.readInMols(): Atom => { index: 129, name: 'H15X', type: 'H15X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.22519999999999998 0.10420000000000001 -1.2333 ] }
+pdbFile.readInMols(): Atom => { index: 130, name: 'H15Y', type: 'H15Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.40599999999999997 0.08760000000000001 -1.2098000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 131, name: 'C316', type: 'C316', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.34800000000000003 -0.0027 -1.3887 ] }
+pdbFile.readInMols(): Atom => { index: 132, name: 'H16X', type: 'H16X', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.4277 -0.08020000000000001 -1.3882 ] }
+pdbFile.readInMols(): Atom => { index: 133, name: 'H16Y', type: 'H16Y', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.2605 -0.056799999999999996 -1.4306 ] }
+pdbFile.readInMols(): Atom => { index: 134, name: 'H16Z', type: 'H16Z', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.386 0.0816 -1.4503000000000001 ] }
+pdbFile.readInMols(): In total 1 'POPC' of 134 atom(s) found ... 
+
+pdbFile.readInMols(): Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
+pdbFile.readInMols(): File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+
+shape.py::main(): Total number of molecules OUT = 200
+shape.py::main(): Molecule distribution = [200]
+
+MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
+
+shape.py::main(): MolSys resetting Elem.Mass... 26800.0 -> 152014.91999999914 (True)
+
+shape.py::main(): MolSys Rcom = Vec3 => [ 56.9110967518125 47.49999999999507 -7.499999999999274 ], Mass = 152014.92000001628
+shape.py::main(): MolSys Rcog = Vec3 => [ 57.49982089552112 47.50000000000199 -7.49999999999999 ], Ntot = 1
+
+
+MolecularSystem.getDims(): min_xyz, min_ids = [3.6980000000000004, -4.803, -28.730000000000004] @ (21, 43, 13414)
+MolecularSystem.getDims(): min_xyz, min_ids = [113.445, 99.803, 13.730000000000002] @ (25549, 14649, 14)
+
+shape.py::main(): MolSys cbox [] -> [109.747 104.606  52.46 ]; rcob = Vec3 => [ -58.5715 -47.5 7.500000000000001 ]
+
+shape.py::main(): MolSys placing bounding box at origin...
+
+shape.py::main(): MolSys Rcom = Vec3 => [ -1.6604032481811912 6.222247723077779e-16 1.3162447106510687e-16 ], Mass = 152014.91999999914
+shape.py::main(): MolSys Rcog = Vec3 => [ -1.0716791044776453 -7.105427357601002e-17 -2.6645352591003756e-17 ], Ntot = 1
+
+pdbFile.writeOutMols(): Ready for writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' from line # 0 ...
+pdbFile.writeOutMols(): Writing molecule '1POPC' into PDB file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '2POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '3POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '4POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '5POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '6POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '7POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '8POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '9POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '10POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '20POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '30POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '40POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '50POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '60POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '70POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '80POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '90POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '100POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '200POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' ...

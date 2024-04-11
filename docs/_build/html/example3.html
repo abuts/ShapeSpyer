@@ -6,7 +6,7 @@
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Example 3: mixed SDS-CTAB &#8212; shapespyer 0.1.4 (Beta) documentation</title>
+    <title>Example 3: mixed SDS-CTAB &#8212; shapespyer 0.1.5 (Beta) documentation</title>
     <link rel="stylesheet" href="_static/nature.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -34,7 +34,7 @@
         <li class="right" >
           <a href="example2.html" title="Example 2: CTAB"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li> 
       </ul>
     </div>  
 
@@ -68,7 +68,7 @@ config_smiles_SDS-C10TAB.gro
 of indices starting from the central atom in the molecules’ hydrophilic head group.</p>
 </div>
 <p>Using this file as input we can generate a mixed molecular assembly with a specified composition:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -n 15 -t 8  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
 </pre></div>
 </div>
 <p>where the option <code class="docutils literal notranslate"><span class="pre">--frc=[50,50]</span></code> sets the average fractions of the two compounds in the resulting
@@ -89,7 +89,7 @@ shape.py::main(): Molecule distribution = [88, 90]
 </ol>
 <a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" style="width: 300px;" /></a>
 <p>Let’s reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -n 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
 $ grep &quot;Molecule distribution&quot; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 shape.py::main(): Molecule distribution = [83, 85]
@@ -179,11 +179,11 @@ shape.py::main(): Molecule distribution = [83, 85]
         <li class="right" >
           <a href="example2.html" title="Example 2: CTAB"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.4 (Beta) documentation</a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2021, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
       Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
     </div>
   </body>

@@ -24,7 +24,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.5 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -38,70 +38,77 @@ __version__ = "0.1.4 (Beta)"
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # system modules for parsing arguments & options
-import os, sys, getopt, argparse, yaml
+import os, sys, getopt, argparse, re #, yaml
 import importlib.util
-#import yaml
 
 from basics.help import *
 
-global DMIN; # DMIN = 0.5  # nm - rescale for Angstroms!
-global BUFF; # BUFF = 2.0  # nm - rescale for Angstroms!
-
 class InputParser:
-
     """
-    Class **InputParser()** - contains the set of options to create a molecule
+    Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
 
     Parameters
     ----------
-    _options['directory']['input'] : str
+    _options['input']['path'] : str
         Directory containing the input file
-    _options['directory']['output'] : str
+    _options['output']['path'] : str
         Directory containing the output file
+
     _options['input']['file'] : str
-        Input file containing structural information
+        Full name of input file containing structural information (to be only used per se)
     _options['input']['base'] : str
-        Basename of input file
+        Basename of input file (to be only used with ``ext`` option)
     _options['input']['ext'] : str
-        Extension of input file
+        Extension of input file (to be only used with ``base`` option)
     _options['input']['box'] : str
         Input file specifying box dimensions (3 values) or cell matrix (9 values)
+    _options['input']['len'] : float
+        Length scale for input file in nm (to be used for xyz/PDB/DL_POLY/DL_MESO inputs,
+        defaults to 0.1 for xyz/PDB/DL_POLY to convert angstroms to nm)
+
     _options['output']['file'] : str
-        Output configuration file name
+        Full name of output configuration file (to be only used per se)
     _options['output']['base'] : str
-        Basename of the output configuration file
+        Basename of the output configuration file (to be only used with 'ext' option)
     _options['output']['ext'] : str
-        Extension of the output configuration file
+        Extension of the output configuration file (to be only used with 'base' option)
+    _options['output']['len'] : float
+        Length scale for output configuration file in nm (to be used for xyz/PDB/DL_POLY/DL_MESO outputs, 
+        defaults to 0.1 for xyz/PDB/DL_POLY to convert nm to angstroms)
+
+    _options['molecule']['names'] : list
+        Name(s) of molecules (species) to pick up from input
+    _options['molecule']['mint'] : list
+        Interior atom indices (one per input species), placed closer to the center
+    _options['molecule']['mext'] : list
+        Exterior atom indices (one per input species), placed farther from the center
+    _options['molecule']['fracs'] : list
+        Fractions of molecular species in the output structure (i.e. its composition)
+    _options['molecule']['molids'] : list
+        Index(ices) of molecular species to pick up from input (only if 'names' unspecified)
+    _options['molecule']['npick'] : int
+        Number of molecules (species) to pick up from input (only used internally)
+
     _options['shape']['type'] : str
         Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}
     _options['shape']['radius'] : float
-        Radius of internal cavity in the centre of the generated structure
+        Radius of the internal cavity in the centre of the output structure
+    _options['shape']['lring'] : int
+        Number of molecules in the largest ring within the output structure (e.g. equator in a ball)
     _options['shape']['turns'] : int
-        Number of full turns in a 'rod' (i.e. stack of rings) or a band spiral
-    _options['molecule']['number'] : int
-        Number of molecules to pick up from input
-    _options['molecule']['names'] : list
-        List of residue (molecule) names to pick up from input
-    _options['molecule']['indices'] : list
-        List of molecule (residue) indices to pick up from input
-    _options['molecule']['mring'] : int
-        Number of molecules in the largest ring within the output structure
+        Number of full turns in a 'rod' (i.e. stack of rings)
+
     _options['angle']['alpha'] : float
-        Initial azimuth angle (in XY plane), for molecules on the 'equator' ring
+        Initial azimuth angle (in XY plane)
     _options['angle']['theta'] : float
-        Initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring
+        Initial altitude angle (w.r.t. OZ axis)
+
     _options['other']['minDist'] : float
         Minimum distance between 'bone' atoms in the generated structure
-    _options['other']['sbuff'] : float
+    _options['other']['nside'] : int
+        Number of molecules on the side of a bilayer
+    _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
-    _options['other']['mint'] : list
-        'Interior' atom indices (one per input species), closer to the centre
-    _options['other']['mext'] : list
-        'Exterior' atom indices (one per input species), farther from the centre
-    _options['other']['fracs'] : list
-        Average fractions of the compounds in the structure
-    _options['other']['nstep'] : int
-        Number of layer steps per turn in a pitched band
     _options['other']['nlatt'] : int
         3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice
     _options['other']['nlatx'] : int
@@ -110,22 +117,26 @@ class InputParser:
         Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice
     _options['other']['nlatz'] : int
         Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice
-    _options['flags']['rev'] : bool
-        Reverse order of atom counting (as opposed to head-to-tail in amphiphiles)
-    _options['flags']['pin'] : bool
-        Create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
+
     _options['flags']['fxz'] : bool
-        Use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
-    _options['flags']['wav'] : bool
-
-    _options['flags']['box'] : bool
-        Read box dimensions or a cell matrix from a separate file
+        Flag for using XZ-flattened initial molecule orientation to minimise its spread along Y axis
+    _options['flags']['rev'] : bool
+        Flag for reversing the order of 'bone' atoms (i.e. 'mint' becomes 'mext' and vice versa)
+    _options['flags']['alignz'] : bool
+        Align initial molecule configuration along Z axis (only valid with 'smiles' input for shape)
     _options['flags']['smiles'] : bool
-        SMILES string is specified as molecule shape to create
-    _options['flags']['random'] : bool
-        Random placement of molecules in a ball or vesicle
-
+        Flag for using SMILES string from input file (set ON with the option 'shape=smiles')
     """
+    # _options['shape']['nstep'] : int
+    #     Number of layer steps per turn in a pitched band (ad hoc, do not use!)
+    # _options['flags']['wav'] : bool
+    #     Reserved (to be defined)
+    # _options['flags']['pin'] : bool
+    #     Flag for creating a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc, do not use!)
+    # _options['flags']['inpbox'] : bool
+    #     Flag for box dimensions or a cell matrix read from a separate input file 'shape.box' (not implemented yet)
+    # _options['flags']['random'] : bool
+    #     Flag for random population of molecular species in a multicomponent structure (the only option for now)
 
     # DEFAULTS & CONVENTIONS
     _dinp = '.'
@@ -133,11 +144,14 @@ class InputParser:
     _sxyz = '.xyz'
     _spdb = '.pdb'
     _sgro = '.gro'
+    _sdlp = '.dlp'
+    _sdlm = '.dlm'
     _ssml = '.sml'
 
-    _iexts  = {_sgro, _sxyz, _ssml} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
-    _oexts  = {_sgro, _sxyz} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
-    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
+    _iexts  = {_sgro, _sxyz, _ssml, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
+    _oexts  = {_sgro, _sxyz, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
+    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
+    _origin = {'cog', 'com', 'cob'}
 
     # AB: default surface XYZ file
     _fwav = 'config_wav.xyz'
@@ -156,60 +170,67 @@ class InputParser:
         self._options = {# INPUT path/file
                          # AB: default: the full file name is expected
                          # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
+                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'input': {'path': '.',  # 'inp'          # default
                                    'file': 'config_inp.gro',      # default
                                    'base': None,  # 'config_inp'  # default
                                    'ext' : None,  # '.gro'        # default
                                    'box' : None,  # 'config.box'  # default
-                                   'isbase': False                # default
+                                   'len' : 0.1,                   # default length scale / nm (for xyz/PDB/DL_POLY)
+                                   'isbase': False                # default (auxilary)
                                    },
                          # OUTPUT path/file
                          # AB: if the full file name is given, use it as is, i.e. don't add any suffices
                          # AB: if the file name base and extension are given separately, add specs-inspired suffices
                          # AB: default - the file name base and extension are dealt with separately
+                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'output': {'path': '.',   # 'out'             # default
                                     'file': None,  # 'config_out.gro'  # default
                                     'base': 'config_out',  # default => 'config_out_<suffices>.gro'
                                     'ext' : '.gro',        # default => 'config_out_<suffices>.gro'
-                                    'isbase': True         # default
+                                    'len' : 0.1,           # default length scale / nm (for xyz/PDB/DL_POLY)
+                                    'isbase': True         # default (auxilary)
                                     },
                          # MOLECULE(s) to pick up from the input and use for creating the shape
-                         'molecule': {'resnm'  : 'ANY',  # {'ANY', 'ALL'}
+                         'molecule': {'resnm'  : 'ANY',  # default (auxilary) {'ANY', 'ALL'}
                                       'names'  : [],  # names of molecules / species to pick up
-                                      'indices': [],  # indices of molecules / species to pick up
-                                      'fracs'  : [],  # fractions of molecular species in the shape
                                       'mint'   : [],  # indices of interior atoms (one per molecule)
                                       'mext'   : [],  # indices of exterior atoms (one per molecule)
-                                      'molid'  : -1,  # index of the first (or single) molecule to pick up
-                                      'mring'  : 1,   # max number of molecules in equatorial ring
+                                      'fracs'  : [],  # fractions of molecular species in the shape
+                                      'molids' : [],  # indices of molecules / species to pick up
+                                      'molid'  : 1,   # index of the first input molecule to pick up (deprecated?)
                                       'npick'  : 1    # how many molecules to pick up (deprecated?)
                                       #'smiles' : []  # AB: consider adding SMILES directly in YAML input
                                       },
                          # SHAPE specs
-                         'shape': {'type'  : 'ring',    # default (see _shapes above)
-                                   'radius': 0.5*DMIN,
+                         'shape': {'type'  : 'ring',  # default (see _shapes above)
+                                   'radius': 0.25,    # default internal radius of the shape / nm
+                                   'lring' : 10,      # default number of molecules in the largest (equatorial) ring
                                    'turns' : 1,
-                                   'nstep' : 0
+                                   'nstep' : 0,
+                                   'origin': 'cog'  # the origin is either COG, COM or COB (center of bounding box)
                                    },
                          # PITCH ANGLES for molecules or other subunits within the shape
                          'angle': {'alpha': 0.0,
                                    'theta': 0.0
                                    },
                          # AUXILARY parameters
-                         'other': {'minDist': DMIN,
-                                   'slvBuff': BUFF,
-                                   'nlatt'  : 1,
-                                   'nlatx'  : 1,
-                                   'nlaty'  : 1,
-                                   'nlatz'  : 1
+                         'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
+                                   'slvBuff': 1.0,    # default solvation buffer around the shape / nm
+                                   'nlatt'  : 0,
+                                   'nlatx'  : 0,
+                                   'nlaty'  : 0,
+                                   'nlatz'  : 0,
+                                   'nside'  : 10
                                    },
                          # FLAGS
-                         'flags':{ 'rev': False,
+                         'flags':{ 'fxz': False,
+                                   'rev': False,
                                    'pin': False,
-                                   'fxz': False,
                                    'wav': False,
-                                   'box': False,
+                                   'alignz': False,
                                    'smiles': False,
+                                   'inpbox': False,
                                    'random': False  # True
                                    }
                          }
@@ -237,6 +258,12 @@ class InputParser:
     def setInpFile(self, value: str) -> None:
         self._options['input']['file'] = value
 
+    def getInpLen(self) -> float:
+        return self._options['input']['len']
+    
+    def setInpLen(self, value: float) -> None:
+        self._options['input']['len'] = value
+    
     def getInpBase(self) -> str:
         return self._options['input']['base']
 
@@ -279,6 +306,13 @@ class InputParser:
     def setOutExt(self, value: str) -> None:
         self._options['output']['ext'] = value
 
+    def getOutLen(self) -> float:
+        return self._options['output']['len']
+    
+    def setOutLen(self, value: float) -> None:
+        self._options['output']['len'] = value
+    
+
     # MOLECULE(s)
 
     def getMolResnm(self) -> str:
@@ -290,9 +324,14 @@ class InputParser:
     def getMolNames(self) -> (list, str):
         return self._options['molecule']['names']
 
-    def setMolNames(self, value: (list, str), index=None) -> None:
-        if index is not None:
-            self._options['molecule']['names'][index] = value
+    def setMolNames(self, value: (list, str), index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['names']):
+                self._options['molecule']['names'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolNames(): "
+                      f"Trying to reset input molecule name # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['names'].append(value)
 
@@ -302,13 +341,31 @@ class InputParser:
     def getMolFracs(self) -> list:
         return self._options['molecule']['fracs']
 
-    def setMolFracs(self, value: (list, int), index=None, append=True) -> None:
-        if index is not None and append is True:
-            self._options['molecule']['fracs'][index].append(value)
-        elif index is not None and not append:
-            self._options['molecule']['fracs'][index] = value
+    def setMolFracs(self, value: (list, int), index: int = -1, append=True) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['fracs']):
+                if append:
+                    self._options['molecule']['fracs'][index].append(value)
+                else:
+                    self._options['molecule']['fracs'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolFracs(): "
+                      f"Trying to reset input molecule fraction # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['fracs'].append(value)
+
+    def setMolFracsFromStr(self, arg: str) -> None:
+        fracs = []
+        frclist = arg.strip().replace('[', '').replace(']', '').split(';')
+        for frcl in frclist:
+            fracs.append([])
+            frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+            for frc in frcs:
+                fracs[-1].append(float(frc))
+        self._options['molecule']['fracs'] = fracs
+        print(f"{self.__class__.__name__}.setMolFracsFromStr(): Species' fractions = "
+              f"{self._options['molecule']['fracs']}")
 
     def delMolFracs(self) -> None:
         self._options['molecule']['fracs'].clear()
@@ -316,9 +373,14 @@ class InputParser:
     def getMolMint(self) -> list:
         return self._options['molecule']['mint']
 
-    def setMolMint(self, value: (list, int), index=None) -> None:
-        if index is not None:
-            self._options['molecule']['mint'][index] = value
+    def setMolMint(self, value: (list, int), index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['mint']):
+                self._options['molecule']['mint'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolMint(): "
+                      f"Trying to reset input molecule mint # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['mint'].append(value)
 
@@ -328,9 +390,14 @@ class InputParser:
     def getMolMext(self) -> list:
         return self._options['molecule']['mext']
 
-    def setMolMext(self, value: (list, int), index=None) -> None:
-        if index is not None:
-            self._options['molecule']['mint'][index] = value
+    def setMolMext(self, value: (list, int), index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['mext']):
+                self._options['molecule']['mext'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolMext(): "
+                      f"Trying to reset input molecule mext # {index} - out of range!")
+                sys.exit(1)
         else:
             self._options['molecule']['mext'].append(value)
 
@@ -338,28 +405,27 @@ class InputParser:
         self._options['molecule']['mext'].clear()
 
     def getMolIDs(self) -> int:
-        return self._options['molecule']['indices']
+        return self._options['molecule']['molids']
 
-    def setMolIDs(self, value: int, index=None) -> None:
-        if index is not None:
-            self._options['molecule']['indices'][index] = value
+    def setMolIDs(self, value: int, index: int = -1) -> None:
+        if index > -1:
+            if index < len(self._options['molecule']['molids']):
+                self._options['molecule']['molids'][index] = value
+            else:
+                print(f"\n{self.__class__.__name__}.setMolIDs(): "
+                      f"Trying to reset input molecule ID # {index} - out of range!")
+                sys.exit(1)
         else:
-            self._options['molecule']['indices'].append(value)
+            self._options['molecule']['molids'].append(value)
 
     def delMolIDs(self) -> None:
-        self._options['molecule']['indices'].clear()
+        self._options['molecule']['molids'].clear()
 
     def getMolID(self) -> int:
         return self._options['molecule']['molid']
 
     def setMolID(self, value: int) -> None:
         self._options['molecule']['molid'] = value
-
-    def getMolMring(self) -> int:
-        return self._options['molecule']['mring']
-
-    def setMolMring(self, value: int) -> None:
-        self._options['molecule']['mring'] = value
 
     def getMolNpick(self) -> int:
         return self._options['molecule']['npick']
@@ -381,6 +447,12 @@ class InputParser:
     def setShapeRadius(self, value: float) -> None:
         self._options['shape']['radius'] = value
 
+    def getShapeLring(self) -> int:
+        return self._options['shape']['lring']
+
+    def setShapeLring(self, value: int) -> None:
+        self._options['shape']['lring'] = value
+
     def getShapeTurns(self) -> int:
         return self._options['shape']['turns']
 
@@ -392,6 +464,23 @@ class InputParser:
 
     def setShapeNstep(self, value: int) -> None:
         self._options['shape']['nstep'] = value
+
+    def getShapeOrigin(self) -> str:
+        return self._options['shape']['origin']
+
+    def setShapeOrigin(self, value: str = 'cog') -> None:
+        if isinstance(value, str):
+            value = value.lower()
+            if value not in self._origin:
+                print(f"\n{self.__class__.__name__}.setShapeOrigin(): "
+                      f"Unknown input value for 'origin' = '{value}' - setting to 'cog' ...")
+                value = 'cog'
+        else:
+            print(f"\n{self.__class__.__name__}.setShapeOrigin(): "
+                  f"Incorrect input value for 'origin' = '{value}' - setting to 'cog' ...")
+            value = 'cog'
+
+        self._options['shape']['origin'] = value
 
     # PITCH ANGLES
 
@@ -426,6 +515,12 @@ class InputParser:
 
     def setNlatt(self, value: int) -> None:
         self._options['other']['nlatt'] = value
+
+    def getNside(self) -> int:
+        return self._options['other']['nside']
+
+    def setNside(self, value: int) -> None:
+        self._options['other']['nside'] = value
 
     def getNlatx(self) -> int:
         return self._options['other']['nlatx']
@@ -465,6 +560,12 @@ class InputParser:
     def setFlagFxz(self, value: bool) -> None:
         self._options['flags']['fxz'] = value
 
+    def getFlagAlignZ(self) -> bool:
+        return self._options['flags']['alignz']
+
+    def setFlagAlignZ(self, value: bool) -> None:
+        self._options['flags']['alignz'] = value
+
     def getFlagWav(self) -> bool:
         return self._options['flags']['wav']
 
@@ -472,10 +573,10 @@ class InputParser:
         self._options['flags']['wav'] = value
 
     def getFlagBox(self) -> bool:
-        return self._options['flags']['box']
+        return self._options['flags']['inpbox']
 
     def setFlagBox(self, value: bool) -> None:
-        self._options['flags']['box'] = value
+        self._options['flags']['inpbox'] = value
 
     def getFlagSmiles(self) -> bool:
         return self._options['flags']['smiles']
@@ -489,21 +590,72 @@ class InputParser:
     def setFlagRandom(self, value: bool) -> None:
         self._options['flags']['random'] = value
 
+    def dumpYaml(self, fname: str = 'input-dump.yaml') -> None:
+        # AB: making sure PyYaml module is found and loading correctly!
+        pyyaml = 'yaml'
+        if pyyaml in sys.modules:
+            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
+        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
+            # here we do the actual 'import module'
+            # module = importlib.util.module_from_spec(spec)
+            # sys.modules[pyyaml] = module
+            # spec.loader.exec_module(module)
+            yaml = importlib.util.module_from_spec(spec)
+            sys.modules[pyyaml] = yaml
+            spec.loader.exec_module(yaml)
+            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+        else:
+            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} module was not found! - FULL STOP!!!")
+            print(f"{self.__class__.__name__}.dumpYaml(): Please use command line options instead!..")
+            sys.exit(0)
+        yaml = sys.modules[pyyaml]
+
+        yamlName = "input-dump.yaml"
+        if fname != '':
+            yamlName = fname
+        if os.path.isfile(yamlName):
+            print(f"\n{self.__class__.__name__}.dumpYaml(): : File '{yamlName}' exists - overwriting!..")
+
+        with open(yamlName, 'w') as yamlFile:
+            yaml.dump(self._options, yamlFile, default_flow_style=False)
+
     # Reading YAML input file
 
-    def readYaml(self, yamlFile):
+    def readYaml(self, fname: str = 'input.yaml') -> None:
         """
         Takes a .yaml file containing a set of parameters, and updates the options dictionary (``self``)
         with these parameters accordingly.
 
-        :param yamlFile: a file containing a set of parameters
+        :param yamlName: a file containing a set of parameters
         :return: None
         """
 
-        with open(yamlFile, 'r') as file:
-            argd = yaml.safe_load(file)
-            # if len(argd['directory']) == 1:
-            #     argd['output']['path'] = argd['input']['path']
+        # AB: making sure PyYaml module is found and loading correctly!
+        pyyaml = 'yaml'
+        if pyyaml in sys.modules:
+            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
+        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
+            # here we do the actual 'import module'
+            # module = importlib.util.module_from_spec(spec)
+            # sys.modules[pyyaml] = module
+            # spec.loader.exec_module(module)
+            yaml = importlib.util.module_from_spec(spec)
+            sys.modules[pyyaml] = yaml
+            spec.loader.exec_module(yaml)
+            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+        else:
+            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} module was not found! - FULL STOP!!!")
+            print(f"{self.__class__.__name__}.readYaml(): Please use command line options instead!..")
+            sys.exit(0)
+
+        yaml = sys.modules[pyyaml]
+
+        yamlName = "input.yaml"
+        if fname != '':
+            yamlName = fname
+
+        with open(yamlName, 'r') as yamlFile:
+            argd = yaml.safe_load(yamlFile)
 
         print(f"\n{self.__class__.__name__}.readYaml(0): argd = {argd}")
 
@@ -526,13 +678,17 @@ class InputParser:
         #self._options['output']['ext'] = self._options['output']['file'][-4:]
 
         self._options['molecule']['npick'] = max(abs(int(self._options['molecule']['npick'])), 1)
-        self._options['molecule']['mring'] = int(self._options['molecule']['mring'])
+        self._options['shape']['lring'] = int(self._options['shape']['lring'])
+        
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
-        if len(self._options['molecule']['fracs']) >= 1:
-            self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
-            self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
+
+        if isinstance(self._options['molecule']['fracs'],str):
+            self.setMolFracsFromStr(self._options['molecule']['fracs'])
+        # elif len(self._options['molecule']['fracs']) > 0:
+        #     self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
+        #     self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
 
         self._options['other']['nlatx'] = self._options['other']['nlatt']
         self._options['other']['nlaty'] = self._options['other']['nlatt']
@@ -544,22 +700,17 @@ class InputParser:
 
     # CLI parsing
 
-    def parseCLI(self, argv):
+    def parseCLI(self, argv) -> None:
         """
-        Takes a set of command-line arguments, and updates the options dictionary (``self``)
-        with the parameters accordingly.
+        Takes a set of command-line arguments, and updates the options dictionary
+        with the parameters accordingly (see ``self._options``).
 
-        :param argv: a list of the user-specified command-line arguments
+        :param argv: a list of the user-specified command-line arguments (ref ``shape.py --help``)
         :return: None
         """
-        #global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
-        #global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
 
         sname = os.path.basename(argv[0])
 
-        #print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-        #      f" TINY = {TINY}, HUGE = {HUGE}\n")
-    
         hlp = help()
         tb  = beauty()
     
@@ -573,10 +724,10 @@ class InputParser:
                 sys.exit(0)
     
             try:
-                opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:n:m:r:t:c:w:",
-                             ["rev", "pin", "fxz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                              "shape=", "npick=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
-                              "cavr=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz="])  #, "tstep=" - deprecated
+                opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
+                             ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "linp=", "lout=", "xout=", "frc=", "waves=",
+                              "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
+                              "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -584,7 +735,8 @@ class InputParser:
     
             for opt, arg in opts:
                 if opt in ("-d", "--dio"):
-                    dio = arg.split(',')
+                    #dio = arg.split(',')
+                    dio = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(dio) > 1:
                         if len(dio) > 2:
                             print(f"\n{self.__class__.__name__}.parseCLI(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
@@ -602,7 +754,11 @@ class InputParser:
                     self.setInpFile(arg.rstrip())
                 elif opt in ("-o", "--out"):
                     fout = arg.rstrip()
-                    if len(fout) > 4 and fout[-4:] in self._oexts:
+                    if fout[:6] == 'CONFIG':
+                        # MS: user provided standard name for DL_POLY/DL_MESO output (on its own or at start): use as full file name
+                        self.setOutFile(fout)
+                        self.setOutIsBase(False)
+                    elif len(fout) > 4 and fout[-4:] in self._oexts:
                         # AB: user provided the full file name
                         self.setOutFile(fout)
                         self.setOutIsBase(False)
@@ -616,10 +772,13 @@ class InputParser:
                     self.setShapeType(arg.rstrip())
                 elif opt in ("-p", "--npick"):
                     self.setMolNpick(max(abs(int(arg)), 1))
-                elif opt in ("-n", "--nmols"):
-                    self.setMolMring(int(arg))
+                elif opt in ("-l", "--lring"):
+                    self.setShapeLring(int(arg))
+                elif opt in ("-ns", "--nside"):                  
+                    self.setNside(int(arg))   
                 elif opt in ("-m", "--molids"):
-                    idsl = arg.split(',')
+                    #idsl = arg.split(',')
+                    idsl = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(idsl) > 1:
                         self.setMolID(max(abs(int(idsl[0])), 0))
                         for id in idsl:
@@ -627,7 +786,8 @@ class InputParser:
                     else:
                         self.setMolID(max(abs(int(arg)), 0))
                 elif opt in ("-r", "--rnames"):
-                    names = arg.split(',')
+                    #names = arg.replace('[','').replace(']','').split(',')
+                    names = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(names) > 1:
                         self.setMolResnm(str(names[0].rstrip()))
                         for nm in names:
@@ -640,15 +800,18 @@ class InputParser:
                     self.setShapeRadius(float(arg))
                 elif opt in ("-t", "--turns"):
                     self.setShapeTurns(int(arg))
-    
+
+                elif opt in ("--origin"):
+                    self.setShapeOrigin(arg.rstrip())
                 #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
                 #elif opt in ("--tstep"):
                 #    shape = 'ring'
                 #    nstep = int(arg)
                 #    if abs(nstep) > 0: shape = 'band'
-    
                 elif opt in ("--alpha"):
                     self.setAlpha(float(arg))
+                elif opt in ("--nside"):                         
+                    self.setNside(int(arg))         
                 elif opt in ("--theta"):
                     self.setTheta(float(arg))
                 elif opt in ("--dmin"):
@@ -657,23 +820,40 @@ class InputParser:
                     self.setSolvBuff(float(arg))
                 elif opt in ("--fxz"):
                     self.setFlagFxz(True)
+                elif opt in ("--alignz"):
+                    self.setFlagAlignZ(True)
                 elif opt in ("--pin"):
                     self.setFlagPin(True)
                 elif opt in ("--rev"):
                     self.setFlagRev(True)
                 elif opt in ("--frc"):
                     self.setFlagRandom(True)
-                    frclist = arg.strip().replace('[','').replace(']','').split(',')
-                    self.setMolFracs([])
-                    for frcl in frclist:
-                        self.setMolFracs(float(frcl), 0, append=True)
-    
+                    if isinstance(arg, str):
+                        self.setMolFracsFromStr(arg)
+                        # fracs = []
+                        # frclist = arg.strip().replace('[', '').replace(']', '').split(';')
+                        # for frcl in frclist:
+                        #     fracs.append([])
+                        #     frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+                        #     for frc in frcs:
+                        #         fracs[-1].append(float(frc))
+                        # self._options['molecule']['fracs'] = fracs
+                        #print(f"{self.__class__.__name__}.parseCLI(gopt): Species' fractions = "
+                        #      f"{self._options['molecule']['fracs']}")
+                    else:
+                        #frclist = arg.strip().replace('[','').replace(']','').split(',')
+                        frclist = re.sub(r'[\[\]\(\)]', '', arg).split(',')
+                        self.setMolFracs([])
+                        for frcl in frclist:
+                            self.setMolFracs(float(frcl), 0, append=True)
                 elif opt in ("--mint"):
-                    nums = arg.split(',')
+                    #nums = arg.split(',')
+                    nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     for num in nums:
                         self.setMolMint((max(abs(int(num)), 0)))
                 elif opt in ("--mext"):
-                    nums = arg.split(',')
+                    #nums = arg.split(',')
+                    nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     for num in nums:
                         self.setMolMext((max(abs(int(num)), 0)))
                 elif opt in ("--nl"):
@@ -687,52 +867,29 @@ class InputParser:
                     self.setNlaty(abs(int(arg)))
                 elif opt in ("--nz"):
                     self.setNlatz(abs(int(arg)))
+                elif opt in ("--linp"):
+                    # MS: new option to set length scale (in nm) for inputs other than .gro
+                    self.setInpLen(float(arg))
+                elif opt in ("--lout"):
+                    # MS: new option to set length scale (in nm)  for outputs other than .gro
+                    self.setOutLen(float(arg))
                 else:
                     print(f"{self.__class__.__name__}.parseCLI(): Unrecognised option(s): " + arg + "\n")
                     print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
                     sys.exit(1)
 
-            if self.getOutIsBase():
-                #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
-                if self.getOutExt() not in self._oexts:
-                    print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
-                          f"- FULL STOP!!!\n")
-                    sys.exit(0)
-            else:
-                self.setOutBase(self.getOutFile()[:-4])
-                self.setOutExt(self.getOutFile()[-4:])
+            # if self.getOutIsBase():
+            #     #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
+            #     if self.getOutExt() not in self._oexts:
+            #         print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
+            #               f"- FULL STOP!!!\n")
+            #         sys.exit(0)
+            # else:
+            #     self.setOutBase(self.getOutFile()[:-4])
+            #     self.setOutExt(self.getOutFile()[-4:])
 
-            # TODO: do it poprerly?..
-            # AB: have to reassign the global based on the user input
-            DMIN = self.getMinDist()
-
-            # if self.getShapeRadius() < DMIN:
-            #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            #     self.setShapeRadius(DMIN)
-            #
-            # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-            #       f" TINY = {TINY}, HUGE = {HUGE}\n")
-    
         elif argv[1] in ('-y', '--yaml'):
-    
-            # AB: making sure the PyYaml module is found and loading correctly!
-            pyyaml = 'yaml'
-            if pyyaml in sys.modules:
-                print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} found in sys.modules - proceeding ...")
-            elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-                # here we do the actual 'import module'
-                # module = importlib.util.module_from_spec(spec)
-                # sys.modules[pyyaml] = module
-                # spec.loader.exec_module(module)
-                yaml = importlib.util.module_from_spec(spec)
-                sys.modules[pyyaml] = yaml
-                spec.loader.exec_module(yaml)
-                print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} has been successfully imported - proceeding ...")
-            else:
-                print(f"{self.__class__.__name__}.parseCLI(): {pyyaml!r} module was not found! - FULL STOP!!!")
-                print(f"{self.__class__.__name__}.parseCLI(): Please use command line options instead!..")
-                sys.exit(0)
-    
+
             # MD: Check for flag, and if the third argument is 'yaml' (i.e. follows by file name), read it
             if ('.yaml') or ('.yml') in argv[2]:
                 self.readYaml(argv[2])
@@ -740,17 +897,6 @@ class InputParser:
             if self.getMolIDs() == 1:
                 self.setMolIDs([1])
 
-            # TODO: do it poprerly?..
-            # AB: have to reassign the global based on the user input
-            DMIN = self.getMinDist()
-
-            # if self.getShapeRadius() < DMIN:
-            #     self.setShapeRadius(DMIN)
-            #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            #
-            # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-            #           f" TINY = {TINY}, HUGE = {HUGE}\n")
-    
         else:
             #argv.pop(1)
             #print(f"{self.__class__.__name__}.parseCLI(): Using 'argparser' ...\n")
@@ -771,7 +917,7 @@ class InputParser:
     
             parser.add_argument('-d','--dio', default='.', required=False, metavar='IODIR',
                                 help=hlp.DIRIO) #"directory(ies) for input/output files {'.'*}")
-            parser.add_argument('-b','--box', default='shape.box', required=False, metavar='IBOX',
+            parser.add_argument('-b','--box', default=None, required=False, metavar='IBOX',
                                 help=hlp.BOXINP) #"input file specifying box dimensions (3 values) or cell matrix (9 values) "
                                      #"{shape.box*/<name>.box}")
             parser.add_argument('-i','--inp', default='config_inp.gro', required=True, metavar='IFILE',
@@ -787,17 +933,21 @@ class InputParser:
                                 help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
             parser.add_argument("-p", "--npick", type=int, default=1,
                                 help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
-            parser.add_argument("-m", "--molids", default='-1',
+            parser.add_argument("-m", "--molids", default='1',
                                 help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
             parser.add_argument('-r', '--rnames', default='ANY', required=False,
                                 help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-            parser.add_argument("-n", "--nmols", type=int, default=1,
-                                help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument("-c", "--cavr", type=float, default=0.0,
-                                help=hlp.CAVR) #"radius of internal cavity {1.0*}")
+            parser.add_argument("-l", "--lring", type=int, default=10,
+                                help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
+            parser.add_argument("-ns", "--nside", type=int, default=10,
+                                help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
+            parser.add_argument("-c", "--cavr", type=float, default=0.25,
+                                help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-t", "--turns", type=int, default=1,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-    
+            parser.add_argument("--origin", type=str, default='cog',
+                                help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
+
             #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #parser.add_argument("--tstep", type=int, default=1,
             #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
@@ -806,23 +956,27 @@ class InputParser:
                                 help=hlp.ALPHA) #"initial azimuth for each molecule in degrees {0.0*}")
             parser.add_argument("--theta", type=float, default=0.0,
                                 help=hlp.THETA) #"initial altitude for each molecule in degrees {0.0*}")
-            parser.add_argument("--sbuff", type=float, default=2.0,
+            parser.add_argument("--sbuff", type=float, default=1.0,
                                 help=hlp.SBUFF) #
             parser.add_argument("--dmin", type=float, default=0.5,
                                 help=hlp.DMIN) #
-            parser.add_argument("--frc", default=[], required=False, #type=list,
-                                help=hlp.FRC)
+            parser.add_argument('--linp', type=float, default=0.1,
+                                help=hlp.LINP) #"length scale in nm used in input configuration file {0.1}"
+            parser.add_argument('--lout', type=float, default=0.1,
+                                help=hlp.LOUT) #"length scale in nm used in output configuration file {0.1}"
             parser.add_argument("--mint", default='', required=False, #type=list,
                                 help=hlp.MINT) #
             parser.add_argument("--mext", default='', required=False, #type=list,
                                 help=hlp.MEXT) #
-            parser.add_argument("--nl", type=int, default=1,
+            parser.add_argument("--frc", default=[], required=False, #type=list,
+                                help=hlp.FRC)
+            parser.add_argument("--nl", type=int, default=0,
                                 help=hlp.NL) #
-            parser.add_argument("--nx", type=int, default=1,
+            parser.add_argument("--nx", type=int, default=0,
                                 help=hlp.NX) #
-            parser.add_argument("--ny", type=int, default=1,
+            parser.add_argument("--ny", type=int, default=0,
                                 help=hlp.NY) #
-            parser.add_argument("--nz", type=int, default=1,
+            parser.add_argument("--nz", type=int, default=0,
                                 help=hlp.NZ) #
     
             # switches
@@ -832,23 +986,26 @@ class InputParser:
                                 help=hlp.PINNED) #"create a 'pinned-through' vesicle, i.e. with holes on its six sides [OFF]") # a switch!
             parser.add_argument("--fxz", action="store_true", required=False,
                                 help=hlp.FLATTEN) #"use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis "
-                                     #"before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
-    
+                                #"before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
+            parser.add_argument("--alignz", action="store_true", required=False,
+                                help=hlp.ALIGNZ) #"align molecule configuration from SMILES along Z axis"
+
             args = parser.parse_args()
-            print(args)
+            #print(f"\n{self.__class__.__name__}.parseCLI(parse_args):\n{args}\n")
     
             if args.dio :
-                dio = args.dio.split(',')
+                #dio = args.dio.split(',')
+                dio = re.sub(r'[\[\]\(\)]', '', args.dio).split(',')
                 if len(dio) > 1:
                     if len(dio) > 2:
                         print(f"\n{self.__class__.__name__}.parseCLI(): More than two IO directory names given - only two are taken, the rest is ignored!\n")
                     self.setInpPath(str(dio[0].rstrip()))
                     self.setOutPath(str(dio[1].rstrip()))
-                    print(f"{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' =?= dir_out = '{self.getOutPath()}'")
+                    print(f"\n{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' =?= dir_out = '{self.getOutPath()}'")
                 else:
                     self.setInpPath(str(args.dio.rstrip()))
                     self.setOutPath(self.getInpPath())
-                print(f"{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' = dir_out = '{self.getOutPath()}'")
+                print(f"\n{self.__class__.__name__}.parseCLI(): Got dir_inp = '{self.getInpPath()}' = dir_out = '{self.getOutPath()}'")
     
             if args.box :
                 self.setFlagBox(True)
@@ -857,24 +1014,46 @@ class InputParser:
             if args.inp :
                 self.setInpFile(args.inp)
     
+            if args.linp:
+                self.setInpLen(float(args.linp))
+
             if args.out :
-                self.setOutBase(args.out.rstrip())
-    
+                fout = args.out.rstrip()
+                if fout[:6] == 'CONFIG':
+                    # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
+                    self.setOutFile(fout)
+                    self.setOutIsBase(False)
+                elif len(fout) > 4 and fout[-4:] in self._oexts:
+                    # AB: user provided the full file name
+                    self.setOutFile(fout)
+                    self.setOutIsBase(False)
+                else:
+                    # AB: user provided the file name base (make sure the '-x/--xout' is not used)
+                    self.setOutBase(fout)  # OutBase + OutExt = OutFile
+                    self.setOutIsBase(True)
+
             if args.xout :
                 self.setOutExt(args.xout.rstrip())
-    
+                self.setOutIsBase(True)
+            else:
+                self.setOutIsBase(False)
+
+            if args.lout:
+                self.setOutLen(float(args.lout))
+
             if args.shape :
                 self.setShapeType(args.shape.rstrip())
     
             if args.npick :
                 self.setMolNpick(max(abs(int(args.npick)), 1))
     
-            if args.nmols :
-                self.setMolMring(int(args.nmols))
+            if args.lring :
+                self.setShapeLring(int(args.lring))
 
             if args.molids :
                 self.delMolIDs()
-                idsl = args.molids.split(',')
+                #idsl = args.molids.split(',')
+                idsl = re.sub(r'[\[\]\(\)]', '', args.molids).split(',')
                 if len(idsl)>1:
                     self.setMolID(max(abs(int(idsl[0])), 0))
                     for idm in idsl:
@@ -883,7 +1062,8 @@ class InputParser:
                     self.setMolID(max(abs(int(idsl[0])), 0))
     
             if args.rnames :
-                names = args.rnames.split(',')
+                #names = args.rnames.replace('[','').replace(']','').split(',')
+                names = re.sub(r'[\[\]\(\)]', '', args.rnames).split(',')
                 if len(names)>1:
                     self.setMolResnm(str(names[0].rstrip()))
                     for nm in names:
@@ -897,21 +1077,13 @@ class InputParser:
                 self.setShapeRadius(float(args.cavr))
 
             if args.turns :
-                # shape = 'ring'
                 self.setShapeTurns(args.turns)
 
-            # TODO: do it poprerly?..
-            # AB: have to reassign the global based on the user input
             if args.dmin :
                 self.setMinDist(float(args.dmin))
-                DMIN = self.getMinDist()
 
-            # if self.getShapeRadius() < DMIN:
-            #     print(f"{self.__class__.__name__}.parseCLI(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-            #     self.setShapeRadius(DMIN)
-            #
-            # print(f"{self.__class__.__name__}.parseCLI(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-            #       f" TINY = {TINY}, HUGE = {HUGE}\n")
+            if args.origin:
+                self.setShapeOrigin(args.origin.rstrip())
 
             # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #if args.tstep :  # elif opt in ("--tstep"):
@@ -921,6 +1093,9 @@ class InputParser:
     
             if args.alpha :
                 self.setAlpha(float(args.alpha))
+            if args.nside :                                          
+                self.setNside(int(args.nside))   
+
     
             if args.theta :
                 self.setTheta(float(args.theta))
@@ -930,7 +1105,10 @@ class InputParser:
     
             if args.fxz :
                 self.setFlagFxz(True)
-    
+
+            if args.alignz:
+                self.setFlagAlignZ(True)
+
             if args.pin :
                 self.setFlagPin(True)
     
@@ -939,27 +1117,38 @@ class InputParser:
     
             if args.frc :
                 self.setFlagRandom(True)
-                frclist = args.frc.strip().replace('[','').replace(']','').split(',')
-                self.setMolFracs([])
-                for frcl in frclist:
-                    self.setMolFracs(float(frcl), 0, append=True)
+                if isinstance(args.frc, str):
+                    self.setMolFracsFromStr(args.frc)
+                    # fracs = []
+                    # frclist = args.frc.strip().replace('[', '').replace(']', '').split(';')
+                    # print(f"{self.__class__.__name__}.parseCLI(argp): Species' fractions list = {frclist}")
+                    # for frcl in frclist:
+                    #     fracs.append([])
+                    #     frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+                    #     for frc in frcs:
+                    #         fracs[-1].append(float(frc))
+                    # self._options['molecule']['fracs'] = fracs
+                    # print(f"{self.__class__.__name__}.parseCLI(argp): Species' fractions = "
+                    #       f"{self._options['molecule']['fracs']}")
+                else:
+                    #frclist = args.frc.strip().replace('[','').replace(']','').split(',')
+                    frclist = re.sub(r'[\[\]\(\)]', '', args.frc).split(',')
+                    self.setMolFracs([])
+                    for frcl in frclist:
+                        self.setMolFracs(float(frcl), 0, append=True)
     
             if args.mint :
-                nums = args.mint.split(',')
-                if len(nums)>1:
-                    for num in nums:
-                        self.setMolMint((max(abs(int(num)), 0)))
-                else:
-                    self.setMolMint((max(abs(int(args.mint)), 0)))
-    
+                #nums = args.mint.split(',')
+                nums = re.sub(r'[\[\]\(\)]', '', args.mint).split(',')
+                for num in nums:
+                    self.setMolMint((max(abs(int(num)), 0)))
+
             if args.mext :
-                nums = args.mext.split(',')
-                if len(nums)>1:
-                    for num in nums:
-                        self.setMolMext((max(abs(int(num)), 0)))
-                else:
-                    self.setMolMext((max(abs(int(args.mext)), 0)))
-    
+                #nums = args.mext.split(',')
+                nums = re.sub(r'[\[\]\(\)]', '', args.mext).split(',')
+                for num in nums:
+                    self.setMolMext((max(abs(int(num)), 0)))
+
             if args.nl :
                 self.setNlatt(abs(args.nl)) #abs(int(args.nl))
                 self.setNlatx(self.getNlatt())
@@ -981,13 +1170,48 @@ class InputParser:
                     self.setNlatx(self.getNlatt())
                 else:
                     self.setNlatz(abs(args.nz)) #abs(int(args.nz))
-    
+
             if args.verbose :
-                print(f"{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
+                print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
             else:
-                print(f"{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
+                print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
+
+            if args.nside :
+                 if self.getNside() > 1:
+                     self.setNside(self.getNside())
+                 else:
+                     self.setNside(abs(args.nside))
+
     
         # ARGUMENTS & HELP - END
+
+        if self.getOutIsBase():
+            #self.setOutFile(str(self.getOutBase() + self.getOutExt()))
+            if self.getOutExt() not in self._oexts:
+                print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
+                      f"- FULL STOP!!!\n")
+                sys.exit(1)
+        elif self.getOutFile()[:6]=='CONFIG':
+            # MS: no need to do anything to setOutBase or setOutExt for CONFIG files,
+            #     but need to make sure nothing is actually done and no error is thrown!
+            pass
+        elif isinstance(self.getOutFile(),str) and len(self.getOutFile()) > 4:
+            self.setOutBase(self.getOutFile()[:-4])
+            self.setOutExt(self.getOutFile()[-4:])
+        elif isinstance(self.getOutBase(), str) and len(self.getOutBase()) > 0 and self.getOutExt() in self._oexts:
+            self.setOutIsBase(True)
+        else:
+            print(f"{self.__class__.__name__}.parseCLI(): Inconsistent input for "
+                  f"output file name base and/or extension: '{self.getOutFile()}' =?= "
+                  f"'{self.getOutBase()}' + '{self.getOutExt()}' - FULL STOP!!!\n")
+            sys.exit(1)
+
+        if isinstance(self.getOutBase(),str) and len(self.getOutBase()) > 4:
+            if self.getOutBase()[-4:] in self._oexts and self.getOutIsBase():
+                print(f"{self.__class__.__name__}.parseCLI(): Inconsistent input for "
+                      f"output file name base and extension: '{self.getOutBase()}' +"
+                      f"'{self.getOutExt()}' - FULL STOP!!!\n")
+                sys.exit(1)
 
     # end of parseCLI
 

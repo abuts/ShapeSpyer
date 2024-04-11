@@ -10,7 +10,7 @@
 #  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: MSc Mariam Demir (c) October 2023    #
+#  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 # (reading input from YAML file via InputParser) #
 #                                                #
@@ -18,7 +18,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.5 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -60,11 +60,12 @@ from basics.input import *
 from basics.globals import *
 
 from ioports.ioxyz import *
-from ioports import iogro
+from ioports import iogro, iopdb, ioconfig, iofield
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protospecies import MoleculeSet as MolSet
-from designs.protoshape import Ring, Ball, Rod, Lattice #, Vesicle, Lattice
+from stage.protospecies import MolecularSystem as MolSys
+from designs.protoshape import Ring, Ball, Rod, Lattice, Bilayer  #, Vesicle, Lattice
 from designs.smiles import smlFile, Smiles
 
 
@@ -93,28 +94,22 @@ if nargs < 1:
 
 def main(argv):
 
-    global Pi    #; Pi = npy.pi
-    global TwoPi #; TwoPi = 2.0 * Pi
-    global DMIN  #; DMIN = 0.5  # nm - rescale for Angstroems!
-    global BUFF  #; BUFF = 2.0  # nm - rescale for Angstroems!
-
     sname = os.path.basename(argv[0])
-
-    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-          f" TINY = {TINY}, HUGE = {HUGE}\n")
 
     # DEFAULTS & CONVENTIONS
     dinp = '.'
     dout = '.'
     sxyz = '.xyz'
     spdb = '.pdb'
+    sdlp = '.dlp'
+    sdlm = '.dlm'
     sgro = '.gro'
     ssml = '.sml'
 
-    exts = [sgro, sxyz, ssml] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves']  #, 'band', 'mix'
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
 
     # AB: default surface XYZ file
     fwav = 'config_wav.xyz'
@@ -129,30 +124,29 @@ def main(argv):
     # fhst = 'HISTORY'
     # ftrj = 'TRAJOUT'
 
-    # AB: COMMAND-LINE / YAML INPUT / HELP - START
+##### - COMMAND-LINE / YAML INPUT / HELP - START
 
+    #print(f"\n{sname}::main(): Initialising input parser ...")
     inpPars = InputParser()  # AB: initialising with defaults
-    inpPars.parseCLI(argv)   # AB: reading-in and parsing command-line input
 
-    # AB: COMMAND-LINE / YAML INPUT / HELP - END
+    print(f"\n{sname}::main(): Parsing input parameters (from CLI or YAML) ...")
+    inpPars.parseCLI(argv)
+    print(f"\n{sname}::main(): Parsing input parameters - DONE\n")
 
-### AB: resetting globals just in case
+##### - COMMAND-LINE / YAML INPUT / HELP - END
 
-    BUFF = inpPars.getSolvBuff()
-    DMIN = inpPars.getMinDist()
+##### - ARGUMENTS ANALYSIS - START
+
+    BUFF = inpPars.getSolvBuff() # nm - rescale for angstroms!
+    DMIN = inpPars.getMinDist() # nm - rescale for angstroms!
 
     if inpPars.getShapeRadius() < DMIN:
         print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
         inpPars.setShapeRadius(DMIN)
 
-    print(f"{sname}::main(): Check globals:\n DMIN = {DMIN}, BUFF = {BUFF},\n Pi = {Pi}, 2*pi = {TwoPi}\n"
-          f" TINY = {TINY}, HUGE = {HUGE}\n")
-
-###
-
-    # AB: ARGUMENTS ANALYSIS - START
-
-    print(f"{sname}::main(): Parsing the arguments, options and parameters - DONE\n")
+    print(f"{sname}::main(): Check globals & defaults:\n"
+          f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
+          f"BUFF = {BUFF}, DMIN = {DMIN}, RMIN = {inpPars.getShapeRadius()},\n")
 
     if len(inpPars.getMolIDs()) >= 1:
         inpPars.setMolID(inpPars.getMolIDs()[0])
@@ -180,28 +174,37 @@ def main(argv):
     if inpPars.getShapeType() == 'lat3': ishape = 7
     if inpPars.getShapeType() == 'waves': ishape = -2
     if inpPars.getShapeType() == 'smiles': ishape = -1
+    if inpPars.getShapeType() == 'bilayer': ishape = 8
+
     if abs(ishape) > 5 or ishape in {4, -1}:
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
 
-    if abs(ishape) == 3 or abs(ishape) == 5 or ishape == 2:
+    if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         inpPars.setFlagPin(ishape < 0)
         ishape = abs(ishape)
-        if inpPars.getMolMring() < 2:
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getMolMring()) / TwoPi)) # min radius of the interior surface
-            inpPars.setMolMring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
+        if inpPars.getShapeLring() > 1:
+            # min radius of the interior surface
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
+            lring = int(TINY + inpPars.getShapeRadius() * TwoPi / DMIN)
+            if lring != inpPars.getShapeLring():
+                print(f"\n{sname}::main(): WARNING! resetting largest ring number "
+                      f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
+            inpPars.setShapeLring(lring)
+            #inpPars.setShapeLring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
         else:
-            inpPars.setMolMring(max(abs(inpPars.getMolMring()), 1))
+            inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
     else:
-        inpPars.setMolMring(max(abs(inpPars.getMolMring()), 1))
+        inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
     iext = inpPars.getInpFile()[-4:]
-    print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in exts) and inpPars.getInpFile() != 'CONFIG-MOL':
+    if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
+        print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
+    if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
         if iext[1] == '.':
-            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG/FIELD]\n")
         else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY 'CONFIG-MOL']\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
         sys.exit(2)
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
@@ -227,10 +230,11 @@ def main(argv):
               f"number of given molecule indices ({len(inpPars.getMolIDs())}) - "
               f"setting it to {mpick}")
         inpPars.setMolNpick(mpick)
-        #sys.exit(1)
 
+    sfrc  = ''
     fmax  = 0
     msurf = len(inpPars.getMolFracs())
+    print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
     if msurf > 2:
         print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
               f"are not supported yet - FULL STOP!!!")
@@ -247,11 +251,16 @@ def main(argv):
                 fsum = 0
                 for frc in frcs:
                     fsum += frc
-                frcs[0] /= fsum
+                sfrc1 = '-'
+                for i in range(0, len(frcs)):
+                    frcs[i] /= fsum
+                    sfrc += sfrc1+str(int(frcs[i]*100.0))
+                    sfrc1 = 'x'
                 for i in range(1, len(frcs)):
-                    frcs[i] = frcs[i-1] + frcs[i]/fsum
+                    frcs[i] = frcs[i-1] + frcs[i]
+            sfrc = sfrc[1:]
             print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()} / "
-                  f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]}")
+                  f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]} -> '{sfrc}'")
         else:
             print(f"{sname}::main(): Min number of species' fractions ({fmin}) < 2 "
                   f"does not make sense for random placement ({inpPars.getMolNpick()}) - FULL STOP!!!")
@@ -284,30 +293,50 @@ def main(argv):
 
     if not inpPars.getFlagSmiles():
         for i in range(inpPars.getMolNpick()):
-            mols_out.append(MolSet(0, 0, sname=inpPars.getMolResnm(), stype='output'))
+            mols_out.append(MolSet(i, 0, sname=inpPars.getMolNames()[i], stype='output'))
             print(f"{sname}::main(): Added {mols_out[i]} to the output list of species\n")
 
+### - Output file naming - START
+
     oext = ''
+    print(f"{sname}::main(): Initial user-provided output name = {inpPars.getOutFile()}")
     if isinstance(inpPars.getOutFile(),str):
         if len(inpPars.getOutFile()) > 4:
-            oext = inpPars.getOutFile()[-4:]
-            print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
-            if (oext not in exts):  # and inpPars.getOutFile() != 'CONFIG-MOL':
+            # MS: if directly calling file CONFIG or starts as such, assume it is DL_POLY or DL_MESO
+            if inpPars.getOutFile()[:6] == 'CONFIG':
+                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
+                # MS: 'dummy' extension added here to avoid full file name construction below
+                #     but distinguishing between DL_POLY/DL_MESO based on length unit 
+                oext = sdlp if inpPars.getOutLen()==0.1 else sdlm
+                inpPars.setOutBase(inpPars.getOutFile())
+            else:
+                oext = inpPars.getOutFile()[-4:]
+                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
+                inpPars.setOutBase(inpPars.getOutFile()[:-4])
+            if (oext not in exts):
                 print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
                 sys.exit(0)
-            inpPars.setOutBase(inpPars.getOutFile()[:-4])
             inpPars.setOutExt(oext)
     else:
-        print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
-
-    fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-    inpPars.setOutFile(fout)
+        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            print(f"{sname}::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'")
+            fout = 'CONFIG_' + str(inpPars.getOutBase())
+        else: 
+            print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
+            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+        inpPars.setOutFile(fout)
 
     if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
         if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
-            print(f"{sname}::main(): User-provided output file name base '{inpPars.getOutBase()}' (given separately)")
+            print(f"{sname}::main(): User-provided output file name base "
+                  f"'{inpPars.getOutBase()}' (given separately)")
             if isinstance(inpPars.getOutExt(),str) and len(inpPars.getOutExt()) > 0 and inpPars.getOutExt()[0] == '.':
-                print(f"{sname}::main(): User-provided output file extension '{inpPars.getOutExt()}' (given separately)")
+                if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+                    print(f"{sname}::main(): User-provided output file extension "
+                          f"'{inpPars.getOutExt()}' (given separately: will append 'CONFIG_' to beginning of file name)")
+                else: 
+                    print(f"{sname}::main(): User-provided output file extension "
+                          f"'{inpPars.getOutExt()}' (given separately or by default)")
             else:
                 print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
                 sys.exit(0)
@@ -315,14 +344,9 @@ def main(argv):
             print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
             sys.exit(0)
 
-#    else:  # the extension was not set separately (in CLI), i.e. was determined by the output file name
-
         if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
             print(
-                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
-            sys.exit(3)
-        elif len(inpPars.getOutExt()) < 1 and fout != 'CONFIG':
-            print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
+                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n")
             sys.exit(3)
         # else :
         #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
@@ -330,80 +354,146 @@ def main(argv):
         # AB: add unique solute (residue) names as a suffix to the output file name
         inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm() + '_' + inpPars.getShapeType())
 
-        if inpPars.getMolNpick() > 1:
-            #if npick != len(mint):
-            #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-            #          f"number of 'bone' internal indices ({len(mint)})")
-            #    sys.exit(1)
-            #if npick != len(mext):
-            #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-            #          f"number of 'bone' external indices ({len(mext)})")
-            #    sys.exit(1)
-            if abs(ishape) > 5:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getMolNpick()) + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-            elif ishape in {-1,-2}:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getMolNpick()))
-            else:
-                inpPars.setOutBase(inpPars.getOutBase() + '_np-' + str(inpPars.getMolNpick()) + '_mr-' + str(inpPars.getMolMring()))
-        elif ishape in {-1,-2}:
+        if len(inpPars.getMolMint()) > 0:
+            smint = ''
+            for m in inpPars.getMolMint():
+                smint +=str(m) + '-'
+            smint = smint[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_mi' + smint)
+        if len(inpPars.getMolMext()) > 0:
+            smext = ''
+            for m in inpPars.getMolMext():
+                smext +=str(m) + '-'
+            smext = smext[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_mx' + smext)
+
+        # AB: commenting this out because npick should be deprecated as an input parameter
+        # AB: npick is now determined from the lengths of input lists, so is still used 'internally'
+        # if inpPars.getMolNpick() > 1:
+        #     #if npick != len(mint):
+        #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+        #     #          f"number of 'bone' internal indices ({len(mint)})")
+        #     #    sys.exit(1)
+        #     #if npick != len(mext):
+        #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
+        #     #          f"number of 'bone' external indices ({len(mext)})")
+        #     #    sys.exit(1)
+        #     if abs(ishape) > 5:
+        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+        #     elif ishape in {-1,-2}:
+        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()))
+        #     else:
+        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lr' + str(inpPars.getShapeLring()))
+        # elif ishape in {-1,-2}:
+        if ishape in {-1, -2}:
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
-        elif abs(ishape) > 5:
-            inpPars.setOutBase(inpPars.getOutBase() + '_lat-' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+        elif ishape == 8:
+            inpPars.setOutBase(inpPars.getOutBase()+ '_ns' + str(inpPars.getNside()))
+        elif abs(ishape) > 5: # and (ishape != 8):
+            inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         else:
-            inpPars.setOutBase(inpPars.getOutBase()+ '_mr-' + str(inpPars.getMolMring()))
+            inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
 
         if inpPars.getShapeTurns() == -1: inpPars.setShapeTurns(1)
-        if inpPars.getShapeTurns() > 1:
-            inpPars.setOutBase(inpPars.getOutBase() + '_ndte-' + str(inpPars.getShapeTurns()))
-        elif inpPars.getShapeTurns() < -1:
-            inpPars.setOutBase(inpPars.getOutBase() + '_ndto-' + str(abs(inpPars.getShapeTurns())))
-            inpPars.setShapeNstep(0)
 
-        if inpPars.getShapeNstep() > 0:
-            inpPars.setOutBase(inpPars.getOutBase() + '_nstu-' + str(inpPars.getShapeNstep()))
-        elif inpPars.getShapeNstep() < 0:
-            inpPars.setOutBase(inpPars.getOutBase() + '_nstd-' + str(abs(inpPars.getShapeNstep())))
+        if abs(inpPars.getShapeTurns()) > 1:  # non-default TURNS (for a 'rod')
+            inpPars.setOutBase(inpPars.getOutBase() + '_nt' + str(inpPars.getShapeTurns()))
+        # AB: deprecated - ?
+        # if inpPars.getShapeTurns() > 1:
+        #     inpPars.setOutBase(inpPars.getOutBase() + '_ndte' + str(inpPars.getShapeTurns()))
+        # elif inpPars.getShapeTurns() < -1:
+        #     inpPars.setOutBase(inpPars.getOutBase() + '_ndto' + str(abs(inpPars.getShapeTurns())))
+        #     inpPars.setShapeNstep(0)
+        # if inpPars.getShapeNstep() > 0:
+        #     inpPars.setOutBase(inpPars.getOutBase() + '_nstu' + str(inpPars.getShapeNstep()))
+        # elif inpPars.getShapeNstep() < 0:
+        #     inpPars.setOutBase(inpPars.getOutBase() + '_nstd' + str(abs(inpPars.getShapeNstep())))
 
-        if inpPars.getAlpha() > TINY:
-            inpPars.setOutBase(inpPars.getOutBase() + '_azml-' + str(inpPars.getAlpha()))
-        elif inpPars.getAlpha() < -TINY:
-            inpPars.setOutBase(inpPars.getOutBase() + '_azmr-' + str(abs(inpPars.getAlpha())))
+        if inpPars.getAlpha() > TINY:  # non-default LEFT
+            inpPars.setOutBase(inpPars.getOutBase() + '_azml' + str(inpPars.getAlpha()))
+        elif inpPars.getAlpha() < -TINY:  # non-default RIGHT
+            inpPars.setOutBase(inpPars.getOutBase() + '_azmr' + str(abs(inpPars.getAlpha())))
         else:
             inpPars.setAlpha(0.0)
 
-        if inpPars.getTheta() > TINY:
-            inpPars.setOutBase(inpPars.getOutBase() + '_altu-' + str(inpPars.getTheta()))
-        elif inpPars.getTheta() < -TINY:
-            inpPars.setOutBase(inpPars.getOutBase() + '_altd-' + str(abs(inpPars.getTheta())))
+        if inpPars.getTheta() > TINY:  # non-default UP
+            inpPars.setOutBase(inpPars.getOutBase() + '_altu' + str(inpPars.getTheta()))
+        elif inpPars.getTheta() < -TINY:  # non-default DOWN
+            inpPars.setOutBase(inpPars.getOutBase() + '_altd' + str(abs(inpPars.getTheta())))
         else:
             inpPars.setTheta(0.0)
 
+        if inpPars.getMolFracs():
+            inpPars.setOutBase(inpPars.getOutBase() + '_frc' + sfrc)
+        if inpPars.getFlagRandom():
+            inpPars.setOutBase(inpPars.getOutBase() + '_rnd')
         if inpPars.getFlagFxz():
             inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
         if inpPars.getFlagRev():
             inpPars.setOutBase(inpPars.getOutBase() + '_rev')
-        if inpPars.getFlagRandom():
-            inpPars.setOutBase(inpPars.getOutBase() + '_frc')
         if inpPars.getFlagPin():
             inpPars.setOutBase(inpPars.getOutBase() + '_pin')
 
-        fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-        if len(inpPars.getOutExt()) < 1:
-            inpPars.setOutExt(fout[-4:])
-            if '.' not in inpPars.getOutExt():
-                inpPars.setOutExt('')
+        if inpPars.getFlagAlignZ():  # aligning along OZ
+            inpPars.setOutBase(inpPars.getOutBase() + '_az')
+
+        if inpPars.getShapeOrigin() != 'cog':  # non-default origin
+            inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeOrigin())
+
+        if inpPars.getMinDist() != 0.5:  # non-default DMIN
+            dm = DMIN
+            if dm < 1.0:
+                dm *= 10.0
+            sdm = "{:<5}".format(dm).strip().rstrip('0')
+            if sdm[-1:] == '.': sdm = sdm[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_dm' + sdm + 'A')
+
+        if inpPars.getSolvBuff() != 1.0:  # non-default BUFF
+            sb = inpPars.getSolvBuff()*10.0
+            sbf = "{:<5}".format(sb).strip().rstrip('0')
+            if sbf[-1:] == '.': sbf = sbf[:-1]
+            inpPars.setOutBase(inpPars.getOutBase() + '_sb' + sbf + 'A')
+
+        # MS: add 'CONFIG_' to beginning of output file name if for DL_POLY/DL_MESO (don't use extension in filename)
+        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            if inpPars.getOutBase()[:6] != 'CONFIG':
+                inpPars.setOutBase('CONFIG_'+str(inpPars.getOutBase()))
+            fout = str(inpPars.getOutBase())
+        else:
+            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+            if len(inpPars.getOutExt()) < 1:
+                inpPars.setOutExt(fout[-4:])
+                if '.' not in inpPars.getOutExt():
+                    inpPars.setOutExt('')
 
         print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
 
-    if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
+        if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
         # if inpPars.getOutFile() != 'config_out.gro':
         #     print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
         # else:
-        inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
-        print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
+            # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_' to beginning instead
+            if inpPars.getOutExt() == sdlp or inpPars.getOutExt()==sdlm:
+                inpPars.setOutFile(inpPars.getOutBase())
+            else:
+                inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
+            print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
-    # ARGUMENTS ANALYSIS - END
+    #oext = inpPars.getOutExt()
+
+    ### - Output file naming - DONE
+
+    rmin = inpPars.getShapeRadius()  # min radius of the interior surface
+    #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
+    print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min separation between heavy atoms")  # \n")
+    print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius (if applicable)")  # \n")
+    print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer\n")
+
+    # AB: dump the input for reference
+    inpPars.dumpYaml()
+
+##### - ARGUMENTS ANALYSIS - DONE
 
     ierr  = 0
     matms = 0
@@ -411,10 +501,20 @@ def main(argv):
     mmols = 0
 
     gbox = []
+    cbox = []
     cell = []
     mesh = []
 
+    # Remark / comment lines from the input file if any
     rems_inp = []
+    rems_add = ""
+
+    # SMILES style input for molecules to be generated from scratch
+    smiles = []
+    snames = []
+
+    # Length / distance scaling factor (seems only needed for SMILES: A -> nm)
+    #rscale = 1.0
 
     if os.path.isdir(inpPars.getInpPath()):
 
@@ -427,12 +527,16 @@ def main(argv):
 
             # Reading input for molecules
 
-            if inpPars.getFlagSmiles():
-                snames = []
-                smiles = []  # SMILES style input for molecules to be generated from scratch (no input config file then!)
+            if inpPars.getInpFile()[-4:] == ssml:
+            #if inpPars.getFlagSmiles():
 
                 fsml = smlFile(dfinp)
-                fsml.readInSmiles(rems_inp, smiles, snames, gbox, inpPars.getMolNames(), inpPars.getMolIDs())
+                fsml.readInSmiles(rems_inp, smiles, snames, gbox,
+                                  inpPars.getMolNames(), inpPars.getMolIDs()) #, verbose=True)
+                rems_add = " from SMILES"
+
+                # if inpPars.getOutExt() == sgro:
+                #    rscale = 0.1  # angstrom -> nm
 
                 #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
                 dbkinks = ['C','O','P']
@@ -446,13 +550,15 @@ def main(argv):
                 for i in range(len(smiles)):
                     smile = ''
                     if isinstance(smiles[i], list):
+                        # AB: in case of more than one SMILES string
                         for j in range(len(smiles[i])):
+                            # AB: in case of more than one isomer(s) with the same chemical formula
                             smile = smiles[i][j][0]
                             smlnm = smiles[i][j][1]
                             chemf = smiles[i][j][2]
 
-                            if j == 0:
-                                mols_out.append(MolSet(0, 0, sname=smlnm, stype='output'))
+                            if j == 0:  # create only one MoleculeSet per chemical formula
+                                mols_out.append(MolSet(i, 0, sname=smlnm, stype='output'))
                                 print(f"{sname}::main(): Added {mols_out[i]} to the output list of species")
 
                             print(f"\n{sname}::main(): Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
@@ -460,11 +566,14 @@ def main(argv):
                                                                                                 aname = smlnm[:5],
                                                                                                 sdkinks = dbkinks,
                                                                                                 putHatoms = True,
+                                                                                                withTopology = False,
+                                                                                                alignZ = inpPars.getFlagAlignZ(),
                                                                                                 verbose = False))
                             print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                                   f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
-                            sys.exit(0)
+                            #sys.exit(0)
                     else:
+                        # AB: in case of only one SMILES string (seems to be deprecated)
                         smile = smiles[i][0]
                         smlnm = smiles[i][1]
                         chemf = smiles[i][2]
@@ -481,88 +590,10 @@ def main(argv):
                         print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                               f" name = '{mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])}) ...\n")
 
-                if inpPars.getOutFile()[-4:] == sgro:
-                    for mset in mols_out:
-                        for mol in mset:
-                            for atom in mol.items:
-                                rvec = atom.getRvec()*0.1
-                                atom.setRvec(rvec, be_verbose=True)
-                    rem = "GRO coords for molecule set " + setname[:-1] + " from SMILES"
-                    cbox = Vec3(10.0, 10.0, 10.0)
-                    fgrow = iogro.groFile(dfout, 'w')
-                    fgrow.writeOutMols(rem, cbox, mols_out)
-
-                #AB: for now we only read-in SMILES and write-out coords accordingly
-                sys.exit(0)
-
             elif inpPars.getInpFile()[-4:] == sgro:
 
                 fgro = iogro.groFile(dfinp)
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
-
-#####
-                print("*** MARIAM's add-on - START ***")
-
-                mols_in[0][0].assignBonds()
-
-                print("*** MARIAM's add-on - END ***")
-#####
-                if len(inpPars.getMolMint()) < len(mols_in):
-                    inpPars.delMolMint()
-                if len(inpPars.getMolMext()) < len(mols_in):
-                    inpPars.delMolMext()
-                if ishape != 4 and abs(ishape) < 6:
-                    for m in range(len(mols_in)):
-                        for n in range(len(mols_in[m])):
-                            if mols_in[m][n].name in inpPars.getMolNames():
-                                if len(inpPars.getMolMint()) < m+1 :  # len(mols_in) :
-                                    mend = mols_in[m][n].nitems-1
-                                    for ia in range(mols_in[m][n].nitems):
-                                        if mols_in[m][n][mend-ia].name[0] in {'C', 'N', 'S'}:
-                                            mend -= ia
-                                            break
-                                    inpPars.setMolMint(mend)
-                                if len(inpPars.getMolMext()) < m+1 :  # len(mols_in):
-                                    mbeg = 1
-                                    for ia in range(mols_in[m][n].nitems):
-                                        if mols_in[m][ia].name[0] in {'S','C','N'}:
-                                            mbeg = ia
-                                            break
-                                    inpPars.setMolMext(mbeg)
-
-                                if inpPars.getMolMint()[m] < inpPars.getMolMext()[m]:
-                                    mend = inpPars.getMolMext()[m]
-                                    inpPars.setMolMext(inpPars.getMolMint()[m], m) #Need to be able to change items @ Mint and Mex indices
-                                    inpPars.setMolMint(mend, m)
-                                    inpPars.setFlagRev(not inpPars.getFlagRev())
-                                mols_in[m][n].setBoneBeg(inpPars.getMolMext()[m])
-                                mols_in[m][n].setBoneEnd(inpPars.getMolMint()[m])
-                            elif mols_in[m][n].name == 'SDS':
-                                mols_in[m][n].setBoneBeg(5)  # for SDS
-                                mols_in[m][n].setBoneEnd(38) # for SDS
-                            elif mols_in[m][n].name == 'CTA':
-                                mols_in[m][n].setBoneBeg(16) # for CTAB10
-                                mols_in[m][n].setBoneEnd(40) # for CTAB10
-                            if mols_in[m][n].getBoneBeg() > mols_in[m][n].getBoneEnd():
-                                mend = mols_in[m][n].getBoneBeg()
-                                mols_in[m][n].setBoneBeg(mols_in[m][n].getBoneEnd())
-                                mols_in[m][n].setBoneEnd(mend)
-                            mols_in[m][n].setBoneOrder(inpPars.getFlagRev())
-
-                    print(f"{sname}::main(): Read-in molecule 'bone' indices: {inpPars.getMolMint()} ... {inpPars.getMolMext()} ->  "
-                          f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
-                          f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
-                          f"({inpPars.getMolNpick()} / {mpick})\n")
-
-                print(f"{sname}::main(): Read-in {mols_in}")
-
-                mmols = len(mols_in)
-                if mmols > 0:
-                    print(f"{sname}::main(): Read-in M_mols = " + str(mmols) +
-                        ", Mol_Names = " + str([mol.name for mol in mols_in[:]]) +
-                        ", N_mols = " + str([len(molset) for molset in mols_in]) +
-                        ", N_atms = " + str([len(molset[0]) for molset in mols_in]) +
-                        ", M_atms = " + str(sum(len(mols) for molset in mols_in for mols in molset)) + "\n")
 
                 hbox = 0.0
                 hmax = 0.0
@@ -572,6 +603,7 @@ def main(argv):
                     print(f"{sname}::main(): Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
 
+                    cbox = npy.array(gbox)
                     inpPars.setFlagBox(True)
                     if not inpPars.getFlagBox():
                         gbox[0] = 0.0
@@ -582,7 +614,9 @@ def main(argv):
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox) + "\n")
 
             elif inpPars.getInpFile()[-4:] == sxyz:
-                #TODO - REFACTOR in new style (no arrays but objects)
+                #TODO: REFACTOR in new style:
+                #TODO: object lists to replace arrays
+                #TODO: reading template molecules for each species from separate files
 
                 # atms_inp = []
                 # atms_inp.append([])
@@ -605,30 +639,185 @@ def main(argv):
                 matms = len(atms_inp)
                 natms = matms
 
-            # elif finp[-4:]==spdb :
+            elif inpPars.getInpFile()[:6] == 'CONFIG' or inpPars.getInpFile()[-4:] == sdlp or inpPars.getInpFile()[-4:] == sdlm:
+                #MS: currently assumes entire CONFIG file contains a single template molecule
+                #MS: molecule name either taken from user input (if provided) or given default name
+                #TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
-            # read_mol_pdb(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
+                fconf = ioconfig.CONFIGFile(dfinp)
+                mol_name = tuple(inpPars.getMolNames()) if len(inpPars.getMolNames())>0 else ('MOLECULE')
 
-            # elif finp=='CONFIG-MOL' :
+                # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
-            # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
+                lenscale = inpPars.getInpLen()
+                fconf.readInMols(rems_inp, mols_in, gbox, mol_name, lenscale)
+
+            elif inpPars.getInpFile()[:5] == 'FIELD':
+                #MS: reads DL_MESO FIELD file to find template molecule
+                #MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
+                #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
+
+                ffld = iofield.FIELDFile(dfinp)
+
+                # rescale positions to nm according to user input
+
+                lenscale = inpPars.getInpLen()
+                ffld.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), lenscale)
+
+            elif inpPars.getInpFile()[-4:]==spdb :
+
+                fpdb = iopdb.pdbFile(dfinp)
+                
+                # MS: rescale positions and box size from angstroms to nm
+                #     (removes restriction to only use PDB files for bilayers)
+                
+                lenscale = inpPars.getInpLen() # should be 0.1 nm = 1 angstrom when using defaults
+                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()), lenscale)
+
+                #if ishape != 8:  # AB: any better solution?
+                #    DMIN *= 10.0
+                #    rmin *= 10.0
+                
+                #     for mols in mols_in:
+                #         for mol in mols:
+                #             for atm in mol.items:
+                #                 atm.setRvec(atm.getRvec()*0.1)
+                #     if isinstance(gbox, list) and len(gbox) > 2:
+                #         gbox[0] *= 0.1
+                #         gbox[1] *= 0.1
+                #         gbox[2] *= 0.1
+                #         cbox = npy.array(gbox)
+                #         inpPars.setFlagBox(True)
+                #         if not inpPars.getFlagBox():
+                #             gbox[0] = 0.0
+                #             gbox[1] = 0.0
+                #             gbox[2] = 0.0
 
             else:
                 print(f"{sname}::main(): Unrecongnised input format: '" +
-                      inpPars.getOutFile() + "' [no extension => DL_POLY CONFIG]\n")
+                      inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(2)
 
-            # Shaping up and writing output for a set of molecules
+            if not inpPars.getFlagSmiles():
 
-            if inpPars.getOutFile()[-4:] == sgro:
-                # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
+##### - Ordering species - START
+                # AB: making sure the order of species is as specified in the input
+                slen = -1
+                if inpPars.getOutExt() == spdb: slen = 4
+                mols_inp = []
+                for i in range(len(inpPars.getMolNames())):
+                    for j in range(len(mols_in)):
+                        if (inpPars.getMolNames()[i])[:slen] == (mols_in[j][0].getName())[:slen]:
+                        #if inpPars.getMolNames()[i] == mols_in[j][0].getName():
+                            mols_inp.append(mols_in[j])
+                            mols_inp[-1].indx = i
+                            break
+                if len(mols_in) != len(mols_inp):
+                    print(f"\n{sname}::main(): Numbers of read-in and expected "
+                          f"distinct molecules (species) differ - FULL STOP!!! ")
+                    sys.exit(1)
+                mols_in = mols_inp
+##### - Ordering species - DONE
 
-                rem = rems_inp[0]
-                rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getMolMring() / TwoPi)  # min radius of the interior surface
+                print(f"{sname}::main(): Read-in {mols_in}")
 
-                print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
-                print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
-                print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
+                mmols = len(mols_in)
+                if mmols > 0:
+                    print(f"{sname}::main(): Read-in M_mols = " + str(mmols) +
+                          ", Mol_Names = " + str([mol.name for mol in mols_in[:]]) +
+                          ", N_mols = " + str([len(molset) for molset in mols_in]) +
+                          ", N_atms = " + str([len(molset[0]) for molset in mols_in]) +
+                          ", M_atms = " + str(sum(len(mols) for molset in mols_in for mols in molset)) + "\n")
+                
+##### - Figuring out bonding connections within molecule(s) - experimental!
+                # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - START ***")
+                #
+                # #mols_in[0][0].assignBonds()
+                # mols_in[0][0].guessBondsFromDistances()
+                # mols_in[0][0].guessBondsFromAtomNames()
+                #
+                # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - END ***\n")
+##### - Figuring out bonding connections within molecule(s) - DONE
+
+##### - Backbone directors - START
+                # AB: check for the (back-)bone specs (mint/mext) and reset if needed
+                isreset_mint = False
+                if len(inpPars.getMolMint()) < len(mols_in):
+                    print(f"{sname}::main(): WARNING! number of mint indices {len(inpPars.getMolMint())} "
+                          f"< {len(mols_in)} (number of species read in) - resetting ...")
+                    inpPars.delMolMint()
+                    isreset_mint = True
+                isreset_mext = False
+                if len(inpPars.getMolMext()) < len(mols_in):
+                    print(f"{sname}::main(): WARNING! number of mext indices {len(inpPars.getMolMext())} "
+                          f"< {len(mols_in)} (number of species read in) - resetting ...")
+                    inpPars.delMolMext()
+                    isreset_mext = True
+                if ishape != 4 and abs(ishape) < 6:
+                    # AB: figure out the (back-)bone vectors for all species where needed
+                    for m in range(len(mols_in)):
+                        # AB: assuming atom indexing starts from 'head-group'
+                        # AB: take the first (usually 'heavy') atom as (back-)bone 'head'
+                        mbeg = 0
+                        mend = mols_in[m][0].nitems - 1
+                        if isreset_mext:
+                            # AB: alternative 'defaults'
+                            # if mols_in[m][0].name == 'SDS':
+                            #     mbeg = 5  # the first C(H2) on SDS
+                            # elif mols_in[m][0].name in {'CTA', 'DTA'}:
+                            #     mbeg = 13  # the first C(H2) on CTAB(s)
+                            # elif ...
+                            if mols_in[m][0].name in inpPars.getMolNames():
+                                for ia in range(mols_in[m][0].nitems):
+                                    if mols_in[m][0][ia].name[0:1] in ['S', 'N', 'C']:
+                                        mbeg = ia
+                                        break
+                            inpPars.setMolMext(mbeg)
+                        else:
+                            mbeg = inpPars.getMolMext()[m]
+                        # MS: if using full atom model of known molecules, can immediately identify last
+                        #     'heavy' atom in (back)-bone - otherwise (especially for CG representations)
+                        #     need to scan through particles (backwards) to find last one with a 'heavy' atom
+                        if isreset_mint:
+                            mlen = len(mols_in[m][0])
+                            if mols_in[m][0].name == 'SDS' and mlen == 42:
+                                mend = 38 # terminal C(H3) on SDS
+                            elif mols_in[m][0].name == 'CTA' and mlen == 44:
+                                mend = 40  # terminal C(H3) on C(10)TAB
+                            elif mols_in[m][0].name == 'DTA' and mlen == 50:
+                                mend = 46  # terminal C(H3) on C(12)TAB=DTAB
+                            elif mols_in[m][0].name in inpPars.getMolNames():
+                                for ia in range(mols_in[m][0].nitems):
+                                    if mols_in[m][0][mend - ia].name[0:1] in ['C', 'N', 'S']:
+                                        mend -= ia
+                                        break
+                            inpPars.setMolMint(mend)
+                        else:
+                            mend = inpPars.getMolMint()[m]
+
+                        isBackOrder = inpPars.getFlagRev()
+                        if mend < mbeg:
+                            isBackOrder = not isBackOrder
+                            mend = inpPars.getMolMext()[m]
+                            mbeg = inpPars.getMolMint()[m]
+
+                        for n in range(len(mols_in[m])):
+                            mols_in[m][n].setBoneBeg(mbeg)
+                            mols_in[m][n].setBoneEnd(mend)
+                            mols_in[m][n].setBoneOrder(isBackOrder)
+
+                    print(
+                        f"{sname}::main(): Setting molecule 'bone' indices: {inpPars.getMolMint()} ... {inpPars.getMolMext()} ->  "
+                        f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
+                        f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
+                        f"({inpPars.getMolNpick()} / {mpick})\n")
+##### - Backbone directors - DONE
+
+##### - Shape generation - START
+                # rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)  # min radius of the interior surface
+                # print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
+                # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
+                # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
                 if ishape == -2:  # surface placement
 
@@ -646,7 +835,10 @@ def main(argv):
                     print(f"{sname}::main(): Total number of mesh atoms  = {matms} read-in from '{dfinp}'")
                     print(f"{sname}::main(): Total number of mesh points = {natms} read-in from '{dfinp}'")
 
-                    inpPars.setMinDist(7.0)  # Angstroem
+                    # dimin = 7.0  # angstrom
+                    # DMIN2 = dimin*dimin
+                    # DMIN4 = 0.25 # nm
+                    inpPars.setMinDist(7.0)  # angstrom
                     DMIN2 = inpPars.getMinDist() * inpPars.getMinDist()
                     DMIN4 = 0.25 # nm
                     atms_inc = []
@@ -776,10 +968,10 @@ def main(argv):
 
                 elif ishape == 5:  # spherical vesicle
 
-                    Ball(isvesicle=True, rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getMolMring(),
-                                                              frcl=inpPars.getMolFracs(), # mpick=mpick,
+                                                              nmols=inpPars.getShapeLring(),
+                                                              frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())
@@ -788,15 +980,15 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                    bmax = max(gbox)
-                    for j in range(len(gbox)): gbox[j] = bmax
+                    bmax = max(gbox[:3])
+                    for j in range(min(3,len(gbox))): gbox[j] = bmax
 
                 elif ishape == 3:  # ball = spherical micelle
 
-                    Ball(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getMolMring(),
-                                                              frcl=inpPars.getMolFracs(), # mpick=mpick,
+                                                              nmols=inpPars.getShapeLring(),
+                                                              frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())
@@ -805,19 +997,18 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                    bmax = max(gbox)
-                    for j in range(len(gbox)): gbox[j] = bmax
+                    bmax = max(gbox[:3])
+                    for j in range(min(3,len(gbox))): gbox[j] = bmax
+                    #for j in range(len(gbox)): gbox[j] = bmax
 
                 elif ishape == 2:  # rod/cylinder with caps
 
-                    frcl = inpPars.getMolFracs()
-                    if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
-                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         mols_inp=mols_in, mols_out=mols_out).make(
                                                              alpha=inpPars.getAlpha(),
                                                              theta=inpPars.getTheta(),
-                                                             nmols=inpPars.getMolMring(),
-                                                             frcs=frcl,
+                                                             nmols=inpPars.getShapeLring(),
+                                                             frcs=inpPars.getMolFracs(),
                                                              is_flatxz=inpPars.getFlagFxz(),
                                                              is_invert=inpPars.getFlagRev(),
                                                              is_pinned=inpPars.getFlagPin())
@@ -825,11 +1016,20 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                elif abs(ishape) > 5:  # lattice(s)
+                elif ishape == 8:
 
-                    Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(), ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
+                    Bilayer(nside=inpPars.getNside()).make(
+                            mols_inp=mols_in, mols_out=mols_out)
+                    print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+
+                elif abs(ishape) > 5: #and (ishape != 8):  # lattice(s)
+
+                    Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
+                            ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
                             mols_inp=mols_in, mols_out=mols_out,
-                            alpha=inpPars.getAlpha(), theta=inpPars.getTheta(), hbuf=inpPars.getSolvBuff(), ishape=ishape)
+                            alpha=inpPars.getAlpha(), theta=inpPars.getTheta(),
+                            hbuf=inpPars.getSolvBuff(), ishape=ishape)
 
                     for mols in mols_out:
                         print(mols, len(mols))
@@ -838,14 +1038,12 @@ def main(argv):
 
                 else:  # ring/stack/spiral (depending on input)
 
-                    frcl = inpPars.getMolFracs()
-                    if len(inpPars.getMolFracs()) > 0: frcl = inpPars.getMolFracs()[0]
-                    Ring(rint=rmin, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),
-                                                              nmols=inpPars.getMolMring(),
-                                                              frcs=frcl,
+                                                              nmols=inpPars.getShapeLring(),
+                                                              frcs=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev(),
                                                               is_pinned=inpPars.getFlagPin())
@@ -853,65 +1051,115 @@ def main(argv):
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+##### - Shape generation - DONE
 
-                if inpPars.getSolvBuff() > 0.2:
-                    rcom = Vec3()
-                    coms = []
-                    cmin = npy.array(gbox)
-                    cmax = -cmin
-                    wtot = 0.0
-                    for mt in range(len(mols_out)):  # m-th unique molecule set (molecule type)
-                        coms.append(Vec3())
-                        wmol = 0.0
-                        for mi in range(len(mols_out[mt].items)):  # j-th molecule within a molecule set
-                            mwgt  = mols_out[mt][mi].getMass(isupdate=True)
-                            wmol += mwgt
-                            rcom += mols_out[mt][mi].getRvec(isupdate=True) * mwgt
-                            coms[mt] += mols_out[mt][mi].rvec * mwgt
-                            for at in range(len(mols_out[mt][mi].items)):  # i-th atom within a molecule
-                                #rvec  = mols_out[mt].items[mi].items[at].rvec.arr3()
-                                rvec  = mols_out[mt][mi][at].rvec.arr3()
-                                cmax[0] = max(cmax[0], rvec[0])
-                                cmax[1] = max(cmax[1], rvec[1])
-                                cmax[2] = max(cmax[2], rvec[2])
-                                cmin[0] = min(cmin[0], rvec[0])
-                                cmin[1] = min(cmin[1], rvec[1])
-                                cmin[2] = min(cmin[2], rvec[2])
-                        wtot += wmol
-                        coms[mt] /= wmol
-                        print(f"{sname}::main(): molset [{mt}] Rcom = {coms[mt]}")
-                    rcom /= wtot
-                    print(f"{sname}::main(): overall Rcom = {rcom}")
-                    cbox = npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()])
-                    cbox += cmax - cmin
-                    print(f"{sname}::main(): updated gbox {gbox} -> {cbox}\n")
-                    rcom0 = Vec3()
-                    ntot = 0
-                    for mt in range(len(mols_out)):
-                        for mi in range(len(mols_out[mt].items)):
-                            for at in range(len(mols_out[mt].items[mi].items)):
-                                rvec = mols_out[mt].items[mi].items[at].rvec
-                                mols_out[mt].items[mi].items[at].setRvec(rvec-rcom)
-                                #mols_out[mt].items[mi].items[at].setRvec(rvec-rcom+cbox*0.5) # only for Gromacs
-                                ntot += 1
-                                rcom0 += rvec-rcom+cbox*0.5
-                    rcom0 /= float(ntot)
-                    print(f"{sname}::main(): overall Rcom = {rcom0} (new style - final)\n")
+##### - Structure placement - START
+            if abs(ishape) < 6 or ishape == 8: # not for the lattice cases (???)
+                # cbox = gbox
+                # AB: allow for BUFF=0.0 (exactly)
+                cbox = npy.array([0.0, 0.0, 0.0])
+                sbuf = inpPars.getSolvBuff()
+                if sbuf > 0.00001:
+                    if ishape == 8:
+                        cbox[2] = sbuf
+                    else:
+                        cbox = npy.array([sbuf, sbuf, sbuf])
 
-                #AB: output the final structure
+                # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
+                molsys = MolSys(sname='mols_out', stype='output',
+                                molsets=mols_out, vbox=gbox)
 
+                mtot = molsys.getMass()
+                isElemMass = molsys.setMassElems()
+                if not isElemMass:
+                    print(f"\n{sname}::main(): MolSys failed to reset Elem.Mass!.. "
+                          f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+                else:
+                    print(f"\n{sname}::main(): MolSys resetting Elem.Mass... "
+                          f"{mtot} -> {molsys.getMass()} ({molsys.isMassElems})")
+
+                if inpPars.getFlagSmiles():
+                    # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
+                    #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
+                    #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
+                    if inpPars.getOutFile()[-4:]==sgro:
+                        rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
+                    else:
+                        lenscale = inpPars.getOutLen()
+                        rlen = 1.0/lenscale
+                        rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
+                        cbox *= rlen
+                else:
+                    if inpPars.getOutFile()[-4:] != sgro:
+                    # MS: if not using GRO file as output, convert nm to angstroms
+                    #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
+                        lenscale = inpPars.getOutLen()
+                        rlen = 1.0/lenscale
+                        rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
+                        cbox *= rlen
+                    else:
+                    # MS: if using GRO file as output, retain nm as lengthscale
+                    #     but still calculate Rcom and Rcog for entire system
+                        rcom, rcog = molsys.getRvecs(isupdate=True)
+
+                # MS: all distances and box sizes from this point onwards using and reporting in correct units for output file
+                print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
+                print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+
+                # AB: center the system at the origin and apply solvation buffer
+                bmin, bmax = molsys.getDims()
+                cbox += npy.array(bmax) - npy.array(bmin)
+                # cbox = (npy.array(bmax) - npy.array(bmin)
+                #         + npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()]))
+                borg = npy.array(bmax) + npy.array(bmin)
+                rcob = Vec3(-borg[0]/2.0, -borg[1]/2.0, -borg[2]/2.0)
+                print(f"\n{sname}::main(): MolSys cbox {gbox} -> {cbox}; rcob = {rcob}")
+
+                if inpPars.getShapeOrigin() == 'cob':
+                    molsys.moveBy(rcob)
+                    print(f"\n{sname}::main(): MolSys placing bounding box at origin...")
+                elif inpPars.getShapeOrigin() == 'cog':
+                    molsys.moveBy(rcog*(-1.0))
+                    print(f"\n{sname}::main(): MolSys placing structure COG at origin...")
+                elif inpPars.getShapeOrigin() == 'com':
+                    molsys.moveBy(rcom*(-1.0))
+                    print(f"\n{sname}::main(): MolSys placing structure COM at origin...")
+
+                rcom, rcog = molsys.getRvecs()
+                print(f"\n{sname}::main(): MolSys Rcom = {rcom}, Mass = {molsys.getMass()}")
+                print(f"{sname}::main(): MolSys Rcog = {rcog}, Ntot = {len(molsys.items)}\n")
+                # rcom0 = molsys.getRcom()
+                # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
+##### - Structure placement - DONE
+
+##### - Output - START
+            if inpPars.getOutFile()[-4:] == sgro:
+                # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
+###
+# AB: Shape generation and structure placement bits have been moved above!
+###
+                # AB: output the final structure
+                # rems = rems_inp[0]
+                rems = "GRO coords for molecule set " + setname[:-1] + rems_add
                 fgrow = iogro.groFile(dfout,'w')
-                fgrow.writeOutMols(rem, cbox, mols_out)
+                fgrow.writeOutMols(rems, cbox, mols_out)
+                #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{inpPars.getOutFile()}' ...")
 
             elif inpPars.getOutFile()[-4:] == sxyz:
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => XYZ output '" + inpPars.getOutFile() + "'\n")
             elif inpPars.getOutFile()[-4:] == spdb:
-                print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
-            elif inpPars.getOutFile() == 'CONFIG':
-                print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => DLP output '" + inpPars.getOutFile() + "'\n")
+                rems = "PDB coords for molecule set " + setname[:-1] + rems_add
+                fpdb = iopdb.pdbFile(dfout,'w')
+                fpdb.writeOutMols(rems, list(cbox), mols_out)
+                #fpdb.writeOutMols("REMARKS",  mols_out)
+            elif inpPars.getOutFile()[:6] == 'CONFIG' or inpPars.getOutFile()[-4:] == sdlp or inpPars.getOutFile()[-4:] == sdlm:
+                rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
+                fconfw = ioconfig.CONFIGFile(dfout,'w')
+                fconfw.writeOutMols(rem, cbox, mols_out)
             else:
-                print(f"{sname}::main(): Unrecongnised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY CONFIG]\n")
+                print(f"{sname}::main(): Unrecognised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(3)
+##### - Output - DONE
 
         else:
             print(f"{sname}::main(): input file not found: '{inpPars.getInpFile()}'".format(dfinp))
@@ -922,10 +1170,10 @@ def main(argv):
 
 # end of main(argv)
 
-### END OF MAIN ###
-
 
 if __name__ == "__main__":
     main(sys.argv)
 
 sys.exit(0)
+
+### END OF SCRIPT ###

@@ -35,7 +35,7 @@ if [[ ! -f ${TNAME}_noSOL.tpr ]]; then
   echo
   echo "Error: input file '${TNAME}_noSOL.tpr' not found (while doing subset $TPART) - FULL STOP!"
   echo
-  exit -3
+  exit 1
 fi
 
 #PNAME="${TNAME}-CC_noSOL.xtc"
@@ -58,7 +58,7 @@ if [ -f ${TNAME}-CC_noSOL.xtc ]; then
 else
 
     ## yes, it makes sense to convert / analyse the original (total) trajectory in parts
-    if ! [ -f ${TNAME}-CC_noSOL-$TPART.xtc ]; then
+    if [ ! -f ${TNAME}-CC_noSOL-$TPART.xtc ]; then
 
       ## presuming that the molecules for cluster analysis correspond to the second entry (species) in the original .ndx and .tpr files
 
@@ -66,7 +66,7 @@ else
         echo
         echo "Error: input file(s) '${TNAME}.xtc' / '${TNAME}.tpr' not found (while doing subset $TPART) - FULL STOP!"
         echo
-        exit -4
+        exit 2
       fi
 
       gmx trjconv -f ${TNAME}.xtc -s ${TNAME}.tpr -pbc cluster -center -o ${TNAME}-CC_noSOL-$TPART.xtc -b $BTIME -e $ETIME > ${TNAME}-CC_noSOL.trjconv_${TPART}.log 2>&1 <<+

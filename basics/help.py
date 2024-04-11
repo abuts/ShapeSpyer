@@ -41,10 +41,6 @@ __version__ = "0.1.4 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 # AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
-global DMIN; DMIN = 0.5  # nm - rescale for Angstroems!
-global BUFF; BUFF = 2.0  # nm - rescale for Angstroems!
-
-
 class beauty:
    END     = '\033[0m' # STOP BEAUTIFYING
    BOLD    = '\033[1m' # BOLD
@@ -156,14 +152,18 @@ class help:
    SHAPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}"
    opt_npick  = "-p <NPICK>  | --npick=<NPICK>   : "
    NPICK      = "number of molecules to pick up from input {1*}"
-   opt_nmols  = "-n <NMOLS>  | --nmols=<NMOLS>   : "
-   NMOLS      = "number of molecules in the largest ring within the output structure (>9) {10*}"
+   opt_nside  = "-ns <NSIDE>  | --nside=NSIDE>   : "
+   NSIDE      = "number of molecules on the side of a bilayer"
+   opt_lring  = "-l <LRING>  | --lring=<LRING>   : "
+   LRING      = "number of molecules in the largest ring within the output structure (>9) {10*}"
    opt_molids = "-m <MOLIDS> | --molids=<MOLIDS> : "
    MOLIDS     = "list of molecule (residue) indices to pick up from input {1*}; example: '1,3'"
    opt_rnames = "-r <RNAMES> | --rnames=<RNAMES> : "
    RNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
    opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
    TURNS      = "number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1* => a single ring}"
+   opt_origin = "    n/a     | --origin=<ORIGIN> : "
+   ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
    #opt_tstep  = "    n/a     | --tstep=<TSTEP>   : "
    #TSTEP      = "number of steps (open rings) per a full turn in a band spiral {1* => a single ring}"
    opt_alpha  = "    n/a     | --alpha=<ALPHA>   : "
@@ -171,17 +171,21 @@ class help:
    opt_theta  = "    n/a     | --theta=<THETA>   : "
    THETA      = "initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator' ring (0,...,180) {0.0* degrees}"
    opt_cavr   = "-c <CAVR>   | --cavr=<CAVR>     : "
-   CAVR       = "radius of internal cavity in the centre of the generated structure {1.0* nm}"
+   CAVR       = "radius of internal cavity in the centre of the generated structure {0.25* nm}"
    opt_sbuff  = "    n/a     | --sbuff=<SBUFF>   : "
-   SBUFF      = "solvation buffer size around the generated structure {2.0* nm}"
+   SBUFF      = "solvation buffer size around the generated structure {1.0* nm}"
    opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
-   DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{{DMIN} * nm}}"
-   opt_frc    = "    n/a     | --frc=<FRC>     : "
-   FRC        = "average fractions of the compounds in the structure; example: '[50,50]'"
+   DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{0.5 * nm}}"
+   opt_linp   = "    n/a     | --linp=<LINP>     : "
+   LINP       = "length scale of input configuration file in nm {0.1 nm} (fixed to 1.0 nm for .gro files)"
+   opt_lout   = "    n/a     | --lout=<LOUT>     : "
+   LOUT       = "length scale of output configuration file in nm {0.1 nm} (fixed to 1.0 nm for .gro files)"
    opt_mint   = "    n/a     | --mint=<MINT>     : "
    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
    opt_mext   = "    n/a     | --mext=<MEXT>     : "
    MEXT       = "'exterior' atom indices (one per input species), farther from the centre {2*}; example: '0,16'"
+   opt_frc    = "    n/a     | --frc=<FRC>       : "
+   FRC        = "average fractions of the compounds in the structure; example: [0.4,0.6]"
    opt_nlat   = "    n/a     | --nl=<NL>         : "
    NL         = "3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}"
    opt_nlatx  = "    n/a     | --nx=<NX>         : "
@@ -199,6 +203,8 @@ class help:
    PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
    opt_fxz    = "    n/a     | --fxz             : "
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
+   opt_alignz = "    n/a     | --alignz          : "
+   ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
@@ -216,15 +222,18 @@ class help:
        print(self.opt_dir + self.DIRIO)
        print(self.opt_boxi + self.BOXINP)
        print(self.opt_finp + self.FINAME)
+       print(self.opt_linp + self.LINP)
        print(self.opt_fout + self.FONAME)
        print(self.opt_xout + self.FOEXT)
+       print(self.opt_lout + self.LOUT)
        print(self.opt_shape + self.SHAPE)
        print(self.opt_npick + self.NPICK)
-       print(self.opt_nmols + self.NMOLS)
+       print(self.opt_lring + self.LRING)
        print(self.opt_molids + self.MOLIDS)
        print(self.opt_rnames + self.RNAMES)
        print(self.opt_cavr + self.CAVR)
        print(self.opt_turns + self.TURNS)
+       print(self.opt_origin + self.origin)
        #print(self.opt_smiles + self.SMILES)
        #print(self.opt_tstep + self.TSTEP)
        print(self.opt_alpha + self.ALPHA)
@@ -233,6 +242,7 @@ class help:
        print(self.opt_dmin + self.DMIN)
        print(self.opt_mint + self.MINT)
        print(self.opt_mext + self.MEXT)
+       print(self.opt_frc + self.FRC)
        print(self.opt_nlat + self.NL)
        print(self.opt_nlatx + self.NX)
        print(self.opt_nlaty + self.NY)
@@ -240,6 +250,7 @@ class help:
        print(self.opt_rev + self.REVERSE)
        print(self.opt_pin + self.PINNED)
        print(self.opt_fxz + self.FLATTEN)
+       print(self.opt_alignz + self.ALIGNZ)
        print("============\n")
 
    def disclaimer(self):

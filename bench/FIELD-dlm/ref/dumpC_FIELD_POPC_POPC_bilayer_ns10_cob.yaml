@@ -16,7 +16,6 @@ input:
   ext: null
   file: FIELD_POPC
   isbase: false
-  len: 0.711431
   path: inp
 molecule:
   fracs: []
@@ -30,6 +29,7 @@ molecule:
   npick: 1
   resnm: POPC
 other:
+  ldpd: 0.711431
   minDist: 0.5
   nlatt: 0
   nlatx: 0
@@ -42,7 +42,6 @@ output:
   ext: .dlm
   file: CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_cob
   isbase: true
-  len: 0.711431
   path: .
 shape:
   lring: 10

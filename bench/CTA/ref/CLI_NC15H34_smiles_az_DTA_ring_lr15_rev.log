@@ -22,7 +22,7 @@ shape.py::main(): Parsing input parameters - DONE
 shape.py::main(): Input cavity radius < 0.5 nm - reset!
 
 shape.py::main(): Check globals & defaults:
-Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-10, HUGE = 1e+100
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
 
 shape.py::main(): Input file extension: '.gro'
@@ -40,9 +40,10 @@ shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', nitems: 0 } to the output list of species
 
+shape.py::main(): Initial user-provided output name = None
 shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
 shape.py::main(): User-provided output file name base 'CLI_NC15H34_smiles_az' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately)
+shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
 
 shape.py::main(): base name = 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev' => 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' (fout) ...
 
@@ -114,16 +115,20 @@ groFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
 groFile.readInMols(): File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52 & natms = 50
 
+shape.py::main(): Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+shape.py::main(): Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+
 shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
 shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
 shape.py::main(): Setting molecule 'bone' indices: [46] ... [0] ->  [0] ... [46] & (1 / 0)
 
-shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'DTA', type: 'input', nitems: 1 }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
 
-shape.py::main(): Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
-shape.py::main(): Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ -0.05900000000000005 0.0010000000000000009 -1.464 ]
 
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ -0.05900000000000005 0.0010000000000000009 -1.464 ]
 
 shape.py::main(): Total number of molecules = 15
 
@@ -132,19 +137,19 @@ shape.py::main(): Molecule distribution = [15]
 
 shape.py::main(): MolSys resetting Elem.Mass... 750.0 -> 3426.5579999999995 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -2.488360865078368e-16 1.9077433298934156e-16 0.025865138156016328 ], Mass = 3426.5579999999995
-shape.py::main(): MolSys Rcog = Vec3 => [ -8.881784197001253e-17 -2.2204460492503132e-17 0.025956709783460707 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -2.32247014073981e-16 1.9906886920626946e-16 0.025865138156016335 ], Mass = 3426.5579999999995
+shape.py::main(): MolSys Rcog = Vec3 => [ -1.0362081563168128e-16 -2.2204460492503132e-17 0.025956709783460707 ], Ntot = 1
 
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.6885704202514047, -2.7332280801207114, -0.1565257981297706] @ (449, 599, 14)
-MolecularSystem.getDims(): min_xyz, min_ids = [2.7483996718760344, 2.7334592216866778, 0.18882006729823286] @ (49, 249, 3)
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.6885704202514047, -2.7332280801207114, -0.15652579812977063] @ (449, 599, 14)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.7483996718760344, 2.7334592216866773, 0.18882006729823286] @ (49, 249, 3)
 
-shape.py::main(): MolSys cbox [1.35309, 1.37294, 2.71881] -> [6.43697009 6.4666873  1.34534587]; rcob = Vec3 => [ -0.029914625812314855 -0.00011557078298318757 -0.01614713458423113 ]
+shape.py::main(): MolSys cbox [1.35309, 1.37294, 2.71881] -> [6.43697009 6.4666873  1.34534587]; rcob = Vec3 => [ -0.029914625812314855 -0.00011557078298296553 -0.016147134584231115 ]
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -2.488360865078368e-16 1.9077433298934156e-16 -9.157162744437858e-05 ], Mass = 3426.5579999999995
-shape.py::main(): MolSys Rcog = Vec3 => [ -5.921189464667501e-17 -2.2204460492503132e-17 -3.0531133177191817e-18 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -2.32247014073981e-16 1.9906886920626946e-16 -9.157162744438015e-05 ], Mass = 3426.5579999999995
+shape.py::main(): MolSys Rcog = Vec3 => [ -7.401486830834377e-17 -2.2204460492503132e-17 -5.551115123125784e-18 ], Ntot = 1
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' from line # 0 ...

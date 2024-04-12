@@ -62,9 +62,6 @@ class InputParser:
         Extension of input file (to be only used with ``base`` option)
     _options['input']['box'] : str
         Input file specifying box dimensions (3 values) or cell matrix (9 values)
-    _options['input']['len'] : float
-        Length scale for input file in nm (to be used for xyz/PDB/DL_POLY/DL_MESO inputs,
-        defaults to 0.1 for xyz/PDB/DL_POLY to convert angstroms to nm)
 
     _options['output']['file'] : str
         Full name of output configuration file (to be only used per se)
@@ -72,9 +69,6 @@ class InputParser:
         Basename of the output configuration file (to be only used with 'ext' option)
     _options['output']['ext'] : str
         Extension of the output configuration file (to be only used with 'base' option)
-    _options['output']['len'] : float
-        Length scale for output configuration file in nm (to be used for xyz/PDB/DL_POLY/DL_MESO outputs, 
-        defaults to 0.1 for xyz/PDB/DL_POLY to convert nm to angstroms)
 
     _options['molecule']['names'] : list
         Name(s) of molecules (species) to pick up from input
@@ -117,6 +111,8 @@ class InputParser:
         Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice
     _options['other']['nlatz'] : int
         Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice
+    _options['other']['ldpd'] : float
+        DPD length scale for input/output files in nm (only needed for DPD/DL_MESO inputs/outputs)
 
     _options['flags']['fxz'] : bool
         Flag for using XZ-flattened initial molecule orientation to minimise its spread along Y axis
@@ -170,25 +166,21 @@ class InputParser:
         self._options = {# INPUT path/file
                          # AB: default: the full file name is expected
                          # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
-                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'input': {'path': '.',  # 'inp'          # default
                                    'file': 'config_inp.gro',      # default
                                    'base': None,  # 'config_inp'  # default
                                    'ext' : None,  # '.gro'        # default
                                    'box' : None,  # 'config.box'  # default
-                                   'len' : 0.1,                   # default length scale / nm (for xyz/PDB/DL_POLY)
                                    'isbase': False                # default (auxilary)
                                    },
                          # OUTPUT path/file
                          # AB: if the full file name is given, use it as is, i.e. don't add any suffices
                          # AB: if the file name base and extension are given separately, add specs-inspired suffices
                          # AB: default - the file name base and extension are dealt with separately
-                         # MS: added 'len' to specify length scale for xyz, PDB, DL_POLY/DL_MESO CONFIG files, not used for GRO files (default value: 1 angstrom = 0.1 nm)
                          'output': {'path': '.',   # 'out'             # default
                                     'file': None,  # 'config_out.gro'  # default
                                     'base': 'config_out',  # default => 'config_out_<suffices>.gro'
                                     'ext' : '.gro',        # default => 'config_out_<suffices>.gro'
-                                    'len' : 0.1,           # default length scale / nm (for xyz/PDB/DL_POLY)
                                     'isbase': True         # default (auxilary)
                                     },
                          # MOLECULE(s) to pick up from the input and use for creating the shape
@@ -221,7 +213,8 @@ class InputParser:
                                    'nlatx'  : 0,
                                    'nlaty'  : 0,
                                    'nlatz'  : 0,
-                                   'nside'  : 10
+                                   'nside'  : 10,
+                                   'ldpd'   : 0.1     # DPD length unit / nm (defaults to 0.1 to assume angstroms in use)
                                    },
                          # FLAGS
                          'flags':{ 'fxz': False,
@@ -258,12 +251,6 @@ class InputParser:
     def setInpFile(self, value: str) -> None:
         self._options['input']['file'] = value
 
-    def getInpLen(self) -> float:
-        return self._options['input']['len']
-    
-    def setInpLen(self, value: float) -> None:
-        self._options['input']['len'] = value
-    
     def getInpBase(self) -> str:
         return self._options['input']['base']
 
@@ -305,13 +292,7 @@ class InputParser:
 
     def setOutExt(self, value: str) -> None:
         self._options['output']['ext'] = value
-
-    def getOutLen(self) -> float:
-        return self._options['output']['len']
-    
-    def setOutLen(self, value: float) -> None:
-        self._options['output']['len'] = value
-    
+   
 
     # MOLECULE(s)
 
@@ -540,6 +521,12 @@ class InputParser:
     def setNlatz(self, value: int) -> None:
         self._options['other']['nlatz'] = value
 
+    def getLenDPD(self) -> float:
+        return self._options['other']['ldpd']
+    
+    def setLenDPD(self, value: float) -> None:
+        self._options['other']['ldpd'] = value
+    
     # FLAGS
 
     def getFlagRev(self) -> bool:
@@ -725,7 +712,7 @@ class InputParser:
     
             try:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
-                             ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "linp=", "lout=", "xout=", "frc=", "waves=",
+                             ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "ldpd=", "xout=", "frc=", "waves=",
                               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
                               "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
@@ -867,12 +854,9 @@ class InputParser:
                     self.setNlaty(abs(int(arg)))
                 elif opt in ("--nz"):
                     self.setNlatz(abs(int(arg)))
-                elif opt in ("--linp"):
-                    # MS: new option to set length scale (in nm) for inputs other than .gro
-                    self.setInpLen(float(arg))
-                elif opt in ("--lout"):
-                    # MS: new option to set length scale (in nm)  for outputs other than .gro
-                    self.setOutLen(float(arg))
+                elif opt in ("--ldpd"):
+                    # MS: new option to set length scale (in nm) for DPD inputs/outputs
+                    self.setLenDPD(float(arg))
                 else:
                     print(f"{self.__class__.__name__}.parseCLI(): Unrecognised option(s): " + arg + "\n")
                     print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -960,10 +944,8 @@ class InputParser:
                                 help=hlp.SBUFF) #
             parser.add_argument("--dmin", type=float, default=0.5,
                                 help=hlp.DMIN) #
-            parser.add_argument('--linp', type=float, default=0.1,
-                                help=hlp.LINP) #"length scale in nm used in input configuration file {0.1}"
-            parser.add_argument('--lout', type=float, default=0.1,
-                                help=hlp.LOUT) #"length scale in nm used in output configuration file {0.1}"
+            parser.add_argument('--ldpd', type=float, required=False, default=0.1,
+                                help=hlp.LDPD) #"DPD length scale in nm used in input/output files {0.1}"
             parser.add_argument("--mint", default='', required=False, #type=list,
                                 help=hlp.MINT) #
             parser.add_argument("--mext", default='', required=False, #type=list,
@@ -1014,8 +996,8 @@ class InputParser:
             if args.inp :
                 self.setInpFile(args.inp)
     
-            if args.linp:
-                self.setInpLen(float(args.linp))
+            if args.ldpd:
+                self.setLenDPD(float(args.ldpd))
 
             if args.out :
                 fout = args.out.rstrip()
@@ -1037,9 +1019,6 @@ class InputParser:
                 self.setOutIsBase(True)
             else:
                 self.setOutIsBase(False)
-
-            if args.lout:
-                self.setOutLen(float(args.lout))
 
             if args.shape :
                 self.setShapeType(args.shape.rstrip())

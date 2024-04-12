@@ -12,19 +12,17 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'input': {'path': 'inp', 'file': 'SDS-single2.gro'}, 'output': {'path': '.', 'base': 'YAML_SDS-single2'}, 'molecule': {'names': 'SDS'}, 'shape': {'type': 'rod', 'lring': 15, 'turns': 10}, 'flags': {'fxz': True}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SDS-single2.gro', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz', 'ext': '.gro', 'file': 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'lring': 15, 'nstep': 0, 'origin': 'cog', 'radius': 1.1936620731892151, 'turns': 10, 'type': 'rod'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': None, 'base': 'YAML_SDS-single2', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'ANY', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.25, 'lring': 15, 'turns': 10, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro', 'base': 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 10, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': None, 'base': 'YAML_SDS-single2', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'ANY', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.25, 'lring': 15, 'turns': 10, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro', 'base': 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 10, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
 
-shape.py::main(): Input cavity radius < 0.5 nm - reset!
-
 shape.py::main(): Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
-BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151,
 
 shape.py::main(): Input file extension: '.gro'
 
@@ -41,14 +39,9 @@ shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
 
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'YAML_SDS-single2' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
+shape.py::main(): Initial user-provided output name = YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro
+shape.py::main(): User-provided output file name 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro' => extension '.gro'
 
-shape.py::main(): base name = 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz' => 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro' (fout) ...
-
-shape.py::main(): input-based output file name = 'YAML_SDS-single2_SDS_rod_lr15_nt10_fxz.gro'
 shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
 shape.py::main(): Using Rmin = '1.1936620731892151' for internal radius (if applicable)
 shape.py::main(): Using Rbuf = '1.0' for solvation buffer
@@ -123,126 +116,90 @@ Rod.make(cap1): Placing 0-th disc of 1 mols at zorg = -3.4436620731892154, theta
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.8040000000000003 -0.2669999999999999 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.27380015  0.21234408]; Pmax = 0.34649175120588427
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.28173830880607087 0.7989546453654898 ]
 Rod.make(cap1): Placing 1-th disc of 5 mols at zorg = -3.352799958154505, theta = -67.5, rmin = 0.45679469925207794
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -3.80201726753132e-17 4.2854070010825517e-17 -1.4372285830722962 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.28942579 -0.19049736]; Pmax = 0.3464917512058843
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -3.80201726753132e-17 -1.2005221455849424 -0.7901724988634611 ]
 Rod.make(cap1): Placing 2-th disc of 10 mols at zorg = -3.094046546397287, theta = -45.0, rmin = 0.844046546397287
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.550003567263321 -2.1033511677504582e-17 -1.327826071440692 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.32323027 -0.12481477]; Pmax = 0.3464917512058843
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.550003567263321 -1.238683391752417 -0.47831530499697594 ]
 Rod.make(cap1): Placing 3-th disc of 13 mols at zorg = -2.706794699252078, theta = -22.5, rmin = 1.1027999581545054
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 -2.634241033888302e-17 -1.0162740772055538 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.15419934 -0.31028873]; Pmax = 0.34649175120588444
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 -0.4522727854757566 -0.910089186573492 ]
 Rod.make(tube): Placing 0-th disc of 15 mols at zorg = -2.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 -3.826517331411923e-17 -0.5500035672633209 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.26125873 -0.22759704]; Pmax = 0.34649175120588444
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 -0.4147089554032633 -0.3612760804574702 ]
 Rod.make(tube): Placing 1-th disc of 15 mols at zorg = -1.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.419235378898564e-17 1.3002873453948874e-17 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.419235378898564e-17 1.3002873453948874e-17 ]
 Rod.make(tube): Placing 2-th disc of 15 mols at zorg = -1.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 3.8362843334579086e-34 1.5407439555097887e-33 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -3.8362843334579086e-34 1.5407439555097887e-33 ]
 Rod.make(tube): Placing 3-th disc of 15 mols at zorg = -0.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.7841574398437094e-51 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.7841574398437094e-51 0.0 ]
 Rod.make(tube): Placing 4-th disc of 15 mols at zorg = -0.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.939292125784183e-68 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.939292125784183e-68 0.0 ]
 Rod.make(tube): Placing 5-th disc of 15 mols at zorg = 0.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.1387283458199254e-84 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.1387283458199254e-84 0.0 ]
 Rod.make(tube): Placing 6-th disc of 15 mols at zorg = 0.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -7.446930302458611e-102 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 7.446930302458611e-102 0.0 ]
 Rod.make(tube): Placing 7-th disc of 15 mols at zorg = 1.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -7.528397639575899e-119 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 7.528397639575899e-119 0.0 ]
 Rod.make(tube): Placing 8-th disc of 15 mols at zorg = 1.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 6.986848707113871e-135 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -6.986848707113871e-135 0.0 ]
 Rod.make(tube): Placing 9-th disc of 15 mols at zorg = 2.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.1946127597299242e-151 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.1946127597299242e-151 0.0 ]
 Rod.make(cap2): Placing 0-th disc of 13 mols at zorg = 2.706794699252078, theta = 22.5, rmin = 1.1027999581545054
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -9.123742709119571e-168 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 9.123742709119571e-168 0.0 ]
 Rod.make(cap2): Placing 1-th disc of 10 mols at zorg = 3.094046546397287, theta = 45.0, rmin = 0.844046546397287
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 -4.508699235225198e-184 0.550003567263321 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058843
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 4.508699235225198e-184 0.550003567263321 ]
 Rod.make(cap2): Placing 2-th disc of 5 mols at zorg = 3.352799958154505, theta = 67.5, rmin = 0.45679469925207794
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 -2.4810570787567073e-200 1.016274077205554 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 2.4810570787567073e-200 1.016274077205554 ]
 Rod.make(cap2): Placing 3-th disc of 1 mols at zorg = 3.4436620731892154, theta = 90.0, rmin = 7.30907218597383e-17
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.5500035672633211 4.298088436082126e-217 1.3278260714406924 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.5500035672633211 -4.298088436082126e-217 1.3278260714406924 ]
 

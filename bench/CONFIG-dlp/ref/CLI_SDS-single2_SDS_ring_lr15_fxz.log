@@ -140,8 +140,8 @@ shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [64.91277645 65.12453891 15.
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 2.741630222234399e-15 7.996421481516997e-16 0.2636810337423407 ], Mass = 3980.8199999999993
-shape.py::main(): MolSys Rcog = Vec3 => [ 2.3684757858670005e-15 2.4868995751603505e-15 1.0573552615477682e-16 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 2.741630222234399e-15 -1.1423459259309993e-16 0.2636810337423407 ], Mass = 3980.8199999999993
+shape.py::main(): MolSys Rcog = Vec3 => [ 1.8947806286936005e-15 2.4868995751603505e-15 1.0573552615477682e-16 ], Ntot = 1
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_fxz' ...

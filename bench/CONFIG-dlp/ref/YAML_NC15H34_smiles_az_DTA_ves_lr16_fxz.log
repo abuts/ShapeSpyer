@@ -184,96 +184,96 @@ Ball.make(outer): Placing 2-th disc of 12 mols at zorg = -3.07992830852919, thet
 Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.22920601438544627 5.3438700607701703e-132 -1.4471498204987407 ]
 
 Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.22920601438544627 -5.3438700607701703e-132 -1.4471498204987407 ]
-Ball.make(outer): Placing 3-th disc of 18 mols at zorg = -2.885460716490479, theta = -63.0, rmin = 1.4702156685683279
+Ball.make(outer): Placing 3-th disc of 18 mols at zorg = -2.8854607164904786, theta = -63.0, rmin = 1.4702156685683279
 
 Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.4527682160055734 6.883595176519729e-148 -1.393477284556562 ]
 
 Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.4527682160055734 -6.883595176519729e-148 -1.393477284556562 ]
-Ball.make(outer): Placing 4-th disc of 23 mols at zorg = -2.6199435053166864, theta = -54.0, rmin = 1.9035003775840125
+Ball.make(outer): Placing 4-th disc of 23 mols at zorg = -2.6199435053166864, theta = -54.0, rmin = 1.903500377584012
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6651817614960849 2.8082579316497954e-164 -1.3054927131826377 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.665181761496085 2.8082579316497954e-164 -1.3054927131826377 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6651817614960849 -2.8082579316497954e-164 -1.3054927131826377 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.665181761496085 -2.8082579316497954e-164 -1.3054927131826377 ]
 Ball.make(outer): Placing 5-th disc of 28 mols at zorg = -2.289914589948014, theta = -45.0, rmin = 2.2899145899480144
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068645 -1.486637924897948e-181 -1.185362578528245 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068642 2.3682424661069256e-180 -1.1853625785282451 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068645 1.486637924897948e-181 -1.185362578528245 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068642 -2.3682424661069256e-180 -1.1853625785282451 ]
 Ball.make(outer): Placing 6-th disc of 32 mols at zorg = -1.903500377584012, theta = -36.0, rmin = 2.6199435053166864
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.0360448831976343 -1.7757353475659432e-197 -1.036044883197634 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.0360448831976343 2.4438540749097316e-196 -1.0360448831976343 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.0360448831976343 1.7757353475659432e-197 -1.036044883197634 ]
-Ball.make(outer): Placing 7-th disc of 36 mols at zorg = -1.4702156685683279, theta = -27.0, rmin = 2.885460716490479
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.0360448831976343 -2.4438540749097316e-196 -1.0360448831976343 ]
+Ball.make(outer): Placing 7-th disc of 36 mols at zorg = -1.4702156685683276, theta = -27.0, rmin = 2.885460716490479
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282451 1.856852261718983e-214 -0.8612163244068642 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282451 5.218824535499524e-212 -0.8612163244068644 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282451 -1.856852261718983e-214 -0.8612163244068642 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282451 -5.218824535499524e-212 -0.8612163244068644 ]
 Ball.make(outer): Placing 8-th disc of 38 mols at zorg = -1.0007293704264333, theta = -18.0, rmin = 3.07992830852919
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3054927131826377 7.977965844206296e-231 -0.665181761496085 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.305492713182638 1.0506423680965928e-227 -0.6651817614960849 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3054927131826377 -7.977965844206296e-231 -0.665181761496085 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.305492713182638 -1.0506423680965928e-227 -0.6651817614960849 ]
 Ball.make(outer): Placing 9-th disc of 40 mols at zorg = -0.506601793954274, theta = -9.0, rmin = 3.1985578439158915
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565624 -1.0319988387530199e-246 -0.4527682160055734 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565622 1.0471617659514723e-243 -0.4527682160055734 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565624 1.0319988387530199e-246 -0.4527682160055734 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565622 -1.0471617659514723e-243 -0.4527682160055734 ]
 Ball.make(outer): Placing 10-th disc of 40 mols at zorg = 0.0, theta = 0.0, rmin = 3.2384282697805062
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.447149820498741 -1.1014320590263667e-262 -0.22920601438544624 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.447149820498741 2.717791014096859e-260 -0.22920601438544627 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.447149820498741 1.1014320590263667e-262 -0.22920601438544624 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.447149820498741 -2.717791014096859e-260 -0.22920601438544627 ]
 Ball.make(outer): Placing 11-th disc of 40 mols at zorg = 0.506601793954274, theta = 9.0, rmin = 3.1985578439158915
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.465188725045344 8.196659290360475e-279 1.3214911078891823e-17 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4651887250453435 2.4483843749134526e-276 -1.8816139663771938e-17 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.465188725045344 -8.196659290360475e-279 1.3214911078891823e-17 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4651887250453435 -2.4483843749134526e-276 -1.8816139663771938e-17 ]
 Ball.make(outer): Placing 12-th disc of 38 mols at zorg = 1.0007293704264333, theta = 18.0, rmin = 3.07992830852919
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4471498204987414 -9.747857907410673e-297 0.2292060143854463 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.447149820498741 3.217097308149988e-292 0.2292060143854462 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4471498204987414 9.747857907410673e-297 0.2292060143854463 ]
-Ball.make(outer): Placing 13-th disc of 36 mols at zorg = 1.4702156685683279, theta = 27.0, rmin = 2.885460716490479
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.447149820498741 -3.217097308149988e-292 0.2292060143854462 ]
+Ball.make(outer): Placing 13-th disc of 36 mols at zorg = 1.4702156685683276, theta = 27.0, rmin = 2.885460716490479
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565624 -6.22725664094e-313 0.4527682160055735 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565624 -6.750353068841995e-308 0.45276821600557343 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565624 6.22725664094e-313 0.4527682160055735 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3934772845565624 6.750353068841995e-308 0.45276821600557343 ]
 Ball.make(outer): Placing 14-th disc of 32 mols at zorg = 1.903500377584012, theta = 36.0, rmin = 2.6199435053166864
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3054927131826382 -1e-323 0.6651817614960851 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3054927131826382 -5e-324 0.665181761496085 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3054927131826382 1e-323 0.6651817614960851 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.3054927131826382 5e-324 0.665181761496085 ]
 Ball.make(outer): Placing 15-th disc of 28 mols at zorg = 2.289914589948014, theta = 45.0, rmin = 2.2899145899480144
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282456 0.0 0.8612163244068645 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282453 -5e-324 0.8612163244068645 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282456 0.0 0.8612163244068645 ]
-Ball.make(outer): Placing 16-th disc of 23 mols at zorg = 2.6199435053166864, theta = 54.0, rmin = 1.9035003775840125
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1853625785282453 5e-324 0.8612163244068645 ]
+Ball.make(outer): Placing 16-th disc of 23 mols at zorg = 2.6199435053166864, theta = 54.0, rmin = 1.903500377584012
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.036044883197635 0.0 1.0360448831976348 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.0360448831976345 -5e-324 1.036044883197634 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.036044883197635 0.0 1.0360448831976348 ]
-Ball.make(outer): Placing 17-th disc of 18 mols at zorg = 2.885460716490479, theta = 63.0, rmin = 1.4702156685683279
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.0360448831976345 5e-324 1.036044883197634 ]
+Ball.make(outer): Placing 17-th disc of 18 mols at zorg = 2.8854607164904786, theta = 63.0, rmin = 1.4702156685683279
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068648 0.0 1.1853625785282456 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068645 -5e-324 1.1853625785282451 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068648 0.0 1.1853625785282456 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.8612163244068645 5e-324 1.1853625785282451 ]
 Ball.make(outer): Placing 18-th disc of 12 mols at zorg = 3.07992830852919, theta = 72.0, rmin = 1.0007293704264335
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6651817614960853 0.0 1.3054927131826384 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6651817614960852 0.0 1.305492713182638 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6651817614960853 0.0 1.3054927131826384 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6651817614960852 0.0 1.305492713182638 ]
 Ball.make(outer): Placing 19-th disc of 6 mols at zorg = 3.1985578439158915, theta = 81.0, rmin = 0.5066017939542741
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.4527682160055736 0.0 1.3934772845565628 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.4527682160055735 0.0 1.3934772845565624 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.4527682160055736 0.0 1.3934772845565628 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.4527682160055735 0.0 1.3934772845565624 ]
 Ball.make(outer): Placing 20-th disc of 1 mols at zorg = 3.2384282697805062, theta = 90.0, rmin = 1.982965407427499e-16
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.22920601438544644 0.0 1.4471498204987416 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.22920601438544638 0.0 1.4471498204987412 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.22920601438544644 0.0 1.4471498204987416 ]
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.22920601438544638 0.0 1.4471498204987412 ]
 
 shape.py::main(): Total number of molecules = 588
 shape.py::main(): Molecule distribution = [588]
@@ -281,19 +281,19 @@ shape.py::main(): Molecule distribution = [588]
 
 shape.py::main(): MolSys resetting Elem.Mass... 29400.0 -> 134321.07359999995 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 0.0011262990583245291 0.0004580783150952872 -0.28022783716744276 ], Mass = 134321.0736000453
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.0011226309432620036 0.0004430580806256648 -0.27817946372877667 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.0011262990583246514 0.0004580783150945602 -0.28022783716744276 ], Mass = 134321.0736000453
+shape.py::main(): MolSys Rcog = Vec3 => [ 0.0011226309432618208 0.00044305808062577876 -0.27817946372877667 ], Ntot = 1
 
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-47.93165868467325, -47.93165868467325, -47.93165868467325] @ (16749, 17249, 4049)
-MolecularSystem.getDims(): min_xyz, min_ids = [47.93165868467325, 47.93165868467325, 47.93165868467326] @ (15749, 16249, 29399)
+MolecularSystem.getDims(): min_xyz, min_ids = [-47.93165868467326, -47.93165868467326, -47.93165868467325] @ (16749, 17249, 4049)
+MolecularSystem.getDims(): min_xyz, min_ids = [47.93165868467326, 47.93165868467326, 47.931658684673266] @ (15749, 16249, 29399)
 
-shape.py::main(): MolSys cbox [2.71881, 2.71881, 2.71881] -> [105.86331737 105.86331737 105.86331737]; rcob = Vec3 => [ -0.0 -0.0 -3.552713678800501e-15 ]
+shape.py::main(): MolSys cbox [2.71881, 2.71881, 2.71881] -> [105.86331737 105.86331737 105.86331737]; rcob = Vec3 => [ -0.0 -0.0 -7.105427357601002e-15 ]
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 3.668115062766881e-06 1.5020234469324143e-05 -0.0020483734385216192 ], Mass = 134321.07359999995
-shape.py::main(): MolSys Rcog = Vec3 => [ 4.935583310153332e-16 -5.338918319157912e-15 -1.2229068853558186e-13 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 3.6681150630238637e-06 1.5020234469295195e-05 -0.0020483734385216192 ], Mass = 134321.07359999995
+shape.py::main(): MolSys Rcog = Vec3 => [ 3.940536483661057e-16 -5.014436522850454e-15 -1.2229068853558186e-13 ], Ntot = 1
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz' ...

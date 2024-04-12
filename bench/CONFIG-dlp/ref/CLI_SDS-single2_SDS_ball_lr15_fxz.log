@@ -165,8 +165,8 @@ shape.py::main(): Molecule distribution = [64]
 
 shape.py::main(): MolSys resetting Elem.Mass... 2688.0 -> 16984.83200000002 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 0.0071470824489050415 0.00208433582067896 -0.15931995273988236 ], Mass = 16984.831999999762
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.011507311601117459 0.004184936096115044 -0.29619387176050155 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.007147082448905067 0.002084335820678746 -0.15931995273988236 ], Mass = 16984.831999999762
+shape.py::main(): MolSys Rcog = Vec3 => [ 0.011507311601117549 0.00418493609611496 -0.29619387176050155 ], Ntot = 1
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-27.09289744924471, -26.47718244798814, -27.71409013869099] @ (1053, 1221, 3)
@@ -176,8 +176,8 @@ shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [64.1857949  62.9543649  65.
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -0.004360229152213526 -0.0021006002754367895 0.13687391902060547 ], Mass = 16984.83200000002
-shape.py::main(): MolSys Rcog = Vec3 => [ 2.96637714392034e-16 -5.724587470723463e-17 9.159339953157541e-15 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -0.0043602291522133 -0.0021006002754368432 0.13687391902060547 ], Mass = 16984.83200000002
+shape.py::main(): MolSys Rcog = Vec3 => [ 2.96637714392034e-16 -6.938893903907228e-17 9.159339953157541e-15 ], Ntot = 1
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_SDS-single2_SDS_ball_lr15_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_SDS-single2_SDS_ball_lr15_fxz' ...

@@ -89,7 +89,7 @@ shape.py::main(): Molecule distribution = [15]
 
 shape.py::main(): MolSys resetting Elem.Mass... 105.0 -> 1561.9649999999992 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -4.685502030025665e-16 -2.229025237585025e-16 -0.004576957088224634 ], Mass = 1561.9649999999988
+shape.py::main(): MolSys Rcom = Vec3 => [ -6.869036956639567e-16 -2.229025237585025e-16 -0.004576957088224634 ], Mass = 1561.9649999999988
 shape.py::main(): MolSys Rcog = Vec3 => [ -2.939447627102796e-16 -1.9032394707859828e-16 -0.005668650386597034 ], Ntot = 1
 
 
@@ -101,7 +101,7 @@ shape.py::main(): MolSys cbox [0.063044563276, 0.0, 1.7322527139331427] -> [11.5
 shape.py::main(): MolSys placing structure COG at origin...
 
 shape.py::main(): MolSys Rcom = Vec3 => [ -1.0917674633069507e-16 3.639224877689836e-17 0.0010916932983724029 ], Mass = 1561.9649999999992
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.0 1.1842378929335003e-16 -3.345538132240984e-18 ], Ntot = 1
+shape.py::main(): MolSys Rcog = Vec3 => [ -1.1842378929335003e-16 1.1842378929335003e-16 -3.345538132240984e-18 ], Ntot = 1
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz' ...

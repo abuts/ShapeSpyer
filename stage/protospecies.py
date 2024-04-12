@@ -2286,7 +2286,8 @@ class Molecule(AtomSet):
         mint = self.bone_int
         mext = self.bone_ext
         vorg = self.items[mint].rvec.arr3()
-        vec0 = self.getBoneRvecIntToExt(be_verbose=True).arr3()
+        vec0 = self.getBoneRvecIntToExt().arr3()
+        #vec0 = self.getBoneRvecIntToExt(be_verbose=True).arr3()
         #vec0 = self.items[mext].rvec.arr3() - vorg  # the bone vector
         #if isinstance(norms, list): norms.append(norm(vec0))
         #norms= norm(vec0)
@@ -2330,7 +2331,8 @@ class Molecule(AtomSet):
                 self.items[i].setRvec(list(vec2))
         # place the first molecule in correct orientation
         vorg = self.items[mint].rvec.arr3()
-        vec0 = self.getBoneRvecIntToExt(be_verbose=True).arr3()
+        vec0 = self.getBoneRvecIntToExt().arr3()
+        #vec0 = self.getBoneRvecIntToExt(be_verbose=True).arr3()
         # vec0 = self.items[mext].rvec.arr3() - vorg  # the bone vector for molecule
         # vec2 = array([cosa * cost, sina * cost, sint])  # the initial alignment vector (director)
         vec2 = array(avec)  # the alignment vector (director)

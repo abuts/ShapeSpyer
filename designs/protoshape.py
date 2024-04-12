@@ -193,407 +193,6 @@ class Ring(object):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out
 
-    #! decrecated !#
-    # AB: keeping this method (for the time being) only for reference
-    def shape(self, rint: float = 0.0, alpha: int = 0.0, theta: int = 0.0,
-              nmols: int = 0, mols_inp: [] = None, mols_out: [] = None, frcs=[],
-              is_invert = False, is_pinned = False):
-        """
-        Old variant of the **make** method (deprecated - to be removed)
-        """
-        # use internal references to molecule sets
-        #if isinstance(self.mols_inp, MoleculeSet): mols_inp = self.mols_inp
-        if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list): mols_out = self.mols_out
-        if nmols < 1 :
-            if self.nmols < 1 :
-                print(f"{self.__class__.__name__}.shape(): number of molecules in a ring {nmols} too small - "
-                      f"reset to 1")
-                self.nmols = 1
-            nmols = self.nmols
-        else :
-            self.nmols = nmols
-        rmin = rint
-        arad = alpha * Pi / 180.0  # initial rotation angle on XY plane   (azimuth)  [radians]
-        trad = theta * Pi / 180.0  # initial rotation angle from XY plane (altitude) [radians]
-        cosa = cos(arad)
-        sina = sin(arad)
-        cost = cos(trad)
-        sint = sin(trad)
-        rvec = []
-        rmax = 0.0
-
-        mmols = len(mols_inp)
-        for m in range(mmols):
-          for n in range(len(mols_inp[m])):
-
-            matms = len(mols_inp[m][n].items)
-
-            mint = mols_inp[m][n].bone_end  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-            mext = mols_inp[m][n].bone_beg  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-
-            if is_invert:
-                mint = mols_inp[m][n].bone_beg
-                mext = mols_inp[m][n].bone_end
-
-            mmint = mint
-            mmext = mext
-
-            #! deprecated !#
-            masum = 0
-
-            print("gen_ring(): aligning molecule " + str(m) + " '" + str(mols_inp[m][n].name) + "' of " +
-                  str(len(mols_inp[m][n].items)) + " atoms starting at " + str(masum) +
-                  "; mint = " + str(mmint) + ", mext = " + str(mmext))
-
-            print("gen_ring(): Using mols_inp(" + str(m) + ") of " + str(len(mols_inp[m][n].items)) +
-                  " item(s) x " + str(len(mols_inp[m][n].items[0].rvec)) + "\n")
-
-            # print("gen_ring(): Using atms0(" + str(m) + ") of " + str(len(atms0[m])) + " item(s) & axyz0(" + str(
-            #     m) + ") of " + str(len(axyz0[m])) + \
-            #       " item(s) x " + str(len(axyz0[m][0])) + "\n")
-
-            # vorg = array(axyz0[m][mmint])
-            # vec0 = array(axyz0[m][mmext]) - vorg  # array(axyz0[mint]) # the primary alignment vector for molecule
-            vorg = mols_inp[m][n].items[mmint].rvec.arr3()
-            vec0 = mols_inp[m][n].items[mmext].rvec.arr3() - vorg  # array(axyz0[mint]) # the primary alignment vector for molecule
-
-            rvec.append(norm(vec0))
-            if rmax < rvec[len(rvec) - 1]:
-                rmax = rvec[len(rvec) - 1]
-
-            vec2 = array([1.0, 0.0, 0.0])  # ([cos(0.0), sin(0.0), 0.0]) # often it would be the OX axis
-            rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
-
-            pmax = 0.0
-            vmax = array([0.0, 0.0, 0.0])
-            for i in range(matms):
-                # vec1 = array(axyz0[m][i + masum]) - vorg
-                vec1 = mols_inp[m][n].items[i + masum].rvec.arr3() - vorg
-                vec2 = dot(rotM, vec1)
-                diff = norm(vec1) - norm(vec2)
-                if diff * diff > TINY:
-                    print("Warning: vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
-                # find the max deviation from the OX axis
-                pox2 = vec2[1]**2 + vec2[2]**2
-                if pox2 > pmax:
-                    pmax = pox2
-                    vmax[1] = vec2[1]
-                    vmax[2] = vec2[2]
-
-            # cos / sin of rotation angle towards OZ
-            cmax = dot(vmax, [0.0, 0.0, 1.0]) / norm(vmax)
-            smax = sqrt(1.0 - cmax**2)
-            rotM = array([[1.0, 0.0, 0.0], [0.0, cmax, -smax], [0.0, smax, cmax]])
-
-            # rotate molecule so its max 'thickness' is in XZ plane
-            for i in range(matms):
-                # vec1 = array(axyz0[m][i + masum]) - vorg
-                vec1 = mols_inp[m][n].items[i + masum].rvec.arr3() - vorg
-                vec2 = dot(rotM, vec1)
-                # check the norm of the rotated vector for consistency
-                diff = norm(vec1) - norm(vec2)
-                if diff * diff > TINY:
-                    print("Warning: vector diff upon rotation about Z: (" + str(i) + ") = " + str(diff) + "\n")
-                mols_inp[m][n].items[i + masum].setRvec(list(vec2))
-                # axyz0[m][i + masum] = list(vec2)
-
-            # place the first molecule in correct orientation
-
-            # vorg = array(axyz0[m][mmint])
-            # vec0 = array(axyz0[m][mmext]) - array(axyz0[m][mmint])
-            vorg = mols_inp[m][n].items[mmint].rvec.arr3()
-            vec0 = mols_inp[m][n].items[mmext].rvec.arr3() - vorg  # array(axyz0[mint]) # the primary alignment vector for molecule
-
-            vec2 = array([cosa * cost, sina * cost, sint])  # the initial alignment vector (director)
-            rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
-
-            for i in range(matms):
-                # vec1 = array(axyz0[m][i + masum]) - vorg
-                vec1 = mols_inp[m][n].items[i + masum].rvec.arr3() - vorg
-                vec2 = dot(rotM, vec1)
-                # check the norm of the rotated vector for consistency
-                diff = norm(vec1) - norm(vec2)
-                if diff * diff > TINY:
-                    print("Warning: vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
-                mols_inp[m][n].items[i + masum].setRvec(list(vec2))
-                # axyz0[m][i + masum] = list(vec2)
-
-            vorg = mols_inp[m][n].items[mmint].rvec.arr3()
-            # vorg = array(axyz0[m][mmint])
-
-            # vec0 = array(axyz0[m][mmext])-vorg  #array(axyz0[m][mmint])
-        # END OF for m in range(mmols):
-
-        # debugging: output a single molecules sample
-        # write_mol_gro('config-2b_disc_SDS-sample.gro', 'Single SDS sample', atms0, axyz0, gbox, \
-        #              resname='SDS', resid=1, start=0, ntot=matms)
-
-        # generate the shape (ring/disc)
-
-        natms = 0
-
-        dphi = TwoPi / float(nmols)
-
-        # Z-shift
-        vecz = array([0.0, 0.0, 0.0])
-        if self.rvorg is not None:
-            vecz = self.rvorg.arr3()  # array([0.0, 0.0, zshift])
-
-        # rotation angle in the XY plane
-        aphi0 = 0.0
-
-        #if len(frcs) > 0: frcs = frcs[0]
-        mplace = len(frcs)
-        mlast = 0
-        # the loop produces one ring (disc) of molecules (each rotated around Z axis)
-        for k in range(nmols):
-
-            aphi = aphi0 + float(k) * dphi
-            m = 0
-            if mplace > 1:
-                frnd = random.random()
-                while frnd > frcs[m]:
-                    m += 1
-
-            mlast = len(mols_out[m].items)
-            mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
-
-            #! deprecated !#
-            # if float(natms) % 2.0 > 0.0 :
-            # #if natms % 2 > 0 :
-            #     m = 1
-            # else :
-            #     m = 0
-
-            mint = mols_inp[m][0].getBoneInt()  # .bone_end  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-            mext = mols_inp[m][0].getBoneExt()  # .bone_beg  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-
-            if is_invert:
-                mint = mols_inp[m][0].getBoneExt()  # .bone_beg
-                mext = mols_inp[m][0].getBoneInt()  # .bone_end
-
-            mmint = mint
-            mmext = mext
-
-            #! deprecated !#
-            masum = 0
-
-            # vorg = array(axyz0[m][mmint])
-            # rvec = norm(vec0)
-
-            # shift vector along radial direction + Z-shift
-            #if is_invert:
-            vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + rmax - rvec[m]) + vecz
-            #else:
-            #    vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + rmax - rvec[m] - self.dmin * 0.5) + vecz
-
-            # merely rotate about Z axis
-            cosa = cos(aphi + alpha)
-            sina = sin(aphi + alpha)
-            rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
-
-            if is_pinned:
-                # vec1 = array(axyz0[m][masum]) - array(axyz0[m][mmint])  # vorg
-                vec1 = mols_inp[m][0].items[masum].rvec.arr3() - mols_inp[m][0].items[mmint].rvec.arr3()
-                vec2 = dot(rotM, vec1)
-                vec1 = vec2 + vec0
-                if is_invert:
-                    if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) or (
-                            vec1[1]**2 + vec1[2]**2 < 7.29):
-                        continue
-                else:
-                    if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) or (
-                            vec1[1]**2 + vec1[2]**2 < 9.0):
-                        continue
-
-            matms = len(mols_inp[m][0].items)
-            for i in range(matms):
-                # vec1 = array(axyz0[m][i + masum]) - array(axyz0[m][mmint])  # vorg
-                vec1 = mols_inp[m][0].items[i + masum].rvec.arr3() - mols_inp[m][0].items[mmint].rvec.arr3()
-                vec2 = dot(rotM, vec1)
-
-                # check the norm of the rotated vector for consistency
-                diff = norm(vec1) - norm(vec2)
-                if diff * diff > TINY:
-                    print("Warning: vector diff upon rotation about Z: (" + str(i) + ") = " + str(diff) + "\n")
-
-                # add new molecule to the output
-                #axyz1[m].append(list(vec2 + vec0))
-                #atms1[m].append(atms0[m][i + masum])
-                mols_out[m].items[mlast].addItem(
-                    Atom(aname=mols_inp[m][0].items[i + masum].name, atype=mols_inp[m][0].items[i + masum].type,
-                         aindx=natms, arvec=list(vec2 + vec0)))
-                natms += 1
-
-    # end of Ring.shape()
-
-    def make(self, rint: float = 0.0, alpha: float = 0.0, theta: float = 0.0,
-             nmols: int = 0, mols_inp: [] = None, mols_out: [] = None, frcs=[],
-             is_flatxz=False, is_invert = False, is_pinned = False): #, dzmove=0.0):
-        """
-        Takes a minimal set of distinct molecules as input and populates a Ring object (``self``)
-        with molecules placed accordingly.
-
-        :param rint: as above
-        :param alpha: azimuth angle
-        :param theta: altitude angle
-        :param nmols: as above
-        :param mols_inp: as above
-        :param mols_out: as above
-        :param is_invert: **True** inverts the molecule 'bone' orientation
-        :param is_pinned: **True** creates holes through the structure along axes
-        :return: None (``mols_out = self.mols_out``)
-        """
-        # use internal references to molecule sets
-        #if isinstance(self.mols_inp, MoleculeSet): mols_inp = self.mols_inp
-        if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list): mols_out = self.mols_out
-        if nmols < 1 :
-            if self.nmols < 1 :
-                print(f"{self.__class__.__name__}.make(warn): "
-                      f"Max number of molecules in a ring {nmols} too small - reset to 1")
-                self.nmols = 1
-            nmols = self.nmols
-        else :
-            self.nmols = nmols
-        # internal radius of a ring / disc = distance from the origin to the centre of the nearest 'bone' atom
-        rmin = self.rint
-        if rint > 0.0: rmin = rint
-        arad = alpha * Pi / 180.0  # initial rotation angle on XY plane     (azimuth)  [radians]
-        trad = theta * Pi / 180.0  # initial rotation angle out of XY plane (altitude) [radians]
-        cosa = cos(arad)
-        sina = sin(arad)
-        cost = cos(trad)
-        sint = sin(trad)
-        tvec = (cosa * cost, sina * cost, sint)  # the initial alignment vector (director)
-        rblen = []   # 'bone' length(s) for input molecule(s)
-        rbmax = 0.0  # max 'bone' length amongst input molecule(s)
-        mmols = len(mols_inp)
-        for m in range(mmols):
-          for n in range(len(mols_inp[m])):
-            mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=True)
-            rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
-            if rbmax < rblen[m]: rbmax = rblen[m]
-        # END OF for m in range(mmols):
-
-        # generate the shape (ring/disc)
-        # Z-shift
-        vecz = array([0.0, 0.0, 0.0])
-        if isinstance(self.rvorg, Vec3): vecz = self.rvorg.arr3()  # array([0.0, 0.0, zshift])
-        dphi = TwoPi / float(nmols)
-        # rotation angle in the XY plane
-        aphi0 = 0.0
-        natms = 0
-
-        # flatten the fraction list, if necessary
-        if isinstance(frcs,list) and len(frcs) > 0:
-            if isinstance(frcs[0],list):
-                frcs = frcs[0]
-        mplace = len(frcs)
-        mpick  = len(mols_inp)
-        #dzstp = dzmove / float(nmols)
-        # the loop produces one ring (disc) of molecules (each rotated around Z axis)
-        for k in range(nmols):
-            aphi = aphi0 + float(k) * dphi
-            m = 0
-            if mplace > 1:
-                frnd = random.random()
-                while frnd > frcs[m]:
-                    m += 1
-            elif mpick > 1:
-                m = k % mpick
-
-            mlast = len(mols_out[m].items)
-            mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
-
-            mint = mols_inp[m][0].getBoneInt()  # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-            #mext = mols_inp[m][0].getBoneExt()  # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-
-            # shift vector along radial direction + Z-shift
-            #vecz[2] += dzstp
-            #vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin  + (rbmax - rblen[m])*cost) + vecz \
-            #     + array([0.0, 0.0,  (rbmax-rblen[m])*sint])
-            vec0 = array([cos(aphi), sin(aphi), 0.0]) * rmin + vecz
-            if mplace > 1:
-                 if not is_invert:
-                     vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + (rbmax - rblen[m])*cost) + vecz \
-                          + array([0.0, 0.0,  (rbmax - rblen[m])*sint])
-                 #else:
-                 #    #vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + rbmax - rblen[m] - self.dmin * 0.5) + vecz
-                 #    vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + rblen[m]*cost) + vecz \
-                 #         + array([0.0, 0.0,  +rblen[m]*sint])
-
-            # merely rotate about Z axis
-            cosa = cos(aphi + alpha)
-            sina = sin(aphi + alpha)
-            rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
-            if is_pinned:
-                vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
-                vec2 = dot(rotM, vec1)
-                vec1 = vec2 + vec0
-                #AB: ad hoc implementation for now
-                if is_invert:
-                    if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) \
-                        or (vec1[1]**2 + vec1[2]**2 < 7.29): continue
-                else:
-                    if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) \
-                        or (vec1[1]**2 + vec1[2]**2 < 9.0): continue
-
-            matms = len(mols_inp[m][0].items)
-            for i in range(matms):
-                vec1 = mols_inp[m][0].items[i].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
-                vec2 = dot(rotM, vec1)
-                # check the norm of the rotated vector for consistency
-                diff = norm(vec1) - norm(vec2)
-                if diff * diff > TINY:
-                    print(f"{self.__class__.__name__}.make(warn): "
-                          f"Vector difference upon rotation about Z: ({i}) = {diff}\n")
-                # add new molecule to the output
-                mols_out[m].items[mlast].addItem(
-                    Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
-                         aindx=natms, arvec=list(vec2 + vec0)))
-                natms += 1
-
-    # end of Ring.make()
-
-    def alignMolsOX(self, alpha = 0.0, theta = 0.0, mols_inp=[], is_flatxz=False, is_invert=False, be_verbose=True):
-        arad = alpha * Pi / 180.0  # initial rotation angle on XY plane     (azimuth)  [radians]
-        trad = theta * Pi / 180.0  # initial rotation angle out of XY plane (altitude) [radians]
-        cosa = cos(arad)
-        sina = sin(arad)
-        cost = cos(trad)
-        sint = sin(trad)
-        #cost = 0.0 #cos(trad)
-        #sint = 1.0 #sin(trad)
-        tvec = (cosa * cost, sina * cost, sint)  # the initial alignment vector (director)
-        self.rblen = []   # 'bone' length(s) for input molecule(s)
-        #rbmax = 0.0  # max 'bone' length amongst input molecule(s)
-        mmols = len(mols_inp)
-
-        # cost = cos(trad)
-        # sint = sin(trad)
-        # rotM = array([[sint, 0.0, cost], [0.0, 1.0, 0.0], [cost, 0.0, sint]])
-        # #list(vec2 + vec0)
-
-        for m in range(mmols):
-          for n in range(len(mols_inp[m])):
-            mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=True)
-            self.rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
-            #if rbmax < rblen[m]: rbmax = rblen[m]
-            ####
-            # matms = len(mols_inp[m][n])
-            # #mint = mols_inp[m][0].getBoneMint()
-            # for i in range(matms):
-            #     # vec1 = mols_inp[m][0].items[i].rvec.arr3() - mols_inp[m][0].items[].rvec.arr3()
-            #     vec1 = mols_inp[m][0].items[i].rvec.arr3() - self.rvorg.arr3() #mols_inp[m][0].items[mint].rvec.arr3()
-            #     vec2 = dot(rotM, vec1)
-            #     mols_inp[m][n].items[i].setRvec(list(vec2))
-            ####
-        # END OF for m in range(mmols):
-
-    # end of Ring.alignMolsOX()
-
     def sortMolsInserts(self, mols_order: [] = None, frcs: [] = None):
         if mols_order is None or frcs is None:
             print(f"{self.__class__.__name__}.sortMolsInserts(): Nothing to do! - skipping ...")
@@ -605,7 +204,6 @@ class Ring(object):
         ftot = sum(frcd)
         frcd = [ frc/ftot for frc in frcd ]
         mols_ins = [ int(round(frcd[ms]*mtot)) for ms in range(mspc) ]
-        #mols_ins = [ int(0.5+frcd[ms]*mtot) for ms in range(mspc) ]
         ntot = sum(mols_ins)
         nvar = ntot - mtot
 
@@ -615,11 +213,12 @@ class Ring(object):
               f"Check estimated and actual molecule numbers: {ntot} =?= {mtot}\n"
               f"frcd0 = {frcd} -> mols_ins = {mols_ins} -> \nfrcdN = {frcdN}\n ")
 
-        if nvar != 0:  # in case mols' numbers sum up to 'odd total'
+        if nvar != 0:  # AB: in case mols' numbers sum up to 'different total'
             fdiff = []
-            # ndiff = []
+            # ndiff = []  # AB: for testing only
             for ms in range(mspc):
                 fdiff.append(abs(float(mols_ins[ms])/float(ntot)-frcd[ms]))
+            # AB: for testing only
             #     ndiff.append(0)
             #     for ns in range(0,mspc):
             #         if mols_ins[ns] != mols_ins[ms]:
@@ -631,7 +230,6 @@ class Ring(object):
             #       f"Check ndiff = {ndiff} -> mdiff = {mdiff} -> idiff = {idiff}, cdiff = {cdiff}\n")
 
             mdiff = max(fdiff)
-            #mdiff = min(fdiff)
             idiff = fdiff.index(mdiff)
             cdiff = fdiff.count(mdiff)
             print(f"fdiff = {fdiff} \n"
@@ -659,28 +257,16 @@ class Ring(object):
                   f"Check updated and actual molecule numbers: {ntot} =?= {mtot}\n"
                   f"frcdN = {frcdN} <- mols_ins = {mols_ins }\n"
                   f"fdiff = {fdiff}\n ")
-
         ntot = 0
         mols_idord = [io for io in range(len(mols_order)) if mols_order[io] < 0]
         for m in range(mspc):
             for im in range(mols_ins[m]):
-                #mins = sum([ 1 for mo in mols_order if mo > -1 ])
-                #ir = random.randint(mtot-mins)
                 ir = random.randint(mtot-ntot)
-                #mols_idord = [ io for io in range(len(mols_order)) if mols_order[io] < 0 ]
-                # if mins != mtot-len(mols_idord):
-                #     print(f"{self.__class__.__name__}.sortMolsInserts({im}): # inserted mols "
-                #           f"{mins} =?= {mtot-len(mols_idord)} # filled in places")
-                #     print(f"{self.__class__.__name__}.sortMolsInserts({im}): check\n"
-                #           f"mols_order = {mols_order} ({mtot})\n"
-                #           f"mols_idord = {mols_idord} ({len(mols_idord)}-{mins})\n"
-                #           f"mols_ins   = {mols_ins} ({mspc})\n")
-                #     sys.exit(1)
                 ntot +=1
                 mols_order[mols_idord[ir]] = m
                 mols_idord.pop(ir)
         mins = sum([ 1 for mo in mols_order if mo > -1 ])
-        if mins != ntot:  # mtot-len(mols_idord):
+        if mins != ntot:
             print(f"{self.__class__.__name__}.sortMolsInserts({im}): # inserted mols "
                   f"{mins} =?= {ntot} # filled in places")
             print(f"{self.__class__.__name__}.sortMolsInserts({im}): check\n"
@@ -691,66 +277,13 @@ class Ring(object):
             print(f"{self.__class__.__name__}.sortMolsInserts(*): Finished with \n"
                   f"mols_order = {mols_order} ({len(mols_order)} =?= {mins})\n"
                   f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
-
     # end of Ring.sortMolsInserts()
 
-    def orderMolsInserts(self, mols_order: [] = None, frcs: [] = None):  #, mtypes: int = 0):
-        if mols_order is None or frcs is None:
-            print(f"{self.__class__.__name__}.orderMolsInserts(): Nothing to do! - skipping ...")
-            return
-        mtot = len(mols_order)
-        mspc = len(frcs)
-        frcd = [frcs[0]]
-        frcd.extend([frcs[mf + 1] - frcs[mf] for mf in range(mspc - 1)])
-        print(f"{self.__class__.__name__}.orderMolsInserts(*): Current fractions = {frcd}")
-        mols_ins = [ 0 for m in range(mspc) ]
-        print(f"{self.__class__.__name__}.orderMolsInserts(*): Starting with \n"
-              f"mols_order = {mols_order} ({len(mols_order)})\n"
-              f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
-        for im in range(mtot):
-            mins = sum([ 1 for mo in mols_order if mo > -1 ])
-            ftot = 0.0
-            for ms in range(mspc):
-                if (float(mols_ins[ms]) / float(mtot)) > frcd[ms] :
-                    frcd[ms]=0.0
-                ftot+= frcd[ms]
-            if ftot < TINY: ftot = 1.0
-            frct = [ fr/ftot for fr in frcd ]
-            print(f"{self.__class__.__name__}.orderMolsInserts({im}): Updated fractions -> {frct}")
-            for ms in range(1, len(frct)):
-                frct[ms] = frct[ms - 1] + frct[ms]
-            print(f"{self.__class__.__name__}.orderMolsInserts({im}): Transformed fractions -> {frct}")
-            frnd = random.random()
-            m = 0
-            while frnd > frct[m]+TINY:
-                m += 1
-            ir = random.randint(mtot-mins)
-            mols_idord = [ io for io in range(len(mols_order)) if mols_order[io] < 0 ]
-            if mins != mtot-len(mols_idord):
-                print(f"{self.__class__.__name__}.orderMolsInserts({im}): # inserted mols "
-                      f"{mins} =?= {mtot-len(mols_idord)} # filled in places")
-                print(f"{self.__class__.__name__}.orderMolsInserts({im}): check\n"
-                      f"mols_order = {mols_order} ({mtot})\n"
-                      f"mols_idord = {mols_idord} ({len(mols_idord)}-{mins})\n"
-                      f"mols_ins   = {mols_ins} ({mspc})\n")
-                sys.exit(1)
-            mols_order[mols_idord[ir]] = m
-            mols_ins[m] += 1
-        mins+= 1
-        nins = sum([ mols for mols in mols_ins ])
-        if mins != nins:
-            print(f"{self.__class__.__name__}.orderMolsInserts(): Check # inserted mols "
-                  f"{mins+1} =?= {nins} # mols filled in species")
-        print(f"{self.__class__.__name__}.orderMolsInserts(*): Finished with \n"
-              f"mols_order = {mols_order} ({len(mols_order)})\n"
-              f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
-
-    # end of Ring.orderMolsInserts()
-
-    def makeNew(self, rint: float = 0.0, alpha: list = [0.0], theta: list = [0.0],
+    def make(self, rint: float = 0.0, alpha: float = 0.0, theta: float = 0.0,
              nmols: int = 0, mols_inp: [] = None, mols_out: [] = None, frcs=[],
              is_flatxz=False, is_invert = False, is_pinned = False,
-             mols_order: [] = None):  # ntot=0): #, dzmove=0.0):
+             mols_order: [] = None):
+             #, dzmove=0.0):  # for Z-stepping
         """
         Takes a minimal set of distinct molecules as input and populates a Ring object (``self``)
         with molecules placed accordingly.
@@ -771,13 +304,183 @@ class Ring(object):
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         if nmols < 1 :
             if self.nmols < 1 :
+                print(f"{self.__class__.__name__}.make(warn): "
+                      f"Max number of molecules in a ring {nmols} too small - reset to 1")
+                self.nmols = 1
+            nmols = self.nmols
+        else :
+            self.nmols = nmols
+        # internal radius of a ring = distance from the origin to the centre of the nearest 'bone' atom
+        rmin = self.rint
+        if rint > 0.0: rmin = rint
+        arad = alpha * Pi / 180.0  # initial rotation angle on XY plane     (azimuth)  [radians]
+        trad = theta * Pi / 180.0  # initial rotation angle out of XY plane (altitude) [radians]
+        cosa = cos(arad)
+        sina = sin(arad)
+        cost = cos(trad)
+        sint = sin(trad)
+        tvec = (cosa * cost, sina * cost, sint)  # the initial alignment vector (director)
+        rblen = []   # 'bone' length(s) for input molecule(s)
+        rbmax = 0.0  # max 'bone' length amongst input molecule(s)
+        mmols = len(mols_inp)
+        for m in range(mmols):
+          for n in range(len(mols_inp[m])):
+            mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
+            rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
+            if rbmax < rblen[m]: rbmax = rblen[m]
+        # END OF for m in range(mmols):
+
+        # generate the shape (ring)
+        # Z-shift
+        vecz = array([0.0, 0.0, 0.0])
+        if isinstance(self.rvorg, Vec3): vecz = self.rvorg.arr3()  # array([0.0, 0.0, zshift])
+        dphi = TwoPi / float(nmols)
+        # rotation angle in the XY plane
+        aphi0 = 0.0
+        natms = 0
+
+        # flatten the fraction list, if necessary
+        if isinstance(frcs,list) and len(frcs) > 0:
+            if isinstance(frcs[0],list):
+                frcs = frcs[0]
+        mplace = len(frcs)
+        mpick  = len(mols_inp)
+        #dzstp = dzmove / float(nmols)  # Z-step per molecule
+
+        ntot = 0
+        mtot = nmols
+        if mplace > 0:
+            if isinstance(mols_order, list):
+                ntot = len(mols_order)
+                if ntot > nmols:
+                    mtot = ntot
+                ntot = sum([1 for mo in mols_order if mo < 0])
+            else:
+                # mols_order = []
+                mols_order = [-1 for m in range(mtot)]
+                self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
+
+        # the loop produces one ring of molecules (each rotated around Z axis)
+        for k in range(nmols):
+            aphi = aphi0 + float(k) * dphi
+            m = 0
+            # AB: new version - random molecule placement within the shape
+            if mplace > 1:
+                m = mols_order[ntot]
+                mols_order[ntot] = -m-1
+                #frnd = random.random()
+                #while frnd > frcs[m]:
+                #    m += 1
+            elif mpick > 1:
+                m = k % mpick
+            ntot +=1
+
+            mlast = len(mols_out[m].items)
+            mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
+
+            mint = mols_inp[m][0].getBoneInt()  # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+            #mext = mols_inp[m][0].getBoneExt()  # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+
+            # shift vector along radial direction + Z-shift
+            # vecz[2] += dzstp
+            # vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin  + (rbmax - rblen[m])*cost) + vecz \
+            #      + array([0.0, 0.0,  (rbmax-rblen[m])*sint])
+            vec0 = array([cos(aphi), sin(aphi), 0.0]) * rmin + vecz
+            if mpick > 1:
+            #if mplace > 1:
+                if not is_invert:
+                    vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + (rbmax - rblen[m])*cost) + vecz \
+                      + array([0.0, 0.0,  (rbmax - rblen[m])*sint])
+                #else:
+                #    #vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + rbmax - rblen[m] - self.dmin * 0.5) + vecz
+                #    vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin + rblen[m]*cost) + vecz \
+                #         + array([0.0, 0.0,  +rblen[m]*sint])
+
+            # merely rotate about Z axis
+            cosa = cos(aphi)
+            sina = sin(aphi)
+            rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
+
+            # if is_pinned:
+            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
+            #     vec2 = dot(rotM, vec1)
+            #     vec1 = vec2 + vec0
+            #     #AB: ad hoc implementation for now
+            #     if is_invert:
+            #         if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) \
+            #             or (vec1[1]**2 + vec1[2]**2 < 7.29): continue
+            #     else:
+            #         if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) \
+            #             or (vec1[1]**2 + vec1[2]**2 < 9.0): continue
+
+            matms = len(mols_inp[m][0].items)
+            for i in range(matms):
+                vec1 = mols_inp[m][0].items[i].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
+                vec2 = dot(rotM, vec1)
+                # check the norm of the rotated vector for consistency
+                diff = norm(vec1) - norm(vec2)
+                if diff * diff > TINY:
+                    print(f"{self.__class__.__name__}.make(warn): "
+                          f"Vector difference upon rotation about Z: ({i}) = {diff}\n")
+                # add new molecule to the output
+                mols_out[m].items[mlast].addItem(
+                    Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
+                         aindx=natms, arvec=list(vec2 + vec0)))
+                natms += 1
+    # end of Ring.make()
+
+    def alignMolsOX(self, alpha = 0.0, theta = 0.0, mols_inp=[], is_flatxz=False, is_invert=False, be_verbose=True):
+        arad = alpha * Pi / 180.0  # initial rotation angle on XY plane     (azimuth)  [radians]
+        trad = theta * Pi / 180.0  # initial rotation angle out of XY plane (altitude) [radians]
+        cosa = cos(arad)
+        sina = sin(arad)
+        cost = cos(trad)
+        sint = sin(trad)
+        tvec = (cosa * cost, sina * cost, sint)
+        self.rblen = []   # 'bone' length(s) for input molecule(s)
+        #rbmax = 0.0  # max 'bone' length amongst input molecule(s)
+        mmols = len(mols_inp)
+
+        for m in range(mmols):
+          for n in range(len(mols_inp[m])):
+            mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
+            self.rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
+            #if rbmax < rblen[m]: rbmax = rblen[m]
+        # END OF for m in range(mmols):
+    # end of Ring.alignMolsOX()
+
+    def makeNew(self, rint: float = 0.0, alpha: list = [0.0], theta: list = [0.0],
+             nmols: int = 0, mols_inp: [] = None, mols_out: [] = None, frcs=[],
+             is_flatxz=False, is_invert = False, is_pinned = False,
+             mols_order: [] = None):  # ntot=0):
+             # , dzmove=0.0):  # for Z-stepping
+        """
+        Takes a minimal set of distinct molecules as input and populates a Ring object (``self``)
+        with molecules placed accordingly.
+
+        :param rint: as above
+        :param alpha: azimuth angle
+        :param theta: altitude angle
+        :param nmols: as above
+        :param mols_inp: as above
+        :param mols_out: as above
+        :param is_invert: **True** inverts the molecule 'bone' orientation
+        :param is_pinned: **True** creates holes through the structure along axes
+        :return: None (``mols_out = self.mols_out``)
+        """
+        # use internal references to molecule sets
+        if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
+        if isinstance(self.mols_out, list): mols_out = self.mols_out
+        if nmols < 1 :
+            if self.nmols < 1 :
                 print(f"{self.__class__.__name__}.makeNew(warn): "
                       f"Max number of molecules in a ring {nmols} too small - reset to 1")
                 self.nmols = 1
             nmols = self.nmols
         else :
             self.nmols = nmols
-        # internal radius of a ring / disc = distance from the origin to the centre of the nearest 'bone' atom
+
+        # internal radius of a ring = distance from the origin to the centre of the nearest 'bone' atom
         rmin = self.rint
         if rint > 0.0: rmin = rint
 
@@ -806,7 +509,7 @@ class Ring(object):
         self.alignMolsOX(alpha[0], theta[0], mols_inp, is_flatxz, is_invert)
         rbmax = max(self.rblen)
 
-        # generate the shape (ring/disc)
+        # generate the shape (ring)
         # Z-shift
         vecz = array([0.0, 0.0, 0.0])
         if isinstance(self.rvorg, Vec3): vecz = self.rvorg.arr3()  # array([0.0, 0.0, zshift])
@@ -834,14 +537,13 @@ class Ring(object):
                 #mols_order = []
                 mols_order = [ -1 for m in range(mtot)]
                 self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
-                #self.orderMolsInserts(mols_order=mols_order, frcs=frcs)
 
         # frcd = [frcs[0]]
         # frcd.extend([ frcs[mf + 1] - frcs[mf] for mf in range(mplace - 1) ])
         # print(f"{self.__class__.__name__}.makeNew(): Current fractions = {frcd}")
 
-        #dzstp = dzmove / float(nmols)
-        # the loop produces one ring (disc) of molecules (each rotated around Z axis)
+        #dzstp = dzmove / float(nmols)  # Z-step per molecule
+        # the loop produces one ring of molecules (each rotated around Z axis)
         for k in range(nmols):
             aphi = aphi0 + float(k) * dphi
 
@@ -849,21 +551,6 @@ class Ring(object):
             if mplace > 1:
                 m = mols_order[ntot]
                 mols_order[ntot] = -m-1
-                # ftot = 0.0
-                # for ms in range(mplace):
-                #     #if (float(len(mols_out[ms])+1) / float(mtot)) > frcd[ms] :
-                #     if (float(len(mols_out[ms])) / float(mtot)) > frcd[ms] :
-                #         frcd[ms]=0.0
-                #     ftot+= frcd[ms]
-                # if ftot < TINY: ftot = 1.0
-                # frct = [ fr/ftot for fr in frcd ]
-                # print(f"{self.__class__.__name__}.makeNew(): Updated fractions -> {frct}")
-                # for ms in range(1, len(frct)):
-                #     frct[ms] = frct[ms - 1] + frct[ms]
-                # print(f"{self.__class__.__name__}.makeNew(): Transformed fractions -> {frct}")
-                # frnd = random.random()
-                # while frnd > frct[m]+TINY:
-                #     m += 1
             elif mpick > 1:
                 m = k % mpick
             ntot +=1
@@ -879,7 +566,6 @@ class Ring(object):
             #vec0 = array([cos(aphi), sin(aphi), 0.0]) * (rmin  + (rbmax - rblen[m])*cost) + vecz \
             #     + array([0.0, 0.0,  (rbmax-rblen[m])*sint])
             vec0 = array([cos(aphi), sin(aphi), 0.0]) * rmin + vecz
-            #vec0 = array([1.0, 0.0, 0.0]) * rmin + vecz
             if mpick > 1:
             #if mplace > 1:
                 if not is_invert:
@@ -895,17 +581,18 @@ class Ring(object):
             sina = sin(aphi)
             rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
             #vec0 = dot(rotM, vec0)
-            if is_pinned:
-                vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
-                vec2 = dot(rotM, vec1)
-                vec1 = vec2 + vec0
-                #AB: ad hoc implementation for now
-                if is_invert:
-                    if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) \
-                        or (vec1[1]**2 + vec1[2]**2 < 7.29): continue
-                else:
-                    if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) \
-                        or (vec1[1]**2 + vec1[2]**2 < 9.0): continue
+
+            # if is_pinned:
+            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
+            #     vec2 = dot(rotM, vec1)
+            #     vec1 = vec2 + vec0
+            #     #AB: ad hoc implementation for now
+            #     if is_invert:
+            #         if (vec1[0]**2 + vec1[1]**2 < 7.29) or (vec1[0]**2 + vec1[2]**2 < 7.29) \
+            #             or (vec1[1]**2 + vec1[2]**2 < 7.29): continue
+            #     else:
+            #         if (vec1[0]**2 + vec1[1]**2 < 9.0) or (vec1[0]**2 + vec1[2]**2 < 9.0) \
+            #             or (vec1[1]**2 + vec1[2]**2 < 9.0): continue
 
             matms = len(mols_inp[m][0].items)
             for i in range(matms):
@@ -922,7 +609,6 @@ class Ring(object):
                     Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
                          aindx=natms, arvec=list(vec2 + vec0)))
                 natms += 1
-
     # end of Ring.makeNew()
 
 # end of class Ring
@@ -960,6 +646,9 @@ class Ball(Ring):
 
     def __del__(self):
         super(Ball, self).__del__()
+
+    def getRint(self):
+        return self.rint
 
     def make(self, rmin: float = 0.0, alpha: float = 0.0, theta: float = 0.0, nturns: int = 0,
              nmols: int = 0, mols_inp: [] = None, mols_out: [] = None, frcl=[],
@@ -1007,7 +696,7 @@ class Ball(Ring):
 
         for i in range(nturns):
             print(f"{self.__class__.__name__}.make(inner): "
-                  f"Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
+                  f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
             Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
                 alpha=alpha, theta=theta, nmols=mmols, mols_inp=mols_inp, mols_out=mols_out, frcs=fracs,
                 is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned)
@@ -1019,7 +708,7 @@ class Ball(Ring):
         # add the outer layer in the case of vesicle
         if self.isvesicle:
             ###
-            # internal radius of a ring / disc = distance from the origin to the centre of the nearest 'bone' atom
+            # internal radius of a ring = distance from the origin to the centre of the nearest 'bone' atom
             # rmin = self.rint
             # if rint > 0.0: rmin = rint
             arad = alpha * Pi / 180.0  # initial rotation angle on XY plane     (azimuth)  [radians]
@@ -1035,7 +724,7 @@ class Ball(Ring):
             for m in range(mmols):
                 for n in range(len(mols_inp[m])):
                     mols_inp[m][n].revBoneOrder()
-                    mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert, be_verbose=True)
+                    mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
                     rblen.append(norm(mols_inp[m][n].getBoneRvecIntToExt()))
                     if rbmax < rblen[m]: rbmax = rblen[m]
             # END OF for m in range(mmols):
@@ -1063,7 +752,7 @@ class Ball(Ring):
 
             for i in range(nturns):
                 print(f"{self.__class__.__name__}.make(outer): "
-                      f"Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
+                      f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
                 Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
                     alpha=alpha, theta=theta, nmols=mmols, mols_inp=mols_inp, mols_out=mols_out, frcs=fracs,
                     is_flatxz=is_flatxz, is_invert=(not is_invert), is_pinned=is_pinned)
@@ -1072,7 +761,6 @@ class Ball(Ring):
                 rminc = rmin * cos(theta * Pi / 180.0)
                 mmols = 1
                 if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
-
     # end of Ball.make()
 
     def makeNew(self, rmin: float = 0.0, alpha: float = 0.0, theta: float = 0.0, nturns: int = 0,
@@ -1172,19 +860,19 @@ class Ball(Ring):
                 mmols = 1
                 if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
                 print(f"{self.__class__.__name__}.makeNew(inner): "
-                      f"Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
+                      f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
                 Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
                      alpha=[0.0, alpha], theta=[theta, theta], nmols=mmols, mols_inp=mols_inp, mols_out=mols_out, frcs=fracs,
                      is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned, mols_order=mols_order)
                 i += 1
-                alpha += dalph
+                #alpha += dalph
             theta += dthet
             ins = not ins
 
         # add the outer layer in the case of vesicle
         if self.isvesicle:
 ###
-            # internal radius of a ring / disc = distance from the origin to the centre of the nearest 'bone' atom
+            # internal radius of a ring = distance from the origin to the centre of the nearest 'bone' atom
             #rmin = self.rint
             #if rint > 0.0: rmin = rint
             #arad = alpha * Pi / 180.0  # initial rotation angle on XY plane     (azimuth)  [radians]
@@ -1272,7 +960,7 @@ class Ball(Ring):
                     mmols = 1
                     if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
                     print(f"{self.__class__.__name__}.makeNew(outer): "
-                          f"Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
+                          f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}")
                     Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
                         alpha=[0.0, alpha], theta=[theta, theta], nmols=mmols, mols_inp=mols_inp, mols_out=mols_out, frcs=fracs,
                         is_flatxz=is_flatxz, is_invert=(not is_invert), is_pinned=is_pinned, mols_order=mols_order)
@@ -1302,20 +990,17 @@ class Ball(Ring):
              nmols: int = 0, mols_inp: [] = None, mols_out: [] = None, frcl=[],
              is_flatxz=False, is_invert = False, is_pinned = False):
         # use internal references to molecule sets
-        #if isinstance(self.mols_inp, MoleculeSet): mols_inp = self.mols_inp
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
+
         # use the initial values of self in case the input is irrelevant
-        ##if nturns < 1 : nturns = self.nturns
         if rmin < TINY : rmin = self.rint
         if nmols < 10 :
             if nmols < 2:
-                #mmols = int(2.0 * TwoPi * rmin * rmin / self.dmin**2)
-                mmols = int(10. * rmin * rmin / self.dmin**2)
                 # mmols = int(2.0*TwoPi*rmin*rmin / (Pi*self.dmin*self.dmin))
+                mmols = int(10. * rmin**2 / self.dmin**2)
                 print(f"{self.__class__.__name__}.makeUniArea(warn): "
                       f"Estimate for molecule number in the 'ball' of Rmin = {rmin} : {nmols} -> {mmols}")
-                #nmols = mmols
                 self.nmols = mmols
             elif self.nmols < 10 :
                 print(f"{self.__class__.__name__}.makeUniArea(warn): "
@@ -1324,58 +1009,33 @@ class Ball(Ring):
             nmols = self.nmols
         else :
             self.nmols = nmols
-        # if nturns < 1 :  # nturns = self.nturns
-        #     if self.nturns < 1 :
-        #         nturns = int(nmols / 2) + 1
-        #         #if float(nturns) % 2.0 < TINY: nturns += 1  # ensure nturns is odd
-        #         print(f"{self.__class__.__name__}.makeUniArea(warn): "
-        #               f"Number of turns in a ball {self.nturns} too small - reset to {nturns}")
-        #         self.nturns = nturns
-        #     else :
-        #         nturns = self.nturns
-        # else :
-        #     self.nturns = nturns
 
-        # alphaIn = alpha
-        # thetaIn = theta
-        # arad = alpha * Pi / 180.0  # initial rotation angle on XY plane   (azimuth)  [radians]
-        # trad = theta * Pi / 180.0  # initial rotation angle from XY plane (altitude) [radians]
-        # cosa = cos(arad)
-        # sina = sin(arad)
-        # cost = cos(trad)
-        # sint = sin(trad)
-
-        #area = 2.0 * TwoPi * rmin * rmin / float(nmols)  # area on a unit sphere
-        area = 2.0 * TwoPi / float(nmols)  # area on a unit sphere
+        area = 2.0 * TwoPi / float(nmols)  # area per molecule on a unit sphere
         duni = sqrt(area)
-        mtheta = int(TINY + 0.5 + Pi / duni)  # round(Pi/duni) #+1
+        mtheta = int(TINY + 0.5 + Pi / duni)
         dtheta = Pi/float(mtheta)
         dalpha = area/dtheta
 
-        print(f"{self.__class__.__name__}.makeUniArea(warn): "
-              f"Number of rings in the 'ball' -> {mtheta}")
-              #f"Number of turns has been reset: {nturns} -> {mtheta}")
+        print(f"{self.__class__.__name__}.makeUniArea(): "
+              f"Number of rings in the 'ball' shape -> {mtheta}")
         nturns = mtheta
         self.nturns = nturns
 
         mmols  = int(round(TwoPi/dalpha))
         rmin   = float(mmols) * self.dmin / TwoPi
-        print(f"{self.__class__.__name__}.makeUniArea(warn): "
-              f"Number of molecules on 'equator' -> {mmols}")
-              #f"Number of molecules on equator has been reset: {nmols} -> {mmols}")
-        print(f"{self.__class__.__name__}.makeUniArea(warn): "
-              f"Minimal radius of internal 'equator' Rmin ~= {rmin}")
+        print(f"{self.__class__.__name__}.makeUniArea(): "
+              f"Number of molecules on the 'equator' -> {mmols}")
+        print(f"{self.__class__.__name__}.makeUniArea(): "
+              f"Minimal radius of the 'equator' Rmin ~= {rmin}")
 
         theta0 = Pi * 0.5 / float(mtheta)
         theta1 = Pi * 1.5 / float(mtheta)
-        zsorg0 = rmin * cos(theta0)  # * Pi / 180.0)
-        rminc0 = rmin * sin(theta0)  # * Pi / 180.0)
-        zsorg1 = rmin * cos(theta1)  # * Pi / 180.0)
-        rminc1 = rmin * sin(theta1)  # * Pi / 180.0)
-        #drzmin = ((zsorg1 - zsorg0) ** 2 + (rminc1 - rminc0) ** 2)
+        zsorg0 = rmin * cos(theta0)
+        rminc0 = rmin * sin(theta0)
+        zsorg1 = rmin * cos(theta1)
+        rminc1 = rmin * sin(theta1)
 
         naGrid0 = int(0.5 + 2.0*Pi*sin(theta0)/dalpha)
-        #delta0  = 2.0*Pi*sin(theta0) / float(naGrid0)
 
         alpha0 = 2.0 * Pi / float(naGrid0)
         alpha1 = 2.0 * Pi * 2.0 / float(naGrid0)
@@ -1386,10 +1046,6 @@ class Ball(Ring):
         x0,y0,z0 = cos(alpha0) * sin(theta0), sin(alpha0) * sin(theta0), cos(theta0)
         x1,y1,z1 = cos(alpha0) * sin(theta1), sin(alpha0) * sin(theta1), cos(theta1)
         dtheta0  = sqrt((x1-x0)**2+(y1-y0)**2+(z1-z0)**2)
-
-        # print(f"\n{self.__class__.__name__}.makeUniArea(0): {duni * rmin} -> {(dalpha0 + dtheta0) * rmin / 2.0} "
-        #       f"<- {dtheta0 * rmin} <-> {dalpha0 * rmin} "
-        #       f"<-?-> {delta0*rmin} ({drzmin})")
 
         xu = []
         yu = []
@@ -1402,23 +1058,21 @@ class Ball(Ring):
         zsorg0 = -rmin
         rminc0 = 0.0
 
+        # AB: first, collect the points on a unit sphere
+        # AB: for molecules to be anchored to (before rescaling the sphere)
+
         # AB: ensure the bottom-up order of building the structure
         # AB: also make it consistent with the convention for theta
         mRange = arange(mtheta-1, -1, -1, dtype=float)
         tRange = Pi/2.0 - Pi * (mRange + 0.5) / float(mtheta)
         #tRange = Pi/2.0 - Pi * (mRange + 0.5) / (float(mtheta)+0.5)
-        #for m in mRange:
+
         #for m in range(int(mtheta)):
+        #    theta = Pi * (float(m) + 0.5) / float(mtheta)
         for mt, theta in enumerate(tRange):
-            #theta = Pi * (float(m) + 0.5) / float(mtheta)  # mtheta[m]
 
-            malpha = int(TINY + 0.5 + TwoPi * cos(theta) / dalpha)  # round(2.0*pi*sin(theta)/dalpha)
-            #malpha = int(TINY + 0.5 + TwoPi * sin(theta) / dalpha)  # round(2.0*pi*sin(theta)/dalpha)
-
-            #if theta < 0.0: theta = asin((sin(theta) + 0.0025)/1.005)
-            #if theta > 0.0: theta = asin((sin(theta) - 0.0025)/1.005)
-            #if theta < 0.0: theta = asin((sin(theta) + 0.0026)/1.0053)
-            #if theta > 0.0: theta = asin((sin(theta) - 0.0026)/1.0053)
+            malpha = int(TINY + 0.5 + TwoPi * cos(theta) / dalpha)
+            #malpha = int(TINY + 0.5 + TwoPi * sin(theta) / dalpha)
 
             zsorg = rmin * cos(theta)  # * Pi / 180.0)
             rminc = rmin * sin(theta)  # * Pi / 180.0)
@@ -1435,12 +1089,12 @@ class Ball(Ring):
 
             nRange = arange(malpha, dtype = float)
             aRanges.append(TwoPi * nRange / float(malpha))
-            #for n in nRange:
+
             #for n in range(int(malpha)):
+            #    alpha = TwoPi * float(n) / float(malpha)
             for alpha in aRanges[-1]:
-                #alpha = TwoPi * float(n) / float(malpha)
-                x, y, z = cos(alpha) * cos(theta), sin(alpha) * cos(theta), sin(theta)
                 #x, y, z = cos(alpha) * sin(theta), sin(alpha) * sin(theta), cos(theta)
+                x, y, z = cos(alpha) * cos(theta), sin(alpha) * cos(theta), sin(theta)
                 xu.append(x)
                 yu.append(y)
                 zu.append(z)
@@ -1461,7 +1115,7 @@ class Ball(Ring):
         minPars = min([dr[0] for dr in dRanges[1:]])
         minSep  = min(minSeps, minPars)
         rmin0 = rmin
-        rmin  = rmin * self.dmin / minSep # min(minSeps)
+        rmin  = rmin * self.dmin / minSep  # min(minSeps)
         self.rint = rmin
 
         minSeps *= rmin/rmin0
@@ -1511,18 +1165,15 @@ class Ball(Ring):
         #         self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
         #         #self.orderMolsInserts(mols_order=mols_order, frcs=frcs)
 
-        # initial alignment of molecules
-        #self.alignMolsOX(alphaIn, thetaIn, mols_inp, is_flatxz, is_invert)
-        #rbmax = max(self.rblen)
-
         # Z-shift
         vecz = array([0.0, 0.0, 0.0])
         if isinstance(self.rvorg, Vec3): vecz = self.rvorg.arr3()
+
         # rotation angle in the XY plane
         aphi0 = 0.0
         natms = 0
 
-        # generate the shape (ball)
+        # generate the 'ball'
         km =-1
         mi =-1
         for theta in tRange:
@@ -1536,11 +1187,8 @@ class Ball(Ring):
             #self.alignMolsOX(0.0, 90.0-theta*180.0/Pi, mols_inp, is_flatxz, is_invert)
             rbmax = max(self.rblen)
 
-            #zsorg = rmin * sint
-            #rminc = rmin * cost
-
             print(f"{self.__class__.__name__}.makeUniArea(inner): "
-                  f"Placing {mi}-th disc of {len(aRanges[mi])} mols "
+                  f"Placing {mi}-th ring of {len(aRanges[mi])} mols "
                   f"at zorg = {(rmin*sint):.5f}, theta = {(theta*180.0/Pi):.5f}, "
                   f"rmin = {(rmin*cost):.5f}, dmin = {(dRanges[mi][1]*rmin):.5f}")
 
@@ -1586,18 +1234,6 @@ class Ball(Ring):
                 sina = sin(aphi)  # + alphaIn)
                 rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
 
-                # if is_pinned:
-                #     vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
-                #     vec2 = dot(rotM, vec1)
-                #     vec1 = vec2 + vec0
-                #     # AB: ad hoc implementation for now
-                #     if is_invert:
-                #         if (vec1[0] ** 2 + vec1[1] ** 2 < 7.29) or (vec1[0] ** 2 + vec1[2] ** 2 < 7.29) \
-                #                 or (vec1[1] ** 2 + vec1[2] ** 2 < 7.29): continue
-                #     else:
-                #         if (vec1[0] ** 2 + vec1[1] ** 2 < 9.0) or (vec1[0] ** 2 + vec1[2] ** 2 < 9.0) \
-                #                 or (vec1[1] ** 2 + vec1[2] ** 2 < 9.0): continue
-
                 matms = len(mols_inp[m][0].items)
                 for i in range(matms):
                     vec1 = mols_inp[m][0].items[i].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
@@ -1612,11 +1248,7 @@ class Ball(Ring):
                         Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
                              aindx=natms, arvec=list(vec2 + vec0)))
                     natms += 1
-
     # end of Ball.makeUniArea()
-
-    def getRint(self):
-        return self.rint
 
 # end of class Ball
 
@@ -1657,9 +1289,9 @@ class Rod(Ring):
              mols_inp: [] = None, mols_out: [] = None, frcs=[],
              is_flatxz=False, is_invert = False, is_pinned = False):
         # use internal references to molecule sets
-        #if isinstance(self.mols_inp, MoleculeSet): mols_inp = self.mols_inp
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
+
         # use the initial values of self in case the input is irrelevant
         if nmols < 10 :
             if self.nmols < 10 :
@@ -1713,12 +1345,13 @@ class Rod(Ring):
         rminc = 0.0
         mmols = 1
         for i in range(int((ntcaps - 1) / 2)):  # -1) :
-            print(f"{self.__class__.__name__}.make(cap1): Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.make(cap1): "
+                  f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
             dzorg = rmin * sin((theta+dthet) * Pi / 180.0)
-            Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
-                 mols_inp=mols_inp, mols_out=mols_out).make(
-                 alpha=alpha, theta=theta, nmols=mmols, frcs=frcs,
+            Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
+                 alpha=alpha, theta=theta, nmols=mmols,
+                 mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned) #, dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # zorg0 + rmin * sin(theta * Pi / 180.0)
@@ -1728,11 +1361,12 @@ class Rod(Ring):
 
         # create a cylinder in the middle
         for i in range(nturns):  # -1) :
-            print(f"{self.__class__.__name__}.make(tube): Placing {i}-th disc of {nmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.make(tube): "
+                  f"Placing {i}-th ring of {nmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rmin}")
-            Ring(rint=rmin, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
-                 mols_inp=mols_inp, mols_out=mols_out).make(
-                 alpha=alpha, theta=theta, nmols=nmols, frcs=frcs,
+            Ring(rint=rmin, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
+                 alpha=alpha, theta=theta, nmols=nmols,
+                 mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned) #, dzmove=self.dmin)
             zsorg = zsorg + self.dmin
 
@@ -1745,20 +1379,19 @@ class Rod(Ring):
         mmols = 1
         if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
         for i in range(int((ntcaps - 1) / 2)):  # -1) :
-            print(f"{self.__class__.__name__}.make(cap2): Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.make(cap2): "
+                  f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
-            # gen_disc(gbox, atms_inp, axyz_inp, atms_out, axyz_out, rminc, mext, mint, mmols, \
-            #          1, 0, alpha, theta, zsorg, 0)
             dzorg = rmin * sin((theta+dthet) * Pi / 180.0)
             Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
-                 alpha=alpha, theta=theta, nmols=mmols, mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
+                 alpha=alpha, theta=theta, nmols=mmols,
+                 mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned) #, dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg # rmin * sin(theta * Pi / 180.0)
             rminc = rmin * cos(theta * Pi / 180.0)
             mmols = 1
             if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
-
     # end of Rod.make()
 
     def makeNew(self, rmin: float = 0.0, alpha: float = 0.0, theta: float = 0.0, nmols: int = 0,
@@ -1822,12 +1455,13 @@ class Rod(Ring):
         rminc = 0.0
         mmols = 1
         for i in range(int((ntcaps - 1) / 2)):  # -1) :
-            print(f"{self.__class__.__name__}.makeNew(cap1): Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.makeNew(cap1): "
+                  f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
             dzorg = rmin * sin((theta+dthet) * Pi / 180.0)
-            Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
-                 mols_inp=mols_inp, mols_out=mols_out).makeNew(
-                 alpha=alpha, theta=theta, nmols=mmols, frcs=frcs,
+            Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
+                 alpha=[0.0, alpha], theta=[theta, theta], nmols=mmols,
+                 mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned) #, dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # zorg0 + rmin * sin(theta * Pi / 180.0)
@@ -1837,11 +1471,12 @@ class Rod(Ring):
 
         # create a cylinder in the middle
         for i in range(nturns):  # -1) :
-            print(f"{self.__class__.__name__}.makeNew(tube): Placing {i}-th disc of {nmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.makeNew(tube): "
+                  f"Placing {i}-th ring of {nmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rmin}")
-            Ring(rint=rmin, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg),
-                 mols_inp=mols_inp, mols_out=mols_out).makeNew(
-                 alpha=alpha, theta=theta, nmols=nmols, frcs=frcs,
+            Ring(rint=rmin, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
+                 alpha=[0.0, alpha], theta=[theta, theta], nmols=mmols,
+                 mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned) #, dzmove=self.dmin)
             zsorg = zsorg + self.dmin
 
@@ -1854,20 +1489,19 @@ class Rod(Ring):
         mmols = 1
         if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
         for i in range(int((ntcaps - 1) / 2)):  # -1) :
-            print(f"{self.__class__.__name__}.makeNew(cap2): Placing {i}-th disc of {mmols} mols at zorg = {zsorg}, "
+            print(f"{self.__class__.__name__}.makeNew(cap2): "
+                  f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
-            # gen_disc(gbox, atms_inp, axyz_inp, atms_out, axyz_out, rminc, mext, mint, mmols, \
-            #          1, 0, alpha, theta, zsorg, 0)
             dzorg = rmin * sin((theta+dthet) * Pi / 180.0)
             Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
-                 alpha=alpha, theta=theta, nmols=mmols, mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
+                 alpha=[0.0, alpha], theta=[theta, theta], nmols=mmols,
+                 mols_inp=mols_inp, mols_out=mols_out, frcs=frcs,
                  is_flatxz=is_flatxz, is_invert=is_invert, is_pinned=is_pinned) #, dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg # rmin * sin(theta * Pi / 180.0)
             rminc = rmin * cos(theta * Pi / 180.0)
             mmols = 1
             if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
-
     # end of Rod.makeNew()
 
 # end of class Rod

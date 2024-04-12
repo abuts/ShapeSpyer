@@ -865,8 +865,8 @@ def main(argv):
                                                                is_invert=inpPars.getFlagRev(),
                                                                be_verbose=True)
                                 inpPars.delMolMint()
-                                inpPars.delMolMext() #Next two lines append to list:
-                                inpPars.setMolMint(mols_in[m][0].bone_int) # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+                                inpPars.delMolMext()  # Next two lines append to list:
+                                inpPars.setMolMint(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
                                 inpPars.setMolMext(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
                                 vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]]) / 10.0  # nm
 
@@ -931,12 +931,10 @@ def main(argv):
 
                     #sys.exit(0)
 
-                elif ishape == 5:  # spherical vesicle - OLD
+                elif ishape == 5:  # spherical vesicle - ORIGINAL
 
                     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                                                              alpha=inpPars.getAlpha(),
-                                                              theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),
                                                               frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
@@ -975,12 +973,10 @@ def main(argv):
                 #     bmax = max(gbox[:3])
                 #     for j in range(min(3,len(gbox))): gbox[j] = bmax
 
-                elif ishape == 3:  # ball = spherical micelle - OLD
+                elif ishape == 3:  # ball = spherical micelle - ORIGINAL
 
                     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).make(
-                                                              #alpha=inpPars.getAlpha(),
-                                                              #theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),
                                                               frcl=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
@@ -1067,6 +1063,8 @@ def main(argv):
 
                     # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
+                    #     alpha = inpPars.getAlpha(),
+                    #     theta = inpPars.getTheta(),
                     Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         mols_inp=mols_in, mols_out=mols_out).make(
                                                              alpha=inpPars.getAlpha(),
@@ -1074,8 +1072,9 @@ def main(argv):
                                                              nmols=inpPars.getShapeLring(),
                                                              frcs=inpPars.getMolFracs(),
                                                              is_flatxz=inpPars.getFlagFxz(),
-                                                             is_invert=inpPars.getFlagRev(),
-                                                             is_pinned=inpPars.getFlagPin())
+                                                             is_invert=inpPars.getFlagRev())
+                                                             #is_pinned=inpPars.getFlagPin())
+                                                             # AB: irrelevant here: is_pinned = is_pinned)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -1104,14 +1103,17 @@ def main(argv):
                 else:  # ring/stack/spiral (depending on input)
 
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                              alpha=[inpPars.getAlpha()],
-                                                              theta=[inpPars.getTheta()],
+                         #mols_inp=mols_in, mols_out=mols_out).makeNew(
+                         #                                     alpha=[inpPars.getAlpha()],
+                         #                                     theta=[inpPars.getTheta()],
+                         mols_inp=mols_in, mols_out=mols_out).make(
+                                                              alpha=inpPars.getAlpha(),
+                                                              theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),
                                                               frcs=inpPars.getMolFracs(),
                                                               is_flatxz=inpPars.getFlagFxz(),
-                                                              is_invert=inpPars.getFlagRev(),
-                                                              is_pinned=inpPars.getFlagPin())
+                                                              is_invert=inpPars.getFlagRev())
+                                                              #is_pinned=inpPars.getFlagPin())
                                                               # AB: irrelevant here: is_pinned = is_pinned)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###

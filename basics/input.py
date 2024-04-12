@@ -111,6 +111,8 @@ class InputParser:
         Lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice
     _options['other']['nlatz'] : int
         Lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice
+    _options['other']['ldpd'] : float
+        DPD length scale for input/output files in nm (only needed for DPD/DL_MESO inputs/outputs)
 
     _options['flags']['fxz'] : bool
         Flag for using XZ-flattened initial molecule orientation to minimise its spread along Y axis
@@ -138,10 +140,12 @@ class InputParser:
     _sxyz = '.xyz'
     _spdb = '.pdb'
     _sgro = '.gro'
+    _sdlp = '.dlp'
+    _sdlm = '.dlm'
     _ssml = '.sml'
 
-    _iexts  = {_sgro, _sxyz, _ssml} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
-    _oexts  = {_sgro, _sxyz, _spdb} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
+    _iexts  = {_sgro, _sxyz, _ssml, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
+    _oexts  = {_sgro, _sxyz, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
     _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
     _origin = {'cog', 'com', 'cob'}
 
@@ -209,7 +213,8 @@ class InputParser:
                                    'nlatx'  : 0,
                                    'nlaty'  : 0,
                                    'nlatz'  : 0,
-                                   'nside'  : 10
+                                   'nside'  : 10,
+                                   'ldpd'   : 0.1     # DPD length unit / nm (defaults to 0.1 to assume angstroms in use)
                                    },
                          # FLAGS
                          'flags':{ 'fxz': False,
@@ -287,6 +292,7 @@ class InputParser:
 
     def setOutExt(self, value: str) -> None:
         self._options['output']['ext'] = value
+   
 
     # MOLECULE(s)
 
@@ -515,6 +521,12 @@ class InputParser:
     def setNlatz(self, value: int) -> None:
         self._options['other']['nlatz'] = value
 
+    def getLenDPD(self) -> float:
+        return self._options['other']['ldpd']
+    
+    def setLenDPD(self, value: float) -> None:
+        self._options['other']['ldpd'] = value
+    
     # FLAGS
 
     def getFlagRev(self) -> bool:
@@ -700,7 +712,7 @@ class InputParser:
     
             try:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
-                             ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
+                             ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "ldpd=", "xout=", "frc=", "waves=",
                               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
                               "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
@@ -729,7 +741,11 @@ class InputParser:
                     self.setInpFile(arg.rstrip())
                 elif opt in ("-o", "--out"):
                     fout = arg.rstrip()
-                    if len(fout) > 4 and fout[-4:] in self._oexts:
+                    if fout[:6] == 'CONFIG':
+                        # MS: user provided standard name for DL_POLY/DL_MESO output (on its own or at start): use as full file name
+                        self.setOutFile(fout)
+                        self.setOutIsBase(False)
+                    elif len(fout) > 4 and fout[-4:] in self._oexts:
                         # AB: user provided the full file name
                         self.setOutFile(fout)
                         self.setOutIsBase(False)
@@ -838,6 +854,9 @@ class InputParser:
                     self.setNlaty(abs(int(arg)))
                 elif opt in ("--nz"):
                     self.setNlatz(abs(int(arg)))
+                elif opt in ("--ldpd"):
+                    # MS: new option to set length scale (in nm) for DPD inputs/outputs
+                    self.setLenDPD(float(arg))
                 else:
                     print(f"{self.__class__.__name__}.parseCLI(): Unrecognised option(s): " + arg + "\n")
                     print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -925,6 +944,8 @@ class InputParser:
                                 help=hlp.SBUFF) #
             parser.add_argument("--dmin", type=float, default=0.5,
                                 help=hlp.DMIN) #
+            parser.add_argument('--ldpd', type=float, required=False, default=0.1,
+                                help=hlp.LDPD) #"DPD length scale in nm used in input/output files {0.1}"
             parser.add_argument("--mint", default='', required=False, #type=list,
                                 help=hlp.MINT) #
             parser.add_argument("--mext", default='', required=False, #type=list,
@@ -975,9 +996,16 @@ class InputParser:
             if args.inp :
                 self.setInpFile(args.inp)
     
+            if args.ldpd:
+                self.setLenDPD(float(args.ldpd))
+
             if args.out :
                 fout = args.out.rstrip()
-                if len(fout) > 4 and fout[-4:] in self._oexts:
+                if fout[:6] == 'CONFIG':
+                    # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
+                    self.setOutFile(fout)
+                    self.setOutIsBase(False)
+                elif len(fout) > 4 and fout[-4:] in self._oexts:
                     # AB: user provided the full file name
                     self.setOutFile(fout)
                     self.setOutIsBase(False)
@@ -1142,6 +1170,10 @@ class InputParser:
                 print(f"{self.__class__.__name__}.parseCLI(): Unsupported output file extension: '{self.getOutExt()}' "
                       f"- FULL STOP!!!\n")
                 sys.exit(1)
+        elif self.getOutFile()[:6]=='CONFIG':
+            # MS: no need to do anything to setOutBase or setOutExt for CONFIG files,
+            #     but need to make sure nothing is actually done and no error is thrown!
+            pass
         elif isinstance(self.getOutFile(),str) and len(self.getOutFile()) > 4:
             self.setOutBase(self.getOutFile()[:-4])
             self.setOutExt(self.getOutFile()[-4:])

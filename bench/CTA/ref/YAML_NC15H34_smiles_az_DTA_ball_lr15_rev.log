@@ -12,16 +12,16 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'NC15H34_smiles_az.gro', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['DTA'], 'npick': 1, 'resnm': 'DTA'}, 'other': {'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev', 'ext': '.gro', 'file': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro', 'isbase': True, 'path': '.'}, 'shape': {'lring': 15, 'nstep': 0, 'origin': 'cog', 'radius': 1.1936620731892151, 'turns': 1, 'type': 'ball'}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'NC15H34_smiles_az.gro', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['DTA'], 'npick': 1, 'resnm': 'DTA'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev', 'ext': '.gro', 'file': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro', 'isbase': True, 'path': '.'}, 'shape': {'lring': 15, 'nstep': 0, 'origin': 'cog', 'radius': 1.1936620731892151, 'turns': 1, 'type': 'ball'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'NC15H34_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro', 'base': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'DTA', 'names': ['DTA'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': False, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'NC15H34_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro', 'base': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'DTA', 'names': ['DTA'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'NC15H34_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro', 'base': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'DTA', 'names': ['DTA'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': False, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'NC15H34_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro', 'base': 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'DTA', 'names': ['DTA'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
 
 shape.py::main(): Check globals & defaults:
-Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-10, HUGE = 1e+100
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151,
 
 shape.py::main(): Input file extension: '.gro'
@@ -39,6 +39,7 @@ shape.py::main(): Created [] - empty (output) list of species
 
 shape.py::main(): Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', nitems: 0 } to the output list of species
 
+shape.py::main(): Initial user-provided output name = YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro
 shape.py::main(): User-provided output file name 'YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro' => extension '.gro'
 
 shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
@@ -108,25 +109,57 @@ groFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
 groFile.readInMols(): File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52 & natms = 50
 
+shape.py::main(): Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+shape.py::main(): Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+
 shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
 shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
 shape.py::main(): Setting molecule 'bone' indices: [46] ... [0] ->  [0] ... [46] & (1 / 0)
 
-shape.py::main(): Read-in [MoleculeSet => { index: 1, name: 'DTA', type: 'input', nitems: 1 }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
-
-shape.py::main(): Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
-shape.py::main(): Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
-
 Ball.make(warn): Number of turns in a ball 0 too small - reset to 8
 Ball.make(inner): Placing 0-th disc of 1 mols at zorg = -1.1936620731892151, theta = -90.0, rmin = 0.0
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ -0.05900000000000005 0.0010000000000000009 -1.464 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ -0.05900000000000005 0.0010000000000000009 -1.464 ]
 Ball.make(inner): Placing 1-th disc of 6 mols at zorg = -1.0754523667393416, theta = -64.28571428571428, rmin = 0.5179105635581532
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 8.886256832163984e-17 -1.8721144533108875e-19 -1.465188725045344 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 8.886256832163984e-17 -1.8721144533108875e-19 -1.465188725045344 ]
 Ball.make(inner): Placing 2-th disc of 11 mols at zorg = -0.7442361294990286, theta = -38.57142857142856, rmin = 0.933242588247386
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6357215625355619 -9.28498859681564e-36 -1.320089426867492 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6357215625355619 -9.28498859681564e-36 -1.320089426867492 ]
 Ball.make(inner): Placing 3-th disc of 14 mols at zorg = -0.26561479935429444, theta = -12.857142857142847, rmin = 1.1637344728649885
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1455306729976436 -3.305546056928335e-53 -0.9135302278641715 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.1455306729976436 -3.305546056928335e-53 -0.9135302278641715 ]
 Ball.make(inner): Placing 4-th disc of 14 mols at zorg = 0.2656147993542949, theta = 12.857142857142868, rmin = 1.1637344728649885
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4284533846608047 -9.088907708249142e-70 -0.3260351635193511 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4284533846608047 -9.088907708249142e-70 -0.3260351635193511 ]
 Ball.make(inner): Placing 5-th disc of 11 mols at zorg = 0.7442361294990291, theta = 38.571428571428584, rmin = 0.9332425882473858
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4284533846608045 -5.789207508105025e-86 0.32603516351935163 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.4284533846608045 -5.789207508105025e-86 0.32603516351935163 ]
 Ball.make(inner): Placing 6-th disc of 6 mols at zorg = 1.0754523667393419, theta = 64.2857142857143, rmin = 0.5179105635581528
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.145530672997643 2.818551825190413e-102 0.9135302278641718 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 1.145530672997643 2.818551825190413e-102 0.9135302278641718 ]
 Ball.make(inner): Placing 7-th disc of 1 mols at zorg = 1.1936620731892151, theta = 90.00000000000003, rmin = -4.570017250508478e-16
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6357215625355611 -4.756777413119247e-118 1.320089426867492 ]
+
+Molecule.getBoneRvecIntToExt(0 -> 46): Rvec[0] = Vec3 => [ 0.6357215625355611 -4.756777413119247e-118 1.320089426867492 ]
 
 shape.py::main(): Total number of molecules = 64
 shape.py::main(): Molecule distribution = [64]
@@ -134,8 +167,8 @@ shape.py::main(): Molecule distribution = [64]
 
 shape.py::main(): MolSys resetting Elem.Mass... 3200.0 -> 14619.980800000012 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -3.833387953770628e-17 0.0008623654727286506 0.020072938917039308 ], Mass = 14619.980800000012
-shape.py::main(): MolSys Rcog = Vec3 => [ -4.889751797909625e-17 0.0008476176823375551 0.020144312404056685 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -7.642475508468223e-17 0.0008623654727285905 0.02007293891703931 ], Mass = 14619.980800000012
+shape.py::main(): MolSys Rcog = Vec3 => [ -1.0153553345326749e-16 0.0008476176823375587 0.020144312404056685 ], Ntot = 1
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-2.6934339979928263, -2.626140296873697, -2.7483996718760344] @ (1299, 1499, 49)
@@ -145,8 +178,8 @@ shape.py::main(): MolSys cbox [2.71881, 2.71881, 2.71881] -> [6.386868   6.25228
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -3.268403675322658e-17 1.474779039097378e-05 -7.137348701749753e-05 ], Mass = 14619.980800000012
-shape.py::main(): MolSys Rcog = Vec3 => [ -4.358492733391728e-17 2.6454533008646308e-17 -3.3306690738754696e-16 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -7.89762969873505e-18 1.4747790390948566e-05 -7.137348701749753e-05 ], Mass = 14619.980800000012
+shape.py::main(): MolSys Rcog = Vec3 => [ -2.883977778811442e-17 1.235990476633475e-17 -3.3306690738754696e-16 ], Ntot = 1
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro' from line # 0 ...

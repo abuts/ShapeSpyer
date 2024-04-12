@@ -51,8 +51,6 @@ shape.py::main(): Using Rmin = '0.5' for internal radius (if applicable)
 shape.py::main(): Using Rbuf = '1.0' for solvation buffer
 
 InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
-
-InputParser.dumpYaml(): : File 'input-dump.yaml' exists - overwriting!..
 shape.py::main(): Doing: input 'SDS.sml' => output 'CLI_SDS_C12SO4_smiles_az.pdb'
 
 smlFile.readInSmiles(): Reading Smiles file 'inp/SDS.sml' from line # 0 (file is_open = True)...
@@ -671,7 +669,7 @@ shape.py::main(): Added new molecule 0 based on SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O
 
 shape.py::main(): MolSys resetting Elem.Mass... 265.38800000000003 -> 265.38800000000003 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 0.5870822562501731 0.0 7.258054590273799 ], Mass = 265.38800000000003
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.5870822562501731 0.0 7.258054590273801 ], Mass = 265.38800000000003
 shape.py::main(): MolSys Rcog = Vec3 => [ 0.4789646528079105 0.0 9.685671498343945 ], Ntot = 1
 
 

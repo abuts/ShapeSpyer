@@ -29,11 +29,13 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0
   nlaty: 0
   nlatz: 0
+  nside: 10
   slvBuff: 1.0
 output:
   base: CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev

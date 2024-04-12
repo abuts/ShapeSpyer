@@ -1,4 +1,4 @@
-HEADER    Coords for molecule set SO4C12 from SMILES
+HEADER    PDB coords for molecule set SO4C12 from SMILES
 CRYST1   12.364   12.368   28.406  90.00  90.00  90.00 P 1           1
 ATOM      1   S1  SDS    1      -0.289   0.000   8.429
 ATOM      2   O2  SDS    1       0.630   0.000   9.677

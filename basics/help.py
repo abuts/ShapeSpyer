@@ -139,13 +139,13 @@ class help:
    opt_boxi   = "-b <IBOX>   | --box=<IBOX>      : "
    BOXINP     = "input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/<name>.box}"
    opt_finp   = "-i <IFILE>  | --inp=<IFILE>     : "
-   FINAME     = "input configuration file containing molecule(s) coordinates {config_inp.gro*/<name>.gro/<name>.xyz}"
+   FINAME     = "input configuration file containing molecule(s) coordinates {config_inp.gro*/<name>.gro/<name>.xyz/CONFIG(*)/FIELD(*)}"
    #opt_xinp   = "-xi | --xinp   : "
    #FIEXT      = "input configuration file extension {.gro*/.xyz/.pdb?/.dlp?/.dlm?/.dpd?}"
    opt_fout   = "-o <ONAME>  | --out=<ONAME>     : "
    FONAME     = "base name of the output configuration file without extension {config_out*}"
    opt_xout   = "-x <OEXT>   | --xout=<OEXT>     : "
-   FOEXT      = "output configuration file extension {.gro*/.xyz/.pdb?/.dlp?/.dlm?/.dpd?}"
+   FOEXT      = "output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename"
    # parameters
    # shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
    opt_shape  = "-s <SHAPE>  | --shape=<SHAPE>   : "
@@ -176,6 +176,8 @@ class help:
    SBUFF      = "solvation buffer size around the generated structure {1.0* nm}"
    opt_dmin   = "    n/a     | --dmin=<DMIN>     : "
    DMIN       = f"minimum distance between 'bone' atoms in the generated structure {{0.5 * nm}}"
+   opt_ldpd   = "    n/a     | --linp=<LINP>     : "
+   LDPD         = "DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO"
    opt_mint   = "    n/a     | --mint=<MINT>     : "
    MINT       = "'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'"
    opt_mext   = "    n/a     | --mext=<MEXT>     : "
@@ -218,6 +220,7 @@ class help:
        print(self.opt_dir + self.DIRIO)
        print(self.opt_boxi + self.BOXINP)
        print(self.opt_finp + self.FINAME)
+       print(self.opt_ldpd + self.LDPD)
        print(self.opt_fout + self.FONAME)
        print(self.opt_xout + self.FOEXT)
        print(self.opt_shape + self.SHAPE)
@@ -227,7 +230,7 @@ class help:
        print(self.opt_rnames + self.RNAMES)
        print(self.opt_cavr + self.CAVR)
        print(self.opt_turns + self.TURNS)
-       print(self.opt_origin + self.origin)
+       print(self.opt_origin + self.ORIGIN)
        #print(self.opt_smiles + self.SMILES)
        #print(self.opt_tstep + self.TSTEP)
        print(self.opt_alpha + self.ALPHA)
@@ -274,6 +277,7 @@ class help:
        print("[option]    - an optional command-line parameter (excluding [] brackets if any)")
        print("<VALUE>     - a value to be provided by the user (excluding <> brackets if any)")
        print("{VAL1/VAL2} - a set of alternatives, i.e. mutually exclusive values")
+       print("{VALUE(*)}  - an alternative value that can optionally be extended")
        print("VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)")
        print("{VALUE*}    - the default value in the absence of an option in the user input")
        print("{*}         - no default value assumed")

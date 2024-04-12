@@ -21,9 +21,9 @@ cat <<EOF
  1. Run shape.py with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
- are correct to the best of their judgement, then run 'test_shape_for.bsh' 
- with the same arguments which will create a NEW TEST. - Then run it again 
- by repeating the same command, to ascertain that the test would pass next time.
+ are correct to the best of their judgement, then run 'test_shape_for.bsh' with the 
+ same arguments which will create a NEW TEST. - Then run it again by 
+ repeating the same command, to ascertain that the test would pass next time.
 
  3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
  can be added to this script.
@@ -38,7 +38,7 @@ EOF
 
 elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
 
-  rm CLI* YAML* *yaml *log *diff
+  rm CLI* YAML* *yaml *log *diff 
   exit 0
 
 fi

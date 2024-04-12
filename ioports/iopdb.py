@@ -84,7 +84,7 @@ class pdbFile(ioFile):
 
     # end of __init__()
 
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=()):
+    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=0.1):
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -114,8 +114,9 @@ class pdbFile(ioFile):
                 nrems += 1
                 self._lnum += 1
                 lbox = line[6:].split()
+                # MS: convert box size (unit cube) from angstoems to nm, but keep angles in degrees
                 for lb in range(min(6,len(lbox))):
-                    box.append(float(lbox[lb]))
+                    box.append(float(lbox[lb])*(lenscale if lb<3 else 1.0))
                 if len(lbox) > 6:
                     lb = line.rfind(str(lbox[5]))
                     box.append(line[lb:])
@@ -245,8 +246,9 @@ class pdbFile(ioFile):
                     # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
+                    # MS: convert atom coordinates from angstroms to nm for assignment
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                           arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))
+                                                           arvec=[lenscale*float(latm[0]), lenscale*float(latm[1]), lenscale*float(latm[2])]))
 
                     if nmols <= nout:
                         print(f"{self.__class__.__name__}.readInMols(): "

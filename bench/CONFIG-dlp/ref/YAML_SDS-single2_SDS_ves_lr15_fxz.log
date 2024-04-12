@@ -243,19 +243,19 @@ Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.8827640667639625 -1
 Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.8827640667639625 1.861704025179018e-89 1.134175296164728 ]
 Ball.make(outer): Placing 17-th disc of 12 mols at zorg = 2.9612503645715518, theta = 71.05263157894736, rmin = 1.0165985342260166
 
-Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.6840451973116264 2.9778750997970128e-105 1.264004813295779 ]
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.6840451973116262 -5.102456011376643e-106 1.2640048132957789 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.6840451973116264 -2.9778750997970128e-105 1.264004813295779 ]
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.6840451973116262 5.102456011376643e-106 1.2640048132957789 ]
 Ball.make(outer): Placing 18-th disc of 6 mols at zorg = 3.0881893885215086, theta = 80.52631578947367, rmin = 0.5153276647811424
 
-Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.46666735804937437 -3.4050052670795055e-121 1.3593555741347503 ]
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.4666673580493742 6.89949641711404e-122 1.35935557413475 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.46666735804937437 3.4050052670795055e-121 1.3593555741347503 ]
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.4666673580493742 -6.89949641711404e-122 1.35935557413475 ]
 Ball.make(outer): Placing 19-th disc of 1 mols at zorg = 3.130890656261511, theta = 89.99999999999999, rmin = 8.869091398666099e-16
 
-Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.23656004977054473 -1.9296530770428025e-137 1.4176266584868376 ]
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.23656004977054468 2.5684894014263534e-138 1.4176266584868373 ]
 
-Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.23656004977054473 1.9296530770428025e-137 1.4176266584868376 ]
+Molecule.getBoneRvecIntToExt(0 -> 38): Rvec[0] = Vec3 => [ 0.23656004977054468 -2.5684894014263534e-138 1.4176266584868373 ]
 
 shape.py::main(): Total number of molecules = 532
 shape.py::main(): Molecule distribution = [532]
@@ -263,19 +263,19 @@ shape.py::main(): Molecule distribution = [532]
 
 shape.py::main(): MolSys resetting Elem.Mass... 22344.0 -> 141186.41600000163 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 0.0008627001227421917 0.000253588911139633 -0.26256250362100075 ], Mass = 141186.41600002328
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.0013887952692295332 0.0005084250533833485 -0.4615862777777924 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 0.0008627001227423007 0.00025358891114015216 -0.26256250362100075 ], Mass = 141186.41600002328
+shape.py::main(): MolSys Rcog = Vec3 => [ 0.0013887952692294458 0.0005084250533833482 -0.4615862777777924 ], Ntot = 1
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-46.478215657008136, -46.57724527207289, -46.76872294930487] @ (13396, 12136, 2728)
-MolecularSystem.getDims(): min_xyz, min_ids = [46.61174062227818, 46.58275684061422, 46.76872294930487] @ (12556, 12976, 22342)
+MolecularSystem.getDims(): min_xyz, min_ids = [46.61174062227818, 46.58275684061422, 46.768722949304866] @ (12556, 12976, 22342)
 
-shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [103.08995628 103.16000211 103.5374459 ]; rcob = Vec3 => [ -0.0667624826350206 -0.002755784270668471 -0.0 ]
+shape.py::main(): MolSys cbox [8.24, 8.24, 8.24] -> [103.08995628 103.16000211 103.5374459 ]; rcob = Vec3 => [ -0.0667624826350206 -0.002755784270668471 3.552713678800501e-15 ]
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -0.0005260951464867229 -0.000254836142243391 0.19902377415677924 ], Mass = 141186.41600000163
-shape.py::main(): MolSys Rcog = Vec3 => [ -6.198049592362246e-16 1.0997885977019878e-16 3.097138251793414e-13 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -0.0005260951464861794 -0.00025483614224337006 0.19902377415677924 ], Mass = 141186.41600000163
+shape.py::main(): MolSys Rcog = Vec3 => [ -6.594557815442658e-17 3.841955993110739e-16 3.097138251793414e-13 ], Ntot = 1
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz' ...

@@ -275,7 +275,7 @@ class CONFIGFile(ioFile):
                 for i in range(matms):
                     nlines += 2
                     natms += 1
-                    rvec = mols[m][k][i].rvec
+                    rvec = [0.0 if abs(elem)<TINY else elem for elem in mols[m][k][i].rvec] # rounds tiny negative coordinates up to zero: avoids printing -0.0
                     line = '{0:8s}        {1:d}\n'.format(mols[m][k][i].name, natms)
                     self._fio.write(line)
                     line = '{0:16.10f}{1:16.10f}{2:16.10f}\n'.format(*rvec)

@@ -82,7 +82,7 @@ shape.py::main(): Molecule distribution = [15]
 
 shape.py::main(): MolSys resetting Elem.Mass... 105.0 -> 1291.0949999999993 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -4.732934081176729e-16 -2.875532624900978e-16 -0.05135626619025527 ], Mass = 1291.0949999999984
+shape.py::main(): MolSys Rcom = Vec3 => [ -3.852388205608965e-16 -2.875532624900978e-16 -0.05135626619025527 ], Mass = 1291.0949999999984
 shape.py::main(): MolSys Rcog = Vec3 => [ -3.996802888650564e-16 1.1630907877025451e-17 -0.05257547129171871 ], Ntot = 1
 
 
@@ -94,7 +94,7 @@ shape.py::main(): MolSys cbox [0.11605079267428575, 0.12303274700571398, 1.52780
 shape.py::main(): MolSys placing structure COG at origin...
 
 shape.py::main(): MolSys Rcom = Vec3 => [ -2.6416376267032887e-16 -1.1006823444597034e-17 0.0012192051014635209 ], Mass = 1291.0949999999993
-shape.py::main(): MolSys Rcog = Vec3 => [ -2.960594732333751e-17 -7.401486830834377e-17 -1.1895246692412392e-17 ], Ntot = 1
+shape.py::main(): MolSys Rcog = Vec3 => [ 8.881784197001253e-17 -7.401486830834377e-17 -1.1895246692412392e-17 ], Ntot = 1
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15' ...

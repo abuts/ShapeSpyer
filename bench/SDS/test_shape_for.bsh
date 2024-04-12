@@ -148,9 +148,9 @@ else
         cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
 
         if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-          sed -i"" 's/CONFIG_CLI_/CONFIG_YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+          sed -i" " 's/CONFIG_CLI_/CONFIG_YAML_/g' input_${BNAME}_${SUFFIX}.yaml
         else
-          sed -i"" 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+          sed -i" " 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
         fi
         cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
 

@@ -362,7 +362,7 @@ class pdbFile(ioFile):
                     natms += 1
                     iprn = natms % 100000
 
-                    rvec = mols[m][k][i].rvec
+                    rvec = [0.0 if abs(elem)<TINY else elem for elem in mols[m][k][i].rvec] # rounds tiny negative coordinates up to zero: avoids printing -0.0
                     line = "ATOM  " + '{:>5}{:>5}'.format(iprn,  mols[m][k][i].name) + \
                     '{:>5} {:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))

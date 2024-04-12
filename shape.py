@@ -819,6 +819,8 @@ def main(argv):
                 # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
                 if ishape == -2:  # surface placement
+                # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into designs/protoshapes.py as a class)
+                # TODO: coordinate with reworking of ioports/ioxyz.py into similar form as other input files
 
                     atms_inp = []
                     axyz_inp = []
@@ -837,7 +839,9 @@ def main(argv):
                     # dimin = 7.0  # angstrom
                     # DMIN2 = dimin*dimin
                     # DMIN4 = 0.25 # nm
-                    inpPars.setMinDist(7.0)  # angstrom
+                    
+                    # MS: all distances now in nm (including coordinates read in from xyz file)
+                    inpPars.setMinDist(0.7)  # nm (7 angstroms)
                     DMIN2 = inpPars.getMinDist() * inpPars.getMinDist()
                     DMIN4 = 0.25 # nm
                     atms_inc = []
@@ -902,7 +906,7 @@ def main(argv):
                                 inpPars.delMolMext() #Next two lines append to list:
                                 inpPars.setMolMint(mols_in[m][0].bone_int) # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
                                 inpPars.setMolMext(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-                                vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]]) / 10.0  # nm
+                                vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]])  # nm
 
                                 vec0 -= tvec.arr3()*DMIN4/tvec.norm()
                                 latms2 = latms/2

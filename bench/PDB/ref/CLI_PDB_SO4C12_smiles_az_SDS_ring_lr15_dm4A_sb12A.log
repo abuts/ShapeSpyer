@@ -129,7 +129,7 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting Elem.Mass... 630.0 -> 3980.8199999999993 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 5.635870720511182e-16 1.113564163344074e-15 0.019292492520665516 ], Mass = 3980.819999999971
+shape.py::main(): MolSys Rcom = Vec3 => [ 1.0205254424235214e-15 1.113564163344074e-15 0.019292492520665516 ], Mass = 3980.819999999971
 shape.py::main(): MolSys Rcog = Vec3 => [ -1.5507877169367265e-16 4.426794028346656e-16 0.04535962063910128 ], Ntot = 1
 
 

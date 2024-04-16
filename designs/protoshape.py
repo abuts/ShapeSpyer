@@ -61,17 +61,18 @@ class Bilayer (object):
 
     """
 
-    def __init__(self, nside: int = 0, #Vec3 = None,
+    def __init__(self, dmin: float = 1.5, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp
         self.mols_out = mols_out
+        self.dmin = dmin  
 
     def __del__(self):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out
 
-    def make(self, nside: int = 0, mols_inp: [] = None, mols_out: [] = None):
+    def make(self, dmin: float = 0.0, nside: int = 0, mols_inp: [] = None, mols_out: [] = None):
         """
         Takes a minimal set of distinct molecules as input and populates a Bilayer object (``self``)
         with molecules placed accordingly.
@@ -107,11 +108,10 @@ class Bilayer (object):
             vec3 = Vec3.__add__(vec2, vec_shift_xy)
             vec3 = list(vec3)
 
-            # VL: shift -15 Angstrom along z to get the two monolayers
+            # VL: shift dmin*10 Angstrom along z to get the two monolayers
             # VL: closer to each other
-            vec_shift_z = [0, 0, -1.5000]
+            vec_shift_z = [0, 0, -1*dmin]
             vec4 = Vec3.__add__(vec3, vec_shift_z)
-
             # assign the new values to the new input
             mols_inp_rotated[0][0].items[i].rvec = vec4
 

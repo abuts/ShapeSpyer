@@ -52,6 +52,10 @@ class Bilayer (object):
 
     Parameters
     ----------
+    dmin: float
+        z distance between the two layers of a bilayer
+    spacing: float
+        spacing in x-y between bilayer molecules
     nside : int
         Number of molecules on each side of the bilayer
     mols_inp : MoleculeSet
@@ -61,23 +65,25 @@ class Bilayer (object):
 
     """
 
-    def __init__(self, dmin: float = 1.5, nside: int = 0, #Vec3 = None,
+    def __init__(self, dmin: float = 1.5, spacing: float = None, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp
         self.mols_out = mols_out
         self.dmin = dmin  
+        self.spacing = spacing
 
     def __del__(self):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out
 
-    def make(self, dmin: float = 0.0, nside: int = 0, mols_inp: [] = None, mols_out: [] = None):
+    def make(self, dmin: float = 0.0, nside: int = 0, spacing: float = 0.0,  mols_inp: [] = None, mols_out: [] = None):
         """
         Takes a minimal set of distinct molecules as input and populates a Bilayer object (``self``)
         with molecules placed accordingly.
 
         :param nside: as above
+        :param spacing: as above
         :param mols_inp: as above
         :param mols_out: as above
         :return: None (``mols_out = self.mols_out``)
@@ -87,10 +93,11 @@ class Bilayer (object):
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         if isinstance(self.nside, int): nside = self.nside
+        if isinstance(self.spacing, float): spacing = self.spacing
 
         # create upper monolayer from single molecule input
         # MS: converting all distances from angstroms to nm
-        self.create_monolayer(nside, mols_inp, mols_out, 1.0000)
+        self.create_monolayer(nside, spacing, mols_inp, mols_out)
 
         # VL: rotate initial molecule
         # VL: populate the input for the lower monolayer by rotating the 
@@ -116,11 +123,11 @@ class Bilayer (object):
             mols_inp_rotated[0][0].items[i].rvec = vec4
 
         # create lower monolayer
-        self.create_monolayer(nside, mols_inp_rotated, mols_out, 1.0000)
+        self.create_monolayer(nside, spacing, mols_inp_rotated, mols_out)
 
     # end of make()
 
-    def create_monolayer(self, nside, mols_inp, mols_out, d = 1.0000):
+    def create_monolayer(self, nside, spacing, mols_inp, mols_out):
 
         mmols = len(mols_inp)
         natms = 0
@@ -134,8 +141,8 @@ class Bilayer (object):
 
             for i in range(matms):
                 vec0 = mols_inp[m][0].items[i].rvec
-                # replicate over x 
-                vec1 = Vec3([(k+1)*d, 0, 0])
+                # replicate over x
+                vec1 = Vec3([(k+1)*spacing, 0, 0])
                 v0 = Vec3(vec0)
                 vec2 = Vec3.__add__(v0, vec1)
                 mols_out[m].items[mlast].addItem(
@@ -149,7 +156,7 @@ class Bilayer (object):
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].rvec
                         # replicate all the molecules in x over y  
-                        vec1 = Vec3([(k+1)*d, (k1+1)*d, 0])
+                        vec1 = Vec3([(k+1)*spacing, (k1+1)*spacing, 0])
                         v0 = Vec3(vec0)
                         vec2 = Vec3.__add__(v0, vec1)
                         mols_out[m].items[mlast].addItem(

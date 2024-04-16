@@ -1016,8 +1016,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif ishape == 8:
-
-                    Bilayer(nside=inpPars.getNside()).make(
+                    Bilayer(nside=inpPars.getNside()).make(dmin=DMIN,
                             mols_inp=mols_in, mols_out=mols_out)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")

@@ -389,7 +389,7 @@ def main(argv):
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif ishape == 8:
-            inpPars.setOutBase(inpPars.getOutBase()+ '_ns' + str(inpPars.getNside()))
+            inpPars.setOutBase(inpPars.getOutBase() + '_ns' + str(inpPars.getNside()) + '_sp' + str(inpPars.getSpacing()))
         elif abs(ishape) > 5: # and (ishape != 8):
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         else:
@@ -1016,7 +1016,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif ishape == 8:
-                    Bilayer(nside=inpPars.getNside()).make(dmin=DMIN,
+                    Bilayer(nside=inpPars.getNside()).make(dmin=DMIN,spacing=inpPars.getSpacing(),
                             mols_inp=mols_in, mols_out=mols_out)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")

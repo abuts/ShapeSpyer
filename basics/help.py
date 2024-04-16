@@ -154,6 +154,8 @@ class help:
    NPICK      = "number of molecules to pick up from input {1*}"
    opt_nside  = "-ns <NSIDE>  | --nside=NSIDE>   : "
    NSIDE      = "number of molecules on the side of a bilayer"
+   opt_spacing  = "-sp <SPACING>  | --spacing=SPACING>   : "
+   SPACING      = "xy distance between molecules in a bilayer"
    opt_lring  = "-l <LRING>  | --lring=<LRING>   : "
    LRING      = "number of molecules in the largest ring within the output structure (>9) {10*}"
    opt_molids = "-m <MOLIDS> | --molids=<MOLIDS> : "

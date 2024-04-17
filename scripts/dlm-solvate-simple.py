@@ -26,7 +26,7 @@ Options:
     --cion <cion>       Species of counterions required to make simulation box charge neutral
     --solv <solv>       Species of main solvent beads required in simulation box
     --rcut <rcut>       Cutoff distance - mininum distance between solvent and structure
-                        beads [default: 1.0]
+                        beads - given in terms of DPD length scale [default: 1.0]
 
 michael.seaton@stfc.ac.uk, 17/04/24
 """
@@ -265,6 +265,12 @@ if __name__ == '__main__':
                 print("Maximum possible concentration of {0:s} beads = {1:f} mM/L".format(speciesname[spec], concmax))
             syscharge += float(numbead) * molcharge
 
+    # if still not accounted for all beads in structure,
+    # problem with FIELD file (lacking bead species)
+    
+    if molbead != len(particledata):
+        sys.exit("ERROR: Not all beads in CONFIG file identifiable using FIELD file - bead species possibly missing!")
+        
     # work out how many counterion beads needed to balance out charges
 
     print("\nAdding solvent (and counterion) beads to system")

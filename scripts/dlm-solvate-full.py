@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-solvate-full.py [--yaml <yaml> --cin <confin> --fin <fieldin> --lscale <lscale> --out <out> --rho <rho> --molconc <molconc>  --saltca <saltca> --saltan <saltan> --saltconc <saltconc> --cion <cion> --solv <solv>--rcut <rcut>]
+    dlm-solvate-full.py [--yaml <yaml> --cin <confin> --fin <fieldin> --lscale <lscale> --out <out> --rho <rho> --molconc <molconc>  --saltca <saltca> --saltan <saltan> --saltconc <saltconc> --cion <cion> --solv <solv> --rcut <rcut>]
 
 Based on required particle density, initial input CONFIG file with
 structure and FIELD file used to construct it, and concentrations
@@ -117,8 +117,8 @@ if __name__ == '__main__':
     rho = float(args["--rho"])
     molconc = float(args["--molconc"])
     saltconc = float(args["--saltconc"])
-    saltca = args("--saltca")
-    saltan = args("--saltan")
+    saltca = args["--saltca"]
+    saltan = args["--saltan"]
     cion = args["--cion"]
     solv = args["--solv"]
     rcut = float(args["--rcut"])
@@ -128,6 +128,8 @@ if __name__ == '__main__':
     # (given as output and input to shape.py respectively) and
     # DPD length scale
     
+    fieldin = None
+    confin = None
     if yamlfile != None:
         try:
             with open(yamlfile, 'r') as file:

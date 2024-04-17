@@ -117,6 +117,9 @@ if __name__ == '__main__':
     # (given as output and input to shape.py respectively) and
     # DPD length scale
     
+    confin = None
+    fieldin = None
+    
     if yamlfile != None:
         try:
             with open(yamlfile, 'r') as file:

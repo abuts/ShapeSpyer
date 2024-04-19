@@ -47,7 +47,7 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside 10 --origin=cob --dmin 0.5 --spacing 1.0 --spacing 1.0"
+./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside 10 --origin=cob --dmin 0.5 --spacing 1.0"
 
 #[[ $? -gt 0 ]] && exit 1
 

@@ -1,32 +1,58 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-solvate-simple.py [--yaml <yaml> --cin <confin> --fin <fieldin> --lscale <lscale> --out <out> --rho <rho> --cion <cion> --solv <solv> --rcut <rcut>]
+    dlm-solvate.py [--yaml <yaml> --cin <confin> --fin <fieldin> --out <out>]
+                   [--lscale <lscale> --rho <rho> --rcut <rcut>]
+                   [--molconc <molconc> --saltconc <saltconc>]
+                   [--cation <cation> --anion <anion> --cion <cion> --solv <solv>]
 
-Based on required particle density, initial input CONFIG file with
-structure and FIELD file used to construct it, works out number and
-locations of counterion and solvent beads to be added, writing
-resulting configuration and interaction data to new CONFIG and
-FIELD files (informs user of actual and maximum possible molecule
-concentrations, does not change volume to adjust concentration or
-add salt)
+Solvates configuration previously constructed using Shapespyer
+(shape.py) by adding solvent, counterion and salt beads to simulation
+box at randomised locations at least a cutoff distance away from
+the beads in the original structure. Uses overall particle density
+to find total number of beads required, resizes simulation box (if
+necessary) to obtain required concentration of monomers found in
+structure, determines overall system charge to work out required
+number of counterion beads, substitutes solvent beads with salt ion
+pairs if requested. writes resulting configuration and interaction
+data to new CONFIG and FIELD files to run with DL_MESO_DPD.
 
 Options:
-    --yaml <yamlin>     Input YAML file used by shape.py to construct existing structure
-                        (to read in CONFIG file, FIELD file and DPD length scale instead
-                        of options below)
-    --cin <confin>      Input CONFIG file with existing structure (overriding name given in
-                        YAML file if it otherwise does not exist)
-    --fin <fieldin>     Input FIELD file with details of available species and molecules
-                        (overriding name given in YAML file  if it otherwise does not exist)
-    --lscale <lscale>   DPD length scale for simulation given in nm [default: 1.0] (use if
-                        YAML file not given)
-    --out <out>         Folder to put CONFIG and FIELD files with configuration and interaction
-                        data for entire system [default: dlm-solvent]
-    --rho <rho>         Required bead density in box [default: 3.0]
-    --cion <cion>       Species of counterions required to make simulation box charge neutral
-    --solv <solv>       Species of main solvent beads required in simulation box
-    --rcut <rcut>       Cutoff distance - mininum distance between solvent and structure
-                        beads - given in terms of DPD length scale [default: 1.0]
+    --yaml <yamlin>         Input YAML file used by shape.py to construct
+                            existing structure (to read in CONFIG file, FIELD
+                            file and DPD length scale instead of options below)
+    --cin <confin>          Input CONFIG file with existing structure,
+                            overriding name given in YAML file if it otherwise
+                            does not exist
+    --fin <fieldin>         Input FIELD file with details of available species
+                            and molecules, overriding name given in YAML file
+                            if it otherwise does not exist
+    --out <out>             Folder to put CONFIG and FIELD files with
+                            configuration and interaction data for entire
+                            system [default: dlm-solvent]
+    --lscale <lscale>       DPD length scale for simulation given in nm
+                            [default: 1.0] (use if YAML file not given)
+    --rho <rho>             Required bead density in box [default: 3.0]
+    --rcut <rcut>           Cutoff distance - mininum distance between solvent/
+                            salt/counterion and structure beads - given in
+                            terms of DPD length scale [default: 1.0]
+    --molconc <molconc>     Set concentration of first molecule type
+                            (monomer) in structure to <molconc> mM/L, resizing
+                            simulation box if required [default: 0.0]
+                            (use current value if set equal to zero)
+    --cation <cation>       Species of salt cations (only add salt if species
+                            available in FIELD file and has positive charge
+                            valency)
+    --anion <anion>         Species of salt anions (only add salt if species
+                            available in FIELD file and has negative charge
+                            valency)
+    --saltconc <saltconc>   Set concentration of salt in solution to <saltconc>
+                            mM/L (if set to 0.0 and valid cation and anion
+                            species given, use concentration of molecular
+                            structure) [default: 0.0]
+    --cion <cion>           Species of counterions required to make simulation
+                            box charge neutral
+    --solv <solv>           Species of main solvent beads required in
+                            simulation box
 
 michael.seaton@stfc.ac.uk, 17/04/24
 """
@@ -36,6 +62,7 @@ import dlmconfigread as dlmc
 import dlmfieldread as dlmf
 import yaml
 import math
+from fractions import Fraction
 import os
 import sys
 import shutil
@@ -95,8 +122,8 @@ if __name__ == '__main__':
     # mass/length/time scales and configuration key) are hard-coded
     # here
 
-    print("\nDL_MESO_DPD System Solvation (simple form)")
-    print("==========================================")
+    print("\nDL_MESO_DPD System Solvation")
+    print("============================")
     print("\nSolvating simulation box with molecular structure")
     print("created using Shapespyer for DPD simulation using DL_MESO\n")
     
@@ -104,22 +131,21 @@ if __name__ == '__main__':
     yamlfile = args["--yaml"]
     out = args["--out"]
     rho = float(args["--rho"])
+    molconc = float(args["--molconc"])
+    saltconc = float(args["--saltconc"])
+    cation = args["--cation"]
+    anion = args["--anion"]
     cion = args["--cion"]
     solv = args["--solv"]
     rcut = float(args["--rcut"])
-    #dpdlen = float(args["--lscale"])
-    mscale = 1.0
-    lscale = 1.0
-    tscale = 1.0
     dpdlen = 0.0
 
     # if YAML file exists, read in CONFIG and FIELD file names
     # (given as output and input to shape.py respectively) and
     # DPD length scale
     
-    confin = None
     fieldin = None
-    
+    confin = None
     if yamlfile != None:
         try:
             with open(yamlfile, 'r') as file:
@@ -161,7 +187,7 @@ if __name__ == '__main__':
     minz = min(particledata, key = lambda t: t[4])[4]
     maxz = max(particledata, key = lambda t: t[4])[4]
 
-    volume = dimx*dimy*dimz
+    volume0 = dimx*dimy*dimz
     minvolume = max(abs(minx), abs(maxx)) * max(abs(miny), abs(maxy)) * max(abs(minz), abs(maxz))
 
     # if FIELD file exists, read in species/molecule/interaction data
@@ -194,22 +220,17 @@ if __name__ == '__main__':
     for i in range(len(speciesprop)):
         speciesname.append(speciesprop[i][0])
         
-    # work out total possible number of particles in box
-    # based on density and size, before working out
-    # number of solvent/ion beads needed
-    
-    nbeads = math.ceil(rho*volume)
-    nsbeads = nbeads - len(particledata)
-
-    print("\nVolume of simulation box = {0:f} ({1:f} nm^3)".format(volume, volume*dpdlen*dpdlen*dpdlen))
-    print("Total number of beads needed in simulation box = {0:d}".format(nbeads))
-    print("Number of beads provided in structure = {0:d}".format(len(particledata)))
+    #print("Total number of beads needed in simulation box = {0:d}".format(nbeads))
+    print("\nNumber of beads provided in structure = {0:d}".format(len(particledata)))
+    print("Original volume of simulation box = {0:f} ({1:f} nm^3)".format(volume0, volume0*dpdlen*dpdlen*dpdlen))
     print("Minimum possible volume for structure = {0:f} ({1:f} nm^3)\n".format(minvolume, minvolume*dpdlen*dpdlen*dpdlen))
 
     # work out which molecule is in use in CONFIG file compared
     # with FIELD file, how many there are and whether or not
     # they are charge neutral (if not, we need counterions)
     
+    conc0 = 0.0
+    conctype = ''
     print("Contents of structure")
     print("---------------------")
     molbead = 0
@@ -241,7 +262,10 @@ if __name__ == '__main__':
             molcharge += qi
         # work out concentration of molecules in box based on DPD lengthscale
         # (assuming solvent is water at room temperature, 298 K)
-        conc = float(molepop[moltyp]) / (6.02214076e-4*volume*(dpdlen**3))
+        conc = float(molepop[moltyp]) / (6.02214076e-4*volume0*(dpdlen**3))
+        if conc0 == 0.0:
+            conc0 = conc
+            conctype = moleculeprop[moltyp][0]
         concmax = float(molepop[moltyp]) / (6.02214076e-4*minvolume*(dpdlen**3))
         if molepop[moltyp]>0:
             print("\n{0:d} molecules of type {1:s} ({2:d} beads each, charge valency {3:f})".format(molepop[moltyp], moleculeprop[moltyp][0], numbead, molcharge))
@@ -261,6 +285,9 @@ if __name__ == '__main__':
                     numbead += 1
                     moltype[i] = -spec-1 # assign negative species number as molecule type
             conc = float(numbead) / (6.02214076e-4*volume*(dpdlen**3))
+            if conc0 == 0.0:
+                conc0 = conc
+                conctype = speciesname[spec]
             concmax = float(numbead) / (6.02214076e-4*minvolume*(dpdlen**3))
             if numbead>0:
                 print("\n{0:d} beads of type {1:s} (charge valency {2:f})".format(numbead, speciesname[spec], molcharge))
@@ -268,18 +295,71 @@ if __name__ == '__main__':
                 print("Maximum possible concentration of {0:s} beads = {1:f} mM/L".format(speciesname[spec], concmax))
             syscharge += float(numbead) * molcharge
 
-    # if still not accounted for all beads in structure,
-    # problem with FIELD file (lacking bead species)
+    # based on concentration of first found molecule type and
+    # required value specified by user, work out new system
+    # volume for simulation - and then work out total number of
+    # beads and number of beads other than structure
     
-    if molbead != len(particledata):
-        sys.exit("ERROR: Not all beads in CONFIG file identifiable using FIELD file - bead species possibly missing!")
-        
+    if molconc>0.0:
+        rescale = conc0 / molconc
+        volume = volume0 * rescale
+        dimx *= (rescale**(1.0/3.0))
+        dimy *= (rescale**(1.0/3.0))
+        dimz *= (rescale**(1.0/3.0))
+        print("\nRequired concentration of {0:s} monomers = {1:f} mM/L".format(conctype, molconc))
+        print("Resizing simulation box volume to {0:f} ({1:f} nm^3)".format(volume, volume*(dpdlen**3)))
+        if volume<minvolume:
+            sys.exit("ERROR: required simulation box volume lower than minimum possible - concentration too high!")
+    else:
+        molconc = conc0
+        volume = volume0
+        print("\nUsing original concentration of {0:s} monomers = {1:f} mM/L".format(conctype, molconc))
+        print("Not changing simulation box volume!")
+
+    nbeads = math.ceil(rho*volume)
+    nsbeads = nbeads - len(particledata)
+
+    # work out which beads are to be used as salt and how many are required
+    # for salt solution: if beads not satisfactorily defined (in FIELD file,
+    # have appropriate charges for cation and anion), assume no salt is to be
+    # added
+    
+    beadpop = np.zeros(len(speciesprop), dtype=int)
+    print("\nAdding salt to system")
+    print("---------------------")
+
+    if not (cation in speciesname) or not(anion in speciesname):
+        print("\nSalt species not specified: no salt to be added")
+    else:
+        speccation = speciesname.index(cation)
+        qica = speciesprop[speccation][2]
+        specanion = speciesname.index(anion)
+        qian = speciesprop[specanion][2]
+        print("\nSpecified {0:s} as cation (valency: {1:f}), {2:s} as anion (valency: {3:f})".format(cation, qica, anion, qian))
+        if qica<=0.0 or qian>=0.0:
+            print("Cation and/or anion have inappropriate charge valencies: no salt to be added")
+        else:
+            ratio = Fraction(-qica/qian).limit_denominator()
+            numcat = ratio.numerator
+            numan = ratio.denominator
+            print("Salt defined as {0:d} bead(s) of {1:s} and {2:d} bead(s) of {3:s}".format(numcat, cation, numan, anion))
+            if saltconc==0.0:
+                saltconc = molconc
+                print("No salt concentration specified - setting equal to molecule concentration = {0:f} mM/L".format(saltconc))
+            else:
+                print("Using specified salt concentration = {0:f} nM/L".format(saltconc))
+            numsalt = int(6.02214076e-4*saltconc*volume*(dpdlen**3)+0.5)
+            print("Adding {0:d} salt groups to system ({1:d} beads of {2:s}, {3:d} beads of {4:s})".format(numsalt, numcat*numsalt, cation, numan*numsalt, anion))
+            beadpop[speccation] += numcat*numsalt
+            beadpop[specanion] += numan*numsalt
+            nsbeads -= (numcat+numan)*numsalt
+            # note: salt will not change overall system charge!
+    
     # work out how many counterion beads needed to balance out charges
 
     print("\nAdding solvent (and counterion) beads to system")
     print("-----------------------------------------------")
 
-    beadpop = np.zeros(len(speciesprop), dtype=int)
     if syscharge != 0.0:
         print("\nNeed to include counterions to balance out system charge ({0:f})".format(syscharge))
         if cion == None or cion not in speciesname:

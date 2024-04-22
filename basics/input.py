@@ -99,9 +99,9 @@ class InputParser:
 
     _options['other']['minDist'] : float
         Minimum distance between 'bone' atoms in the generated structure
-    _options['memb']['nside'] : int
+    _options['membrane']['nside'] : int
         Number of molecules on the side of a bilayer
-    _options['memb']['spacing'] : int
+    _options['membrane']['spacing'] : int
         XY distance between lipid molecules
     _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
@@ -209,7 +209,7 @@ class InputParser:
                                    'theta': 0.0
                                    },
                          # MEMBRANE parameters
-                         'memb': {'nside'  : 10,
+                         'membrane': {'nside'  : 10,
                                   'spacing': 1.0
                                  },
                          # AUXILARY parameters
@@ -503,16 +503,16 @@ class InputParser:
         self._options['other']['nlatt'] = value
 
     def getNside(self) -> int:
-        return self._options['memb']['nside']
+        return self._options['membrane']['nside']
 
     def setNside(self, value: int) -> None:
-        self._options['memb']['nside'] = value
+        self._options['membrane']['nside'] = value
 
     def getSpacing(self) -> float:
-        return self._options['memb']['spacing']
+        return self._options['membrane']['spacing']
     
     def setSpacing(self, value: int) -> None:
-        self._options['memb']['spacing'] = value
+        self._options['membrane']['spacing'] = value
 
     def getNlatx(self) -> int:
         return self._options['other']['nlatx']

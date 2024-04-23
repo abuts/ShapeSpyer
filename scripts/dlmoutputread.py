@@ -34,6 +34,7 @@ def read_prepare(filename):
         startrun = -1
         startstep = -1
         numstep = 0
+        termstep = 0
         datanames = []
         terminate = False
 
@@ -71,17 +72,21 @@ def read_prepare(filename):
                         numstep += 1
                 elif "run terminating" in content[line]:
                     terminate = True
+                    if line+3<=numlines:
+                        words = content[line+3].split()
+                        termstep = int(words[4])
                     break
 
     except FileNotFoundError:
         numlines = 0
         startrun = -1
         startstep = -1
+        termstep = 0 
         numstep = 0
         datanames = []
         terminate = False
     
-    return numlines, startrun, startstep, numstep, terminate, datanames
+    return numlines, startrun, startstep, termstep, numstep, terminate, datanames
 
 def read_run(filename,startrun,terminate):
     """Reads statistical properties written to OUTPUT file during DL_MESO_DPD calculation, including any averaged values"""

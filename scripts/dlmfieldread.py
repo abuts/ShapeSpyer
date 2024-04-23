@@ -3,7 +3,7 @@
 
 Module to read DL_MESO_DPD FIELD files:
 
-michael.seaton@stfc.ac.uk, 22/07/22
+michael.seaton@stfc.ac.uk, 22/04/24
 """
 
 import sys
@@ -243,6 +243,9 @@ def read_field(filename):
                         elif pottype.startswith('mdpd'):
                             interactprop.append([namspe1, namspe2, 'mdpd', float(words[3]), float(words[4]), float(words[5]), float(words[6])])
                             thermprop.append([namspe1, namspe2, 'quad', float(words[7]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('gmdp'):
+                            interactprop.append([namspe1, namspe2, 'gmdp', float(words[3]), float(words[4]), float(words[5]), float(words[6]), float(words[7]), float(words[8])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[9]), 0.0, 0.0, 0.0])
                         elif pottype.startswith('tab'):
                             interactprop.append([namspe1, namspe2, 'tab'])
                             thermprop.append([namspe1, namspe2, 'quad', float(words[3])])

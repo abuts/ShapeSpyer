@@ -370,17 +370,18 @@ if __name__ == '__main__':
                     pe_total = float(rundata[-1,2+data_num+pe_total_name])*pe_scale # time-averaged potential energy in kJ/mol
                     pressure = float(rundata[-1,2+data_num+pressure_name])*pressure_scale # time-averaged pressure in MPa
                     temperature = float(rundata[-1,2+data_num+temperature_name])*temperature_scale # time-averaged temperature in K
-                    print("Step {0:d} of {1:d} ({2:.3f} ns, {3:.2f}%), wall time = {4:.3f} s, P.E. = {5:f} kJ/mol, pressure = {6:f} MPa, temperature = {7:f} K".format(stepnumber, numsteps, 0.001*tscale*tstep*float(stepnumber), 100.0*float(stepnumber)/float(numsteps), simtime, pe_total, pressure, temperature), end='\r')
-        
-        # write message depending on how much of the simulation 
+                    print("Step {0:d}/{1:d} ({2:.3f} ns, {3:.1f}%), wall time {4:.3f}s, E={5:.2f} kJ/mol, P={6:.2f} MPa, T={7:.2f} K".format(stepnumber, numsteps, 0.001*tscale*tstep*float(stepnumber), 100.0*float(stepnumber)/float(numsteps), simtime, pe_total, pressure, temperature), end='\r')
+
+        print("\n") # moves off line printing progress
+        # write message depending on how much of the simulation
         # DL_MESO_DPD was able to complete
         if not terminate and stepnumber<numsteps:
-            print("\n\nDL_MESO_DPD not started or prematurely closed down: check screen and {0:s} for more details".format(equil+"/OUTPUT"))
+            print("DL_MESO_DPD not started or prematurely closed down: check screen and {0:s} for more details".format(equil+"/OUTPUT"))
         elif stepnumber<numsteps:
-            print("\n\nDL_MESO_DPD closed down early after {0:d} timesteps ({1:f} seconds at {2:s})".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            print("DL_MESO_DPD closed down early after {0:d} timesteps ({1:f} seconds at {2:s})".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
             print("Will need to restart simulation to complete equilibration (use '--restart' option)")
         else:
-            print("\n\nFinished DL_MESO_DPD simulation after {0:d} timesteps ({1:f} seconds at {2:s}):\n".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            print("Finished DL_MESO_DPD simulation after {0:d} timesteps ({1:f} seconds at {2:s}):\n".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
 
         # print out/plot/visualise information if any obtainable from OUTPUT file (and export file)
         if stepnumber>0:
@@ -391,17 +392,17 @@ if __name__ == '__main__':
             pe_total_fl = float(fluctuations[pe_total_name])
             pe_total_init = float(rundata[0,2+pe_total_name])
             pe_total_final = float(rundata[-1,2+pe_total_name])
-            print("Potential energy = {0:f} +/- {1:f} kJ/mol (initial value: {2:f} kJ/mol, final value: {3:f} kJ/mol)".format(pe_total_av*pe_scale, pe_total_fl*pe_scale, pe_total_init*pe_scale, pe_total_final*pe_scale))
+            print("Potential energy = {0:.2f} +/- {1:.2f} kJ/mol (initial value: {2:.2f} kJ/mol, final value: {3:.2f} kJ/mol)".format(pe_total_av*pe_scale, pe_total_fl*pe_scale, pe_total_init*pe_scale, pe_total_final*pe_scale))
             pressure_av = float(averages[pressure_name])
             pressure_fl = float(fluctuations[pressure_name])
             pressure_init = float(rundata[0,2+pressure_name])
             pressure_final = float(rundata[-1,2+pressure_name])
-            print("Pressure = {0:f} +/- {1:f} MPa (initial value: {2:f} MPa, final value: {3:f} MPa)".format(pressure_av*pressure_scale, pressure_fl*pressure_scale, pressure_init*pressure_scale, pressure_final*pressure_scale))
+            print("Pressure = {0:.2f} +/- {1:.2f} MPa (initial value: {2:.2f} MPa, final value: {3:.2f} MPa)".format(pressure_av*pressure_scale, pressure_fl*pressure_scale, pressure_init*pressure_scale, pressure_final*pressure_scale))
             temperature_av = float(averages[temperature_name])
             temperature_fl = float(fluctuations[temperature_name])
             temperature_init = float(rundata[0,2+temperature_name])
             temperature_final = float(rundata[-1,2+temperature_name])
-            print("Temperature = {0:f} +/- {1:f} K (initial value: {2:f} K, final value: {3:f} K)\n".format(temperature_av*temperature_scale, temperature_fl*temperature_scale, temperature_init*temperature_scale, temperature_final*temperature_scale))
+            print("Temperature = {0:.2f} +/- {1:.2f} K (initial value: {2:.2f} K, final value: {3:.2f} K)\n".format(temperature_av*temperature_scale, temperature_fl*temperature_scale, temperature_init*temperature_scale, temperature_final*temperature_scale))
 
             # if requested, plot time progressions of potential energy,
             # pressure and temperature as graphs in PDF files

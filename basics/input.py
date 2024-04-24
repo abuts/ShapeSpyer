@@ -89,8 +89,12 @@ class InputParser:
         Radius of the internal cavity in the centre of the output structure
     _options['shape']['lring'] : int
         Number of molecules in the largest ring within the output structure (e.g. equator in a ball)
+    _options['shape']['nmols'] : int
+        Number of molecules in the output ball structure (i.e. relevant only for 'ball' and 'ves' shapes)
     _options['shape']['turns'] : int
         Number of full turns in a 'rod' (i.e. stack of rings)
+    _options['shape']['layers'] : int
+        Number of (mono-)layers in the output vesicle structure (i.e. relevant only for shape='ves')
 
     _options['angle']['alpha'] : float
         Initial azimuth angle (in XY plane)
@@ -143,7 +147,7 @@ class InputParser:
     _iexts  = {_sgro, _sxyz, _ssml} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
     _oexts  = {_sgro, _sxyz, _spdb} #, _spdb, _sdlp, _sdlm, _sdpd]  # supported file extensions so far
     _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
-    _sfill  = ['rings','area','fibo','mesh']
+    _sfill  = ['rings0','rings','fibo','mesh']
     _origin = {'cog', 'com', 'cob'}
 
     # AB: default surface XYZ file
@@ -195,9 +199,11 @@ class InputParser:
                          'shape': {'type'  : 'ring',  # default (see _shapes above)
                                    'radius': 0.25,    # default internal radius of the shape / nm
                                    'lring' : 0,       # default number of molecules in the largest (equatorial) ring
-                                   'turns' : 0,
+                                   'turns' : 0,       # default number of turns (rings) in ball and rod shapes
+                                   'nmols' : 0,       # default number of molecules in (inner) ball shape
+                                   'layers': 1,       # default number of layers in vesicle shape
                                    'nstep' : 0,
-                                   'fill'  : 'rings', # type of molecules' placement on the surface ['rings','area','fibo','mesh']
+                                   'fill'  : 'rings0', # type of molecules' placement on the surface ['rings','area','fibo','mesh']
                                    'origin': 'cog',    # the origin is either COG, COM or COB (center of bounding box)
                                    'offset': []    # the origin is either COG, COM or COB (center of bounding box)
                                    },
@@ -501,25 +507,37 @@ class InputParser:
         return self._options['shape']['radius']
 
     def setShapeRadius(self, value: float) -> None:
-        self._options['shape']['radius'] = value
+        self._options['shape']['radius'] = float(value)
 
     def getShapeLring(self) -> int:
         return self._options['shape']['lring']
 
     def setShapeLring(self, value: int) -> None:
-        self._options['shape']['lring'] = value
+        self._options['shape']['lring'] = int(value)
 
     def getShapeTurns(self) -> int:
         return self._options['shape']['turns']
 
     def setShapeTurns(self, value: int) -> None:
-        self._options['shape']['turns'] = value
+        self._options['shape']['turns'] = int(value)
+
+    def getShapeNmols(self) -> int:
+        return self._options['shape']['nmols']
+
+    def setShapeNmols(self, value: int) -> None:
+        self._options['shape']['nmols'] = int(value)
+
+    def getShapeLayers(self) -> int:
+        return self._options['shape']['layers']
+
+    def setShapeLayers(self, value: int) -> None:
+        self._options['shape']['layers'] = int(value)
 
     def getShapeNstep(self) -> int:
         return self._options['shape']['nstep']
 
     def setShapeNstep(self, value: int) -> None:
-        self._options['shape']['nstep'] = value
+        self._options['shape']['nstep'] = int(value)
 
     def getShapeOrigin(self) -> str:
         return self._options['shape']['origin']
@@ -760,8 +778,8 @@ class InputParser:
         #self._options['output']['ext'] = self._options['output']['file'][-4:]
 
         self._options['molecule']['npick'] = max(abs(int(self._options['molecule']['npick'])), 1)
-        self._options['shape']['lring'] = int(self._options['shape']['lring'])
-        
+        #self._options['shape']['lring'] = int(self._options['shape']['lring'])
+        #self._options['shape']['nmols'] = int(self._options['shape']['nmols'])
 
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
@@ -806,11 +824,11 @@ class InputParser:
                 sys.exit(0)
     
             try:
-                opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
+                opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:n:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                              "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "dmin=",
-                              "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "fill=",
-                              "origin=", "offset=", "shift="])  #, "tstep=" - deprecated
+                              "shape=", "layers=", "lring=", "nmols=", "npick=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
+                              "dmin=", "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
+                              "fill=", "origin=", "offset=", "shift="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -853,8 +871,10 @@ class InputParser:
                     self.setMolNpick(max(abs(int(arg)), 1))
                 elif opt in ("-l", "--lring"):
                     self.setShapeLring(int(arg))
-                elif opt in ("-ns", "--nside"):                  
-                    self.setNside(int(arg))   
+                elif opt in ("-t", "--turns"):
+                    self.setShapeTurns(int(arg))
+                elif opt in ("-n", "--nmols"):
+                    self.setShapeNmols(int(arg))
                 elif opt in ("-m", "--molids"):
                     #idsl = arg.split(',')
                     idsl = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -877,10 +897,12 @@ class InputParser:
                     if self.getMolResnm() == '***': self.setMolResnm('ALL')
                 elif opt in ("-c", "--cavr"):
                     self.setShapeRadius(float(arg))
-                elif opt in ("-t", "--turns"):
-                    self.setShapeTurns(int(arg))
                 elif opt in ("-f", "--fill"):
                     self.setShapeFill(arg.rstrip())
+                elif opt in ("--layers"):
+                    self.setShapeLayers(int(arg))
+                elif opt in ("--nside"):
+                    self.setNside(int(arg))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
                 elif opt in ("--offset", "--shift"):
@@ -1019,14 +1041,18 @@ class InputParser:
                                 help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
             parser.add_argument("-l", "--lring", type=int, default=0,
                                 help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument("-ns", "--nside", type=int, default=10,
-                                help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
+            parser.add_argument("-n", "--nmols", type=int, default=0,
+                                help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
             parser.add_argument("-c", "--cavr", type=float, default=0.25,
                                 help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-t", "--turns", type=int, default=0,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-            parser.add_argument('-f', '--fill', default='rings', required=False,
+            parser.add_argument('-f', '--fill', default='rings0', required=False,
                                 help=hlp.FILL) #"type of filling in the shape {rings*/area/fibo/mesh}")
+            parser.add_argument("--layers", type=int, default=1,
+                                help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
+            parser.add_argument("--nside", type=int, default=10,
+                                help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
             parser.add_argument("--origin", type=str, default='cog',
                                 help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
             parser.add_argument("--offset", type=str, default="",
@@ -1126,6 +1152,18 @@ class InputParser:
             if args.lring :
                 self.setShapeLring(int(args.lring))
 
+            if args.turns :
+                self.setShapeTurns(args.turns)
+
+            if args.nmols:
+                self.setShapeNmols(int(args.nmols))
+
+            if args.layers:
+                self.setShapeLayers(int(args.layers))
+
+            if args.nside:
+                self.setNside(int(args.nside))
+
             if args.molids :
                 self.delMolIDs()
                 #idsl = args.molids.split(',')
@@ -1152,9 +1190,6 @@ class InputParser:
             if args.cavr :
                 self.setShapeRadius(float(args.cavr))
 
-            if args.turns :
-                self.setShapeTurns(args.turns)
-
             if args.dmin :
                 self.setMinDist(float(args.dmin))
 
@@ -1177,10 +1212,7 @@ class InputParser:
     
             if args.alpha :
                 self.setAlpha(float(args.alpha))
-            if args.nside :                                          
-                self.setNside(int(args.nside))   
 
-    
             if args.theta :
                 self.setTheta(float(args.theta))
     
@@ -1295,9 +1327,16 @@ class InputParser:
 
         if self.getShapeType() == 'ball' and self.getShapeFill() != self._sfill[0]:
             #self.setShapeLring(0)
-            print(f"{self.__class__.__name__}.parseCLI(): WARNNING! "
-                  f"Will generate 'ball' of {self.getShapeLring()} mols with uniform area filling "
-                  f"- experimental feature!..")
+            if self.getShapeFill() == self._sfill[1]:
+                print(f"{self.__class__.__name__}.parseCLI(): WARNNING! "
+                      f"Will generate 'ball' with {self.getShapeLring()} molecules projected on 'equator' ring - "
+                      f"option '--fill=rings' (second variant) ...")
+                      #f"- experimental feature!..")
+            else:
+                print(f"{self.__class__.__name__}.parseCLI(): WARNNING! "
+                      f"Will generate 'ball' of {self.getShapeNmols()} molecules covering its surface uniformly - "
+                      f"option '--fill=fibo' (Fibonacci spiral) ...")
+                      #f"- experimental feature!..")
             if self.getShapeRadius() < 0.5:
                 print(f"{self.__class__.__name__}.parseCLI(): WARNNING! "
                       f"Generating a 'ball' of radius Rmin = {self.getShapeRadius()} "

@@ -1,0 +1,57 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  random: false
+  rev: false
+  smiles: false
+  wav: false
+input:
+  base: null
+  box: null
+  ext: null
+  file: SO4C12_smiles_az.gro
+  isbase: false
+  path: inp
+molecule:
+  fracs: []
+  mext:
+  - 38
+  mint:
+  - 0
+  molid: 1
+  molids:
+  - 1
+  names:
+  - SDS
+  npick: 1
+  resnm: SDS
+other:
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  nside: 10
+  slvBuff: 1.0
+output:
+  base: CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15
+  ext: .gro
+  file: CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro
+  isbase: true
+  path: .
+shape:
+  fill: rings0
+  layers: 1
+  lring: 15
+  nmols: 0
+  nstep: 0
+  offset: []
+  origin: cog
+  radius: 1.1936620731892151
+  turns: 0
+  type: ring

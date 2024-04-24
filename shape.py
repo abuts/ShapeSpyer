@@ -164,6 +164,14 @@ def main(argv):
         print(f"{sname}::main(): Try: " + sname + " --help\n")
         sys.exit(1)
 
+    if inpPars.getShapeLayers() > 1:
+        if inpPars.getShapeType()[:3] == 'bal':
+            inpPars.setShapeType('ves')
+            print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()} > 1 "
+                  f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
+        if not inpPars.getShapeType()=='ves':
+            inpPars.setShapeLayers(1)
+
     ishape = 1  # ring
     if inpPars.getShapeType() == 'rod':  ishape = 2
     if inpPars.getShapeType() == 'ball': ishape = 3
@@ -182,20 +190,61 @@ def main(argv):
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
 
+    if abs(ishape) in {3,5}:
+        if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
+            inpPars.setShapeNmols(0)
+        if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
+            inpPars.setShapeLring(0)
+        if inpPars.getShapeFill()=='fibo' and inpPars.getShapeNmols() < 1\
+          and inpPars.getShapeRadius() < DMIN+TINY:
+            print(f"\n{sname}::main(): Requested number of molecules "
+                 f"'--nmols={inpPars.getShapeNmols()}' < 1 "
+                 f"for '--shape={inpPars.getShapeType()}' with '--fill={inpPars.getShapeFill()}' "
+                 f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+                 f"- FULL STOP!!!\n")
+            sys.exit(1)
+        elif inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeLring() < 1\
+          and inpPars.getShapeRadius() < DMIN+TINY:
+            print(f"\n{sname}::main(): Requested number of molecules on equatorial ring "
+                 f"'--lring={inpPars.getShapeLring()}' < 1 "
+                 f"for '--shape={inpPars.getShapeType()}' with '--fill={inpPars.getShapeFill()}' "
+                 f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+                 f"- FULL STOP!!!\n")
+            sys.exit(1)
+        if inpPars.getShapeNmols() + inpPars.getShapeLring() < 1 \
+          and inpPars.getShapeRadius() < DMIN+TINY:
+            print(f"\n{sname}::main(): Requested number of molecules "
+                 f"'--nmols={inpPars.getShapeNmols()}' and '--lring={inpPars.getShapeLring()}' < 1 "
+                 f"for '--shape={inpPars.getShapeType()}' "
+                 f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+                 f"- FULL STOP!!!\n")
+            sys.exit(1)
+
     if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         inpPars.setFlagPin(ishape < 0)
         ishape = abs(ishape)
-        if inpPars.getShapeLring() > 1:
+        #nmols  = max(inpPars.getShapeLring(),inpPars.getShapeNmols())
+        if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
             # min radius of the interior surface
             inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
             lring = int(TINY + inpPars.getShapeRadius() * TwoPi / DMIN)
             if lring != inpPars.getShapeLring():
-                print(f"\n{sname}::main(): WARNING! resetting largest ring number "
+                print(f"\n{sname}::main(): WARNING! resetting molecule number for the largest ring (equator) "
                       f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
-            inpPars.setShapeLring(lring)
-            #inpPars.setShapeLring(int(inpPars.getShapeRadius() * TwoPi / DMIN))
-        elif inpPars.getShapeFill() == 'rings':
+                inpPars.setShapeLring(lring)
+        elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
+            nmols = inpPars.getShapeNmols()
+            # min radius of the interior surface
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), npy.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
+            nmols = int(TINY + 3.04 * Pi * inpPars.getShapeRadius()**2 / DMIN**2)
+            if nmols != inpPars.getShapeLring():
+                print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
+                      f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
+                inpPars.setShapeNmols(nmols)
+        elif inpPars.getShapeFill()[:5] == 'rings':
             inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
+        elif inpPars.getShapeFill() == 'fibo':
+            inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
     else:
         inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
@@ -341,7 +390,8 @@ def main(argv):
         #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
 
         # AB: add unique solute (residue) names as a suffix to the output file name
-        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm() + '_' + inpPars.getShapeType())
+        #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm() + '_' + inpPars.getShapeType())
+        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm())
 
         if len(inpPars.getMolMint()) > 0:
             smint = ''
@@ -355,6 +405,14 @@ def main(argv):
                 smext +=str(m) + '-'
             smext = smext[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_mx' + smext)
+
+        if inpPars.getMolFracs():
+            inpPars.setOutBase(inpPars.getOutBase() + '_frc' + sfrc)
+        # if inpPars.getFlagRandom():
+        #     inpPars.setOutBase(inpPars.getOutBase() + '_rnd')
+
+        # AB: add unique solute (residue) names as a suffix to the output file name
+        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
 
         # AB: commenting this out because npick should be deprecated as an input parameter
         # AB: npick is now determined from the lengths of input lists, so is still used 'internally'
@@ -381,10 +439,13 @@ def main(argv):
             inpPars.setOutBase(inpPars.getOutBase()+ '_ns' + str(inpPars.getNside()))
         elif abs(ishape) > 5: # and (ishape != 8):
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-        elif inpPars.getShapeLring() > 1:
-            inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
+        elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
+            if inpPars.getShapeLring() > 1:
+                inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
+            if inpPars.getShapeLayers() > 1:
+                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()))
         else:
-            rm = inpPars.getShapeRadius() * 10.
+            rm = round(inpPars.getShapeRadius() * 10., 2)
             srm = "{:<5}".format(rm).strip().rstrip('0')
             if srm[-1:] == '.': srm = srm[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_cr' + srm + 'A')
@@ -418,10 +479,6 @@ def main(argv):
         else:
             inpPars.setTheta(0.0)
 
-        if inpPars.getMolFracs():
-            inpPars.setOutBase(inpPars.getOutBase() + '_frc' + sfrc)
-        if inpPars.getFlagRandom():
-            inpPars.setOutBase(inpPars.getOutBase() + '_rnd')
         if inpPars.getFlagFxz():
             inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
         if inpPars.getFlagRev():
@@ -479,6 +536,8 @@ def main(argv):
 
     rmin = inpPars.getShapeRadius()  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
+    print(f"{sname}::main(): Using Nmol = " + str(max(inpPars.getShapeLring(),inpPars.getShapeNmols())))  # \n")
+    print(f"{sname}::main(): Using Nlay = " + str(inpPars.getShapeLayers()))  # \n")
     print(f"{sname}::main(): Using Dmin = " + str(DMIN) + " for min separation between heavy atoms")  # \n")
     print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
     print(f"{sname}::main(): Using Rbuf = " + str(inpPars.getSolvBuff()) + " for solvation buffer\n")
@@ -931,41 +990,16 @@ def main(argv):
 
                     #sys.exit(0)
 
-                elif ishape == 5:  # spherical vesicle - ORIGINAL
-
-                    Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getShapeLring(),
-                                                              frcl=inpPars.getMolFracs(),
-                                                              is_flatxz=inpPars.getFlagFxz(),
-                                                              is_invert=inpPars.getFlagRev(),
-                                                              is_pinned=inpPars.getFlagPin())
-                                                              # AB: irrelevant here: alpha=alpha, theta=theta)
-
-                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
-                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
-
-                    bmax = max(gbox[:3])
-                    for j in range(min(3,len(gbox))): gbox[j] = bmax
-
-                # elif ishape == 5:  # spherical vesicle - NEW
+                # elif ishape == 5:  # spherical vesicle - ORIGINAL
                 #
                 #     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                #          mols_inp=mols_in, mols_out=mols_out).makeNew(
-                #                                               alpha=inpPars.getAlpha(),
-                #                                               theta=inpPars.getTheta(),
-                #                                               nmols=inpPars.getShapeLring(),
+                #          mols_inp=mols_in, mols_out=mols_out).make(
+                #                                               nlring=inpPars.getShapeLring(),
                 #                                               frcl=inpPars.getMolFracs(),
                 #                                               is_flatxz=inpPars.getFlagFxz(),
                 #                                               is_invert=inpPars.getFlagRev(),
                 #                                               is_pinned=inpPars.getFlagPin())
                 #                                               # AB: irrelevant here: alpha=alpha, theta=theta)
-                #     sfx = 'nmr'
-                #     sub = '_' + inpPars.getShapeType() + '_'
-                #     sfx += str(sum([len(ms) for ms in mols_out]))
-                #     dfout = dfout.replace(sub, sub + sfx + '_')
-                #     print(f"{sname}::main(): Replacing '{sub}' -> '{sub + sfx}_' "
-                #           f"in the output file name ...")
                 #
                 #     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                 #     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -973,84 +1007,89 @@ def main(argv):
                 #     bmax = max(gbox[:3])
                 #     for j in range(min(3,len(gbox))): gbox[j] = bmax
 
-                elif ishape == 3:  # ball = spherical micelle - ORIGINAL
+                elif ishape == 5:  # spherical vesicle - NEW
 
-                    Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         mols_inp=mols_in, mols_out=mols_out).make(
-                                                              nmols=inpPars.getShapeLring(),
-                                                              frcl=inpPars.getMolFracs(),
-                                                              is_flatxz=inpPars.getFlagFxz(),
-                                                              is_invert=inpPars.getFlagRev(),
-                                                              is_pinned=inpPars.getFlagPin())
-                                                              # AB: irrelevant here: alpha=alpha, theta=theta)
+                    sfx = 'nmr'
+                    if inpPars.getShapeFill()[:5] == 'rings':
+                        rmin0 = rmin
+                        #Ball(isvesicle=True, nlayers=3, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        #Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        #     mols_inp=mols_in, mols_out=mols_out).makeRings(
+                        ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
+                                     rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                     mols_inp=mols_in, mols_out=mols_out)
+                        ballO.makeRings(nlring=inpPars.getShapeLring(),
+                                        frcl=inpPars.getMolFracs(),
+                                        fill=inpPars.getShapeFill(),
+                                        is_flatxz=inpPars.getFlagFxz(),
+                                        is_invert=inpPars.getFlagRev(),
+                                        is_pinned=inpPars.getFlagPin())
+
+                    elif inpPars.getShapeFill() == 'fibo':
+                        rmin0 = rmin
+                        #ballO = Ball(isvesicle=True, rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
+                                     rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                     mols_inp=mols_in, mols_out=mols_out)
+                        ballO.makeFibo(nmols=inpPars.getShapeNmols(),
+                                       frcl=inpPars.getMolFracs(),
+                                       is_flatxz=inpPars.getFlagFxz(),
+                                       is_invert=inpPars.getFlagRev(),
+                                       is_pinned=inpPars.getFlagPin())
+                        sfx = 'nmf'
+                    else:
+                        print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
+                              f"- FULL STOP!!!")
+                        sys.exit(1)
+
+                    sub = '_' + inpPars.getShapeType() + '_'
+                    sfx += str(sum([len(ms) for ms in mols_out]))
+                    dfout = dfout.replace(sub, sub + sfx + '_')
+                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + sfx}_' "
+                          f"in the output file name ...")
+
+                    rmin = ballO.getRint()
+                    if abs(rmin - rmin0) > TINY and inpPars.getShapeLring() < 2:
+                    # AB: in case '--cavr' option was provided and rmin changed
+                        subr = '_'+inpPars.getShapeType()+'_cr'
+                        if subr in dfout:
+                            rm = round(rmin * 10., 2)
+                            srm = "{:<5}".format(rm).strip().rstrip('0')
+                            if srm[-1:] == '.': srm = srm[:-1]
+                            sfr = '_cr' + srm + 'A'
+                            idx0 = dfout.index(subr)
+                            idx1 = dfout[idx0+1:].index('_')+idx0+1
+                            idx2 = dfout[idx1+1:].find('A')+idx1+2
+                            if idx2 > len(dfout):
+                                idx2 = -1
+                            elif idx2 < 0:
+                                idx2 = dfout[idx1+1:].rfind('.')+idx1+1
+                            subr = dfout[idx1:idx2]
+                            subn = '_cr'+srm+'A'
+                            print(f"\n{sname}::main(): Replacing '{subr}' -> '{subn}' "
+                                  f"in the output file name ...")
+                            dfout = dfout.replace(subr, subn)
+
+                    nmball = sum([len(ms) for ms in mols_out])
+                    if ballO.getNmols() != nmball:
+                        print(f"\n{sname}::main(): Inconsistent Nmols = {ballO.getNmols()} != {nmball} !..")
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
-                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}")
 
                     bmax = max(gbox[:3])
                     for j in range(min(3,len(gbox))): gbox[j] = bmax
-                    #for j in range(len(gbox)): gbox[j] = bmax
 
-                # elif ishape == 3:  # ball = spherical micelle - NEW
-                #     # mols_ipt = mols_in.copy()
-                #     # mols_opt = mols_out.copy()
-                #     # Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                #     #          mols_inp=mols_ipt, mols_out=mols_opt).alignMolsOX(
-                #     #          inpPars.getAlpha(), inpPars.getTheta(), mols_in,
-                #     #          inpPars.getFlagFxz(), inpPars.getFlagRev())
-                #     # fgrow = iogro.groFile("config_mols_inp.gro", 'w')
-                #     # fgrow.writeOutMols(rems_inp[0], cbox, mols_inp)
+                # elif ishape == 3:  # ball = spherical micelle - ORIGINAL
                 #
-                #     if inpPars.getShapeFill() == 'rings':
-                #         Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                #              mols_inp=mols_in, mols_out=mols_out).makeNew(
-                #                                                   alpha=inpPars.getAlpha(),
-                #                                                   theta=inpPars.getTheta(),
-                #                                                   nmols=inpPars.getShapeLring(),
-                #                                                   frcl=inpPars.getMolFracs(),
-                #                                                   is_flatxz=inpPars.getFlagFxz(),
-                #                                                   is_invert=inpPars.getFlagRev(),
-                #                                                   is_pinned=inpPars.getFlagPin())
-                #                                                   # AB: irrelevant here: alpha=alpha, theta=theta)
-                #         sfx = 'nmr'
-                #
-                #     #elif inpPars.getShapeFill() == 'rings':
-                #     else:
-                #         rmin0 = rmin
-                #         # Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                #         #      mols_inp=mols_in, mols_out=mols_out).makeUniArea(rmin=rmin,
-                #         ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                #                       mols_inp=mols_in, mols_out=mols_out)
-                #         ballO.makeUniArea(nmols=inpPars.getShapeLring(),
-                #                           frcl=inpPars.getMolFracs(),
-                #                           is_flatxz=inpPars.getFlagFxz(),
-                #                           is_invert=inpPars.getFlagRev(),
-                #                           is_pinned=inpPars.getFlagPin())
-                #                           # AB: irrelevant here: alpha=alpha, theta=theta)
-                #         sfx = 'nma'
-                #         rmin = ballO.rint  # getRint()
-                #         if abs(rmin - rmin0) > TINY and inpPars.getShapeLring() < 2:
-                #         #if abs(rmin - rmin0) > TINY:
-                #             subr = '_'+inpPars.getShapeType()+'_cr'
-                #             if subr in dfout:
-                #                 rm = round(rmin * 10., 2)
-                #                 srm = "{:<5}".format(rm).strip().rstrip('0')
-                #                 if srm[-1:] == '.': srm = srm[:-1]
-                #                 sfr = '_cr' + srm + 'A'
-                #                 idx0 = dfout.index('_'+inpPars.getShapeType()+'_cr')
-                #                 idx1 = dfout[idx0+1:].index('_')+idx0+1
-                #                 idx2 = dfout[idx1+1:].index('_')+idx1+1
-                #                 subr = dfout[idx1:idx2]
-                #                 subn = '_cr'+srm+'A'
-                #                 print(f"\n{sname}::main(): Replacing '{subr}' -> '{subn}' "
-                #                       f"in the output file name ...")
-                #                 dfout = dfout.replace(subr, subn)
-                #
-                #     sub   = '_'+inpPars.getShapeType()+'_'
-                #     sfx  += str(sum([len(ms) for ms in mols_out]))
-                #     dfout = dfout.replace(sub, sub + sfx+'_')
-                #     print(f"{sname}::main(): Replacing '{sub}' -> '{sub+sfx}_' "
-                #           f"in the output file name ...")
+                #     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                #          mols_inp=mols_in, mols_out=mols_out).make(
+                #                                               nlring=inpPars.getShapeLring(),
+                #                                               frcl=inpPars.getMolFracs(),
+                #                                               is_flatxz=inpPars.getFlagFxz(),
+                #                                               is_invert=inpPars.getFlagRev(),
+                #                                               is_pinned=inpPars.getFlagPin())
+                #                                               # AB: irrelevant here: alpha=alpha, theta=theta)
                 #
                 #     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                 #     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -1059,22 +1098,95 @@ def main(argv):
                 #     for j in range(min(3,len(gbox))): gbox[j] = bmax
                 #     #for j in range(len(gbox)): gbox[j] = bmax
 
+                elif ishape == 3:  # ball = spherical micelle - NEW
+
+                    sfx = 'nmr'
+                    if inpPars.getShapeFill()[:5] == 'rings':
+                        rmin0 = rmin
+                        #Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        #     mols_inp=mols_in, mols_out=mols_out).makeRings(
+                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                     mols_inp=mols_in, mols_out=mols_out)
+                        ballO.makeRings(nlring=inpPars.getShapeLring(),
+                                        frcl=inpPars.getMolFracs(),
+                                        fill=inpPars.getShapeFill(),
+                                        is_flatxz=inpPars.getFlagFxz(),
+                                        is_invert=inpPars.getFlagRev(),
+                                        is_pinned=inpPars.getFlagPin())
+
+                    elif inpPars.getShapeFill() == 'fibo':
+                        rmin0 = rmin
+                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                     mols_inp=mols_in, mols_out=mols_out)
+                        ballO.makeFibo(nmols=inpPars.getShapeNmols(),
+                                       frcl=inpPars.getMolFracs(),
+                                       is_flatxz=inpPars.getFlagFxz(),
+                                       is_invert=inpPars.getFlagRev(),
+                                       is_pinned=inpPars.getFlagPin())
+                        sfx = 'nmf'
+                    else:
+                        print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
+                              f"- FULL STOP!!!")
+                        sys.exit(1)
+
+                    sub = '_' + inpPars.getShapeType() + '_'
+                    sfx += str(sum([len(ms) for ms in mols_out]))
+                    dfout = dfout.replace(sub, sub + sfx + '_')
+                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + sfx}_' "
+                          f"in the output file name ...")
+
+                    rmin = ballO.getRint()
+                    if abs(rmin - rmin0) > TINY and inpPars.getShapeLring() < 2:
+                    # AB: in case '--cavr' option was provided and rmin changed
+                        subr = '_'+inpPars.getShapeType()+'_cr'
+                        #print(f"\n{sname}::main(): Replacing '{rmin0}' -> '{rmin}' "
+                        #      f" in {subr}")
+                        if subr in dfout:
+                            rm = round(rmin * 10., 2)
+                            srm = "{:<5}".format(rm).strip().rstrip('0')
+                            if srm[-1:] == '.': srm = srm[:-1]
+                            sfr = '_cr' + srm + 'A'
+                            idx0 = dfout.index(subr)
+                            idx1 = dfout[idx0+1:].index('_')+idx0+1
+                            idx2 = dfout[idx1+1:].find('A')+idx1+2
+                            if idx2 > len(dfout):
+                                idx2 = -1
+                            elif idx2 < 0:
+                                idx2 = dfout[idx1+1:].rfind('.')+idx1+1
+                            subr = dfout[idx1:idx2]
+                            subn = '_cr'+srm+'A'
+                            print(f"\n{sname}::main(): Replacing '{subr}' -> '{subn}' "
+                                  f"in the output file name ...")
+                            dfout = dfout.replace(subr, subn)
+
+                    nmball = sum([len(ms) for ms in mols_out])
+                    if ballO.getNmols() != nmball:
+                        print(f"\n{sname}::main(): Inconsistent Nmols = {ballO.getNmols()} != {nmball} !..")
+
+                    print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
+                    print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+
+                    bmax = max(gbox[:3])
+                    for j in range(min(3,len(gbox))): gbox[j] = bmax
+                    #for j in range(len(gbox)): gbox[j] = bmax
+
                 elif ishape == 2:  # rod/cylinder with caps
 
                     # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
-                    #     alpha = inpPars.getAlpha(),
-                    #     theta = inpPars.getTheta(),
                     Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                        mols_inp=mols_in, mols_out=mols_out).make(
-                                                             alpha=inpPars.getAlpha(),
-                                                             theta=inpPars.getTheta(),
-                                                             nmols=inpPars.getShapeLring(),
+                        mols_inp=mols_in, mols_out=mols_out).makeNew(
+                                                             nlring=inpPars.getShapeLring(),
                                                              frcs=inpPars.getMolFracs(),
                                                              is_flatxz=inpPars.getFlagFxz(),
                                                              is_invert=inpPars.getFlagRev())
-                                                             #is_pinned=inpPars.getFlagPin())
-                                                             # AB: irrelevant here: is_pinned = is_pinned)
+                                                             # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
+                    sfx   = 'nmr'
+                    sub   = '_'+inpPars.getShapeType()+'_'
+                    sfx  += str(sum([len(ms) for ms in mols_out]))
+                    dfout = dfout.replace(sub, sub + sfx+'_')
+                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub+sfx}_' "
+                          f"in the output file name ...")
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
@@ -1106,7 +1218,7 @@ def main(argv):
                          #mols_inp=mols_in, mols_out=mols_out).makeNew(
                          #                                     alpha=[inpPars.getAlpha()],
                          #                                     theta=[inpPars.getTheta()],
-                         mols_inp=mols_in, mols_out=mols_out).make(
+                         mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),

@@ -34,6 +34,7 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
+  nside: 10
   slvBuff: 1.0
 output:
   base: CLI_CTA_NC13H30_smiles_az
@@ -42,9 +43,13 @@ output:
   isbase: true
   path: .
 shape:
-  lring: 10
+  fill: rings0
+  layers: 1
+  lring: 1
+  nmols: 0
   nstep: 0
+  offset: []
   origin: cog
   radius: 0.5
-  turns: 1
+  turns: 0
   type: smiles

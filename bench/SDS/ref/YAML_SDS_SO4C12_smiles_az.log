@@ -12,15 +12,13 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'input': {'path': 'inp', 'file': 'SDS.sml'}, 'output': {'path': '.', 'base': 'YAML_SDS'}, 'molecule': {'names': 'SO4C12'}, 'shape': {'type': 'smiles'}, 'flags': {'alignz': True}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': True, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': True, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SDS.sml', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SO4C12'], 'npick': 1, 'resnm': 'SO4C12'}, 'other': {'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_SDS_SO4C12_smiles_az', 'ext': '.gro', 'file': 'YAML_SDS_SO4C12_smiles_az.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 1, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.5, 'turns': 0, 'type': 'smiles'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': None, 'base': 'YAML_SDS', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'ANY', 'names': ['SO4C12'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.25, 'lring': 10, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SDS_SO4C12_smiles_az.gro', 'base': 'YAML_SDS_SO4C12_smiles_az', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SO4C12', 'names': ['SO4C12'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': True, 'inpbox': False, 'random': False}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': None, 'base': 'YAML_SDS', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'ANY', 'names': ['SO4C12'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.25, 'lring': 10, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SDS_SO4C12_smiles_az.gro', 'base': 'YAML_SDS_SO4C12_smiles_az', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SO4C12', 'names': ['SO4C12'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': True, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
-
-shape.py::main(): Input cavity radius < 0.5 nm - reset!
 
 shape.py::main(): Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
@@ -39,17 +37,14 @@ shape.py::main(): names suffix = 'SO4C12' =?= 'SO4C12' (rnames) ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'YAML_SDS' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
+shape.py::main(): Initial user-provided output name = YAML_SDS_SO4C12_smiles_az.gro
+shape.py::main(): User-provided output file name 'YAML_SDS_SO4C12_smiles_az.gro' => extension '.gro'
 
-shape.py::main(): base name = 'YAML_SDS_SO4C12_smiles_az' => 'YAML_SDS_SO4C12_smiles_az.gro' (fout) ...
-
-shape.py::main(): input-based output file name = 'YAML_SDS_SO4C12_smiles_az.gro'
-shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
-shape.py::main(): Using Rmin = '0.5' for internal radius (if applicable)
-shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+shape.py::main(): Using Nmol = 1
+shape.py::main(): Using Nlay = 1
+shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
+shape.py::main(): Using Rmin = 0.5 for target internal radius (if applicable)
+shape.py::main(): Using Rbuf = 1.0 for solvation buffer
 
 InputParser.dumpYaml(): 'yaml' found in sys.modules - proceeding ...
 shape.py::main(): Doing: input 'SDS.sml' => output 'YAML_SDS_SO4C12_smiles_az.gro'
@@ -60,9 +55,11 @@ smlFile.readInSmiles(): reading in 1 SMILES strings ...
 smlFile.readInSmiles(): Read-in Mmols = 1, Msmiles = 1, MolNames = ['SO4C12']
 smlFile.readInSmiles(): File 'inp/SDS.sml' successfully read: lines = 11 & Mmols = 1
 
-shape.py::main(): Will generate molecules from scratch with SMILES: [[('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS', 'SO4C12')]] with double bond 'kinks' for atoms ['C', 'O', 'P']
+shape.py::main(): Will generate molecules from scratch with SMILES: [[('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS', 'SO4C12')]] without double bond 'kinks'
 
-shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
 
 shape.py::main(): Calling  Smiles().getMolecule('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS') ...
 
@@ -247,7 +244,7 @@ Smiles.getTopology(): Partial topology for SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC'
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(16, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('O', 4), ('S', 1), ('C', 12)], 17 in total
+with counts = [('C', 12), ('O', 4), ('S', 1)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -318,7 +315,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 5 [mi] : name = O5, type 
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820635 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0000000000000002 0.0 1.7445471763153058e-17 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820635 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0000000000000002 0.0 0.0 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820635 ]]
 
 Smiles.genBranch(): Current branches = [[-1, [1], (1, 6, '([O-])')], [-1, [2], (7, 10, '(=O)')], [-1, [3], (11, 14, '(=O)')]] -  5 in [-1, -1, -1] ?.. False; 0 < 1 ?..
 
@@ -360,7 +357,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 9 [mi] : name = C7, type 
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 5.127816997552628e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -0.9999999999999999 0.0 5.551115123125783e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -418,7 +415,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 15 [mi] : name = C9, type
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 5.127816997552628e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -0.9999999999999999 0.0 5.551115123125783e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -476,7 +473,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 21 [mi] : name = C11, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 5.127816997552628e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -0.9999999999999999 0.0 5.551115123125783e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -534,7 +531,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 27 [mi] : name = C13, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 5.127816997552628e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -0.9999999999999999 0.0 5.551115123125783e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -592,7 +589,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 33 [mi] : name = C15, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 5.127816997552628e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -0.9999999999999999 0.0 5.551115123125783e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -647,7 +644,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 39 [mi] : name = C17, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 5.127816997552628e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -0.9999999999999999 0.0 5.551115123125783e-17 ], Vec3 => [ 0.33333333333333337 -0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333337 0.8164965809277259 0.4714045207910316 ], Vec3 => [ 0.33333333333333326 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -675,25 +672,31 @@ Smiles.genBranch(): Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1
 
 Smiles.getMolecule(): Obtained molecule 'SDS' coords ...
 
-shape.py::main(): Added new molecule 0 based on SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC' - 
- name = 'Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.388, charge: 0.0, nitems: 42; rvec: Vec3 => [ 5.087438982420711 4.183395724844969e-19 -3.188164442857699 ] }', chemf = 'SO4C12', natoms = 42) ...
+shape.py::main(): Added new molecule 0 based on SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC' 
+ Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.388, charge: 0.0, nitems: 42;
+ rvec: Vec3 => [ 0.21907029293172686 0.0 11.157879788560049 ];
+ rcog: Vec3 => [ 0.28940597621371933 0.0 8.7288746094426 ] }', chemf = 'SO4C12', natoms = 42 ...
 
 
-shape.py::main(): MolSys resetting Elem.Mass... 265.388 -> 265.388 (True)
+shape.py::main(): MolSys resetting mass (a.u.) of all 265 atoms -> 265.388 (isMassElems = True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 0.021907029293172682 0.0 1.1157879788560052 ], Mass = 265.388
-shape.py::main(): MolSys Rcog = Vec3 => [ 0.028940597621371925 0.0 0.8728874609442598 ], Ntot = 1
+shape.py::main(): MolSys initial Rcom = Vec3 => [ 0.021907029293172696 0.0 1.1157879788560052 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ 0.028940597621371925 0.0 0.8728874609442598 ]
 
+MolecularSystem.getDims(): min_xyz, min_ids = [-0.08477684876720758, -0.11839200423452029, 0.0] @ (36, 3, 41)
+MolecularSystem.getDims(): min_xyz, min_ids = [0.15166352759350588, 0.11839200423452029, 1.840592209742165] @ (9, 2, 1)
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-0.08477684876720756, -0.11839200423452029, 0.0] @ (36, 3, 41)
-MolecularSystem.getDims(): min_xyz, min_ids = [0.15166352759350593, 0.11839200423452029, 1.840592209742165] @ (9, 2, 1)
+shape.py::main(): MolSys rcob = [0.03344333941314915, 0.0, 0.9202961048710825]
+shape.py::main(): MolSys bbox = [0.23644038 0.23678401 1.84059221]
+shape.py::main(): MolSys sbox = [1.23644038 1.23678401 2.84059221] -> [1.23644038 1.23678401 2.84059221]
+shape.py::main(): MolSys hbox = [0.61822019 0.618392   1.4202961 ]
+shape.py::main(): MolSys orig = [0.61822019 0.618392   1.4202961 ] + [0.0, 0.0, 0.0]
 
-shape.py::main(): MolSys cbox [2.0, 2.0, 2.0] -> [1.23644038 1.23678401 2.84059221]; rcob = Vec3 => [ -0.033443339413149184 -0.0 -0.9202961048710825 ]
+shape.py::main(): MolSys placing structure COG at [0.61822019 0.618392   1.4202961 ] ...
 
-shape.py::main(): MolSys placing structure COG at origin...
-
-shape.py::main(): MolSys Rcom = Vec3 => [ -0.0070335683281992425 0.0 0.24290051791174555 ], Mass = 265.388
-shape.py::main(): MolSys Rcog = Vec3 => [ 4.295505750037808e-18 0.0 6.106226635438361e-16 ], Ntot = 1
+shape.py::main(): MolSys final Rcob = Vec3 => [ 0.622722929972134 0.6183920042345203 1.4677047487979051 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 0.6111866198521575 0.6183920042345203 1.663196622782828 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 0.6182201881803567 0.6183920042345203 1.4202961048710832 ]
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_SDS_SO4C12_smiles_az.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_SDS_SO4C12_smiles_az.gro' from line # 0 ...

@@ -115,6 +115,7 @@ else
     exit 1
 fi
 
+[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
 
 if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
 
@@ -142,7 +143,8 @@ else
         echo
 
         cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
-        sed -i"" 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+        sed 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
+	mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
         cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
 
     else
@@ -199,7 +201,7 @@ fi
 NEWTEST1="FALSE"
 NEWTEST2="FALSE"
 
-[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
+#[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
 
 if [ -f ./${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
 

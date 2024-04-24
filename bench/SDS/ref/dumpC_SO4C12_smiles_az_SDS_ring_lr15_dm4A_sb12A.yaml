@@ -34,6 +34,7 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
+  nside: 10
   slvBuff: 1.2
 output:
   base: CLI_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A
@@ -42,9 +43,13 @@ output:
   isbase: true
   path: .
 shape:
+  fill: rings0
+  layers: 1
   lring: 15
+  nmols: 0
   nstep: 0
+  offset: []
   origin: cog
   radius: 0.954929658551372
-  turns: 1
+  turns: 0
   type: ring

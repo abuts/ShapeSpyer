@@ -84,13 +84,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro"
   #echo
   #exit 1
 fi
@@ -99,13 +99,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi38_mx0_lr15.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro"
   #echo
   #exit 1
 fi
@@ -114,13 +114,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro"
   #echo
   #exit 1
 fi
@@ -129,13 +129,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
   echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ring_mi0_mx38_lr15_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro"
   #echo
   #exit 1
 fi
@@ -152,13 +152,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro"
   #echo
   #exit 1
 fi
@@ -171,13 +171,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro"
   #echo
   #exit 1
 fi
@@ -186,13 +186,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi0_mx38_lr16_fxz_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro"
   #echo
   #exit 1
 fi
@@ -201,13 +201,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_mi38_mx0_lr16_fxz_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro"
   #echo
   #exit 1
 fi
@@ -220,13 +220,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ves_mi0_mx38_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ves_mi0_mx38_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro"
   #echo
   #exit 1
 fi
@@ -239,13 +239,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ves_mi38_mx0_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ves_mi38_mx0_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro"
   #echo
   #exit 1
 fi
@@ -262,13 +262,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_rev_dm4A_sb20A.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_dm4A_sb20A.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_rev_dm4A_sb20A.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro"
   #echo
   #exit 1
 fi
@@ -277,13 +277,13 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_rev_dm4A_sb20A.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_rod_mi5_mx41_lr15_nt10_rev_dm4A_sb20A.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro"
   #echo
   #exit 1
 fi

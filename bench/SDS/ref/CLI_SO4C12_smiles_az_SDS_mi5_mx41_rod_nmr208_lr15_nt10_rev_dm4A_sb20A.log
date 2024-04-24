@@ -1,0 +1,234 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+
+InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
+
+InputParser.parseCLI(): Verbose mode is OFF
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Input cavity radius < 0.4 nm - reset!
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 2.0, DMIN = 0.4, RMIN = 0.4,
+
+shape.py::main(): Input file extension: '.gro'
+
+shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [5] ... [41] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+shape.py::main(): Initial user-provided output name = None
+shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape.py::main(): User-provided output file name base 'CLI_SO4C12_smiles_az' (given separately)
+shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
+
+shape.py::main(): base name = 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_lr15_nt10_rev_dm4A_sb20A' => 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_lr15_nt10_rev_dm4A_sb20A.gro' (fout) ...
+
+shape.py::main(): input-based output file name = 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_lr15_nt10_rev_dm4A_sb20A.gro'
+shape.py::main(): Using Nmol = 15
+shape.py::main(): Using Nlay = 1
+shape.py::main(): Using Dmin = 0.4 for min separation between heavy atoms
+shape.py::main(): Using Rmin = 0.954929658551372 for target internal radius (if applicable)
+shape.py::main(): Using Rbuf = 2.0 for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
+shape.py::main(): Doing: input 'SO4C12_smiles_az.gro' => output 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_lr15_nt10_rev_dm4A_sb20A.gro'
+
+groFile.readInMols(): Ready for reading GRO file 'inp/SO4C12_smiles_az.gro' ...
+groFile.readInMols(): Reading GRO file 'inp/SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
+
+groFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+groFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.589 0.618 2.263 ] }
+groFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.681 0.618 2.388 ] }
+groFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.506 0.737 2.265 ] }
+groFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.506 0.5 2.265 ] }
+groFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.676 0.618 2.135 ] }
+groFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.592 0.618 2.02 ] }
+groFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.529 0.707 2.021 ] }
+groFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.529 0.529 2.021 ] }
+groFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.678 0.618 1.892 ] }
+groFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.741 0.529 1.891 ] }
+groFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.741 0.707 1.891 ] }
+groFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.587 0.618 1.768 ] }
+groFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.524 0.707 1.77 ] }
+groFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.524 0.529 1.77 ] }
+groFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.673 0.618 1.641 ] }
+groFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.736 0.529 1.64 ] }
+groFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.736 0.707 1.64 ] }
+groFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.582 0.618 1.517 ] }
+groFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.519 0.707 1.518 ] }
+groFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.519 0.529 1.518 ] }
+groFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.668 0.618 1.389 ] }
+groFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.731 0.529 1.388 ] }
+groFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.731 0.707 1.388 ] }
+groFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.577 0.618 1.265 ] }
+groFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.514 0.707 1.267 ] }
+groFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.514 0.529 1.267 ] }
+groFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.664 0.618 1.138 ] }
+groFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.726 0.529 1.137 ] }
+groFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.726 0.707 1.137 ] }
+groFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.572 0.618 1.014 ] }
+groFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.509 0.707 1.015 ] }
+groFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.509 0.529 1.015 ] }
+groFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.659 0.618 0.887 ] }
+groFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.722 0.529 0.885 ] }
+groFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.722 0.707 0.885 ] }
+groFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.567 0.618 0.763 ] }
+groFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.505 0.707 0.764 ] }
+groFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.505 0.529 0.764 ] }
+groFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.654 0.618 0.635 ] }
+groFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.717 0.529 0.634 ] }
+groFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.717 0.707 0.634 ] }
+groFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.589 0.618 0.547 ] }
+groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+groFile.readInMols(): File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44 & natms = 42
+
+shape.py::main(): Read-in GRO box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
+shape.py::main(): Read-in INI box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+shape.py::main(): Setting molecule 'bone' indices: [5] ... [41] ->  [41] ... [5] & (1 / 0)
+
+Rod.makeNew(warn): Number of turns per cap in a rod 0 too small - reset to 9
+Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -2.7549296585513723, theta = -90.0, rmin = 0.0
+Rod.makeNew(cap1): Placing 1-th ring of 5 mols at zorg = -2.6822399665236043, theta = -67.5, rmin = 0.3654357594016623
+Rod.makeNew(cap1): Placing 2-th ring of 10 mols at zorg = -2.4752372371178293, theta = -45.0, rmin = 0.6752372371178296
+Rod.makeNew(cap1): Placing 3-th ring of 13 mols at zorg = -2.1654357594016624, theta = -22.5, rmin = 0.8822399665236043
+Rod.makeNew(tube): Placing 0-th ring of 15 mols at zorg = -1.8, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 1-th ring of 15 mols at zorg = -1.4, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 2-th ring of 15 mols at zorg = -0.9999999999999999, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 3-th ring of 15 mols at zorg = -0.5999999999999999, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 4-th ring of 15 mols at zorg = -0.19999999999999984, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 5-th ring of 15 mols at zorg = 0.20000000000000018, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 6-th ring of 15 mols at zorg = 0.6000000000000002, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 7-th ring of 15 mols at zorg = 1.0000000000000002, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 8-th ring of 15 mols at zorg = 1.4000000000000004, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 9-th ring of 15 mols at zorg = 1.8000000000000003, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(cap2): Placing 0-th ring of 13 mols at zorg = 2.1654357594016624, theta = 22.5, rmin = 0.8822399665236043
+Rod.makeNew(cap2): Placing 1-th ring of 10 mols at zorg = 2.4752372371178293, theta = 45.0, rmin = 0.6752372371178296
+Rod.makeNew(cap2): Placing 2-th ring of 5 mols at zorg = 2.6822399665236043, theta = 67.5, rmin = 0.3654357594016623
+Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 2.7549296585513723, theta = 90.0, rmin = 5.847257748779064e-17
+
+shape.py::main(): Replacing '_rod_' -> '_rod_nmr208_' in the output file name ...
+
+shape.py::main(): Total number of molecules = 208
+shape.py::main(): Molecule distribution = [208]
+
+
+shape.py::main(): MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
+
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.2965158311778414e-16 5.796665201577685e-07 -0.018382980789029026 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.7436986977252405e-16 2.2893772885100884e-07 -0.025345845168890723 ]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.7350114303479973, -2.780795811923496, -4.596113212664626] @ (1513, 1681, 1)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.7961132126646264, 2.7807958119234963, 4.596113212664626] @ (1219, 1387, 8695)
+
+shape.py::main(): MolSys rcob = [0.030550891158314553, 2.220446049250313e-16, 0.0]
+shape.py::main(): MolSys bbox = [5.53112464 5.56159162 9.19222643]
+shape.py::main(): MolSys sbox = [ 7.53112464  7.56159162 11.19222643] -> [ 7.53112464  7.56159162 11.19222643]
+shape.py::main(): MolSys hbox = [3.76556232 3.78079581 5.59611321]
+shape.py::main(): MolSys orig = [3.76556232 3.78079581 5.59611321] + [0.0, 0.0, 0.0]
+
+shape.py::main(): MolSys placing structure COG at [3.76556232 3.78079581 5.59611321] ...
+
+shape.py::main(): MolSys final Rcob = Vec3 => [ 3.796113212664627 3.780795582985767 5.621459057833517 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 3.765562321506312 3.7807961626522872 5.603076077044486 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 3.765562321506312 3.780795811923496 5.596113212664628 ]
+
+groFile.writeOutMols(): Ready for writing GRO file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Writing GRO file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' from line # 0 ...
+groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '2SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '3SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '4SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '5SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '6SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '7SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '8SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '9SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '10SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '20SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '30SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '40SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '50SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '60SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '70SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '80SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '90SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '100SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '200SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '208SDS' to file './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' ...
+groFile.writeOutMols(): File './CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' successfully written: lines = 8739 : n_mols = 208 & n_atms = 8736 / 8736
+

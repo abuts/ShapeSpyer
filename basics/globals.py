@@ -51,7 +51,10 @@ global HUGE; HUGE = 1.0e100
 global TINY; TINY = 1.0e-12
 
 global Pi; Pi = npy.pi
-global TwoPi; TwoPi = 2.0 * Pi
+global TwoPi;   TwoPi = 2.0 * Pi
+global PiOver2; PiOver2 = Pi / 2.0
+global Rad2Degs; Rad2Degs = 180.0/Pi
+global Degs2Rad; Degs2Rad = Pi/180.0
 
 global UnitM; UnitM = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
 global InvM0; InvM0 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]

@@ -77,12 +77,12 @@ fi
 
 ./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ring "-l 15 --mint=0 --mext=46"
 
-DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ring_mi0_mx46_lr15.gro ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro)"
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_NC15H34_smiles_az_DTA_ring_mi0_mx46_lr15.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro"
   echo "ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro"
   #echo
 fi
@@ -93,13 +93,13 @@ fi
 
 ./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ball "-l 15 --mint=0 --mext=46"
 
-DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro ref/YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro)"
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro"
-  echo "ref/YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro"
   #echo
 fi
 
@@ -109,13 +109,13 @@ fi
 
 ./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA rod "-l 16 --fxz  --mint=0 --mext=46"
 
-DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz.gro ref/YAML_NC15H34_smiles_az_DTA_rod_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz"
-  echo "ref/YAML_NC15H34_smiles_az_DTA_rod_lr16_fxz_rev.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro"
   #echo
 fi
 
@@ -125,13 +125,13 @@ fi
 
 ./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ves "-l 16 --fxz --mint=0 --mext=46"
 
-DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ves_mi0_mx46_lr16_fxz.gro ref/YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro)"
 
 if [ "$DIFF" != "" ]; then 
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_NC15H34_smiles_az_DTA_ves_mi0_mx46_lr16_fxz"
-  echo "ref/YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz_rev.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro"
   #echo
 fi
 

@@ -80,8 +80,6 @@ class InputParser:
         Fractions of molecular species in the output structure (i.e. its composition)
     _options['molecule']['molids'] : list
         Index(ices) of molecular species to pick up from input (only if 'names' unspecified)
-    _options['molecule']['npick'] : int
-        Number of molecules (species) to pick up from input (only used internally)
 
     _options['shape']['type'] : str
         Type of geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}
@@ -125,6 +123,8 @@ class InputParser:
     _options['flags']['smiles'] : bool
         Flag for using SMILES string from input file (set ON with the option 'shape=smiles')
     """
+    # _options['molecule']['npick'] : int
+    #     Number of molecules (species) to pick up from input (only used internally)
     # _options['shape']['nstep'] : int
     #     Number of layer steps per turn in a pitched band (ad hoc, do not use!)
     # _options['flags']['wav'] : bool
@@ -189,7 +189,7 @@ class InputParser:
                                       'names'  : [],  # names of molecules / species to pick up
                                       'mint'   : [],  # indices of interior atoms (one per molecule)
                                       'mext'   : [],  # indices of exterior atoms (one per molecule)
-                                      'fracs'  : [],  # fractions of molecular species in the shape
+                                      'fracs'  : [],  #None,  # fractions of molecular species in the shape
                                       'molids' : [],  # indices of molecules / species to pick up
                                       'molid'  : 1,   # index of the first input molecule to pick up (deprecated?)
                                       'npick'  : 1    # how many molecules to pick up (deprecated?)
@@ -367,39 +367,39 @@ class InputParser:
             sys.exit(1)
 
     def delMolNames(self) -> None:
-        self._options['molecule']['names'].clear()
+        if self._options['molecule']['names'] is not None:
+            self._options['molecule']['names'].clear()
 
     def getMolFracs(self) -> list:
         return self._options['molecule']['fracs']
 
-    def setMolFracs(self, value: (list, int), index: int = -1, append=True) -> None:
-        if index > -1:
-            if index < len(self._options['molecule']['fracs']):
-                if append:
-                    self._options['molecule']['fracs'][index].append(value)
-                else:
-                    self._options['molecule']['fracs'][index] = value
-            else:
-                print(f"\n{self.__class__.__name__}.setMolFracs(): "
-                      f"Trying to reset input molecule fraction # {index} - out of range!")
-                sys.exit(1)
-        else:
-            self._options['molecule']['fracs'].append(value)
-
     def setMolFracsFromStr(self, arg: str) -> None:
         fracs = []
-        frclist = arg.strip().replace('[', '').replace(']', '').split(';')
-        for frcl in frclist:
+        flist = arg.strip()
+        print(f"\n{self.__class__.__name__}.setMolFracsFromStr(0): flist = '{flist}'")
+        if flist.count('[')>2 and flist.count(']')>2:
+            flist = flist.strip()[1:-1].strip()
+            flist = re.split(r"\s*\]\s*,\s*\[\s*|\s*\]\s*:\s*\[\s*|\s*\]\s*\[\s*", flist)
+            flist = [ re.sub(r"\[|\]",'',frc).strip() for frc in flist ]
+            #print(f"{self.__class__.__name__}.setMolFracsFromStr(1): flist = {flist}")
+        elif flist.count('[')==1 and flist.count(']')==1:
+            flist = re.sub(r"\s*\[\s*|\s*\]\s*",'',flist).strip().split(':')
+            #print(f"{self.__class__.__name__}.setMolFracsFromStr(1): flist = {flist}")
+        else:
+            flist = flist.strip().split(':')
+            #print(f"{self.__class__.__name__}.setMolFracsFromStr(1): flist = {flist}")
+        for frcl in flist:
             fracs.append([])
             frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
             for frc in frcs:
                 fracs[-1].append(float(frc))
         self._options['molecule']['fracs'] = fracs
-        print(f"{self.__class__.__name__}.setMolFracsFromStr(): Species' fractions = "
+        print(f"{self.__class__.__name__}.setMolFracsFromStr(2): Species' fractions = "
               f"{self._options['molecule']['fracs']}")
 
     def delMolFracs(self) -> None:
-        self._options['molecule']['fracs'].clear()
+        if self._options['molecule']['fracs'] is not None:
+            self._options['molecule']['fracs'].clear()
 
     def getMolMint(self) -> list:
         return self._options['molecule']['mint']
@@ -416,7 +416,8 @@ class InputParser:
             self._options['molecule']['mint'].append(value)
 
     def delMolMint(self) -> None:
-        self._options['molecule']['mint'].clear()
+        if self._options['molecule']['mint'] is not None:
+            self._options['molecule']['mint'].clear()
 
     def getMolMext(self) -> list:
         return self._options['molecule']['mext']
@@ -433,7 +434,8 @@ class InputParser:
             self._options['molecule']['mext'].append(value)
 
     def delMolMext(self) -> None:
-        self._options['molecule']['mext'].clear()
+        if self._options['molecule']['mext'] is not None:
+            self._options['molecule']['mext'].clear()
 
     def getMolIDs(self) -> int:
         return self._options['molecule']['molids']
@@ -450,7 +452,8 @@ class InputParser:
             self._options['molecule']['molids'].append(value)
 
     def delMolIDs(self) -> None:
-        self._options['molecule']['molids'].clear()
+        if self._options['molecule']['molids'] is not None:
+            self._options['molecule']['molids'].clear()
 
     def getMolID(self) -> int:
         return self._options['molecule']['molid']
@@ -763,7 +766,8 @@ class InputParser:
         # goes through each key and updates the dictionary attribute to these new values, using setattr
         for categ, opt in argd.items():
             for opt, val in argd[categ].items():
-                if self._options[categ][opt] is not None and isinstance(self._options[categ][opt], list):
+                if (self._options[categ][opt] is not None
+                  and isinstance(self._options[categ][opt], list)):
                     if isinstance(val, list):  # and len(val) > 0:
                         for v in val:
                             self._options[categ][opt].append(v)
@@ -784,11 +788,12 @@ class InputParser:
         if self._options['molecule']['names'] == ['***']:
             self._options['molecule']['resnm'] = 'ALL'
 
-        if isinstance(self._options['molecule']['fracs'],str):
+        if len(self._options['molecule']['fracs']) == 1:
+            self._options['molecule']['fracs'] = str(self._options['molecule']['fracs'][0])
+        if isinstance(self._options['molecule']['fracs'], str):
+            print(f"\n{self.__class__.__name__}.readYaml(2): setting fracs from string "
+                  f"'{self._options['molecule']['fracs']}'")
             self.setMolFracsFromStr(self._options['molecule']['fracs'])
-        # elif len(self._options['molecule']['fracs']) > 0:
-        #     self._options['molecule']['fracs'] = [float(i) for i in self._options['molecule']['fracs']]
-        #     self._options['molecule']['fracs'] = [self._options['molecule']['fracs']]
 
         self._options['other']['nlatx'] = self._options['other']['nlatt']
         self._options['other']['nlaty'] = self._options['other']['nlatt']
@@ -826,9 +831,9 @@ class InputParser:
             try:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:n:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                              "shape=", "layers=", "lring=", "nmols=", "npick=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
+                              "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
                               "dmin=", "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
-                              "fill=", "origin=", "offset=", "shift="])  #, "tstep=" - deprecated
+                              "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -867,8 +872,8 @@ class InputParser:
                     self.setOutExt(arg.rstrip())
                 elif opt in ("-s", "--shape"):
                     self.setShapeType(arg.rstrip())
-                elif opt in ("-p", "--npick"):
-                    self.setMolNpick(max(abs(int(arg)), 1))
+                # elif opt in ("-p", "--npick"):
+                #     self.setMolNpick(max(abs(int(arg)), 1))
                 elif opt in ("-l", "--lring"):
                     self.setShapeLring(int(arg))
                 elif opt in ("-t", "--turns"):
@@ -905,7 +910,7 @@ class InputParser:
                     self.setNside(int(arg))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
-                elif opt in ("--offset", "--shift"):
+                elif opt in ("--offset"):
                     self.setShapeOffset(arg.strip())
                     # is_shift = True
                     # strl = arg.strip().replace('[', '').replace(']', '').split(',')
@@ -936,24 +941,17 @@ class InputParser:
                     self.setFlagRev(True)
                 elif opt in ("--frc"):
                     self.setFlagRandom(True)
-                    if isinstance(arg, str):
-                        self.setMolFracsFromStr(arg)
-                        # fracs = []
-                        # frclist = arg.strip().replace('[', '').replace(']', '').split(';')
-                        # for frcl in frclist:
-                        #     fracs.append([])
-                        #     frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
-                        #     for frc in frcs:
-                        #         fracs[-1].append(float(frc))
-                        # self._options['molecule']['fracs'] = fracs
-                        #print(f"{self.__class__.__name__}.parseCLI(gopt): Species' fractions = "
-                        #      f"{self._options['molecule']['fracs']}")
-                    else:
-                        #frclist = arg.strip().replace('[','').replace(']','').split(',')
-                        frclist = re.sub(r'[\[\]\(\)]', '', arg).split(',')
-                        self.setMolFracs([])
-                        for frcl in frclist:
-                            self.setMolFracs(float(frcl), 0, append=True)
+                    self.setMolFracsFromStr(arg)
+                    # fracs = []
+                    # frclist = arg.strip().replace('[', '').replace(']', '').split(':')
+                    # for frcl in frclist:
+                    #     fracs.append([])
+                    #     frcs = frcl.strip().replace('[', '').replace(']', '').split(',')
+                    #     for frc in frcs:
+                    #         fracs[-1].append(float(frc))
+                    # self._options['molecule']['fracs'] = fracs
+                    #print(f"{self.__class__.__name__}.parseCLI(gopt): Species' fractions = "
+                    #      f"{self._options['molecule']['fracs']}")
                 elif opt in ("--mint"):
                     #nums = arg.split(',')
                     nums = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -1030,25 +1028,25 @@ class InputParser:
             parser.add_argument('-x', '--xout', default='.gro', required=False, metavar='OEXT',
                                 help=hlp.FOEXT) #"output file extension {.gro*/.xyz/.pdb?}")
             # parameters
+            parser.add_argument('-r', '--rnames', default='ANY', required=False,
+                                help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
+            parser.add_argument("-m", "--molids", default='1',
+                                help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
+            # parser.add_argument("-p", "--npick", type=int, default=1,
+            #                     help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
             #shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
             parser.add_argument('-s', '--shape', default='ring', required=True,
                                 help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
-            parser.add_argument("-p", "--npick", type=int, default=1,
-                                help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
-            parser.add_argument("-m", "--molids", default='1',
-                                help=hlp.MOLIDS) #"list of molecule indices to pick up from input {1*/2,5/etc}")
-            parser.add_argument('-r', '--rnames', default='ANY', required=False,
-                                help=hlp.RNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-            parser.add_argument("-l", "--lring", type=int, default=0,
-                                help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument("-n", "--nmols", type=int, default=0,
-                                help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument("-c", "--cavr", type=float, default=0.25,
-                                help=hlp.CAVR) #"radius of internal cavity {0.5*}")
-            parser.add_argument("-t", "--turns", type=int, default=0,
-                                help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
             parser.add_argument('-f', '--fill', default='rings0', required=False,
                                 help=hlp.FILL) #"type of filling in the shape {rings*/area/fibo/mesh}")
+            parser.add_argument("-c", "--cavr", type=float, default=0.25,
+                                help=hlp.CAVR) #"radius of internal cavity {0.5*}")
+            parser.add_argument("-n", "--nmols", type=int, default=0,
+                                help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
+            parser.add_argument("-l", "--lring", type=int, default=0,
+                                help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
+            parser.add_argument("-t", "--turns", type=int, default=0,
+                                help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
             parser.add_argument("--layers", type=int, default=1,
                                 help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
             parser.add_argument("--nside", type=int, default=10,
@@ -1057,8 +1055,8 @@ class InputParser:
                                 help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
             parser.add_argument("--offset", type=str, default="",
                                 help=hlp.OFFSET) #"initial azimuth for each molecule in degrees {0.0*}")
-            parser.add_argument("--shift", type=str, default="",
-                                help=hlp.OFFSET) #"initial azimuth for each molecule in degrees {0.0*}")
+            # parser.add_argument("--shift", type=str, default="",
+            #                     help=hlp.OFFSET) #"initial azimuth for each molecule in degrees {0.0*}")
 
             #AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #parser.add_argument("--tstep", type=int, default=1,
@@ -1146,8 +1144,8 @@ class InputParser:
             if args.fill :
                 self.setShapeFill(args.fill.rstrip())
 
-            if args.npick :
-                self.setMolNpick(max(abs(int(args.npick)), 1))
+            # if args.npick :
+            #     self.setMolNpick(max(abs(int(args.npick)), 1))
     
             if args.lring :
                 self.setShapeLring(int(args.lring))
@@ -1201,8 +1199,8 @@ class InputParser:
                 print(f"{self.__class__.__name__}.parseCLI(argp): "
                       f"Read-in offset = {args.offset} ({type(args.offset)})")
 
-            if args.shift:
-                self.setShapeOffset(args.shift)
+            # if args.shift:
+            #     self.setShapeOffset(args.shift)
 
             # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
             #if args.tstep :  # elif opt in ("--tstep"):
@@ -1233,10 +1231,10 @@ class InputParser:
     
             if args.frc :
                 self.setFlagRandom(True)
-                if isinstance(args.frc, str):
-                    self.setMolFracsFromStr(args.frc)
+                self.setMolFracsFromStr(args.frc)
+                # if isinstance(args.frc, str):
                     # fracs = []
-                    # frclist = args.frc.strip().replace('[', '').replace(']', '').split(';')
+                    # frclist = args.frc.strip().replace('[', '').replace(']', '').split(':')
                     # print(f"{self.__class__.__name__}.parseCLI(argp): Species' fractions list = {frclist}")
                     # for frcl in frclist:
                     #     fracs.append([])
@@ -1246,13 +1244,7 @@ class InputParser:
                     # self._options['molecule']['fracs'] = fracs
                     # print(f"{self.__class__.__name__}.parseCLI(argp): Species' fractions = "
                     #       f"{self._options['molecule']['fracs']}")
-                else:
-                    #frclist = args.frc.strip().replace('[','').replace(']','').split(',')
-                    frclist = re.sub(r'[\[\]\(\)]', '', args.frc).split(',')
-                    self.setMolFracs([])
-                    for frcl in frclist:
-                        self.setMolFracs(float(frcl), 0, append=True)
-    
+
             if args.mint :
                 #nums = args.mint.split(',')
                 nums = re.sub(r'[\[\]\(\)]', '', args.mint).split(',')

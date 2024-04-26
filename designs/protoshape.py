@@ -211,7 +211,7 @@ class Ring(object):
         frcdN = [float(mols_ins[ms]) / ftotN for ms in range(mspc)]
         print(f"{self.__class__.__name__}.sortMolsInserts(*): "
               f"Check estimated and actual molecule numbers: {ntot} =?= {mtot}\n"
-              f"frcd0 = {frcd} -> mols_ins = {mols_ins} -> \nfrcdN = {frcdN}\n ")
+              f"frcd0 = {frcd} -> counts = {mols_ins} -> \nfrcdN = {frcdN}\n ")
 
         if nvar != 0:  # AB: in case mols' numbers sum up to 'different total'
             fdiff = []
@@ -273,10 +273,12 @@ class Ring(object):
                   f"mols_order = {mols_order} ({mtot})\n"
                   f"mols_ins   = {mols_ins} ({mspc})\n")
             sys.exit(1)
-        else:
-            print(f"{self.__class__.__name__}.sortMolsInserts(*): Finished with \n"
-                  f"mols_order = {mols_order} ({len(mols_order)} =?= {mins})\n"
-                  f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
+        # else:
+        #     print(f"{self.__class__.__name__}.sortMolsInserts(*): Molecule counts = "
+        #           f"{mols_ins} ({len(mols_ins)})\n")
+        #     print(f"{self.__class__.__name__}.sortMolsInserts(*): Finished with \n"
+        #           f"mols_order = {mols_order} ({len(mols_order)} =?= {mins})\n"
+        #           f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
     # end of Ring.sortMolsInserts()
 
     def make(self, rint: float = 0.0, alpha: float = 0.0, theta: float = 0.0,
@@ -946,10 +948,15 @@ class Ball(Ring):
 
         mols_order = None
         fracs = frcl
-        # flatten the fractions list if necessary
-        if isinstance(frcl,list) and len(frcl) > 0:
-            if isinstance(frcl[0],list):
-                fracs = frcl[0]
+        if isinstance(frcl, list):
+            lfrc = len(frcl)
+            if lfrc > self.ilayer:
+                if isinstance(frcl[self.ilayer], list):
+                    fracs = frcl[self.ilayer]
+            elif lfrc > 0:
+                if isinstance(frcl[-1], list):
+                    fracs = frcl[-1]
+
         if len(fracs) > 0:
             mols_order = [ -1 for m in range(nmols)]
             self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
@@ -992,9 +999,7 @@ class Ball(Ring):
 
         # add the outer layer in the case of vesicle
         if self.ilayer < self.layers - 1:
-        #if self.isvesicle:
             self.ilayer += 1
-            #self.isvesicle = (self.ilayer < self.layers-1)
 
             rblen = []  # 'bone' length(s) for input molecule(s)
             mmols = len(mols_inp)
@@ -1012,7 +1017,7 @@ class Ball(Ring):
                   f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin*dscl}")
             rmin = rmin + rbmax + self.dmin*dscl
 
-            self.makeRings(rmin, 0, mols_inp, mols_out, fracs, fill,
+            self.makeRings(rmin, 0, mols_inp, mols_out, frcl, fill,
                            is_flatxz, is_invert, is_pinned)
     # end of Ball.makeRings()
 
@@ -1072,12 +1077,22 @@ class Ball(Ring):
         x,y,z  = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
         xyz = npy.vstack([x, y, z]).T
 
-        frcs = frcl
+        fracs = frcl
         # flatten the fractions list if necessary
-        if isinstance(frcl,list) and len(frcl) > 0:
-            if isinstance(frcl[0],list):
-                frcs = frcl[0]
-        mplace = len(frcs)
+        if isinstance(frcl, list):
+            lfrc = len(frcl)
+            if lfrc > self.ilayer:
+                if isinstance(frcl[self.ilayer], list):
+                    fracs = frcl[self.ilayer]
+            elif lfrc > 0:
+                if isinstance(frcl[-1], list):
+                    fracs = frcl[-1]
+
+        if len(fracs) > 0:
+            mols_order = [ -1 for m in range(nmols)]
+            self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
+
+        mplace = len(fracs)
         mpick  = len(mols_inp)
 
         # Z-shift
@@ -1106,9 +1121,11 @@ class Ball(Ring):
 
             m = 0
             if mplace > 1:
-                frnd = random.random()
-                while frnd > frcs[m]:
-                     m += 1
+                m = mols_order[ntot]
+                mols_order[ntot] = -m-1
+                # frnd = random.random()
+                # while frnd > fracs[m]:
+                #      m += 1
             elif mpick > 1:
                 m = imol % mpick
             ntot += 1
@@ -1123,13 +1140,13 @@ class Ball(Ring):
             # mext = mols_inp[m][0].getBoneExt()  # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
 
             vec0 = xyz[imol]*rmin
-            if imol > 0:
-                #dVecs = mVecs-vec0
-                for vecD in (mVecs-vec0):
-                    norm2 = vecD[0]*vecD[0] + vecD[1]*vecD[1] + vecD[2]*vecD[2]
-                    if norm2 < sdmin2:
-                        dRange.append(norm2)
-            mVecs.append(vec0)
+            # if imol > 0:
+            #     #dVecs = mVecs-vec0
+            #     for vecD in (mVecs-vec0):
+            #         norm2 = vecD[0]*vecD[0] + vecD[1]*vecD[1] + vecD[2]*vecD[2]
+            #         if norm2 < sdmin2:
+            #             dRange.append(norm2)
+            # mVecs.append(vec0)
 
             if mpick > 1:
                 # AB: if more than one species, make sure the head atoms are placed on the outer surface
@@ -1162,24 +1179,23 @@ class Ball(Ring):
         #     print(f"\n{self.__class__.__name__}.makeFibo(warn): Found {dRange[izero]} distance "
         #           f"for molecule pair {izero}!!!")
         # else:
-        minSep = min(dRange)
-        minIdx = dRange.index(minSep)
-        minSep = sqrt(minSep)
-        maxSep = max(dRange)
-        maxIdx = dRange.index(maxSep)
-        maxSep = sqrt(maxSep)
-        rmin1 = rmin * self.dmin / minSep
-        #self.rint = rmin1
 
-        print(f"\n{self.__class__.__name__}.makeFibo({nmols}): "
-              f"Rmin = {rmin:.5f} ~> {rmin1:.5f}\n"
-              f"Distances = {minSep} ({minIdx}) ~ {maxSep} ({maxIdx})")
+        # minSep = min(dRange)
+        # minIdx = dRange.index(minSep)
+        # minSep = sqrt(minSep)
+        # maxSep = max(dRange)
+        # maxIdx = dRange.index(maxSep)
+        # maxSep = sqrt(maxSep)
+        # rmin1 = rmin  # * self.dmin / minSep
+        # #self.rint = rmin1
+
+        # print(f"\n{self.__class__.__name__}.makeFibo({nmols}): "
+        #       f"Rmin = {rmin:.5f} ~> {rmin1:.5f}\n"
+        #       f"Distances = {minSep} ({minIdx}) ~ {maxSep} ({maxIdx})")
 
         # add the outer layer in the case of vesicle
         if self.ilayer < self.layers - 1:
-        #if self.isvesicle:
             self.ilayer += 1
-            #self.isvesicle = (self.ilayer < self.layers-1)
 
             rblen = []  # 'bone' length(s) for input molecule(s)
             mmols = len(mols_inp)
@@ -1192,12 +1208,13 @@ class Ball(Ring):
             # AB: adjustment for multicomponent vesicles (hard-coded for now)
             dscl = 1.0 #1.25 #1.5
             #self.dmin *= dscl  # do not adjust dmin!
-            print(f"\n{self.__class__.__name__}.makeUniArea(info): "
+            print(f"\n{self.__class__.__name__}.makeFibo(info): "
                   f"Outer layer ({self.ilayer}) rmin -> {rmin} "
                   f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin*dscl}\n")
             rmin = rmin + rbmax + self.dmin*dscl
 
-            self.makeFibo(rmin, 0, mols_inp, mols_out, frcl, is_flatxz, is_invert, is_pinned)
+            self.makeFibo(rmin, 0, mols_inp, mols_out, frcl,
+                          is_flatxz, is_invert, is_pinned)
     # end of Ball.makeFibo()
 
 # end of class Ball

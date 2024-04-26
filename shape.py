@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+#!/usr/bin/env python3
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
@@ -150,7 +151,7 @@ def main(argv):
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
           f"BUFF = {BUFF}, DMIN = {DMIN}, RMIN = {inpPars.getShapeRadius()},\n")
 
-    if len(inpPars.getMolIDs()) >= 1:
+    if len(inpPars.getMolIDs()) > 0:
         inpPars.setMolID(inpPars.getMolIDs()[0])
     else:
         inpPars.delMolIDs()
@@ -171,6 +172,8 @@ def main(argv):
                   f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
         if not inpPars.getShapeType()=='ves':
             inpPars.setShapeLayers(1)
+    elif inpPars.getShapeType()=='ves':
+        inpPars.setShapeLayers(2)
 
     ishape = 1  # ring
     if inpPars.getShapeType() == 'rod':  ishape = 2
@@ -223,7 +226,6 @@ def main(argv):
     if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         inpPars.setFlagPin(ishape < 0)
         ishape = abs(ishape)
-        #nmols  = max(inpPars.getShapeLring(),inpPars.getShapeNmols())
         if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
             # min radius of the interior surface
             inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
@@ -283,11 +285,17 @@ def main(argv):
 
     sfrc  = ''
     fmax  = 0
-    msurf = len(inpPars.getMolFracs())
+    # AB: get a copy of the input for fractions as it's going to be adjusted below!
+    inpFracs = []
+    for frcs in inpPars.getMolFracs():
+        inpFracs.append(frcs.copy())
+    msurf = len(inpFracs)
     print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
-    if msurf > 2:
-        print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
-              f"are not supported yet - FULL STOP!!!")
+    if msurf > inpPars.getShapeLayers():  # 2:
+        # print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
+        #       f"are not supported yet - FULL STOP!!!")
+        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {inpPars.getShapeLayers()} "
+              f"number of (mono-)layers - FULL STOP!!!")
         sys.exit(1)
     elif msurf > 0:
         fmax = max([ len(frcs) for frcs in inpPars.getMolFracs() ])
@@ -297,7 +305,7 @@ def main(argv):
             sys.exit(1)
         fmin = min([ len(frcs) for frcs in inpPars.getMolFracs() ])
         if fmin > 0:
-            for frcs in inpPars.getMolFracs():
+            for frcs in inpFracs:
                 fsum = 0
                 for frc in frcs:
                     fsum += frc
@@ -309,8 +317,10 @@ def main(argv):
                 for i in range(1, len(frcs)):
                     frcs[i] = frcs[i-1] + frcs[i]
             sfrc = sfrc[1:]
-            print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()} / "
-                  f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]} -> '{sfrc}'")
+            print(f"{sname}::main(): Species' fractions from input = {inpFracs} / "
+                  f"{[ sum(frcs) for frcs in inpFracs ]} -> '{sfrc}'")
+            # print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()} / "
+            #       f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]} -> '{sfrc}'")
         else:
             print(f"{sname}::main(): Min number of species' fractions ({fmin}) < 2 "
                   f"does not make sense for random placement ({inpPars.getMolNpick()}) - FULL STOP!!!")
@@ -442,7 +452,9 @@ def main(argv):
         elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
             if inpPars.getShapeLring() > 1:
                 inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
-            if inpPars.getShapeLayers() > 1:
+            if inpPars.getShapeLayers() > 2:
+                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()))
+            elif ishape != 5 and inpPars.getShapeLayers() > 1:
                 inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()))
         else:
             rm = round(inpPars.getShapeRadius() * 10., 2)
@@ -735,8 +747,12 @@ def main(argv):
                 mols_inp = []
                 for i in range(len(inpPars.getMolNames())):
                     for j in range(len(mols_in)):
-                        if (inpPars.getMolNames()[i])[:slen] == (mols_in[j][0].getName())[:slen]:
-                        #if inpPars.getMolNames()[i] == mols_in[j][0].getName():
+                        if slen == 4:
+                            if (inpPars.getMolNames()[i])[:slen] == (mols_in[j][0].getName())[:slen]:
+                                mols_inp.append(mols_in[j])
+                                mols_inp[-1].indx = i
+                                break
+                        elif inpPars.getMolNames()[i] == mols_in[j][0].getName():
                             mols_inp.append(mols_in[j])
                             mols_inp[-1].indx = i
                             break
@@ -744,10 +760,13 @@ def main(argv):
                     print(f"\n{sname}::main(): Numbers of read-in and expected "
                           f"distinct molecules (species) differ - FULL STOP!!! ")
                     sys.exit(1)
+
+                print(f"{sname}::main(): Read-in {mols_in}")
+
                 mols_in = mols_inp
 ##### - Ordering species - DONE
 
-                print(f"{sname}::main(): Read-in {mols_in}")
+                print(f"{sname}::main(): Ordered {mols_inp}")
 
                 mmols = len(mols_in)
                 if mmols > 0:
@@ -897,7 +916,8 @@ def main(argv):
                             axyz_inc.append(axyz_inp[ia])
                             for isf in range(msurf):
                                 mplace = 1
-                                if len(inpPars.getMolFracs()) > 0: mplace = len(inpPars.getMolFracs()[isf])
+                                #if len(inpPars.getMolFracs()) > 0: mplace = len(inpPars.getMolFracs()[isf])
+                                if len(inpFracs) > 0: mplace = len(inpFracs[isf])
                                 if latms == 1:
                                     print(f"\n{sname}::main(): ... generating layer {isf} with mplace = {mplace} ...")
                                 iam = ia
@@ -916,7 +936,8 @@ def main(argv):
                                 m = 0
                                 if mplace > 1:
                                     frnd = random.random()
-                                    while frnd > inpPars.getMolFracs()[0][m]:
+                                    #while frnd > inpPars.getMolFracs()[0][m]:
+                                    while frnd > inpFracs[0][m]:
                                         m += 1
 
                                 mols_in[m][0].alignBoneWithVec(tvec,
@@ -995,7 +1016,7 @@ def main(argv):
                 #     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=inpPars.getShapeLring(),
-                #                                               frcl=inpPars.getMolFracs(),
+                #                                               frcl=inpFracs,
                 #                                               is_flatxz=inpPars.getFlagFxz(),
                 #                                               is_invert=inpPars.getFlagRev(),
                 #                                               is_pinned=inpPars.getFlagPin())
@@ -1012,14 +1033,11 @@ def main(argv):
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
-                        #Ball(isvesicle=True, nlayers=3, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                        #Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                        #     mols_inp=mols_in, mols_out=mols_out).makeRings(
                         ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
                                      rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
-                                        frcl=inpPars.getMolFracs(),
+                                        frcl=inpFracs,
                                         fill=inpPars.getShapeFill(),
                                         is_flatxz=inpPars.getFlagFxz(),
                                         is_invert=inpPars.getFlagRev(),
@@ -1027,12 +1045,11 @@ def main(argv):
 
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
-                        #ballO = Ball(isvesicle=True, rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
                                      rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),
-                                       frcl=inpPars.getMolFracs(),
+                                       frcl=inpFracs,
                                        is_flatxz=inpPars.getFlagFxz(),
                                        is_invert=inpPars.getFlagRev(),
                                        is_pinned=inpPars.getFlagPin())
@@ -1085,7 +1102,7 @@ def main(argv):
                 #     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=inpPars.getShapeLring(),
-                #                                               frcl=inpPars.getMolFracs(),
+                #                                               frcl=inpFracs,
                 #                                               is_flatxz=inpPars.getFlagFxz(),
                 #                                               is_invert=inpPars.getFlagRev(),
                 #                                               is_pinned=inpPars.getFlagPin())
@@ -1103,12 +1120,10 @@ def main(argv):
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
-                        #Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                        #     mols_inp=mols_in, mols_out=mols_out).makeRings(
                         ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
-                                        frcl=inpPars.getMolFracs(),
+                                        frcl=inpFracs,
                                         fill=inpPars.getShapeFill(),
                                         is_flatxz=inpPars.getFlagFxz(),
                                         is_invert=inpPars.getFlagRev(),
@@ -1119,7 +1134,7 @@ def main(argv):
                         ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),
-                                       frcl=inpPars.getMolFracs(),
+                                       frcl=inpFracs,
                                        is_flatxz=inpPars.getFlagFxz(),
                                        is_invert=inpPars.getFlagRev(),
                                        is_pinned=inpPars.getFlagPin())
@@ -1177,7 +1192,7 @@ def main(argv):
                     Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                         mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                              nlring=inpPars.getShapeLring(),
-                                                             frcs=inpPars.getMolFracs(),
+                                                             frcs=inpFracs,
                                                              is_flatxz=inpPars.getFlagFxz(),
                                                              is_invert=inpPars.getFlagRev())
                                                              # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
@@ -1215,14 +1230,11 @@ def main(argv):
                 else:  # ring/stack/spiral (depending on input)
 
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
-                         #mols_inp=mols_in, mols_out=mols_out).makeNew(
-                         #                                     alpha=[inpPars.getAlpha()],
-                         #                                     theta=[inpPars.getTheta()],
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),
                                                               nmols=inpPars.getShapeLring(),
-                                                              frcs=inpPars.getMolFracs(),
+                                                              frcs=inpFracs,
                                                               is_flatxz=inpPars.getFlagFxz(),
                                                               is_invert=inpPars.getFlagRev())
                                                               #is_pinned=inpPars.getFlagPin())

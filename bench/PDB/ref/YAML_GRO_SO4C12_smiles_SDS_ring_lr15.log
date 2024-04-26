@@ -123,8 +123,8 @@ shape.py::main(): Molecule distribution = [15]
 
 shape.py::main(): MolSys resetting Elem.Mass... 630.0 -> 3980.8199999999993 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 4.208830770852057e-15 -6.182501095224262e-16 0.016545426070524092 ], Mass = 3980.819999999971
-shape.py::main(): MolSys Rcog = Vec3 => [ 1.917337540939953e-16 -9.24833402100448e-16 0.04159230255489434 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ 4.66576914122446e-15 -6.182501095224262e-16 0.016545426070524092 ], Mass = 3980.819999999971
+shape.py::main(): MolSys Rcog = Vec3 => [ 9.135549459772716e-16 -9.24833402100448e-16 0.04159230255489434 ], Ntot = 1
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-28.79746561017603, -29.27953824039382, -1.372427602644548] @ (337, 463, 9)
@@ -135,7 +135,7 @@ shape.py::main(): MolSys cbox [2.47133, 1.23678, 2.10969] -> [68.23828373 68.559
 shape.py::main(): MolSys placing structure COG at origin...
 
 shape.py::main(): MolSys Rcom = Vec3 => [ -1.5992842963033994e-15 7.996421481516997e-16 -0.025046876484370383 ], Mass = 3980.8199999999993
-shape.py::main(): MolSys Rcog = Vec3 => [ -4.500103993147301e-15 1.8947806286936005e-15 -5.551115123125783e-17 ], Ntot = 1
+shape.py::main(): MolSys Rcog = Vec3 => [ -4.973799150320701e-15 1.8947806286936005e-15 -5.551115123125783e-17 ], Ntot = 1
 
 pdbFile.writeOutMols(): Ready for writing PDB file './YAML_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './YAML_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' from line # 0 ...

@@ -123,8 +123,8 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting Elem.Mass... 630.0 -> 3980.8199999999993 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -4.812132212984369e-15 -1.0602398125047163e-15 -0.01884726357087572 ], Mass = 3980.8199999999724
-shape.py::main(): MolSys Rcog = Vec3 => [ 1.1898771209950883e-15 1.965270979463452e-15 -0.04496993055208056 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -4.3551938426119656e-15 -1.0602398125047163e-15 -0.01884726357087572 ], Mass = 3980.8199999999724
+shape.py::main(): MolSys Rcog = Vec3 => [ 1.1898771209950883e-15 3.4089133632300046e-15 -0.04496993055208056 ], Ntot = 1
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-28.44470507881001, -28.92087246029881, -1.4419216906546983] @ (337, 463, 5)
@@ -134,8 +134,8 @@ shape.py::main(): MolSys cbox [1.2411, 1.2368000000000001, 2.8418, 90.0, 90.0, 9
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -3.655506962979198e-15 -3.3699204814964483e-15 0.026122666981204915 ], Mass = 3980.8199999999993
-shape.py::main(): MolSys Rcog = Vec3 => [ -3.315866100213801e-15 -1.7763568394002505e-15 7.930164461608259e-17 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -3.655506962979198e-15 -2.3418091481585492e-15 0.026122666981204915 ], Mass = 3980.8199999999993
+shape.py::main(): MolSys Rcog = Vec3 => [ -3.315866100213801e-15 -1.1842378929335002e-15 7.930164461608259e-17 ], Ntot = 1
 
 pdbFile.writeOutMols(): Ready for writing PDB file './YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' from line # 0 ...

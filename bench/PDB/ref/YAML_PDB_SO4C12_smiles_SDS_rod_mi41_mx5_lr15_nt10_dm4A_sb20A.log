@@ -207,8 +207,8 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting Elem.Mass... 8736.0 -> 55200.70399999988 (True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -2.705691634961274e-16 -1.4571089109306198e-16 -0.018620854036505367 ], Mass = 55200.70399999988
-shape.py::main(): MolSys Rcog = Vec3 => [ -1.474514954580286e-16 9.180690395938795e-17 -0.02545450371594742 ], Ntot = 1
+shape.py::main(): MolSys Rcom = Vec3 => [ -1.8149501452404363e-16 -1.4571089109306198e-16 -0.018620854036505367 ], Mass = 55200.70399999988
+shape.py::main(): MolSys Rcog = Vec3 => [ -1.4638397331896596e-16 9.180690395938795e-17 -0.02545450371594742 ], Ntot = 1
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-2.7344930145143502, -2.780268717753781, -4.595583215112868] @ (1513, 1681, 1)
@@ -219,7 +219,7 @@ shape.py::main(): MolSys cbox [2.4713000000000003, 1.2368000000000001, 2.1097, 9
 shape.py::main(): MolSys placing structure COG at origin...
 
 shape.py::main(): MolSys Rcom = Vec3 => [ -8.5920512194893e-18 -1.6520709072833038e-16 0.006833649679442957 ], Mass = 55200.70399999988
-shape.py::main(): MolSys Rcog = Vec3 => [ -1.8214596497756474e-17 -1.2205996326070397e-17 5.764619550938313e-17 ], Ntot = 1
+shape.py::main(): MolSys Rcog = Vec3 => [ 2.0216200508498946e-17 -1.1138474187007745e-17 5.764619550938313e-17 ], Ntot = 1
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_PDB_SO4C12_smiles_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_PDB_SO4C12_smiles_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A.gro' from line # 0 ...

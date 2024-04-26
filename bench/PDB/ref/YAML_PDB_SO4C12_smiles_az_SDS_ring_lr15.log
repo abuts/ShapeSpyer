@@ -134,7 +134,7 @@ shape.py::main(): MolSys cbox [1.2364000000000002, 1.2368000000000001, 2.8406000
 
 shape.py::main(): MolSys placing structure COG at origin...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ 4.569383703723997e-16 2.2846918518619986e-16 -0.026067128118435867 ], Mass = 3980.8199999999993
+shape.py::main(): MolSys Rcom = Vec3 => [ 4.569383703723997e-16 1.1423459259309993e-15 -0.026067128118435867 ], Mass = 3980.8199999999993
 shape.py::main(): MolSys Rcog = Vec3 => [ 9.473903143468002e-16 9.473903143468002e-16 -7.401486830834375e-17 ], Ntot = 1
 
 pdbFile.writeOutMols(): Ready for writing PDB file './YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' ...

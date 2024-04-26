@@ -337,7 +337,7 @@ class pdbFile(ioFile):
                         self._fio.write("HEADER    " + rems + "\n")
                         nlines += 1
 
-                    if isinstance(gbox, list): #or isinstance(gbox, npy.array):
+                    if isinstance(gbox, list) or isinstance(gbox, npy.ndarray):
                         self._fio.write('CRYST1')
                         if len(gbox) == 3:
                             self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*gbox)) # + "\n")

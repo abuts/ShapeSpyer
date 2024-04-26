@@ -119,6 +119,7 @@ else
     exit 1
 fi
 
+[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
 
 if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
 
@@ -148,12 +149,14 @@ else
         cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
 
         if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-          sed -i" " 's/CONFIG_CLI_/CONFIG_YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+          sed 's/CONFIG_CLI_/CONFIG_YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
+  	      mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
         else
-          sed -i" " 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml
+          sed 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
+          mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
         fi
-        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
 
+        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
     else
         exit 1
     fi
@@ -206,7 +209,7 @@ fi
 NEWTEST1="FALSE"
 NEWTEST2="FALSE"
 
-[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
+#[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
 
 
 if [ -f ./${REFDIR}/${CLIOUT} ]; then

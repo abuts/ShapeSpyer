@@ -1,0 +1,138 @@
+#!/bin/bash
+
+if [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multi-component systems    //
+//   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+//   Aggregator for CI/CD testing of shape.py - sctructure generation script     //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+ The script aggregates all the test runs of 'shape.py' via calls 
+ of 'test_shape_for.bsh' from within the current directory. 
+ In some cases extra comparisons of equivivalent outputs are done.
+
+ Adding new tests must be done as follows:
+
+ 1. Run shape.py with arguments not covered by the current set of tests.
+
+ 2. If all goes alright and the developer is satisfied that the outputs 
+ are correct to the best of their judgement, then run 'test_shape_for.bsh' 
+ with the same arguments which will create a NEW TEST. - Then run it again 
+ by repeating the same command, to ascertain that the test would pass next time.
+
+ 3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
+ can be added to this script.
+
+ NOTE: In case any files remain after unsuccessful test runs, clean current directory
+ as follows:
+
+ > test_shapes_all.bsh --clean
+
+EOF
+   exit 0
+
+elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
+
+  rm CLI* YAML* *yaml *log *diff
+  exit 0
+
+fi
+
+./test_shape_for.bsh DTA.sml ".gro" NC15H34 smiles ""
+
+./test_shape_for.bsh DTA.sml ".gro" NC15H34 smiles "--alignz"
+
+./test_shape_for.bsh DTA.sml ".gro" C15H34N smiles " "
+
+./test_shape_for.bsh DTA.sml ".gro" C15H34N smiles "--alignz"
+
+./test_shape_for.bsh SDS-DTA.sml ".gro" "SDS,DTA" smiles ""
+
+./test_shape_for.bsh SDS-DTA.sml ".gro" 'SO4C12,NC15H34' smiles ""
+
+./test_shape_for.bsh SDS-DTA.sml ".gro" [SO4C12,NC15H34] smiles "--alignz"
+
+./test_shape_for.bsh SDS-DTA.sml ".gro" '[NC15H34,SO4C12]' smiles "--alignz"
+
+./test_shape_for.bsh CTA.sml ".gro" CTA10 smiles ""
+
+./test_shape_for.bsh CTA.sml ".gro" C13H30N smiles ""
+
+./test_shape_for.bsh CTA.sml ".gro" NC13H30 smiles "--alignz"
+
+./test_shape_for.bsh CTA.sml ".gro" NC19H42 smiles "--alignz"
+
+./test_shape_for.bsh CTA.sml ".gro" CTA16 smiles ""
+
+./test_shape_for.bsh CTA.sml ".gro" C19H42N smiles ""
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ring "-l 15"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ring "-l 15 --rev"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ring "-l 15 --mint=0 --mext=46"
+
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ring_mi0_mx46_lr15.gro ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "TEST FAILED! - Files must not differ: "
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ring_mi0_mx46_lr15.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro"
+  #echo
+fi
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ball "-l 15"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ball "-l 15 --rev"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ball "-l 15 --mint=0 --mext=46"
+
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro ref/YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "TEST FAILED! - Files must not differ: "
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ball_mi0_mx46_lr15.gro"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ball_lr15_rev.gro"
+  #echo
+fi
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA rod "-l 16 --fxz"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA rod "-l 16 --fxz --rev"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA rod "-l 16 --fxz  --mint=0 --mext=46"
+
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz.gro ref/YAML_NC15H34_smiles_az_DTA_rod_lr16_fxz_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "TEST FAILED! - Files must not differ: "
+  echo "ref/YAML_NC15H34_smiles_az_DTA_rod_mi0_mx46_lr16_fxz"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_rod_lr16_fxz_rev.gro"
+  #echo
+fi
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ves "-l 16 --fxz"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ves "-l 16 --fxz --rev"
+
+./test_shape_for.bsh NC15H34_smiles_az.gro ".gro" DTA ves "-l 16 --fxz --mint=0 --mext=46"
+
+DIFF="$(diff -q ref/YAML_NC15H34_smiles_az_DTA_ves_mi0_mx46_lr16_fxz.gro ref/YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz_rev.gro)"
+
+if [ "$DIFF" != "" ]; then 
+  echo
+  echo "TEST FAILED! - Files must not differ: "
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ves_mi0_mx46_lr16_fxz"
+  echo "ref/YAML_NC15H34_smiles_az_DTA_ves_lr16_fxz_rev.gro"
+  #echo
+fi
+
+

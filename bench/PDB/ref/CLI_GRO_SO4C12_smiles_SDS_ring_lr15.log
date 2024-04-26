@@ -157,6 +157,9 @@ shape.py::main(): Read-in INI box: (   2.471   1.237   2.110); (   1.236   0.618
 shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: None;
  rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
 shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...

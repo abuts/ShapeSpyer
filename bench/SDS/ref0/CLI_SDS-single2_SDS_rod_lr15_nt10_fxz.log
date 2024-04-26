@@ -122,126 +122,90 @@ Rod.make(cap1): Placing 0-th disc of 1 mols at zorg = -3.4436620731892154, theta
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.8040000000000003 -0.2669999999999999 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.27380015  0.21234408]; Pmax = 0.34649175120588427
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -1.161 0.28173830880607087 0.7989546453654898 ]
 Rod.make(cap1): Placing 1-th disc of 5 mols at zorg = -3.352799958154505, theta = -67.5, rmin = 0.45679469925207794
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -3.80201726753132e-17 4.2854070010825517e-17 -1.4372285830722962 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.28942579 -0.19049736]; Pmax = 0.3464917512058843
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -3.80201726753132e-17 -1.2005221455849424 -0.7901724988634611 ]
 Rod.make(cap1): Placing 2-th disc of 10 mols at zorg = -3.094046546397287, theta = -45.0, rmin = 0.844046546397287
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.550003567263321 -2.1033511677504582e-17 -1.327826071440692 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.32323027 -0.12481477]; Pmax = 0.3464917512058843
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.550003567263321 -1.238683391752417 -0.47831530499697594 ]
 Rod.make(cap1): Placing 3-th disc of 13 mols at zorg = -2.706794699252078, theta = -22.5, rmin = 1.1027999581545054
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 -2.634241033888302e-17 -1.0162740772055538 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.          0.15419934 -0.31028873]; Pmax = 0.34649175120588444
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 -0.4522727854757566 -0.910089186573492 ]
 Rod.make(tube): Placing 0-th disc of 15 mols at zorg = -2.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 -3.826517331411923e-17 -0.5500035672633209 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.         -0.26125873 -0.22759704]; Pmax = 0.34649175120588444
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 -0.4147089554032633 -0.3612760804574702 ]
 Rod.make(tube): Placing 1-th disc of 15 mols at zorg = -1.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.419235378898564e-17 1.3002873453948874e-17 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.419235378898564e-17 1.3002873453948874e-17 ]
 Rod.make(tube): Placing 2-th disc of 15 mols at zorg = -1.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 3.8362843334579086e-34 1.5407439555097887e-33 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -3.8362843334579086e-34 1.5407439555097887e-33 ]
 Rod.make(tube): Placing 3-th disc of 15 mols at zorg = -0.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.7841574398437094e-51 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.7841574398437094e-51 0.0 ]
 Rod.make(tube): Placing 4-th disc of 15 mols at zorg = -0.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.939292125784183e-68 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.939292125784183e-68 0.0 ]
 Rod.make(tube): Placing 5-th disc of 15 mols at zorg = 0.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.1387283458199254e-84 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.1387283458199254e-84 0.0 ]
 Rod.make(tube): Placing 6-th disc of 15 mols at zorg = 0.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -7.446930302458611e-102 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 7.446930302458611e-102 0.0 ]
 Rod.make(tube): Placing 7-th disc of 15 mols at zorg = 1.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -7.528397639575899e-119 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 7.528397639575899e-119 0.0 ]
 Rod.make(tube): Placing 8-th disc of 15 mols at zorg = 1.75, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 6.986848707113871e-135 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -6.986848707113871e-135 0.0 ]
 Rod.make(tube): Placing 9-th disc of 15 mols at zorg = 2.25, theta = 0.0, rmin = 1.1936620731892151
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 1.1946127597299242e-151 0.0 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -1.1946127597299242e-151 0.0 ]
 Rod.make(cap2): Placing 0-th disc of 13 mols at zorg = 2.706794699252078, theta = 22.5, rmin = 1.1027999581545054
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 -9.123742709119571e-168 0.0 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.4372285830722966 9.123742709119571e-168 0.0 ]
 Rod.make(cap2): Placing 1-th disc of 10 mols at zorg = 3.094046546397287, theta = 45.0, rmin = 0.844046546397287
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 -4.508699235225198e-184 0.550003567263321 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058843
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.3278260714406924 4.508699235225198e-184 0.550003567263321 ]
 Rod.make(cap2): Placing 2-th disc of 5 mols at zorg = 3.352799958154505, theta = 67.5, rmin = 0.45679469925207794
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 -2.4810570787567073e-200 1.016274077205554 ]
 
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00 -2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
-
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.016274077205554 2.4810570787567073e-200 1.016274077205554 ]
 Rod.make(cap2): Placing 3-th disc of 1 mols at zorg = 3.4436620731892154, theta = 90.0, rmin = 7.30907218597383e-17
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.5500035672633211 4.298088436082126e-217 1.3278260714406924 ]
-
-Molecule.alignBoneWithVec(): Vmax = [ 0.00000000e+00  2.53194357e-17 -3.46491751e-01]; Pmax = 0.3464917512058844
 
 Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.5500035672633211 -4.298088436082126e-217 1.3278260714406924 ]
 

@@ -16,7 +16,7 @@ Output file 'ref/CLI_DTA_NC15H34_smiles.gro' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_DTA_NC15H34_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_DTA_NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_DTA_NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_NC15H34_smiles.gro' -> './ref/CLI_DTA_NC15H34_smiles.gro'
 renamed 'CLI_DTA_NC15H34_smiles.log' -> './ref/CLI_DTA_NC15H34_smiles.log'
@@ -24,8 +24,6 @@ renamed 'dumpC_DTA_NC15H34_smiles.yaml' -> './ref/dumpC_DTA_NC15H34_smiles.yaml'
 renamed 'dumpY_DTA_NC15H34_smiles.yaml' -> './ref/dumpY_DTA_NC15H34_smiles.yaml'
 renamed 'YAML_DTA_NC15H34_smiles.gro' -> './ref/YAML_DTA_NC15H34_smiles.gro'
 renamed 'YAML_DTA_NC15H34_smiles.log' -> './ref/YAML_DTA_NC15H34_smiles.log'
-removed 'dumpC_CTA_CTA10_smiles.yaml'
-removed 'input_CTA_CTA10_smiles.yaml'
 removed 'input_DTA_NC15H34_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -46,7 +44,7 @@ Output file 'ref/CLI_DTA_NC15H34_smiles_az.gro' not found! - NEW CLI TEST PENDIN
 Output file 'ref/YAML_DTA_NC15H34_smiles_az.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_DTA_NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_DTA_NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_NC15H34_smiles_az.gro' -> './ref/CLI_DTA_NC15H34_smiles_az.gro'
 renamed 'CLI_DTA_NC15H34_smiles_az.log' -> './ref/CLI_DTA_NC15H34_smiles_az.log'
@@ -74,7 +72,7 @@ Output file 'ref/CLI_DTA_C15H34N_smiles.gro' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_DTA_C15H34N_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_DTA_C15H34N_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_DTA_C15H34N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_C15H34N_smiles.gro' -> './ref/CLI_DTA_C15H34N_smiles.gro'
 renamed 'CLI_DTA_C15H34N_smiles.log' -> './ref/CLI_DTA_C15H34N_smiles.log'
@@ -102,7 +100,7 @@ Output file 'ref/CLI_DTA_C15H34N_smiles_az.gro' not found! - NEW CLI TEST PENDIN
 Output file 'ref/YAML_DTA_C15H34N_smiles_az.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_DTA_C15H34N_smiles_az.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_DTA_C15H34N_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_C15H34N_smiles_az.gro' -> './ref/CLI_DTA_C15H34N_smiles_az.gro'
 renamed 'CLI_DTA_C15H34N_smiles_az.log' -> './ref/CLI_DTA_C15H34N_smiles_az.log'
@@ -130,7 +128,7 @@ Output file 'ref/CLI_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW CLI TEST PENDI
 Output file 'ref/YAML_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_SDS-DTA_smiles.gro' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.gro'
 renamed 'CLI_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.log'
@@ -158,7 +156,7 @@ Output file 'ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW CLI TES
 Output file 'ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro'
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.log'
@@ -186,7 +184,7 @@ Output file 'ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW CLI 
 Output file 'ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro'
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
@@ -214,7 +212,7 @@ Output file 'ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW CLI 
 Output file 'ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro'
 renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
@@ -242,7 +240,7 @@ Output file 'ref/CLI_CTA_CTA10_smiles.gro' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_CTA_CTA10_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_CTA_CTA10_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_CTA_CTA10_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_CTA10_smiles.gro' -> './ref/CLI_CTA_CTA10_smiles.gro'
 renamed 'CLI_CTA_CTA10_smiles.log' -> './ref/CLI_CTA_CTA10_smiles.log'
@@ -270,7 +268,7 @@ Output file 'ref/CLI_CTA_C13H30N_smiles.gro' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_CTA_C13H30N_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_CTA_C13H30N_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_CTA_C13H30N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_C13H30N_smiles.gro' -> './ref/CLI_CTA_C13H30N_smiles.gro'
 renamed 'CLI_CTA_C13H30N_smiles.log' -> './ref/CLI_CTA_C13H30N_smiles.log'
@@ -298,7 +296,7 @@ Output file 'ref/CLI_CTA_NC13H30_smiles_az.gro' not found! - NEW CLI TEST PENDIN
 Output file 'ref/YAML_CTA_NC13H30_smiles_az.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_CTA_NC13H30_smiles_az.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_CTA_NC13H30_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_NC13H30_smiles_az.gro' -> './ref/CLI_CTA_NC13H30_smiles_az.gro'
 renamed 'CLI_CTA_NC13H30_smiles_az.log' -> './ref/CLI_CTA_NC13H30_smiles_az.log'
@@ -326,7 +324,7 @@ Output file 'ref/CLI_CTA_NC19H42_smiles_az.gro' not found! - NEW CLI TEST PENDIN
 Output file 'ref/YAML_CTA_NC19H42_smiles_az.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_CTA_NC19H42_smiles_az.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_CTA_NC19H42_smiles_az.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_NC19H42_smiles_az.gro' -> './ref/CLI_CTA_NC19H42_smiles_az.gro'
 renamed 'CLI_CTA_NC19H42_smiles_az.log' -> './ref/CLI_CTA_NC19H42_smiles_az.log'
@@ -354,7 +352,7 @@ Output file 'ref/CLI_CTA_CTA16_smiles.gro' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_CTA_CTA16_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_CTA_CTA16_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_CTA_CTA16_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_CTA16_smiles.gro' -> './ref/CLI_CTA_CTA16_smiles.gro'
 renamed 'CLI_CTA_CTA16_smiles.log' -> './ref/CLI_CTA_CTA16_smiles.log'
@@ -382,7 +380,7 @@ Output file 'ref/CLI_CTA_C19H42N_smiles.gro' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_CTA_C19H42N_smiles.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_CTA_C19H42N_smiles.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_CTA_C19H42N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_C19H42N_smiles.gro' -> './ref/CLI_CTA_C19H42N_smiles.gro'
 renamed 'CLI_CTA_C19H42N_smiles.log' -> './ref/CLI_CTA_C19H42N_smiles.log'
@@ -410,7 +408,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_ring_lr15.gro' not found! - NEW CLI T
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_ring_lr15.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_ring_lr15.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_ring_lr15.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15.log'
@@ -438,7 +436,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' not found! - NEW C
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.log'
@@ -466,7 +464,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro' not found! - 
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log'
@@ -494,7 +492,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro' not found! - NEW
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log'
@@ -522,7 +520,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro' not found! -
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
@@ -550,7 +548,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro' not fou
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log'
@@ -578,7 +576,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro' not found! - 
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log'
@@ -606,7 +604,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro' not found
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log'
@@ -634,7 +632,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro' not 
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
@@ -662,7 +660,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro' not found! -
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
@@ -690,7 +688,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro' not foun
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log'
@@ -718,7 +716,7 @@ Output file 'ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro' not
 Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log'

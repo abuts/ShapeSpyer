@@ -49,7 +49,7 @@ shape.py::main(): base name = 'CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz' => 'CLI_SO
 
 shape.py::main(): input-based output file name = 'CLI_SO4C12_smiles_az_SDS_ves_lr16_fxz.gro'
 shape.py::main(): Using Nmol = 16
-shape.py::main(): Using Nlay = 1
+shape.py::main(): Using Nlay = 2
 shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
 shape.py::main(): Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
 shape.py::main(): Using Rbuf = 1.0 for solvation buffer
@@ -155,6 +155,9 @@ shape.py::main(): Read-in GRO box: (   1.236   1.237   2.841); (   0.618   0.618
 shape.py::main(): Read-in INI box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
 
 shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: None;
  rcog: None }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42

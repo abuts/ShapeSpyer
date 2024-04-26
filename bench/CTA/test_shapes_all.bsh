@@ -134,5 +134,3 @@ if [ "$DIFF" != "" ]; then
   echo "ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro"
   #echo
 fi
-
-

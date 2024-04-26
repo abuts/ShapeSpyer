@@ -29,6 +29,7 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.4
   nlatt: 0
   nlatx: 0

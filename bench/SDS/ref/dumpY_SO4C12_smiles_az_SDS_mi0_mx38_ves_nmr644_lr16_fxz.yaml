@@ -31,6 +31,7 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0
@@ -46,7 +47,7 @@ output:
   path: .
 shape:
   fill: rings0
-  layers: 1
+  layers: 2
   lring: 16
   nmols: 0
   nstep: 0

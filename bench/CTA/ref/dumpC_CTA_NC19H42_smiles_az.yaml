@@ -29,6 +29,7 @@ molecule:
   npick: 1
   resnm: NC19H42
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0

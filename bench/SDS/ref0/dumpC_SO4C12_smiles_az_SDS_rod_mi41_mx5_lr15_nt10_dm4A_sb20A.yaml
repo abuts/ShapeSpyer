@@ -31,11 +31,13 @@ molecule:
   npick: 1
   resnm: SDS
 other:
+  ldpd: 0.1
   minDist: 0.4
   nlatt: 0
   nlatx: 0
   nlaty: 0
   nlatz: 0
+  nside: 10
   slvBuff: 2.0
 output:
   base: CLI_SO4C12_smiles_az_SDS_rod_mi41_mx5_lr15_nt10_dm4A_sb20A

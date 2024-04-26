@@ -30,6 +30,7 @@ molecule:
   npick: 2
   resnm: SDS-DTA
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0

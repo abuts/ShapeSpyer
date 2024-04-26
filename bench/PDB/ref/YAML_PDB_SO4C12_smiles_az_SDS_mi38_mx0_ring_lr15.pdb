@@ -1,4 +1,4 @@
-HEADER    Coords for molecule set SDS
+HEADER    PDB coords for molecule set SDS
 CRYST1   68.237   68.557   12.809  90.00  90.00  90.00 P 1           1
 ATOM      1   S1  SDS    1      28.229   0.000  -0.045
 ATOM      2   O2  SDS    1      29.440   0.000  -1.013

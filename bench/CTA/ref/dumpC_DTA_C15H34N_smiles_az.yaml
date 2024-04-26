@@ -29,6 +29,7 @@ molecule:
   npick: 1
   resnm: C15H34N
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0

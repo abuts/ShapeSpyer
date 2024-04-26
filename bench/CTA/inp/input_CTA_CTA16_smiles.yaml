@@ -29,6 +29,7 @@ molecule:
   npick: 1
   resnm: CTA16
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0

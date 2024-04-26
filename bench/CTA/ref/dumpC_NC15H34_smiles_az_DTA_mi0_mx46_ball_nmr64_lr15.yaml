@@ -31,6 +31,7 @@ molecule:
   npick: 1
   resnm: DTA
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0

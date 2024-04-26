@@ -49,7 +49,7 @@ shape.py::main(): base name = 'CLI_NC15H34_smiles_az_DTA_ves_lr16_fxz' => 'CLI_N
 
 shape.py::main(): input-based output file name = 'CLI_NC15H34_smiles_az_DTA_ves_lr16_fxz.gro'
 shape.py::main(): Using Nmol = 16
-shape.py::main(): Using Nlay = 1
+shape.py::main(): Using Nlay = 2
 shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
 shape.py::main(): Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
 shape.py::main(): Using Rbuf = 1.0 for solvation buffer
@@ -171,6 +171,9 @@ shape.py::main(): Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686
 shape.py::main(): Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
 
 shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: None;
  rcog: None }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50

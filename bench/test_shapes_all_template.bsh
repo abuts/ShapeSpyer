@@ -38,7 +38,7 @@ EOF
 
 elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
 
-  rm CLI* YAML* *yaml *log *diff
+  rm *CLI* YAML* *yaml *log *diff
   exit 0
 
 fi
@@ -47,7 +47,9 @@ fi
 
 #./test_shape_for.bsh <inp_file_2> <out_ext_2> <mol_name(s)_2> <shape_2> "<shape_parameters_2>"
 
-# Add in cases where the two previous tests (with different inputs) must generate identical outputs:
+# In cases where the two previous tests (with different inputs) must generate identical outputs,
+# add the following:
+#
 #DIFF="$(diff -q ref/YAML_<out_file_1> ref/CLI_<out_file_2>)"
 #
 #if [ "$DIFF" != "" ]; then 

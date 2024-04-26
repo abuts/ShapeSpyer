@@ -242,7 +242,7 @@ Smiles.getTopology(): Partial topology for SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O-]' =
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': -1.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('O', 4), ('S', 1), ('C', 12)], 17 in total
+with counts = [('C', 12), ('S', 1), ('O', 4)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -673,7 +673,7 @@ shape.py::main(): Added new molecule 0 based on SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 265 atoms -> 265.38800000000003 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ 0.587082256250173 0.0 7.258054590273799 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ 0.587082256250173 0.0 7.258054590273801 ]
 shape.py::main(): MolSys initial Rcog = Vec3 => [ 0.4789646528079104 0.0 9.685671498343945 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-0.6748607581258048, -1.1839200423452023, 0.0] @ (32, 39, 41)

@@ -173,6 +173,9 @@ shape.py::main(): Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686
 shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: None;
  rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
 
 shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...

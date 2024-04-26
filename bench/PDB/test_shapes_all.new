@@ -24,7 +24,7 @@ Output file 'ref/CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' not found! - NEW CLI
 Output file 'ref/YAML_POPC-single_POPC_bilayer_ns10_cob.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_POPC-single_POPC_bilayer_ns10_cob.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_POPC-single_POPC_bilayer_ns10_cob.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_cob.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_cob.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_cob.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_cob.pdb'
@@ -60,7 +60,7 @@ Output file 'ref/CLI_SDS_C12SO4_smiles.pdb' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_SDS_C12SO4_smiles.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS_C12SO4_smiles.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS_C12SO4_smiles.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_C12SO4_smiles.log' -> './ref/CLI_SDS_C12SO4_smiles.log'
 renamed 'CLI_SDS_C12SO4_smiles.pdb' -> './ref/CLI_SDS_C12SO4_smiles.pdb'
@@ -96,7 +96,7 @@ Output file 'ref/CLI_SDS_SO4C12_smiles.pdb' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_SDS_SO4C12_smiles.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS_SO4C12_smiles.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS_SO4C12_smiles.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_SO4C12_smiles.log' -> './ref/CLI_SDS_SO4C12_smiles.log'
 renamed 'CLI_SDS_SO4C12_smiles.pdb' -> './ref/CLI_SDS_SO4C12_smiles.pdb'
@@ -132,7 +132,7 @@ Output file 'ref/CLI_SDS_C12SO4_smiles_az.pdb' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_SDS_C12SO4_smiles_az.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS_C12SO4_smiles_az.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS_C12SO4_smiles_az.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_C12SO4_smiles_az.log' -> './ref/CLI_SDS_C12SO4_smiles_az.log'
 renamed 'CLI_SDS_C12SO4_smiles_az.pdb' -> './ref/CLI_SDS_C12SO4_smiles_az.pdb'
@@ -168,7 +168,7 @@ Output file 'ref/CLI_SDS_SO4C12_smiles_az.pdb' not found! - NEW CLI TEST PENDING
 Output file 'ref/YAML_SDS_SO4C12_smiles_az.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_SDS_SO4C12_smiles_az.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_SDS_SO4C12_smiles_az.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_SDS_SO4C12_smiles_az.log' -> './ref/CLI_SDS_SO4C12_smiles_az.log'
 renamed 'CLI_SDS_SO4C12_smiles_az.pdb' -> './ref/CLI_SDS_SO4C12_smiles_az.pdb'
@@ -204,7 +204,7 @@ Output file 'ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' not found! - NEW CLI T
 Output file 'ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15.log' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15.log'
 renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15.pdb' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15.pdb'
@@ -240,7 +240,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15.gro' not found! - NEW CLI T
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_ring_lr15.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15.log'
@@ -276,7 +276,7 @@ Output file 'ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' not found! - NEW CL
 Output file 'ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15.log' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15.log'
 renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb'
@@ -312,7 +312,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' not found! - NEW CL
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb'
@@ -348,7 +348,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' not found! - NE
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb'
@@ -384,7 +384,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb' not fo
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb'
@@ -420,7 +420,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb' not found!
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb'
@@ -456,7 +456,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb' not found!
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb'
@@ -492,7 +492,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb' not fo
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb'
@@ -528,7 +528,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb' not foun
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb'
@@ -564,7 +564,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb' not found
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb'
@@ -600,7 +600,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb' 
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb'
@@ -636,7 +636,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' not f
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb'
@@ -672,7 +672,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb' 
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb'
@@ -708,7 +708,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.p
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.pdb'
@@ -744,7 +744,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.p
 Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log'
 renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.pdb'
@@ -780,7 +780,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro' not foun
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.log'
@@ -816,7 +816,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' not
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log'
@@ -852,7 +852,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro' not found! -
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.log'
@@ -888,7 +888,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' not
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log'
@@ -924,7 +924,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
@@ -960,7 +960,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
@@ -996,7 +996,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
@@ -1032,7 +1032,7 @@ Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4
 Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' not found! - NEW YAML TEST PENDING
 
 
-Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'

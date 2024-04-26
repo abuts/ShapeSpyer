@@ -30,6 +30,7 @@ molecule:
   npick: 2
   resnm: SO4C12-NC15H34
 other:
+  ldpd: 0.1
   minDist: 0.5
   nlatt: 0
   nlatx: 0

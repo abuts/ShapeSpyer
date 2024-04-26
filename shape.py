@@ -61,7 +61,7 @@ from basics.input import *
 from basics.globals import *
 
 from ioports.ioxyz import *
-from ioports import iogro, iopdb
+from ioports import iogro, iopdb, ioconfig, iofield
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
 from stage.protospecies import MoleculeSet as MolSet
@@ -105,10 +105,12 @@ def main(argv):
     dout = '.'
     sxyz = '.xyz'
     spdb = '.pdb'
+    sdlp = '.dlp'
+    sdlm = '.dlm'
     sgro = '.gro'
     ssml = '.sml'
 
-    exts = [sgro, sxyz, ssml, spdb] #, spdb, sdlp, sdlm, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
     shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
@@ -139,9 +141,9 @@ def main(argv):
 
 ##### - ARGUMENTS ANALYSIS - START
 
+    # AB: retain the sign only in inpPars.getSolvBuff()
     BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!
     DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
-
 
     if inpPars.getShapeRadius() < DMIN:
         print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
@@ -251,12 +253,13 @@ def main(argv):
         inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
     iext = inpPars.getInpFile()[-4:]
-    print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in exts) and inpPars.getInpFile() != 'CONFIG-MOL':
+    if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
+        print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
+    if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
         if iext[1] == '.':
-            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
+            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG/FIELD]\n")
         else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY 'CONFIG-MOL']\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
         sys.exit(2)
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
@@ -362,26 +365,41 @@ def main(argv):
     print(f"{sname}::main(): Initial user-provided output name = {inpPars.getOutFile()}")
     if isinstance(inpPars.getOutFile(),str):
         if len(inpPars.getOutFile()) > 4:
-            oext = inpPars.getOutFile()[-4:]
-            print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
-            if (oext not in exts):  # and inpPars.getOutFile() != 'CONFIG-MOL':
+            # MS: if directly calling file CONFIG or starts as such, assume it is DL_POLY or DL_MESO
+            if inpPars.getOutFile()[:6] == 'CONFIG':
+                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
+                # MS: 'dummy' extension added here to avoid full file name construction below
+                #     but distinguishing between DL_POLY/DL_MESO based on any specified DPD length unit 
+                oext = sdlp if inpPars.getLenDPD()==0.1 else sdlm
+                inpPars.setOutBase(inpPars.getOutFile())
+            else:
+                oext = inpPars.getOutFile()[-4:]
+                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
+                inpPars.setOutBase(inpPars.getOutFile()[:-4])
+            if (oext not in exts):
                 print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
                 sys.exit(0)
-            inpPars.setOutBase(inpPars.getOutFile()[:-4])
             inpPars.setOutExt(oext)
     else:
-        print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
-
-    fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-    inpPars.setOutFile(fout)
+        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            print(f"{sname}::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'")
+            fout = 'CONFIG_' + str(inpPars.getOutBase())
+        else: 
+            print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
+            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+        inpPars.setOutFile(fout)
 
     if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
         if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
             print(f"{sname}::main(): User-provided output file name base "
                   f"'{inpPars.getOutBase()}' (given separately)")
             if isinstance(inpPars.getOutExt(),str) and len(inpPars.getOutExt()) > 0 and inpPars.getOutExt()[0] == '.':
-                print(f"{sname}::main(): User-provided output file extension "
-                      f"'{inpPars.getOutExt()}' (given separately or by default)")
+                if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+                    print(f"{sname}::main(): User-provided output file extension "
+                          f"'{inpPars.getOutExt()}' (given separately: will append 'CONFIG_' to beginning of file name)")
+                else: 
+                    print(f"{sname}::main(): User-provided output file extension "
+                          f"'{inpPars.getOutExt()}' (given separately or by default)")
             else:
                 print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
                 sys.exit(0)
@@ -391,10 +409,7 @@ def main(argv):
 
         if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
             print(
-                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; N/A for DL_POLY CONFIG]\n")
-            sys.exit(3)
-        elif len(inpPars.getOutExt()) < 1 and fout != 'CONFIG':
-            print(f"{sname}::main(): Unsupported output file-name: '" + fout + "' [no extension => DL_POLY 'CONFIG']\n")
+                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n")
             sys.exit(3)
         # else :
         #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
@@ -513,7 +528,8 @@ def main(argv):
             soff = soff[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_off')
 
-        if inpPars.getMinDist() != 0.5:  # non-default DMIN
+        #if inpPars.getMinDist() != 0.5:  # non-default DMIN
+        if abs(DMIN - 0.5) > TINY:  # non-default DMIN
             dm = DMIN
             if dm < 1.0:
                 dm *= 10.0
@@ -521,26 +537,38 @@ def main(argv):
             if sdm[-1:] == '.': sdm = sdm[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_dm' + sdm + 'A')
 
-        if inpPars.getSolvBuff() != 1.0:  # non-default BUFF
-            sb = inpPars.getSolvBuff()*10.0
+        #if inpPars.getSolvBuff() != 1.0:  # non-default BUFF
+        #    sb = inpPars.getSolvBuff() * 10.0
+        if abs(BUFF - 1.0) > TINY:  # non-default BUFF
+            sb = BUFF * 10.0
             sbf = "{:<5}".format(sb).strip().rstrip('0')
             if sbf[-1:] == '.': sbf = sbf[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_sb' + sbf + 'A')
 
-        fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-        if len(inpPars.getOutExt()) < 1:
-            inpPars.setOutExt(fout[-4:])
-            if '.' not in inpPars.getOutExt():
-                inpPars.setOutExt('')
+        # MS: add 'CONFIG_' to beginning of output file name if for DL_POLY/DL_MESO (don't use extension in filename)
+        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+            if inpPars.getOutBase()[:6] != 'CONFIG':
+                inpPars.setOutBase('CONFIG_'+str(inpPars.getOutBase()))
+            fout = str(inpPars.getOutBase())
+        else:
+            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
+            if len(inpPars.getOutExt()) < 1:
+                inpPars.setOutExt(fout[-4:])
+                if '.' not in inpPars.getOutExt():
+                    inpPars.setOutExt('')
 
         print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
 
-    if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
+        if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
         # if inpPars.getOutFile() != 'config_out.gro':
         #     print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
         # else:
-        inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
-        print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
+            # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_' to beginning instead
+            if inpPars.getOutExt() == sdlp or inpPars.getOutExt()==sdlm:
+                inpPars.setOutFile(inpPars.getOutBase())
+            else:
+                inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
+            print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
 
     #oext = inpPars.getOutExt()
 
@@ -600,7 +628,7 @@ def main(argv):
                 rems_add = " from SMILES"
 
                 # if inpPars.getOutExt() == sgro:
-                #    rscale = 0.1  # Angstroem -> nm
+                #    rscale = 0.1  # angstrom -> nm
 
                 dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
                 #dbkinks = ['C','O','P'] # ['C'] #  ['C','O','P']
@@ -706,14 +734,44 @@ def main(argv):
                 matms = len(atms_inp)
                 natms = matms
 
-            elif dfinp[-4:]==spdb :
+            elif inpPars.getInpFile()[:6] == 'CONFIG' or inpPars.getInpFile()[-4:] == sdlp or inpPars.getInpFile()[-4:] == sdlm:
+                #MS: currently assumes entire CONFIG file contains a single template molecule
+                #MS: molecule name either taken from user input (if provided) or given default name
+                #TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
+
+                fconf = ioconfig.CONFIGFile(dfinp)
+                mol_name = tuple(inpPars.getMolNames()) if len(inpPars.getMolNames())>0 else ('MOLECULE')
+
+                # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
+
+                lenscale = inpPars.getLenDPD()
+                fconf.readInMols(rems_inp, mols_in, gbox, mol_name, lenscale)
+
+            elif inpPars.getInpFile()[:5] == 'FIELD':
+                #MS: reads DL_MESO FIELD file to find template molecule
+                #MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
+                #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
+
+                ffld = iofield.FIELDFile(dfinp)
+
+                # rescale positions to nm according to user input
+
+                lenscale = inpPars.getLenDPD()
+                ffld.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), lenscale)
+
+            elif inpPars.getInpFile()[-4:]==spdb:
 
                 fpdb = iopdb.pdbFile(dfinp)
+                
+                # MS: automatically rescales positions and box size from angstroms to nm
+                #     (removes restriction to only use PDB files for bilayers)
+                
                 fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
-                if ishape != 8:  # AB: any better solution?
-                    DMIN *= 10.0
-                    rmin *= 10.0
+                #if ishape != 8:  # AB: any better solution?
+                #    DMIN *= 10.0
+                #    rmin *= 10.0
+                
                 #     for mols in mols_in:
                 #         for mol in mols:
                 #             for atm in mol.items:
@@ -729,13 +787,9 @@ def main(argv):
                 #             gbox[1] = 0.0
                 #             gbox[2] = 0.0
 
-            # elif finp=='CONFIG-MOL' :
-
-            # read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm, resid=molid)
-
             else:
                 print(f"{sname}::main(): Unrecongnised input format: '" +
-                      inpPars.getOutFile() + "' [no extension => DL_POLY CONFIG]\n")
+                      inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(2)
 
             if not inpPars.getFlagSmiles():
@@ -775,7 +829,7 @@ def main(argv):
                           ", N_mols = " + str([len(molset) for molset in mols_in]) +
                           ", N_atms = " + str([len(molset[0]) for molset in mols_in]) +
                           ", M_atms = " + str(sum(len(mols) for molset in mols_in for mols in molset)) + "\n")
-
+                
 ##### - Figuring out bonding connections within molecule(s) - experimental!
                 # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - START ***")
                 #
@@ -822,12 +876,16 @@ def main(argv):
                             inpPars.setMolMext(mbeg)
                         else:
                             mbeg = inpPars.getMolMext()[m]
+                        # MS: if using full atom model of known molecules, can immediately identify last
+                        #     'heavy' atom in (back)-bone - otherwise (especially for CG representations)
+                        #     need to scan through particles (backwards) to find last one with a 'heavy' atom
                         if isreset_mint:
-                            if mols_in[m][0].name == 'SDS':
-                                mend = 38  # terminal C(H3) on SDS
-                            elif mols_in[m][0].name == 'CTA':
+                            mlen = len(mols_in[m][0])
+                            if mols_in[m][0].name == 'SDS' and mlen == 42:
+                                mend = 38 # terminal C(H3) on SDS
+                            elif mols_in[m][0].name == 'CTA' and mlen == 44:
                                 mend = 40  # terminal C(H3) on C(10)TAB
-                            elif mols_in[m][0].name == 'DTA':
+                            elif mols_in[m][0].name == 'DTA' and mlen == 50:
                                 mend = 46  # terminal C(H3) on C(12)TAB=DTAB
                             elif mols_in[m][0].name in inpPars.getMolNames():
                                 for ia in range(mols_in[m][0].nitems):
@@ -863,6 +921,8 @@ def main(argv):
                 # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
                 if ishape == -2:  # surface placement
+                # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into designs/protoshapes.py as a class)
+                # TODO: coordinate with reworking of ioports/ioxyz.py into similar form as other input files
 
                     atms_inp = []
                     axyz_inp = []
@@ -878,10 +938,12 @@ def main(argv):
                     print(f"{sname}::main(): Total number of mesh atoms  = {matms} read-in from '{dfinp}'")
                     print(f"{sname}::main(): Total number of mesh points = {natms} read-in from '{dfinp}'")
 
-                    # dimin = 7.0  # Angstroem
+                    # dimin = 7.0  # angstrom
                     # DMIN2 = dimin*dimin
                     # DMIN4 = 0.25 # nm
-                    inpPars.setMinDist(7.0)  # Angstroem
+                    
+                    # MS: all distances now in nm (including coordinates read in from xyz file)
+                    inpPars.setMinDist(0.7)  # nm (7 angstroms)
                     DMIN2 = inpPars.getMinDist() * inpPars.getMinDist()
                     DMIN4 = 0.25 # nm
                     atms_inc = []
@@ -948,7 +1010,7 @@ def main(argv):
                                 inpPars.delMolMext()  # Next two lines append to list:
                                 inpPars.setMolMint(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
                                 inpPars.setMolMext(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-                                vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]]) / 10.0  # nm
+                                vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]])  # nm
 
                                 vec0 -= tvec.arr3()*DMIN4/tvec.norm()
                                 latms2 = latms/2
@@ -1207,12 +1269,11 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif ishape == 8:
-                    print(f"{sname}::main(): PDB input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
+
                     Bilayer(nside=inpPars.getNside()).make(
                             mols_inp=mols_in, mols_out=mols_out)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
-                    print(f"{sname}::main(): PDB input '" + inpPars.getInpFile() + "' => PDB output '" + inpPars.getOutFile() + "'\n")
 
                 elif abs(ishape) > 5: #and (ishape != 8):  # lattice(s)
 
@@ -1247,7 +1308,7 @@ def main(argv):
 ##### - Structure placement - START
             if abs(ishape) < 6 or ishape == 8: # not for the lattice cases (???)
                 cbox = npy.array([0.0, 0.0, 0.0])
-                bscl = 1.0
+                rlen = 1.0
 
                 molsys = MolSys(sname='mols_out', stype='output',
                                 molsets=mols_out, vbox=gbox)
@@ -1264,24 +1325,31 @@ def main(argv):
                           f"(isMassElems = {molsys.isMassElems})")
 
                 # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
-                if inpPars.getFlagSmiles() or inpPars.getInpFile()[-4:] != sgro:
-                    if inpPars.getOutFile()[-4:] == sgro:
+                if inpPars.getFlagSmiles():
+                    # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
+                    #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
+                    #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
+                    if inpPars.getOutFile()[-4:]==sgro:
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
                     else:
-                        rcom, rcog = molsys.getRvecs(isupdate=True)
-                        bscl = 10.0
-                        #cbox *= 10.0
+                        lenscale = inpPars.getLenDPD()  # defaults to 0.1 (nm)
+                        rlen = 1.0/lenscale
+                        rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
                 elif inpPars.getOutFile()[-4:] != sgro:
-                    rcom, rcog = molsys.getRvecsScaled(rscale=10.0, isupdate=True)
-                    bscl = 10.0
-                    #cbox *= 10.0
+                    # MS: if not using GRO file as output, convert nm to angstroms
+                    #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
+                    lenscale = inpPars.getLenDPD()
+                    rlen = 1.0/lenscale
+                    rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
                 else:
+                    # MS: if using GRO file as output, retain nm as lengthscale
+                    #     but still calculate Rcom and Rcog for entire system
                     rcom, rcog = molsys.getRvecs(isupdate=True)
 
+                # MS: all distances and box sizes from this point onwards using and reporting
+                # in correct units for output file
                 print(f"\n{sname}::main(): MolSys initial Rcom = {rcom}")
-                      #f", Mass = {molsys.getMass()}")
                 print(f"{sname}::main(): MolSys initial Rcog = {rcog}")
-                      #f", Ntot = {sum([len(atms) for mols in mols_out for atms in mols])}")
 
                 # AB: center the system at the origin and apply solvation buffer
                 bmin, bmax = molsys.getDims()
@@ -1289,19 +1357,16 @@ def main(argv):
                 borg = (npy.array(bmax) + npy.array(bmin))*0.5
                 rcob = Vec3(borg[0], borg[1], borg[2])
 
-                # cbox = (npy.array(bmax) - npy.array(bmin)
-                #         + npy.array([inpPars.getSolvBuff(), inpPars.getSolvBuff(), inpPars.getSolvBuff()]))
                 cbox = bbox.copy()
                 box0 = cbox.copy()
 
                 # AB: allow for BUFF=0.0 (exactly)
-                sbuf = abs(inpPars.getSolvBuff())
+                sbuf = BUFF  # abs(inpPars.getSolvBuff())
                 if sbuf > 0.00001:
-                    #cbox += npy.array([sbuf, sbuf, sbuf])
                     if ishape == 8:
-                        cbox[2] += sbuf*bscl
+                        cbox[2] += sbuf*rlen
                     else:
-                        cbox += npy.array([sbuf, sbuf, sbuf])*bscl
+                        cbox += npy.array([sbuf, sbuf, sbuf])*rlen
 
                     box0 = cbox.copy()
                     if inpPars.getSolvBuff() < -TINY:
@@ -1317,7 +1382,7 @@ def main(argv):
 
                 hbox = cbox * 0.5
                 obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-                if bscl > 1.0 : obox = npy.array([0.0, 0.0, 0.0])
+                if rlen > 1.0 : obox = npy.array([0.0, 0.0, 0.0])
 
                 if len(inpPars.getShapeOffset()) == 3:
                     rvoff = inpPars.getShapeOffset()
@@ -1327,8 +1392,6 @@ def main(argv):
                         shift =Vec3(rvoff[0], rvoff[1], rvoff[2])
                     # print(f"\n{sname}::main(): MolSys will move structure "
                     #       f"by offset {npy.array(shift)} ...")
-                          #f"by offset {shift} => rcog -> {rcog-obox} ...")
-                          #f"by offset {inpPars.getShapeOffset()}...")
                 else:
                     shift = Vec3(0., 0., 0.)
 
@@ -1362,8 +1425,6 @@ def main(argv):
                 print(f"\n{sname}::main(): MolSys final Rcob = {rcob+obox}")
                 print(f"{sname}::main(): MolSys final Rcom = {rcom+obox}")
                 print(f"{sname}::main(): MolSys final Rcog = {rcog+obox}\n")
-                # rcom0 = molsys.getRcom()
-                # print(f"\n{sname}::main(): MolSys Rcom = {rcom0} (new style - final)\n")
 ##### - Structure placement - DONE
 
 ##### - Output - START
@@ -1382,14 +1443,15 @@ def main(argv):
             elif inpPars.getOutFile()[-4:] == sxyz:
                 print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => XYZ output '" + inpPars.getOutFile() + "'\n")
             elif inpPars.getOutFile()[-4:] == spdb:
-                rems = "Coords for molecule set " + setname[:-1] + rems_add
+                rems = "PDB coords for molecule set " + setname[:-1] + rems_add
                 fpdb = iopdb.pdbFile(dfout,'w')
-                fpdb.writeOutMols(rems, list(cbox), mols_out)
-                #fpdb.writeOutMols("REMARKS",  mols_out)
-            elif inpPars.getOutFile() == 'CONFIG':
-                print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => DLP output '" + inpPars.getOutFile() + "'\n")
+                fpdb.writeOutMols(rems, cbox, mols_out)
+            elif inpPars.getOutFile()[:6] == 'CONFIG' or inpPars.getOutFile()[-4:] == sdlp or inpPars.getOutFile()[-4:] == sdlm:
+                rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
+                fconfw = ioconfig.CONFIGFile(dfout,'w')
+                fconfw.writeOutMols(rem, cbox, mols_out)
             else:
-                print(f"{sname}::main(): Unrecongnised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY CONFIG]\n")
+                print(f"{sname}::main(): Unrecognised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(3)
 ##### - Output - DONE
 

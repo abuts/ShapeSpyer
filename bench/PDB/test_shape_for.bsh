@@ -92,19 +92,23 @@ if [ -f ${INPDIR}/${CONFINP} ]; then
 
   shape.py --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
 
-  PATTERN="$(sed 's/\,/-/g' <<< CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
-  echo "Looking for pattern: 'CLI_${BNAME}_${MNAME}*${OFEXT}' -> ${PATTERN} ..."
-  CONFOUT="$(ls ${PATTERN})"
-  echo "CONFOUT = ${CONFOUT}"
-  #CONFOUT="$(ls CLI_${BNAME}_${MNAME}*${OFEXT})"
-  #echo "CONFOUT = ${CONFOUT}"
+  if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
+      PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
+      echo "Looking for pattern: 'CONFIG_CLI_${BNAME}_${MNAME}*' -> ${PATTERN} ..."
+      CONFOUT="$(ls ${PATTERN})"
+      echo "CONFOUT = ${CONFOUT}"
+      SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CONFIG_CLI_${BNAME}'//g' )"
+  else
+      PATTERN="$(sed 's/\,/-/g' <<< CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
+      echo "Looking for pattern: 'CLI_${BNAME}_${MNAME}*${OFEXT}' -> ${PATTERN} ..."
+      CONFOUT="$(ls ${PATTERN})"
+      echo "CONFOUT = ${CONFOUT}"
+      SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CLI_${BNAME}'//g' )"
+  fi
 
-  SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CLI_${BNAME}'//g' )"
   SUFFIX="${SUFFIX:1:${#SUFFIX}}"
   echo "SUFFIX = ${SUFFIX}"
-
   mv -v ${BNAME}.log CLI_${BNAME}_${SUFFIX}.log
-
   [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
 
 else
@@ -143,10 +147,16 @@ else
         echo
 
         cp -v ./dumpC_${BNAME}_${SUFFIX}.yaml input_${BNAME}_${SUFFIX}.yaml
-        sed 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
-	mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
-        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
 
+        if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
+          sed 's/CONFIG_CLI_/CONFIG_YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
+  	      mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
+        else
+          sed 's/CLI_/YAML_/g' input_${BNAME}_${SUFFIX}.yaml > input_${BNAME}_${SUFFIX}.yamlN
+          mv input_${BNAME}_${SUFFIX}.yamlN input_${BNAME}_${SUFFIX}.yaml
+        fi
+
+        cp -v input_${BNAME}_${SUFFIX}.yaml ${INPDIR}
     else
         exit 1
     fi
@@ -161,40 +171,38 @@ shape.py -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
 
 diff dumpC_${BNAME}_${SUFFIX}.yaml dumpY_${BNAME}_${SUFFIX}.yaml > CLI_YAML.diff
 
-if [ -f ./CLI_${BNAME}_${SUFFIX}${OFEXT} ] && [ -f ./YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
+if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
+  CLIOUT="CONFIG_CLI_${BNAME}_${SUFFIX}"
+  YAMLOUT="CONFIG_YAML_${BNAME}_${SUFFIX}"
+else
+  CLIOUT="CLI_${BNAME}_${SUFFIX}${OFEXT}"
+  YAMLOUT="YAML_${BNAME}_${SUFFIX}${OFEXT}"
+fi
 
-  DIFF="$(diff -q CLI_${BNAME}_${SUFFIX}${OFEXT} YAML_${BNAME}_${SUFFIX}${OFEXT} | grep differ)"
-
+if [ -f ./${CLIOUT} ] && [ -f ./${YAMLOUT} ]; then
+  DIFF="$(diff -q ${CLIOUT} ${YAMLOUT} | grep differ)"
   if [[ "$DIFF" != "" ]]; then
     echo
     echo "Generated configurations (CLI* and YAML*) ${DIFF}! - TEST FAILED"
     echo
-
     [[ ! -d ./fails ]] && mkdir ./fails
-
-    mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
-
+    mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
     exit 1
   fi
-
 else
-
-  if [ ! -f ./CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
+  if [ ! -f ./${CLIOUT} ]; then
     echo
-    echo "Output file 'CLI_${BNAME}_${SUFFIX}${OFEXT}' not found!"
+    echo "Output file '${CLIOUT}' not found!"
   fi
-  if [ ! -f ./YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
+  if [ ! -f ./${YAMLOUT} ]; then
     echo
-    echo "Output file 'YAML_${BNAME}_${SUFFIX}${OFEXT}' not found!"
+    echo "Output file '${YAMLOUT}' not found!"
   fi
   echo
   echo "Some of the output files are missing! - TEST FAILED"
   echo
-
   [[ ! -d ./fails ]] && mkdir ./fails
-
-  mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
-
+  mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
   exit 1
 fi
 
@@ -203,65 +211,68 @@ NEWTEST2="FALSE"
 
 #[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
 
-if [ -f ./${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} ]; then
 
-  DIFF="$(diff -q CLI_${BNAME}_${SUFFIX}${OFEXT} ${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT} | grep differ)"
+if [ -f ./${REFDIR}/${CLIOUT} ]; then
+
+  DIFF="$(diff -q ${CLIOUT} ${REFDIR}/${CLIOUT} | grep differ)"
 
   if [[ "$DIFF" != "" ]]; then
     echo
-    echo "New and old configurations 'CLI_${BNAME}_${SUFFIX}${OFEXT}' ${DIFF}! - CLI TEST FAILED"
+    echo "New and old configurations '${CLIOUT}' ${DIFF}! - CLI TEST FAILED"
     echo
 
     [[ ! -d ./fails ]] && mkdir ./fails
 
-    mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
+    mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
 
     exit 1
   fi
 else
   echo
-  echo "Output file '${REFDIR}/CLI_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW CLI TEST PENDING"
+  echo "Output file '${REFDIR}/${CLIOUT}' not found! - NEW CLI TEST PENDING"
   echo
 
   NEWTEST1="TRUE"
 
-  #mv -v *C*${BNAME}_${SUFFIX}* ./${REFDIR}/
-  #exit 1
 fi
 
-if [ -f ./${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT} ]; then
+if [ -f ./${REFDIR}/${YAMLOUT} ]; then
 
-  DIFF="$(diff -q YAML_${BNAME}_${SUFFIX}${OFEXT} ${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT} | grep differ)"
+  DIFF="$(diff -q ${YAMLOUT} ${REFDIR}/${YAMLOUT} | grep differ)"
 
   if [[ "$DIFF" != "" ]]; then
     echo
-    echo "New and old configurations 'YAML_${BNAME}_${SUFFIX}${OFEXT}' ${DIFF}! - YAML TEST FAILED"
+    echo "New and old configurations '${YAMLOUT}' ${DIFF}! - YAML TEST FAILED"
     echo
 
     [[ ! -d ./fails ]] && mkdir ./fails
 
-    mv -fv *${BNAME}_${SUFFIX}.* *diff ./fails
+    mv -fv *${BNAME}_${SUFFIX}* *diff ./fails
 
     exit 1
   fi
 else
-  echo
-  echo "Output file '${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW YAML TEST PENDING"
-  echo
+    echo
+    echo "Output file '${REFDIR}/${YAMLOUT}' not found! - NEW YAML TEST PENDING"
+    echo
 
-  NEWTEST2="TRUE"
+    NEWTEST2="TRUE"
 
-  #mv -v *Y*${BNAME}_${SUFFIX}* ./${REFDIR}/
-  #exit 1
 fi
 
 if [[ "${NEWTEST1}" == "TRUE" ]] && [[ "${NEWTEST2}" == "TRUE" ]]; then
-  echo
-  echo "Output file '${REFDIR}/YAML_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW TEST CASE CREATED"
-  echo
 
-  mv -v *C*${BNAME}_${SUFFIX}.* ./${REFDIR}/
-  mv -v *Y*${BNAME}_${SUFFIX}.* ./${REFDIR}/
+  if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
+    echo
+    echo "Output files '${REFDIR}/CONFIG_*_${BNAME}_${SUFFIX}' not found! - NEW TEST CASE CREATED"
+    echo
+  else
+    echo
+    echo "Output files '${REFDIR}/*_${BNAME}_${SUFFIX}${OFEXT}' not found! - NEW TEST CASE CREATED"
+    echo
+  fi
+  mv -v *C*${BNAME}_${SUFFIX}* ./${REFDIR}/
+  mv -v *Y*${BNAME}_${SUFFIX}* ./${REFDIR}/
   rm -v *yaml *diff
 
   exit 0
@@ -277,7 +288,7 @@ echo "TEST PASSED"
 #if [[ $REPLY == "Y" || $REPLY == "Yes" || $REPLY == "y" || $REPLY == "yes" ]]
 #then
 
-rm -fv *${BNAME}_${SUFFIX}.* *log *diff
+rm -fv *${BNAME}_${SUFFIX}* *log *diff
 
 #echo "All done!"
 #fi

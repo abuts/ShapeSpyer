@@ -39,11 +39,11 @@ from math import sqrt, sin, cos, acos, asin
 from numpy import arange, array, dot, random, arccos  #, cross, double
 from numpy.linalg import norm
 
-from basics.globals import TINY, Pi, TwoPi, Rad2Degs, Degs2Rad, InvM1
+from basics.globals import TINY, Pi, TwoPi, Rad2Degs, Degs2Rad, PiOver2, InvM1
 from basics.functions import vec_align_matrix, get_mins, get_maxs
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule, MoleculeSet
-from ioports.iopdb import *
+#from ioports.iopdb import *
 
 class Bilayer (object):
 
@@ -88,7 +88,8 @@ class Bilayer (object):
         if isinstance(self.nside, int): nside = self.nside
 
         # create upper monolayer from single molecule input
-        self.create_monolayer(nside, mols_inp, mols_out, 10.000)
+        # MS: converting all distances from angstroms to nm
+        self.create_monolayer(nside, mols_inp, mols_out, 1.0000)
 
         # VL: rotate initial molecule
         # VL: populate the input for the lower monolayer by rotating the 
@@ -102,24 +103,24 @@ class Bilayer (object):
             vec2 = dot(vec0, rotation_matrix)
 
             # shift 5 Angstrom along x and y to avoid clashes
-            vec_shift_xy = [5.000, 5.000, 0]
+            vec_shift_xy = [0.5000, 0.5000, 0]
             vec3 = Vec3.__add__(vec2, vec_shift_xy)
             vec3 = list(vec3)
 
             # VL: shift -15 Angstrom along z to get the two monolayers
             # VL: closer to each other
-            vec_shift_z = [0, 0, -15.000]
+            vec_shift_z = [0, 0, -1.5000]
             vec4 = Vec3.__add__(vec3, vec_shift_z)
 
             # assign the new values to the new input
             mols_inp_rotated[0][0].items[i].rvec = vec4
 
         # create lower monolayer
-        self.create_monolayer(nside, mols_inp_rotated, mols_out, 10.000)
+        self.create_monolayer(nside, mols_inp_rotated, mols_out, 1.0000)
 
     # end of make()
 
-    def create_monolayer(self, nside, mols_inp, mols_out, d = 10.000):
+    def create_monolayer(self, nside, mols_inp, mols_out, d = 1.0000):
 
         mmols = len(mols_inp)
         natms = 0
@@ -1074,8 +1075,8 @@ class Ball(Ring):
         iRange = arange(0, nmols, dtype=float) + 0.5
         tRange = arccos(1 - 2.0*iRange/float(nmols))
         aRange = Pi * (1 + sqrt(5)) * iRange
-        x,y,z  = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
-        xyz = npy.vstack([x, y, z]).T
+        #x,y,z  = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
+        #xyz = npy.vstack([x, y, z]).T
 
         fracs = frcl
         # flatten the fractions list if necessary
@@ -1139,7 +1140,9 @@ class Ball(Ring):
             mint = mols_inp[m][0].getBoneInt()  # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
             # mext = mols_inp[m][0].getBoneExt()  # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
 
-            vec0 = xyz[imol]*rmin
+            x, y, z = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
+            vec0 = array([x, y, z])*rmin
+            #vec0 = xyz[imol]*rmin
             # if imol > 0:
             #     #dVecs = mVecs-vec0
             #     for vecD in (mVecs-vec0):

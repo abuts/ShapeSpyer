@@ -150,22 +150,32 @@ class help:
    # shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
    opt_shape  = "-s <SHAPE>  | --shape=<SHAPE>   : "
    SHAPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}"
+   opt_fill   = "-f <FILL>    | --fill=<FILL>     : "
+   FILL       = "type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}"
    opt_npick  = "-p <NPICK>  | --npick=<NPICK>   : "
    NPICK      = "number of molecules to pick up from input {1*}"
-   opt_nside  = "--nside=NSIDE>   : "
-   NSIDE      = "number of molecules on the side of a bilayer"
-   opt_spacing  = "--spacing=SPACING>   : "
-   SPACING      = "xy distance between molecules in a bilayer"
    opt_lring  = "-l <LRING>  | --lring=<LRING>   : "
-   LRING      = "number of molecules in the largest ring within the output structure (>9) {10*}"
+   LRING      = "number of molecules in the largest ring within the output structure (>9) {0*}"
+   opt_nmols  = "-n <NMOLS>  | --nmols=<NMOLS>   : "
+   NMOLS      = "number of molecules in the (inner) ball for 'ball' or 'ves' structures (>9) {0*}"
    opt_molids = "-m <MOLIDS> | --molids=<MOLIDS> : "
    MOLIDS     = "list of molecule (residue) indices to pick up from input {1*}; example: '1,3'"
    opt_rnames = "-r <RNAMES> | --rnames=<RNAMES> : "
    RNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
    opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
-   TURNS      = "number of full turns in a 'rod' (i.e. stack of rings) or a band spiral {1* => a single ring}"
+   TURNS      = "number of full turns in a 'rod', i.e. stack of rings, or a band spiral (>0) {0*}"
+   opt_layers = "    n/a     | --layers=<LAYERS>   : "
+   LAYERS     = "number of (mono-)layers in the output 'ves' structure {1*}"
+   opt_nside  = "    n/a     | --nside=NSIDE>   : "
+   NSIDE      = "number of molecules on the side of a bilayer"
+   opt_zsep   = "    n/a     | --zsep=<ZSEP>   : "
+   ZSEP       = "xy distance between molecules in a bilayer" #HERE
+   opt_intcal = "    n/a     | --intcal=<INTCAL>   : "
+   INTCAL     = "intercalation between top and bottom layer" #HERE
    opt_origin = "    n/a     | --origin=<ORIGIN> : "
    ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
+   opt_offset = "    n/a     | --offset=<OFFSET> : "
+   OFFSET     = "offset (shift) for the structure's origin {[0,0,0]*}"
    #opt_tstep  = "    n/a     | --tstep=<TSTEP>   : "
    #TSTEP      = "number of steps (open rings) per a full turn in a band spiral {1* => a single ring}"
    opt_alpha  = "    n/a     | --alpha=<ALPHA>   : "
@@ -225,14 +235,20 @@ class help:
        print(self.opt_ldpd + self.LDPD)
        print(self.opt_fout + self.FONAME)
        print(self.opt_xout + self.FOEXT)
-       print(self.opt_shape + self.SHAPE)
-       print(self.opt_npick + self.NPICK)
-       print(self.opt_lring + self.LRING)
-       print(self.opt_molids + self.MOLIDS)
        print(self.opt_rnames + self.RNAMES)
+       print(self.opt_molids + self.MOLIDS)
+       #print(self.opt_npick + self.NPICK)
+       print(self.opt_shape + self.SHAPE)
+       print(self.opt_fill + self.FILL)
        print(self.opt_cavr + self.CAVR)
+       print(self.opt_nmols + self.NMOLS)
+       print(self.opt_lring + self.LRING)
        print(self.opt_turns + self.TURNS)
+       print(self.opt_layers + self.LAYERS)
+       print(self.opt_nside + self.NSIDE)
        print(self.opt_origin + self.ORIGIN)
+       print(self.opt_offset + self.OFFSET)
+       #print(self.opt_shift + self.SHIFT)
        #print(self.opt_smiles + self.SMILES)
        #print(self.opt_tstep + self.TSTEP)
        print(self.opt_alpha + self.ALPHA)

@@ -1,0 +1,199 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles_az.pdb', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz', 'ext': '.pdb', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb', 'isbase': True, 'path': '.'}, 'shape': {'lring': 16, 'nstep': 0, 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 1, 'type': 'ball'}}
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles_az.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb', 'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles_az.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb', 'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 1, 'nstep': 0, 'origin': 'cog'}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.2732395447351628,
+
+shape.py::main(): Input file extension: '.pdb'
+
+shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
+
+shape.py::main(): Initial user-provided output name = YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb
+shape.py::main(): User-provided output file name 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' => extension '.pdb'
+
+shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
+shape.py::main(): Using Rmin = '1.2732395447351628' for internal radius (if applicable)
+shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' found in sys.modules - proceeding ...
+shape.py::main(): Doing: input 'PDB_SO4C12_smiles_az.pdb' => output 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb'
+
+pdbFile.readInMols(): Ready for reading PDB file 'inp/PDB_SO4C12_smiles_az.pdb' ...
+pdbFile.readInMols(): Reading PDB file 'inp/PDB_SO4C12_smiles_az.pdb' from line # 0 (file is_open = True)...
+pdbFile.readInMols(): PDB title: 'Coords for molecule set SO4C12 from SMILES '
+
+pdbFile.readInMols(): PDB CRYST (box): '[1.2364000000000002, 1.2368000000000001, 2.8406000000000002, 90.0, 90.0, 90.0, '90.00 P 1           1']'
+
+pdbFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+pdbFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'S1', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0289 0.0 0.8429000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'O2', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.063 0.0 0.9677 ] }
+pdbFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'O3', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11259999999999999 0.1184 0.8445 ] }
+pdbFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'O4', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11259999999999999 -0.1184 0.8445 ] }
+pdbFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'O5', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0581 0.0 0.7146 ] }
+pdbFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'C6', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0267 0.0 0.5995 ] }
+pdbFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'H61', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.08960000000000001 0.08900000000000001 0.6007 ] }
+pdbFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'H62', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.08960000000000001 -0.08900000000000001 0.6007 ] }
+pdbFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'C7', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0598 0.0 0.4721 ] }
+pdbFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'H71', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.12270000000000002 -0.08900000000000001 0.4709 ] }
+pdbFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'H72', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.12270000000000002 0.08900000000000001 0.4709 ] }
+pdbFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'C8', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0315 0.0 0.34800000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'H81', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0944 0.08900000000000001 0.3493 ] }
+pdbFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'H82', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0944 -0.08900000000000001 0.3493 ] }
+pdbFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'C9', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.05500000000000001 0.0 0.22060000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'H91', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.1179 -0.08900000000000001 0.2194 ] }
+pdbFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'H92', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.1179 0.08900000000000001 0.2194 ] }
+pdbFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'C10', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0363 0.0 0.0966 ] }
+pdbFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'H101', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09920000000000001 0.08900000000000001 0.0978 ] }
+pdbFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'H102', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.09920000000000001 -0.08900000000000001 0.0978 ] }
+pdbFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'C11', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0502 0.0 -0.0308 ] }
+pdbFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'H111', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.1131 -0.08900000000000001 -0.032 ] }
+pdbFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'H112', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.1131 0.08900000000000001 -0.032 ] }
+pdbFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'C12', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0412 0.0 -0.15480000000000002 ] }
+pdbFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'H121', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1041 0.08900000000000001 -0.15360000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'H122', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1041 -0.08900000000000001 -0.15360000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'C13', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.04530000000000001 0.0 -0.2822 ] }
+pdbFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'H131', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.10830000000000001 -0.08900000000000001 -0.28350000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'H132', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.10830000000000001 0.08900000000000001 -0.28350000000000003 ] }
+pdbFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'C14', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.046000000000000006 0.0 -0.4063 ] }
+pdbFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'H141', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1089 0.08900000000000001 -0.405 ] }
+pdbFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'H142', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.1089 -0.08900000000000001 -0.405 ] }
+pdbFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'C15', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.04050000000000001 0.0 -0.5337 ] }
+pdbFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'H151', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.1034 -0.08900000000000001 -0.5349 ] }
+pdbFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'H152', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.1034 0.08900000000000001 -0.5349 ] }
+pdbFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'C16', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.050800000000000005 0.0 -0.6577000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'H161', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11370000000000001 0.08900000000000001 -0.6565000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'H162', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.11370000000000001 -0.08900000000000001 -0.6565000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'C17', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0357 0.0 -0.7851 ] }
+pdbFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'H171', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.09860000000000001 -0.08900000000000001 -0.7863000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'H172', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.09860000000000001 0.08900000000000001 -0.7863000000000001 ] }
+pdbFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'H173', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.0289 0.0 -0.8729 ] }
+pdbFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+pdbFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+pdbFile.readInMols(): File 'inp/PDB_SO4C12_smiles_az.pdb' successfully read: lines = 44 & natms = 42
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] & (1 / 0)
+
+Ball.make(warn): Number of turns in a ball 0 too small - reset to 9
+Ball.make(inner): Placing 0-th disc of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 0.0
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -0.0646 0.0 1.6280000000000001 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ -0.0646 0.8551227658955379 -1.385333553786656 ]
+Ball.make(inner): Placing 1-th disc of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1447550787835362e-16 -5.725839312615939e-17 -1.629281178925234 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1447550787835362e-16 -0.8401362533943801 -1.3959685654528378 ]
+Ball.make(inner): Placing 2-th disc of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6234989138389485 -5.1064659577959055e-17 -1.5052595339148829 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6234989138389485 -0.9135144175388494 -1.196368535774118 ]
+Ball.make(inner): Placing 3-th disc of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1520757700776454 4.7633510567165655e-17 -1.1520757700776452 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1520757700776454 -0.31133375770090943 -1.1092113735964984 ]
+Ball.make(inner): Placing 4-th disc of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.5052595339148829 6.849505295237092e-17 -0.6234989138389483 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.5052595339148829 -0.30221347365843015 -0.5453603505001565 ]
+Ball.make(inner): Placing 5-th disc of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.6292811789252335 1.0890796654543361e-17 -8.981876996596851e-18 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.6292811789252335 -1.0890796654543361e-17 -8.981876996596851e-18 ]
+Ball.make(inner): Placing 6-th disc of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.5052595339148829 -2.519173339021652e-34 0.6234989138389483 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.5052595339148829 2.519173339021652e-34 0.6234989138389483 ]
+Ball.make(inner): Placing 7-th disc of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1520757700776454 2.1312825334958618e-50 1.1520757700776452 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 1.1520757700776454 -2.1312825334958618e-50 1.1520757700776452 ]
+Ball.make(inner): Placing 8-th disc of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6234989138389484 -2.1229361812235157e-66 1.5052595339148829 ]
+
+Molecule.getBoneRvecIntToExt(38 -> 0): Rvec[0] = Vec3 => [ 0.6234989138389484 2.1229361812235157e-66 1.5052595339148829 ]
+
+shape.py::main(): Total number of molecules = 80
+shape.py::main(): Molecule distribution = [80]
+
+MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
+
+shape.py::main(): MolSys resetting Elem.Mass... 3360.0 -> 21231.040000000005 (True)
+
+shape.py::main(): MolSys Rcom = Vec3 => [ -3.593098089557232e-05 -0.00012938400208716005 -0.013474720566796125 ], Mass = 21231.039999999222
+shape.py::main(): MolSys Rcog = Vec3 => [ -8.447926885505106e-05 -0.00030420171189191 -0.03168114293543589 ], Ntot = 1
+
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-30.235788089996678, -30.235788089996678, -30.23578808999668] @ (1681, 1849, 1)
+MolecularSystem.getDims(): min_xyz, min_ids = [30.235788089996678, 30.235788089996678, 30.235788089996678] @ (1345, 1513, 3319)
+
+shape.py::main(): MolSys cbox [2.8406000000000002, 2.8406000000000002, 2.8406000000000002, 90.0, 90.0, 90.0, '90.00 P 1           1'] -> [70.47157618 70.47157618 70.47157618]; rcob = Vec3 => [ -0.0 -0.0 1.7763568394002505e-15 ]
+
+shape.py::main(): MolSys placing structure COG at origin...
+
+shape.py::main(): MolSys Rcom = Vec3 => [ 4.854828796093211e-05 0.0001748177098057153 0.018206422368625227 ], Mass = 21231.040000000005
+shape.py::main(): MolSys Rcog = Vec3 => [ 4.945696630009877e-16 4.714978407704962e-16 3.2862601528904635e-15 ], Ntot = 1
+
+pdbFile.writeOutMols(): Ready for writing PDB file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Writing PDB file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' from line # 0 ...
+pdbFile.writeOutMols(): Writing molecule '1SDS' into PDB file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '2SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '3SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '4SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '5SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '6SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '7SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '8SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '9SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '10SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '20SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '30SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '40SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '50SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '60SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '70SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '80SDS' to file './YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz.pdb' ...

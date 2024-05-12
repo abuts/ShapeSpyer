@@ -37,6 +37,7 @@ __version__ = "0.1.5 (Beta)"
 class Chemistry(object):
 
     enames = dict(  Hydrogen   = dict( element='H',  valency = (1,),    mau=1.0078, r=1, c=1 ),
+                    Deuterium  = dict( element='D',  valency = (1,),    mau=2.0141, r=1, c=1 ),
                     Helium     = dict( element='He', valency = (0,),    mau=4.0026, r=1, c=8 ),
                     Lithium    = dict( element='Li', valency = (1,),    mau=6.9410, r=2, c=1 ),
                     Beryllium  = dict( element='Be', valency = (2,),    mau=9.0122, r=2, c=2 ),
@@ -79,8 +80,9 @@ class Chemistry(object):
                    )
 
     etable = dict(  # ref for r_VdW: https://en.wikipedia.org/wiki/Van_der_Waals_radius
-                      # see also: https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf (slightly larger rvdw's - ???)
+                    # see also: https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf (slightly larger rvdw's - ???)
                     H  = dict( name = 'Hydrogen',   valency = (1,),    mau=1.0078, rvdw = 1.20, r=1, c=1 ),
+                    D  = dict( name = 'Deuterium',  valency = (1,),    mau=2.0141, rvdw = 1.20, r=1, c=1 ),
                     He = dict( name = 'Helium',     valency = (0,),    mau=4.0026, rvdw = 1.40, r=1, c=8 ),
                     Li = dict( name = 'Lithium',    valency = (1,),    mau=6.9410, rvdw = 1.82, r=2, c=1 ),
                     Be = dict( name = 'Beryllium',  valency = (2,),    mau=9.0122, rvdw = 1.53, r=2, c=2 ),

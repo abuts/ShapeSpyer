@@ -234,7 +234,8 @@ class InputParser:
                                    'smiles': False,
                                    'inpbox': False,
                                    'random': False  # True
-                                   }
+                                   },
+                         'density': {'names' : 'NONE'}  # default {'ANY', 'ALL'}
                          }
 
     # INPUT / OUTPUT
@@ -375,6 +376,35 @@ class InputParser:
     def delMolNames(self) -> None:
         if self._options['molecule']['names'] is not None:
             self._options['molecule']['names'].clear()
+
+    def getDensNames(self) -> (list, str):
+        return self._options['density']['names']
+
+    def setDensNames(self, value: (list, str), index: int = -1) -> None:
+        if isinstance(value, str) or isinstance(value, list):
+            lopt = -1
+            if not isinstance(self._options['density']['names'], list):
+                self._options['density']['names'] = []
+            lopt = len(self._options['density']['names'])
+            if index > -1:
+                if index < lopt:
+                    self._options['density']['names'][index] = value
+                else:
+                    print(f"\n{self.__class__.__name__}.setDensNames('{value}'): "
+                          f"ERROR! Trying to reset residue/molecule name # {index} - "
+                          f"out of range [{0}, {lopt}) - FULL STOP!!!")
+                    sys.exit(1)
+            else:
+                self._options['density']['names'].append(value)
+        else:
+            print(f"\n{self.__class__.__name__}.setDensNames('{value}'): "
+                  f"ERROR! Incorrect input for '-r/--rnames' (residue/molecule names) "
+                  f"- not a string nor a list - FULL STOP!!!")
+            sys.exit(1)
+
+    def delDensNames(self) -> None:
+        if self._options['density']['names'] is not None:
+            self._options['density']['names'].clear()
 
     def getMolFracs(self) -> list:
         return self._options['molecule']['fracs']
@@ -921,6 +951,14 @@ class InputParser:
                         self.setMolResnm(str(arg.rstrip()))
                         self.setMolNames(str(arg.rstrip()))
                     if self.getMolResnm() == '***': self.setMolResnm('ALL')
+                elif opt in ("--dens"):
+                    names = re.sub(r'[\[\]\(\)]', '', arg).split(',')
+                    if len(names) > 1:
+                        for nm in names:
+                            self.setDensNames((str(nm.rstrip())))
+                    else:
+                        #self.setMolResnm(str(arg.rstrip()))
+                        self.setDensNames(str(arg.rstrip()))
                 elif opt in ("-c", "--cavr"):
                     self.setShapeRadius(float(arg))
                 elif opt in ("-f", "--fill"):
@@ -1110,7 +1148,9 @@ class InputParser:
                                 help=hlp.NY) #
             parser.add_argument("--nz", type=int, default=0,
                                 help=hlp.NZ) #
-    
+            parser.add_argument("--dens", default='NONE', required=False,
+                                help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
+
             # switches
             parser.add_argument("--rev", action="store_true", required=False,
                                 help=hlp.REVERSE) #"use reverse atom indexing, i.e. opposite to the input indexing [OFF]") # a switch!
@@ -1218,6 +1258,15 @@ class InputParser:
                     self.setMolNames(str(args.rnames.rstrip()))
                 if self.getMolResnm() == '***': self.setMolResnm('ALL')
 
+            if args.dens :
+                names = re.sub(r'[\[\]\(\)]', '', args.dens).split(',')
+                if len(names) > 1:
+                    for nm in names:
+                        self.setDensNames((str(nm.rstrip())))
+                else:
+                    #self.setMolResnm(str(arg.rstrip()))
+                    self.setDensNames(str(args.dens.rstrip()))
+
             if args.cavr :
                 self.setShapeRadius(float(args.cavr))
 
@@ -1317,11 +1366,11 @@ class InputParser:
             else:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
 
-            if args.nside :
-                 if self.getNside() > 1:
-                     self.setNside(self.getNside())
-                 else:
-                     self.setNside(abs(args.nside))
+            # if args.nside :
+            #      if self.getNside() > 1:
+            #          self.setNside(self.getNside())
+            #      else:
+            #          self.setNside(abs(args.nside))
 
     
         # ARGUMENTS & HELP - END

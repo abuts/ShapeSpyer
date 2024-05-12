@@ -211,6 +211,8 @@ class help:
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
    opt_alignz = "    n/a     | --alignz          : "
    ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
+   opt_dnames = "    n/a     | --dnames=<DNAMES> : "
+   DNAMES     = "list of density names to calculate {NONE*}; example: '[C,H,O]'"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
@@ -262,6 +264,7 @@ class help:
        print(self.opt_pin + self.PINNED)
        print(self.opt_fxz + self.FLATTEN)
        print(self.opt_alignz + self.ALIGNZ)
+       print(self.opt_dnames + self.DNAMES)
        print("============\n")
 
    def disclaimer(self):

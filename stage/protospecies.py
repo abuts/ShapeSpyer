@@ -2265,26 +2265,13 @@ class Molecule(AtomSet):
             print(f"\n{self.__class__.__name__}.getBoneRvecExtToInt({self.bone_ext} <- {self.bone_int}): no items set yet - skipping ..." )
         return rvec
 
-    #def alignBoneWithVec(self, avec=(1.0, 0.0, 0.0), norms=0.0, is_invert=False, be_verbose=False):
     def alignBoneWithVec(self, avec=(1.0, 0.0, 0.0), is_flatxz=False, is_invert=False, be_verbose=False):
         # avec must be (cosa * cost, sina * cost, sint), i.e. it is supposed to be normalised!
-        # get the bone internal and external atom indices
-        # mint = self.bone_end  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-        # mext = self.bone_beg  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-        # if is_invert:  # invert the bone vector if required
-        #     mint = self.bone_beg
-        #     mext = self.bone_end
-        #self.setBoneOrder(is_invert)
-
         mint = self.bone_int
         mext = self.bone_ext
         vorg = self.items[mint].rvec.arr3()
         vec0 = self.getBoneRvecIntToExt().arr3()
-        #vec0 = self.getBoneRvecIntToExt(be_verbose=True).arr3()
-        #vec0 = self.items[mext].rvec.arr3() - vorg  # the bone vector
-        #if isinstance(norms, list): norms.append(norm(vec0))
-        #norms= norm(vec0)
-        vec2 = array([1.0, 0.0, 0.0])  # ([cos(0.0), sin(0.0), 0.0]) i.e. the OX axis
+        vec2 = array([1.0, 0.0, 0.0])  # the OX axis
         rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
         # prepare for calculating max deviation from the OX axis
         pmax = 0.0
@@ -2325,9 +2312,6 @@ class Molecule(AtomSet):
         # place the first molecule in correct orientation
         vorg = self.items[mint].rvec.arr3()
         vec0 = self.getBoneRvecIntToExt().arr3()
-        #vec0 = self.getBoneRvecIntToExt(be_verbose=True).arr3()
-        # vec0 = self.items[mext].rvec.arr3() - vorg  # the bone vector for molecule
-        # vec2 = array([cosa * cost, sina * cost, sint])  # the initial alignment vector (director)
         vec2 = array(avec)  # the alignment vector (director)
         rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
         for i in range(matms):
@@ -2340,11 +2324,6 @@ class Molecule(AtomSet):
                     print(f"\n{self.__class__.__name__}.alignBoneWithVec(): Warning! Vector diff upon rotation (" + str(i) + ") = " + str(diff) + "\n")
             self.items[i].setRvec(list(vec2))
 
-    # debugging: output a single molecules sample
-    # write_mol_gro('config-2b_disk_SDS-sample.gro', 'Single SDS sample', atms0, axyz0, gbox, \
-    #              resname='SDS', resid=1, start=0, ntot=matms)
-
-    # def rotateBoneTo(self, alpha=0.0, theta=0.0, norms: [] = None, is_flatxz=False, is_invert=False, be_verbose=False):
     def rotateBoneTo(self, alpha=0.0, theta=0.0, is_flatxz=False, is_invert=False, be_verbose=False):
         a = alpha * Pi / 180.0  # angle on XY plane         (azimuth)  [radians]
         t = theta * Pi / 180.0  # angle to OZ from XY plane (altitude) [radians]
@@ -2354,7 +2333,6 @@ class Molecule(AtomSet):
         sint = sin(t)
         rvec = (cosa * cost, sina * cost, sint)  # the alignment vector (director) as tuple
         self.alignBoneWithVec(rvec, is_flatxz, is_invert, be_verbose)
-        # self.alignBoneWithVec(rvec, is_flatxz, norms, is_invert, be_verbose)z
 
     def __repr__(self):
         return '{self.__class__.__name__} => {{ index: {self.indx}, name: \'{self.name}\', type: \'{self.type}\', '\
@@ -2554,6 +2532,271 @@ class MoleculeSet(object):
             self.updateRcog()
         return self.rcog
 
+    def radialDensities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0,
+                        alist=[], bname = None, is_com=True):
+        if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
+            print(f"{self.__class__.__name__}.(radialDensities): ill-defined range "
+                  f"[{rmin}, {rmax}; {dbin}] - skipping calculation ...")
+            return
+        nbins = round((rmax-rmin)/dbin)
+        if nbins < 5:
+            print(f"{self.__class__.__name__}.(radialDensities): too few points ({nbins} < 5) "
+                  f"in [{rmin}, {rmax}; {dbin}] - skipping calculation ...")
+            return
+
+        #digits = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' }
+        #elems  = ( 'D', 'H', 'C', 'N', 'O', 'P', 'S' )
+        emass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
+        elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
+        elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
+
+        not_found = [ atom[0] for atom in alist if atom[0] not in emass.keys() ]
+        if len(not_found) > 0:
+            print(f"{self.__class__.__name__}.(radialDensities): Unsupported atoms {not_found} "
+                  f"in requested atom list {alist} - skipping calculation ...")
+            return
+
+        import numpy as npy
+        dbin2 = dbin/2.0
+        drange= npy.arange(0, nbins, dtype=float) * dbin + dbin2
+        dbinV = 4.0 * Pi * drange**2 * dbin # * 1.e3
+        dbinM = dbinV * 602.2 # 0.6022  # 6.022e23 / 1.e24  # 1.e21
+        #print(f"Will collect histogram for water: dbin = {dbin} -> {nbins} bins...\n")
+        hwater = npy.zeros(nbins)
+        # rorg = npy.array([0.0, 0.0, 0.0])
+        # if is_com:
+        #     rorg = self.getRcom().arr3()
+        # else:
+        #     rorg = self.getRcog().arr3()
+        atms = [a for mol in self.items for a in mol.items]
+        anms = [a.getName() for a in atms]
+        axyz = [a.getRvec().arr3()-rorg.arr3() for a in atms]
+        matm = len(anms)
+
+        halst = []
+        hlist = []
+        rxyz = npy.array([0.0, 0.0, 0.0])
+        aprev = ''
+        gprev = ''
+        gmass = 0.0
+        aother = []
+        nother = []
+        for ia, aname in enumerate(anms):
+            atmlist = [hatm[0][0] for hatm in halst]
+            if aname[0] in atmlist:
+                la = atmlist.index(aname[0])
+                ibin = int(npy.linalg.norm(axyz[ia]-rorg)/dbin)
+                if -1 < ibin < nbins:
+                    halst[la][0][0]  = aname[0]
+                    halst[la][0][1] += 1
+                    halst[la][1][ibin] += 1.0
+            else:
+                halst.append([[aname[0], 1], npy.zeros(nbins)])
+                ibin = int(npy.linalg.norm(axyz[ia]-rorg)/dbin)
+                if -1 < ibin < nbins:
+                    halst[-1][1][ibin] = 1.0
+
+            if aname[0] == 'H':  # add hydrogen to the COM group
+                if 'H' in aother:
+                    nother[aother.index('H')] += 1
+                else:
+                    aother.append('H')
+                    nother.append(1)
+                mass = atms[ia].getMass()  # getMass(aname[0])
+                gmass += mass
+                rxyz += axyz[ia]*mass
+            elif len(aname)>1 and len(gprev)>0 and aname[1] == gprev[0]:
+                #pass  # found another atom in the previous COM group
+                if aname[0] in aother:
+                   nother[aother.index(aname[0])] += 1
+                else:
+                   aother.append(aname[0])
+                   nother.append(1)
+                mass = atms[ia].getMass()  # getMass(aname[0])
+                gmass += mass
+                rxyz += axyz[ia]*mass
+            elif aname != gprev: # increment the count in histogram
+                #pass  # initiate Rvec for new COM group
+                atmlist = [hatm[0][0] for hatm in hlist]
+                if len(gprev) > 0:
+                    agrp = gprev[0]
+                    if len(aother) > 0:
+                        for io, ao in enumerate(aother):
+                            agrp = agrp + ao + str(nother[io])
+                    #print(f"Counting for atom group {gprev} {ia}...")
+                    if gprev in atmlist:
+                        la = atmlist.index(gprev)
+                        ibin = int(npy.linalg.norm(rxyz/gmass-rorg)/dbin)
+                        if -1 < ibin < nbins:
+                            hlist[la][0][1] = agrp
+                            hlist[la][1][ibin] += 1.0
+                if aname not in atmlist:
+                    print(f"Seeding a new atom group {aname} {ia}...")
+                    hlist.append([[aname,aname], npy.zeros(nbins)])
+                gmass = atms[ia].getMass()  # getMass(aname[0])
+                rxyz  = axyz[ia]*gmass
+                gprev = aname
+                aother = []
+                nother = []
+
+            if ia == len(anms)-1:  # increment the count in histogram
+                agrp = gprev[0]
+                if len(aother)>0:
+                    for io, ao in enumerate(aother):
+                        agrp = agrp + ao + str(nother[io])
+                atmlist = [hatm[0][0] for hatm in hlist]
+                if gprev in atmlist:
+                    la = atmlist.index(gprev)
+                    ibin = int(npy.linalg.norm(rxyz/gmass-rorg)/dbin)
+                    if -1 < ibin < nbins:
+                        hlist[la][0][1] = agrp
+                        hlist[la][1][ibin] += 1.0
+
+        ntot  = 0
+        antot = []
+        hatot = []
+        gntot = []
+        hgtot = []
+        for ih, hist in enumerate(hlist):
+            if ih > 0:
+                if hist[0][1] == hlist[ih-1][0][1]:
+                    hgtot[-1] += hist[1]
+                else:
+                    gntot.append(hist[0][1])
+                    hgtot.append(hist[1])
+            else:
+                gntot.append(hist[0][1])
+                hgtot.append(hist[1])
+            ntot += sum(hist[1])
+            print(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
+                  f"of {sum(hist[1])} counts:\n",
+                  f"{hist[1].T}\n")
+
+        histSG = npy.zeros(nbins)
+        for ih, hist in enumerate(hgtot):
+            gchsl = 0.0
+            chsl  = 0.0
+            gmass = 0.0
+            mass  = 0.0
+            edigs = ''
+            elems = gntot[ih]
+            for ic in range(len(elems)):
+                if elems[ic].isdigit():
+                #if elems[ic] in digits:
+                    edigs += elems[ic]
+                    if ic == len(elems)-1:
+                        gchsl += chsl*float(edigs)
+                        gmass += mass*float(edigs)
+                    elif not elems[ic+1].isdigit():
+                    #elif elems[ic+1] not in digits:
+                        gchsl += chsl*float(edigs)
+                        gmass += mass*float(edigs)
+                        edigs = ''
+                elif elems[ic] in emass.keys():
+                #elif elems[ic] in Chemistry.etable.keys():
+                    if ic == len(elems)-1:
+                        gchsl += elems_csl[elems[ic]]
+                        gmass += emass[elems[ic]]
+                        #gmass += Chemistry.etable[elems[ic]].mau
+                    elif not elems[ic+1].isdigit():
+                    #elif elems[ic+1] not in digits:
+                        gchsl += elems_csl[elems[ic]]
+                        gmass += emass[elems[ic]]
+                        #gmass += Chemistry.etable[elems[ic]].mau
+                    else:
+                        chsl = elems_csl[elems[ic]]
+                        mass = emass[elems[ic]]
+                        #mass = Chemistry.etable[elems[ic]].mau
+            print(f"\nHistogram for group '{gntot[ih]}' of {sum(hist)} counts, "
+                  f"mass = {gmass}, CSL = {gchsl}:\n",
+                  *npy.column_stack((drange, hist)), sep='\n')
+                  #f"{npy.column_stack((drange, hist))}\n")
+                  #f"{hist}\n")
+
+            #if bname is not None:
+            if isinstance(bname, str):
+                npy.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
+                            npy.column_stack((drange, hist)), fmt='%-0.3f %10.7f')
+                histN = hist / dbinV
+                npy.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
+                            npy.column_stack((drange, histN)), fmt='%-0.3f %10.7f')
+                histS   = histN * gchsl * 0.01
+                histSG += histS
+                npy.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
+                            npy.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
+                histM = hist * gmass / dbinM
+                npy.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
+                            npy.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
+                # histS = histM * gchsl * 6.022  / gmass
+                # npy.savetxt(bname + '_msld_' + gntot[ih] + '.dat',
+                #             npy.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
+
+        if isinstance(bname,str):
+            npy.savetxt(bname + '_nsld_GRP.dat',
+                      npy.column_stack((drange, histSG)), fmt='%-0.3f %10.7f')
+            print(f"\nOverall number of groups = {ntot} \n")
+
+            natot = 0
+            histSA = npy.zeros(nbins)
+            for ih, hist in enumerate(halst):
+                natot += sum(hist[1])
+                print(f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
+                      *npy.column_stack((drange, hist[1])), sep='\n')
+                npy.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
+                            npy.column_stack((drange, hist[1])), fmt='%-0.3f %10.7f')
+
+                histN = hist[1] / dbinV
+                npy.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
+                            npy.column_stack((drange, histN)), fmt='%-0.3f %10.7f')
+                histS   = histN * elems_csl[hist[0][0]] * 0.01
+                histSA += histS
+                npy.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
+                            npy.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
+
+                histM = hist[1] * emass[hist[0][0]] / dbinM
+                npy.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
+                            npy.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
+
+            npy.savetxt(bname + '_nsld_ATM.dat',
+                        npy.column_stack((drange, histSA)), fmt='%-0.3f %10.7f')
+            print(f"\nOverall number of atoms = {natot} \n")
+
+            # AB: water
+            # print(f"\nHistogram for waters of {sum(hwater)} counts:\n",
+            #       *npy.column_stack((drange, hwater)), sep='\n')
+            #
+            # npy.savetxt(bname+'_hist_W.dat',
+            #             npy.column_stack((drange, hwater)), fmt='%-0.3f %10.7f')
+            #
+            # histN = hwater / dbinV
+            # npy.savetxt(bname+'_nden_W.dat',
+            #             npy.column_stack((drange, histN)), fmt='%-0.3f %10.7f')
+            #
+            # histS = histN * (2.0*elems_csl['H'] + elems_csl['O']) * 0.01
+            # npy.savetxt(bname + '_nsld_H2O.dat',
+            #             npy.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
+            # npy.savetxt(bname + '_nsld_GRP-H2O.dat',
+            #             npy.column_stack((drange, histSG+histS)), fmt='%-0.3f %10.7f')
+            # npy.savetxt(bname + '_nsld_ATM-H2O.dat',
+            #             npy.column_stack((drange, histSA+histS)), fmt='%-0.3f %10.7f')
+            #
+            # histS = histN * (2.0*elems_csl['D'] + elems_csl['O']) * 0.01
+            # npy.savetxt(bname + '_nsld_D2O.dat',
+            #             npy.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
+            # npy.savetxt(bname + '_nsld_GRP-D2O.dat',
+            #             npy.column_stack((drange, histSG+histS)), fmt='%-0.3f %10.7f')
+            # npy.savetxt(bname + '_nsld_ATM-D2O.dat',
+            #             npy.column_stack((drange, histSA+histS)), fmt='%-0.3f %10.7f')
+            #
+            # histM = hwater * (2.0*emass['H'] + emass['O']) / dbinM
+            # npy.savetxt(bname+'_mden_H2O.dat',
+            #             npy.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
+            # histM = hwater * (2.0*emass['D'] + emass['O']) / dbinM
+            # npy.savetxt(bname+'_mden_D2O.dat',
+            #             npy.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
+            #
+            # print(f"\nOverall number of water atoms = {3*sum(hwater)} \n")
+
 # end of class MoleculeSet
 
 
@@ -2590,8 +2833,8 @@ class MolecularSystem(object):
         return self.getNitems()
 
     def getSpecies(self, i: int = 0) -> list:  # i-th unique Mol. Set
-        # if i > len(self.items)-1:
-        #     print(f"\n{self.__class__.__name__}.getSpecies(): Species index {i} > {len(self.items)} - 1")
+        if i > len(self.items)-1:
+            print(f"\n{self.__class__.__name__}.getSpecies(): Species index {i} > {len(self.items)} - 1")
         return self.items[i]
 
     def getMass(self, isupdate: bool = False):
@@ -2771,19 +3014,6 @@ class MolecularSystem(object):
         return self.rcom, self.rcog
 
     def getDims(self):
-        # atoms  = [a for molset in self.items for mol in molset.items for a in mol.items]
-        # matms = len(atoms)
-        # anames = [a.getName() for a in atoms]
-        # arvecs = [a.getRvec() for a in atoms]
-        # xyz_min = [0., 0., 0.]
-        # ids_min = [-1, -1, -1]
-        # xyz_max = [0., 0., 0.]
-        # ids_max = [-1, -1, -1]
-        # xyz_min, ids_min = get_mins(arvecs)
-        # print(f"{self.__class__.__name__}.getDims(): xyz_min, ids_min = {xyz_min} @ {ids_min}")
-        # xyz_max, ids_max = get_maxs(arvecs)
-        # print(f"{self.__class__.__name__}.getDims(): xyz_max, ids_max = {xyz_max} @ {ids_max}")
-
         arvecs = [a.getRvec() for molset in self.items for mol in molset.items for a in mol.items]
         rvecs0 = [rv[0] for rv in arvecs]
         rvecs1 = [rv[1] for rv in arvecs]
@@ -2794,7 +3024,6 @@ class MolecularSystem(object):
         rvmaxs = [max(rvecs0), max(rvecs1), max(rvecs2)]
         idsmax = (rvecs0.index(rvmaxs[0]), rvecs1.index(rvmaxs[1]), rvecs2.index(rvmaxs[2]))
         print(f"{self.__class__.__name__}.getDims(): min_xyz, min_ids = {rvmaxs} @ {idsmax}")
-
         return rvmins, rvmaxs
 
 # end of class MolecularSystem

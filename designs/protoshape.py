@@ -1140,7 +1140,7 @@ class Ball(Ring):
             mint = mols_inp[m][0].getBoneInt()  # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
             # mext = mols_inp[m][0].getBoneExt()  # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
 
-            x, y, z = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
+            x, y, z = cos(aRange[imol]) * sin(tRange[imol]), sin(aRange[imol]) * sin(tRange[imol]), cos(tRange[imol])
             vec0 = array([x, y, z])*rmin
             #vec0 = xyz[imol]*rmin
             # if imol > 0:

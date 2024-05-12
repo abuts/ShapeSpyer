@@ -1121,10 +1121,10 @@ def main(argv):
                               f"- FULL STOP!!!")
                         sys.exit(1)
 
-                    sub = '_' + inpPars.getShapeType() + '_'
+                    sub = '_' + inpPars.getShapeType() # + '_'
                     sfx += str(sum([len(ms) for ms in mols_out]))
-                    dfout = dfout.replace(sub, sub + sfx + '_')
-                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + sfx}_' "
+                    dfout = dfout.replace(sub, sub + '_' + sfx) # )
+                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
                           f"in the output file name ...")
 
                     rmin = ballO.getRint()
@@ -1206,10 +1206,10 @@ def main(argv):
                               f"- FULL STOP!!!")
                         sys.exit(1)
 
-                    sub = '_' + inpPars.getShapeType() + '_'
+                    sub = '_' + inpPars.getShapeType() # + '_'
                     sfx += str(sum([len(ms) for ms in mols_out]))
-                    dfout = dfout.replace(sub, sub + sfx + '_')
-                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + sfx}_' "
+                    dfout = dfout.replace(sub, sub + '_' + sfx) #)
+                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
                           f"in the output file name ...")
 
                     rmin = ballO.getRint()
@@ -1259,10 +1259,10 @@ def main(argv):
                                                              is_invert=inpPars.getFlagRev())
                                                              # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
                     sfx   = 'nmr'
-                    sub   = '_'+inpPars.getShapeType()+'_'
+                    sub   = '_'+inpPars.getShapeType() # +'_'
                     sfx  += str(sum([len(ms) for ms in mols_out]))
-                    dfout = dfout.replace(sub, sub + sfx+'_')
-                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub+sfx}_' "
+                    dfout = dfout.replace(sub, sub + '_' + sfx)  #)
+                    print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
                           f"in the output file name ...")
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")

@@ -105,8 +105,6 @@ class InputParser:
         Number of molecules on the side of a bilayer
     _options['membrane']['zsep'] : float
         XY distance between lipid molecules #HERE
-    _options['membrane']['intcal'] : float
-        intercalation between top and bottom layer #HERE
     _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
     _options['other']['nlatt'] : int
@@ -221,8 +219,7 @@ class InputParser:
                                    },
                          # MEMBRANE parameters
                          'membrane': {'nside'  : 10,
-                                      'zsep': 1.5,
-                                      'intcal': 0.0
+                                      'zsep': 1.5
                                  },
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
@@ -645,12 +642,6 @@ class InputParser:
     def setZsep(self, value: float) -> None:
         self._options['membrane']['zsep'] = value
 
-    def getIntcal(self) -> float:
-        return self._options['membrane']['intcal']
-    
-    def setIntcal(self, value: float) -> None:
-        self._options['membrane']['intcal'] = value
-
     def getNlatx(self) -> int:
         return self._options['other']['nlatx']
 
@@ -864,7 +855,7 @@ class InputParser:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:n:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
-                              "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "intcal=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
+                              "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
                               "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
                 # AB: below is MS' version for reference (to be removed after verifying the above version)
                 # opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
@@ -921,8 +912,6 @@ class InputParser:
                     self.setNside(int(arg)) 
                 elif opt in ("-z", "--zsep"):
                     self.setZsep(float(arg))
-                elif opt in ("-ic", "--intcal"):
-                    self.setIntcal(float(arg)) 
                 elif opt in ("-t", "--turns"):
                     self.setShapeTurns(int(arg))
                 elif opt in ("-n", "--nmols"):
@@ -957,8 +946,6 @@ class InputParser:
                     self.setNside(int(arg))
                 elif opt in ("--zsep"):
                     self.setZsep(float(zsep))
-                elif opt in ("--intcal"):
-                    self.setIntcal(float(intcal))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
                 elif opt in ("--offset"):
@@ -978,8 +965,6 @@ class InputParser:
                     self.setNside(int(arg))       
                 elif opt in ("--zsep"):
                     self.setZsep(float(arg)) 
-                elif opt in ("--intcal"):
-                    self.setIntcal(float(intcal))    
                 elif opt in ("--theta"):
                     self.setTheta(float(arg))
                 elif opt in ("--dmin"):
@@ -1111,8 +1096,6 @@ class InputParser:
                                 help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
             parser.add_argument("--zsep", type=float, default=1.5,
                                 help=hlp.ZSEP) #"xy distance between molecule in a layer")
-            parser.add_argument("--intcal", type=float, default=0.0,
-                                help=hlp.INTCAL) #"intercalation between top and bottom layers")
             parser.add_argument("--origin", type=str, default='cog',
                                 help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
             parser.add_argument("--offset", type=str, default="",
@@ -1236,9 +1219,6 @@ class InputParser:
             if args.zsep:
                 self.setZsep(float(args.zsep))
 
-            if args.intcal:
-                self.setIntcal(float(args.intcal))
-
             if args.molids :
                 self.delMolIDs()
                 #idsl = args.molids.split(',')
@@ -1290,10 +1270,6 @@ class InputParser:
 
             if args.nside :                                          
                 self.setNside(int(args.nside))   
-
-            if args.intcal :
-                self.setIntcal(float(args.intcal))
- 
 
             if args.theta :
                 self.setTheta(float(args.theta))
@@ -1379,12 +1355,6 @@ class InputParser:
                      self.setZsep(self.getZsep())
                  else:
                      self.setZsep(abs(args.zsep))
-
-            if args.intcal :
-                 if self.getIntcal() > 1:
-                     self.setIntcal(self.getIntcal())
-                 else:
-                     self.setIntcal(abs(args.intcal))
 
     
         # ARGUMENTS & HELP - END

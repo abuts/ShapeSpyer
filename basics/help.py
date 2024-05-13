@@ -170,8 +170,6 @@ class help:
    NSIDE      = "number of molecules on the side of a bilayer"
    opt_zsep   = "    n/a     | --zsep=<ZSEP>   : "
    ZSEP       = "xy distance between molecules in a bilayer" #HERE
-   opt_intcal = "    n/a     | --intcal=<INTCAL>   : "
-   INTCAL     = "intercalation between top and bottom layer" #HERE
    opt_origin = "    n/a     | --origin=<ORIGIN> : "
    ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
    opt_offset = "    n/a     | --offset=<OFFSET> : "

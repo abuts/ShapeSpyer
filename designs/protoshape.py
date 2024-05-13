@@ -62,25 +62,22 @@ class Bilayer (object):
         A minimal set of *distinct* molecular species (input)
     mols_out : list
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
-    intcal: float 
-        Intercalation between top and bottom layer
 
     """
 
-    def __init__(self, zsep: float = None, dmin: float = 0.5, nside: int = 0, intcal: float = 0.0, #Vec3 = None,
+    def __init__(self, zsep: float = None, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp
         self.mols_out = mols_out
         self.zsep = zsep 
         self.dmin = dmin
-        self.intcal = intcal
 
     def __del__(self):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out
 
-    def make(self, zsep: float = 0.0, nside: int = 0, dmin: float = 0.0,  intcal: float = 0.0, mols_inp: [] = None, mols_out: [] = None):
+    def make(self, zsep: float = 0.0, nside: int = 0, dmin: float = 0.0,  mols_inp: [] = None, mols_out: [] = None):
         """
         Takes a minimal set of distinct molecules as input and populates a Bilayer object (``self``)
         with molecules placed accordingly.
@@ -88,7 +85,6 @@ class Bilayer (object):
         :param nside: as above
         :param dmin: as above
         :param zsep: as above
-        :param intcal: as above
         :param mols_inp: as above
         :param mols_out: as above
 
@@ -117,17 +113,17 @@ class Bilayer (object):
             vec2 = dot(vec0, rotation_matrix)
 
             # shift 5 Angstrom along x and y to avoid clashes
-            vec_shift_xy = [intcal, intcal, 0]
-            vec3 = Vec3.__add__(vec2, vec_shift_xy)
-            vec3 = list(vec3)
+           # vec_shift_xy = [intcal, intcal, 0]
+           # vec3 = Vec3.__add__(vec2, vec_shift_xy)
+           # vec3 = list(vec3)
 
             # VL: shift dmin*10 Angstrom along z to get the two monolayers
             # VL: closer to each other
             vec_shift_z = [0, 0, -1*zsep]
-            vec4 = Vec3.__add__(vec3, vec_shift_z)
+            vec4 = Vec3.__add__(vec2, vec_shift_z)
+            
             # assign the new values to the new input
             mols_inp_rotated[0][0].items[i].rvec = vec4
-
         # create lower monolayer
         self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)
 

@@ -1905,15 +1905,17 @@ class Molecule(AtomSet):
             pyyaml = 'yaml'
             if pyyaml in sys.modules:
                 print(f"{class_method}: {pyyaml!r} found in sys.modules sys.modules - proceeding ...")
-            elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-                mod_yaml = importlib.util.module_from_spec(spec)
-                sys.modules[pyyaml] = mod_yaml
-                spec.loader.exec_module(mod_yaml)
-                print(
-                    f"\n{class_method}: {pyyaml!r} has been successfully imported - proceeding ...\n")
             else:
-                print(f"\n{class_method}: {pyyaml!r} module was not found! - skipping ...\n")
-                return
+                spec = importlib.util.find_spec(pyyaml)
+                if spec is not None:
+                    mod_yaml = importlib.util.module_from_spec(spec)
+                    sys.modules[pyyaml] = mod_yaml
+                    spec.loader.exec_module(mod_yaml)
+                    print(
+                        f"\n{class_method}: {pyyaml!r} has been successfully imported - proceeding ...\n")
+                else:
+                    print(f"\n{class_method}: {pyyaml!r} module was not found! - skipping ...\n")
+                    return
 
             yaml = sys.modules[pyyaml]
 

@@ -26,13 +26,13 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
 
 .. note::
     At this stage the primary objective of the **Shapespyer** package is to facilitate creation
-    of a number of predetermined, well-shaped molecular arrangements such as rings (disks), rods
-    (stacks), micelles (single-layer balls), vesicles (double-layer balls) and lattice structures.
-    The generated molecular coordinates are stored into an initial configuration file to seed
-    an equilibration simulation.
+    of a number of predetermined, well-shaped molecular arrangements such as rings (discs), rods
+    (stacks), micelles (single-layer balls), vesicles (multi-layer balls) and lattice structures.
+    The generated molecular coordinates are stored into an 'initial' configuration file to seed
+    a simulation.
 
     Although template topology, force-field and simulation control files for simple surfactants
-    (e.g. SDS and CTAB) are provided, in general, the task of collecting these files is left for
+    (e.g. SDS and DTAB/CTAB) are provided, in general, the task of collecting these files is left for
     the user! Most often they can be found in the databases supplied with general-purpose MD packages,
     or alternatively they can be generated with the aid of many other popular toolchains.
 
@@ -44,7 +44,7 @@ file. The data in this file should be ordered so that the distinct (i.e. differe
 are either present only once or grouped together, which is a common formatting convention with
 MD and MC packages, e.g. Gromacs.
 
-Provided the initial configuration file (*.gro* or *.xyz*) containing coordinates of
+Provided the initial configuration file (*.gro* or *.pdb*) containing coordinates of
 the species of interest, one can use the script called **shape.py** to generate
 a molecular aggregate of a specified shape and size - for all the options and arguments
 of the script see the :doc:`Usage page <shape>`.

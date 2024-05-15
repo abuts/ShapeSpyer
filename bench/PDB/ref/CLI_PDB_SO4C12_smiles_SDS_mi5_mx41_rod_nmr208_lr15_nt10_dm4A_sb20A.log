@@ -10,6 +10,7 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 3
 
 InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
@@ -192,13 +193,13 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -1.3193786516818775e-16 0.0 0.018620854036505385 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -1.877004161073751e-16 -6.778765583047831e-17 0.025454503715946597 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -1.312781758423468e-16 2.57439736913537e-19 0.018620854036505124 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -1.8536521142817557e-16 1.601283208593976e-17 0.025454503715946597 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.374243809048556, -2.4139889023598897, -4.2272858280973145] @ (1553, 1721, 41)
-MolecularSystem.getDims(): min_xyz, min_ids = [2.4272858280973137, 2.4139889023598897, 4.2272858280973145] @ (1259, 1427, 8735)
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.374243809048557, -2.41398890235989, -4.2272858280973145] @ (1553, 1721, 41)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.4272858280973146, 2.4139889023598906, 4.227285828097315] @ (1259, 1427, 8735)
 
-shape.py::main(): MolSys rcob = [0.026521009524378858, 0.0, 0.0]
+shape.py::main(): MolSys rcob = [0.026521009524378858, 2.220446049250313e-16, 4.440892098500626e-16]
 shape.py::main(): MolSys bbox = [4.80152964 4.8279778  8.45457166]
 shape.py::main(): MolSys sbox = [ 6.80152964  6.8279778  10.45457166] -> [ 6.80152964  6.8279778  10.45457166]
 shape.py::main(): MolSys hbox = [3.40076482 3.4139889  5.22728583]
@@ -206,9 +207,9 @@ shape.py::main(): MolSys orig = [3.40076482 3.4139889  5.22728583] + [0.0, 0.0, 
 
 shape.py::main(): MolSys placing structure COG at [3.40076482 3.4139889  5.22728583] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 3.4272858280973137 3.4139889023598897 5.201831324381368 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 3.400764818572935 3.4139889023598897 5.220452178417873 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 3.400764818572935 3.4139889023598897 5.2272858280973145 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 3.4272858280973146 3.4139889023598906 5.201831324381369 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 3.4007648185729358 3.4139889023598906 5.220452178417874 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 3.4007648185729358 3.4139889023598906 5.227285828097315 ]
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' from line # 0 ...

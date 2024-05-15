@@ -17,6 +17,9 @@ input:
   file: PDB_SO4C12_smiles.pdb
   isbase: false
   path: inp
+membrane:
+  nside: 10
+  zsep: 0
 molecule:
   fracs: []
   mext: []
@@ -35,7 +38,6 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  nside: 10
   slvBuff: 1.0
 output:
   base: CLI_PDB_SO4C12_smiles_SDS_ring_lr15

@@ -41,47 +41,15 @@ TINY = 1.0e-8
 DMIN = 0.4 # nm - rescale for Angstroems!
 BUFF = 1.2 # nm - rescale for Angstroems!
 
-from periodictable import core, formula
-#from periodictable.formulas import formula
-
 digits= {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
 elems = ('D', 'H', 'C', 'N', 'O', 'P', 'S')
 emass = dict(D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065)
 elems_csl = dict(D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847)
 elems_sld = dict(D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107)
 
-# elems_sld = [ (el.symbol, el.neutron.sld(wavelength=1.8)[0])
-#                for elem in core.default_table(None) if elem.symbol in elem_set ]
-elems_lst = [(el.symbol,
-              {'SLD': el.neutron.sld(wavelength=1.8)[0],
-               'CSL': el.neutron.scattering_by_wavelength(wavelength=1.8)[0].real,
-               'DEN': el.number_density})
-             for el in core.default_table(None) if el.symbol in elems]
-elems_dic = dict((el, props) for el, props in elems_lst)
-
-print(f"\nCSL data for {elems}: \n", elems_csl, sep='\n')
-print(f"\nSLD data for {elems}: \n", elems_sld, sep='\n')
-print(f"\nTot data for {elems}: \n", *elems_lst, sep='\n')
-print(f" ")
-
-FormH2O = formula('H2O', natural_density=0.997)
-FormH2O_sld = FormH2O.neutron_sld()[0]  # -0.5588385843246169
-# (-0.5605201447588936 @ 1.0 g/cm3)
-FormD2O = formula('D2O', natural_density=1.107)
-FormD2O_sld = FormD2O.neutron_sld()[0]  # 7.087521506531347
-# (7.106728881887802 @ 1.11 g/cm3; 6.40 @ 1.0; 6.38325 @ 0.997)
-
-FormSDS = formula('SO4C12H25', natural_density=1.18)  # density might be lower/higher?
-FormSDS_sld = FormSDS.neutron_sld()[0]
-FormSO4 = formula('SO4', natural_density=1.18)  #  1.8302 g/cm3 for H2SO4 => ~1.8 g/cm3 for SO4(2-) (Sulfate ions)
-FormSO4_sld = FormSO4.neutron_sld()[0]
-FormC12H25 = formula('C12H25', natural_density=1.18)  # 0.75 g/cm3 for C12H26 (Dodecane)
-FormC12H25_sld = FormC12H25.neutron_sld()[0]
-
-print(f"SLD[H2O, D2O, SDS, SO4, C12H25] = "
-      f"{FormH2O_sld}, {FormD2O_sld}, {FormSDS_sld}, {FormSO4_sld}, {FormC12H25_sld}")
-print(f" ")
-#sys.exit()
+# print(f"\nCSL data for {elems}: \n", elems_csl, sep='\n')
+# print(f"\nSLD data for {elems}: \n", elems_sld, sep='\n')
+# print(f" ")
 
 sname = sys.argv[0]
 nargs = len(sys.argv)-1
@@ -864,6 +832,7 @@ def main(argv) :
    atoms = []
    clust = []
    radii = []
+   denslist = []
 
    shape = 'ball'
    #shape = 'disk'
@@ -1027,7 +996,7 @@ def main(argv) :
                import subprocess
                #subprocess.run(["ls -l", ""], shell=True)
                #subprocess.run([f"ls -l {dfinp[:-4]+sbox}", ], shell=True)
-               print(f"> ls {dfinp[:-4]+sbox}\n")
+               #print(f"> ls {dfinp[:-4]+sbox}\n")
                xcode = subprocess.call("ls "+dfinp[:-4]+sbox, shell=True)
                if xcode == 0:
                   print(f"\nFound & will use {dfinp[:-4] + sbox} as box input ...\n")

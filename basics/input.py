@@ -104,7 +104,7 @@ class InputParser:
     _options['membrane']['nside'] : int
         Number of molecules on the side of a bilayer
     _options['membrane']['zsep'] : float
-        XY distance between lipid molecules #HERE
+        Z distance between lipid heads
     _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
     _options['other']['nlatt'] : int
@@ -219,7 +219,7 @@ class InputParser:
                                    },
                          # MEMBRANE parameters
                          'membrane': {'nside'  : 10,
-                                      'zsep': 1.5
+                                      'zsep': 0
                                  },
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
@@ -1094,7 +1094,7 @@ class InputParser:
                                 help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
             parser.add_argument("--nside", type=int, default=10,
                                 help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
-            parser.add_argument("--zsep", type=float, default=1.5,
+            parser.add_argument("--zsep", type=float, default=0,
                                 help=hlp.ZSEP) #"xy distance between molecule in a layer")
             parser.add_argument("--origin", type=str, default='cog',
                                 help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")

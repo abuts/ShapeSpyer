@@ -286,6 +286,7 @@ def main(argv):
               f"setting it to {mpick}")
         inpPars.setMolNpick(mpick)
 
+
     sfrc  = ''
     fmax  = 0
     # AB: get a copy of the input for fractions as it's going to be adjusted below!
@@ -854,7 +855,9 @@ def main(argv):
                           f"< {len(mols_in)} (number of species read in) - resetting ...")
                     inpPars.delMolMext()
                     isreset_mext = True
-                if ishape != 4 and abs(ishape) < 6:
+                if (ishape != 4 and abs(ishape) < 6) or (ishape == 8): 
+
+
                     # AB: figure out the (back-)bone vectors for all species where needed
                     for m in range(len(mols_in)):
                         # AB: assuming atom indexing starts from 'head-group'

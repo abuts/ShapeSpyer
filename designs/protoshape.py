@@ -96,6 +96,7 @@ class Bilayer (object):
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         if isinstance(self.nside, int): nside = self.nside
         if isinstance(self.dmin, float): dmin = self.dmin
+        if isinstance(self.zsep, float): zsep = self.zsep
 
         # create upper monolayer from single molecule input
         # MS: converting all distances from angstroms to nm
@@ -104,7 +105,27 @@ class Bilayer (object):
         # VL: rotate initial molecule
         # VL: populate the input for the lower monolayer by rotating the 
         # VL: initial input around the x axis
+
         mols_inp_rotated = mols_inp
+        #calculate mext and mint if not provided
+        mext = mols_inp[0][0].getBoneExt()
+        mint = mols_inp[0][0].getBoneInt()
+
+        #calculate bone vector over z
+        p1 = mols_inp_rotated[0][0].items[mext+1].rvec
+        p2 = mols_inp_rotated[0][0].items[mint+1].rvec
+        diff = abs((p2-p1)[2])
+
+        #VL: if zsep (z separation between lipid heads
+        #VL: is not provided, define zsep as double
+        #VL: the bone vector along z
+
+        zs = 2*diff
+        if zsep == 0:
+            zsep = zs
+
+        #VL: rotate input molecule to create starting point
+        #VL: for second monolayer
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
             rotation_matrix = array([[1, 0, 0],
@@ -112,19 +133,24 @@ class Bilayer (object):
                                [0, 0, -1]])
             vec2 = dot(vec0, rotation_matrix)
 
-            # shift 5 Angstrom along x and y to avoid clashes
-           # vec_shift_xy = [intcal, intcal, 0]
-           # vec3 = Vec3.__add__(vec2, vec_shift_xy)
-           # vec3 = list(vec3)
-
-            # VL: shift dmin*10 Angstrom along z to get the two monolayers
-            # VL: closer to each other
-            vec_shift_z = [0, 0, -1*zsep]
-            vec4 = Vec3.__add__(vec2, vec_shift_z)
-            
             # assign the new values to the new input
-            mols_inp_rotated[0][0].items[i].rvec = vec4
-        # create lower monolayer
+            mols_inp_rotated[0][0].items[i].rvec = vec2
+
+        #determine the new position of head atom    
+        p1_new = mols_inp_rotated[0][0].items[mext+1].rvec
+        # calculate current z separation between head atoms
+        diff = abs((p1-p1_new)[2])
+
+        # determine how much to move to reach the required zsep
+        vec_shift_z = [0, 0, zsep - diff]
+
+        # apply the z translation
+        for i in range (len(mols_inp_rotated[0][0])):
+            vec0 = mols_inp_rotated[0][0].items[i].rvec
+            vec1 = vec0 + vec_shift_z
+            mols_inp_rotated[0][0].items[i].rvec = vec1
+
+        # create second layer
         self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)
 
     # end of make()
@@ -216,7 +242,6 @@ class Ring(object):
         mols_ins = [ int(round(frcd[ms]*mtot)) for ms in range(mspc) ]
         ntot = sum(mols_ins)
         nvar = ntot - mtot
-
         ftotN = float(sum(mols_ins))
         frcdN = [float(mols_ins[ms]) / ftotN for ms in range(mspc)]
         print(f"{self.__class__.__name__}.sortMolsInserts(*): "

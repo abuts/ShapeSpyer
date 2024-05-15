@@ -851,7 +851,6 @@ class InputParser:
         tb  = beauty()
     
         if argv[1] in ('-g', '--gopt'):
-            print ("case 1")
             argv.pop(1)
             #print(f"{self.__class__.__name__}.parseCLI(): Using 'getopt' ...\n")
     
@@ -1039,7 +1038,6 @@ class InputParser:
 
         elif argv[1] in ('-y', '--yaml'):
 
-            print ("case 2")
             # MD: Check for flag, and if the third argument is 'yaml' (i.e. follows by file name), read it
             if ('.yaml') or ('.yml') in argv[2]:
                 self.readYaml(argv[2])
@@ -1048,7 +1046,6 @@ class InputParser:
                 self.setMolIDs([1])
 
         else:
-            print ("case 3")
             #argv.pop(1)
             #print(f"{self.__class__.__name__}.parseCLI(): Using 'argparser' ...\n")
     

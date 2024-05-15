@@ -756,7 +756,6 @@ class InputParser:
         :param yamlName: a file containing a set of parameters
         :return: None
         """
-        print ("reading yaml")
         # AB: making sure PyYaml module is found and loading correctly!
         pyyaml = 'yaml'
         if pyyaml in sys.modules:

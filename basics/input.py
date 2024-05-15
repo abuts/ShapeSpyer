@@ -99,12 +99,13 @@ class InputParser:
     _options['angle']['theta'] : float
         Initial altitude angle (w.r.t. OZ axis)
 
-    _options['other']['minDist'] : float
-        Minimum distance between 'bone' atoms in the generated structure
     _options['membrane']['nside'] : int
         Number of molecules on the side of a bilayer
     _options['membrane']['zsep'] : float
         Z distance between lipid heads
+
+    _options['other']['minDist'] : float
+        Minimum distance between 'bone' atoms in the generated structure
     _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
     _options['other']['nlatt'] : int
@@ -755,7 +756,7 @@ class InputParser:
         :param yamlName: a file containing a set of parameters
         :return: None
         """
-
+        print ("reading yaml")
         # AB: making sure PyYaml module is found and loading correctly!
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
@@ -783,12 +784,19 @@ class InputParser:
         with open(yamlName, 'r') as yamlFile:
             argd = yaml.safe_load(yamlFile)
 
+        with open(yamlName, 'r') as  f:
+            for line in f:
+                 print ("line=", line)
+
         print(f"\n{self.__class__.__name__}.readYaml(0): argd = {argd}")
 
         # reads input from yaml file
         # goes through each key and updates the dictionary attribute to these new values, using setattr
+        print ("argd=", argd)
         for categ, opt in argd.items():
+            print ("categ, opt=", categ, opt)
             for opt, val in argd[categ].items():
+                print ("opt, val=", opt, val)
                 if (self._options[categ][opt] is not None
                   and isinstance(self._options[categ][opt], list)):
                     if isinstance(val, list):  # and len(val) > 0:
@@ -843,6 +851,7 @@ class InputParser:
         tb  = beauty()
     
         if argv[1] in ('-g', '--gopt'):
+            print ("case 1")
             argv.pop(1)
             #print(f"{self.__class__.__name__}.parseCLI(): Using 'getopt' ...\n")
     
@@ -868,6 +877,7 @@ class InputParser:
                 sys.exit(1)
     
             for opt, arg in opts:
+                print ("options=", options)
                 if opt in ("-d", "--dio"):
                     #dio = arg.split(',')
                     dio = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -961,10 +971,6 @@ class InputParser:
                 #    if abs(nstep) > 0: shape = 'band'
                 elif opt in ("--alpha"):
                     self.setAlpha(float(arg))
-                elif opt in ("--nside"):                         
-                    self.setNside(int(arg))       
-                elif opt in ("--zsep"):
-                    self.setZsep(float(arg)) 
                 elif opt in ("--theta"):
                     self.setTheta(float(arg))
                 elif opt in ("--dmin"):
@@ -1033,6 +1039,7 @@ class InputParser:
 
         elif argv[1] in ('-y', '--yaml'):
 
+            print ("case 2")
             # MD: Check for flag, and if the third argument is 'yaml' (i.e. follows by file name), read it
             if ('.yaml') or ('.yml') in argv[2]:
                 self.readYaml(argv[2])
@@ -1041,6 +1048,7 @@ class InputParser:
                 self.setMolIDs([1])
 
         else:
+            print ("case 3")
             #argv.pop(1)
             #print(f"{self.__class__.__name__}.parseCLI(): Using 'argparser' ...\n")
     

@@ -61,10 +61,10 @@ with coordinates for a molecular structure in one of the following shapes:
   characteristic of surfactants, where *hydrophobic (hydrocarbon dominated) tails* normally point
   towards the centre and *hydrophilic head-groups* stick out towards the exterior
 
-- **vesicle** : also a spherically shaped structure but with molecules arranged in a double-layer
-  around the centre; again the *hydrophobic tails* of molecules are supposed to be hidden
-  within the interior part of the double layer whereas the *hydrophilic heads* to be located
-  at the surfaces (both internal and external)
+- **vesicle** : also a spherically shaped assembly but with molecules arranged in a multi-layer
+  structure around the centre; again, the *hydrophobic tails* of molecules are supposed to be hidden
+  within the interior, effectively screened from the aqueous solution by the *hydrophilic heads*
+  to form both internal and external interfaces
 
 - **rod** : a cylindrically shaped stack of rings finished with semi-spherical caps at the bottom
   and at the top - the cylinder is aligned along the Z axis; this molecular arrangement can seed
@@ -74,6 +74,10 @@ with coordinates for a molecular structure in one of the following shapes:
 - **lattice** : molecules or whole molecular complexes (of the above shapes) are placed in the nodes
   of a 3D lattice - either cubic or hexagonal, which is useful for preparing homogeneous or
   bicontinuous phases
+
+**NOTE:** An extended set of less common or more intricate structural units can be added and
+made available on user's request (for example, 'conical rod' shapes, fused 'bi-vesicles',
+bicontinuous phases etc).
 
 To learn how to use the script in practice the user is referred to a few simple but instructive
 :doc:`Examples <examples>`.

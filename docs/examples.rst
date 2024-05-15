@@ -52,10 +52,6 @@ covering the following tasks:
 
 6. Staged equilibration and production runs followed by structure and solution analyses
 
-**NOTE:** An extended set of less common (or more intricate) structural units can be
-made available (or coded in) on user's request. For example, 'conical rod' shapes,
-fused 'bi-vesicles', bicontinuous phases.
-
 
 Examples' (sub)directory structure
 ----------------------------------

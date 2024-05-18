@@ -740,19 +740,23 @@ class InputParser:
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
             print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
-        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-            # here we do the actual 'import module'
-            # module = importlib.util.module_from_spec(spec)
-            # sys.modules[pyyaml] = module
-            # spec.loader.exec_module(module)
-            yaml = importlib.util.module_from_spec(spec)
-            sys.modules[pyyaml] = yaml
-            spec.loader.exec_module(yaml)
-            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+        #elif (spec := importlib.util.find_spec(pyyaml)) is not None:
         else:
-            print(f"{self.__class__.__name__}.dumpYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{self.__class__.__name__}.dumpYaml(): Please use the command line options instead! ")
-            sys.exit(1)
+            spec = importlib.util.find_spec(pyyaml)
+            if (spec) is not None:
+                # here we do the actual 'import module'
+                # module = importlib.util.module_from_spec(spec)
+                # sys.modules[pyyaml] = module
+                # spec.loader.exec_module(module)
+                yaml = importlib.util.module_from_spec(spec)
+                sys.modules[pyyaml] = yaml
+                spec.loader.exec_module(yaml)
+                print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+            else:
+                print(f"{self.__class__.__name__}.dumpYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
+                print(f"{self.__class__.__name__}.dumpYaml(): Please use the command line options instead! ")
+                sys.exit(1)
+        
         yaml = sys.modules[pyyaml]
 
         yamlName = "input-dump.yaml"
@@ -779,19 +783,21 @@ class InputParser:
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
             print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
-        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-            # here we do the actual 'import module'
-            # module = importlib.util.module_from_spec(spec)
-            # sys.modules[pyyaml] = module
-            # spec.loader.exec_module(module)
-            yaml = importlib.util.module_from_spec(spec)
-            sys.modules[pyyaml] = yaml
-            spec.loader.exec_module(yaml)
-            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
         else:
-            print(f"{self.__class__.__name__}.readYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{self.__class__.__name__}.readYaml(): Please use command line options instead!..")
-            sys.exit(1)
+            spec = importlib.util.find_spec(pyyaml)
+            if (spec) is not None:
+                # here we do the actual 'import module'
+                # module = importlib.util.module_from_spec(spec)
+                # sys.modules[pyyaml] = module
+                # spec.loader.exec_module(module)
+                yaml = importlib.util.module_from_spec(spec)
+                sys.modules[pyyaml] = yaml
+                spec.loader.exec_module(yaml)
+                print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+            else:
+                print(f"{self.__class__.__name__}.readYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
+                print(f"{self.__class__.__name__}.readYaml(): Please use command line options instead!..")
+                sys.exit(1)
 
         yaml = sys.modules[pyyaml]
 

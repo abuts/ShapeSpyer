@@ -113,7 +113,7 @@ def main(argv):
     exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
+    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer','dens']  #, 'band', 'mix'
 
     # AB: default surface XYZ file
     fwav = 'config_wav.xyz'
@@ -839,6 +839,73 @@ def main(argv):
                 #
                 # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - END ***\n")
 ##### - Figuring out bonding connections within molecule(s) - DONE
+
+##### - Density calculation - START
+                if isinstance(inpPars.getDensNames(), list) \
+                    and len(inpPars.getDensNames()) > 0:
+
+                    rgrid = inpPars.getDensRange()
+
+                    rlen = 1.0
+                    molsys = MolSys(sname='mols_inp', stype='input',
+                                    molsets=mols_in, vbox=list(gbox[:3]))
+
+                    mtot = molsys.getMass()
+                    isElemMass = molsys.setMassElems()
+                    if not isElemMass:
+                        print(f"\n{sname}::main(): MolSys failed to reset mass (a.u.) of all "
+                              f"{int(mtot)} atoms -> {molsys.getMass()} "
+                              f"(isMassElems = {molsys.isMassElems})")
+                    else:
+                        print(f"\n{sname}::main(): MolSys resetting mass (a.u.) of all "
+                              f"{int(mtot)} atoms -> {molsys.getMass()} "
+                              f"(isMassElems = {molsys.isMassElems})")
+
+                    #if inpPars.getInpFile()[-4:] == sgro:
+                    #rcom, rcog = molsys.getRvecs(isupdate=True)
+                    rcom = molsys.items[0].getRcom(isupdate=True)
+                    rcog = molsys.items[0].getRcog(isupdate=True)
+
+                    print(f"\n{sname}::main(): MolSys(inp) initial Rcom = {rcom}")
+                    print(f"{sname}::main(): MolSys(inp) initial Rcog = {rcog}")
+
+                    # AB: center the system at the origin
+                    bmin, bmax = molsys.getDims()
+                    bbox = npy.array(bmax) - npy.array(bmin)
+                    borg = (npy.array(bmax) + npy.array(bmin))*0.5
+                    rcob = Vec3(borg[0], borg[1], borg[2])
+
+                    cbox = bbox.copy()
+                    box0 = cbox.copy()
+                    hbox = Vec3(gbox[0]*0.5, gbox[1]*0.5, gbox[2]*0.5,)
+
+                    if inpPars.getShapeOrigin() == 'cob':
+                        org = hbox
+                    elif inpPars.getShapeOrigin() == 'com':
+                        org = rcom
+                    else:
+                        org = rcog
+
+                    fsfx = '_Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_'+inpPars.getShapeOrigin()
+                    if 'molsys' in inpPars.getDensNames():
+                        inpPars.getDensNames().remove('molsys')
+                        molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
+                                               clist=inpPars.getMolNames(),
+                                               dlist=inpPars.getDensNames(),
+                                               bname=inpPars.getInpFile()[:-4]+fsfx+'_msys_'+rnames)
+                                               # bname = 'molsys_'+rnames)
+                    if 'molset' in inpPars.getDensNames():
+                        inpPars.getDensNames().remove('molset')
+                        for molset in molsys.items:
+                            molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
+                                                   clist=inpPars.getMolNames(),
+                                                   dlist=inpPars.getDensNames(),
+                                                   bname=inpPars.getInpFile()[:-4]+fsfx+'_mset_'+molset.name)
+                                                   # bname = 'molset_'+molset.name)
+                    # AB: Exit for now
+                    sys.exit(0)
+
+##### - Density calculation - DONE
 
 ##### - Backbone directors - START
                 # AB: check for the (back-)bone specs (mint/mext) and reset if needed

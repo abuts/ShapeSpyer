@@ -150,9 +150,10 @@ class InputParser:
 
     _iexts  = {_sgro, _sxyz, _ssml, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
     _oexts  = {_sgro, _sxyz, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
-    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
+    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3',
+               'smiles', 'waves', 'bilayer', 'dens']  #, 'band', 'mix'
     _sfill  = ['rings0','rings','fibo','mesh']
-    _origin = {'cog', 'com', 'cob'}
+    _origin = {'cog', 'com', 'cob',}
 
     # AB: default surface XYZ file
     _fwav = 'config_wav.xyz'
@@ -235,6 +236,7 @@ class InputParser:
                                    'inpbox': False,
                                    'random': False  # True
                                    },
+                         #'density': {'names' : []}  # default {'ANY', 'ALL'}
                          'density': {'names' : 'NONE'}  # default {'ANY', 'ALL'}
                          }
 
@@ -543,10 +545,55 @@ class InputParser:
         self._options['shape']['fill'] = value
 
     def getShapeRadius(self) -> float:
-        return self._options['shape']['radius']
+        if isinstance(self._options['shape']['radius'], list):
+            return self._options['shape']['radius'][0]
+        elif isinstance(self._options['shape']['radius'], float):
+            return self._options['shape']['radius']
+        else:
+            print(f"\n{self.__class__.__name__}.getShapeRadius(): "
+                  f"ERROR! The value set with option '--cavr'"
+                  f"is not a list nor a float - FULL STOP!!!")
+            sys.exit(1)
 
-    def setShapeRadius(self, value: float) -> None:
-        self._options['shape']['radius'] = float(value)
+    def getDensRange(self) -> list:
+        rrange = self._options['shape']['radius']
+        if isinstance(rrange, list):
+            if len(rrange) > 2:
+                return rrange[:3]
+            elif len(rrange)==2:
+                return [rrange[0], 0.0, rrange[1]]
+            else:
+                return [rrange[0], 0.0, 0.1]
+        elif isinstance(self._options['shape']['radius'], float):
+            return [self._options['shape']['radius'], 0.0, 0.1]
+        else:
+            print(f"\n{self.__class__.__name__}.getDensRange(): "
+                  f"ERROR! The value set with option '--cavr'"
+                  f"is not a list nor a float - FULL STOP!!!")
+            sys.exit(1)
+
+    def setShapeRadius(self, value: (float, str, list) = 0.5) -> None:
+        if isinstance(value, float):
+            self._options['shape']['radius'] = value
+        elif isinstance(value, list):
+            value = [ float(val) for val in value ]
+            if len(value) < 2:
+                self._options['shape']['radius'] = value[0]
+            elif len(value) > 3:
+                self._options['shape']['radius'] = value[:3]
+            else:
+                self._options['shape']['radius'] = value
+        elif isinstance(value, str):
+            strl = value.strip().replace('[', '').replace(']', '').split(',')
+            dist = []
+            for lstr in strl:
+                dist.append(float(lstr))
+            self.setShapeRadius(dist)
+        else:
+            print(f"\n{self.__class__.__name__}.setShapeRadius('{value}'): "
+                  f"ERROR! Incorrect input for '--cavr' (the structure inner radius)"
+                  f"- not a string, float or list - FULL STOP!!!")
+            sys.exit(1)
 
     def getShapeLring(self) -> int:
         return self._options['shape']['lring']
@@ -881,7 +928,7 @@ class InputParser:
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
                               "ldpd=", "dmin=", "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
-                              "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
+                              "fill=", "origin=", "offset=", "dens="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
                 # AB: below is MS' version for reference (to be removed after verifying the above version)
                 # opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
                 #              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
@@ -966,7 +1013,8 @@ class InputParser:
                         #self.setMolResnm(str(arg.rstrip()))
                         self.setDensNames(str(arg.rstrip()))
                 elif opt in ("-c", "--cavr"):
-                    self.setShapeRadius(float(arg))
+                    self.setShapeRadius(arg.strip())
+                    #self.setShapeRadius(float(arg))
                 elif opt in ("-f", "--fill"):
                     self.setShapeFill(arg.rstrip())
                 elif opt in ("--layers"):
@@ -1107,7 +1155,7 @@ class InputParser:
                                 help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
             parser.add_argument('-f', '--fill', default='rings0', required=False,
                                 help=hlp.FILL) #"type of filling in the shape {rings*/area/fibo/mesh}")
-            parser.add_argument("-c", "--cavr", type=float, default=0.25,
+            parser.add_argument("-c", "--cavr", type=str, default='0.25',
                                 help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-n", "--nmols", type=int, default=0,
                                 help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
@@ -1274,7 +1322,8 @@ class InputParser:
                     self.setDensNames(str(args.dens.rstrip()))
 
             if args.cavr :
-                self.setShapeRadius(float(args.cavr))
+                self.setShapeRadius(args.cavr.strip())
+                #self.setShapeRadius(float(args.cavr))
 
             if args.dmin :
                 self.setMinDist(float(args.dmin))

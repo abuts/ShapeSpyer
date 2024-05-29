@@ -249,7 +249,9 @@ class groFile(ioFile):
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
                     atype = line[5:10].strip()
-                    aname, aindx = line[10:20].strip().split()
+                    #aname, aindx = line[10:20].strip().split()
+                    aname = line[10:15].strip()
+                    aindx = line[15:20].strip()
 
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                            arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))

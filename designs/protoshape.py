@@ -110,17 +110,17 @@ class Bilayer (object):
         #calculate mext and mint if not provided
         mext = mols_inp[0][0].getBoneExt()
         mint = mols_inp[0][0].getBoneInt()
-
+        print ("AA mext mint=", mext, mint)
         #calculate bone vector over z
         p1 = mols_inp_rotated[0][0].items[mext+1].rvec
         p2 = mols_inp_rotated[0][0].items[mint+1].rvec
         diff = abs((p2-p1)[2])
-
+        
         #VL: if zsep (z separation between lipid heads
         #VL: is not provided, define zsep as double
         #VL: the bone vector along z
 
-        zs = 2*diff
+        zs = 2*diff + dmin
         if zsep == 0:
             zsep = zs
 
@@ -137,7 +137,7 @@ class Bilayer (object):
             mols_inp_rotated[0][0].items[i].rvec = vec2
 
         #determine the new position of head atom    
-        p1_new = mols_inp_rotated[0][0].items[mext+1].rvec
+        p1_new = mols_inp_rotated[0][0].items[mint+1].rvec
         # calculate current z separation between head atoms
         diff = abs((p1-p1_new)[2])
 

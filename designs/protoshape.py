@@ -136,8 +136,6 @@ class Bilayer (object):
         #VL: is not provided, define zsep as double
         #VL: the bone vector along z
 
-        mext = mols_inp[0][0].getBoneExt()
-        mint = mols_inp[0][0].getBoneInt()
         zs = 2*diff + dmin
         if zsep == 0:
             zsep = zs
@@ -156,8 +154,6 @@ class Bilayer (object):
             mols_inp_rotated[0][0].items[i].rvec = vec2
 
         # determine the new position of head atom
-        mext = mols_inp[0][0].getBoneExt()
-        mint = mols_inp[0][0].getBoneInt()
         p1_new = mols_inp_rotated[0][0].items[mext+1].rvec
          
         # calculate current z separation between head atoms

@@ -98,34 +98,53 @@ class Bilayer (object):
         if isinstance(self.dmin, float): dmin = self.dmin
         if isinstance(self.zsep, float): zsep = self.zsep
 
+
+        #calculate mext and mint if not provided
+        mext = mols_inp[0][0].getBoneExt()
+        mint = mols_inp[0][0].getBoneInt()
+        mols_inp_translated = mols_inp
+
+        # VL: put z of mint = 0, so to center the bilayer around
+        # VL: the origin and avoid membrane being built upside
+        # VL: down in case z mint < 0
+        z_mint = mols_inp[0][0].items[mint+1].rvec[2]
+        vec_shift_init = [0, 0, z_mint*(-1)]
+        # apply the z translation
+        for i in range (len(mols_inp[0][0])):
+               vec0 = mols_inp[0][0].items[i].rvec
+               vec1 = vec0 + vec_shift_init
+               mols_inp_translated[0][0].items[i].rvec = vec1
+
         # create upper monolayer from single molecule input
         # MS: converting all distances from angstroms to nm
-        self.create_monolayer(nside, dmin, mols_inp, mols_out)
+        self.create_monolayer(nside, dmin, mols_inp_translated, mols_out)
 
         # VL: rotate initial molecule
         # VL: populate the input for the lower monolayer by rotating the 
         # VL: initial input around the x axis
 
-        mols_inp_rotated = mols_inp
-        #calculate mext and mint if not provided
-        mext = mols_inp[0][0].getBoneExt()
-        mint = mols_inp[0][0].getBoneInt()
-        print ("AA mext mint=", mext, mint)
-        #calculate bone vector over z
+        mols_inp_rotated = mols_inp_translated
+
+
+        # calculate bone vector over z
         p1 = mols_inp_rotated[0][0].items[mext+1].rvec
         p2 = mols_inp_rotated[0][0].items[mint+1].rvec
         diff = abs((p2-p1)[2])
-        
+
+
         #VL: if zsep (z separation between lipid heads
         #VL: is not provided, define zsep as double
         #VL: the bone vector along z
 
+        mext = mols_inp[0][0].getBoneExt()
+        mint = mols_inp[0][0].getBoneInt()
         zs = 2*diff + dmin
         if zsep == 0:
             zsep = zs
 
         #VL: rotate input molecule to create starting point
         #VL: for second monolayer
+
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
             rotation_matrix = array([[1, 0, 0],
@@ -136,13 +155,16 @@ class Bilayer (object):
             # assign the new values to the new input
             mols_inp_rotated[0][0].items[i].rvec = vec2
 
-        #determine the new position of head atom    
-        p1_new = mols_inp_rotated[0][0].items[mint+1].rvec
+        # determine the new position of head atom
+        mext = mols_inp[0][0].getBoneExt()
+        mint = mols_inp[0][0].getBoneInt()
+        p1_new = mols_inp_rotated[0][0].items[mext+1].rvec
+         
         # calculate current z separation between head atoms
         diff = abs((p1-p1_new)[2])
 
         # determine how much to move to reach the required zsep
-        vec_shift_z = [0, 0, zsep - diff]
+        vec_shift_z = [0, 0, diff - zsep]
 
         # apply the z translation
         for i in range (len(mols_inp_rotated[0][0])):

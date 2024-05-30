@@ -841,8 +841,12 @@ def main(argv):
 ##### - Figuring out bonding connections within molecule(s) - DONE
 
 ##### - Density calculation - START
-                if isinstance(inpPars.getDensNames(), list) \
-                    and len(inpPars.getDensNames()) > 0:
+                if inpPars.getShapeType() == 'dens':
+                    #and isinstance(inpPars.getDensNames(), list) \
+                    #and len(inpPars.getDensNames()) > 0:
+
+                    print(f"\n{sname}::main(): DensNames = {inpPars.getDensNames()} - "
+                          f"doing density calcs ...")
 
                     rgrid = inpPars.getDensRange()
 

@@ -107,7 +107,7 @@ class Bilayer (object):
         # VL: put z of mint = 0, so to center the bilayer around
         # VL: the origin and avoid membrane being built upside
         # VL: down in case z mint < 0
-        z_mint = mols_inp[0][0].items[mint+1].rvec[2]
+        z_mint = mols_inp[0][0].items[mint].rvec[2]
         vec_shift_init = [0, 0, z_mint*(-1)]
         # apply the z translation
         for i in range (len(mols_inp[0][0])):
@@ -127,8 +127,8 @@ class Bilayer (object):
 
 
         # calculate bone vector over z
-        p1 = mols_inp_rotated[0][0].items[mext+1].rvec
-        p2 = mols_inp_rotated[0][0].items[mint+1].rvec
+        p1 = mols_inp_rotated[0][0].items[mext].rvec
+        p2 = mols_inp_rotated[0][0].items[mint].rvec
         diff = abs((p2-p1)[2])
 
 
@@ -154,7 +154,7 @@ class Bilayer (object):
             mols_inp_rotated[0][0].items[i].rvec = vec2
 
         # determine the new position of head atom
-        p1_new = mols_inp_rotated[0][0].items[mext+1].rvec
+        p1_new = mols_inp_rotated[0][0].items[mext].rvec
          
         # calculate current z separation between head atoms
         diff = abs((p1-p1_new)[2])

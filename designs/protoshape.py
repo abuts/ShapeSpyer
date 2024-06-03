@@ -121,12 +121,19 @@ class Bilayer (object):
         mext = mols_inp[0][0].getBoneExt()
         mint = mols_inp[0][0].getBoneInt()
         mols_inp_translated = mols_inp
+       
+        # align molecule to the z axis
+        z_axis = array([0, 0, 1])                 
+        for n in range(len(mols_inp[0])):         
+              mols_inp[0][n].alignBoneWithVec(z_axis)
 
         # VL: put z of mint = 0, so to center the bilayer around
         # VL: the origin and avoid membrane being built upside
-        # VL: down in case z mint < 0
+        # VL: down in case z mint < 0 and z mext > 0
+
         z_mint = mols_inp[0][0].items[mint].rvec[2]
         vec_shift_init = array([0, 0, z_mint*(-1)])
+
         # apply the z translation
         for i in range (len(mols_inp[0][0])):
                vec0 = mols_inp[0][0].items[i].rvec
@@ -143,12 +150,10 @@ class Bilayer (object):
 
         mols_inp_rotated = mols_inp_translated
 
-
         # calculate bone vector over z
         p1 = mols_inp_rotated[0][0].items[mext].rvec
         p2 = mols_inp_rotated[0][0].items[mint].rvec
         diff = abs((p2-p1)[2])
-
 
         #VL: if zsep (z separation between lipid heads
         #VL: is not provided, define zsep as double

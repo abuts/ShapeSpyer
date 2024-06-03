@@ -890,22 +890,32 @@ def main(argv):
                     else:
                         org = rcog
 
-                    fsfx = '_Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_'+inpPars.getShapeOrigin()
-                    if 'molsys' in inpPars.getDensNames():
-                        inpPars.getDensNames().remove('molsys')
+                    inpName = inpPars.getInpFile()[:-4]
+                    sframe  = ''
+                    if 'frame' in inpName:
+                        iframe = inpName.find('frame')
+                        sframe = '_'+inpName[iframe:]
+                        inpName= inpName[:iframe]
+
+                    fsfx = 'Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_'+inpPars.getShapeOrigin()
+                    if 'msys' in inpPars.getDensNames():
+                        inpName += fsfx+'_msys'+sframe
+                        inpPars.getDensNames().remove('msys')
                         molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
                                                clist=inpPars.getMolNames(),
                                                dlist=inpPars.getDensNames(),
-                                               bname=inpPars.getInpFile()[:-4]+fsfx+'_msys_'+rnames)
-                                               # bname = 'molsys_'+rnames)
-                    if 'molset' in inpPars.getDensNames():
-                        inpPars.getDensNames().remove('molset')
+                                               bname=inpName)
+                                               #bname=inpPars.getInpFile()[:-4]+fsfx+'_msys')
+                    if 'mset' in inpPars.getDensNames():
+                        inpName += fsfx+'_mset_' #+molset.name+sframe
+                        inpPars.getDensNames().remove('mset')
                         for molset in molsys.items:
+                            inpNameSet = inpName + molset.name + sframe
                             molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
                                                    clist=inpPars.getMolNames(),
                                                    dlist=inpPars.getDensNames(),
-                                                   bname=inpPars.getInpFile()[:-4]+fsfx+'_mset_'+molset.name)
-                                                   # bname = 'molset_'+molset.name)
+                                                   bname=inpNameSet)
+                                                   #bname=inpPars.getInpFile()[:-4]+fsfx+'_mset_'+molset.name)
                     # AB: Exit for now
                     sys.exit(0)
 

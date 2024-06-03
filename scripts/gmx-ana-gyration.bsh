@@ -146,7 +146,7 @@ if [ ! -f ${TNAME}.ndx ]; then
 
 fi
 
-IFS=',' read -r -a SOLUT <<< "$CLUST"
+IFS=',' read -r -a SOLUT <<< "$(echo $CLUST | sed 's/^\[//;s/\]$//')" # "$CLUST"
 
 if [ ${#SOLUT[@]} -gt 1 ]; then
 
@@ -177,7 +177,7 @@ if [ "${CLUST}" == "2" ] ; then
 
   rm -f gnames.txt
 
-elif [ -z $(grep -c "\[ ${CLUST} \]" "${TNAME}.ndx") ]; then
+elif [ $(grep -c "\[ ${CLUST} \]" "${TNAME}.ndx") -eq 0 ]; then
 
   echo
   echo "Could not find group '${CLUST}' in '${TNAME}.ndx' file - will try to create it ..."

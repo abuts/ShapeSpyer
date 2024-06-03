@@ -1290,7 +1290,6 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else:  # ring/stack/spiral (depending on input)
-                    print ("hello calling ring=", mols_in)
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),

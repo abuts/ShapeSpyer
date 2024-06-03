@@ -65,7 +65,7 @@ class Bilayer (object):
 
     """
 
-    def __init__(self, zsep: float = None, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
+    def __init__(self, zsep: float = 0.0, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp
@@ -92,14 +92,32 @@ class Bilayer (object):
         """
         # use internal references to molecule sets
 
-        if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list): mols_out = self.mols_out
-        if isinstance(self.nside, int): nside = self.nside
-        if isinstance(self.dmin, float): dmin = self.dmin
-        if isinstance(self.zsep, float): zsep = self.zsep
+        if isinstance(self.mols_inp, list): 
+           mols_inp = self.mols_inp
+        else:
+           raise TypeError("check mols_inp type") 
 
+        if isinstance(self.mols_out, list): 
+           mols_out = self.mols_out
+        else:
+           raise TypeError("check mols_out type")        
 
-        #calculate mext and mint if not provided
+        if isinstance(self.nside, int): 
+           nside = self.nside
+        else:
+           raise TypeError("check nside type")    
+
+        if isinstance(self.dmin, float): 
+           dmin = self.dmin
+        else:
+           raise TypeError("check dmin type")
+    
+        if isinstance(self.zsep, float): 
+           zsep = self.zsep
+        else:
+           raise TypeError("check zsep type")   
+
+        # calculate mext and mint if not provided
         mext = mols_inp[0][0].getBoneExt()
         mint = mols_inp[0][0].getBoneInt()
         mols_inp_translated = mols_inp
@@ -166,7 +184,6 @@ class Bilayer (object):
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
             vec1 = vec0 + vec_shift_z
-            print ("vec1=", vec1)
             mols_inp_rotated[0][0].items[i].rvec = vec1
 
         # create second layer
@@ -242,10 +259,11 @@ class Ring(object):
         self.mols_out = mols_out
         self.rblen = []
 
+ 
     def __del__(self):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out
-
+    
     def sortMolsInserts(self, mols_order: [] = None, frcs: [] = None):
         if mols_order is None or frcs is None:
             print(f"{self.__class__.__name__}.sortMolsInserts(): Nothing to do! - skipping ...")
@@ -524,6 +542,7 @@ class Ring(object):
         :return: None (``mols_out = self.mols_out``)
         """
         # use internal references to molecule sets
+      
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         if nmols < 1 :
@@ -559,7 +578,6 @@ class Ring(object):
         vecz = array([0.0, 0.0, 0.0])
         if isinstance(self.rvorg, Vec3): vecz = self.rvorg.arr3()
         dphi = TwoPi / float(nmols)
-
         # flatten the fraction list, if necessary
         if isinstance(frcs,list) and len(frcs) > 0:
             if isinstance(frcs[0],list):

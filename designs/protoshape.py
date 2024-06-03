@@ -108,7 +108,7 @@ class Bilayer (object):
         # VL: the origin and avoid membrane being built upside
         # VL: down in case z mint < 0
         z_mint = mols_inp[0][0].items[mint].rvec[2]
-        vec_shift_init = [0, 0, z_mint*(-1)]
+        vec_shift_init = array([0, 0, z_mint*(-1)])
         # apply the z translation
         for i in range (len(mols_inp[0][0])):
                vec0 = mols_inp[0][0].items[i].rvec
@@ -145,11 +145,11 @@ class Bilayer (object):
 
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
+            
             rotation_matrix = array([[1, 0, 0],
                                [0, -1, 0],
                                [0, 0, -1]])
             vec2 = dot(vec0, rotation_matrix)
-
             # assign the new values to the new input
             mols_inp_rotated[0][0].items[i].rvec = vec2
 
@@ -160,12 +160,13 @@ class Bilayer (object):
         diff = abs((p1-p1_new)[2])
 
         # determine how much to move to reach the required zsep
-        vec_shift_z = [0, 0, diff - zsep]
+        vec_shift_z = array([0, 0, diff - zsep])
 
         # apply the z translation
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
             vec1 = vec0 + vec_shift_z
+            print ("vec1=", vec1)
             mols_inp_rotated[0][0].items[i].rvec = vec1
 
         # create second layer
@@ -188,12 +189,11 @@ class Bilayer (object):
             for i in range(matms):
                 vec0 = mols_inp[m][0].items[i].rvec
                 # replicate over x
-                vec1 = Vec3([(k+1)*dmin, 0, 0])
-                v0 = Vec3(vec0)
-                vec2 = Vec3.__add__(v0, vec1)
+                vec1 = array([(k+1)*dmin, 0, 0])
+                vec2 = vec0 + vec1
                 mols_out[m].items[mlast].addItem(
                     Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
-                         aindx=natms, arvec=[vec2[0][0], vec2[0][1], vec2[0][2]]))
+                         aindx=natms, arvec=[vec2[0], vec2[1], vec2[2]]))
                 natms += 1
 
             for k1 in range (nside-1): # expand along y
@@ -202,12 +202,11 @@ class Bilayer (object):
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].rvec
                         # replicate all the molecules in x over y  
-                        vec1 = Vec3([(k+1)*dmin, (k1+1)*dmin, 0])
-                        v0 = Vec3(vec0)
-                        vec2 = Vec3.__add__(v0, vec1)
+                        vec1 = array([(k+1)*dmin, (k1+1)*dmin, 0])
+                        vec2 = vec0 + vec1
                         mols_out[m].items[mlast].addItem(
                              Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
-                                 aindx=natms, arvec=[vec2[0][0], vec2[0][1], vec2[0][2]]))
+                                 aindx=natms, arvec=[vec2[0], vec2[1], vec2[2]]))
                     natms += 1
     # end of create_monolayer
 
@@ -1809,3 +1808,4 @@ class Lattice(object):
     # end Lattice.make(...)
 
 # end of class Lattice()
+

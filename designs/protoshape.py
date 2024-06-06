@@ -92,30 +92,13 @@ class Bilayer (object):
         """
         # use internal references to molecule sets
 
-        if isinstance(self.mols_inp, list): 
-           mols_inp = self.mols_inp
-        else:
-           raise TypeError("check mols_inp type") 
+        if isinstance(mols_inp, list):  # reset self.mols_inp with the current input
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):  # reset local mols_inp 
+            mols_inp = self.mols_inp
+        else:  # raise error and halt execution
+            raise(f"{self.__class__.__name__}.make(): Incorrect type of 'mols_inp'")
 
-        if isinstance(self.mols_out, list): 
-           mols_out = self.mols_out
-        else:
-           raise TypeError("check mols_out type")        
-
-        if isinstance(self.nside, int): 
-           nside = self.nside
-        else:
-           raise TypeError("check nside type")    
-
-        if isinstance(self.dmin, float): 
-           dmin = self.dmin
-        else:
-           raise TypeError("check dmin type")
-    
-        if isinstance(self.zsep, float): 
-           zsep = self.zsep
-        else:
-           raise TypeError("check zsep type")   
 
         mmols = len(mols_inp)
         for m in range(mmols):

@@ -58,9 +58,9 @@ class Bilayer (object):
         spacing in x-y between bilayer molecules
     nside : int
         Number of molecules on each side of the bilayer
-    mols_inp : MoleculeSet
+    mols_inp : MoleculeSet list
         A minimal set of *distinct* molecular species (input)
-    mols_out : list
+    mols_out : MoleculeSet list
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
 
     """

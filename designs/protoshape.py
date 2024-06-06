@@ -52,9 +52,9 @@ class Bilayer (object):
 
     Parameters
     ----------
-    zsep: float
+    zsep : float
         z distance between the two layers of a bilayer
-    dmin: float
+    dmin : float
         spacing in x-y between bilayer molecules
     nside : int
         Number of molecules on each side of the bilayer

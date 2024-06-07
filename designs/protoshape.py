@@ -130,9 +130,9 @@ class Bilayer (object):
 
             # apply the z translation
             for i in range (len(mols_inp[m][0])):
-               vec0 = mols_inp[m][0].items[i].rvec
-               vec1 = vec0 + vec_shift_init
-               mols_inp_translated[m][0].items[i].rvec = vec1
+                vec0 = mols_inp[m][0].items[i].rvec
+                vec1 = vec0 + vec_shift_init
+                mols_inp_translated[m][0].items[i].rvec = vec1
 
             # create upper monolayer from single molecule input
             # MS: converting all distances from angstroms to nm

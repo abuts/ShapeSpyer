@@ -141,15 +141,13 @@ class Bilayer (object):
             mols_inp_rotated = mols_inp
 
             # calculate bone vector over z
-            p1 = mols_inp_rotated[m][0].items[mext].rvec
-            p2 = mols_inp_rotated[m][0].items[mint].rvec
-            diff = abs((p2-p1)[2])
+            diff = mols_inp_rotated[m][0].getBoneRvec()[2]
 
             # VL: if zsep (z separation between lipid heads)
             # VL: is not provided, define zsep as double
             # VL: the bone vector along z
 
-            zs = 2*diff  
+            zs = 2*abs(diff) + dmin  
             if zsep == 0:
                 zsep = zs
 
@@ -169,14 +167,11 @@ class Bilayer (object):
                 # assign the new values to the new input
                 mols_inp_rotated[m][0].items[i].rvec = vec2
 
-            # determine the new position of head atom
-            p1_new = mols_inp_rotated[m][0].items[mext].rvec
-         
-            # calculate current z separation between head atoms
-            diff = abs((p1-p1_new)[2])
 
+            # calculate current z separation between head atoms
+            diff = mols_inp_rotated[m][0].getBoneRvec()[2]
             # determine how much to move to reach the required zsep
-            vec_shift_z = array([0, 0, diff - zsep])
+            vec_shift_z = array([0, 0, zsep - 2*diff])
 
             # apply the z translation
             # VL: THIS DOESN'T WORK mols_inp_rotated[m][0].moveBy(vec_shift_z)
@@ -186,6 +181,7 @@ class Bilayer (object):
                     vec1 = vec0 + vec_shift_z
                     mols_inp_rotated[m][n].items[i].rvec = vec1
 
+           
             # create second layer
             self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)
 

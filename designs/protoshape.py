@@ -99,6 +99,14 @@ class Bilayer (object):
         else:  # raise error and halt execution
             raise(f"{self.__class__.__name__}.make(): Incorrect type of 'mols_inp'")
 
+        if isinstance(self.mols_out, list): 
+           mols_out = self.mols_out
+        if isinstance(self.nside, int): 
+           nside = self.nside
+        if isinstance(self.dmin, float): 
+           dmin = self.dmin
+        if isinstance(self.zsep, float): 
+           zsep = self.zsep
 
         mmols = len(mols_inp)
         for m in range(mmols):
@@ -1817,4 +1825,5 @@ class Lattice(object):
     # end Lattice.make(...)
 
 # end of class Lattice()
+
 

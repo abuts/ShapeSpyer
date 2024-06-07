@@ -65,7 +65,7 @@ class Bilayer (object):
 
     """
 
-    def __init__(self, zsep: float = 0.0, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
+    def __init__(self, zsep: float = None, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp
@@ -114,56 +114,58 @@ class Bilayer (object):
             # calculate mext and mint if not provided
             mext = mols_inp[m][0].getBoneExt()
             mint = mols_inp[m][0].getBoneInt()
-            mols_inp_translated = mols_inp
-       
+
             # align molecule to the z axis
             z_axis = array([0, 0, 1])                 
             for n in range(len(mols_inp[m])):         
                 mols_inp[m][n].alignBoneWithVec(z_axis)
 
-            # VL: put z of mint = 0, so to center the bilayer around
-            # VL: the origin and avoid membrane being built upside
-            # VL: down in case z mint < 0 and z mext > 0
-
-            z_mint = mols_inp[m][0].items[mint].rvec[2]
-            vec_shift_init = array([0, 0, -z_mint])
+            # VL: add just dmin as translation (a final re-centering happens at the end) 
+            # VL: alignBoneWithVec already places zmint = 0!
+            # VL: (tested with different orientations of the starting molecule)
+            
+                z_mint = mols_inp[m][n].items[mint].rvec[2]
+                vec_shift_init = array([0, 0, dmin])
 
             # apply the z translation
-            mols_inp_translated[m][0].moveBy(vec_shift_init)
+            # VL:    mols_inp[m][n].moveBy(vec_shift_init) THIS DOESN'T WORK
+                for i in range (len(mols_inp[m][n])):
+                    vec0 = mols_inp[m][0].items[i].rvec
+                    vec1 = vec0 + vec_shift_init
+                    mols_inp[m][n].items[i].rvec = vec1
 
             # create upper monolayer from single molecule input
             # MS: converting all distances from angstroms to nm
-            self.create_monolayer(nside, dmin, mols_inp_translated, mols_out)
+            self.create_monolayer(nside, dmin, mols_inp, mols_out)
 
-            # VL: rotate initial molecule
-            # VL: populate the input for the lower monolayer by rotating the 
-            # VL: initial input around the x axis
-
-            mols_inp_rotated = mols_inp_translated
+            mols_inp_rotated = mols_inp
 
             # calculate bone vector over z
             p1 = mols_inp_rotated[m][0].items[mext].rvec
             p2 = mols_inp_rotated[m][0].items[mint].rvec
             diff = abs((p2-p1)[2])
 
-            #VL: if zsep (z separation between lipid heads
-            #VL: is not provided, define zsep as double
-            #VL: the bone vector along z
+            # VL: if zsep (z separation between lipid heads)
+            # VL: is not provided, define zsep as double
+            # VL: the bone vector along z
 
-            zs = 2*diff + dmin
+            zs = 2*diff  
             if zsep == 0:
                 zsep = zs
 
-            #VL: rotate input molecule to create starting point
-            #VL: for second monolayer
+            # VL: no need to do anything else when adjusting zsep, 
+            # VL as a final re-centering happens at the end
+
+            # VL: rotate input molecule to create starting point
+            # VL: for second monolayer
 
             for i in range (len(mols_inp_rotated[m][0])):
                 vec0 = mols_inp_rotated[m][0].items[i].rvec
-            
                 rotation_matrix = array([[1, 0, 0],
                                [0, -1, 0],
                                [0, 0, -1]])
                 vec2 = dot(vec0, rotation_matrix)
+
                 # assign the new values to the new input
                 mols_inp_rotated[m][0].items[i].rvec = vec2
 
@@ -177,7 +179,12 @@ class Bilayer (object):
             vec_shift_z = array([0, 0, diff - zsep])
 
             # apply the z translation
-            mols_inp_rotated[m][0].moveBy(vec_shift_init)
+            # VL: THIS DOESN'T WORK mols_inp_rotated[m][0].moveBy(vec_shift_z)
+
+            for i in range (len(mols_inp_rotated[m][n])):
+                    vec0 = mols_inp_rotated[m][n].items[i].rvec
+                    vec1 = vec0 + vec_shift_z
+                    mols_inp_rotated[m][n].items[i].rvec = vec1
 
             # create second layer
             self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)

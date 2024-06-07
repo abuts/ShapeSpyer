@@ -11,9 +11,7 @@
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 
-InputParser.parseCLI(): Got dir_inp = 'inp' =?= dir_out = '.'
-
-InputParser.parseCLI(): Got dir_inp = 'inp' = dir_out = '.'
+InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
 InputParser.parseCLI(): Verbose mode is OFF
 
@@ -36,7 +34,9 @@ shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
-shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', nitems: 0 } to the output list of species
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
 
 shape.py::main(): Initial user-provided output name = None
 shape.py::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'
@@ -46,9 +46,11 @@ shape.py::main(): User-provided output file extension '.dlm' (given separately: 
 shape.py::main(): base name = 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz' => 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz' (fout) ...
 
 shape.py::main(): input-based output file name = 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz'
-shape.py::main(): Using Dmin = '0.5' for min separation between heavy atoms
-shape.py::main(): Using Rmin = '1.1936620731892151' for internal radius (if applicable)
-shape.py::main(): Using Rbuf = '1.0' for solvation buffer
+shape.py::main(): Using Nmol = 15
+shape.py::main(): Using Nlay = 1
+shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
+shape.py::main(): Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+shape.py::main(): Using Rbuf = 1.0 for solvation buffer
 
 InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
 shape.py::main(): Doing: input 'FIELD_SDS_DPD' => output 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz'
@@ -60,17 +62,29 @@ FIELDFile.readInMols(): FIELD title: 'Alkyl sulphate simulation (SDS)
 
 FIELDFile.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied
 FIELDFile.readInMols(): Adding new molecular species - 0, mspec = 0
-FIELDFile.readInMols(): Atom => { index: 1, name: 'SO3OCH2', type: 'SDS', mass: 1.0, charge: -1.0; rvec: Vec3 => [ -0.030803517832 0.0 0.8661263569665714 ] }
-FIELDFile.readInMols(): Atom => { index: 2, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.009985904692 0.0 0.5996151743925714 ] }
-FIELDFile.readInMols(): Atom => { index: 3, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.005162903568000001 0.0 0.22246292318657143 ] }
-FIELDFile.readInMols(): Atom => { index: 4, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.0003393378220000005 0.0 -0.028972287365428562 ] }
-FIELDFile.readInMols(): Atom => { index: 5, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.004484227923999998 0.0 -0.2804024163194285 ] }
-FIELDFile.readInMols(): Atom => { index: 6, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ -0.011722681963999998 0.0 -0.6575591845014285 ] }
-FIELDFile.readInMols(): Atom => { index: 7, name: 'CH3', type: 'SDS', mass: 1.0, charge: 0.0; rvec: Vec3 => [ 0.031522281638 0.0 -0.7212705663594285 ] }
+FIELDFile.readInMols(): Atom => { index: 1, name: 'SO3OCH2', type: 'SDS', mass: 1.0, charge: -1.0;
+ rvec: Vec3 => [ -0.030803517832 0.0 0.8661263569665714 ] }
+FIELDFile.readInMols(): Atom => { index: 2, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.009985904692 0.0 0.5996151743925714 ] }
+FIELDFile.readInMols(): Atom => { index: 3, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.005162903568000001 0.0 0.22246292318657143 ] }
+FIELDFile.readInMols(): Atom => { index: 4, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.0003393378220000005 0.0 -0.028972287365428562 ] }
+FIELDFile.readInMols(): Atom => { index: 5, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ -0.004484227923999998 0.0 -0.2804024163194285 ] }
+FIELDFile.readInMols(): Atom => { index: 6, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ -0.011722681963999998 0.0 -0.6575591845014285 ] }
+FIELDFile.readInMols(): Atom => { index: 7, name: 'CH3', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3 => [ 0.031522281638 0.0 -0.7212705663594285 ] }
 FIELDFile.readInMols(): Molecule type 'SDS' with 7 particle(s) found ... 
 FIELDFile.readInMols(): File 'inp/FIELD_SDS_DPD' successfully read: lines = 53 & mspec = 1
 
-shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', nitems: 1 }]
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
 shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [7], M_atms = 7
 
 shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
@@ -78,30 +92,30 @@ shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read 
 shape.py::main(): Setting molecule 'bone' indices: [6] ... [0] ->  [6] ... [0] & (1 / 0)
 
 
-Molecule.getBoneRvecIntToExt(6 -> 0): Rvec[1] = Vec3 => [ -0.06232579947 0.0 1.587396923326 ]
-
-Molecule.getBoneRvecIntToExt(6 -> 0): Rvec[1] = Vec3 => [ -0.06232579947 0.0 -1.587396923326 ]
-
 shape.py::main(): Total number of molecules = 15
 
 shape.py::main(): Molecule distribution = [15]
 
 
-shape.py::main(): MolSys resetting Elem.Mass... 105.0 -> 1561.9649999999992 (True)
+shape.py::main(): MolSys resetting mass (a.u.) of all 105 atoms -> 1561.9649999999992 (isMassElems = True)
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -6.869036956639567e-16 -2.229025237585025e-16 -0.004576957088224634 ], Mass = 1561.9649999999988
-shape.py::main(): MolSys Rcog = Vec3 => [ -2.939447627102796e-16 -1.9032394707859828e-16 -0.005668650386597034 ], Ntot = 1
-
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -6.527859624356145e-16 -2.229025237585025e-16 -0.004576957088224634 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.9817418375647064e-16 -1.9032394707859828e-16 -0.005668650386597032 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-4.820007956330994, -4.900695401005226, -0.07210505786497963] @ (56, 77, 5)
 MolecularSystem.getDims(): min_xyz, min_ids = [4.927689801329602, 4.900695401005226, 0.05366789525729072] @ (0, 28, 1)
 
-shape.py::main(): MolSys cbox [0.063044563276, 0.0, 1.7322527139331427] -> [11.51879417 11.57248722  1.89686937]; rcob = Vec3 => [ -0.05384092249930372 -0.0 0.009218581303844457 ]
+shape.py::main(): MolSys rcob = [0.05384092249930372, 0.0, -0.009218581303844457]
+shape.py::main(): MolSys bbox = [9.74769776 9.8013908  0.12577295]
+shape.py::main(): MolSys sbox = [11.51879417 11.57248722  1.89686937] -> [11.51879417 11.57248722  1.89686937]
+shape.py::main(): MolSys hbox = [5.75939709 5.78624361 0.94843468]
+shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-shape.py::main(): MolSys placing structure COG at origin...
+shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys Rcom = Vec3 => [ -1.0917674633069507e-16 3.639224877689836e-17 0.0010916932983724029 ], Mass = 1561.9649999999992
-shape.py::main(): MolSys Rcog = Vec3 => [ -1.1842378929335003e-16 1.1842378929335003e-16 -3.345538132240984e-18 ], Ntot = 1
+shape.py::main(): MolSys final Rcob = Vec3 => [ 0.05384092249930402 1.9032394707859828e-16 -0.0035499309172474245 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ -1.4556899510759343e-16 3.639224877689836e-17 0.0010916932983724007 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ -1.1842378929335003e-16 1.1842378929335003e-16 -3.593355771666241e-18 ]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_fxz' ...

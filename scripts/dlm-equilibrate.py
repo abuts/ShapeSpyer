@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-equilibrate.py [--in <solvate> --out <equil>]
+    dlm-equilibrate.py [--in <solvate>] [--out <equil>]
                        (--lscale <lscale> | --water <water>)
                        [--equiltime <equiltime> | --equilstep <equilstep>]
-                       [--dlmeso <dpd> --numcore <numcore> --restart]
-                       [--plot --visual]
+                       [--dlmeso <dpd>] [--numcore <numcore>] [--restart]
+                       [--plot] [--visual]
 
 Prepares input files for DL_MESO_DPD equilibration run calculation - creating
 CONTROL file for existing CONFIG and FIELD files (obtained after solvating
@@ -45,11 +45,12 @@ Options:
     --visual                Convert endpoint of simulation as VTF file to open
                             using VMD and visualise equilibrated system
 
-michael.seaton@stfc.ac.uk, 18/04/24
+michael.seaton@stfc.ac.uk, 06/06/24
 """
 from docopt import docopt
 from pathlib import Path
 from datetime import datetime
+from tqdm import tqdm
 import dlmconfigread as dlmc
 import dlmexportread as dlme
 import dlmfieldread as dlmf
@@ -334,7 +335,8 @@ if __name__ == '__main__':
         terminate = False
         output_file = False
         names_avail = False
-        stepnumber = -1
+        stepnumber = 0
+        pbar = tqdm(total=numsteps)
         pe_scale = float(numbeads)*escale*0.001             # converts potential energy per bead in DPD units to total potential energy in kJ/mol
         pressure_scale = escale/(lscale**3)*0.01/6.02214076 # converts pressure in DPD units to pressure in MPa
         temperature_scale = 298.15                          # converts temperature in DPD energy units (kT) to K
@@ -347,8 +349,8 @@ if __name__ == '__main__':
                 output_file = True
                 modtime = os.path.getmtime(equil+"/OUTPUT")
             # check if OUTPUT file has been modified: if so, read it
-            # and if there are results, get hold of those and
-            # print information about last reported timestep to screen
+            # and if there are results, get hold of last reported timestep 
+            # for on-screen counter
             elif output_file and modtime != os.path.getmtime(equil+"/OUTPUT"):
                 modtime = os.path.getmtime(equil+"/OUTPUT")
                 if not names_avail:
@@ -361,18 +363,17 @@ if __name__ == '__main__':
                         temperature_name = datanames.index('temperature')
                 else:
                     _, startrun, _, _, numstep, terminate, _ = dlmo.read_prepare(equil+"/OUTPUT")
-                if terminate:
-                    break
                 if startrun>0:
+                    oldstep = stepnumber
                     rundata, _, _, _ = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
                     stepnumber = int(rundata[-1,0])
                     simtime = float(rundata[-1,1])
-                    pe_total = float(rundata[-1,2+data_num+pe_total_name])*pe_scale # time-averaged potential energy in kJ/mol
-                    pressure = float(rundata[-1,2+data_num+pressure_name])*pressure_scale # time-averaged pressure in MPa
-                    temperature = float(rundata[-1,2+data_num+temperature_name])*temperature_scale # time-averaged temperature in K
-                    print("Step {0:d}/{1:d} ({2:.3f} ns, {3:.1f}%), wall time {4:.3f}s, E={5:.2f} kJ/mol, P={6:.2f} MPa, T={7:.2f} K".format(stepnumber, numsteps, 0.001*tscale*tstep*float(stepnumber), 100.0*float(stepnumber)/float(numsteps), simtime, pe_total, pressure, temperature), end='\r')
+                    pbar.update(stepnumber-oldstep if stepnumber>oldstep else 0)
+                    pbar.set_description("Time = {0:.3f} ns".format(0.001*tscale*tstep*float(stepnumber)))
+                if terminate:
+                    break
 
-        print("\n") # moves off line printing progress
+        pbar.close()
         # write message depending on how much of the simulation
         # DL_MESO_DPD was able to complete
         if not terminate and stepnumber<numsteps:
@@ -535,7 +536,3 @@ if __name__ == '__main__':
             
             print("ALL DONE!\n")
 
-
-
-        
-        #os.chdir(currentdir)

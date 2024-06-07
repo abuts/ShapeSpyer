@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-solvate.py [--yaml <yaml> --cin <confin> --fin <fieldin> --out <out>]
-                   [--lscale <lscale> --rho <rho> --rcut <rcut>]
-                   [--molconc <molconc> --saltconc <saltconc>]
-                   [--cation <cation> --anion <anion> --cion <cion> --solv <solv>]
+    dlm-solvate.py [--yaml <yaml>] [--cin <confin>] [--fin <fieldin>] 
+                   [--out <out>] [--lscale <lscale>] [--rho <rho>] 
+                   [--rcut <rcut>] [--molconc <molconc>] 
+                   [--saltconc <saltconc>] [--cation <cation>] 
+                   [--anion <anion>] [--cion <cion>] [--solv <solv>]
 
 Solvates configuration previously constructed using Shapespyer
 (shape.py) by adding solvent, counterion and salt beads to simulation

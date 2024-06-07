@@ -126,7 +126,7 @@ class Bilayer (object):
             # VL: down in case z mint < 0 and z mext > 0
 
             z_mint = mols_inp[m][0].items[mint].rvec[2]
-            vec_shift_init = array([0, 0, z_mint*(-1)])
+            vec_shift_init = array([0, 0, -z_mint])
 
             # apply the z translation
             for i in range (len(mols_inp[m][0])):

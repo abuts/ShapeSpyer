@@ -438,7 +438,7 @@ if __name__ == '__main__':
                 plt.legend()
                 plt.savefig(prod+'/potentialenergy.pdf')
                 plt.close()
-                print("Saved potential energy plot in {0:s}".format(equil+"/potentialenergy.pdf"))
+                print("Saved potential energy plot in {0:s}".format(prod+"/potentialenergy.pdf"))
                 plt.scatter(xtime, ypress, marker='.', color='r', label='instantaneous')
                 plt.plot(xtime, ypressav, color='b', label='rolling average')
                 plt.xlabel("Time [ns]")
@@ -446,7 +446,7 @@ if __name__ == '__main__':
                 plt.legend()
                 plt.savefig(prod+'/pressure.pdf')
                 plt.close()
-                print("Saved pressure plot in {0:s}".format(equil+"/pressure.pdf"))
+                print("Saved pressure plot in {0:s}".format(prod+"/pressure.pdf"))
                 plt.scatter(xtime, ytemp, marker='.', color='r', label='instantaneous')
                 plt.plot(xtime, ytempav, color='b', label='rolling average')
                 plt.axhline(y=temperature_scale, color='k', linestyle='--')
@@ -455,7 +455,7 @@ if __name__ == '__main__':
                 plt.ylabel("Temperature [K]")
                 plt.savefig(prod+'/temperature.pdf')
                 plt.close()
-                print("Saved temperature plot in {0:s}\n".format(equil+"/temperature.pdf"))
+                print("Saved temperature plot in {0:s}\n".format(prod+"/temperature.pdf"))
 
             # if requested, take DL_MESO_DPD simulation restart configuration file
             # (export) and produce VTF file of system state (with filename based on timestep number)

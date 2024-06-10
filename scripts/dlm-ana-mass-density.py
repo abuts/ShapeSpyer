@@ -44,19 +44,15 @@ Options:
 michael.seaton@stfc.ac.uk, 07/06/24
 """
 from docopt import docopt
-from pathlib import Path
 from tqdm import tqdm
 import dlmexportread as dlme
 import dlmfieldread as dlmf
 import dlmhistoryread as dlmh
 import os
 import sys
-import shutil
-import psutil
 import math
 import numpy as np
 import matplotlib.pyplot as plt
-from statistics import mode
 
 if __name__ == '__main__':
     # first check command-line arguments, including folder names for 
@@ -88,9 +84,8 @@ if __name__ == '__main__':
             dlmhistory = False
         else:
             # if we have found a valid HISTORY file, get hold of information on species, molecules etc.
-            # and initial system volume (to find maximum possible distance from COM), 
-            # then calculate initial particle density to help with scaling and put together 
-            # list of species names and masses
+            # and initial system volume, then calculate initial particle density to help with scaling 
+            # and put together lists of species names and masses
             nsyst, nusyst, _, _, _, keytrj, _, speciesprop, moleculeprop, particleprop, _, framesize, headerpos = dlmh.read_header(input+"/HISTORY", bo, ri, rd, intsize, longintsize, realsize, numframe)
             _, dimx0, dimy0, dimz0, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, 0, framesize, headerpos, keytrj)
             dr_max = math.sqrt(dimx0*dimx0+dimy0*dimy0+dimz0*dimz0)
@@ -104,9 +99,8 @@ if __name__ == '__main__':
             sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD export (restart) file in {0:s}".format(input))
         else:
             # if we have found a valid export file *and* a valid FIELD file, get hold of information
-            # on species, molecules etc. and system volume (to find maximum possible distance from COM)
-            # then calculate initial particle density to help with scaling and put together 
-            # list of species names and masses
+            # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
+            # and put together lists of species names and masses
             bo, ri, rd, intsize, realsize, text, nsyst, nusyst = dlme.read_prepare(input+"/export", False)
             _, _, dimx0, dimy0, dimz0, _, _, _, _ = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
             _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(input+"/FIELD")
@@ -146,7 +140,6 @@ if __name__ == '__main__':
         # parse list of masses in daltons, but substitute values from
         # HISTORY/FIELD file if any are missing
         masses = [float(x) for x in args["--masses"].split(',')]
-        print(masses)
         for spec in range(len(speciesprop)):
             if len(masses)>spec and masses[spec]>0.0:
                 speciesmass.append(masses[spec])

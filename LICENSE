@@ -8,8 +8,19 @@
 # but is not required. Altered source versions must be plainly marked as such,
 # and must not be misrepresented as being the original software.
 
-Copyright (C) 2020-2022, Dr Andrey Brukhno, Daresbury Laboratory,
+Copyright (C) April 2020 - June 2024, Dr Andrey Brukhno, Daresbury Laboratory,
 Science and Technologies Facilities Research Council (STFC). All rights reserved.
+
+Copyright (C) October 2023- February 2024, MSc Mariam Demir, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (STFC). All rights reserved.
+
+Copyright (C) January - June 2024, Dr Michael Seaton, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (STFC). All rights reserved.
+
+Copyright (C) January - June 2024, Dr Valeria Losasso, Daresbury Laboratory,
+Science and Technologies Facilities Research Council (STFC). All rights reserved.
+
+(for attribution of contributions see the code and docs)
 
 Redistribution and use in source and binary forms, with or without modification, 
 are permitted provided that the following conditions are met:

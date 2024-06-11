@@ -2,12 +2,12 @@
 """Usage:
     dlm-ana-gyration.py [--in <input>] [--out <output>] 
                         (--lscale <lscale> | --water <water>)
-                        [--masses <masses>] [--plot <plot>]
+                        [--masses <masses>] [--pca] [--plot <plot>]
 
-Determines radii of gyration (overall and those around coordinate axes) for a 
-molecular structure from DL_MESO_DPD results - either equilibration or 
-production runs - after finding its centre-of-mass for all available 
-configurations/trajectory frames
+Determines radii of gyration (overall, those around coordinate axes, and
+optionally those around principal component axes) for a molecular structure 
+from DL_MESO_DPD results - either equilibration or production runs - after 
+finding its centre-of-mass for all available configurations/trajectory frames
 
 Options:
     --in <input>            Folder with output files from DL_MESO_DPD 
@@ -16,8 +16,7 @@ Options:
                             an equilibration run
                             [default: dlm-prod]
     --out <output>          Name of output file to write radii of gyration
-                            and results of principal component analysis 
-                            [default: gyrationpca.dat]
+                            [default: gyration.dat]
     --lscale <lscale>       DPD length scale for simulation given in nm to 
                             help determine other scales used in simulation: 
                             use either this or water coarse-graining level 
@@ -29,13 +28,17 @@ Options:
     --masses <masses>       Override masses for each bead species with values
                             in daltons (unified mass units) given as 
                             space-separated list in same order as original
-                            simulation's FIELD file 
-    --plot <plot>           Plot resulting principal component analysis results 
-                            to PDF file <plot>.pdf (only use if name specified 
-                            and more than one set of values available from a 
-                            HISTORY file)
+                            simulation's FIELD file
+    --pca                   Option to additionally find principal component
+                            axes and moments of inertia, and report radii of 
+                            gyration based on these
+    --plot <plot>           Plot resulting radii of gyration to PDF file(s) 
+                            <plot>.pdf, only if HISTORY file with multiple
+                            frames used: will plot radii based on principal
+                            component axes if above option used, otherwise
+                            will plot radii around coordinate axes
 
-michael.seaton@stfc.ac.uk, 10/06/24
+michael.seaton@stfc.ac.uk, 11/06/24
 """
 from docopt import docopt
 import dlmexportread as dlme
@@ -45,6 +48,7 @@ import os
 import sys
 import math
 import numpy as np
+from numpy.linalg import eig
 import matplotlib.pyplot as plt
 
 if __name__ == '__main__':
@@ -60,6 +64,7 @@ if __name__ == '__main__':
     args = docopt(__doc__)
     input = args["--in"]
     output = args["--out"]
+    pca = args["--pca"]
 
     # see what is actually available in input folder: 
     # first look for a HISTORY file, then if not available,
@@ -167,23 +172,31 @@ if __name__ == '__main__':
     else:
         time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
         print("\nSimulation restart state available (at {0:f} ns) for radius of gyration\n".format(0.001*time*tscale))
+    if pca:
+        print("Will report radii of gyration based on principal component axes")
 
     # prepare output file with values
 
-    so = '#         time           R_g         R_g,x         R_g,y         R_g,z\n'
+    if pca:
+        so = '#         time           R_g         R_g,x         R_g,y         R_g,z         R_g,1         R_g,2         R_g,3\n'
+    else:
+        so = '#         time           R_g         R_g,x         R_g,y         R_g,z\n'
 
     # HISTORY file option: run through all required trajectory frames
 
+    # prepare lists with times and radii in preparation for plotting
+    # (only to be used if option selected and only for HISTORY files)
+
+    times = []
+    rg_all = []
+    rg_x = []
+    rg_y = []
+    rg_z = []
+    rg_1 = []
+    rg_2 = []
+    rg_3 = []
+
     if dlmhistory:
-
-        # prepare lists with times and radii in preparation for plotting
-        # (only to be used if option selected and only for HISTORY files)
-
-        times = []
-        rg_all = []
-        rg_x = []
-        rg_y = []
-        rg_z = []
 
         # set up species for all beads
         beadspecies = [x[1] for x in particleprop]
@@ -220,31 +233,59 @@ if __name__ == '__main__':
             com_y = 0.5 * dimy * (omega_y / math.pi - 1.0)
             com_z = 0.5 * dimz * (omega_z / math.pi - 1.0)
             # find vectors for all particles in structure from its centre-of-mass
-            # and use to find radii of gyration, including those around coordinate axes
-            # (sums of squares of components orthogonal to each axis): note we have
-            # already calculated the total mass of the structure)
+            # and use to find components for moments of inertia
             com = np.asarray([com_x, com_y, com_z])
             box_size = np.asarray([dimx, dimy, dimz])
             dxyz = np.array([(x[1:4]-com + 0.5*box_size)%box_size-box_size//2 for x in particledata[nusyst:nsyst]])
             mrx2 = mry2 = mrz2 = 0.0
+            mrxy = mrxz = mryz = 0.0
             for part in range(nusyst,nsyst):
                 mass_i = speciesmass[beadspecies[part]-1] 
                 mrx2 += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][0]
-                mry2 += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][1]  
-                mrz2 += mass_i*dxyz[part-nusyst][2]*dxyz[part-nusyst][2]  
+                mry2 += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][1]
+                mrz2 += mass_i*dxyz[part-nusyst][2]*dxyz[part-nusyst][2]
+                mrxy += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][1]
+                mrxz += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][2]
+                mryz += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][2]
+            # calculate radii of gyration about coordinate (Cartesian) axes:
+            # overall radius of gyration and components (sums of squares 
+            # orthogonal to each axis): note we have already calculated  
+            # total mass so we did not need to re-calculate this
             rgyr = lscale * math.sqrt((mrx2 + mry2 + mrz2) / mass)
             rgx = lscale * math.sqrt((mry2 + mrz2) / mass)
             rgy = lscale * math.sqrt((mrx2 + mrz2) / mass)
             rgz = lscale * math.sqrt((mrx2 + mry2) / mass)
+            # if requested, use all components for moments of inertia to
+            # create an inertia matrix in Cartesian coordinates, then
+            # find eigenvector (principal component axes) and eigenvectors
+            # (principal moments of inertia) and use latter to calculate
+            # radii of gyration
+            if pca:
+                inertia = np.array([[mry2+mrz2, -mrxy, -mrxz],
+                                    [-mrxy, mrx2+mrz2, -mryz],
+                                    [-mrxz, -mryz, mrx2+mry2]])
+                pinertia, pcaxes  = eig(inertia)
+                pinertia = -np.sort(-pinertia)
+                rg1 = lscale*np.sqrt(pinertia[0]/mass)
+                rg2 = lscale*np.sqrt(pinertia[1]/mass)
+                rg3 = lscale*np.sqrt(pinertia[2]/mass)
             # add values to output file, lists for plotting (if option in use)
             # and print to screen for current timestep
-            so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
+            if pca:
+                so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
+                print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
+            else:
+                so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
+                print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
             times.append(0.001*time*tscale)
             rg_all.append(rgyr)
             rg_x.append(rgx)
             rg_y.append(rgy)
             rg_z.append(rgz)
-            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
+            if pca:
+                rg_1.append(rg1)
+                rg_2.append(rg2)
+                rg_3.append(rg3)
 
     # export file option: run through simulation restart configuration
 
@@ -282,23 +323,49 @@ if __name__ == '__main__':
         com_y = 0.5 * dimy * (omega_y / math.pi - 1.0)
         com_z = 0.5 * dimz * (omega_z / math.pi - 1.0)
         # find vectors for all particles in structure from its centre-of-mass
-        # and use to find radii of gyration, including those around coordinate axes
-        # (sums of squares of components orthogonal to each axis): note we have
-        # already calculated the total mass of the structure)
+        # and use to find components for moments of inertia
         com = np.asarray([com_x, com_y, com_z])
         box_size = np.asarray([dimx, dimy, dimz])
         dxyz = np.array([(x[3:6]-com + 0.5*box_size)%box_size-box_size//2 for x in particledata[nusyst:nsyst]])
         mrx2 = mry2 = mrz2 = 0.0
+        mrxy = mrxz = mryz = 0.0
         for part in range(nusyst,nsyst):
             mass_i = speciesmass[beadspecies[part]-1] 
             mrx2 += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][0]
             mry2 += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][1]  
             mrz2 += mass_i*dxyz[part-nusyst][2]*dxyz[part-nusyst][2]  
+            mrxy += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][1]
+            mrxz += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][2]
+            mryz += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][2]
+        # calculate radii of gyration about coordinate (Cartesian) axes:
+        # overall radius of gyration and components (sums of squares 
+        # orthogonal to each axis): note we have already calculated  
+        # total mass so we did not need to re-calculate this
         rgyr = lscale * math.sqrt((mrx2 + mry2 + mrz2) / mass)
         rgx = lscale * math.sqrt((mry2 + mrz2) / mass)
         rgy = lscale * math.sqrt((mrx2 + mrz2) / mass)
         rgz = lscale * math.sqrt((mrx2 + mry2) / mass)
-        print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
+        # if requested, use all components for moments of inertia to
+        # create an inertia matrix in Cartesian coordinates, then
+        # find eigenvector (principal component axes) and eigenvectors
+        # (principal moments of inertia) and use latter to calculate
+        # radii of gyration
+        if pca:
+            inertia = np.array([[mry2+mrz2, -mrxy, -mrxz],
+                                [-mrxy, mrx2+mrz2, -mryz],
+                                [-mrxz, -mryz, mrx2+mry2]])
+            pca, pinertia = eig(inertia)
+            pinertia = -np.sort(-pinertia)
+            rg1 = lscale*np.sqrt(pinertia[0]/mass)
+            rg2 = lscale*np.sqrt(pinertia[1]/mass)
+            rg3 = lscale*np.sqrt(pinertia[2]/mass)
+        # add values to output file and print to screen
+        if pca:
+            so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
+            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
+        else:
+            so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
+            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
 
     # output resulting radii of gyration to tab-delimited file
 
@@ -307,14 +374,19 @@ if __name__ == '__main__':
 
     # optionally create PDF of radii of gyration plot
 
-    if args["--plot"] != None and dlmhistory:
+    if args["--plot"] != None and len(times)>1:
         plotname = args["--plot"]
         if (plotname[-4:]!='.pdf'):
             plotname += ".pdf"
         plt.plot(times[:], rg_all[:], '.-', label=r'$R_g$')
-        plt.plot(times[:], rg_x[:], '.-', label=r'$R_{g,x}$')
-        plt.plot(times[:], rg_y[:], '.-', label=r'$R_{g,y}$')
-        plt.plot(times[:], rg_z[:], '.-', label=r'$R_{g,z}$')
+        if pca:
+            plt.plot(times[:], rg_1[:], '.-', label=r'$R_{g,1}$')
+            plt.plot(times[:], rg_2[:], '.-', label=r'$R_{g,2}$')
+            plt.plot(times[:], rg_3[:], '.-', label=r'$R_{g,3}$')
+        else:
+            plt.plot(times[:], rg_x[:], '.-', label=r'$R_{g,x}$')
+            plt.plot(times[:], rg_y[:], '.-', label=r'$R_{g,y}$')
+            plt.plot(times[:], rg_z[:], '.-', label=r'$R_{g,z}$')
         plt.xlabel(r'Time, $t$ / ns')
         plt.ylabel(r'Radius, $r (t)$ / nm')
         plt.legend()

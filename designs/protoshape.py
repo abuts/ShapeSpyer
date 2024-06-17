@@ -1,10 +1,12 @@
 """
 .. module:: protoshape
-   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction classes for generating molecular structures in various shapes
+   :platform: Linux - tested, Windows [WSL Ubuntu] - tested
+   :synopsis: contains classes for generating molecular structures in various shapes
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
+The module contains the following classes: Ring > Ball, Lattice, Bilayer
+where `>` denotes inheritance relations: Parent > Child.
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -14,14 +16,18 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (Bilayer class and relevant tests)    #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,18 +38,16 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 import sys
-from math import sqrt, sin, cos, acos, asin
+from math import sqrt, sin, cos  #, acos, asin
 from numpy import arange, array, dot, random, arccos  #, cross, double
 from numpy.linalg import norm
 
-from basics.globals import TINY, Pi, TwoPi, Rad2Degs, Degs2Rad, PiOver2, InvM1
-from basics.functions import vec_align_matrix, get_mins, get_maxs
+from basics.globals import TINY, Pi, TwoPi, Degs2Rad, PiOver2  #, Rad2Degs
+from basics.functions import get_mins, get_maxs
 from stage.protovector import Vec3
 from stage.protospecies import Atom, Molecule, MoleculeSet
-#from ioports.iopdb import *
 
 class Bilayer (object):
 
@@ -58,7 +62,6 @@ class Bilayer (object):
         A minimal set of *distinct* molecular species (input)
     mols_out : list
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
-
     """
 
     def __init__(self, nside: int = 0, #Vec3 = None,
@@ -73,16 +76,16 @@ class Bilayer (object):
 
     def make(self, nside: int = 0, mols_inp: [] = None, mols_out: [] = None):
         """
-        Takes a minimal set of distinct molecules as input and populates a Bilayer object (``self``)
-        with molecules placed accordingly.
+        Takes a minimal set of distinct molecules as input and populates
+        a Bilayer object (``self``) with molecules placed accordingly.
 
         :param nside: as above
         :param mols_inp: as above
         :param mols_out: as above
         :return: None (``mols_out = self.mols_out``)
         """
-        # use internal references to molecule sets
 
+        # use internal references to molecule sets
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         if isinstance(self.nside, int): nside = self.nside
@@ -92,14 +95,14 @@ class Bilayer (object):
         self.create_monolayer(nside, mols_inp, mols_out, 1.0000)
 
         # VL: rotate initial molecule
-        # VL: populate the input for the lower monolayer by rotating the 
+        # VL: populate the input for the lower monolayer by rotating the
         # VL: initial input around the x axis
         mols_inp_rotated = mols_inp
         for i in range (len(mols_inp_rotated[0][0])):
             vec0 = mols_inp_rotated[0][0].items[i].rvec
-            rotation_matrix = array([[1, 0, 0],
-                               [0, -1, 0],
-                               [0, 0, -1]])
+            rotation_matrix = array([[1,  0,  0],
+                                     [0, -1,  0],
+                                     [0,  0, -1]])
             vec2 = dot(vec0, rotation_matrix)
 
             # shift 5 Angstrom along x and y to avoid clashes
@@ -117,11 +120,9 @@ class Bilayer (object):
 
         # create lower monolayer
         self.create_monolayer(nside, mols_inp_rotated, mols_out, 1.0000)
-
     # end of make()
 
     def create_monolayer(self, nside, mols_inp, mols_out, d = 1.0000):
-
         mmols = len(mols_inp)
         natms = 0
         for m in range(mmols):
@@ -134,7 +135,7 @@ class Bilayer (object):
 
             for i in range(matms):
                 vec0 = mols_inp[m][0].items[i].rvec
-                # replicate over x 
+                # replicate over x
                 vec1 = Vec3([(k+1)*d, 0, 0])
                 v0 = Vec3(vec0)
                 vec2 = Vec3.__add__(v0, vec1)
@@ -148,7 +149,7 @@ class Bilayer (object):
                     mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].rvec
-                        # replicate all the molecules in x over y  
+                        # replicate all the molecules in x over y
                         vec1 = Vec3([(k+1)*d, (k1+1)*d, 0])
                         v0 = Vec3(vec0)
                         vec2 = Vec3.__add__(v0, vec1)
@@ -162,6 +163,7 @@ class Bilayer (object):
 
 
 class Ring(object):
+
     """
     Class **Ring(object)** - generates a set of molecules arranged in a 'ring' configuration.
 
@@ -177,7 +179,6 @@ class Ring(object):
         A minimal set of *distinct* molecular species (input)
     mols_out : MoleculeSet list
         The *final* set (list) of molecules arranged in a ring configuration in XY plane (output)
-
     """
 
     def __init__(self, nmols: int = 0, rint: float = 0.0, dmin: float = 0.5, ovec: Vec3 = None,
@@ -602,6 +603,7 @@ class Ring(object):
 
 
 class Ball(Ring):
+
     """
     Class **Ball(Ring)** - generates a set of molecules arranged in a 'ball' configuration (a.k.a. spherical micelle).
 
@@ -648,7 +650,6 @@ class Ball(Ring):
     With 'fill=fibo', Ball.makeFibo() method accepts 'nmols' as input which specifies
     the total number of molecules in the generated ball structure. In this case molecules
     are placed on the inner surface following the Fibonacci 'spiral'.
-
     """
 
     # def __init__(self, nturns: int = 1, rint: float = 0.0, ovec: Vec3 = None,
@@ -1076,7 +1077,7 @@ class Ball(Ring):
         tRange = arccos(1 - 2.0*iRange/float(nmols))
         aRange = Pi * (1 + sqrt(5)) * iRange
         #x,y,z  = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
-        #xyz = npy.vstack([x, y, z]).T
+        #xyz = np.vstack([x, y, z]).T
 
         fracs = frcl
         # flatten the fractions list if necessary
@@ -1224,6 +1225,7 @@ class Ball(Ring):
 
 
 class Rod(Ring):
+
     """
     Class **Rod(Ring)** - generates a set of molecules arranged in a 'rod' configuration (a.k.a. cylindrical micelle).
 
@@ -1243,7 +1245,6 @@ class Rod(Ring):
     ----
     If ``ntcaps`` = 0 (or not specified), its value is determined automatically in
     `Rod.make()` method, based on ``self.nmols`` - the number of molecules fitting on each ring in the body.
-
     """
 
     def __init__(self, ntcaps: int = 0, nturns: int = 0, *args, **keys):
@@ -1476,6 +1477,7 @@ class Rod(Ring):
 
 
 class Lattice(object):
+
     """
     Class **Lattice(object)** - generates a set of molecules or molecular shapes arranged in a lattice.
 
@@ -1489,7 +1491,6 @@ class Lattice(object):
         A minimal set of *distinct* molecular species (input)
     mols_out : list
         The *final* set (list) of molecules arranged in a ring configuration in XY plane (output)
-
     """
 
     def __init__(self, nx: int = 0, ny: int = 0, nz: int = 0,
@@ -1570,8 +1571,7 @@ class Lattice(object):
 
             vec0 = array(axyz0[mext]) - array(axyz0[mint])  # the primary alignment vector for molecule
             vec2 = array([cosa * cost, sina * cost, sint])  # the initial alignment vector (director)
-            # vec2 = array([1.0, 0.0, 0.0]) # often it would be the OX axis
-            rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
+            rotM = vec0.getMatrixAligningTo(vec2)  # rotation matrix to align vec0 || vec2 (no scaling)
 
             # the 'origin' is midway between the tips
             vorg = (array(axyz0[mext]) + array(axyz0[mint])) * 0.5

@@ -1,7 +1,7 @@
 """
 .. module:: ioconfig
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: general input/output functions (for DL_POLY/DL_MESO CONFIG files)
+   :synopsis: general input/output for DL_POLY/DL_MESO CONFIG files
 
 .. moduleauthor:: Dr Michael Seaton <michael.seaton[@]stfc.ac.uk>
 
@@ -17,11 +17,15 @@
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,7 +36,6 @@ __version__ = "0.1.4 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 from basics.globals import *
 from ioports.iofiles import ioFile
@@ -40,6 +43,7 @@ from stage.protospecies import Atom, Molecule
 from stage.protospecies import MoleculeSet as MolSet
 
 class CONFIGFile(ioFile):
+
     """
     Class **CONFIGFile(ioFile)** abstracts I/O operations on DL_POLY/DL_MESO CONFIG files.
 
@@ -51,8 +55,8 @@ class CONFIGFile(ioFile):
         Mode for file operations, must be in ['r','w','a']
     try_open : boolean
         Flag to open the file upon creating the file object
-
     """
+
     def __init__(self, *args, **keys):
         super(CONFIGFile, self).__init__( *args, **keys)
         self._lnum = 0

@@ -1,0 +1,19 @@
+Results of doctest builder run on 2024-06-17 18:48:38
+=====================================================
+
+Document: stage
+---------------
+3 items passed all tests:
+   1 tests in test0
+   1 tests in test1
+   1 tests in test2
+3 tests in 3 items.
+3 passed and 0 failed.
+Test passed.
+
+Doctest summary
+===============
+    3 tests
+    0 failures in tests
+    0 failures in setup code
+    0 failures in cleanup code

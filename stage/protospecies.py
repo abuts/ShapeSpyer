@@ -1,10 +1,12 @@
 """
 .. module:: protospecies
-   :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction classes for atoms, molecules and sets thereof
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested
+       :synopsis: contains hierarchy of classes: Atom > AtomSet > Molecule > MoleculeSet > MolecularSystem
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
+The module contains the hierarchy of the following classes: Atom > AtomSet > Molecule > MoleculeSet > MolecularSystem
+where `>` denotes inheritance relations: Parent > Child.
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -14,14 +16,18 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+#  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (bond & angle topology assignments)   #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,7 +38,6 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 import os, sys, re #, yaml
 import importlib.util
@@ -42,28 +47,37 @@ from numpy import array, dot, sum #, cross, random, double
 from numpy.linalg import norm
 
 from basics.globals import TINY, Pi, InvM1
-from basics.functions import vec_align_matrix, get_mins, get_maxs
 from basics.mendeleyev import Chemistry
+#from basics.functions import vec_align_matrix, get_mins, get_maxs
+
 from stage.protovector import Vec3
-
-_etypes = list(Chemistry.etable.keys())
-
-def isElement(aname: str = '') -> bool:
-    atype = aname
-    if len(atype) > 1:
-        atype = atype[0:2].capitalize()
-        if atype not in _etypes:
-            atype = atype[0]
-    if atype in _etypes:
-        return True, atype
-    else:
-        return False, None
 
 
 class Atom(object):
 
-    # def __init__(self, aname='none', atype='none', amass=1.0, achrg=0.0, arvec=Vec3D(0.0, 0.0, 0.0)):
-    def __init__(self, aname='none', atype='none', amass=1.0, achrg=0.0, aindx=-1, arvec=None, be_verbose=False):
+    """
+    Class **Atom** - defines attributes and methods for `atom` objects
+
+    Parameters
+    ----------
+    aname : str
+            atom name - to appear in configuration file(s)
+    atype : str
+            atom type - to appear in topology file(s)
+    amass : float
+            atom mass {1 a.u.} - set by look up in either periodic table or topology file(s)
+    achrg : float
+            atom electrical charge {0 e} - set by look up in either periodic table or topology file(s)
+    aindx : int
+            atom index in AtomSet or Molecule object it belongs to
+    arvec : Vec3(x, y, z)
+            atom Cartesian coordinates
+    be_verbose : bool
+            flag to toggle output verbosity [**TODO: check for consistency**]
+    """
+
+    def __init__(self, aname: str = 'none', atype: str = 'none', amass: float = 1.0, achrg: float = 0.0,
+                 aindx: int = -1, arvec: Vec3 = None, be_verbose: bool = False):
         self.name = aname
         self.type = atype
         self.mass = amass
@@ -81,59 +95,72 @@ class Atom(object):
                'mass: {self.mass}, charge: {self.chrg};\n rvec: {self.rvec} }}'.format(self=self)
 
     def copy(self):
+        """
+        **Returns** a new Atom object with the same attributes as `self`
+        """
         return Atom(self.name, self.type, self.mass, self.chrg, self.indx, self.rvec)
 
-    def setIndex(self, aindx: int):
+    def setIndex(self, aindx: int) -> None:
         self.indx = aindx
 
-    def getIndex(self):
+    def getIndex(self) -> int:
         return self.indx
 
-    def setName(self, aname: str):
+    def setName(self, aname: str) -> None:
         self.name = aname
 
-    def getName(self):
+    def getName(self) -> str:
         return self.name
 
-    def setType(self, atype: str):
+    def setType(self, atype: str) -> None:
         self.type = atype
 
-    def getType(self):
+    def getType(self) -> str:
         return self.type
 
     def setMassElem(self) -> bool:
+        """
+        Attempts to assign atom masse from the periodic table (see module mendeleyev.Chemistry).
+        If atom is not found in the periodic table (by the first one or two letters of its name),
+        the atom mass remains the same, as it was prior to the call.
+
+        Returns
+        -------
+        True - if the atom mass has been successfully (re-)set to the corresponding element's mass
+        False - otherwise
+        """
         atype = self.name
         if len(atype) > 1:
             atype = atype[0:2].capitalize()
-            if atype not in _etypes:
+            if atype not in Chemistry.etypes:
                 atype = atype[0]
         self.isMassElem = False
-        if atype in _etypes:
+        if atype in Chemistry.etypes:
             self.mass = Chemistry.etable[atype]['mau']
             self.isMassElem = True
         return self.isMassElem
 
-    def setMass(self, amass: float):
+    def setMass(self, amass: float) -> None:
         self.mass = amass
 
-    def getMass(self):
+    def getMass(self) -> float:
         return self.mass
 
-    def setCharge(self, achrg: float):
+    def setCharge(self, achrg: float) -> None:
         self.chrg = achrg
 
-    def getCharge(self):
+    def getCharge(self) -> float:
         return self.chrg
 
     # def setRvec(self, arvec: [] * 3):
     #    self.rvec = Vec3(arvec[0], arvec[1], arvec[2])
 
-    def setRvec(self, arvec=None, be_verbose=False):
+    def setRvec(self, arvec=None, be_verbose=False) -> None:
         if arvec is not None:
             if isinstance(arvec,Vec3):
                 self.rvec = arvec.copy()
             elif isinstance(arvec,list) and len(arvec) == 3:
-                self.rvec = Vec3(arvec[0], arvec[1], arvec[2])
+                self.rvec = Vec3(*arvec)
             else:
                 try:
                     iterator = iter(arvec)
@@ -147,7 +174,7 @@ class Atom(object):
             print(f"{self.__class__.__name__}.setRvec(): Attempted to assign rvec=None "
                   f"to atom '{self.name}' - skipped!")
 
-    def getRvec(self, be_verbose=False):
+    def getRvec(self, be_verbose=False) -> Vec3:
         if self.rvec is None and be_verbose:
             print(f"{self.__class__.__name__}.getRvec(): position vector not set yet - skipped!")
         return self.rvec
@@ -157,13 +184,73 @@ class Atom(object):
 
 class AtomSet(Atom):
 
-    # def __init__(self, aname='none', atype='none', amass=1.0, achrg=0.0, arvec=Vec3(0.0, 0.0, 0.0)):
+    """
+    Class **AtomSet** - defines attributes and methods for an `atom set` object.
+    It extends class **Atom** by providing an iterable collection (list) of atoms,
+    each with its own attributes.
+
+    **AtomSet** is also a *parent* class for class **Molecule** (see below).
+    In contrast to Molecule, AtomSet does not assume any internal structure
+    or bonding between atoms, so no intrinsic geometrical topology can be
+    imposed within an AtomSet object.
+
+    Most of the AtomSet attributes extend the Atom attributes appropriately 'promoted',
+    e.g. by summation over all the atoms present (see `mass`, `charge`, `rvec`).
+
+    **NOTE 1:** AtomSet object can be initiated in four different scenarios:
+
+    1) with a single atom (`atoms` = `Atom`), then `nitems` -> 1 (i.e. reset to 1),
+    more atoms can be added and their positions (re-)set later on. In this case
+    the created AtomSet object and all atom objects added to it can have distinct attributes.
+
+    2) with a list of atoms (`atoms` = [`Atom`, `Atom`, ...],
+    then `nitems` -> len(`atoms`)). In this case the created AtomSet object and all atom objects
+    added to it can have distinct attributes.
+
+    3) with a list of atom positions (`arvecs` = [`Vec3`, `Vec3`, ...] and `atoms = None`),
+    then `nitems` -> len(`arvecs`) and all initially populated atoms will have the same attributes
+    (i.e. `aname`, `atype`, `amass` and `achrg` as in the AtomSet initialisation call);
+    more atoms can be added later on.
+
+    4) if `atoms` = `None` and `arvecs` = `None`, while `nitems` > 0, then
+    all initially populated atoms will have the same attributes (i.e. `aname`, `atype`,
+    `amass` and `achrg` as in the AtomSet initialisation call); more atoms can be added
+    and their positions (re-)set later on.
+
+    **NOTE 2:** AtomSet *rvec* is equivalent to its center of mass (COM),
+    see **getRvec()** and **getRcom()** methods, whereas *rcog* is the center
+    of geometry (COG) which is equivalent to COM with masses of all atoms set
+    to unity, see **getRcog()** and **getRvecs()** methods.
+
+    Parameters
+    ----------
+    aname : str
+            atom (set) name - *either* atom name for the entire set *or* equivalent to `resname` / `molname` for Molecule
+    atype : str
+            atom (set) type - *either* atom type for the entire set *or* equivalent to `restype` / `moltype` for Molecule
+    amass : float
+            atom set mass (a.u.) - sum of atom masses
+    achrg : float
+            atom electrical charge (e) - sum of atom charges
+    nitems: int
+            number of atoms to populate with the same attributes (`atoms = None` and `arvecs = None`)
+    atoms : list / Atom
+            either list of Atom objects or a single Atom object (then `nitems` -> `len(atoms)` or 1)
+    arvecs : list
+            list of *Vec3* objects holding atoms' Cartesian coordinates (`atoms = None`, then `nitems` -> `len(arvecs)`)
+    aindx : int
+            atom set index in a higher level molecular (sub-) set or system it belongs to
+    be_verbose : bool
+            flag to toggle output verbosity [**TODO: check for consistency**]
+    """
+
     def __init__(self, aname='none', atype='none', amass=0.0, achrg=0.0, nitems=0,
-                 atoms=None, arvecs=None, be_verbose=False):
+                 atoms=None, arvecs=None, aindx: int = -1, be_verbose=False):
         self.name = aname
         self.type = atype
         self.mass = 0.0
         self.chrg = 0.0
+        self.indx = aindx
         self.rvec = None
         self.rcog = None
         self.nitems = 0
@@ -206,16 +293,19 @@ class AtomSet(Atom):
                 chrg += self.items[i].chrg
                 ntot += 1
             elif be_verbose:
-                print(f"{self.__class__.__name__}.init('{aname}'): atom '{self.items[i].name}' "
-                      f"does not have rvec assigned - skipped!")
+                print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
+                      f"atom '{self.items[i].name}' "
+                      f"with undefined 'rvec' does not contribute to totals!")
         if ntot < self.nitems and be_verbose:
-            print(f"{self.__class__.__name__}.init('{aname}'): {self.nitems-ntot} atoms are incomplete!")
+            print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
+                  f"{self.nitems-ntot} atoms incomplete and do not contribute totals!")
         if ntot > 0:
             rcog = rcog / float(ntot)
         if mass > 0.0:
             rcom = rcom / mass
         elif be_verbose:
-            print(f"{self.__class__.__name__}.init('{aname}'): atom masses sum up to zero!")
+            print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
+                  f"atom masses sum up to zero!")
         self.mass = mass
         self.chrg = chrg
         self.rcog = rcog
@@ -224,10 +314,18 @@ class AtomSet(Atom):
         self.bone_beg = 0
         self.bone_end = self.nitems-1
         if be_verbose:
-            print(f"{self.__class__.__name__}.init('{aname},{type}'): Check mass = {self.mass}, "
-                  f"charge = {self.chrg}; beg = {self.bone_beg}, end = {self.bone_end}\n"
+            print(f"{self.__class__.__name__}('{aname}', '{atype}'):"
+                  f" Check mass = {self.mass},"
+                  f" charge = {self.chrg};"
+                  f" beg = {self.bone_beg},"
+                  f" end = {self.bone_end}\n"
                   f" Rcom = {self.rvec}\n"
                   f" Rcog = {self.rcog}\n")
+
+    def __repr__(self):
+        return "{self.__class__.__name__} => {{ name: '{self.name}', type: '{self.type}', " \
+               "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n " \
+               "rvec: {self.rvec};\n rcog: {self.rcog} }}".format(self=self)
 
     def __del__(self):
         while len(self.items) > 0:
@@ -236,24 +334,6 @@ class AtomSet(Atom):
         del self.rvec
         del self.rcog
 
-    def getBoneBeg(self, ib : int = 0):
-        return self.bone_beg
-
-    def getBoneEnd(self, ib : int = 0):
-        return self.bone_end
-
-    def setBoneBeg(self, ib : int = 0):
-        if -1 < ib < len(self.items):
-            self.bone_beg = ib
-        else:
-            self.bone_beg = 0
-
-    def setBoneEnd(self, ie : int = 0):
-        if -1 < ie < len(self.items):
-            self.bone_end = ie
-        else:
-            self.bone_end = len(self.items) - 1
-
     def __len__(self):
         return len(self.items)
 
@@ -261,10 +341,18 @@ class AtomSet(Atom):
         return self.items[i]
 
     def copy(self):
+        """
+        **Returns** a new AtomSet object with the same attributes as `self`
+        """
         return AtomSet(self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
 
-    def addItem(self, atom: Atom, do_refresh=True) -> None: #*args, **keys):
-        self.items.append(atom) #(*args, **keys)
+    def addItem(self, atom: Atom, do_refresh=True) -> None:
+        """
+        **Appends new Atom object** `atom` to the end of `self.items` list;
+        if `do_refresh=True`, then also updates all cumulative attributes:
+        `self.mass`, `self.charge`, `self.rvec` (COM) and `self.rcog` (COG).
+        """
+        self.items.append(atom)
         self.nitems = len(self.items)
         if do_refresh:
             self.rvec *= self.mass
@@ -276,7 +364,12 @@ class AtomSet(Atom):
             self.rcog += atom.rvec
             self.rcog /= self.nitems
 
-    def popItem(self, indx: int, do_refresh=True): #*args, **keys):
+    def popItem(self, indx: int, do_refresh=True):
+        """
+        **Removes Atom object** with index `indx` from `self.items` list;
+        if `do_refresh=True`, then also updates all cumulative attributes:
+        `self.mass`, `self.charge`, `self.rvec` (COM) and `self.rcog` (COG).
+        """
         self.nitems = len(self.items)
         if do_refresh and self.nitems > 0:
             atom = self.items[indx]
@@ -296,7 +389,34 @@ class AtomSet(Atom):
             print(f"{self.__class__.__name__}.delslice(): cannot remove items [{i}:{j}] "
                   f"outside range [0,{len(self.items)-1}] - skipped!" )
 
-    def setMass(self) -> None:
+    def setBoneBeg(self, ib : int = 0) -> None:
+        """
+        **Sets atom index** for the `beginning` of AtomSet *bone vector*.
+        """
+        if -1 < ib < len(self.items):
+            self.bone_beg = ib
+        else:
+            self.bone_beg = 0
+
+    def getBoneBeg(self) -> int:
+        return self.bone_beg
+
+    def setBoneEnd(self, ie : int = 0) -> None:
+        """
+        **Sets atom index** for the `end` of AtomSet *bone vector*.
+        """
+        if -1 < ie < len(self.items):
+            self.bone_end = ie
+        else:
+            self.bone_end = len(self.items) - 1
+
+    def getBoneEnd(self) -> int:
+        return self.bone_end
+
+    def setMass(self, *args, **kwargs) -> None:
+        """
+        **Sets the total mass** of an AtomSet object to the sum of atom masses.
+        """
         self.mass = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -304,6 +424,19 @@ class AtomSet(Atom):
                 self.mass += atom.mass
 
     def setMassElems(self) -> bool:
+        """
+        **Attempts to assign atom masses** from the periodic table (see module mendeleyev.Chemistry).
+        If any atom is not found in the periodic table (by the first one or two letters of its name),
+        the total mass of AtomSet remains the same, as it was prior to the call.
+
+        If successful, total mass of AtomSet `self.mass` is updated
+        (`self.rvec` and `self.rcog` still need to be updated!).
+
+        Returns
+        -------
+        True - if the total mass has been successfully (re-)set by summing up the corresponding elements' masses.
+        False - otherwise.
+        """
         success = False
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -319,24 +452,31 @@ class AtomSet(Atom):
         self.isMassElems = success
         return success
 
-    def getMass(self, isupdate=False):
+    def getMass(self, isupdate=False) -> float:
         if isupdate:
             self.setMass()
         return self.mass
 
-    def setCharge(self) -> None:
+    def setCharge(self, *args, **kwargs) -> None:
+        """
+        **Sets the total charge** of an AtomSet object to the sum of atom charges.
+        """
         self.chrg = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
             for atom in self.items:
                 self.chrg += atom.chrg
 
-    def getCharge(self, isupdate=False):
+    def getCharge(self, isupdate=False) -> float:
         if isupdate:
             self.setCharge()
         return self.chrg
 
     def refresh(self) -> None:
+        """
+        **Recalculates** the cumulative attributes:
+        `self.mass`, `self.charge`, `self.rvec` (COM) & `self.rcog` (COG).
+        """
         if self.rcog is not None:
             del self.rcog
         if self.rvec is not None:
@@ -356,6 +496,10 @@ class AtomSet(Atom):
             self.rcog = self.rcog / float(self.nitems)
 
     def updateRcom(self) -> None: # center of mass
+        """
+        **Updates Vec3 object:** `self.rvec` (COM),
+        which entails recalculating `self.mass` too.
+        """
         if self.rvec is not None:
             del self.rvec
         self.mass = 0.0
@@ -367,15 +511,29 @@ class AtomSet(Atom):
                 self.rvec += atom.rvec * atom.mass
             self.rvec = self.rvec / self.mass
 
-    def getRvec(self, isupdate=False): # center of mass
+    def getRvec(self, isupdate=False) -> Vec3: # center of mass
+        """
+        **Returns Vec3 object:** `self.rvec` (COM).
+
+        Parameters
+        ----------
+        isupdate: bool
+            flag to invoke updating `self.rvec`
+        """
         if isupdate:
             self.updateRcom()
         return self.rvec
 
-    def getRcom(self, isupdate=False): # center of mass
+    def getRcom(self, isupdate=False) -> Vec3: # center of mass
+        """
+        **Calls** self.getRvec(`isupdate`)
+        """
         return self.getRvec(isupdate)
 
     def updateRcog(self) -> None: # center of geometry
+        """
+        **Updates Vec3 object:** `self.rcog` (COG) only.
+        """
         if self.rcog is not None:
             del self.rcog
         self.nitems = len(self.items)
@@ -385,12 +543,24 @@ class AtomSet(Atom):
                 self.rcog += atom.rvec
             self.rcog = self.rcog / float(self.nitems)
 
-    def getRcog(self, isupdate=False): # center of geometry
+    def getRcog(self, isupdate=False) -> Vec3: # center of geometry
+        """
+        **Returns Vec3 object:** `self.rcog` (COG).
+
+        Parameters
+        ----------
+        isupdate: bool
+            flag to invoke updating `self.rcog`
+        """
         if isupdate:
             self.updateRcog()
         return self.rcog
 
-    def updateRvecs(self) -> None:
+    def updateRvecs(self) -> None: # centers of mass / geometry
+        """
+        **Updates two Vec3 objects:** `self.rvec` (COM) and `self.rcog` (COG) in one go,
+        which entails recalculating `self.mass` too.
+        """
         if self.rcog is not None:
             del self.rcog
         if self.rvec is not None:
@@ -407,22 +577,38 @@ class AtomSet(Atom):
             self.rvec = self.rvec / self.mass
             self.rcog = self.rcog / float(self.nitems)
 
-    def getRvecs(self, isupdate=False): # center of mass
+    def getRvecs(self, isupdate=False): # centers of mass / geometry
+        """
+        **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
+
+        Parameters
+        ----------
+        isupdate: bool
+            flag to invoke updating `self.rvec` and `self.rcog`.
+        """
         if isupdate:
             self.updateRvecs()
         return self.rvec, self.rcog
 
-    def getRvecBetween(self, i: int, j: int, be_verbose=False):
+    def getRvecBetween(self, i: int, j: int, be_verbose=False) -> Vec3:
+        """
+        **Returns Vec3 object** for the vector connecting `i`-th and `j`-th atoms
+        """
         rvec = None  # Vec3()
         lmax = len(self.items)
         if -1 < j < lmax and -1 < i < lmax:
             rvec = self.items[j].getRvec(be_verbose) - self.items[i].getRvec(be_verbose)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.getRvecBetween(): cannot calculate Rvec between items {i} & {j} "
-                  f"outside range [0,{len(self.items)-1}] - skipped!" )
+            print(f"{self.__class__.__name__}.getRvecBetween(): cannot calculate Rvec "
+                  f"between items {i} & {j} outside range [0,{len(self.items)-1}]"
+                  f" - skipped!" )
         return rvec
 
-    def getBoneRvec(self, be_verbose=False):
+    def getBoneRvec(self, be_verbose=False) -> Vec3:
+        """
+        **Returns Vec3 object** for the `bone` vector of AtomSet
+        defined by atom indices `self.bone_beg` -> `self.bone_end`
+        """
         rvec = None  # Vec3()
         if len(self.items) > 0:
             rvec = self.items[self.bone_end].getRvec(be_verbose) - self.items[self.bone_beg].getRvec(be_verbose)
@@ -431,52 +617,71 @@ class AtomSet(Atom):
                   f" - skipped!" )
         return rvec
 
-    def moveBy(self, dvec=None, be_verbose=False) -> None:
-        if isinstance(dvec, Vec3):
-            self.rcog += dvec
-            self.rvec += dvec
-            for atom in self.items:
-                atom.rvec += dvec
-        elif be_verbose:
-            print(f"{self.__class__.__name__}.moveBy(): The input (list?) does not qualify "
-                  f"as Vec3(float, float, float) - skipped!")
-
     def setRvecAt(self, arvec=None, be_verbose=False) -> None:
+        """
+        **Translates AtomSet** by (`arvec - self.rvec`) thereby setting COM to `arvec`
+        (also updates `self.rcog` accordingly)
+        """
         if isinstance(arvec, Vec3):
             rcur = Vec3()
-            if isinstance(self.rvec,Vec3):
+            if isinstance(self.rvec, Vec3):
                 rcur = self.rvec
-            super(AtomSet, self).setRvec(arvec, be_verbose)
-            dvec = self.rvec - rcur
+                dvec = arvec - rcur
+                self.rvec += dvec
+            else:
+                #super(AtomSet, self).setRvec(arvec, be_verbose)
+                self.rvec = arvec
+                dvec = arvec
+            if isinstance(self.rcog, Vec3):
+                self.rcog += dvec
             for atom in self.items:
-                atom.rvec += dvec
+                if isinstance(atom.rvec, Vec3):
+                    atom.rvec += dvec
         elif be_verbose:
             print(f"{self.__class__.__name__}.setRvecAt(): The input (list?) does not qualify "
                   f"as Vec3(float, float, float) - skipped!")
 
-    def setRcogAt(self, arvec=None, be_verbose=False) -> None:
-        if isinstance(arvec, Vec3):
+    def setRcogAt(self, arcog=None, be_verbose=False) -> None:
+        """
+        **Translates AtomSet** by (`arcog - self.rcog`) thereby setting COG to `arcog`
+        (also updates `self.rvec` accordingly)
+        """
+        if isinstance(arcog, Vec3):
             rcur = Vec3()
             if isinstance(self.rcog,Vec3):
                 rcur = self.rcog
-            self.rcog = arvec.copy()
-            dvec = self.rcog - rcur
+                dvec = arcog - rcur
+                self.rcog += dvec
+            else:
+                self.rcog = arcog
+                dvec = arcog
+            if isinstance(self.rvec,Vec3):
+                self.rvec += dvec
             for atom in self.items:
-                atom.rvec += dvec
+                if isinstance(atom.rvec, Vec3):
+                    atom.rvec += dvec
         elif be_verbose:
-            print(f"{self.__class__.__name__}.setRcogAt(): The input (list?) does not qualify "
-                  f"as Vec3(float, float, float) - skipped!")
+            print(f"{self.__class__.__name__}.setRcogAt(): Input 'arcog' "
+                  f"does not qualify as Vec3(float, float, float) - skipped!")
 
-    def setRvecFor(self, aindx, arvec=None, be_verbose=False) -> None:
+    def setRvecFor(self, ai, arvec=None, be_verbose=False) -> None:
+        """
+        **Sets atom coordinates** for `ai`-th atom to `arvec`
+        and updates `self.rvec` and `self.rcog` (COM and COG) accordingly
+        """
         if isinstance(arvec, Vec3):
-            if isinstance(self.items[aindx].rvec, Vec3):
-                self.items[aindx].setRvec(arvec, be_verbose)
+            if isinstance(self.items[ai].rvec, Vec3):
+                self.items[ai].setRvec(arvec, be_verbose)
                 self.updateRvecs()
         elif be_verbose:
-            print(f"{self.__class__.__name__}.setRvecFor(): The input for atom # {aindx} "
+            print(f"{self.__class__.__name__}.setRvecFor(): The input for atom # {ai} "
                   f"does not qualify as Vec3(float, float, float) - skipped!")
 
     def setRvecsFor(self, first, last, arvecs=None, be_verbose=False) -> None:
+        """
+        **Sets atom coordinates** for atoms [`first`,..., `last`] to `arvecs`
+        (list of Vec3 objects) and updates `self.rvec` and `self.rcog` (COM and COG) accordingly
+        """
         if isinstance(arvecs, list) and len(arvecs) >= (last - first + 1) and isinstance(arvecs[0], Vec3):
             for i in range(last - first + 1):
                 self.items[first + i].setRvec(arvecs[i], be_verbose)
@@ -485,10 +690,18 @@ class AtomSet(Atom):
             print(f"{self.__class__.__name__}.setRvecsFor(): The input for atoms # {first} ... {last} "
                   f"does not qualify as [Vec3(float, float, float)]*{last-first+1} - skipped!")
 
-    def __repr__(self):
-        #return "{self.__class__.__name__} => {{ ids: {self.items[0].indx} ... {self.items[self.nitems-1].indx}, " \
-        return "{self.__class__.__name__} => {{ name: '{self.name}', type: '{self.type}', " \
-               "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}".format(self=self)
+    def moveBy(self, dvec=None, be_verbose=False) -> None:
+        """
+        **Translates AtomSet** by `dvec` and updates `self.rvec` and `self.rcog` accordingly
+        """
+        if isinstance(dvec, Vec3):
+            self.rcog += dvec
+            self.rvec += dvec
+            for atom in self.items:
+                atom.rvec += dvec
+        elif be_verbose:
+            print(f"{self.__class__.__name__}.moveBy(): The input (list?) does not qualify "
+                  f"as Vec3(float, float, float) - skipped!")
 
 # end of class AtomSet
 
@@ -2000,7 +2213,7 @@ class Molecule(AtomSet):
                     if -1 < atmIndx < molAtms:  # AB: atom specs
                         atmSpec = sfList[:3]
                         atmSpec[2] = float(atmSpec[2])
-                        isElem, element = isElement(atmSpec[0])
+                        isElem, element = Chemistry.isElement(atmSpec[0])
                         if isElem:
                             #elemKeys = [ elem.keys() for elem in elems ]
                             #if element in elemKeys:
@@ -2053,7 +2266,7 @@ class Molecule(AtomSet):
                         atmIndx+= 1
                     elif sfList[0] == "CONNECT":  # AB: bonding specs for atom
                         atmName = sfList[1]
-                        isElem, element = isElement(atmName)
+                        isElem, element = Chemistry.isElement(atmName)
                         if isElem:
                             if element != molAtoms[atmName]['elem'][0]:
                                 print(f"\n{self.__class__.__name__}.readSF(): WARNING! "
@@ -2065,7 +2278,7 @@ class Molecule(AtomSet):
                             #elems[element][atmElemID]['bonds'].append([])
                             elemBonds = []
                             for bndAtom in atmBonds:
-                                isElemB, elemB = isElement(bndAtom)
+                                isElemB, elemB = Chemistry.isElement(bndAtom)
                                 if isElemB:
                                     molAtoms[atmName]['bonds'].append(bndAtom)
                                     if elemB != molAtoms[bndAtom]['elem'][0]:
@@ -2272,9 +2485,9 @@ class Molecule(AtomSet):
         mint = self.bone_int
         mext = self.bone_ext
         vorg = self.items[mint].rvec.arr3()
-        vec0 = self.getBoneRvecIntToExt().arr3()
+        vec0 = self.getBoneRvecIntToExt() #.arr3()
         vec2 = array([1.0, 0.0, 0.0])  # the OX axis
-        rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
+        rotM = vec0.getMatrixAligningTo(vec2)  # rotation matrix to align vec0 || vec2 (no stretching)
         # prepare for calculating max deviation from the OX axis
         pmax = 0.0
         vmax = array([0.0, 0.0, 0.0])
@@ -2313,9 +2526,9 @@ class Molecule(AtomSet):
                 self.items[i].setRvec(list(vec2))
         # place the first molecule in correct orientation
         vorg = self.items[mint].rvec.arr3()
-        vec0 = self.getBoneRvecIntToExt().arr3()
+        vec0 = self.getBoneRvecIntToExt() #.arr3()
         vec2 = array(avec)  # the alignment vector (director)
-        rotM = vec_align_matrix(vec0, vec2, InvM1)  # rotation matrix to align vec0 -> vec2 (no stretching)
+        rotM = vec0.getMatrixAligningTo(vec2)  # rotation matrix to align vec0 || vec2 (no stretching)
         for i in range(matms):
             vec1 = self.items[i].rvec.arr3() - vorg
             vec2 = dot(rotM, vec1)
@@ -2582,15 +2795,15 @@ class MoleculeSet(object):
                       f"in requested atom list {dlist} - skipping calculation ...")
                 return
 
-        import numpy as npy
+        import numpy as np
         dbin2 = dbin/2.0
-        drange= npy.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
+        drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin # * 1.e3
         dbinM = dbinV * 602.2 # 0.6022  # 6.022e23 / 1.e24  # 1.e21
         print(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
               f"with dbin = {dbin} -> {nbins} bins...\n")
-        hwater = npy.zeros(nbins)
-        # rorg = npy.array([0.0, 0.0, 0.0])
+        hwater = np.zeros(nbins)
+        # rorg = np.array([0.0, 0.0, 0.0])
         # if is_com:
         #     rorg = self.getRcom().arr3()
         # else:
@@ -2605,7 +2818,7 @@ class MoleculeSet(object):
 
         halst = []
         hlist = []
-        rxyz = npy.array([0.0, 0.0, 0.0])
+        rxyz = np.array([0.0, 0.0, 0.0])
         aprev = ''
         gprev = ''
         gmass = 0.0
@@ -2615,16 +2828,16 @@ class MoleculeSet(object):
             atmlist = [hatm[0][0] for hatm in halst]
             if aname[0] in atmlist:
                 la = atmlist.index(aname[0])
-                ibin = int(npy.linalg.norm(axyz[ia])/dbin)
-                #ibin = int(npy.linalg.norm(axyz[ia]-rorg)/dbin)
+                ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[la][0][0]  = aname[0]
                     halst[la][0][1] += 1
                     halst[la][1][ibin] += 1.0
             else:
-                halst.append([[aname[0], 1], npy.zeros(nbins)])
-                ibin = int(npy.linalg.norm(axyz[ia])/dbin)
-                #ibin = int(npy.linalg.norm(axyz[ia]-rorg)/dbin)
+                halst.append([[aname[0], 1], np.zeros(nbins)])
+                ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[-1][1][ibin] = 1.0
 
@@ -2659,14 +2872,14 @@ class MoleculeSet(object):
                     #print(f"Counting for atom group {gprev} {ia}...")
                     if gprev in atmlist:
                         la = atmlist.index(gprev)
-                        ibin = int(npy.linalg.norm(rxyz/gmass)/dbin)
-                        #ibin = int(npy.linalg.norm(rxyz/gmass-rorg)/dbin)
+                        ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
+                        #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                         if -1 < ibin < nbins:
                             hlist[la][0][1] = agrp
                             hlist[la][1][ibin] += 1.0
                 if aname not in atmlist:
                     print(f"Seeding a new atom group {aname} {ia}...")
-                    hlist.append([[aname,aname], npy.zeros(nbins)])
+                    hlist.append([[aname,aname], np.zeros(nbins)])
                 gmass = atms[ia].getMass()  # getMass(aname[0])
                 rxyz  = axyz[ia]*gmass
                 gprev = aname
@@ -2681,8 +2894,8 @@ class MoleculeSet(object):
                 atmlist = [hatm[0][0] for hatm in hlist]
                 if gprev in atmlist:
                     la = atmlist.index(gprev)
-                    ibin = int(npy.linalg.norm(rxyz/gmass)/dbin)
-                    #ibin = int(npy.linalg.norm(rxyz/gmass-rorg)/dbin)
+                    ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
+                    #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                     if -1 < ibin < nbins:
                         hlist[la][0][1] = agrp
                         hlist[la][1][ibin] += 1.0
@@ -2721,8 +2934,8 @@ class MoleculeSet(object):
         countG = checkG.count(True) > 1 or is_all
         #print(f"\ncountG = {checkG} -> {countG} (for all = {is_all})")
 
-        histSG = npy.zeros(nbins)
-        histMG = npy.zeros(nbins)
+        histSG = np.zeros(nbins)
+        histMG = np.zeros(nbins)
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):
                 gchsl = 0.0
@@ -2760,8 +2973,8 @@ class MoleculeSet(object):
                             #mass = Chemistry.etable[elems[ic]].mau
                 print(f"\nHistogram for group '{gntot[ih]}' of {sum(hist)} counts, "
                       f"mass = {gmass}, CSL = {gchsl}:\n",
-                      *npy.column_stack((drange, hist+0.0)), sep='\n')
-                      #f"{npy.column_stack((drange, hist+0.0))}\n")
+                      *np.column_stack((drange, hist+0.0)), sep='\n')
+                      #f"{np.column_stack((drange, hist+0.0))}\n")
                       #f"{hist}\n")
 
                 #if bname is not None:
@@ -2769,71 +2982,71 @@ class MoleculeSet(object):
                     gname = gntot[ih]
                     if is_all or gname in dlist:
                         if printH:
-                            npy.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
-                                        npy.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
+                                        np.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
                         histN = hist / dbinV
                         if printN:
-                            npy.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
-                                        npy.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
+                                        np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
                         histS   = histN * gchsl * 0.01
                         histSG += histS
                         if printS:
-                            npy.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
-                                        npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
+                                        np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
                         histM   = hist * gmass / dbinM
                         histMG += histM
                         if printM:
-                            npy.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
-                                        npy.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
+                                        np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
                         # histS = histM * gchsl * 6.022  / gmass
-                        # npy.savetxt(bname + '_msld_' + gntot[ih] + '.dat',
-                        #             npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+                        # np.savetxt(bname + '_msld_' + gntot[ih] + '.dat',
+                        #             np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
             print(f"\nOverall number of groups = {ntot} \n")
 
         if isinstance(bname,str):
             if countG:  # AB: Groups totals
                 if printS:
-                    npy.savetxt(bname + '_nsld_GRP.dat',
-                              npy.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
+                    np.savetxt(bname + '_nsld_GRP.dat',
+                              np.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
                 if printM:
-                    npy.savetxt(bname + '_mden_GRP.dat',
-                                npy.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
+                    np.savetxt(bname + '_mden_GRP.dat',
+                                np.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
 
             if any(checkA):  # AB: Atom contributions
                 natot = 0
-                histSA = npy.zeros(nbins)
-                histMA = npy.zeros(nbins)
+                histSA = np.zeros(nbins)
+                histMA = np.zeros(nbins)
                 for ih, hist in enumerate(halst):
                     natot += sum(hist[1])
                     print(f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
-                          *npy.column_stack((drange, hist[1]+0.0)), sep='\n')
+                          *np.column_stack((drange, hist[1]+0.0)), sep='\n')
                     aname = hist[0][0]
                     if is_all or aname in dlist:
                         if printH:
-                            npy.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
-                                        npy.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
+                                        np.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
                         histN = hist[1] / dbinV
                         if printN:
-                            npy.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
-                                        npy.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
+                                        np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
                         histS   = histN * elems_csl[hist[0][0]] * 0.01
                         histSA += histS
                         if printS:
-                            npy.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
-                                        npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
+                                        np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
                         histM   = hist[1] * emass[hist[0][0]] / dbinM
                         histMA += histM
                         if printM:
-                            npy.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
-                                        npy.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
+                                        np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
 
                 if countA:  # Atoms totals
                     if printS:
-                        npy.savetxt(bname + '_nsld_ATM.dat',
-                                    npy.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
+                        np.savetxt(bname + '_nsld_ATM.dat',
+                                    np.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
                     if printM:
-                        npy.savetxt(bname + '_mden_ATM.dat',
-                                    npy.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
+                        np.savetxt(bname + '_mden_ATM.dat',
+                                    np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
                 print(f"\nOverall number of atoms in (sub-)system {self.name} = {natot} \n")
 
 # end of class MoleculeSet
@@ -3121,15 +3334,15 @@ class MolecularSystem(object):
                   f"in requested atom list {dlist} - skipping calculation ...")
             return
 
-        import numpy as npy
+        import numpy as np
         dbin2 = dbin/2.0
-        drange= npy.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
+        drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin # * 1.e3
         dbinM = dbinV * 602.2 # 0.6022  # 6.022e23 / 1.e24  # 1.e21
         print(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
               f"with dbin = {dbin} -> {nbins} bins...\n")
-        hwater = npy.zeros(nbins)
-        # rorg = npy.array([0.0, 0.0, 0.0])
+        hwater = np.zeros(nbins)
+        # rorg = np.array([0.0, 0.0, 0.0])
         # if is_com:
         #     rorg = self.getRcom().arr3()
         # else:
@@ -3145,7 +3358,7 @@ class MolecularSystem(object):
 
         halst = []
         hlist = []
-        rxyz = npy.array([0.0, 0.0, 0.0])
+        rxyz = np.array([0.0, 0.0, 0.0])
         aprev = ''
         gprev = ''
         gmass = 0.0
@@ -3155,16 +3368,16 @@ class MolecularSystem(object):
             atmlist = [hatm[0][0] for hatm in halst]
             if aname[0] in atmlist:
                 la = atmlist.index(aname[0])
-                ibin = int(npy.linalg.norm(axyz[ia])/dbin)
-                #ibin = int(npy.linalg.norm(axyz[ia]-rorg)/dbin)
+                ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[la][0][0]  = aname[0]
                     halst[la][0][1] += 1
                     halst[la][1][ibin] += 1.0
             else:
-                halst.append([[aname[0], 1], npy.zeros(nbins)])
-                ibin = int(npy.linalg.norm(axyz[ia])/dbin)
-                #ibin = int(npy.linalg.norm(axyz[ia]-rorg)/dbin)
+                halst.append([[aname[0], 1], np.zeros(nbins)])
+                ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[-1][1][ibin] = 1.0
 
@@ -3199,14 +3412,14 @@ class MolecularSystem(object):
                     #print(f"Counting for atom group {gprev} {ia}...")
                     if gprev in atmlist:
                         la = atmlist.index(gprev)
-                        ibin = int(npy.linalg.norm(rxyz/gmass)/dbin)
-                        #ibin = int(npy.linalg.norm(rxyz/gmass-rorg)/dbin)
+                        ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
+                        #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                         if -1 < ibin < nbins:
                             hlist[la][0][1] = agrp
                             hlist[la][1][ibin] += 1.0
                 if aname not in atmlist:
                     print(f"Seeding a new atom group {aname} {ia}...")
-                    hlist.append([[aname,aname], npy.zeros(nbins)])
+                    hlist.append([[aname,aname], np.zeros(nbins)])
                 gmass = atms[ia].getMass()  # getMass(aname[0])
                 rxyz  = axyz[ia]*gmass
                 gprev = aname
@@ -3221,8 +3434,8 @@ class MolecularSystem(object):
                 atmlist = [hatm[0][0] for hatm in hlist]
                 if gprev in atmlist:
                     la = atmlist.index(gprev)
-                    ibin = int(npy.linalg.norm(rxyz/gmass)/dbin)
-                    #ibin = int(npy.linalg.norm(rxyz/gmass-rorg)/dbin)
+                    ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
+                    #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                     if -1 < ibin < nbins:
                         hlist[la][0][1] = agrp
                         hlist[la][1][ibin] += 1.0
@@ -3262,8 +3475,8 @@ class MolecularSystem(object):
         countG = checkG.count(True) > 1 or is_all
         #print(f"\ncountG = {checkG} -> {countG} (for all = {is_all})")
 
-        histSG = npy.zeros(nbins)
-        histMG = npy.zeros(nbins)
+        histSG = np.zeros(nbins)
+        histMG = np.zeros(nbins)
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):
                 gchsl = 0.0
@@ -3301,8 +3514,8 @@ class MolecularSystem(object):
                             #mass = Chemistry.etable[elems[ic]].mau
                 print(f"\nHistogram for group '{gntot[ih]}' of {sum(hist)} counts, "
                       f"mass = {gmass}, CSL = {gchsl}:\n",
-                      *npy.column_stack((drange, hist+0.0)), sep='\n')
-                      #f"{npy.column_stack((drange, hist+0.0))}\n")
+                      *np.column_stack((drange, hist+0.0)), sep='\n')
+                      #f"{np.column_stack((drange, hist+0.0))}\n")
                       #f"{hist}\n")
 
                 #if bname is not None:
@@ -3310,106 +3523,106 @@ class MolecularSystem(object):
                     gname = gntot[ih]
                     if is_all or gname in dlist:
                         if printH:
-                            npy.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
-                                        npy.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
+                                        np.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
                         histN = hist / dbinV
                         if printN:
-                            npy.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
-                                        npy.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
+                                        np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
                         histS   = histN * gchsl * 0.01
                         histSG += histS
                         if printS:
-                            npy.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
-                                        npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
+                                        np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
                         histM   = hist * gmass / dbinM
                         histMG += histM
                         if printM:
-                            npy.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
-                                        npy.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
+                                        np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
                         # histS = histM * gchsl * 6.022  / gmass
-                        # npy.savetxt(bname + '_msld_' + gntot[ih] + '.dat',
-                        #             npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+                        # np.savetxt(bname + '_msld_' + gntot[ih] + '.dat',
+                        #             np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
             print(f"\nOverall number of groups = {ntot} \n")
 
         if isinstance(bname,str):
             if countG:  # AB: Groups totals
                 if printS:
-                    npy.savetxt(bname + '_nsld_GRP.dat',
-                              npy.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
+                    np.savetxt(bname + '_nsld_GRP.dat',
+                              np.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
                 if printM:
-                    npy.savetxt(bname + '_mden_GRP.dat',
-                                npy.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
+                    np.savetxt(bname + '_mden_GRP.dat',
+                                np.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
 
             if any(checkA):  # AB: Atom contributions
                 natot = 0
-                histSA = npy.zeros(nbins)
-                histMA = npy.zeros(nbins)
+                histSA = np.zeros(nbins)
+                histMA = np.zeros(nbins)
                 for ih, hist in enumerate(halst):
                     natot += sum(hist[1])
                     print(f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
-                          *npy.column_stack((drange, hist[1]+0.0)), sep='\n')
+                          *np.column_stack((drange, hist[1]+0.0)), sep='\n')
                     aname = hist[0][0]
                     if is_all or aname in dlist:
                         if printH:
-                            npy.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
-                                        npy.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
+                                        np.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
                         histN = hist[1] / dbinV
                         if printN:
-                            npy.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
-                                        npy.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
+                                        np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
                         histS   = histN * elems_csl[hist[0][0]] * 0.01
                         histSA += histS
                         if printS:
-                            npy.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
-                                        npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
+                                        np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
                         histM   = hist[1] * emass[hist[0][0]] / dbinM
                         histMA += histM
                         if printM:
-                            npy.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
-                                        npy.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
+                                        np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
 
                 if countA:  # Atoms totals
                     if printS:
-                        npy.savetxt(bname + '_nsld_ATM.dat',
-                                    npy.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
+                        np.savetxt(bname + '_nsld_ATM.dat',
+                                    np.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
                     if printM:
-                        npy.savetxt(bname + '_mden_ATM.dat',
-                                    npy.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
+                        np.savetxt(bname + '_mden_ATM.dat',
+                                    np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
                 print(f"\nOverall number of atoms in (sub-)system {self.name} = {natot} \n")
 
             # AB: water
             # print(f"\nHistogram for waters of {sum(hwater)} counts:\n",
-            #       *npy.column_stack((drange, hwater)), sep='\n')
+            #       *np.column_stack((drange, hwater)), sep='\n')
             #
-            # npy.savetxt(bname+'_hist_W.dat',
-            #             npy.column_stack((drange, hwater+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname+'_hist_W.dat',
+            #             np.column_stack((drange, hwater+0.0)), fmt='%-0.3f %10.7f')
             #
             # histN = hwater / dbinV
-            # npy.savetxt(bname+'_nden_W.dat',
-            #             npy.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname+'_nden_W.dat',
+            #             np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
             #
             # histS = histN * (2.0*elems_csl['H'] + elems_csl['O']) * 0.01
-            # npy.savetxt(bname + '_nsld_H2O.dat',
-            #             npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-            # npy.savetxt(bname + '_nsld_GRP-H2O.dat',
-            #             npy.column_stack((drange, histSG+histS+0.0)), fmt='%-0.3f %10.7f')
-            # npy.savetxt(bname + '_nsld_ATM-H2O.dat',
-            #             npy.column_stack((drange, histSA+histS+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname + '_nsld_H2O.dat',
+            #             np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname + '_nsld_GRP-H2O.dat',
+            #             np.column_stack((drange, histSG+histS+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname + '_nsld_ATM-H2O.dat',
+            #             np.column_stack((drange, histSA+histS+0.0)), fmt='%-0.3f %10.7f')
             #
             # histS = histN * (2.0*elems_csl['D'] + elems_csl['O']) * 0.01
-            # npy.savetxt(bname + '_nsld_D2O.dat',
-            #             npy.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-            # npy.savetxt(bname + '_nsld_GRP-D2O.dat',
-            #             npy.column_stack((drange, histSG+histS+0.0)), fmt='%-0.3f %10.7f')
-            # npy.savetxt(bname + '_nsld_ATM-D2O.dat',
-            #             npy.column_stack((drange, histSA+histS+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname + '_nsld_D2O.dat',
+            #             np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname + '_nsld_GRP-D2O.dat',
+            #             np.column_stack((drange, histSG+histS+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname + '_nsld_ATM-D2O.dat',
+            #             np.column_stack((drange, histSA+histS+0.0)), fmt='%-0.3f %10.7f')
             #
             # histM = hwater * (2.0*emass['H'] + emass['O']) / dbinM
-            # npy.savetxt(bname+'_mden_H2O.dat',
-            #             npy.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname+'_mden_H2O.dat',
+            #             np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
             # histM = hwater * (2.0*emass['D'] + emass['O']) / dbinM
-            # npy.savetxt(bname+'_mden_D2O.dat',
-            #             npy.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+            # np.savetxt(bname+'_mden_D2O.dat',
+            #             np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
             #
             # print(f"\nOverall number of water atoms = {3*sum(hwater)} \n")
 

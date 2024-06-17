@@ -1,7 +1,7 @@
 """
 .. module:: iofield
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction classes for Gromacs oriented input/output
+   :synopsis: abstraction classes for DL_MESO (DPD) FIELD input/output
 
 .. moduleauthor:: Dr Michael Seaton <michael.seaton[@]stfc.ac.uk>
 
@@ -17,11 +17,15 @@
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,7 +36,6 @@ __version__ = "0.1.4 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 #import os
 #import sys
@@ -46,7 +49,6 @@ from basics.globals import *
 from ioports.iofiles import ioFile
 from stage.protospecies import Atom, Molecule
 from stage.protospecies import MoleculeSet as MolSet
-# from stage.protovector import Vec3, Point3, PointArr3
 
 
 #class FIELDFile(object):
@@ -63,8 +65,8 @@ class FIELDFile(ioFile):
         Mode for file operations, must be in ['r','w','a']
     try_open : boolean
         Flag to open the file upon creating the file object
-
     """
+
     #def __init__(self, fname: str, fmode='r', try_open=False):
     def __init__(self, *args, **keys):
         super(FIELDFile, self).__init__( *args, **keys)
@@ -75,7 +77,6 @@ class FIELDFile(ioFile):
             print(f"{self.__class__.__name__}.readInMols(): Oops! Unknown mode '{self._fmode}' "
                   f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
-
 
     def readInMols(self, rems=[], mols=[], box=[], resnames=(), lenscale=0.1):
         # note lenscale is scaling factor to convert distances to nm 
@@ -130,7 +131,6 @@ class FIELDFile(ioFile):
 
         if not molecules:
             print(f"\n{self.__class__.__name__}.readInMols(): Cannot find molecule definitions in '{self._fname}' - searching through single particle species")
-
 
         # currently only reading FIELD files for DL_MESO: will quit with a message
         # if thought to be formatted for DL_POLY - may come back at a later date
@@ -280,15 +280,11 @@ class FIELDFile(ioFile):
                   f"lines = {str(self._lnum)} & mspec = {str(mspec)}\n")
 
         return (ierr == 0)
-
 #   end of readInMols(...)
-
 
 #    def writeOutMols(self, rem, gbox, mols):
 #    not included here as not really required! 
-    
-    #end of writeOutMols()
-
+#    #end of writeOutMols()
 
     def close(self):
         super(FIELDFile, self).close()

@@ -98,7 +98,6 @@ class Bilayer (object):
             mols_inp = self.mols_inp
         else:  # raise error and halt execution
             raise(f"{self.__class__.__name__}.make(): Incorrect type of 'mols_inp'")
-
         if isinstance(self.mols_out, list): 
            mols_out = self.mols_out
         if isinstance(self.nside, int): 
@@ -110,78 +109,58 @@ class Bilayer (object):
 
         mmols = len(mols_inp)
         for m in range(mmols):
-
             # calculate mext and mint if not provided
             mext = mols_inp[m][0].getBoneExt()
             mint = mols_inp[m][0].getBoneInt()
-
             # align molecule to the z axis
             z_axis = array([0, 0, 1])                 
             for n in range(len(mols_inp[m])):         
                 mols_inp[m][n].alignBoneWithVec(z_axis)
-
             # VL: add just dmin as translation (a final re-centering happens at the end) 
             # VL: alignBoneWithVec already places zmint = 0!
             # VL: (tested with different orientations of the starting molecule)
-            
                 z_mint = mols_inp[m][n].items[mint].rvec[2]
                 vec_shift_init = array([0, 0, dmin])
-
             # apply the z translation
             # VL:    mols_inp[m][n].moveBy(vec_shift_init) THIS DOESN'T WORK
                 for i in range (len(mols_inp[m][n])):
                     vec0 = mols_inp[m][0].items[i].rvec
                     vec1 = vec0 + vec_shift_init
                     mols_inp[m][n].items[i].rvec = vec1
-
             # create upper monolayer from single molecule input
             # MS: converting all distances from angstroms to nm
             self.create_monolayer(nside, dmin, mols_inp, mols_out)
-
             mols_inp_rotated = mols_inp
-
             # calculate bone vector over z
             diff = mols_inp_rotated[m][0].getBoneRvec()[2]
-
             # VL: if zsep (z separation between lipid heads)
             # VL: is not provided, define zsep as double
             # VL: the bone vector along z
-
             zs = 2*abs(diff) + dmin  
             if zsep == 0:
                 zsep = zs
-
             # VL: no need to do anything else when adjusting zsep, 
             # VL as a final re-centering happens at the end
-
             # VL: rotate input molecule to create starting point
             # VL: for second monolayer
-
             for i in range (len(mols_inp_rotated[m][0])):
                 vec0 = mols_inp_rotated[m][0].items[i].rvec
                 rotation_matrix = array([[1, 0, 0],
-                               [0, -1, 0],
-                               [0, 0, -1]])
+                                         [0, -1, 0],
+                                         [0, 0, -1]])
                 vec2 = dot(vec0, rotation_matrix)
-
                 # assign the new values to the new input
                 mols_inp_rotated[m][0].items[i].rvec = vec2
-
-
             # calculate current z separation between head atoms
             diff = mols_inp_rotated[m][0].getBoneRvec()[2]
             # determine how much to move to reach the required zsep
             vec_shift_z = array([0, 0, zsep - 2*diff])
-
             # apply the z translation
-            # VL: THIS DOESN'T WORK mols_inp_rotated[m][0].moveBy(vec_shift_z)
-
+            # VL: TO CHECK THIS mols_inp_rotated[m][0].moveBy(vec_shift_z)
             for i in range (len(mols_inp_rotated[m][n])):
                     vec0 = mols_inp_rotated[m][n].items[i].rvec
                     vec1 = vec0 + vec_shift_z
                     mols_inp_rotated[m][n].items[i].rvec = vec1
-
-           
             # create second layer
             self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)
 
@@ -194,11 +173,9 @@ class Bilayer (object):
         for m in range(mmols):
             for n in mols_inp[m]:
                 matms = len(n.items)
-
             for k in range(nside): # iterate over molecules on each side of the monolayer
                 mlast = len(mols_out[m].items)
                 mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
-
                 for i in range(matms):
                     vec0 = mols_inp[m][0].items[i].rvec
                     # replicate over x
@@ -208,7 +185,6 @@ class Bilayer (object):
                     Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
                          aindx=natms, arvec=[vec2[0], vec2[1], vec2[2]]))
                     natms += 1
-
                 for k1 in range (nside-1): # expand along y
                     mlast = len(mols_out[m].items)
                     mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))

@@ -10,13 +10,188 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 2
+reading yaml
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+line= angle:
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles_az.pdb', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ball'}}
+line=   alpha: 0.0
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles_az.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+line=   theta: 0.0
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles_az.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+line= flags:
+
+line=   alignz: false
+
+line=   fxz: true
+
+line=   inpbox: false
+
+line=   pin: false
+
+line=   random: false
+
+line=   rev: true
+
+line=   smiles: false
+
+line=   wav: false
+
+line= input:
+
+line=   base: null
+
+line=   box: null
+
+line=   ext: null
+
+line=   file: PDB_SO4C12_smiles_az.pdb
+
+line=   isbase: false
+
+line=   path: inp
+
+line= membrane:
+
+line=   nside: 10
+
+line=   zsep: 0
+
+line= molecule:
+
+line=   fracs: []
+
+line=   mext: []
+
+line=   mint: []
+
+line=   molid: 1
+
+line=   molids:
+
+line=   - 1
+
+line=   names:
+
+line=   - SDS
+
+line=   npick: 1
+
+line=   resnm: SDS
+
+line= other:
+
+line=   ldpd: 0.1
+
+line=   minDist: 0.5
+
+line=   nlatt: 0
+
+line=   nlatx: 0
+
+line=   nlaty: 0
+
+line=   nlatz: 0
+
+line=   slvBuff: 1.0
+
+line= output:
+
+line=   base: YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev
+
+line=   ext: .pdb
+
+line=   file: YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb
+
+line=   isbase: true
+
+line=   path: .
+
+line= shape:
+
+line=   fill: rings0
+
+line=   layers: 1
+
+line=   lring: 16
+
+line=   nmols: 0
+
+line=   nstep: 0
+
+line=   offset: []
+
+line=   origin: cog
+
+line=   radius: 1.2732395447351628
+
+line=   turns: 0
+
+line=   type: ball
+
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles_az.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ball'}}
+argd= {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles_az.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ball'}}
+categ, opt= angle {'alpha': 0.0, 'theta': 0.0}
+opt, val= alpha 0.0
+opt, val= theta 0.0
+categ, opt= flags {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}
+opt, val= alignz False
+opt, val= fxz True
+opt, val= inpbox False
+opt, val= pin False
+opt, val= random False
+opt, val= rev True
+opt, val= smiles False
+opt, val= wav False
+categ, opt= input {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles_az.pdb', 'isbase': False, 'path': 'inp'}
+opt, val= base None
+opt, val= box None
+opt, val= ext None
+opt, val= file PDB_SO4C12_smiles_az.pdb
+opt, val= isbase False
+opt, val= path inp
+categ, opt= membrane {'nside': 10, 'zsep': 0}
+opt, val= nside 10
+opt, val= zsep 0
+categ, opt= molecule {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}
+opt, val= fracs []
+opt, val= mext []
+opt, val= mint []
+opt, val= molid 1
+opt, val= molids [1]
+opt, val= names ['SDS']
+opt, val= npick 1
+opt, val= resnm SDS
+categ, opt= other {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}
+opt, val= ldpd 0.1
+opt, val= minDist 0.5
+opt, val= nlatt 0
+opt, val= nlatx 0
+opt, val= nlaty 0
+opt, val= nlatz 0
+opt, val= slvBuff 1.0
+categ, opt= output {'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'isbase': True, 'path': '.'}
+opt, val= base YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev
+opt, val= ext .pdb
+opt, val= file YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb
+opt, val= isbase True
+opt, val= path .
+categ, opt= shape {'fill': 'rings0', 'layers': 1, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ball'}
+opt, val= fill rings0
+opt, val= layers 1
+opt, val= lring 16
+opt, val= nmols 0
+opt, val= nstep 0
+opt, val= offset []
+opt, val= origin cog
+opt, val= radius 1.2732395447351628
+opt, val= turns 0
+opt, val= type ball
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles_az.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles_az.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev.pdb', 'base': 'YAML_PDB_SO4C12_smiles_az_SDS_ball_lr16_fxz_rev', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ball', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -185,8 +360,8 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 3360 atoms -> 21231.040000000005 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.5930980893900626e-05 0.00012395521113844736 -0.013553454967526992 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -8.447926885282622e-05 0.00029143778843051475 -0.03186625963535597 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.593098089384449e-05 0.00012395521113894585 -0.013553454967527254 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -8.447926885308845e-05 0.000291437788430808 -0.03186625963535601 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-29.876903320711055, -29.876903320711055, -29.876903320711055] @ (1721, 1889, 41)
 MolecularSystem.getDims(): min_xyz, min_ids = [29.876903320711055, 29.876903320711055, 29.876903320711055] @ (1385, 1553, 3359)
@@ -199,9 +374,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 8.447926885282622e-05 -0.00029143778843051475 0.03186625963535597 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 4.8548287959019846e-05 -0.00016748257729161395 0.018312804667833384 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ -1.2305260976841482e-15 -1.6167622796103842e-15 6.09734485124136e-14 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 8.447926885308845e-05 -0.000291437788430808 0.03186625963535601 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 4.854828795918019e-05 -0.0001674825772916049 0.018312804667833384 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ -1.2444038854919626e-15 -2.3957398564977698e-15 5.879741138414829e-14 ]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' from line # 0 ...

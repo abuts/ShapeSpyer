@@ -10,13 +10,192 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 2
+reading yaml
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+line= angle:
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [38], 'mint': [0], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 2, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}}
+line=   alpha: 0.0
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [0], 'mext': [38], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+line=   theta: 0.0
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [0], 'mext': [38], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+line= flags:
+
+line=   alignz: false
+
+line=   fxz: true
+
+line=   inpbox: false
+
+line=   pin: false
+
+line=   random: false
+
+line=   rev: false
+
+line=   smiles: false
+
+line=   wav: false
+
+line= input:
+
+line=   base: null
+
+line=   box: null
+
+line=   ext: null
+
+line=   file: PDB_SO4C12_smiles.pdb
+
+line=   isbase: false
+
+line=   path: inp
+
+line= membrane:
+
+line=   nside: 10
+
+line=   zsep: 0
+
+line= molecule:
+
+line=   fracs: []
+
+line=   mext:
+
+line=   - 38
+
+line=   mint:
+
+line=   - 0
+
+line=   molid: 1
+
+line=   molids:
+
+line=   - 1
+
+line=   names:
+
+line=   - SDS
+
+line=   npick: 1
+
+line=   resnm: SDS
+
+line= other:
+
+line=   ldpd: 0.1
+
+line=   minDist: 0.5
+
+line=   nlatt: 0
+
+line=   nlatx: 0
+
+line=   nlaty: 0
+
+line=   nlatz: 0
+
+line=   slvBuff: 1.0
+
+line= output:
+
+line=   base: YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz
+
+line=   ext: .gro
+
+line=   file: YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro
+
+line=   isbase: true
+
+line=   path: .
+
+line= shape:
+
+line=   fill: rings0
+
+line=   layers: 2
+
+line=   lring: 16
+
+line=   nmols: 0
+
+line=   nstep: 0
+
+line=   offset: []
+
+line=   origin: cog
+
+line=   radius: 1.2732395447351628
+
+line=   turns: 0
+
+line=   type: ves
+
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [38], 'mint': [0], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 2, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}}
+argd= {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [38], 'mint': [0], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 2, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}}
+categ, opt= angle {'alpha': 0.0, 'theta': 0.0}
+opt, val= alpha 0.0
+opt, val= theta 0.0
+categ, opt= flags {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}
+opt, val= alignz False
+opt, val= fxz True
+opt, val= inpbox False
+opt, val= pin False
+opt, val= random False
+opt, val= rev False
+opt, val= smiles False
+opt, val= wav False
+categ, opt= input {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}
+opt, val= base None
+opt, val= box None
+opt, val= ext None
+opt, val= file PDB_SO4C12_smiles.pdb
+opt, val= isbase False
+opt, val= path inp
+categ, opt= membrane {'nside': 10, 'zsep': 0}
+opt, val= nside 10
+opt, val= zsep 0
+categ, opt= molecule {'fracs': [], 'mext': [38], 'mint': [0], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}
+opt, val= fracs []
+opt, val= mext [38]
+opt, val= mint [0]
+opt, val= molid 1
+opt, val= molids [1]
+opt, val= names ['SDS']
+opt, val= npick 1
+opt, val= resnm SDS
+categ, opt= other {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}
+opt, val= ldpd 0.1
+opt, val= minDist 0.5
+opt, val= nlatt 0
+opt, val= nlatx 0
+opt, val= nlaty 0
+opt, val= nlatz 0
+opt, val= slvBuff 1.0
+categ, opt= output {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'isbase': True, 'path': '.'}
+opt, val= base YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz
+opt, val= ext .gro
+opt, val= file YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro
+opt, val= isbase True
+opt, val= path .
+categ, opt= shape {'fill': 'rings0', 'layers': 2, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}
+opt, val= fill rings0
+opt, val= layers 2
+opt, val= lring 16
+opt, val= nmols 0
+opt, val= nstep 0
+opt, val= offset []
+opt, val= origin cog
+opt, val= radius 1.2732395447351628
+opt, val= turns 0
+opt, val= type ves
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [0], 'mext': [38], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [0], 'mext': [38], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -174,34 +353,34 @@ Ball.makeNew(info): Placing 6-th ring of 11 mols at zorg = 0.9003163161571061, t
 Ball.makeNew(info): Placing 7-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
 Ball.makeNew(info): Placing 8-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
 
-Ball.makeNew(info): Outer layer (1) rmin -> 1.2732395447351628 + 1.6293471698812378 + 0.5 * 1.0 = 3.4025867146164006
-Ball.makeNew(info): Number of molecules on 'equator':  lring = 42 <-> Rmin = 3.4025867146164006
+Ball.makeNew(info): Outer layer (1) rmin -> 1.2732395447351628 + 1.6293471698812385 + 0.5 * 1.0 = 3.402586714616401
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 42 <-> Rmin = 3.402586714616401
 Ball.makeNew(info): Number of rings (turns) in a ball: turns = 22
 Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
 
 Ball.makeNew(info): Estimated molecule number = 564
-Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.4025867146164006, theta = -90.0, rmin = 2.0834834644381418e-16
-Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.364582632316781, theta = -81.42857142857143, rmin = 0.5071292348073724
-Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.251419333816641, theta = -72.85714285714286, rmin = 1.0029300405149824
-Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -3.0656247002077506, theta = -64.28571428571429, rmin = 1.476327046409491
-Ball.makeNew(info): Placing 4-th ring of 24 mols at zorg = -2.811349076588543, theta = -55.71428571428572, rmin = 1.9167453456442194
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.402586714616401, theta = -90.0, rmin = 2.083483464438142e-16
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.3645826323167816, theta = -81.42857142857143, rmin = 0.5071292348073726
+Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.2514193338166413, theta = -72.85714285714286, rmin = 1.0029300405149824
+Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -3.065624700207751, theta = -64.28571428571429, rmin = 1.476327046409491
+Ball.makeNew(info): Placing 4-th ring of 24 mols at zorg = -2.811349076588543, theta = -55.71428571428572, rmin = 1.9167453456442196
 Ball.makeNew(info): Placing 5-th ring of 29 mols at zorg = -2.494272560212852, theta = -47.14285714285715, rmin = 2.314346721183595
-Ball.makeNew(info): Placing 6-th ring of 33 mols at zorg = -2.121478116503339, theta = -38.571428571428584, rmin = 2.660249415314563
-Ball.makeNew(info): Placing 7-th ring of 37 mols at zorg = -1.701293357308201, theta = -30.000000000000014, rmin = 2.9467265334372343
-Ball.makeNew(info): Placing 8-th ring of 39 mols at zorg = -1.2431045158134435, theta = -21.428571428571445, rmin = 3.1673786501219356
-Ball.makeNew(info): Placing 9-th ring of 41 mols at zorg = -0.7571467736037899, theta = -12.857142857142874, rmin = 3.3172767616985777
-Ball.makeNew(info): Placing 10-th ring of 42 mols at zorg = -0.25427562361920847, theta = -4.2857142857143025, rmin = 3.3930723920537114
-Ball.makeNew(info): Placing 11-th ring of 42 mols at zorg = 0.2542756236192064, theta = 4.285714285714269, rmin = 3.3930723920537114
-Ball.makeNew(info): Placing 12-th ring of 41 mols at zorg = 0.7571467736037878, theta = 12.85714285714284, rmin = 3.3172767616985785
-Ball.makeNew(info): Placing 13-th ring of 39 mols at zorg = 1.243104515813441, theta = 21.42857142857141, rmin = 3.1673786501219365
-Ball.makeNew(info): Placing 14-th ring of 37 mols at zorg = 1.7012933573081992, theta = 29.99999999999998, rmin = 2.9467265334372352
-Ball.makeNew(info): Placing 15-th ring of 33 mols at zorg = 2.1214781165033374, theta = 38.57142857142855, rmin = 2.660249415314565
-Ball.makeNew(info): Placing 16-th ring of 29 mols at zorg = 2.4942725602128504, theta = 47.14285714285712, rmin = 2.3143467211835964
-Ball.makeNew(info): Placing 17-th ring of 24 mols at zorg = 2.8113490765885416, theta = 55.71428571428569, rmin = 1.9167453456442214
-Ball.makeNew(info): Placing 18-th ring of 18 mols at zorg = 3.0656247002077492, theta = 64.28571428571426, rmin = 1.476327046409493
-Ball.makeNew(info): Placing 19-th ring of 12 mols at zorg = 3.2514193338166404, theta = 72.85714285714283, rmin = 1.002930040514984
-Ball.makeNew(info): Placing 20-th ring of 6 mols at zorg = 3.364582632316781, theta = 81.4285714285714, rmin = 0.5071292348073739
-Ball.makeNew(info): Placing 21-th ring of 1 mols at zorg = 3.4025867146164006, theta = 89.99999999999997, rmin = 1.7194003919841321e-15
+Ball.makeNew(info): Placing 6-th ring of 33 mols at zorg = -2.1214781165033396, theta = -38.571428571428584, rmin = 2.6602494153145635
+Ball.makeNew(info): Placing 7-th ring of 37 mols at zorg = -1.7012933573082012, theta = -30.000000000000014, rmin = 2.946726533437235
+Ball.makeNew(info): Placing 8-th ring of 39 mols at zorg = -1.2431045158134435, theta = -21.428571428571445, rmin = 3.167378650121936
+Ball.makeNew(info): Placing 9-th ring of 41 mols at zorg = -0.75714677360379, theta = -12.857142857142874, rmin = 3.317276761698578
+Ball.makeNew(info): Placing 10-th ring of 42 mols at zorg = -0.25427562361920847, theta = -4.2857142857143025, rmin = 3.393072392053712
+Ball.makeNew(info): Placing 11-th ring of 42 mols at zorg = 0.25427562361920647, theta = 4.285714285714269, rmin = 3.393072392053712
+Ball.makeNew(info): Placing 12-th ring of 41 mols at zorg = 0.7571467736037879, theta = 12.85714285714284, rmin = 3.317276761698579
+Ball.makeNew(info): Placing 13-th ring of 39 mols at zorg = 1.2431045158134413, theta = 21.42857142857141, rmin = 3.167378650121937
+Ball.makeNew(info): Placing 14-th ring of 37 mols at zorg = 1.7012933573081994, theta = 29.99999999999998, rmin = 2.9467265334372357
+Ball.makeNew(info): Placing 15-th ring of 33 mols at zorg = 2.121478116503338, theta = 38.57142857142855, rmin = 2.660249415314565
+Ball.makeNew(info): Placing 16-th ring of 29 mols at zorg = 2.494272560212851, theta = 47.14285714285712, rmin = 2.3143467211835964
+Ball.makeNew(info): Placing 17-th ring of 24 mols at zorg = 2.811349076588542, theta = 55.71428571428569, rmin = 1.9167453456442212
+Ball.makeNew(info): Placing 18-th ring of 18 mols at zorg = 3.0656247002077497, theta = 64.28571428571426, rmin = 1.4763270464094933
+Ball.makeNew(info): Placing 19-th ring of 12 mols at zorg = 3.251419333816641, theta = 72.85714285714283, rmin = 1.002930040514984
+Ball.makeNew(info): Placing 20-th ring of 6 mols at zorg = 3.3645826323167816, theta = 81.4285714285714, rmin = 0.5071292348073739
+Ball.makeNew(info): Placing 21-th ring of 1 mols at zorg = 3.402586714616401, theta = 89.99999999999997, rmin = 1.7194003919841323e-15
 
 shape.py::main(): Replacing '_ves_' -> '_ves_nmr644_' in the output file name ...
 
@@ -211,13 +390,13 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 27048 atoms -> 170909.87200000233 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -2.9592969817850943e-07 6.405891759972405e-07 -0.0012744157225380171 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -7.031148823983618e-07 1.5220094030083063e-06 -0.0030279511200806404 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -2.9592969812492205e-07 6.405891760134808e-07 -0.0012744157225381021 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -7.031148823551156e-07 1.5220094029846142e-06 -0.0030279511200806087 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-5.1446776255343245, -5.134090250589292, -5.152931007544392] @ (14323, 14743, 3361)
-MolecularSystem.getDims(): min_xyz, min_ids = [5.1446776255343245, 5.134090250589292, 5.152931007544394] @ (13441, 13861, 27007)
+MolecularSystem.getDims(): min_xyz, min_ids = [-5.144677625534325, -5.134090250589293, -5.152931007544393] @ (14323, 14743, 3361)
+MolecularSystem.getDims(): min_xyz, min_ids = [5.144677625534325, 5.134090250589293, 5.152931007544394] @ (13441, 13861, 27007)
 
-shape.py::main(): MolSys rcob = [0.0, 0.0, 8.881784197001252e-16]
+shape.py::main(): MolSys rcob = [0.0, 0.0, 4.440892098500626e-16]
 shape.py::main(): MolSys bbox = [10.28935525 10.2681805  10.30586202]
 shape.py::main(): MolSys sbox = [11.28935525 11.2681805  11.30586202] -> [11.28935525 11.2681805  11.30586202]
 shape.py::main(): MolSys hbox = [5.64467763 5.63409025 5.65293101]
@@ -225,9 +404,9 @@ shape.py::main(): MolSys orig = [5.64467763 5.63409025 5.65293101] + [0.0, 0.0, 
 
 shape.py::main(): MolSys placing structure COG at [5.64467763 5.63409025 5.65293101] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 5.644678328649207 5.634088728579889 5.655958958664475 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 5.644678032719509 5.634089369169065 5.654684542941945 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 5.6446776255343245 5.634090250589292 5.652931007544392 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 5.644678328649208 5.63408872857989 5.655958958664475 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 5.64467803271951 5.634089369169066 5.654684542941946 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 5.644677625534325 5.634090250589293 5.652931007544393 ]
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro' from line # 0 ...

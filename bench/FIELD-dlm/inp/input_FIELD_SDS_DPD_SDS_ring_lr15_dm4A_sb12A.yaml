@@ -17,6 +17,9 @@ input:
   file: FIELD_SDS_DPD
   isbase: false
   path: inp
+membrane:
+  nside: 10
+  zsep: 0
 molecule:
   fracs: []
   mext: []
@@ -35,7 +38,6 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  nside: 10
   slvBuff: 1.2
 output:
   base: CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A

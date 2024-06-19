@@ -168,6 +168,8 @@ class help:
    LAYERS     = "number of (mono-)layers in the output 'ves' structure {1*}"
    opt_nside  = "    n/a     | --nside=NSIDE>   : "
    NSIDE      = "number of molecules on the side of a bilayer"
+   opt_zsep   = "    n/a     | --zsep=<ZSEP>   : "
+   ZSEP       = "xy distance between molecules in a bilayer" #HERE
    opt_origin = "    n/a     | --origin=<ORIGIN> : "
    ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
    opt_offset = "    n/a     | --offset=<OFFSET> : "

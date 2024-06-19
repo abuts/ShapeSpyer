@@ -10,6 +10,7 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 3
 
 InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
@@ -174,8 +175,8 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 630 atoms -> 3980.8199999999993 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -2.242746337394236e-15 -1.9991053703792633e-15 -0.01929249252066553 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.684272557315934e-15 -1.4267246995817885e-15 -0.04535962063910131 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -2.2570256614683738e-15 -1.6644337123916636e-15 -0.01929249252066553 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.684272557315934e-15 -1.5620661730599028e-15 -0.04535962063910131 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-28.445636171858084, -28.921819139943313, -1.4418360872183136] @ (377, 503, 36)
 MolecularSystem.getDims(): min_xyz, min_ids = [29.08112860525158, 28.921819139943317, 1.367312179638349] @ (41, 209, 9)
@@ -188,9 +189,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 0.31774621669674996 3.203081538982039e-15 0.008097666849118994 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 0.31774621669674996 3.3384230124601532e-15 0.008097666849118994 ]
 shape.py::main(): MolSys final Rcom = Vec3 => [ 6.854075555585998e-16 1.6564015925999494e-15 0.0260671281184359 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 1.4210854715202005e-15 1.6579330501069005e-15 7.137148015447432e-17 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 1.4210854715202005e-15 1.4210854715202005e-15 8.1945032769952e-17 ]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb' from line # 0 ...

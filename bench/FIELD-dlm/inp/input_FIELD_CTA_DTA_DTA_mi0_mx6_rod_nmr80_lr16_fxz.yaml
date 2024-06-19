@@ -17,6 +17,9 @@ input:
   file: FIELD_CTA_DTA
   isbase: false
   path: inp
+membrane:
+  nside: 10
+  zsep: 0
 molecule:
   fracs: []
   mext:
@@ -37,7 +40,6 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  nside: 10
   slvBuff: 1.0
 output:
   base: CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_lr16_fxz

@@ -10,6 +10,7 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 3
 
 InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
@@ -174,8 +175,8 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 630 atoms -> 3980.8199999999993 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.2275734696324136e-15 1.8723763692212923e-15 0.019292492520665516 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.2528716106044445e-15 -1.3534147347811433e-16 0.04535962063910128 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -2.6849591548151848e-15 2.078534110541654e-15 0.019292492520665516 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.613782206546083e-15 -3.0451831532575723e-16 0.04535962063910128 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-28.796678447874726, -29.278737900912056, -1.3673121796383492] @ (337, 463, 9)
 MolecularSystem.getDims(): min_xyz, min_ids = [29.44001337453721, 29.278737900912066, 1.4418360872183136] @ (1, 169, 36)
@@ -188,9 +189,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 0.3216674633312438 5.464411991678866e-15 -0.008097666849119077 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 4.569383703723997e-16 2.0562226666757993e-15 -0.026067128118435867 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 4.736951571734001e-16 0.0 -9.516197353929914e-17 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 0.32166746333124413 5.633588833526508e-15 -0.008097666849119077 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 4.569383703723997e-16 1.9419880740826993e-15 -0.026067128118435867 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 9.473903143468002e-16 0.0 -7.401486830834375e-17 ]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb' from line # 0 ...

@@ -10,13 +10,192 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 2
+reading yaml
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+line= angle:
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [41], 'mint': [5], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 2.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 10, 'type': 'rod'}}
+line=   alpha: 0.0
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [5], 'mext': [41], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+line=   theta: 0.0
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [5], 'mext': [41], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+line= flags:
+
+line=   alignz: false
+
+line=   fxz: false
+
+line=   inpbox: false
+
+line=   pin: false
+
+line=   random: false
+
+line=   rev: false
+
+line=   smiles: false
+
+line=   wav: false
+
+line= input:
+
+line=   base: null
+
+line=   box: null
+
+line=   ext: null
+
+line=   file: PDB_SO4C12_smiles.pdb
+
+line=   isbase: false
+
+line=   path: inp
+
+line= membrane:
+
+line=   nside: 10
+
+line=   zsep: 0
+
+line= molecule:
+
+line=   fracs: []
+
+line=   mext:
+
+line=   - 41
+
+line=   mint:
+
+line=   - 5
+
+line=   molid: 1
+
+line=   molids:
+
+line=   - 1
+
+line=   names:
+
+line=   - SDS
+
+line=   npick: 1
+
+line=   resnm: SDS
+
+line= other:
+
+line=   ldpd: 0.1
+
+line=   minDist: 0.4
+
+line=   nlatt: 0
+
+line=   nlatx: 0
+
+line=   nlaty: 0
+
+line=   nlatz: 0
+
+line=   slvBuff: 2.0
+
+line= output:
+
+line=   base: YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A
+
+line=   ext: .gro
+
+line=   file: YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro
+
+line=   isbase: true
+
+line=   path: .
+
+line= shape:
+
+line=   fill: rings0
+
+line=   layers: 1
+
+line=   lring: 15
+
+line=   nmols: 0
+
+line=   nstep: 0
+
+line=   offset: []
+
+line=   origin: cog
+
+line=   radius: 0.954929658551372
+
+line=   turns: 10
+
+line=   type: rod
+
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [41], 'mint': [5], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 2.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 10, 'type': 'rod'}}
+argd= {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [41], 'mint': [5], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 2.0}, 'output': {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 10, 'type': 'rod'}}
+categ, opt= angle {'alpha': 0.0, 'theta': 0.0}
+opt, val= alpha 0.0
+opt, val= theta 0.0
+categ, opt= flags {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}
+opt, val= alignz False
+opt, val= fxz False
+opt, val= inpbox False
+opt, val= pin False
+opt, val= random False
+opt, val= rev False
+opt, val= smiles False
+opt, val= wav False
+categ, opt= input {'base': None, 'box': None, 'ext': None, 'file': 'PDB_SO4C12_smiles.pdb', 'isbase': False, 'path': 'inp'}
+opt, val= base None
+opt, val= box None
+opt, val= ext None
+opt, val= file PDB_SO4C12_smiles.pdb
+opt, val= isbase False
+opt, val= path inp
+categ, opt= membrane {'nside': 10, 'zsep': 0}
+opt, val= nside 10
+opt, val= zsep 0
+categ, opt= molecule {'fracs': [], 'mext': [41], 'mint': [5], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}
+opt, val= fracs []
+opt, val= mext [41]
+opt, val= mint [5]
+opt, val= molid 1
+opt, val= molids [1]
+opt, val= names ['SDS']
+opt, val= npick 1
+opt, val= resnm SDS
+categ, opt= other {'ldpd': 0.1, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 2.0}
+opt, val= ldpd 0.1
+opt, val= minDist 0.4
+opt, val= nlatt 0
+opt, val= nlatx 0
+opt, val= nlaty 0
+opt, val= nlatz 0
+opt, val= slvBuff 2.0
+categ, opt= output {'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'isbase': True, 'path': '.'}
+opt, val= base YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A
+opt, val= ext .gro
+opt, val= file YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro
+opt, val= isbase True
+opt, val= path .
+categ, opt= shape {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 10, 'type': 'rod'}
+opt, val= fill rings0
+opt, val= layers 1
+opt, val= lring 15
+opt, val= nmols 0
+opt, val= nstep 0
+opt, val= offset []
+opt, val= origin cog
+opt, val= radius 0.954929658551372
+opt, val= turns 10
+opt, val= type rod
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [5], 'mext': [41], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'PDB_SO4C12_smiles.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro', 'base': 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [5], 'mext': [41], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -188,13 +367,13 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -1.3193786516818775e-16 0.0 0.018620854036505385 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -1.877004161073751e-16 -6.778765583047831e-17 0.025454503715946597 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -1.312781758423468e-16 2.57439736913537e-19 0.018620854036505124 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -1.8536521142817557e-16 1.601283208593976e-17 0.025454503715946597 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.374243809048556, -2.4139889023598897, -4.2272858280973145] @ (1553, 1721, 41)
-MolecularSystem.getDims(): min_xyz, min_ids = [2.4272858280973137, 2.4139889023598897, 4.2272858280973145] @ (1259, 1427, 8735)
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.374243809048557, -2.41398890235989, -4.2272858280973145] @ (1553, 1721, 41)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.4272858280973146, 2.4139889023598906, 4.227285828097315] @ (1259, 1427, 8735)
 
-shape.py::main(): MolSys rcob = [0.026521009524378858, 0.0, 0.0]
+shape.py::main(): MolSys rcob = [0.026521009524378858, 2.220446049250313e-16, 4.440892098500626e-16]
 shape.py::main(): MolSys bbox = [4.80152964 4.8279778  8.45457166]
 shape.py::main(): MolSys sbox = [ 6.80152964  6.8279778  10.45457166] -> [ 6.80152964  6.8279778  10.45457166]
 shape.py::main(): MolSys hbox = [3.40076482 3.4139889  5.22728583]
@@ -202,9 +381,9 @@ shape.py::main(): MolSys orig = [3.40076482 3.4139889  5.22728583] + [0.0, 0.0, 
 
 shape.py::main(): MolSys placing structure COG at [3.40076482 3.4139889  5.22728583] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 3.4272858280973137 3.4139889023598897 5.201831324381368 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 3.400764818572935 3.4139889023598897 5.220452178417873 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 3.400764818572935 3.4139889023598897 5.2272858280973145 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 3.4272858280973146 3.4139889023598906 5.201831324381369 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 3.4007648185729358 3.4139889023598906 5.220452178417874 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ 3.4007648185729358 3.4139889023598906 5.227285828097315 ]
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' from line # 0 ...

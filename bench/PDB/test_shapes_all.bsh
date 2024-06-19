@@ -63,6 +63,10 @@ fi
 
 #[[ $? -gt 0 ]] && exit 1
 
+./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside 12 --origin=cob --mext 0 --mint 87"
+
+#[[ $? -gt 0 ]] && exit 1
+
 ./test_shape_for.bsh SDS.sml ".pdb" C12SO4 smiles ""
 
 #[[ $? -gt 0 ]] && exit 1

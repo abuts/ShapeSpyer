@@ -101,7 +101,7 @@ class Bilayer (object):
             mols_inp = self.mols_inp
         else:  # AB: raise Exception(message) and halt execution
             raise Exception(f"{self.__class__.__name__}.make(): "
-                            f"Incorrect type of 'mols_inp' - must be non-empty list!")
+                            f"Incorrect type of 'mols_inp' - must be non-empty list")
 
         if isinstance(mols_out, list) and len(mols_out) > 0:  # reset self.mols_out with the current input
             self.mols_out = mols_out
@@ -109,11 +109,11 @@ class Bilayer (object):
             mols_out = self.mols_out
         else:  # AB: raise Exception(message) and halt execution
             raise Exception(f"{self.__class__.__name__}.make(): "
-                            f"Incorrect type of 'mols_out' - must be non-empty list!")
+                            f"Incorrect type of 'mols_out' - must be non-empty list")
 
-        if zsep > 0.0:
+        if zsep > TINY:
             self.zsep = zsep
-        elif self.zsep > 0.0:
+        elif self.zsep > TINY:
             zsep = self.zsep
         # AB: zsep can be 0!
         # else:
@@ -125,95 +125,88 @@ class Bilayer (object):
         elif self.nside > 0:
            nside = self.nside
         else:
-            raise Exception(f"{self.__class__.__name__}.make(): Incorrect input for 'nside' = {nside} "
-                  f"- must be > 0")
+            raise Exception(f"{self.__class__.__name__}.make(): "
+                            f"Incorrect input for 'nside' = {nside} - must be > 0")
 
-        if dmin > 0.0:
+        if dmin > TINY:
            self.dmin = dmin
-        elif self.dmin > 0.0:
+        elif self.dmin > TINY:
            dmin = self.dmin
         else:
-            raise Exception(f"{self.__class__.__name__}.make(): Incorrect input for 'dmin' = {dmin} "
-                  f"- must be > 0")
+            raise Exception(f"{self.__class__.__name__}.make(): "
+                            f"Incorrect input for 'dmin' = {dmin} - must be > 0")
 
-        mmols = len(mols_inp)
-        for m in range(mmols):
-            # AB: get exterior and interior atom indices
-            mext = mols_inp[m][0].getBoneExt()
-            mint = mols_inp[m][0].getBoneInt()
-            # align molecule to the z axis
-            z_axis = array([0, 0, 1])                 
+        isZext = False
+        zini = 0.0
+        if zsep < TINY:
+            zini = 0.5*dmin
+        else:
+            zini = 0.5*zsep
+            isZext = True
+
+        z_axis = array([0.0, 0.0, 1.0])
+        for m in range(len(mols_inp)):
+            # AB: get reference atom index
+            mref = mols_inp[m][0].getBoneInt()
+            if isZext:
+                mref = mols_inp[m][0].getBoneExt()  # mext
             for n in range(len(mols_inp[m])):
+                # align the molecule to the z axis
+                # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneWithVec(z_axis)
-                # VL: add just dmin as translation (a final re-centering happens at the end)
-                # VL: alignBoneWithVec already places zmint = 0!
-                # VL: (tested with different orientations of the starting molecule)
-                z_mint = mols_inp[m][n].items[mint].rvec[2]
-                vec_shift_init = array([0, 0, dmin])
-                # apply the z translation
-                # VL:    mols_inp[m][n].moveBy(vec_shift_init) THIS DOESN'T WORK
-                for i in range (len(mols_inp[m][n])):
-                    vec0 = mols_inp[m][0].items[i].rvec
-                    vec1 = vec0 + vec_shift_init
-                    mols_inp[m][n].items[i].rvec = vec1
+                # AB: get the Z shift
+                z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
+                # AB: translate the molecule
+                mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
 
-            # create upper monolayer from single molecule input
-            # MS: converting all distances from angstroms to nm
-            self.create_monolayer(nside, dmin, mols_inp, mols_out)
+        # create upper monolayer from single molecule input
+        # MS: converting all distances from angstroms to nm
+        self.create_monolayer(nside, dmin, mols_inp, mols_out)
 
-            mols_inp_rotated = mols_inp
-            # calculate bone vector over z
-            diff = mols_inp_rotated[m][0].getBoneRvec()[2]
-            # VL: if zsep (z separation between lipid heads)
-            # VL: is not provided, define zsep as double
-            # VL: the bone vector along z
-            zs = 2*abs(diff) + dmin
-            if zsep < TINY:
-                zsep = zs
-            # VL: no need to do anything else when adjusting zsep, 
-            # VL: as a final re-centering happens at the end
-            # VL: rotate input molecule to create starting point
-            # VL: for second monolayer
-            for i in range (len(mols_inp_rotated[m][0])):
-                vec0 = mols_inp_rotated[m][0].items[i].rvec
-                rotation_matrix = array([[1, 0, 0],
-                                         [0, -1, 0],
-                                         [0, 0, -1]])
-                vec2 = dot(vec0, rotation_matrix)
-                # assign the new values to the new input
-                mols_inp_rotated[m][0].items[i].rvec = vec2
+        mols_inp_inv = mols_inp.copy()
 
-            # calculate current z separation between head atoms
-            # AB: is this correct???
-            diff = mols_inp_rotated[m][0].getBoneRvec()[2]
-            # AB: ???
-            # determine how much to move to reach the required zsep
-            vec_shift_z = array([0, 0, zsep - 2*diff])
-            # apply the z translation
-            # VL: TO CHECK THIS mols_inp_rotated[m][0].moveBy(vec_shift_z)
-            for i in range (len(mols_inp_rotated[m][n])):
-                    vec0 = mols_inp_rotated[m][n].items[i].rvec
-                    vec1 = vec0 + vec_shift_z
-                    mols_inp_rotated[m][n].items[i].rvec = vec1
-            # create second layer
-            self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)
+        #z_axis = array([0.0, 0.0,-1.0])
+        for m in range(len(mols_inp_inv)):
+            # AB: get reference atom index
+            # mref = mols_inp[m][0].getBoneInt()
+            # if isZext:
+            #     mref = mols_inp[m][0].getBoneExt()  # mext
+            # for n in range(len(mols_inp[m])):
+            #     # align the molecule to the z axis
+            #     # upon alignment mint-th atom is placed at the origin!
+            #     mols_inp[m][n].alignBoneWithVec(z_axis)
+            #     # AB: get the Z shift
+            #     z_mint = -zini - mols_inp[m][n].items[mref].rvec[2]
+            #     # AB: translate the molecule
+            #     mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
+            #     # AB: can also invert the molecule in XY plane
+            #     for i in range (len(mols_inp_inv[m][n])):
+            #         mols_inp_inv[m][n][i].rvec[0] = -mols_inp_inv[m][n][i].rvec[0]
+            #         mols_inp_inv[m][n][i].rvec[1] = -mols_inp_inv[m][n][i].rvec[1]
+
+            # alternatively, mirror bone vectors in XY plane
+            for n in range(len(mols_inp_inv[m])):
+                # AB: the following inversion [x, y -> -y. z -> -z]
+                # corresponds to VL's rotation matrix
+                for i in range (len(mols_inp_inv[m][n])):
+                    #mols_inp_inv[m][n][i].rvec[0] = -mols_inp_inv[m][n][i].rvec[0]
+                    mols_inp_inv[m][n][i].rvec[1] = -mols_inp_inv[m][n][i].rvec[1]
+                    mols_inp_inv[m][n][i].rvec[2] = -mols_inp_inv[m][n][i].rvec[2]
+
+        # create second layer
+        self.create_monolayer(nside, dmin, mols_inp_inv, mols_out)
+
+        return None
     # end of make()
 
     def create_monolayer(self, nside, dmin, mols_inp, mols_out):
-
-        mmols = len(mols_inp)
         natms = 0
-        for m in range(mmols):
-            # AB: !!!
-            # AB: it's erroneous to use 'matms' obtained in this loop in the next loop
-            # AB: it only works correctly if len(mols_inp[m]) == 1 (i.e. single iteration in the loop)
-            # AB: but is this loop necessary at all? - what's its purpose?
-            for n in mols_inp[m]:
-                matms = len(n.items)
-            # AB: !!!
-
-            for k in range(nside): # iterate over molecules on each side of the monolayer
-                mlast = len(mols_out[m].items)
+        for m in range(len(mols_inp)):
+            # AB: in general, all template molecules in list mols_inp[m] must be the same (except their positions)
+            # AB: but for the bilayer scenario there is only one template molecule per species
+            matms = len(mols_inp[m][0])
+            for k in range(nside):  # iterate over molecules on each side of the monolayer
+                mlast = mols_out[m].nitems
                 mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
                 for i in range(matms):
                     vec0 = mols_inp[m][0].items[i].rvec
@@ -221,11 +214,11 @@ class Bilayer (object):
                     vec1 = array([(k+1)*dmin, 0, 0])
                     vec2 = vec0 + vec1
                     mols_out[m].items[mlast].addItem(
-                    Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
-                         aindx=natms, arvec=[vec2[0], vec2[1], vec2[2]]))
+                        Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
+                             aindx=natms, arvec=[vec2[0], vec2[1], vec2[2]]))
                     natms += 1
-                for k1 in range (nside-1): # expand along y
-                    mlast = len(mols_out[m].items)
+                for k1 in range (nside-1):  # expand along y
+                    mlast = mols_out[m].nitems  # len(mols_out[m].items)
                     mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].rvec

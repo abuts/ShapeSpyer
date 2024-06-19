@@ -5,15 +5,7 @@ CONFOUT = CONFIG_CLI_SDS_C12SO4_smiles_az
 SUFFIX = C12SO4_smiles_az
 renamed 'SDS.log' -> 'CLI_SDS_C12SO4_smiles_az.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
-
-Input file 'input_SDS_C12SO4_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
-
-'./dumpC_SDS_C12SO4_smiles_az.yaml' -> 'input_SDS_C12SO4_smiles_az.yaml'
-'input_SDS_C12SO4_smiles_az.yaml' -> 'inp/input_SDS_C12SO4_smiles_az.yaml'
+'inp/input_SDS_C12SO4_smiles_az.yaml' -> './input_SDS_C12SO4_smiles_az.yaml'
 
 > shape.py -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
@@ -34,15 +26,7 @@ CONFOUT = CONFIG_CLI_SDS_SO4C12_smiles_az
 SUFFIX = SO4C12_smiles_az
 renamed 'SDS.log' -> 'CLI_SDS_SO4C12_smiles_az.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
-
-Input file 'input_SDS_SO4C12_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
-
-'./dumpC_SDS_SO4C12_smiles_az.yaml' -> 'input_SDS_SO4C12_smiles_az.yaml'
-'input_SDS_SO4C12_smiles_az.yaml' -> 'inp/input_SDS_SO4C12_smiles_az.yaml'
+'inp/input_SDS_SO4C12_smiles_az.yaml' -> './input_SDS_SO4C12_smiles_az.yaml'
 
 > shape.py -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
@@ -63,15 +47,7 @@ CONFOUT = CONFIG_CLI_SDS-single2_SDS_ring_lr15_fxz
 SUFFIX = SDS_ring_lr15_fxz
 renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ring_lr15_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml'
-
-Input file 'input_SDS-single2_SDS_ring_lr15_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_ring.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml' found in ./' ...
-
-'./dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml' -> 'input_SDS-single2_SDS_ring_lr15_fxz.yaml'
-'input_SDS-single2_SDS_ring_lr15_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ring_lr15_fxz.yaml'
+'inp/input_SDS-single2_SDS_ring_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ring_lr15_fxz.yaml'
 
 > shape.py -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
@@ -92,15 +68,7 @@ CONFOUT = CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz
 SUFFIX = SDS_ball_nmr64_lr15_fxz
 renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
-
-Input file 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_ball.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' found in ./' ...
-
-'./dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' -> 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
-'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+'inp/input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
 
 > shape.py -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
@@ -121,15 +89,7 @@ CONFOUT = CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz
 SUFFIX = SDS_rod_nmr208_lr15_nt10_fxz
 renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
-
-Input file 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_rod.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' found in ./' ...
-
-'./dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' -> 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
-'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' -> 'inp/input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+'inp/input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' -> './input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 
 > shape.py -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
@@ -150,15 +110,7 @@ CONFOUT = CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz
 SUFFIX = SDS_ves_nmr532_lr15_fxz
 renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
-
-Input file 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-single2_ves.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' found in ./' ...
-
-'./dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' -> 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
-'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+'inp/input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
 
 > shape.py -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
@@ -180,15 +132,7 @@ CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15
 SUFFIX = SDS_ring_lr15
 renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
-
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml' found in ./' ...
-
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 
 > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
@@ -209,15 +153,7 @@ CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz
 SUFFIX = SDS_ball_nmr80_lr16_fxz
 renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
-
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' found in ./' ...
-
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 
 > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
@@ -238,15 +174,7 @@ CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev
 SUFFIX = SDS_ves_nmr644_lr16_fxz_rev
 renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
-
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' found in ./' ...
-
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 
 > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
@@ -268,15 +196,7 @@ CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_d
 SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A
 renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-
-Input file 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' found in ./' ...
-
-'./dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
 
 > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
@@ -297,15 +217,7 @@ CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob
 SUFFIX = POPC_bilayer_ns10_zsep0_cob
 renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
-
-Input file 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml' not found in ./ nor './inp'!
-Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml' found in ./' ...
-
-'./dumpC_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml' -> 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
-'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml' -> 'inp/input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 
 > shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
@@ -326,15 +238,7 @@ CONFOUT = CONFIG_CLI_DTA_NC15H34_smiles
 SUFFIX = NC15H34_smiles
 renamed 'DTA.log' -> 'CLI_DTA_NC15H34_smiles.log'
 renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles.yaml'
-
-Input file 'input_DTA_NC15H34_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_DTA_NC15H34_smiles.yaml' found in ./' ...
-
-'./dumpC_DTA_NC15H34_smiles.yaml' -> 'input_DTA_NC15H34_smiles.yaml'
-'input_DTA_NC15H34_smiles.yaml' -> 'inp/input_DTA_NC15H34_smiles.yaml'
+'inp/input_DTA_NC15H34_smiles.yaml' -> './input_DTA_NC15H34_smiles.yaml'
 
 > shape.py -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
 renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
@@ -355,15 +259,7 @@ CONFOUT = CONFIG_CLI_DTA_C15H34N_smiles_az
 SUFFIX = C15H34N_smiles_az
 renamed 'DTA.log' -> 'CLI_DTA_C15H34N_smiles_az.log'
 renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles_az.yaml'
-
-Input file 'input_DTA_C15H34N_smiles_az.yaml' not found in ./ nor './inp'!
-Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_DTA_C15H34N_smiles_az.yaml' found in ./' ...
-
-'./dumpC_DTA_C15H34N_smiles_az.yaml' -> 'input_DTA_C15H34N_smiles_az.yaml'
-'input_DTA_C15H34N_smiles_az.yaml' -> 'inp/input_DTA_C15H34N_smiles_az.yaml'
+'inp/input_DTA_C15H34N_smiles_az.yaml' -> './input_DTA_C15H34N_smiles_az.yaml'
 
 > shape.py -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
@@ -384,15 +280,7 @@ CONFOUT = CONFIG_CLI_SDS-DTA_SDS-DTA_smiles
 SUFFIX = SDS-DTA_smiles
 renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SDS-DTA_smiles.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
-
-Input file 'input_SDS-DTA_SDS-DTA_smiles.yaml' not found in ./ nor './inp'!
-Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' found in ./' ...
-
-'./dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> 'input_SDS-DTA_SDS-DTA_smiles.yaml'
-'input_SDS-DTA_SDS-DTA_smiles.yaml' -> 'inp/input_SDS-DTA_SDS-DTA_smiles.yaml'
+'inp/input_SDS-DTA_SDS-DTA_smiles.yaml' -> './input_SDS-DTA_SDS-DTA_smiles.yaml'
 
 > shape.py -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
@@ -413,15 +301,7 @@ CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15
 SUFFIX = DTA_ring_lr15
 renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
-
-Input file 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml' found in ./' ...
-
-'./dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
-'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+'inp/input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml' -> './input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
 
 > shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
@@ -442,15 +322,7 @@ CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev
 SUFFIX = DTA_ball_nmr64_lr15_rev
 renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
-
-Input file 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' found in ./' ...
-
-'./dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
-'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+'inp/input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' -> './input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
 
 > shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
@@ -471,15 +343,7 @@ CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz
 SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_fxz
 renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
-
-Input file 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_CONFIG_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' found in ./' ...
-
-'./dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
-'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+'inp/input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' -> './input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
 
 > shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
@@ -500,15 +364,7 @@ CONFOUT = CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz
 SUFFIX = DTA_ves_nmr588_lr16_fxz
 renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
-
-Input file 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' not found in ./ nor './inp'!
-Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
-
-
-Will use 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' found in ./' ...
-
-'./dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
-'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 
 > shape.py -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'

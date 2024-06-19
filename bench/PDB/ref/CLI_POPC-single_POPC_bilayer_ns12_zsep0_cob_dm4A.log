@@ -357,23 +357,23 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 38592 atoms -> 218901.4847999985 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ 34.27646895901111 27.500000000005297 2.500000000000727 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ 34.96650704159752 27.499999999999602 2.5000000000000235 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ 27.77646895901059 22.00000000000378 2.0000000000010134 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ 28.466507041597037 21.999999999999837 1.999999999999999 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [0.48511844091713496, -6.322020694978444, -27.697709697979583] @ (21, 19361, 19310)
-MolecularSystem.getDims(): min_xyz, min_ids = [71.58492025837216, 61.32202069497844, 32.69770969797958] @ (17777, 1539, 14)
+MolecularSystem.getDims(): min_xyz, min_ids = [-0.5148815590828648, -6.322020694978444, -27.697709697979576] @ (21, 19361, 19310)
+MolecularSystem.getDims(): min_xyz, min_ids = [59.584920258372165, 50.32202069497845, 31.697709697979583] @ (17777, 1539, 14)
 
-shape.py::main(): MolSys rcob = [36.03501934964465, 27.5, 2.5]
-shape.py::main(): MolSys bbox = [71.09980182 67.64404139 60.3954194 ]
-shape.py::main(): MolSys sbox = [71.09980182 67.64404139 70.3954194 ] -> [71.09980182 67.64404139 70.3954194 ]
-shape.py::main(): MolSys hbox = [35.54990091 33.82202069 35.1977097 ]
+shape.py::main(): MolSys rcob = [29.53501934964465, 22.000000000000004, 2.0000000000000036]
+shape.py::main(): MolSys bbox = [60.09980182 56.64404139 59.3954194 ]
+shape.py::main(): MolSys sbox = [60.09980182 56.64404139 69.3954194 ] -> [60.09980182 56.64404139 69.3954194 ]
+shape.py::main(): MolSys hbox = [30.04990091 28.32202069 34.6977097 ]
 shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing bounding box at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 36.03501934964465 27.5 2.5 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ -1.7585503906394138 2.1605026816242315e-16 -5.484352961046126e-16 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ -1.0685123080461763 -2.9605947323337506e-16 -1.9737298215558337e-16 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 29.53501934964465 22.000000000000004 2.0000000000000036 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ -1.758550390639418 -1.9361427877632538e-15 -1.6619251397109473e-17 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ -1.0685123080462167 -1.6900061597071826e-15 3.700743415417188e-16 ]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.pdb' from line # 0 ...

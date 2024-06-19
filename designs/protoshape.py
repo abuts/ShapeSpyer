@@ -65,7 +65,7 @@ class Bilayer (object):
 
     """
 
-    def __init__(self, zsep: float = None, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
+    def __init__(self, zsep: float = 0.0, dmin: float = 0.5, nside: int = 0, #Vec3 = None,
                  mols_inp: [] = None, mols_out: [] = None):
         self.nside = nside
         self.mols_inp = mols_inp
@@ -77,7 +77,8 @@ class Bilayer (object):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out
 
-    def make(self, zsep: float = 0.0, nside: int = 0, dmin: float = 0.0,  mols_inp: [] = None, mols_out: [] = None):
+    def make(self, zsep: float = 0.0, nside: int = 0, dmin: float = 0.0,
+             mols_inp: [] = None, mols_out: [] = None):
         """
         Takes a minimal set of distinct molecules as input and populates a Bilayer object (``self``)
         with molecules placed accordingly.
@@ -90,57 +91,87 @@ class Bilayer (object):
 
         :return: None (``mols_out = self.mols_out``)
         """
-        # use internal references to molecule sets
 
-        if isinstance(mols_inp, list):  # reset self.mols_inp with the current input
+        # AB: reset attributes of self if meaningful input is provided
+        # AB: otherwise attempt using attributes of self (if meaningful)
+
+        if isinstance(mols_inp, list) and len(mols_inp) > 0:  # reset self.mols_inp with the current input
             self.mols_inp = mols_inp
-        elif isinstance(self.mols_inp, list):  # reset local mols_inp 
+        elif isinstance(self.mols_inp, list) and len(self.mols_inp) > 0:  # reset local mols_inp
             mols_inp = self.mols_inp
-        else:  # raise error and halt execution
-            raise(f"{self.__class__.__name__}.make(): Incorrect type of 'mols_inp'")
-        if isinstance(self.mols_out, list): 
-           mols_out = self.mols_out
-        if isinstance(self.nside, int): 
+        else:  # AB: raise Exception(message) and halt execution
+            raise Exception(f"{self.__class__.__name__}.make(): "
+                            f"Incorrect type of 'mols_inp' - must be non-empty list!")
+
+        if isinstance(mols_out, list) and len(mols_out) > 0:  # reset self.mols_out with the current input
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list) and len(self.mols_out) > 0:  # reset local mols_out
+            mols_out = self.mols_out
+        else:  # AB: raise Exception(message) and halt execution
+            raise Exception(f"{self.__class__.__name__}.make(): "
+                            f"Incorrect type of 'mols_out' - must be non-empty list!")
+
+        if zsep > 0.0:
+            self.zsep = zsep
+        elif self.zsep > 0.0:
+            zsep = self.zsep
+        # AB: zsep can be 0!
+        # else:
+        #     raise Exception(f"{self.__class__.__name__}.make(): "
+        #                     f"Incorrect input for 'zsep' = {zsep} - must be > 0")
+
+        if nside > 0:
+           self.nside = nside
+        elif self.nside > 0:
            nside = self.nside
-        if isinstance(self.dmin, float): 
+        else:
+            raise Exception(f"{self.__class__.__name__}.make(): Incorrect input for 'nside' = {nside} "
+                  f"- must be > 0")
+
+        if dmin > 0.0:
+           self.dmin = dmin
+        elif self.dmin > 0.0:
            dmin = self.dmin
-        if isinstance(self.zsep, float): 
-           zsep = self.zsep
+        else:
+            raise Exception(f"{self.__class__.__name__}.make(): Incorrect input for 'dmin' = {dmin} "
+                  f"- must be > 0")
 
         mmols = len(mols_inp)
         for m in range(mmols):
-            # calculate mext and mint if not provided
+            # AB: get exterior and interior atom indices
             mext = mols_inp[m][0].getBoneExt()
             mint = mols_inp[m][0].getBoneInt()
             # align molecule to the z axis
             z_axis = array([0, 0, 1])                 
-            for n in range(len(mols_inp[m])):         
+            for n in range(len(mols_inp[m])):
                 mols_inp[m][n].alignBoneWithVec(z_axis)
-            # VL: add just dmin as translation (a final re-centering happens at the end) 
-            # VL: alignBoneWithVec already places zmint = 0!
-            # VL: (tested with different orientations of the starting molecule)
+                # VL: add just dmin as translation (a final re-centering happens at the end)
+                # VL: alignBoneWithVec already places zmint = 0!
+                # VL: (tested with different orientations of the starting molecule)
                 z_mint = mols_inp[m][n].items[mint].rvec[2]
                 vec_shift_init = array([0, 0, dmin])
-            # apply the z translation
-            # VL:    mols_inp[m][n].moveBy(vec_shift_init) THIS DOESN'T WORK
+                # apply the z translation
+                # VL:    mols_inp[m][n].moveBy(vec_shift_init) THIS DOESN'T WORK
                 for i in range (len(mols_inp[m][n])):
                     vec0 = mols_inp[m][0].items[i].rvec
                     vec1 = vec0 + vec_shift_init
                     mols_inp[m][n].items[i].rvec = vec1
+
             # create upper monolayer from single molecule input
             # MS: converting all distances from angstroms to nm
             self.create_monolayer(nside, dmin, mols_inp, mols_out)
+
             mols_inp_rotated = mols_inp
             # calculate bone vector over z
             diff = mols_inp_rotated[m][0].getBoneRvec()[2]
             # VL: if zsep (z separation between lipid heads)
             # VL: is not provided, define zsep as double
             # VL: the bone vector along z
-            zs = 2*abs(diff) + dmin  
-            if zsep == 0:
+            zs = 2*abs(diff) + dmin
+            if zsep < TINY:
                 zsep = zs
             # VL: no need to do anything else when adjusting zsep, 
-            # VL as a final re-centering happens at the end
+            # VL: as a final re-centering happens at the end
             # VL: rotate input molecule to create starting point
             # VL: for second monolayer
             for i in range (len(mols_inp_rotated[m][0])):
@@ -151,8 +182,11 @@ class Bilayer (object):
                 vec2 = dot(vec0, rotation_matrix)
                 # assign the new values to the new input
                 mols_inp_rotated[m][0].items[i].rvec = vec2
+
             # calculate current z separation between head atoms
+            # AB: is this correct???
             diff = mols_inp_rotated[m][0].getBoneRvec()[2]
+            # AB: ???
             # determine how much to move to reach the required zsep
             vec_shift_z = array([0, 0, zsep - 2*diff])
             # apply the z translation
@@ -163,7 +197,6 @@ class Bilayer (object):
                     mols_inp_rotated[m][n].items[i].rvec = vec1
             # create second layer
             self.create_monolayer(nside, dmin, mols_inp_rotated, mols_out)
-
     # end of make()
 
     def create_monolayer(self, nside, dmin, mols_inp, mols_out):
@@ -171,8 +204,14 @@ class Bilayer (object):
         mmols = len(mols_inp)
         natms = 0
         for m in range(mmols):
+            # AB: !!!
+            # AB: it's erroneous to use 'matms' obtained in this loop in the next loop
+            # AB: it only works correctly if len(mols_inp[m]) == 1 (i.e. single iteration in the loop)
+            # AB: but is this loop necessary at all? - what's its purpose?
             for n in mols_inp[m]:
                 matms = len(n.items)
+            # AB: !!!
+
             for k in range(nside): # iterate over molecules on each side of the monolayer
                 mlast = len(mols_out[m].items)
                 mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
@@ -197,9 +236,9 @@ class Bilayer (object):
                              Atom(aname=mols_inp[m][0].items[i].name, atype=mols_inp[m][0].items[i].type,
                                  aindx=natms, arvec=[vec2[0], vec2[1], vec2[2]]))
                         natms += 1
-    # end of create_monolayer
+    # end of create_monolayer()
 
-# end of class Bilayer
+# end of class Bilayer(object)
 
 
 class Ring(object):

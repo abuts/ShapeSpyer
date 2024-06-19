@@ -220,8 +220,8 @@ class InputParser:
                                    },
                          # MEMBRANE parameters
                          'membrane': {'nside'  : 10,
-                                      'zsep': 0
-                                 },
+                                      'zsep'   : 0
+                                   },
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
                                    'slvBuff': 1.0,    # default solvation buffer around the shape / nm
@@ -722,19 +722,23 @@ class InputParser:
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
             print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
-        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-            # here we do the actual 'import module'
-            # module = importlib.util.module_from_spec(spec)
-            # sys.modules[pyyaml] = module
-            # spec.loader.exec_module(module)
-            yaml = importlib.util.module_from_spec(spec)
-            sys.modules[pyyaml] = yaml
-            spec.loader.exec_module(yaml)
-            print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+        #elif (spec := importlib.util.find_spec(pyyaml)) is not None:
         else:
-            print(f"{self.__class__.__name__}.dumpYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{self.__class__.__name__}.dumpYaml(): Please use the command line options instead! ")
-            sys.exit(1)
+            spec = importlib.util.find_spec(pyyaml)
+            if (spec) is not None:
+                # here we do the actual 'import module'
+                # module = importlib.util.module_from_spec(spec)
+                # sys.modules[pyyaml] = module
+                # spec.loader.exec_module(module)
+                yaml = importlib.util.module_from_spec(spec)
+                sys.modules[pyyaml] = yaml
+                spec.loader.exec_module(yaml)
+                print(f"{self.__class__.__name__}.dumpYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+            else:
+                print(f"{self.__class__.__name__}.dumpYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
+                print(f"{self.__class__.__name__}.dumpYaml(): Please use the command line options instead! ")
+                sys.exit(1)
+        
         yaml = sys.modules[pyyaml]
 
         yamlName = "input-dump.yaml"
@@ -756,23 +760,26 @@ class InputParser:
         :param yamlName: a file containing a set of parameters
         :return: None
         """
+
         # AB: making sure PyYaml module is found and loading correctly!
         pyyaml = 'yaml'
         if pyyaml in sys.modules:
             print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} found in sys.modules - proceeding ...")
-        elif (spec := importlib.util.find_spec(pyyaml)) is not None:
-            # here we do the actual 'import module'
-            # module = importlib.util.module_from_spec(spec)
-            # sys.modules[pyyaml] = module
-            # spec.loader.exec_module(module)
-            yaml = importlib.util.module_from_spec(spec)
-            sys.modules[pyyaml] = yaml
-            spec.loader.exec_module(yaml)
-            print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
         else:
-            print(f"{self.__class__.__name__}.readYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
-            print(f"{self.__class__.__name__}.readYaml(): Please use command line options instead!..")
-            sys.exit(1)
+            spec = importlib.util.find_spec(pyyaml)
+            if (spec) is not None:
+                # here we do the actual 'import module'
+                # module = importlib.util.module_from_spec(spec)
+                # sys.modules[pyyaml] = module
+                # spec.loader.exec_module(module)
+                yaml = importlib.util.module_from_spec(spec)
+                sys.modules[pyyaml] = yaml
+                spec.loader.exec_module(yaml)
+                print(f"{self.__class__.__name__}.readYaml(): {pyyaml!r} has been successfully imported - proceeding ...")
+            else:
+                print(f"{self.__class__.__name__}.readYaml(): ERROR! {pyyaml!r} module was not found! - FULL STOP!!!")
+                print(f"{self.__class__.__name__}.readYaml(): Please use command line options instead!..")
+                sys.exit(1)
 
         yaml = sys.modules[pyyaml]
 
@@ -783,19 +790,15 @@ class InputParser:
         with open(yamlName, 'r') as yamlFile:
             argd = yaml.safe_load(yamlFile)
 
-        with open(yamlName, 'r') as  f:
-            for line in f:
-                 print ("line=", line)
-
         print(f"\n{self.__class__.__name__}.readYaml(0): argd = {argd}")
 
         # reads input from yaml file
         # goes through each key and updates the dictionary attribute to these new values, using setattr
-        print ("argd=", argd)
+        #print ("argd=", argd)
         for categ, opt in argd.items():
-            print ("categ, opt=", categ, opt)
+            #print ("categ, opt=", categ, opt)
             for opt, val in argd[categ].items():
-                print ("opt, val=", opt, val)
+                #print ("opt, val=", opt, val)
                 if (self._options[categ][opt] is not None
                   and isinstance(self._options[categ][opt], list)):
                     if isinstance(val, list):  # and len(val) > 0:
@@ -875,7 +878,7 @@ class InputParser:
                 sys.exit(1)
     
             for opt, arg in opts:
-                print ("options=", options)
+                #print ("options=", options)
                 if opt in ("-d", "--dio"):
                     #dio = arg.split(',')
                     dio = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -1218,10 +1221,10 @@ class InputParser:
                 self.setShapeLayers(int(args.layers))
 
             if args.nside:
-                self.setNside(int(args.nside))
+                self.setNside(abs(int(args.nside)))
           
             if args.zsep:
-                self.setZsep(float(args.zsep))
+                self.setZsep(abs(float(args.zsep)))
 
             if args.molids :
                 self.delMolIDs()
@@ -1271,9 +1274,6 @@ class InputParser:
     
             if args.alpha :
                 self.setAlpha(float(args.alpha))
-
-            if args.nside :                                          
-                self.setNside(int(args.nside))   
 
             if args.theta :
                 self.setTheta(float(args.theta))
@@ -1347,18 +1347,6 @@ class InputParser:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is ON")
             else:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
-
-            if args.nside :
-                 if self.getNside() > 1:
-                     self.setNside(self.getNside())
-                 else:
-                     self.setNside(abs(args.nside))
-
-            if args.zsep :
-                 if self.getZsep() > 1:
-                     self.setZsep(self.getZsep())
-                 else:
-                     self.setZsep(abs(args.zsep))
 
     
         # ARGUMENTS & HELP - END

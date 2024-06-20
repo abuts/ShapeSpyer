@@ -1073,7 +1073,6 @@ def main(argv):
                             axyz_inc.append(axyz_inp[ia])
                             for isf in range(msurf):
                                 mplace = 1
-                                #if len(inpPars.getMolFracs()) > 0: mplace = len(inpPars.getMolFracs()[isf])
                                 if len(inpFracs) > 0: mplace = len(inpFracs[isf])
                                 if latms == 1:
                                     print(f"\n{sname}::main(): ... generating layer {isf} with mplace = {mplace} ...")
@@ -1093,14 +1092,13 @@ def main(argv):
                                 m = 0
                                 if mplace > 1:
                                     frnd = random.random()
-                                    #while frnd > inpPars.getMolFracs()[0][m]:
                                     while frnd > inpFracs[0][m]:
                                         m += 1
 
-                                mols_in[m][0].alignBoneWithVec(tvec,
-                                                               is_flatxz=inpPars.getFlagFxz(),
-                                                               is_invert=inpPars.getFlagRev(),
-                                                               be_verbose=True)
+                                mols_in[m][0].alignBoneToVec(tvec,
+                                                             is_flatxz=inpPars.getFlagFxz(),
+                                                             is_invert=inpPars.getFlagRev(),
+                                                             be_verbose=True)
                                 inpPars.delMolMint()
                                 inpPars.delMolMext()  # Next two lines append to list:
                                 inpPars.setMolMint(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)

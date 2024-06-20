@@ -329,7 +329,7 @@ class Ring(object):
         for m in range(mmols):
             rblen.append(norm(mols_inp[m][0].getBoneRvecIntToExt()))
             for n in range(len(mols_inp[m])):
-                mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
+                mols_inp[m][n].alignBoneToVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
         rbmax = max(rblen)
 
         # generate the shape (ring)
@@ -428,7 +428,7 @@ class Ring(object):
     def alignMolTo(self, tvec = (1.0, 0.0, 0.0), mol_inp=None,
                     is_flatxz=False, is_invert=False, be_verbose=False):
         if mol_inp is not None:
-            mol_inp.alignBoneWithVec(tvec, is_flatxz=is_flatxz,
+            mol_inp.alignBoneToVec(tvec, is_flatxz=is_flatxz,
                                      is_invert=is_invert, be_verbose=be_verbose)
     # end of Ring.alignMolTo()
 
@@ -440,7 +440,7 @@ class Ring(object):
         for m in range(mmols):
             self.rblen.append(norm(mols_inp[m][0].getBoneRvecIntToExt()))
             for n in range(len(mols_inp[m])):
-                mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz, is_invert, be_verbose)
+                mols_inp[m][n].alignBoneToVec(tvec, is_flatxz, is_invert, be_verbose)
     # end of Ring.alignMolsTo()
 
     def alignMolsToAngs(self, alpha = 0.0, theta = 0.0, mols_inp=[],
@@ -812,7 +812,7 @@ class Ball(Ring):
                 rblen.append(norm(mols_inp[m][0].getBoneRvecIntToExt()))
                 for n in range(len(mols_inp[m])):
                     mols_inp[m][n].revBoneOrder()
-                    #mols_inp[m][n].alignBoneWithVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
+                    #mols_inp[m][n].alignBoneToVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
             rbmax = max(rblen)
 
             print(f"{self.__class__.__name__}.make(outer): rmin = {rmin} "

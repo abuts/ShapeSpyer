@@ -43,7 +43,6 @@ from numpy.linalg import norm
 from math import sqrt, sin, cos  #, acos
 
 from basics.globals import TINY, Pi, TwoPi
-#from basics.functions import vec_align_matrix  #, get_mins, get_maxs
 from basics.mendeleyev import Chemistry
 
 from stage.protovector import Vec3
@@ -3425,25 +3424,23 @@ class Smiles(object):
                 rotZ = array(([cphi, -sphi, 0.0],[sphi, cphi, 0.0],[0.0, 0.0, 1.0]))
                 rotF = bvec.getMatrixAligningTo(zvec)  # rotation matrix to align bvec || zvec
                 rotB = zvec.getMatrixAligningTo(bvec)  # rotation matrix to align zvec || bvec
-                #rotF = vec_align_matrix(bvec, zvec)  # rotation matrix to align bvec -> zvec
-                #rotB = vec_align_matrix(zvec, bvec)  # rotation matrix to align zvec -> bvec
                 for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
-                    vec1 = self.molecule[ia].getRvec() - ovec.arr3()
+                    vec1 = (self.molecule[ia].getRvec() - ovec).arr3()
                     vec2 = rotF.dot(vec1)
                     vec1 = rotZ.dot(vec2)
                     vec2 = rotB.dot(vec1) + ovec.arr3()
                     self.molecule[ia].setRvec(list(vec2))
 
                 # for ia in range(len(self.molecule.items)):
-                #     vec1 = self.molecule[ia].getRvec().arr3() - ovec
+                #     vec1 = (self.molecule[ia].getRvec() - ovec).arr3()
                 #     vec2 = dot(rotF, vec1)
                 #     self.molecule[ia].setRvec(list(vec2))
-                # ovec = self.molecule[rbm[-1][1]].getRvec().arr3()
+                # ovec = self.molecule[rbm[-1][1]].getRvec()
                 # for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
-                #     vec2 = self.molecule[ia].getRvec().arr3() - ovec
+                #     vec2 = (self.molecule[ia].getRvec() - ovec).arr3()
                 #     #vec2 = dot(rotF, vec1)
                 #     vec1 = dot(rotZ, vec2)
-                #     #vec2 = dot(rotB, vec1) + ovec
+                #     #vec2 = dot(rotB, vec1) + ovec.arr3()
                 #     self.molecule[ia].setRvec(list(vec1))
                 # #ovec = vec0
                 # for ia in range(len(self.molecule.items)):

@@ -300,6 +300,7 @@ def main(argv):
               f"setting it to {mpick}")
         inpPars.setMolNpick(mpick)
 
+
     sfrc  = ''
     fmax  = 0
     # AB: get a copy of the input for fractions as it's going to be adjusted below!
@@ -475,7 +476,7 @@ def main(argv):
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif ishape == 8:
-            inpPars.setOutBase(inpPars.getOutBase()+ '_ns' + str(inpPars.getNside()))
+            inpPars.setOutBase(inpPars.getOutBase() + '_ns' + str(inpPars.getNside()) + '_zsep' + str(inpPars.getZsep()))
         elif abs(ishape) > 5: # and (ishape != 8):
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
@@ -949,7 +950,9 @@ def main(argv):
                           f"< {len(mols_in)} (number of species read in) - resetting ...")
                     inpPars.delMolMext()
                     isreset_mext = True
-                if ishape != 4 and abs(ishape) < 6:
+                if (ishape != 4 and abs(ishape) < 6) or (ishape == 8): 
+
+
                     # AB: figure out the (back-)bone vectors for all species where needed
                     for m in range(len(mols_in)):
                         # AB: assuming atom indexing starts from 'head-group'
@@ -1362,9 +1365,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif ishape == 8:
-
-                    Bilayer(nside=inpPars.getNside()).make(
-                            mols_inp=mols_in, mols_out=mols_out)
+                    Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=inpPars.getNside()).make(zsep=inpPars.getZsep(), dmin=DMIN)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
@@ -1382,7 +1383,6 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else:  # ring/stack/spiral (depending on input)
-
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),

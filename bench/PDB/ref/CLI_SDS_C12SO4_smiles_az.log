@@ -10,6 +10,7 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 3
 
 InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
@@ -242,7 +243,7 @@ Smiles.getTopology(): Partial topology for SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O-]' =
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': -1.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('C', 12), ('S', 1), ('O', 4)], 17 in total
+with counts = [('S', 1), ('C', 12), ('O', 4)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -283,7 +284,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 5 [mi] : name = C2, type 
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 0.0 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -1.0582453139328863e-18 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -341,7 +342,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 11 [mi] : name = C4, type
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 0.0 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -1.0582453139328863e-18 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -399,7 +400,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 17 [mi] : name = C6, type
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 0.0 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -1.0582453139328863e-18 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -457,7 +458,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 23 [mi] : name = C8, type
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 0.0 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -1.0582453139328863e-18 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -515,7 +516,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 29 [mi] : name = C10, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 0.0 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -1.0582453139328863e-18 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -573,7 +574,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 35 [mi] : name = C12, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 0.0 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -1.0582453139328863e-18 ], Vec3 => [ 0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Found bonded atom pair 'C, H' as H-C ... dist = 1.09
 
@@ -615,7 +616,7 @@ Smiles.genBranch(): Setting coords for off-ring atom # 39 [mi] : name = S14, typ
 
 Smiles.genBranch(): Initial  rvecsT = [Vec3 => [ -0.3333333333333333 0.0 -0.9428090415820634 ], Vec3 => [ -0.3333333333333333 -0.816496580927726 0.4714045207910317 ], Vec3 => [ -0.3333333333333333 0.816496580927726 0.4714045207910317 ], Vec3 => [ 1.0 0.0 0.0 ]]
 
-Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -5.551115123125783e-17 ], Vec3 => [ 0.3333333333333333 -0.8164965809277259 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.8164965809277259 0.4714045207910317 ], Vec3 => [ 0.33333333333333337 0.0 -0.9428090415820634 ]]
+Smiles.genBranch(): Final rvecsT = [Vec3 => [ -1.0 0.0 -5.3394660603392054e-17 ], Vec3 => [ 0.3333333333333333 -0.8164965809277259 0.4714045207910317 ], Vec3 => [ 0.3333333333333333 0.8164965809277259 0.4714045207910317 ], Vec3 => [ 0.33333333333333337 0.0 -0.9428090415820634 ]]
 
 Smiles.genBranch(): Current branches = [[14, [14], (14, 17, '(=O)')], [14, [15], (18, 21, '(=O)')]] -  14 in [14, 14] ?.. True; 0 < 3 ?..
 
@@ -667,14 +668,14 @@ Smiles.getMolecule(): Obtained molecule 'SDS' coords ...
 
 shape.py::main(): Added new molecule 0 based on SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O-]' 
  Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.38800000000003, charge: 0.0, nitems: 42;
- rvec: Vec3 => [ 0.587082256250173 0.0 7.258054590273801 ];
- rcog: Vec3 => [ 0.4789646528079104 0.0 9.685671498343945 ] }', chemf = 'C12SO4', natoms = 42 ...
+ rvec: Vec3 => [ 0.5870822562501731 0.0 7.258054590273801 ];
+ rcog: Vec3 => [ 0.4789646528079105 0.0 9.685671498343945 ] }', chemf = 'C12SO4', natoms = 42 ...
 
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 265 atoms -> 265.38800000000003 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ 0.587082256250173 0.0 7.258054590273801 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ 0.4789646528079104 0.0 9.685671498343945 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ 0.5870822562501731 0.0 7.258054590273801 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ 0.4789646528079105 0.0 9.685671498343945 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-0.6748607581258048, -1.1839200423452023, 0.0] @ (32, 39, 41)
 MolecularSystem.getDims(): min_xyz, min_ids = [1.736624330683942, 1.1839200423452023, 18.4179922021625] @ (39, 40, 1)
@@ -687,9 +688,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 0.05191713347115817 0.0 -0.47667539726269403 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 0.10811760344226269 0.0 -2.42761690807014 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 8.326672684688674e-17 0.0 2.283887364943179e-15 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 0.05191713347115806 0.0 -0.47667539726269403 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 0.10811760344226255 0.0 -2.42761690807014 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ -9.912705577010326e-17 0.0 2.283887364943179e-15 ]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_SDS_C12SO4_smiles_az.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_SDS_C12SO4_smiles_az.pdb' from line # 0 ...

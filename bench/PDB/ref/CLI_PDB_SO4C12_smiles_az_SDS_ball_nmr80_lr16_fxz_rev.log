@@ -10,6 +10,7 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 3
 
 InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
@@ -189,8 +190,8 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 3360 atoms -> 21231.040000000005 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.5930980893900626e-05 0.00012395521113844736 -0.013553454967526992 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -8.447926885282622e-05 0.00029143778843051475 -0.03186625963535597 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.593098089384449e-05 0.00012395521113894585 -0.013553454967527254 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -8.447926885308845e-05 0.000291437788430808 -0.03186625963535601 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-29.876903320711055, -29.876903320711055, -29.876903320711055] @ (1721, 1889, 41)
 MolecularSystem.getDims(): min_xyz, min_ids = [29.876903320711055, 29.876903320711055, 29.876903320711055] @ (1385, 1553, 3359)
@@ -203,9 +204,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 8.447926885282622e-05 -0.00029143778843051475 0.03186625963535597 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 4.8548287959019846e-05 -0.00016748257729161395 0.018312804667833384 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ -1.2305260976841482e-15 -1.6167622796103842e-15 6.09734485124136e-14 ]
+shape.py::main(): MolSys final Rcob = Vec3 => [ 8.447926885308845e-05 -0.000291437788430808 0.03186625963535601 ]
+shape.py::main(): MolSys final Rcom = Vec3 => [ 4.854828795918019e-05 -0.0001674825772916049 0.018312804667833384 ]
+shape.py::main(): MolSys final Rcog = Vec3 => [ -1.2444038854919626e-15 -2.3957398564977698e-15 5.879741138414829e-14 ]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb' from line # 0 ...

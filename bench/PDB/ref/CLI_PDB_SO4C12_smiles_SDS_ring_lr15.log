@@ -10,6 +10,7 @@
 
 
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+case 3
 
 InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
 
@@ -174,13 +175,13 @@ MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 630 atoms -> 3980.8199999999993 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.427037777792999e-16 -6.425695833361873e-17 0.0018962476890069194 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.9605947323337506e-16 -1.6283271027835628e-16 0.004505394285679791 ]
+shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.9982107407584985e-16 -7.853628240775622e-17 0.0018962476890069164 ]
+shape.py::main(): MolSys initial Rcog = Vec3 => [ -2.3684757858670006e-16 -6.661338147750939e-17 0.004505394285679786 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.879672763562596, -2.9278787912071476, -0.13681482014434554] @ (337, 463, 9)
-MolecularSystem.getDims(): min_xyz, min_ids = [2.9440063661172067, 2.9278787912071476, 0.14423143473906136] @ (1, 169, 36)
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.879672763562596, -2.9278787912071476, -0.1368148201443456] @ (337, 463, 9)
+MolecularSystem.getDims(): min_xyz, min_ids = [2.9440063661172067, 2.9278787912071476, 0.14423143473906133] @ (1, 169, 36)
 
-shape.py::main(): MolSys rcob = [0.03216680127730531, 0.0, 0.00370830729735791]
+shape.py::main(): MolSys rcob = [0.03216680127730531, 0.0, 0.0037083072973578685]
 shape.py::main(): MolSys bbox = [5.82367913 5.85575758 0.28104625]
 shape.py::main(): MolSys sbox = [6.82367913 6.85575758 1.28104625] -> [6.82367913 6.85575758 1.28104625]
 shape.py::main(): MolSys hbox = [3.41183956 3.42787879 0.64052313]

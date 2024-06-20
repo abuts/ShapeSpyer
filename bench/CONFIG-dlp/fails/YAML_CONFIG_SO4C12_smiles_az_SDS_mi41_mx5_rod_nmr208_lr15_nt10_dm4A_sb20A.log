@@ -1,0 +1,227 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'CONFIG_SO4C12_smiles_az', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [5], 'mint': [41], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 2.0}, 'output': {'base': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'ext': '.dlp', 'file': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 10, 'type': 'rod'}}
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'CONFIG_SO4C12_smiles_az', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'base': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [41], 'mext': [5], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': 'NONE'}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'CONFIG_SO4C12_smiles_az', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'base': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [41], 'mext': [5], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': 'NONE'}}
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 2.0, DMIN = 0.4, RMIN = 0.954929658551372,
+
+shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [41] ... [5] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+shape.py::main(): Initial user-provided output name = CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A
+shape.py::main(): User-provided output file name 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A' => DL_POLY/DL_MESO format
+shape.py::main(): Using Nmol = 15
+shape.py::main(): Using Nlay = 1
+shape.py::main(): Using Dmin = 0.4 for min separation between heavy atoms
+shape.py::main(): Using Rmin = 0.954929658551372 for target internal radius (if applicable)
+shape.py::main(): Using Rbuf = 2.0 for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' found in sys.modules - proceeding ...
+shape.py::main(): Doing: input 'CONFIG_SO4C12_smiles_az' => output 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A'
+
+CONFIGFile.readInMols(): Ready for reading CONFIG file 'inp/CONFIG_SO4C12_smiles_az' ...
+CONFIGFile.readInMols(): Reading CONFIG file 'inp/CONFIG_SO4C12_smiles_az' from line # 0 (file is_open = True)...
+CONFIGFile.readInMols(): CONFIG title: 'CONFIG coords for molecule set SO4C12 from SMILES'
+
+CONFIGFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+CONFIGFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.0289406, 0.0, 0.84288749] }
+CONFIGFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.06295962, 0.0, 0.96770475] }
+CONFIGFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.11264099, 0.118392, 0.84449317] }
+CONFIGFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.11264099, -0.118392, 0.84449317] }
+CONFIGFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.05810484, 0.0, 0.71463737] }
+CONFIGFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.02668053, 0.0, 0.59948338] }
+CONFIGFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.08960013, 0.08899813, 0.60069041] }
+CONFIGFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.08960013, -0.08899813, 0.60069041] }
+CONFIGFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.05980333, 0.0, 0.47206069] }
+CONFIGFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.12272293, -0.08899813, 0.47085365] }
+CONFIGFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.12272293, 0.08899813, 0.47085365] }
+CONFIGFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.03150399, 0.0, 0.34804869] }
+CONFIGFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.09442359, 0.08899813, 0.34925573] }
+CONFIGFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.09442359, -0.08899813, 0.34925573] }
+CONFIGFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.05497986, 0.0, 0.220626] }
+CONFIGFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.11789947, -0.08899813, 0.21941897] }
+CONFIGFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.11789947, 0.08899813, 0.21941897] }
+CONFIGFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.03632745, 0.0, 0.09661401] }
+CONFIGFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.09924706, 0.08899813, 0.09782104] }
+CONFIGFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.09924706, -0.08899813, 0.09782104] }
+CONFIGFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.0501564, 0.0, -0.03080868] }
+CONFIGFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.113076, -0.08899813, -0.03201572] }
+CONFIGFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.113076, 0.08899813, -0.03201572] }
+CONFIGFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.04115092, 0.0, -0.15482068] }
+CONFIGFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.10407052, 0.08899813, -0.15361364] }
+CONFIGFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.10407052, -0.08899813, -0.15361364] }
+CONFIGFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.04533294, 0.0, -0.28224337] }
+CONFIGFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.10825254, -0.08899813, -0.2834504] }
+CONFIGFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.10825254, 0.08899813, -0.2834504] }
+CONFIGFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.04597438, 0.0, -0.40625536] }
+CONFIGFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.10889398, 0.08899813, -0.40504833] }
+CONFIGFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.10889398, -0.08899813, -0.40504833] }
+CONFIGFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.04050947, 0.0, -0.53367806] }
+CONFIGFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.10342908, -0.08899813, -0.53488509] }
+CONFIGFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.10342908, 0.08899813, -0.53488509] }
+CONFIGFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.05079784, 0.0, -0.65769005] }
+CONFIGFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.11371745, 0.08899813, -0.65648301] }
+CONFIGFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.11371745, -0.08899813, -0.65648301] }
+CONFIGFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.03568601, 0.0, -0.78511274] }
+CONFIGFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.09860561, -0.08899813, -0.78631978] }
+CONFIGFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.09860561, 0.08899813, -0.78631978] }
+CONFIGFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.0289406, 0.0, -0.87288746] }
+CONFIGFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+CONFIGFile.readInMols(): Read-in Mmols = 1, Matms = 42, MolNames = SDS
+CONFIGFile.readInMols(): File 'inp/CONFIG_SO4C12_smiles_az' successfully read: lines = 89 & natms = 42
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+shape.py::main(): Setting molecule 'bone' indices: [41] ... [5] ->  [41] ... [5] & (1 / 0)
+
+Rod.makeNew(warn): Number of turns per cap in a rod 0 too small - reset to 9
+Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -2.7549296585513723, theta = -90.0, rmin = 0.0
+Rod.makeNew(cap1): Placing 1-th ring of 5 mols at zorg = -2.6822399665236043, theta = -67.5, rmin = 0.3654357594016623
+Rod.makeNew(cap1): Placing 2-th ring of 10 mols at zorg = -2.4752372371178293, theta = -45.0, rmin = 0.6752372371178296
+Rod.makeNew(cap1): Placing 3-th ring of 13 mols at zorg = -2.1654357594016624, theta = -22.5, rmin = 0.8822399665236043
+Rod.makeNew(tube): Placing 0-th ring of 15 mols at zorg = -1.8, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 1-th ring of 15 mols at zorg = -1.4, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 2-th ring of 15 mols at zorg = -0.9999999999999999, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 3-th ring of 15 mols at zorg = -0.5999999999999999, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 4-th ring of 15 mols at zorg = -0.19999999999999984, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 5-th ring of 15 mols at zorg = 0.20000000000000018, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 6-th ring of 15 mols at zorg = 0.6000000000000002, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 7-th ring of 15 mols at zorg = 1.0000000000000002, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 8-th ring of 15 mols at zorg = 1.4000000000000004, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 9-th ring of 15 mols at zorg = 1.8000000000000003, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(cap2): Placing 0-th ring of 13 mols at zorg = 2.1654357594016624, theta = 22.5, rmin = 0.8822399665236043
+Rod.makeNew(cap2): Placing 1-th ring of 10 mols at zorg = 2.4752372371178293, theta = 45.0, rmin = 0.6752372371178296
+Rod.makeNew(cap2): Placing 2-th ring of 5 mols at zorg = 2.6822399665236043, theta = 67.5, rmin = 0.3654357594016623
+Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 2.7549296585513723, theta = 90.0, rmin = 5.847257748779064e-17
+
+shape.py::main(): Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+
+shape.py::main(): Total number of molecules = 208
+shape.py::main(): Molecule distribution = [208]
+
+
+shape.py::main(): MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
+
+shape.py::main(): MolSys initial Rcom = Vec3[-0.0, -0.0, -0.18639891]
+shape.py::main(): MolSys initial Rcog = Vec3[-0.0, 0.0, -0.25476215]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-27.345688701956664, -27.803458432672517, -45.956607654552286] @ (1555, 1681, 1)
+MolecularSystem.getDims(): min_xyz, min_ids = [27.956607654552286, 27.80345843267252, 45.956607654552286] @ (1219, 1387, 8695)
+
+shape.py::main(): MolSys rcob = [0.3054594762978109, 1.7763568394002505e-15, 0.0]
+shape.py::main(): MolSys bbox = [55.30229636 55.60691687 91.91321531]
+shape.py::main(): MolSys sbox = [ 75.30229636  75.60691687 111.91321531] -> [ 75.30229636  75.60691687 111.91321531]
+shape.py::main(): MolSys hbox = [37.65114818 37.80345843 55.95660765]
+shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+
+shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
+
+shape.py::main(): MolSys final Rcob = Vec3[0.30545948, 0.0, 0.25476215]
+shape.py::main(): MolSys final Rcom = Vec3[0.0, 0.0, 0.06836323]
+shape.py::main(): MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
+
+CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('SDS') into CONFIG file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 2 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 3 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 4 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 5 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 6 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 7 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 8 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 9 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 10 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 20 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 30 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 40 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 50 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 60 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 70 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 80 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 90 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 100 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 200 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): Appending molecule 208 ('SDS') to file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
+CONFIGFile.writeOutMols(): File './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' successfully written: lines = 17477 : n_mols = 208 & n_atms = 8736 / 8736
+

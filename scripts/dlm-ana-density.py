@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-ana-mass-density.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
-                            (--lscale <lscale> | --water <water>)
-                            [--averaged] [--frame <frame>] [--dr <dr>] 
-                            [--rmax <rmax>] [--masses <masses>] [--plot <plot>]
+    dlm-ana-density.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
+                       (--lscale <lscale> | --water <water>)
+                       [--averaged] [--frame <frame>] [--dr <dr>] 
+                       [--rmax <rmax>] [--masses <masses>] [--csl <csl>]
+                       [--plot <plot>]
 
-Determines mass density profiles from DL_MESO_DPD results - either 
-equilibration or production runs - by finding radial distribution functions
-of species from centre-of-mass of molecular structure using provided
-configurations/trajectory frames
+Determines mass density or scattering length density (SLD) profiles from 
+DL_MESO_DPD results - either equilibration or production runs - by finding 
+radial distribution functions of species from centre-of-mass of molecular 
+structure using provided configurations/trajectory frames
 
 Options:
     --in <input>            File from DL_MESO_DPD calculation - a HISTORY file 
@@ -20,7 +21,8 @@ Options:
                             if using an export or CONFIG file to obtain 
                             information about species, not needed for HISTORY 
                             file [default: dlm-prod/FIELD]
-    --out <output>          Name of output file to write mass density profiles
+    --out <output>          Name of output file to write mass density or 
+                            scattering length density profiles
                             [default: massdensity.dat]
     --lscale <lscale>       DPD length scale for simulation given in nm to 
                             help determine other scales used in simulation: 
@@ -41,12 +43,17 @@ Options:
                             [default: 4.0]
     --masses <masses>       Override masses for each bead species with values
                             in daltons (unified mass units) given as 
-                            space-separated list in same order as original
+                            comma-separated list in same order as original
                             simulation's FIELD file 
-    --plot <plot>           Plot resulting mass density profile to PDF file 
-                            <plot>.pdf (only use if name specified)
+    --csl <csl>             Coherent scattering lengths for each bead species
+                            given in fm as a comma-separated list in same 
+                            order as original simulation's FIELD file: 
+                            calculates scattering length density (SLD) 
+                            profiles instead of mass density profiles
+    --plot <plot>           Plot resulting mass density or SLD profiles to 
+                            PDF file <plot>.pdf (only use if name specified)
 
-michael.seaton@stfc.ac.uk, 07/06/24
+michael.seaton@stfc.ac.uk, 21/06/24
 """
 from docopt import docopt
 from tqdm import tqdm
@@ -66,9 +73,9 @@ if __name__ == '__main__':
     # mass/length/time scales and configuration key) are hard-coded
     # here
 
-    print("\nDL_MESO_DPD Mass Density Analysis")
-    print("=================================")
-    print("\nCalculates mass density profile from DL_MESO_DPD simulation results\n")
+    print("\nDL_MESO_DPD Mass/Scattering Length Density Analysis")
+    print("===================================================")
+    print("\nCalculates mass/scattering length density profiles from DL_MESO_DPD simulation results\n")
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -176,6 +183,15 @@ if __name__ == '__main__':
         for spec in range(len(speciesprop)):
             speciesmass.append(speciesprop[spec][1]*mscale)
 
+    # see if user has provided coherent scattering lengths for 
+    # all bead species: if so, set option to calculate scattering
+    # length density profiles instead of mass density profiles
+
+    sld = False
+    if args["--csl"] != None:
+        # parse list of coherent scattering lengths in femtometres
+        csl = [float(x) for x in args["--csl"].split(',')]
+        sld = (len(csl)>=len(speciesprop))
 
     # work out number of histogram bins to prepare based on 
     # user-provided spacing and maximum possible distance from COM
@@ -219,26 +235,49 @@ if __name__ == '__main__':
     for spec in range(numspecies):
         print("{0:8s} {1:f} u".format(species[spec], speciesmass[spec]))
 
-    print("\nGrid spacing for mass density profile = {0:f} nm".format(dr))
+    if sld:
+        print("\nCoherent scattering lengths for bead species: ")
+        for spec in range(numspecies):
+            print("{0:8s} {1:f} fm".format(species[spec], csl[spec]))
+    
+    print("\nGrid spacing for density profile = {0:f} nm".format(dr))
     print("Maximum possible distance available = {0:f} nm".format(rmax))
     print("Number of histogram bins = {0:d}".format(numbins))
 
-    if dlmhistory:
-        print("\nNumber of trajectory frames available = {0:d}".format(numframe))
-        if averaged:
-            time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
-            print("Using all available frames for mass density profile (over {0:f} ns)\n".format(0.001*time*tscale))
-        elif framenum==numframe:
-            time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
-            print("Using final available frame for mass density profile (after {0:f} ns)\n".format(0.001*time*tscale))
-        else:
-            time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, framenum-1, framesize, headerpos, keytrj)
-            print("Using frame {0:d} for mass density profile (after {0:f} ns)\n".format(framenum, 0.001*time*tscale))
-    elif dlmexport:
-        time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
-        print("\nSimulation restart state available (at {0:f} ns) for mass density profile\n".format(0.001*time*tscale))
-    elif dlmconfig:
-        print("\nSimulation initial configuration available for mass density profile\n")
+    if sld:
+        if dlmhistory:
+            print("\nNumber of trajectory frames available = {0:d}".format(numframe))
+            if averaged:
+                time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
+                print("Using all available frames for scattering length density profile (over {0:f} ns)\n".format(0.001*time*tscale))
+            elif framenum==numframe:
+                time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
+                print("Using final available frame for scattering length density profile (after {0:f} ns)\n".format(0.001*time*tscale))
+            else:
+                time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, framenum-1, framesize, headerpos, keytrj)
+                print("Using frame {0:d} for scattering length density profile (after {0:f} ns)\n".format(framenum, 0.001*time*tscale))
+        elif dlmexport:
+            time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
+            print("\nSimulation restart state available (at {0:f} ns) for scattering length density profile\n".format(0.001*time*tscale))
+        elif dlmconfig:
+            print("\nSimulation initial configuration available for scattering length density profile\n")
+    else:
+        if dlmhistory:
+            print("\nNumber of trajectory frames available = {0:d}".format(numframe))
+            if averaged:
+                time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
+                print("Using all available frames for mass density profile (over {0:f} ns)\n".format(0.001*time*tscale))
+            elif framenum==numframe:
+                time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
+                print("Using final available frame for mass density profile (after {0:f} ns)\n".format(0.001*time*tscale))
+            else:
+                time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, framenum-1, framesize, headerpos, keytrj)
+                print("Using frame {0:d} for mass density profile (after {0:f} ns)\n".format(framenum, 0.001*time*tscale))
+        elif dlmexport:
+            time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
+            print("\nSimulation restart state available (at {0:f} ns) for mass density profile\n".format(0.001*time*tscale))
+        elif dlmconfig:
+            print("\nSimulation initial configuration available for mass density profile\n")
 
     # set up data array to collect numbers of particles in histogram ranges
  
@@ -405,9 +444,14 @@ if __name__ == '__main__':
 
     rdfall = np.zeros(numbins)
 
-    for spec in range(numspecies):
-        rdf[spec][0:numbins] = 0.01 * speciesmass[spec] * rdf[spec][0:numbins] / (4.0 * np.pi * dr * (r * r + dr * dr / 12.0) * 6.02214076)
-        rdfall[0:numbins] += rdf[spec][0:numbins]
+    if sld:
+        for spec in range(numspecies):
+            rdf[spec][0:numbins] = 1.0e-8 * csl[spec] * rdf[spec][0:numbins] / (4.0 * np.pi * dr * (r * r + dr * dr / 12.0))
+            rdfall[0:numbins] += rdf[spec][0:numbins]
+    else:
+        for spec in range(numspecies):
+            rdf[spec][0:numbins] = 0.01 * speciesmass[spec] * rdf[spec][0:numbins] / (4.0 * np.pi * dr * (r * r + dr * dr / 12.0) * 6.02214076)
+            rdfall[0:numbins] += rdf[spec][0:numbins]
 
     # output resulting density profiles to tab-delimited file
 
@@ -433,7 +477,10 @@ if __name__ == '__main__':
             plt.plot(r[0:numbins], rdf[spec][0:numbins], '.-', label='{0:s}'.format(species[spec]))
         plt.plot(r[0:numbins], rdfall[0:numbins], '.-', label='all species')
         plt.xlabel(r'Distance from COM, $r$ / nm')
-        plt.ylabel(r'Density of species, $\rho (r)$ / g cm$^{-3}$')
+        if sld:
+            plt.ylabel(r'Scattering length density of species, SLD $(r)$ / $\AA^{-2}$')
+        else:
+            plt.ylabel(r'Mass density of species, $\rho (r)$ / g cm$^{-3}$')
         plt.legend()
         plt.xlim(0.0, rmax)
         plt.savefig(plotname)

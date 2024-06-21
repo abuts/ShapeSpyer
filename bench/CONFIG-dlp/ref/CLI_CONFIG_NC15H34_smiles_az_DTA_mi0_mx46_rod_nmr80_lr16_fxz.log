@@ -3,7 +3,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -61,105 +61,105 @@ CONFIGFile.readInMols(): CONFIG title: 'CONFIG coords for molecule set NC15H34'
 
 CONFIGFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
 CONFIGFile.readInMols(): Atom => { index: 1, name: 'N1', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.00252116526 -0.02710456917 0.58043096746 ] }
+ rvec: Vec3[-0.00252117, -0.02710457, 0.58043097] }
 CONFIGFile.readInMols(): Atom => { index: 2, name: 'C2', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.14400861621000002 -0.016714214010000002 0.5749479336600001 ] }
+ rvec: Vec3[0.14400862, -0.01671421, 0.57494793] }
 CONFIGFile.readInMols(): Atom => { index: 3, name: 'H21', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.17676578220000003 -0.019478563400000003 0.47102331459 ] }
+ rvec: Vec3[0.17676578, -0.01947856, 0.47102331] }
 CONFIGFile.readInMols(): Atom => { index: 4, name: 'H22', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.18840653359 -0.10013516608 0.62926892122 ] }
+ rvec: Vec3[0.18840653, -0.10013517, 0.62926892] }
 CONFIGFile.readInMols(): Atom => { index: 5, name: 'H23', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.17550486743000002 0.07717550045 0.6204859142600001 ] }
+ rvec: Vec3[0.17550487, 0.0771755, 0.62048591] }
 CONFIGFile.readInMols(): Atom => { index: 6, name: 'C3', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.057731090580000005 0.09259043589 0.6454999301900001 ] }
+ rvec: Vec3[-0.05773109, 0.09259044, 0.64549993] }
 CONFIGFile.readInMols(): Atom => { index: 7, name: 'H31', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.023628262770000002 0.15946380832 0.6735998889700001 ] }
+ rvec: Vec3[0.02362826, 0.15946381, 0.67359989] }
 CONFIGFile.readInMols(): Atom => { index: 8, name: 'H32', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.11305937747000001 0.0632021679 0.7346969613800001 ] }
+ rvec: Vec3[-0.11305938, 0.06320217, 0.73469696] }
 CONFIGFile.readInMols(): Atom => { index: 9, name: 'H33', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.12470012886 0.14385877058000002 0.57645135475 ] }
+ rvec: Vec3[-0.12470013, 0.14385877, 0.57645135] }
 CONFIGFile.readInMols(): Atom => { index: 10, name: 'C4', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.040331595850000006 -0.14653495842 0.65734490288 ] }
+ rvec: Vec3[-0.0403316, -0.14653496, 0.6573449] }
 CONFIGFile.readInMols(): Atom => { index: 11, name: 'H41', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09996043813 -0.1168196709 0.7436142650900001 ] }
+ rvec: Vec3[-0.09996044, -0.11681967, 0.74361427] }
 CONFIGFile.readInMols(): Atom => { index: 12, name: 'H42', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.04962886827 -0.19786869702 0.6913001996300001 ] }
+ rvec: Vec3[0.04962887, -0.1978687, 0.6913002] }
 CONFIGFile.readInMols(): Atom => { index: 13, name: 'H43', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09869952336 -0.21347373475999998 0.59415166541 ] }
+ rvec: Vec3[-0.09869952, -0.21347373, 0.59415167] }
 CONFIGFile.readInMols(): Atom => { index: 14, name: 'C5', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.056030590840000005 -0.037759540130000005 0.44393110311 ] }
+ rvec: Vec3[-0.05603059, -0.03775954, 0.4439311] }
 CONFIGFile.readInMols(): Atom => { index: 15, name: 'H51', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.16468192541 -0.045463953140000006 0.44799675402 ] }
+ rvec: Vec3[-0.16468193, -0.04546395, 0.44799675] }
 CONFIGFile.readInMols(): Atom => { index: 16, name: 'H52', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.01509261901 -0.12651297926000002 0.39568268856 ] }
+ rvec: Vec3[-0.01509262, -0.12651298, 0.39568269] }
 CONFIGFile.readInMols(): Atom => { index: 17, name: 'C6', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.016419663560000002 0.08735801051 0.36335459933 ] }
+ rvec: Vec3[-0.01641966, 0.08735801, 0.3633546] }
 CONFIGFile.readInMols(): Atom => { index: 18, name: 'H61', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.04194826395 0.15429678684000003 0.4265478368 ] }
+ rvec: Vec3[0.04194826, 0.15429679, 0.42654784] }
 CONFIGFile.readInMols(): Atom => { index: 19, name: 'H62', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10638012768 0.13869174911 0.32939930258 ] }
+ rvec: Vec3[-0.10638013, 0.13869175, 0.3293993] }
 CONFIGFile.readInMols(): Atom => { index: 20, name: 'C7', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.06782659067 0.04537494374000001 0.24146944539000004 ] }
+ rvec: Vec3[0.06782659, 0.04537494, 0.24146945] }
 CONFIGFile.readInMols(): Atom => { index: 21, name: 'H71', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.12041895482000001 -0.047430081740000005 0.26388083710000004 ] }
+ rvec: Vec3[0.12041895, -0.04743008, 0.26388084] }
 CONFIGFile.readInMols(): Atom => { index: 22, name: 'H72', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.14024701301 0.12358567149 0.21867987556000001 ] }
+ rvec: Vec3[0.14024701, 0.12358567, 0.21867988] }
 CONFIGFile.readInMols(): Atom => { index: 23, name: 'C8', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.02455072502 0.024011343480000003 0.12011859813000002 ] }
+ rvec: Vec3[-0.02455073, 0.02401134, 0.1201186] }
 CONFIGFile.readInMols(): Atom => { index: 24, name: 'H81', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09839712752000002 0.10408495973000001 0.11612800690000001 ] }
+ rvec: Vec3[-0.09839713, 0.10408496, 0.11612801] }
 CONFIGFile.readInMols(): Atom => { index: 25, name: 'H82', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.07544288208 -0.07190727198 0.12963739845 ] }
+ rvec: Vec3[-0.07544288, -0.07190727, 0.1296374] }
 CONFIGFile.readInMols(): Atom => { index: 26, name: 'C9', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.059308089290000005 0.025034255840000005 -0.00904274637 ] }
+ rvec: Vec3[0.05930809, 0.02503426, -0.00904275] }
 CONFIGFile.readInMols(): Atom => { index: 27, name: 'H91', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.12895606391 -0.05880269649 -0.0078078151000000005 ] }
+ rvec: Vec3[0.12895606, -0.0588027, -0.00780782] }
 CONFIGFile.readInMols(): Atom => { index: 28, name: 'H92', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.11504878921 0.11848551178 -0.01543314039 ] }
+ rvec: Vec3[0.11504879, 0.11848551, -0.01543314] }
 CONFIGFile.readInMols(): Atom => { index: 29, name: 'C10', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.033987737489999996 0.012473656690000001 -0.13092022605 ] }
+ rvec: Vec3[-0.03398774, 0.01247366, -0.13092023] }
 CONFIGFile.readInMols(): Atom => { index: 30, name: 'H101', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10301383409 0.09681398128000002 -0.13268307504000001 ] }
+ rvec: Vec3[-0.10301383, 0.09681398, -0.13268308] }
 CONFIGFile.readInMols(): Atom => { index: 31, name: 'H102', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09042166875 -0.08052608711 -0.12404570381 ] }
+ rvec: Vec3[-0.09042167, -0.08052609, -0.1240457] }
 CONFIGFile.readInMols(): Atom => { index: 32, name: 'C11', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.049971887920000006 0.01214746633 -0.26001970281000003 ] }
+ rvec: Vec3[0.04997189, 0.01214747, -0.2600197] }
 CONFIGFile.readInMols(): Atom => { index: 33, name: 'H111', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.11913041533 -0.07208245953 -0.25817100661 ] }
+ rvec: Vec3[0.11913042, -0.07208246, -0.25817101] }
 CONFIGFile.readInMols(): Atom => { index: 34, name: 'H112', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10625961218 0.10522868783 -0.2669895164 ] }
+ rvec: Vec3[0.10625961, 0.10522869, -0.26698952] }
 CONFIGFile.readInMols(): Atom => { index: 35, name: 'C12', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.04330447525 -0.00068422431 -0.38188383941000004 ] }
+ rvec: Vec3[-0.04330448, -0.00068422, -0.38188384] }
 CONFIGFile.readInMols(): Atom => { index: 36, name: 'H121', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.11248211603000001 0.08353035957 -0.38371629055 ] }
+ rvec: Vec3[-0.11248212, 0.08353036, -0.38371629] }
 CONFIGFile.readInMols(): Atom => { index: 37, name: 'H122', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09957095659000001 -0.09377939462000001 -0.37492881668 ] }
+ rvec: Vec3[-0.09957096, -0.09377939, -0.37492882] }
 CONFIGFile.readInMols(): Atom => { index: 38, name: 'C13', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.04065214148 -0.00096903136 -0.5109853707500001 ] }
+ rvec: Vec3[0.04065214, -0.00096903, -0.51098537] }
 CONFIGFile.readInMols(): Atom => { index: 39, name: 'H131', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10982572319 -0.08518700662 -0.50915555181 ] }
+ rvec: Vec3[0.10982572, -0.08518701, -0.50915555] }
 CONFIGFile.readInMols(): Atom => { index: 40, name: 'H132', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.09692311032 0.09212364497 -0.5179374697 ] }
+ rvec: Vec3[0.09692311, 0.09212364, -0.51793747] }
 CONFIGFile.readInMols(): Atom => { index: 41, name: 'C14', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.05262482696000001 -0.013792406909999999 -0.63284991931 ] }
+ rvec: Vec3[-0.05262483, -0.01379241, -0.63284992] }
 CONFIGFile.readInMols(): Atom => { index: 42, name: 'H141', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.12179782240000002 0.07042603906 -0.63468023653 ] }
+ rvec: Vec3[-0.12179782, 0.07042604, -0.63468024] }
 CONFIGFile.readInMols(): Atom => { index: 43, name: 'H142', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10889644745 -0.10688465544000002 -0.6258973665900001 ] }
+ rvec: Vec3[-0.10889645, -0.10688466, -0.62589737] }
 CONFIGFile.readInMols(): Atom => { index: 44, name: 'C15', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.03133188214 -0.014078483400000001 -0.76195138777 ] }
+ rvec: Vec3[0.03133188, -0.01407848, -0.76195139] }
 CONFIGFile.readInMols(): Atom => { index: 45, name: 'H151', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10050500209 -0.09829682534 -0.76012098981 ] }
+ rvec: Vec3[0.100505, -0.09829683, -0.76012099] }
 CONFIGFile.readInMols(): Atom => { index: 46, name: 'H152', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.08760336497 0.07901384165000001 -0.7689040301800001 ] }
+ rvec: Vec3[0.08760336, 0.07901384, -0.76890403] }
 CONFIGFile.readInMols(): Atom => { index: 47, name: 'C16', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.061945067750000006 -0.026902114020000003 -0.8838159237 ] }
+ rvec: Vec3[-0.06194507, -0.02690211, -0.88381592] }
 CONFIGFile.readInMols(): Atom => { index: 48, name: 'H161', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.13111820569 0.057316213490000004 -0.88564630637 ] }
+ rvec: Vec3[-0.13111821, 0.05731621, -0.88564631] }
 CONFIGFile.readInMols(): Atom => { index: 49, name: 'H162', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.1182165306 -0.11999445219 -0.8768632952100002 ] }
+ rvec: Vec3[-0.11821653, -0.11999445, -0.8768633] }
 CONFIGFile.readInMols(): Atom => { index: 50, name: 'H163', type: 'DTA', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.00252116526 -0.02710456917 -0.9751929384500001 ] }
+ rvec: Vec3[-0.00252117, -0.02710457, -0.97519294] }
 CONFIGFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ... 
 
 CONFIGFile.readInMols(): Read-in Mmols = 1, Matms = 50, MolNames = DTA
@@ -187,7 +187,7 @@ Rod.makeNew(cap2): Placing 1-th ring of 11 mols at zorg = 0.9003163161571061, th
 Rod.makeNew(cap2): Placing 2-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
 Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
 
-shape.py::main(): Replacing '_rod_' -> '_rod_nmr80_' in the output file name ...
+shape.py::main(): Replacing '_rod' -> '_rod_nmr80' in the output file name ...
 
 shape.py::main(): Total number of molecules = 80
 shape.py::main(): Molecule distribution = [80]
@@ -195,13 +195,13 @@ shape.py::main(): Molecule distribution = [80]
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 4000 atoms -> 18274.976000000017 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ 0.0075880682139754735 -0.003501584925200988 -0.2194855489074446 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ 0.007588534994797764 -0.003501800325574961 -0.2176160828947034 ]
+shape.py::main(): MolSys initial Rcom = Vec3[0.00758807, -0.00350158, -0.21948555]
+shape.py::main(): MolSys initial Rcog = Vec3[0.00758853, -0.0035018, -0.21761608]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-28.275839594331327, -28.275839594331327, -28.275839594331323] @ (2049, 2249, 49)
-MolecularSystem.getDims(): min_xyz, min_ids = [28.275839594331327, 28.275839594331327, 28.275839594331323] @ (1649, 1849, 3999)
+MolecularSystem.getDims(): min_xyz, min_ids = [-28.275839594331323, -28.275839594331323, -28.275839594331316] @ (2049, 2249, 49)
+MolecularSystem.getDims(): min_xyz, min_ids = [28.275839594331323, 28.275839594331323, 28.275839594331323] @ (1649, 1849, 3999)
 
-shape.py::main(): MolSys rcob = [0.0, 0.0, 0.0]
+shape.py::main(): MolSys rcob = [0.0, 0.0, 3.552713678800501e-15]
 shape.py::main(): MolSys bbox = [56.55167919 56.55167919 56.55167919]
 shape.py::main(): MolSys sbox = [66.55167919 66.55167919 66.55167919] -> [66.55167919 66.55167919 66.55167919]
 shape.py::main(): MolSys hbox = [33.27583959 33.27583959 33.27583959]
@@ -209,9 +209,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ -0.007588534994797764 0.003501800325574961 0.2176160828947034 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ -4.667808227966162e-07 2.154003730418954e-07 -0.0018694660127107578 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 2.1371793224034264e-16 3.560823511050693e-15 5.635492072997295e-14 ]
+shape.py::main(): MolSys final Rcob = Vec3[-0.00758853, 0.0035018, 0.21761608]
+shape.py::main(): MolSys final Rcom = Vec3[-4.7e-07, 2.2e-07, -0.00186947]
+shape.py::main(): MolSys final Rcog = Vec3[0.0, 0.0, 0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz' ...

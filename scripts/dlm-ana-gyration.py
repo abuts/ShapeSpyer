@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-ana-gyration.py [--in <input>] [--out <output>] 
+    dlm-ana-gyration.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                         (--lscale <lscale> | --water <water>)
                         [--masses <masses>] [--pca] [--plot <plot>]
 
 Determines radii of gyration (overall, those around coordinate axes, and
 optionally those around principal component axes) for a molecular structure 
 from DL_MESO_DPD results - either equilibration or production runs - after 
-finding its centre-of-mass for all available configurations/trajectory frames
+finding its centre-of-mass for available configurations/trajectory frames
 
 Options:
-    --in <input>            Folder with output files from DL_MESO_DPD 
-                            calculation - either a HISTORY file from a 
-                            production run or an export and FIELD file from 
-                            an equilibration run
-                            [default: dlm-prod]
+    --in <input>            File from DL_MESO_DPD calculation - a HISTORY file 
+                            from a production run, an export file from an 
+                            equilibration run, or a CONFIG file with an 
+                            initial configuration for a simulation
+                            [default: dlm-prod/HISTORY]
+    --fieldin <fieldin>     FIELD file for DL_MESO_DPD calculation: required
+                            if using an export or CONFIG file to obtain 
+                            information about species, not needed for HISTORY 
+                            file [default: dlm-prod/FIELD]
     --out <output>          Name of output file to write radii of gyration
                             [default: gyration.dat]
     --lscale <lscale>       DPD length scale for simulation given in nm to 
@@ -38,9 +42,10 @@ Options:
                             component axes if above option used, otherwise
                             will plot radii around coordinate axes
 
-michael.seaton@stfc.ac.uk, 11/06/24
+michael.seaton@stfc.ac.uk, 20/06/24
 """
 from docopt import docopt
+import dlmconfigread as dlmc
 import dlmexportread as dlme
 import dlmfieldread as dlmf
 import dlmhistoryread as dlmh
@@ -63,50 +68,71 @@ if __name__ == '__main__':
 
     args = docopt(__doc__)
     input = args["--in"]
+    fieldin = args["--fieldin"]
     output = args["--out"]
     pca = args["--pca"]
 
-    # see what is actually available in input folder: 
-    # first look for a HISTORY file, then if not available,
-    # try looking for an export and a FIELD file (latter will
-    # be needed to identify bead types)
+    # see what is actually available as an input file:
+    # check for HISTORY, export or CONFIG files - if using
+    # export or CONFIG, also look for a FIELD file to identify
+    # bead types and provide properties 
 
     dlmhistory = False
+    dlmexport = False
+    dlmconfig = False
     species = []
     speciesmass = []
-    if os.path.isfile(input+"/HISTORY"):
-        dlmhistory = True
-        bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast = dlmh.read_prepare(input+"/HISTORY")
-        if numframe<1:
-            print("WARNING: HISTORY file in {0:s} does not include any trajectory data - will try export/FIELD file instead".format(input))
-            dlmhistory = False
-        else:
-            # if we have found a valid HISTORY file, get hold of information on species, molecules etc.
-            # and initial system volume, then calculate initial particle density to help with scaling 
-            # and put together lists of species names and masses
-            nsyst, nusyst, _, _, _, keytrj, _, speciesprop, moleculeprop, particleprop, _, framesize, headerpos = dlmh.read_header(input+"/HISTORY", bo, ri, rd, intsize, longintsize, realsize, numframe)
-            _, dimx0, dimy0, dimz0, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, 0, framesize, headerpos, keytrj)
-            dr_max = math.sqrt(dimx0*dimx0+dimy0*dimy0+dimz0*dimz0)
-            rho = float(nsyst) / (dimx0*dimy0*dimz0)
-            for spec in range(len(speciesprop)):
-                species.append(speciesprop[spec][0])
-                #speciesmass.append(speciesprop[spec][1])
-
-    if not dlmhistory and os.path.isfile(input+"/export"):
-        if not os.path.isfile(input+"/FIELD"):
-            sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD export (restart) file in {0:s}".format(input))
-        else:
+    if os.path.isfile(input):
+        dlmhistory = (input[-7:] == 'HISTORY')
+        dlmexport = (input[-6:] == 'export')
+        dlmconfig = ('CONFIG' in input)
+        if dlmhistory:
+            bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast = dlmh.read_prepare(input)
+            if numframe<1:
+                sys.exit("ERROR: HISTORY file ({0:s}) does not include any trajectory data - try an export or CONFIG file instead".format(input))
+            else:
+                # if we have found a valid HISTORY file, get hold of information on species, molecules etc.
+                # and initial system volume, then calculate initial particle density to help with scaling 
+                # and put together lists of species names and masses
+                nsyst, nusyst, _, _, _, keytrj, _, speciesprop, moleculeprop, particleprop, _, framesize, headerpos = dlmh.read_header(input, bo, ri, rd, intsize, longintsize, realsize, numframe)
+                _, dimx0, dimy0, dimz0, _, _, _, _ = dlmh.read_frame(input, ri, rd, 0, framesize, headerpos, keytrj)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                for spec in range(len(speciesprop)):
+                    species.append(speciesprop[spec][0])
+        elif dlmexport:
+            if not os.path.isfile(fieldin):
+                sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD export (restart) file")
+            else:
             # if we have found a valid export file *and* a valid FIELD file, get hold of information
             # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
             # and put together lists of species names and masses
-            bo, ri, rd, intsize, realsize, text, nsyst, nusyst = dlme.read_prepare(input+"/export", False)
-            _, _, dimx0, dimy0, dimz0, _, _, _, _ = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
-            _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(input+"/FIELD")
-            dr_max = math.sqrt(dimx0*dimx0+dimy0*dimy0+dimz0*dimz0)
-            rho = float(nsyst) / (dimx0*dimy0*dimz0)
-            for spec in range(len(speciesprop)):
-                species.append(speciesprop[spec][0])
-                #speciesmass.append(speciesprop[spec][1])
+                bo, ri, rd, intsize, realsize, text, nsyst, nusyst = dlme.read_prepare(input, False)
+                _, _, dimx0, dimy0, dimz0, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
+                _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(fieldin)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                nusyst = 0
+                for spec in range(len(speciesprop)):
+                    species.append(speciesprop[spec][0])
+                    nusyst += speciesprop[spec][3]
+        elif dlmconfig:
+            if not os.path.isfile(fieldin):
+                sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD CONFIG file")
+            else:
+            # if we have found a valid CONFIG file *and* a valid FIELD file, get hold of information
+            # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
+            # and put together lists of species names and masses
+                _, _, _, dimx0, dimy0, dimz0, particledata = dlmc.read_config(input)
+                nsyst = len(particledata)
+                _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(fieldin)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                nusyst = 0
+                for spec in range(len(speciesprop)):
+                    species.append(speciesprop[spec][0])
+                    nusyst += speciesprop[spec][3]
+        else:
+            sys.exit("ERROR: Input file {0:s} not in a recognised DL_MESO_DPD format".format(input))
+    else:
+        sys.exit("ERROR: Cannot find the input file {0:s}".format(input))
 
     if len(species)==0:
         sys.exit("ERROR: Cannot find any DL_MESO_DPD simulation results in {0:s}".format(input))
@@ -167,22 +193,22 @@ if __name__ == '__main__':
 
     if dlmhistory:
         print("\nNumber of trajectory frames available = {0:d}".format(numframe))
-        time, _, _, _, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, numframe-1, framesize, headerpos, keytrj)
+        time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
         print("Using all available frames for radii of gyration (over {0:f} ns)\n".format(0.001*time*tscale))
-    else:
-        time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
+    elif dlmexport:
+        time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
         print("\nSimulation restart state available (at {0:f} ns) for radius of gyration\n".format(0.001*time*tscale))
+    elif dlmconfig:
+        print("\nSimulation initial configuration available for radius of gyration\n")
     if pca:
-        print("Will report radii of gyration based on principal component axes")
+        print("Will report radii of gyration based on principal component axes\n")
 
-    # prepare output file with values
+    # prepare text for output file with values
 
     if pca:
         so = '#         time           R_g         R_g,x         R_g,y         R_g,z         R_g,1         R_g,2         R_g,3\n'
     else:
         so = '#         time           R_g         R_g,x         R_g,y         R_g,z\n'
-
-    # HISTORY file option: run through all required trajectory frames
 
     # prepare lists with times and radii in preparation for plotting
     # (only to be used if option selected and only for HISTORY files)
@@ -196,6 +222,8 @@ if __name__ == '__main__':
     rg_2 = []
     rg_3 = []
 
+    # HISTORY file option: run through all required trajectory frames
+
     if dlmhistory:
 
         # set up species for all beads
@@ -206,7 +234,7 @@ if __name__ == '__main__':
         beadspecies = np.asarray(beadspecies)
         for frame in range(numframe):
             # get all available information from DL_MESO_DPD HISTORY frame
-            time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlmh.read_frame(input+"/HISTORY", ri, rd, frame, framesize, headerpos, keytrj)
+            time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlmh.read_frame(input, ri, rd, frame, framesize, headerpos, keytrj)
             # work through all particles that are in molecular structure
             # (with indices greater than nusyst) and find its centre-of-mass
             # taking the periodic boundary conditions into account
@@ -257,7 +285,7 @@ if __name__ == '__main__':
             rgz = lscale * math.sqrt((mrx2 + mry2) / mass)
             # if requested, use all components for moments of inertia to
             # create an inertia matrix in Cartesian coordinates, then
-            # find eigenvector (principal component axes) and eigenvectors
+            # find eigenvector (principal component axes) and eigenvalues
             # (principal moments of inertia) and use latter to calculate
             # radii of gyration
             if pca:
@@ -289,9 +317,9 @@ if __name__ == '__main__':
 
     # export file option: run through simulation restart configuration
 
-    else:
+    elif dlmexport:
         # get hold of particle data and sort through species
-        time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
+        time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
         beadspecies = [x[1] for x in particledata]
         nspec = np.zeros(numspecies)
         for i in range(numspecies):
@@ -347,14 +375,14 @@ if __name__ == '__main__':
         rgz = lscale * math.sqrt((mrx2 + mry2) / mass)
         # if requested, use all components for moments of inertia to
         # create an inertia matrix in Cartesian coordinates, then
-        # find eigenvector (principal component axes) and eigenvectors
+        # find eigenvector (principal component axes) and eigenvalues
         # (principal moments of inertia) and use latter to calculate
         # radii of gyration
         if pca:
             inertia = np.array([[mry2+mrz2, -mrxy, -mrxz],
                                 [-mrxy, mrx2+mrz2, -mryz],
                                 [-mrxz, -mryz, mrx2+mry2]])
-            pca, pinertia = eig(inertia)
+            pinertia, pcaxes  = eig(inertia)
             pinertia = -np.sort(-pinertia)
             rg1 = lscale*np.sqrt(pinertia[0]/mass)
             rg2 = lscale*np.sqrt(pinertia[1]/mass)
@@ -366,6 +394,88 @@ if __name__ == '__main__':
         else:
             so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
             print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
+
+    # CONFIG file option: run through simulation initial configuration
+
+    else:
+        _, _, _, dimx, dimy, dimz, particledata = dlmc.read_config(input)
+        # get hold of particle data and sort through species (given as names)
+        nspec = np.zeros(numspecies)
+        beadspecies = np.zeros(len(particledata), dtype=int)
+        for part in range(len(particledata)):
+            beadspecies[part] = species.index(particledata[part][1])
+        for i in range(numspecies):
+            nspec[i] = sum(x==i for x in beadspecies)
+        # work through all particles that are in molecular structure
+        # (with indices greater than nusyst) and find its centre-of-mass
+        # taking the periodic boundary conditions into account
+        xi_x = zeta_x = 0.0
+        xi_y = zeta_y = 0.0
+        xi_z = zeta_z = 0.0
+        mass = 0.0
+        for part in range(nusyst, nsyst):
+            theta_x = (2.0*particledata[part][2]/dimx + 1.0) * np.pi
+            theta_y = (2.0*particledata[part][3]/dimy + 1.0) * np.pi
+            theta_z = (2.0*particledata[part][4]/dimz + 1.0) * np.pi
+            mass_i = speciesmass[beadspecies[part]]
+            xi_x += np.cos(theta_x) * mass_i
+            zeta_x += np.sin(theta_x) * mass_i
+            xi_y += np.cos(theta_y) * mass_i
+            zeta_y += np.sin(theta_y) * mass_i
+            xi_z += np.cos(theta_z) * mass_i
+            zeta_z += np.sin(theta_z) * mass_i
+            mass += mass_i
+        omega_x = math.atan2(-zeta_x, -xi_x) + math.pi
+        omega_y = math.atan2(-zeta_y, -xi_y) + math.pi
+        omega_z = math.atan2(-zeta_z, -xi_z) + math.pi
+        com_x = 0.5 * dimx * (omega_x / math.pi - 1.0)
+        com_y = 0.5 * dimy * (omega_y / math.pi - 1.0)
+        com_z = 0.5 * dimz * (omega_z / math.pi - 1.0)
+        # find vectors for all particles in structure from its centre-of-mass
+        # and use to find components for moments of inertia
+        com = np.asarray([com_x, com_y, com_z])
+        box_size = np.asarray([dimx, dimy, dimz])
+        dxyz = np.array([(x[2:5]-com + 0.5*box_size)%box_size-box_size//2 for x in particledata[nusyst:nsyst]])
+        mrx2 = mry2 = mrz2 = 0.0
+        mrxy = mrxz = mryz = 0.0
+        for part in range(nusyst,nsyst):
+            mass_i = speciesmass[beadspecies[part]] 
+            mrx2 += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][0]
+            mry2 += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][1]  
+            mrz2 += mass_i*dxyz[part-nusyst][2]*dxyz[part-nusyst][2]  
+            mrxy += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][1]
+            mrxz += mass_i*dxyz[part-nusyst][0]*dxyz[part-nusyst][2]
+            mryz += mass_i*dxyz[part-nusyst][1]*dxyz[part-nusyst][2]
+        # calculate radii of gyration about coordinate (Cartesian) axes:
+        # overall radius of gyration and components (sums of squares 
+        # orthogonal to each axis): note we have already calculated  
+        # total mass so we did not need to re-calculate this
+        rgyr = lscale * math.sqrt((mrx2 + mry2 + mrz2) / mass)
+        rgx = lscale * math.sqrt((mry2 + mrz2) / mass)
+        rgy = lscale * math.sqrt((mrx2 + mrz2) / mass)
+        rgz = lscale * math.sqrt((mrx2 + mry2) / mass)
+        # if requested, use all components for moments of inertia to
+        # create an inertia matrix in Cartesian coordinates, then
+        # find eigenvector (principal component axes) and eigenvalues
+        # (principal moments of inertia) and use latter to calculate
+        # radii of gyration
+        if pca:
+            inertia = np.array([[mry2+mrz2, -mrxy, -mrxz],
+                                [-mrxy, mrx2+mrz2, -mryz],
+                                [-mrxz, -mryz, mrx2+mry2]])
+            pinertia, pcaxes  = eig(inertia)
+            pinertia = -np.sort(-pinertia)
+            rg1 = lscale*np.sqrt(pinertia[0]/mass)
+            rg2 = lscale*np.sqrt(pinertia[1]/mass)
+            rg3 = lscale*np.sqrt(pinertia[2]/mass)
+        # add values to output file and print to screen (assuming 
+        # CONFIG file corresponds to zero time)
+        if pca:
+            so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.0, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
+            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.0, rgyr, rg1, rg2, rg3))
+        else:
+            so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.0, rgyr, rgx, rgy, rgz)
+            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.0, rgyr, rgx, rgy, rgz))
 
     # output resulting radii of gyration to tab-delimited file
 

@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-ana-mass-density.py [--in <input>] [--out <output>] 
+    dlm-ana-mass-density.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                             (--lscale <lscale> | --water <water>)
                             [--averaged] [--frame <frame>] [--dr <dr>] 
                             [--rmax <rmax>] [--masses <masses>] [--plot <plot>]
 
 Determines mass density profiles from DL_MESO_DPD results - either 
 equilibration or production runs - by finding radial distribution functions
-of species from centre-of-mass of molecular structure
+of species from centre-of-mass of molecular structure using provided
+configurations/trajectory frames
 
 Options:
-    --in <input>            Folder with output files from DL_MESO_DPD 
-                            calculation - either a HISTORY file from a 
-                            production run or an export and FIELD file from 
-                            an equilibration run 
-                            [default: dlm-prod]
+    --in <input>            File from DL_MESO_DPD calculation - a HISTORY file 
+                            from a production run, an export file from an 
+                            equilibration run, or a CONFIG file with an 
+                            initial configuration for a simulation
+                            [default: dlm-prod/HISTORY]
+    --fieldin <fieldin>     FIELD file for DL_MESO_DPD calculation: required
+                            if using an export or CONFIG file to obtain 
+                            information about species, not needed for HISTORY 
+                            file [default: dlm-prod/FIELD]
     --out <output>          Name of output file to write mass density profiles
                             [default: massdensity.dat]
     --lscale <lscale>       DPD length scale for simulation given in nm to 
@@ -45,6 +50,7 @@ michael.seaton@stfc.ac.uk, 07/06/24
 """
 from docopt import docopt
 from tqdm import tqdm
+import dlmconfigread as dlmc
 import dlmexportread as dlme
 import dlmfieldread as dlmf
 import dlmhistoryread as dlmh
@@ -66,49 +72,70 @@ if __name__ == '__main__':
 
     args = docopt(__doc__)
     input = args["--in"]
+    fieldin = args["--fieldin"]
     output = args["--out"]
 
-    # see what is actually available in input folder: 
-    # first look for a HISTORY file, then if not available,
-    # try looking for an export and a FIELD file (latter will
-    # be needed to identify bead types)
+    # see what is actually available as an input file:
+    # check for HISTORY, export or CONFIG files - if using
+    # export or CONFIG, also look for a FIELD file to identify
+    # bead types and provide properties 
 
     dlmhistory = False
+    dlmexport = False
+    dlmconfig = False
     species = []
     speciesmass = []
-    if os.path.isfile(input+"/HISTORY"):
-        dlmhistory = True
-        bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast = dlmh.read_prepare(input+"/HISTORY")
-        if numframe<1:
-            print("WARNING: HISTORY file in {0:s} does not include any trajectory data - will try export/FIELD file instead".format(input))
-            dlmhistory = False
-        else:
-            # if we have found a valid HISTORY file, get hold of information on species, molecules etc.
-            # and initial system volume, then calculate initial particle density to help with scaling 
-            # and put together lists of species names and masses
-            nsyst, nusyst, _, _, _, keytrj, _, speciesprop, moleculeprop, particleprop, _, framesize, headerpos = dlmh.read_header(input+"/HISTORY", bo, ri, rd, intsize, longintsize, realsize, numframe)
-            _, dimx0, dimy0, dimz0, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, 0, framesize, headerpos, keytrj)
-            dr_max = math.sqrt(dimx0*dimx0+dimy0*dimy0+dimz0*dimz0)
-            rho = float(nsyst) / (dimx0*dimy0*dimz0)
-            for spec in range(len(speciesprop)):
-                species.append(speciesprop[spec][0])
-                #speciesmass.append(speciesprop[spec][1])
-
-    if not dlmhistory and os.path.isfile(input+"/export"):
-        if not os.path.isfile(input+"/FIELD"):
-            sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD export (restart) file in {0:s}".format(input))
-        else:
+    if os.path.isfile(input):
+        dlmhistory = (input[-7:] == 'HISTORY')
+        dlmexport = (input[-6:] == 'export')
+        dlmconfig = ('CONFIG' in input)
+        if dlmhistory:
+            bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast = dlmh.read_prepare(input)
+            if numframe<1:
+                sys.exit("ERROR: HISTORY file ({0:s}) does not include any trajectory data - try an export or CONFIG file instead".format(input))
+            else:
+                # if we have found a valid HISTORY file, get hold of information on species, molecules etc.
+                # and initial system volume, then calculate initial particle density to help with scaling 
+                # and put together lists of species names and masses
+                nsyst, nusyst, _, _, _, keytrj, _, speciesprop, moleculeprop, particleprop, _, framesize, headerpos = dlmh.read_header(input, bo, ri, rd, intsize, longintsize, realsize, numframe)
+                _, dimx0, dimy0, dimz0, _, _, _, _ = dlmh.read_frame(input, ri, rd, 0, framesize, headerpos, keytrj)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                for spec in range(len(speciesprop)):
+                    species.append(speciesprop[spec][0])
+        elif dlmexport:
+            if not os.path.isfile(fieldin):
+                sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD export (restart) file")
+            else:
             # if we have found a valid export file *and* a valid FIELD file, get hold of information
             # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
             # and put together lists of species names and masses
-            bo, ri, rd, intsize, realsize, text, nsyst, nusyst = dlme.read_prepare(input+"/export", False)
-            _, _, dimx0, dimy0, dimz0, _, _, _, _ = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
-            _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(input+"/FIELD")
-            dr_max = math.sqrt(dimx0*dimx0+dimy0*dimy0+dimz0*dimz0)
-            rho = float(nsyst) / (dimx0*dimy0*dimz0)
-            for spec in range(len(speciesprop)):
-                species.append(speciesprop[spec][0])
-                #speciesmass.append(speciesprop[spec][1])
+                bo, ri, rd, intsize, realsize, text, nsyst, nusyst = dlme.read_prepare(input, False)
+                _, _, dimx0, dimy0, dimz0, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
+                _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(fieldin)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                nusyst = 0
+                for spec in range(len(speciesprop)):
+                    species.append(speciesprop[spec][0])
+                    nusyst += speciesprop[spec][3]
+        elif dlmconfig:
+            if not os.path.isfile(fieldin):
+                sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD CONFIG file")
+            else:
+            # if we have found a valid CONFIG file *and* a valid FIELD file, get hold of information
+            # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
+            # and put together lists of species names and masses
+                _, _, _, dimx0, dimy0, dimz0, particledata = dlmc.read_config(input)
+                nsyst = len(particledata)
+                _, speciesprop, moleculeprop, _, _, _, _, _ = dlmf.read_field(fieldin)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                nusyst = 0
+                for spec in range(len(speciesprop)):
+                    species.append(speciesprop[spec][0])
+                    nusyst += speciesprop[spec][3]
+        else:
+            sys.exit("ERROR: Input file {0:s} not in a recognised DL_MESO_DPD format".format(input))
+    else:
+        sys.exit("ERROR: Cannot find the input file {0:s}".format(input))
 
     if len(species)==0:
         sys.exit("ERROR: Cannot find any DL_MESO_DPD simulation results in {0:s}".format(input))
@@ -159,14 +186,14 @@ if __name__ == '__main__':
     dr = rmax / bins
 
     # check if averaging values from trajectory file or just using single frame
-    # (last one by default): no such option if restart file is in use
+    # (last one by default): no such option if restart or configuration file is in use
 
     averaged = args["--averaged"] and dlmhistory
 
     if averaged:
         first = 0
         last = numframe
-    else:
+    elif dlmhistory:
         framenum = int(args["--frame"])
         if framenum == 0:
             framenum = numframe
@@ -195,21 +222,23 @@ if __name__ == '__main__':
     print("\nGrid spacing for mass density profile = {0:f} nm".format(dr))
     print("Maximum possible distance available = {0:f} nm".format(rmax))
     print("Number of histogram bins = {0:d}".format(numbins))
-    
+
     if dlmhistory:
         print("\nNumber of trajectory frames available = {0:d}".format(numframe))
         if averaged:
-            time, _, _, _, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, numframe-1, framesize, headerpos, keytrj)
+            time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
             print("Using all available frames for mass density profile (over {0:f} ns)\n".format(0.001*time*tscale))
         elif framenum==numframe:
-            time, _, _, _, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, numframe-1, framesize, headerpos, keytrj)
+            time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, numframe-1, framesize, headerpos, keytrj)
             print("Using final available frame for mass density profile (after {0:f} ns)\n".format(0.001*time*tscale))
         else:
-            time, _, _, _, _, _, _, _ = dlmh.read_frame(input+"/HISTORY", ri, rd, framenum-1, framesize, headerpos, keytrj)
+            time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, framenum-1, framesize, headerpos, keytrj)
             print("Using frame {0:d} for mass density profile (after {0:f} ns)\n".format(framenum, 0.001*time*tscale))
-    else:
-        time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
+    elif dlmexport:
+        time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
         print("\nSimulation restart state available (at {0:f} ns) for mass density profile\n".format(0.001*time*tscale))
+    elif dlmconfig:
+        print("\nSimulation initial configuration available for mass density profile\n")
 
     # set up data array to collect numbers of particles in histogram ranges
  
@@ -218,7 +247,6 @@ if __name__ == '__main__':
     # HISTORY file option: run through all required trajectory frames
 
     if dlmhistory:
-
         # set up species for all beads
         beadspecies = [x[1] for x in particleprop]
         nspec = np.zeros(numspecies)
@@ -227,7 +255,7 @@ if __name__ == '__main__':
         beadspecies = np.asarray(beadspecies)
         for frame in tqdm(range(first, last)):
             # get all available information from DL_MESO_DPD HISTORY frame
-            time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlmh.read_frame(input+"/HISTORY", ri, rd, frame, framesize, headerpos, keytrj)
+            time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlmh.read_frame(input, ri, rd, frame, framesize, headerpos, keytrj)
             # work through all particles that are in molecular structure
             # (with indices greater than nusyst) and find its centre-of-mass
             # taking the periodic boundary conditions into account
@@ -253,7 +281,6 @@ if __name__ == '__main__':
             com_x = 0.5 * dimx * (omega_x / math.pi - 1.0)
             com_y = 0.5 * dimy * (omega_y / math.pi - 1.0)
             com_z = 0.5 * dimz * (omega_z / math.pi - 1.0)
-            #print(com_x, com_y, com_z)
             # now run through all particles in the system, identify its
             # species, find its distance from the centre-of-mass
             # (taking periodic boundaries into account) and assign to
@@ -273,9 +300,9 @@ if __name__ == '__main__':
 
     # export file option: run through simulation restart configuration
 
-    else:
+    elif dlmexport:
         # get hold of particle data and sort through species
-        time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlme.read_configuration(input+"/export", bo, ri, rd, intsize, realsize)
+        time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
         beadspecies = [x[1] for x in particledata]
         nspec = np.zeros(numspecies)
         for i in range(numspecies):
@@ -320,16 +347,66 @@ if __name__ == '__main__':
             bin_i = min(int(dr_i/dr), numbins) # use additional bin for all distances above rmax
             rdf[spec][bin_i] += 1.0
 
+    # CONFIG file option: run through simulation initial configuration
+
+    else:
+        _, _, _, dimx, dimy, dimz, particledata = dlmc.read_config(input)
+        # get hold of particle data and sort through species (given as names)
+        nspec = np.zeros(numspecies)
+        beadspecies = np.zeros(len(particledata), dtype=int)
+        for part in range(len(particledata)):
+            beadspecies[part] = species.index(particledata[part][1])
+        for i in range(numspecies):
+            nspec[i] = sum(x==i for x in beadspecies)
+        # work through all particles that are in molecular structure
+        # (with indices greater than nusyst) and find its centre-of-mass
+        # taking the periodic boundary conditions into account
+        xi_x = zeta_x = 0.0
+        xi_y = zeta_y = 0.0
+        xi_z = zeta_z = 0.0
+        mass = 0.0
+        for part in range(nusyst, nsyst):
+            theta_x = (2.0*particledata[part][2]/dimx + 1.0) * np.pi
+            theta_y = (2.0*particledata[part][3]/dimy + 1.0) * np.pi
+            theta_z = (2.0*particledata[part][4]/dimz + 1.0) * np.pi
+            mass_i = speciesmass[beadspecies[part]]
+            xi_x += np.cos(theta_x) * mass_i
+            zeta_x += np.sin(theta_x) * mass_i
+            xi_y += np.cos(theta_y) * mass_i
+            zeta_y += np.sin(theta_y) * mass_i
+            xi_z += np.cos(theta_z) * mass_i
+            zeta_z += np.sin(theta_z) * mass_i
+            mass += mass_i
+        omega_x = math.atan2(-zeta_x, -xi_x) + math.pi
+        omega_y = math.atan2(-zeta_y, -xi_y) + math.pi
+        omega_z = math.atan2(-zeta_z, -xi_z) + math.pi
+        com_x = 0.5 * dimx * (omega_x / math.pi - 1.0)
+        com_y = 0.5 * dimy * (omega_y / math.pi - 1.0)
+        com_z = 0.5 * dimz * (omega_z / math.pi - 1.0)
+        # now run through all particles in the system, identify its
+        # species, find its distance from the centre-of-mass
+        # (taking periodic boundaries into account) and assign to
+        # the required histogram bin
+        com = np.asarray([com_x, com_y, com_z])
+        box_size = np.asarray([dimx, dimy, dimz])
+        for part in range(nsyst):
+            dxyz = particledata[part][2:5] - com
+            dxyz = (dxyz + 0.5*box_size)%box_size - 0.5*box_size
+            dr_i = lscale*np.sqrt(dxyz[0]*dxyz[0] + dxyz[1]*dxyz[1] + dxyz[2]*dxyz[2])
+            spec = beadspecies[part]
+            bin_i = min(int(dr_i/dr), numbins) # use additional bin for all distances above rmax
+            rdf[spec][bin_i] += 1.0
+
     # convert numbers of beads in each histogram bin to densities,
     # taking masses of beads and volumes of spherical shells into account 
 
-    binlims = np.linspace(0.0, rmax, numbins+2)
+    binlims = np.linspace(0.0, rmax, numbins+1)
     r = binlims[:-1] + 0.5 * dr
 
     rdfall = np.zeros(numbins)
 
     for spec in range(numspecies):
-        rdf[spec] = 0.01 * speciesmass[spec] * rdf[spec] / (4.0 * np.pi * dr * (r * r + dr * dr / 12.0) * 6.02214076)
+        rdf[spec][0:numbins] = 0.01 * speciesmass[spec] * rdf[spec][0:numbins] / (4.0 * np.pi * dr * (r * r + dr * dr / 12.0) * 6.02214076)
         rdfall[0:numbins] += rdf[spec][0:numbins]
 
     # output resulting density profiles to tab-delimited file

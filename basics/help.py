@@ -11,7 +11,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -28,7 +28,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -39,7 +39,6 @@ __version__ = "0.1.4 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 class beauty:
    END     = '\033[0m' # STOP BEAUTIFYING
@@ -168,6 +167,8 @@ class help:
    LAYERS     = "number of (mono-)layers in the output 'ves' structure {1*}"
    opt_nside  = "    n/a     | --nside=NSIDE>   : "
    NSIDE      = "number of molecules on the side of a bilayer"
+   opt_zsep   = "    n/a     | --zsep=<ZSEP>   : "
+   ZSEP       = "xy distance between molecules in a bilayer" #HERE
    opt_origin = "    n/a     | --origin=<ORIGIN> : "
    ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
    opt_offset = "    n/a     | --offset=<OFFSET> : "
@@ -211,6 +212,8 @@ class help:
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
    opt_alignz = "    n/a     | --alignz          : "
    ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
+   opt_dnames = "    n/a     | --dnames=<DNAMES> : "
+   DNAMES     = "list of density names to calculate {NONE*}; example: '[C,H,O]'"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
@@ -262,6 +265,7 @@ class help:
        print(self.opt_pin + self.PINNED)
        print(self.opt_fxz + self.FLATTEN)
        print(self.opt_alignz + self.ALIGNZ)
+       print(self.opt_dnames + self.DNAMES)
        print("============\n")
 
    def disclaimer(self):

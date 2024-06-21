@@ -1,0 +1,13 @@
+5,6c5
+<   names:
+<   - NONE
+---
+>   names: NONE
+48c47
+<   base: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A
+---
+>   base: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A
+50c49
+<   file: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A
+---
+>   file: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A

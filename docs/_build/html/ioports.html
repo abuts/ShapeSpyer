@@ -1,19 +1,18 @@
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html>
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>ioports package &#8212; shapespyer 0.1.5 (Beta) documentation</title>
-    <link rel="stylesheet" href="_static/nature.css" type="text/css" />
-    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-    <script type="text/javascript" src="_static/jquery.js"></script>
-    <script type="text/javascript" src="_static/underscore.js"></script>
-    <script type="text/javascript" src="_static/doctools.js"></script>
-    <script type="text/javascript" src="_static/language_data.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>ioports package &#8212; shapespyer 0.1.6 (Beta) documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="stage package" href="stage.html" />
@@ -34,8 +33,9 @@
         <li class="right" >
           <a href="designs.html" title="designs package"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ioports package</a></li> 
       </ul>
     </div>  
 
@@ -44,68 +44,71 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="ioports-package">
+  <section id="ioports-package">
 <h1>ioports package<a class="headerlink" href="#ioports-package" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="module-ioports.iogro">
+<section id="module-ioports.iogro">
 <span id="ioports-iogro-module"></span><h2>ioports.iogro module<a class="headerlink" href="#module-ioports.iogro" title="Permalink to this headline">¶</a></h2>
-<span class="target" id="module-iogro"></span><dl class="class">
-<dt id="ioports.iogro.groFile">
-<em class="property">class </em><code class="descclassname">ioports.iogro.</code><code class="descname">groFile</code><span class="sig-paren">(</span><em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile" title="Permalink to this definition">¶</a></dt>
+<span class="target" id="module-iogro"></span><dl class="py class">
+<dt class="sig sig-object py" id="ioports.iogro.groFile">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ioports.iogro.</span></span><span class="sig-name descname"><span class="pre">groFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ioports.iofiles.ioFile</span></code></p>
 <p>Class <strong>groFile(ioFile)</strong> abstracts I/O operations on Gromacs files.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>fname</strong> (<em>string</em>) – Full name of the file, possibly including the path to it</li>
-<li><strong>fmode</strong> (<em>string</em>) – Mode for file operations, must be in [‘r’,’w’,’a’]</li>
-<li><strong>try_open</strong> (<em>boolean</em>) – Flag to open the file upon creating the file object</li>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fname</strong> (<em>string</em>) – Full name of the file, possibly including the path to it</p></li>
+<li><p><strong>fmode</strong> (<em>string</em>) – Mode for file operations, must be in [‘r’,’w’,’a’]</p></li>
+<li><p><strong>try_open</strong> (<em>boolean</em>) – Flag to open the file upon creating the file object</p></li>
 </ul>
-</td>
-</tr>
-</tbody>
-</table>
-<dl class="method">
-<dt id="ioports.iogro.groFile.readInMols">
-<code class="descname">readInMols</code><span class="sig-paren">(</span><em>rems=[]</em>, <em>mols=[]</em>, <em>box=[]</em>, <em>resnames=()</em>, <em>resids=()</em><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile.readInMols" title="Permalink to this definition">¶</a></dt>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ioports.iogro.groFile.readInMols">
+<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile.readInMols" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="ioports.iogro.groFile.writeOutMols">
-<code class="descname">writeOutMols</code><span class="sig-paren">(</span><em>rem</em>, <em>gbox</em>, <em>mols</em><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile.writeOutMols" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="ioports.iogro.groFile.writeOutMols">
+<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gbox</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile.writeOutMols" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="ioports.iogro.groFile.close">
-<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile.close" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="ioports.iogro.groFile.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ioports.iogro.groFile.close" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
-</div>
-</div>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
         </div>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-  <h3><a href="index.html">Table of Contents</a></h3>
-  <ul>
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
 <li><a class="reference internal" href="#">ioports package</a><ul>
 <li><a class="reference internal" href="#module-ioports.iogro">ioports.iogro module</a></li>
 </ul>
 </li>
 </ul>
 
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="designs.html"
-                        title="previous chapter">designs package</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="stage.html"
-                        title="next chapter">stage package</a></p>
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="designs.html"
+                          title="previous chapter">designs package</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="stage.html"
+                          title="next chapter">stage package</a></p>
+  </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
     <ul class="this-page-menu">
@@ -114,17 +117,15 @@
     </ul>
    </div>
 <div id="searchbox" style="display: none" role="search">
-  <h3>Quick search</h3>
+  <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
-      <input type="text" name="q" />
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
       <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
     </form>
     </div>
 </div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
+<script>$('#searchbox').show(0);</script>
         </div>
       </div>
       <div class="clearer"></div>
@@ -144,13 +145,14 @@
         <li class="right" >
           <a href="designs.html" title="designs package"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ioports package</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
+        &#169; Copyright 2020-2024, Dr Andrey Brukhno.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
     </div>
   </body>
 </html>

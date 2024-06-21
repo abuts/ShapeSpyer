@@ -1,19 +1,18 @@
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html>
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>stage package &#8212; shapespyer 0.1.5 (Beta) documentation</title>
-    <link rel="stylesheet" href="_static/nature.css" type="text/css" />
-    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-    <script type="text/javascript" src="_static/jquery.js"></script>
-    <script type="text/javascript" src="_static/underscore.js"></script>
-    <script type="text/javascript" src="_static/doctools.js"></script>
-    <script type="text/javascript" src="_static/language_data.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>stage package &#8212; shapespyer 0.1.6 (Beta) documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="prev" title="ioports package" href="ioports.html" /> 
@@ -30,8 +29,9 @@
         <li class="right" >
           <a href="ioports.html" title="ioports package"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">stage package</a></li> 
       </ul>
     </div>  
 
@@ -40,577 +40,1022 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="stage-package">
+  <section id="stage-package">
 <h1>stage package<a class="headerlink" href="#stage-package" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="module-stage.protospecies">
+<section id="module-stage.protospecies">
 <span id="stage-protospecies-module"></span><h2>stage.protospecies module<a class="headerlink" href="#module-stage.protospecies" title="Permalink to this headline">¶</a></h2>
-<span class="target" id="module-protospecies"></span><dl class="class">
-<dt id="stage.protospecies.Atom">
-<em class="property">class </em><code class="descclassname">stage.protospecies.</code><code class="descname">Atom</code><span class="sig-paren">(</span><em>aname='none'</em>, <em>atype='none'</em>, <em>amass=1.0</em>, <em>achrg=0.0</em>, <em>aindx=-1</em>, <em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<dl class="method">
-<dt id="stage.protospecies.Atom.copy">
-<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.copy" title="Permalink to this definition">¶</a></dt>
+<span class="target" id="module-protospecies"></span><p>The module contains the hierarchy of the following classes: Atom &gt; AtomSet &gt; Molecule &gt; MoleculeSet &gt; MolecularSystem
+where <cite>&gt;</cite> denotes inheritance relations: Parent &gt; Child.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="stage.protospecies.Atom">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stage.protospecies.</span></span><span class="sig-name descname"><span class="pre">Atom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">achrg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aindx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-</span> <span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arvec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class <strong>Atom</strong> - defines attributes and methods for <cite>atom</cite> objects</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>aname</strong> (<em>str</em>) – atom name - to appear in configuration file(s)</p></li>
+<li><p><strong>atype</strong> (<em>str</em>) – atom type - to appear in topology file(s)</p></li>
+<li><p><strong>amass</strong> (<em>float</em>) – atom mass {1 a.u.} - set by look up in either periodic table or topology file(s)</p></li>
+<li><p><strong>achrg</strong> (<em>float</em>) – atom electrical charge {0 e} - set by look up in either periodic table or topology file(s)</p></li>
+<li><p><strong>aindx</strong> (<em>int</em>) – atom index in AtomSet or Molecule object it belongs to</p></li>
+<li><p><strong>arvec</strong> (<a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><em>Vec3</em></a><em>(</em><em>x</em><em>, </em><em>y</em><em>, </em><em>z</em><em>)</em>) – atom Cartesian coordinates</p></li>
+<li><p><strong>be_verbose</strong> (<em>bool</em>) – flag to toggle output verbosity [<strong>TODO: check for consistency</strong>]</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.copy" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> a new Atom object with the same attributes as <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setIndex">
+<span class="sig-name descname"><span class="pre">setIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aindx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setIndex" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.setIndex">
-<code class="descname">setIndex</code><span class="sig-paren">(</span><em>aindx: int</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.setIndex" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.getIndex">
+<span class="sig-name descname"><span class="pre">getIndex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.getIndex" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.getIndex">
-<code class="descname">getIndex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.getIndex" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setName">
+<span class="sig-name descname"><span class="pre">setName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setName" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.setName">
-<code class="descname">setName</code><span class="sig-paren">(</span><em>aname: str</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.setName" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.getName">
+<span class="sig-name descname"><span class="pre">getName</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.getName" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.getName">
-<code class="descname">getName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.getName" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setType">
+<span class="sig-name descname"><span class="pre">setType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setType" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.setType">
-<code class="descname">setType</code><span class="sig-paren">(</span><em>atype: str</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.setType" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.getType">
+<span class="sig-name descname"><span class="pre">getType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.getType" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.getType">
-<code class="descname">getType</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.getType" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setMassElem">
+<span class="sig-name descname"><span class="pre">setMassElem</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setMassElem" title="Permalink to this definition">¶</a></dt>
+<dd><p>Attempts to assign atom masse from the periodic table (see module mendeleyev.Chemistry).
+If atom is not found in the periodic table (by the first one or two letters of its name),
+the atom mass remains the same, as it was prior to the call.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><em>True - if the atom mass has been successfully (re-)set to the corresponding element’s mass</em></p></li>
+<li><p><em>False - otherwise</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setMass">
+<span class="sig-name descname"><span class="pre">setMass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setMass" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.setMass">
-<code class="descname">setMass</code><span class="sig-paren">(</span><em>amass: float</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.setMass" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.getMass">
+<span class="sig-name descname"><span class="pre">getMass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.getMass" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.getMass">
-<code class="descname">getMass</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.getMass" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setCharge">
+<span class="sig-name descname"><span class="pre">setCharge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">achrg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setCharge" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.setCharge">
-<code class="descname">setCharge</code><span class="sig-paren">(</span><em>achrg: float</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.setCharge" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.getCharge">
+<span class="sig-name descname"><span class="pre">getCharge</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.getCharge" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.getCharge">
-<code class="descname">getCharge</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.getCharge" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.setRvec">
+<span class="sig-name descname"><span class="pre">setRvec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arvec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Atom.setRvec" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Atom.setRvec">
-<code class="descname">setRvec</code><span class="sig-paren">(</span><em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.setRvec" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protospecies.Atom.getRvec">
-<code class="descname">getRvec</code><span class="sig-paren">(</span><em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Atom.getRvec" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Atom.getRvec">
+<span class="sig-name descname"><span class="pre">getRvec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.Atom.getRvec" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="stage.protospecies.AtomSet">
-<em class="property">class </em><code class="descclassname">stage.protospecies.</code><code class="descname">AtomSet</code><span class="sig-paren">(</span><em>aname='none'</em>, <em>atype='none'</em>, <em>amass=0.0</em>, <em>achrg=0.0</em>, <em>nitems=0</em>, <em>atoms=None</em>, <em>arvecs=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet" title="Permalink to this definition">¶</a></dt>
+<dl class="py class">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stage.protospecies.</span></span><span class="sig-name descname"><span class="pre">AtomSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">achrg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nitems</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atoms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arvecs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aindx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-</span> <span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#stage.protospecies.Atom" title="stage.protospecies.Atom"><code class="xref py py-class docutils literal notranslate"><span class="pre">stage.protospecies.Atom</span></code></a></p>
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getBoneBeg">
-<code class="descname">getBoneBeg</code><span class="sig-paren">(</span><em>ib: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getBoneBeg" title="Permalink to this definition">¶</a></dt>
+<p>Class <strong>AtomSet</strong> - defines attributes and methods for an <cite>atom set</cite> object.
+It extends class <strong>Atom</strong> by providing an iterable collection (list) of atoms,
+each with its own attributes.</p>
+<p><strong>AtomSet</strong> is also a <em>parent</em> class for class <strong>Molecule</strong> (see below).
+In contrast to Molecule, AtomSet does not assume any internal structure
+or bonding between atoms, so no intrinsic geometrical topology can be
+imposed within an AtomSet object.</p>
+<p>Most of the AtomSet attributes extend the Atom attributes appropriately ‘promoted’,
+e.g. by summation over all the atoms present (see <cite>mass</cite>, <cite>charge</cite>, <cite>rvec</cite>).</p>
+<p><strong>NOTE 1:</strong> AtomSet object can be initiated in four different scenarios:</p>
+<p>1) with a single atom (<cite>atoms</cite> = <cite>Atom</cite>), then <cite>nitems</cite> -&gt; 1 (i.e. reset to 1),
+more atoms can be added and their positions (re-)set later on. In this case
+the created AtomSet object and all atom objects added to it can have distinct attributes.</p>
+<p>2) with a list of atoms (<cite>atoms</cite> = [<cite>Atom</cite>, <cite>Atom</cite>, …],
+then <cite>nitems</cite> -&gt; len(<cite>atoms</cite>)). In this case the created AtomSet object and all atom objects
+added to it can have distinct attributes.</p>
+<p>3) with a list of atom positions (<cite>arvecs</cite> = [<cite>Vec3</cite>, <cite>Vec3</cite>, …] and <cite>atoms = None</cite>),
+then <cite>nitems</cite> -&gt; len(<cite>arvecs</cite>) and all initially populated atoms will have the same attributes
+(i.e. <cite>aname</cite>, <cite>atype</cite>, <cite>amass</cite> and <cite>achrg</cite> as in the AtomSet initialisation call);
+more atoms can be added later on.</p>
+<p>4) if <cite>atoms</cite> = <cite>None</cite> and <cite>arvecs</cite> = <cite>None</cite>, while <cite>nitems</cite> &gt; 0, then
+all initially populated atoms will have the same attributes (i.e. <cite>aname</cite>, <cite>atype</cite>,
+<cite>amass</cite> and <cite>achrg</cite> as in the AtomSet initialisation call); more atoms can be added
+and their positions (re-)set later on.</p>
+<p><strong>NOTE 2:</strong> AtomSet <em>rvec</em> is equivalent to its center of mass (COM),
+see <strong>getRvec()</strong> and <strong>getRcom()</strong> methods, whereas <em>rcog</em> is the center
+of geometry (COG) which is equivalent to COM with masses of all atoms set
+to unity, see <strong>getRcog()</strong> and <strong>getRvecs()</strong> methods.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>aname</strong> (<em>str</em>) – atom (set) name - <em>either</em> atom name for the entire set <em>or</em> equivalent to <cite>resname</cite> / <cite>molname</cite> for Molecule</p></li>
+<li><p><strong>atype</strong> (<em>str</em>) – atom (set) type - <em>either</em> atom type for the entire set <em>or</em> equivalent to <cite>restype</cite> / <cite>moltype</cite> for Molecule</p></li>
+<li><p><strong>amass</strong> (<em>float</em>) – atom set mass (a.u.) - sum of atom masses</p></li>
+<li><p><strong>achrg</strong> (<em>float</em>) – atom electrical charge (e) - sum of atom charges</p></li>
+<li><p><strong>nitems</strong> (<em>int</em>) – number of atoms to populate with the same attributes (<cite>atoms = None</cite> and <cite>arvecs = None</cite>)</p></li>
+<li><p><strong>atoms</strong> (<em>list / Atom</em>) – either list of Atom objects or a single Atom object (then <cite>nitems</cite> -&gt; <cite>len(atoms)</cite> or 1)</p></li>
+<li><p><strong>arvecs</strong> (<em>list</em>) – list of <em>Vec3</em> objects holding atoms’ Cartesian coordinates (<cite>atoms = None</cite>, then <cite>nitems</cite> -&gt; <cite>len(arvecs)</cite>)</p></li>
+<li><p><strong>aindx</strong> (<em>int</em>) – atom set index in a higher level molecular (sub-) set or system it belongs to</p></li>
+<li><p><strong>be_verbose</strong> (<em>bool</em>) – flag to toggle output verbosity [<strong>TODO: check for consistency</strong>]</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.copy" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> a new AtomSet object with the same attributes as <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.addItem">
+<span class="sig-name descname"><span class="pre">addItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#stage.protospecies.Atom" title="stage.protospecies.Atom"><span class="pre">stage.protospecies.Atom</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_refresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.addItem" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Appends new Atom object</strong> <cite>atom</cite> to the end of <cite>self.items</cite> list;
+if <cite>do_refresh=True</cite>, then also updates all cumulative attributes:
+<cite>self.mass</cite>, <cite>self.charge</cite>, <cite>self.rvec</cite> (COM) and <cite>self.rcog</cite> (COG).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.popItem">
+<span class="sig-name descname"><span class="pre">popItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_refresh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.popItem" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Removes Atom object</strong> with index <cite>indx</cite> from <cite>self.items</cite> list;
+if <cite>do_refresh=True</cite>, then also updates all cumulative attributes:
+<cite>self.mass</cite>, <cite>self.charge</cite>, <cite>self.rvec</cite> (COM) and <cite>self.rcog</cite> (COG).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setBoneBeg">
+<span class="sig-name descname"><span class="pre">setBoneBeg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ib</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setBoneBeg" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Sets atom index</strong> for the <cite>beginning</cite> of AtomSet <em>bone vector</em>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getBoneBeg">
+<span class="sig-name descname"><span class="pre">getBoneBeg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getBoneBeg" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getBoneEnd">
-<code class="descname">getBoneEnd</code><span class="sig-paren">(</span><em>ib: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getBoneEnd" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setBoneEnd">
+<span class="sig-name descname"><span class="pre">setBoneEnd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ie</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setBoneEnd" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Sets atom index</strong> for the <cite>end</cite> of AtomSet <em>bone vector</em>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getBoneEnd">
+<span class="sig-name descname"><span class="pre">getBoneEnd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getBoneEnd" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setBoneBeg">
-<code class="descname">setBoneBeg</code><span class="sig-paren">(</span><em>ib: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.setBoneBeg" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setMass">
+<span class="sig-name descname"><span class="pre">setMass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setMass" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Sets the total mass</strong> of an AtomSet object to the sum of atom masses.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setMassElems">
+<span class="sig-name descname"><span class="pre">setMassElems</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setMassElems" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Attempts to assign atom masses</strong> from the periodic table (see module mendeleyev.Chemistry).
+If any atom is not found in the periodic table (by the first one or two letters of its name),
+the total mass of AtomSet remains the same, as it was prior to the call.</p>
+<p>If successful, total mass of AtomSet <cite>self.mass</cite> is updated
+(<cite>self.rvec</cite> and <cite>self.rcog</cite> still need to be updated!).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><em>True - if the total mass has been successfully (re-)set by summing up the corresponding elements’ masses.</em></p></li>
+<li><p><em>False - otherwise.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getMass">
+<span class="sig-name descname"><span class="pre">getMass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getMass" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setBoneEnd">
-<code class="descname">setBoneEnd</code><span class="sig-paren">(</span><em>ie: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.setBoneEnd" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setCharge">
+<span class="sig-name descname"><span class="pre">setCharge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setCharge" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Sets the total charge</strong> of an AtomSet object to the sum of atom charges.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getCharge">
+<span class="sig-name descname"><span class="pre">getCharge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getCharge" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.copy">
-<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.copy" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.refresh" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Recalculates</strong> the cumulative attributes:
+<cite>self.mass</cite>, <cite>self.charge</cite>, <cite>self.rvec</cite> (COM) &amp; <cite>self.rcog</cite> (COG).</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.addItem">
-<code class="descname">addItem</code><span class="sig-paren">(</span><em>atom: stage.protospecies.Atom</em>, <em>do_refresh=True</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.addItem" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.updateRcom">
+<span class="sig-name descname"><span class="pre">updateRcom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.updateRcom" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Updates Vec3 object:</strong> <cite>self.rvec</cite> (COM),
+which entails recalculating <cite>self.mass</cite> too.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.popItem">
-<code class="descname">popItem</code><span class="sig-paren">(</span><em>indx: int</em>, <em>do_refresh=True</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.popItem" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getRvec">
+<span class="sig-name descname"><span class="pre">getRvec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getRvec" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns Vec3 object:</strong> <cite>self.rvec</cite> (COM).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>isupdate</strong> (<em>bool</em>) – flag to invoke updating <cite>self.rvec</cite></p>
+</dd>
+</dl>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setMass">
-<code class="descname">setMass</code><span class="sig-paren">(</span><em>amass=None</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.setMass" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getRcom">
+<span class="sig-name descname"><span class="pre">getRcom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getRcom" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Calls</strong> self.getRvec(<cite>isupdate</cite>)</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getMass">
-<code class="descname">getMass</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getMass" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.updateRcog">
+<span class="sig-name descname"><span class="pre">updateRcog</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.updateRcog" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Updates Vec3 object:</strong> <cite>self.rcog</cite> (COG) only.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setCharge">
-<code class="descname">setCharge</code><span class="sig-paren">(</span><em>achrg=None</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.setCharge" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getRcog">
+<span class="sig-name descname"><span class="pre">getRcog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getRcog" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns Vec3 object:</strong> <cite>self.rcog</cite> (COG).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>isupdate</strong> (<em>bool</em>) – flag to invoke updating <cite>self.rcog</cite></p>
+</dd>
+</dl>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getCharge">
-<code class="descname">getCharge</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getCharge" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.updateRvecs">
+<span class="sig-name descname"><span class="pre">updateRvecs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.updateRvecs" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Updates two Vec3 objects:</strong> <cite>self.rvec</cite> (COM) and <cite>self.rcog</cite> (COG) in one go,
+which entails recalculating <cite>self.mass</cite> too.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.refresh">
-<code class="descname">refresh</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.refresh" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getRvecs">
+<span class="sig-name descname"><span class="pre">getRvecs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getRvecs" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns two Vec3 objects:</strong> <cite>self.rvec</cite>, <cite>self.rcog</cite> (COM &amp; COG).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>isupdate</strong> (<em>bool</em>) – flag to invoke updating <cite>self.rvec</cite> and <cite>self.rcog</cite>.</p>
+</dd>
+</dl>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.updateRvec">
-<code class="descname">updateRvec</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.updateRvec" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getRvecBetween">
+<span class="sig-name descname"><span class="pre">getRvecBetween</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getRvecBetween" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns Vec3 object</strong> for the vector connecting <cite>i</cite>-th and <cite>j</cite>-th atoms</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getRvec">
-<code class="descname">getRvec</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getRvec" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.getBoneRvec">
+<span class="sig-name descname"><span class="pre">getBoneRvec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.getBoneRvec" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns Vec3 object</strong> for the <cite>bone</cite> vector of AtomSet
+defined by atom indices <cite>self.bone_beg</cite> -&gt; <cite>self.bone_end</cite></p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getRvecBetween">
-<code class="descname">getRvecBetween</code><span class="sig-paren">(</span><em>i: int</em>, <em>j: int</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getRvecBetween" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setRvecAt">
+<span class="sig-name descname"><span class="pre">setRvecAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arvec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setRvecAt" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Translates AtomSet</strong> by (<cite>arvec - self.rvec</cite>) thereby setting COM to <cite>arvec</cite>
+(also updates <cite>self.rcog</cite> accordingly)</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.getBoneRvec">
-<code class="descname">getBoneRvec</code><span class="sig-paren">(</span><em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.AtomSet.getBoneRvec" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setRcogAt">
+<span class="sig-name descname"><span class="pre">setRcogAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arcog</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setRcogAt" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Translates AtomSet</strong> by (<cite>arcog - self.rcog</cite>) thereby setting COG to <cite>arcog</cite>
+(also updates <cite>self.rvec</cite> accordingly)</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setRvecAt">
-<code class="descname">setRvecAt</code><span class="sig-paren">(</span><em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.setRvecAt" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setRvecFor">
+<span class="sig-name descname"><span class="pre">setRvecFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ai</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arvec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setRvecFor" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Sets atom coordinates</strong> for <cite>ai</cite>-th atom to <cite>arvec</cite>
+and updates <cite>self.rvec</cite> and <cite>self.rcog</cite> (COM and COG) accordingly</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setRvecFor">
-<code class="descname">setRvecFor</code><span class="sig-paren">(</span><em>aindx</em>, <em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.setRvecFor" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.setRvecsFor">
+<span class="sig-name descname"><span class="pre">setRvecsFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arvecs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.setRvecsFor" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Sets atom coordinates</strong> for atoms [<cite>first</cite>,…, <cite>last</cite>] to <cite>arvecs</cite>
+(list of Vec3 objects) and updates <cite>self.rvec</cite> and <cite>self.rcog</cite> (COM and COG) accordingly</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.AtomSet.setRvecsFor">
-<code class="descname">setRvecsFor</code><span class="sig-paren">(</span><em>first</em>, <em>last</em>, <em>arvecs=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.AtomSet.setRvecsFor" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.AtomSet.moveBy">
+<span class="sig-name descname"><span class="pre">moveBy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dvec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.AtomSet.moveBy" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Translates AtomSet</strong> by <cite>dvec</cite> and updates <cite>self.rvec</cite> and <cite>self.rcog</cite> accordingly</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="stage.protospecies.Molecule">
-<em class="property">class </em><code class="descclassname">stage.protospecies.</code><code class="descname">Molecule</code><span class="sig-paren">(</span><em>mindx: int = 0</em>, <em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule" title="Permalink to this definition">¶</a></dt>
+<dl class="py class">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stage.protospecies.</span></span><span class="sig-name descname"><span class="pre">Molecule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mindx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule" title="Permalink to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#stage.protospecies.AtomSet" title="stage.protospecies.AtomSet"><code class="xref py py-class docutils literal notranslate"><span class="pre">stage.protospecies.AtomSet</span></code></a></p>
-<dl class="method">
-<dt id="stage.protospecies.Molecule.guessBondsFromDistances">
-<code class="descname">guessBondsFromDistances</code><span class="sig-paren">(</span><em>crdScale: float = 1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.guessBondsFromDistances" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.guessBondsFromDistances">
+<span class="sig-name descname"><span class="pre">guessBondsFromDistances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crdScale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.guessBondsFromDistances" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.guessBondsFromAtomNames">
-<code class="descname">guessBondsFromAtomNames</code><span class="sig-paren">(</span><em>crdScale: float = 1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.guessBondsFromAtomNames" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.guessBondsFromAtomNames">
+<span class="sig-name descname"><span class="pre">guessBondsFromAtomNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crdScale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.guessBondsFromAtomNames" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.assignBonds">
-<code class="descname">assignBonds</code><span class="sig-paren">(</span><em>crdScale: float = 1.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.assignBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.assignBonds">
+<span class="sig-name descname"><span class="pre">assignBonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crdScale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.assignBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getBondDist">
-<code class="descname">getBondDist</code><span class="sig-paren">(</span><em>aid1</em>, <em>aid2</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBondDist" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getBondDist">
+<span class="sig-name descname"><span class="pre">getBondDist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aid1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aid2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBondDist" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setSmlBonds">
-<code class="descname">setSmlBonds</code><span class="sig-paren">(</span><em>topology: list</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmlBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setSmlBonds">
+<span class="sig-name descname"><span class="pre">setSmlBonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmlBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getSmlBonds">
-<code class="descname">getSmlBonds</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getSmlBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getSmlBonds">
+<span class="sig-name descname"><span class="pre">getSmlBonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getSmlBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setSmlAngles">
-<code class="descname">setSmlAngles</code><span class="sig-paren">(</span><em>topology: list</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmlAngles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setSmlAngles">
+<span class="sig-name descname"><span class="pre">setSmlAngles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmlAngles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getSmlAngles">
-<code class="descname">getSmlAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getSmlAngles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getSmlAngles">
+<span class="sig-name descname"><span class="pre">getSmlAngles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getSmlAngles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBonds">
-<code class="descname">setBonds</code><span class="sig-paren">(</span><em>bondList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBonds">
+<span class="sig-name descname"><span class="pre">setBonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bondList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getBonds">
-<code class="descname">getBonds</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getBonds">
+<span class="sig-name descname"><span class="pre">getBonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setTopBonds">
-<code class="descname">setTopBonds</code><span class="sig-paren">(</span><em>bndDictList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setTopBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setTopBonds">
+<span class="sig-name descname"><span class="pre">setTopBonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bndDictList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setTopBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getTopBonds">
-<code class="descname">getTopBonds</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopBonds" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getTopBonds">
+<span class="sig-name descname"><span class="pre">getTopBonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopBonds" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setAngles">
-<code class="descname">setAngles</code><span class="sig-paren">(</span><em>angleList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setAngles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setAngles">
+<span class="sig-name descname"><span class="pre">setAngles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angleList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setAngles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getAngles">
-<code class="descname">getAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getAngles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getAngles">
+<span class="sig-name descname"><span class="pre">getAngles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getAngles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setTopAngles">
-<code class="descname">setTopAngles</code><span class="sig-paren">(</span><em>angDictList: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setTopAngles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setTopAngles">
+<span class="sig-name descname"><span class="pre">setTopAngles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angDictList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setTopAngles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getTopAngles">
-<code class="descname">getTopAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopAngles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getTopAngles">
+<span class="sig-name descname"><span class="pre">getTopAngles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopAngles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBonesFromSmiles">
-<code class="descname">setBonesFromSmiles</code><span class="sig-paren">(</span><em>smilesTopology: list</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesFromSmiles" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBonesFromSmiles">
+<span class="sig-name descname"><span class="pre">setBonesFromSmiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">smilesTopology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesFromSmiles" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBonesBnd">
-<code class="descname">setBonesBnd</code><span class="sig-paren">(</span><em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesBnd" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBonesBnd">
+<span class="sig-name descname"><span class="pre">setBonesBnd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesBnd" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBonesAng">
-<code class="descname">setBonesAng</code><span class="sig-paren">(</span><em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesAng" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBonesAng">
+<span class="sig-name descname"><span class="pre">setBonesAng</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBonesAng" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setSmilesTopology">
-<code class="descname">setSmilesTopology</code><span class="sig-paren">(</span><em>smilesTopology: list</em>, <em>atomStyle: int = 0</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmilesTopology" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setSmilesTopology">
+<span class="sig-name descname"><span class="pre">setSmilesTopology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">smilesTopology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atomStyle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setSmilesTopology" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getTopology">
-<code class="descname">getTopology</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopology" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getTopology">
+<span class="sig-name descname"><span class="pre">getTopology</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getTopology" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.resetAtomNamesFromTop">
-<code class="descname">resetAtomNamesFromTop</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.resetAtomNamesFromTop" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.resetAtomNamesFromTop">
+<span class="sig-name descname"><span class="pre">resetAtomNamesFromTop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.resetAtomNamesFromTop" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.writeITP">
-<code class="descname">writeITP</code><span class="sig-paren">(</span><em>fname: str = ''</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.Molecule.writeITP" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.writeITP">
+<span class="sig-name descname"><span class="pre">writeITP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Molecule.writeITP" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.writeTop2YAML">
-<code class="descname">writeTop2YAML</code><span class="sig-paren">(</span><em>fname: str = ''</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.Molecule.writeTop2YAML" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.writeTop2YAML">
+<span class="sig-name descname"><span class="pre">writeTop2YAML</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Molecule.writeTop2YAML" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.copy">
-<code class="descname">copy</code><span class="sig-paren">(</span><em>mindx: int = -1</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.copy" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.readSF">
+<span class="sig-name descname"><span class="pre">readSF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.Molecule.readSF" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneIntAsBegAt">
-<code class="descname">setBoneIntAsBegAt</code><span class="sig-paren">(</span><em>bi: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAsBegAt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mindx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-</span> <span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.copy" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> a new AtomSet object with the same attributes as <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneIntAsBegAt">
+<span class="sig-name descname"><span class="pre">setBoneIntAsBegAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAsBegAt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneIntAsEndAt">
-<code class="descname">setBoneIntAsEndAt</code><span class="sig-paren">(</span><em>bi: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAsEndAt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneIntAsEndAt">
+<span class="sig-name descname"><span class="pre">setBoneIntAsEndAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAsEndAt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneIntAtBeg">
-<code class="descname">setBoneIntAtBeg</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAtBeg" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneIntAtBeg">
+<span class="sig-name descname"><span class="pre">setBoneIntAtBeg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAtBeg" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneIntAtEnd">
-<code class="descname">setBoneIntAtEnd</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAtEnd" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneIntAtEnd">
+<span class="sig-name descname"><span class="pre">setBoneIntAtEnd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneIntAtEnd" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getBoneInt">
-<code class="descname">getBoneInt</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneInt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getBoneInt">
+<span class="sig-name descname"><span class="pre">getBoneInt</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneInt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneExtAsBegAt">
-<code class="descname">setBoneExtAsBegAt</code><span class="sig-paren">(</span><em>bx: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAsBegAt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneExtAsBegAt">
+<span class="sig-name descname"><span class="pre">setBoneExtAsBegAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAsBegAt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneExtAsEndAt">
-<code class="descname">setBoneExtAsEndAt</code><span class="sig-paren">(</span><em>bx: int = 0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAsEndAt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneExtAsEndAt">
+<span class="sig-name descname"><span class="pre">setBoneExtAsEndAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAsEndAt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneExtAtBeg">
-<code class="descname">setBoneExtAtBeg</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAtBeg" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneExtAtBeg">
+<span class="sig-name descname"><span class="pre">setBoneExtAtBeg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAtBeg" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneExtAtEnd">
-<code class="descname">setBoneExtAtEnd</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAtEnd" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneExtAtEnd">
+<span class="sig-name descname"><span class="pre">setBoneExtAtEnd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneExtAtEnd" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getBoneExt">
-<code class="descname">getBoneExt</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneExt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getBoneExt">
+<span class="sig-name descname"><span class="pre">getBoneExt</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneExt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneOrderEndToBeg">
-<code class="descname">setBoneOrderEndToBeg</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneOrderEndToBeg" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneOrderEndToBeg">
+<span class="sig-name descname"><span class="pre">setBoneOrderEndToBeg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneOrderEndToBeg" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneOrderBegToEnd">
-<code class="descname">setBoneOrderBegToEnd</code><span class="sig-paren">(</span><em>is_inverted=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneOrderBegToEnd" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneOrderBegToEnd">
+<span class="sig-name descname"><span class="pre">setBoneOrderBegToEnd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_inverted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneOrderBegToEnd" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.setBoneOrder">
-<code class="descname">setBoneOrder</code><span class="sig-paren">(</span><em>is_inverted=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneOrder" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.setBoneOrder">
+<span class="sig-name descname"><span class="pre">setBoneOrder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_inverted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.setBoneOrder" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.getBoneRvecIntToExt">
-<code class="descname">getBoneRvecIntToExt</code><span class="sig-paren">(</span><em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneRvecIntToExt" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.revBoneOrder">
+<span class="sig-name descname"><span class="pre">revBoneOrder</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.revBoneOrder" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.alignBoneWithVec">
-<code class="descname">alignBoneWithVec</code><span class="sig-paren">(</span><em>avec=(1.0</em>, <em>0.0</em>, <em>0.0)</em>, <em>is_flatxz=False</em>, <em>is_invert=False</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.alignBoneWithVec" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getBoneRvecIntToExt">
+<span class="sig-name descname"><span class="pre">getBoneRvecIntToExt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneRvecIntToExt" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.Molecule.rotateBoneTo">
-<code class="descname">rotateBoneTo</code><span class="sig-paren">(</span><em>alpha=0.0</em>, <em>theta=0.0</em>, <em>is_flatxz=False</em>, <em>is_invert=False</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.rotateBoneTo" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.getBoneRvecExtToInt">
+<span class="sig-name descname"><span class="pre">getBoneRvecExtToInt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.getBoneRvecExtToInt" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.alignBoneWithVec">
+<span class="sig-name descname"><span class="pre">alignBoneWithVec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.alignBoneWithVec" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.Molecule.rotateBoneTo">
+<span class="sig-name descname"><span class="pre">rotateBoneTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.Molecule.rotateBoneTo" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="stage.protospecies.MoleculeSet">
-<em class="property">class </em><code class="descclassname">stage.protospecies.</code><code class="descname">MoleculeSet</code><span class="sig-paren">(</span><em>sindx: int = 0</em>, <em>sitems: int = 0</em>, <em>sname='empty'</em>, <em>stype='empty'</em>, <em>mols=None</em>, <em>iscopy=True</em>, <em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.addItem">
-<code class="descname">addItem</code><span class="sig-paren">(</span><em>mol=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.addItem" title="Permalink to this definition">¶</a></dt>
+<dl class="py class">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stage.protospecies.</span></span><span class="sig-name descname"><span class="pre">MoleculeSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sindx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sitems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'empty'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'empty'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iscopy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.addItem">
+<span class="sig-name descname"><span class="pre">addItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.addItem" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.setSample">
-<code class="descname">setSample</code><span class="sig-paren">(</span><em>mol=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setSample" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.setSample">
+<span class="sig-name descname"><span class="pre">setSample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setSample" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.refresh">
-<code class="descname">refresh</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protospecies.MoleculeSet.refresh" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MoleculeSet.refresh" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.setMass">
-<code class="descname">setMass</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setMass" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.setMass">
+<span class="sig-name descname"><span class="pre">setMass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setMass" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.getMass">
-<code class="descname">getMass</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getMass" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.setMassElems">
+<span class="sig-name descname"><span class="pre">setMassElems</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setMassElems" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.setCharge">
-<code class="descname">setCharge</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setCharge" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.getMass">
+<span class="sig-name descname"><span class="pre">getMass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getMass" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.getCharge">
-<code class="descname">getCharge</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getCharge" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.setCharge">
+<span class="sig-name descname"><span class="pre">setCharge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.setCharge" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.updateRvec">
-<code class="descname">updateRvec</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.updateRvec" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.getCharge">
+<span class="sig-name descname"><span class="pre">getCharge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getCharge" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="method">
-<dt id="stage.protospecies.MoleculeSet.getRvec">
-<code class="descname">getRvec</code><span class="sig-paren">(</span><em>isupdate=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getRvec" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.updateRcom">
+<span class="sig-name descname"><span class="pre">updateRcom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.updateRcom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.getRvec">
+<span class="sig-name descname"><span class="pre">getRvec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getRvec" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.getRcom">
+<span class="sig-name descname"><span class="pre">getRcom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getRcom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.updateRcog">
+<span class="sig-name descname"><span class="pre">updateRcog</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.updateRcog" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.getRcog">
+<span class="sig-name descname"><span class="pre">getRcog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.getRcog" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MoleculeSet.radialDensities">
+<span class="sig-name descname"><span class="pre">radialDensities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rorg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Vec3[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dbin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_com</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MoleculeSet.radialDensities" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
-</div>
-<div class="section" id="module-stage.protovector">
+<dl class="py class">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stage.protospecies.</span></span><span class="sig-name descname"><span class="pre">MolecularSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'empty'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'empty'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">molsets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vbox</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Vec3[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getNitems">
+<span class="sig-name descname"><span class="pre">getNitems</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getNitems" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getNspecies">
+<span class="sig-name descname"><span class="pre">getNspecies</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getNspecies" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getSpecies">
+<span class="sig-name descname"><span class="pre">getSpecies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getSpecies" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getMass">
+<span class="sig-name descname"><span class="pre">getMass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getMass" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.setMassElems">
+<span class="sig-name descname"><span class="pre">setMassElems</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.setMassElems" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getCharge">
+<span class="sig-name descname"><span class="pre">getCharge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getCharge" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.refresh" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.refreshScaled">
+<span class="sig-name descname"><span class="pre">refreshScaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.refreshScaled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.moveBy">
+<span class="sig-name descname"><span class="pre">moveBy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dvec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Vec3[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.moveBy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.updateRcom">
+<span class="sig-name descname"><span class="pre">updateRcom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.updateRcom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.updateRcomScaled">
+<span class="sig-name descname"><span class="pre">updateRcomScaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.updateRcomScaled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getRcom">
+<span class="sig-name descname"><span class="pre">getRcom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getRcom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getRcomScaled">
+<span class="sig-name descname"><span class="pre">getRcomScaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getRcomScaled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.updateRcog">
+<span class="sig-name descname"><span class="pre">updateRcog</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.updateRcog" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.updateRcogScaled">
+<span class="sig-name descname"><span class="pre">updateRcogScaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.updateRcogScaled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getRcog">
+<span class="sig-name descname"><span class="pre">getRcog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getRcog" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getRcogScaled">
+<span class="sig-name descname"><span class="pre">getRcogScaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span></span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getRcogScaled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getRvecs">
+<span class="sig-name descname"><span class="pre">getRvecs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getRvecs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getRvecsScaled">
+<span class="sig-name descname"><span class="pre">getRvecsScaled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isupdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getRvecsScaled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.getDims">
+<span class="sig-name descname"><span class="pre">getDims</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.getDims" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protospecies.MolecularSystem.radialDensities">
+<span class="sig-name descname"><span class="pre">radialDensities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rorg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Vec3[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dbin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_com</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protospecies.MolecularSystem.radialDensities" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-stage.protovector">
 <span id="stage-protovector-module"></span><h2>stage.protovector module<a class="headerlink" href="#module-stage.protovector" title="Permalink to this headline">¶</a></h2>
-<span class="target" id="module-protovector"></span><dl class="class">
-<dt id="stage.protovector.Vec3">
-<em class="property">class </em><code class="descclassname">stage.protovector.</code><code class="descname">Vec3</code><span class="sig-paren">(</span><em>x: float = 0.0</em>, <em>y: float = 0.0</em>, <em>z: float = 0.0</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a></p>
-<dl class="method">
-<dt id="stage.protovector.Vec3.copy">
-<code class="descname">copy</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.copy" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a shallow copy of the list.</p>
-</dd></dl>
+<span class="target" id="module-protovector"></span><p>The module provides class <strong>Vec3</strong> (x, y, z) for creating and manipulating 3D vectors.
+A few tests below exemplify the usage of Vec3 objects.</p>
+<section id="example-0">
+<h3>Example 0<a class="headerlink" href="#example-0" title="Permalink to this headline">¶</a></h3>
+<p>Creating zero-vector (0,0,0)</p>
+<p><strong>NOTE:</strong> <em>operations attempting adding or removing vector components are invalid!</em></p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># creating zero-vector (0,0,0)</span>
+<span class="n">ov</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 0: Zero vector = </span><span class="si">{</span><span class="n">ov</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-<dl class="method">
-<dt id="stage.protovector.Vec3.pop">
-<code class="descname">pop</code><span class="sig-paren">(</span><em>_Vec3__index: int = Ellipsis</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.pop" title="Permalink to this definition">¶</a></dt>
-<dd><p>Remove and return item at index (default last).</p>
-<p>Raises IndexError if list is empty or index is out of range.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.remove">
-<code class="descname">remove</code><span class="sig-paren">(</span><em>item: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protovector.Vec3.remove" title="Permalink to this definition">¶</a></dt>
-<dd><p>Remove first occurrence of value.</p>
-<p>Raises ValueError if the value is not present.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.append">
-<code class="descname">append</code><span class="sig-paren">(</span><em>item: float</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protovector.Vec3.append" title="Permalink to this definition">¶</a></dt>
-<dd><p>Append object to the end of the list.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.renorm">
-<code class="descname">renorm</code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protovector.Vec3.renorm" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.norm">
-<code class="descname">norm</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.norm" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.vecProd">
-<code class="descname">vecProd</code><span class="sig-paren">(</span><em>other</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.vecProd" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.dotProd">
-<code class="descname">dotProd</code><span class="sig-paren">(</span><em>other</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.dotProd" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.cosAngleWith">
-<code class="descname">cosAngleWith</code><span class="sig-paren">(</span><em>other</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.cosAngleWith" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.angleWith">
-<code class="descname">angleWith</code><span class="sig-paren">(</span><em>other</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.angleWith" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.arr3">
-<code class="descname">arr3</code><span class="sig-paren">(</span><em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.arr3" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.alignWith">
-<code class="descname">alignWith</code><span class="sig-paren">(</span><em>avec</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.alignWith" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.alignWithArr3">
-<code class="descname">alignWithArr3</code><span class="sig-paren">(</span><em>b3: numpy.ndarray</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.alignWithArr3" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.aligningMatrixArr3">
-<code class="descname">aligningMatrixArr3</code><span class="sig-paren">(</span><em>fi: numpy.ndarray, ti: numpy.ndarray, invM=[[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.aligningMatrixArr3" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="method">
-<dt id="stage.protovector.Vec3.getMatrixAligningWith">
-<code class="descname">getMatrixAligningWith</code><span class="sig-paren">(</span><em>ti, invM=[[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.getMatrixAligningWith" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="stage.protovector.Point3">
-<em class="property">class </em><code class="descclassname">stage.protovector.</code><code class="descname">Point3</code><span class="sig-paren">(</span><em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Point3" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<dl class="method">
-<dt id="stage.protovector.Point3.setRvec">
-<code class="descname">setRvec</code><span class="sig-paren">(</span><em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protovector.Point3.setRvec" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="stage.protovector.PointArr3">
-<em class="property">class </em><code class="descclassname">stage.protovector.</code><code class="descname">PointArr3</code><span class="sig-paren">(</span><em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.PointArr3" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<dl class="method">
-<dt id="stage.protovector.PointArr3.setRvec">
-<code class="descname">setRvec</code><span class="sig-paren">(</span><em>arvec=None</em>, <em>be_verbose=False</em><span class="sig-paren">)</span> &#x2192; None<a class="headerlink" href="#stage.protovector.PointArr3.setRvec" title="Permalink to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
+<span class="c1"># the following operations on Vec3 are invalid</span>
+<span class="n">ov</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ov</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ov</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 0: Zero vector = </span><span class="si">{</span><span class="n">ov</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ov</span><span class="p">),</span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> after ov.insert(</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ov</span><span class="p">)</span><span class="si">}</span><span class="s2">,3)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 0: Zero vector = </span><span class="si">{</span><span class="n">ov</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">])</span><span class="si">}</span><span class="s2"> after ov.extend(</span><span class="si">{</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</pre></div>
 </div>
+<p>The output should be:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Example 0: Zero vector = Vec3[0.0, 0.0, 0.0]
+Vec3.append(): Number of components cannot be changed!
+Vec3.remove(): Number of components cannot be changed!
+Vec3.pop(): Number of components cannot be changed!
+Vec3.insert(): Number of components cannot be changed!
+Example 0: Zero vector = Vec3[0.0, 0.0, 0.0] after ov.insert(3,3)
+Vec3.extend(): Number of components cannot be changed!
+Example 0: Zero vector = Vec3[0.0, 0.0, 0.0] after ov.extend([5, 6, 7])
+</pre></div>
 </div>
+</section>
+<section id="example-1">
+<h3>Example 1<a class="headerlink" href="#example-1" title="Permalink to this headline">¶</a></h3>
+<p>Creating and manipulating 3D vectors – basic operations</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># creating 3D vector &#39;av&#39; with coordinates (x=3, y=4, z=0)</span>
+<span class="n">av</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 1a: |av| = abs( </span><span class="si">{</span><span class="n">av</span><span class="si">}</span><span class="s2"> ) = </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">av</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># creating another 3D vector &#39;bv&#39; by copying and inverting &#39;av&#39;</span>
+<span class="n">bv</span> <span class="o">=</span> <span class="o">-</span><span class="n">av</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="c1"># in-place manipulations on &#39;bv&#39;</span>
+<span class="n">bv</span> <span class="o">*=</span> <span class="mi">4</span>
+<span class="n">bv</span> <span class="o">/=</span> <span class="o">-</span><span class="mi">2</span>
+<span class="n">bv</span> <span class="o">-=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">bv</span> <span class="o">+=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 1b: |bv| = </span><span class="si">{</span><span class="n">bv</span><span class="si">}</span><span class="s2">.norm() = </span><span class="si">{</span><span class="n">bv</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># creating another 3D vector &#39;cv&#39; based on &#39;bv&#39;</span>
+<span class="n">cv</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.0</span><span class="o">*</span><span class="n">bv</span><span class="o">/</span><span class="mf">8.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 1c: unit_vector(cv) = Vec3.unit( </span><span class="si">{</span><span class="n">cv</span><span class="si">}</span><span class="s2"> ) = </span><span class="si">{</span><span class="n">Vec3</span><span class="o">.</span><span class="n">unit</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output should be:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Example 1a: |av| = abs( Vec3[3, 4, 0] ) = 5.0
+Example 1b: |bv| = Vec3[6.0, 8.0, 0.0].norm() = 10.0
+Example 1c: unit_vector(cv) = Vec3.unit( Vec3[-1.5, -2.0, -0.0] ) = Vec3[-0.6, -0.8, -0.0]
+</pre></div>
+</div>
+</section>
+<section id="example-2">
+<h3>Example 2<a class="headerlink" href="#example-2" title="Permalink to this headline">¶</a></h3>
+<p>Creating <strong>Vec3</strong> objects from <em>tuple</em> or <em>list</em>, and other operations</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">ta</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">av</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">ta</span><span class="p">)</span>
+<span class="n">lb</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]</span>
+<span class="n">bv</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">lb</span><span class="p">)</span>
+<span class="n">cv</span> <span class="o">=</span> <span class="n">av</span><span class="o">.</span><span class="n">vec3alignedTo</span><span class="p">(</span><span class="n">bv</span><span class="o">.</span><span class="n">unit</span><span class="p">())</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="n">av</span><span class="o">.</span><span class="n">angleFrom</span><span class="p">(</span><span class="n">bv</span><span class="p">)</span>
+<span class="n">rotM</span> <span class="o">=</span> <span class="n">av</span><span class="o">.</span><span class="n">getMatrixAligningTo</span><span class="p">(</span><span class="n">bv</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 2a: phi * 180/pi = </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">phi</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="n">pi</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">bv</span><span class="o">.</span><span class="n">angleFrom</span><span class="p">(</span><span class="n">av</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span><span class="mi">5</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 2b: </span><span class="si">{</span><span class="n">av</span><span class="si">}</span><span class="s2">.vec3alignedTo(</span><span class="si">{</span><span class="n">bv</span><span class="o">.</span><span class="n">unit</span><span class="p">()</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">cv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Example 2c: array(</span><span class="si">{</span><span class="n">cv</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">av</span><span class="o">.</span><span class="n">arr3alignedTo</span><span class="p">(</span><span class="n">bv</span><span class="o">.</span><span class="n">unit</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Example 2d: Rotation matrix for av || bv = [&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">rotM</span><span class="p">,</span> <span class="s2">&quot;]&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output should be:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Example 2a: phi * 180/pi = 90.0 = 90.0
+Example 2b: Vec3[3, 4, 0].vec3alignedTo(Vec3[0.0, 0.0, 1.0]) = Vec3[0.0, 0.0, 5.0]
+Example 2c: array(Vec3[0.0, 0.0, 5.0]) = [4.4408921e-16 0.0000000e+00 5.0000000e+00]
+Example 2d: Rotation matrix for av || bv = [ [ 0.64 -0.48 -0.6 ] [-0.48  0.36 -0.8 ] [0.6 0.8 0. ] ]
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="stage.protovector.Vec3">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stage.protovector.</span></span><span class="sig-name descname"><span class="pre">Vec3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+<p>Class <strong>Vec3(list)</strong> - defines 3D vector object in Euclidean space, based on Python <em>list</em> object with fixed
+number of components.</p>
+<p>The class provides methods for basic vector manipulation: scaling (multiplication and division by a scalar),
+<strong>dot</strong> and <strong>cross</strong> products with another vector, <strong>cos(alpha)</strong> and <strong>alpha</strong> calculation
+where <strong>alpha</strong> is the angle between <cite>self</cite> and another vector, <strong>norm()</strong> and <strong>renorm()</strong> operations, and
+methods for aligning <cite>self</cite> with another vector (which is often more convenient than rotation by Euler angles).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>) – vector Cartesian coordinates</p></li>
+<li><p><strong>y</strong> (<em>float</em>) – vector Cartesian coordinates</p></li>
+<li><p><strong>z</strong> (<em>float</em>) – vector Cartesian coordinates</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.copy" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> a copy (another instance) of the vector with the same coordinates as <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.pop">
+<span class="sig-name descname"><span class="pre">pop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwarg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.pop" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Empty</strong> method to block the underlying <cite>list.pop()</cite> with a warning</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwarg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.remove" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Empty</strong> method to block the underlying <cite>list.remove()</cite> with a warning</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwarg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.append" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Empty</strong> method to block the underlying <cite>list.append()</cite> with a warning</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.insert">
+<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwarg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.insert" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Empty</strong> method to block the underlying <cite>list.insert()</cite> with a warning</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.extend">
+<span class="sig-name descname"><span class="pre">extend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwarg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.extend" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Empty</strong> method to block the underlying <cite>list.extend()</cite> with a warning</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.abs">
+<span class="sig-name descname"><span class="pre">abs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.abs" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> norm (length) of <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.norm">
+<span class="sig-name descname"><span class="pre">norm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.norm" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> norm (length) of <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.renorm">
+<span class="sig-name descname"><span class="pre">renorm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.renorm" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Alters and returns</strong> <cite>self</cite> upon (re-)normalisation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.unit" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> a new unit vector = (re-)normalised <cite>self</cite></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.vecProd">
+<span class="sig-name descname"><span class="pre">vecProd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.vecProd" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> vector (cross-) product between <cite>self</cite> and another vector</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.dotProd">
+<span class="sig-name descname"><span class="pre">dotProd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.dotProd" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> scalar (dot-) product between <cite>self</cite> and another vector</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.cosAngleFrom">
+<span class="sig-name descname"><span class="pre">cosAngleFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.cosAngleFrom" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> cos(phi) where <cite>phi</cite> is the angle between <cite>self</cite> and another vector</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.angleFrom">
+<span class="sig-name descname"><span class="pre">angleFrom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isRad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.angleFrom" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> angle between <cite>self</cite> and another vector (in radians by default)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.arr3">
+<span class="sig-name descname"><span class="pre">arr3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.arr3" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> numpy.array(<cite>self</cite>, *args, **keys)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.arr3alignedTo">
+<span class="sig-name descname"><span class="pre">arr3alignedTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.arr3alignedTo" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> numpy.array(vec) where <cite>vec</cite> is a new vector obtained by aligning <cite>self</cite>
+parallel to another vector (<cite>avec</cite>)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.vec3alignedTo">
+<span class="sig-name descname"><span class="pre">vec3alignedTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.vec3alignedTo" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> a new vector obtained by aligning <cite>self</cite> parallel to another vector (<cite>avec</cite>)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stage.protovector.Vec3.getMatrixAligningTo">
+<span class="sig-name descname"><span class="pre">getMatrixAligningTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stage.protovector.Vec3.getMatrixAligningTo" title="Permalink to this definition">¶</a></dt>
+<dd><p><strong>Returns</strong> numpy.array(rotM) where <cite>rotM</cite> is the matrix aligning <cite>self</cite> parallel to another vector</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
         </div>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-  <h3><a href="index.html">Table of Contents</a></h3>
-  <ul>
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
 <li><a class="reference internal" href="#">stage package</a><ul>
 <li><a class="reference internal" href="#module-stage.protospecies">stage.protospecies module</a></li>
-<li><a class="reference internal" href="#module-stage.protovector">stage.protovector module</a></li>
+<li><a class="reference internal" href="#module-stage.protovector">stage.protovector module</a><ul>
+<li><a class="reference internal" href="#example-0">Example 0</a></li>
+<li><a class="reference internal" href="#example-1">Example 1</a></li>
+<li><a class="reference internal" href="#example-2">Example 2</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
 
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="ioports.html"
-                        title="previous chapter">ioports package</a></p>
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="ioports.html"
+                          title="previous chapter">ioports package</a></p>
+  </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
     <ul class="this-page-menu">
@@ -619,17 +1064,15 @@
     </ul>
    </div>
 <div id="searchbox" style="display: none" role="search">
-  <h3>Quick search</h3>
+  <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
-      <input type="text" name="q" />
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
       <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
     </form>
     </div>
 </div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
+<script>$('#searchbox').show(0);</script>
         </div>
       </div>
       <div class="clearer"></div>
@@ -646,13 +1089,14 @@
         <li class="right" >
           <a href="ioports.html" title="ioports package"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">stage package</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
+        &#169; Copyright 2020-2024, Dr Andrey Brukhno.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
     </div>
   </body>
 </html>

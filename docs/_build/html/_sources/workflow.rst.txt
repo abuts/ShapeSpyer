@@ -26,13 +26,13 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
 
 .. note::
     At this stage the primary objective of the **Shapespyer** package is to facilitate creation
-    of a number of predetermined, well-shaped molecular arrangements such as rings (disks), rods
-    (stacks), micelles (single-layer balls), vesicles (double-layer balls) and lattice structures.
-    The generated molecular coordinates are stored into an initial configuration file to seed
-    an equilibration simulation.
+    of a number of predetermined, well-shaped molecular arrangements such as rings (discs), rods
+    (stacks), micelles (single-layer balls), vesicles (multi-layer balls) and lattice structures.
+    The generated molecular coordinates are stored into an 'initial' configuration file to seed
+    a simulation.
 
     Although template topology, force-field and simulation control files for simple surfactants
-    (e.g. SDS and CTAB) are provided, in general, the task of collecting these files is left for
+    (e.g. SDS and DTAB/CTAB) are provided, in general, the task of collecting these files is left for
     the user! Most often they can be found in the databases supplied with general-purpose MD packages,
     or alternatively they can be generated with the aid of many other popular toolchains.
 
@@ -44,7 +44,7 @@ file. The data in this file should be ordered so that the distinct (i.e. differe
 are either present only once or grouped together, which is a common formatting convention with
 MD and MC packages, e.g. Gromacs.
 
-Provided the initial configuration file (*.gro* or *.xyz*) containing coordinates of
+Provided the initial configuration file (*.gro* or *.pdb*) containing coordinates of
 the species of interest, one can use the script called **shape.py** to generate
 a molecular aggregate of a specified shape and size - for all the options and arguments
 of the script see the :doc:`Usage page <shape>`.
@@ -61,10 +61,10 @@ with coordinates for a molecular structure in one of the following shapes:
   characteristic of surfactants, where *hydrophobic (hydrocarbon dominated) tails* normally point
   towards the centre and *hydrophilic head-groups* stick out towards the exterior
 
-- **vesicle** : also a spherically shaped structure but with molecules arranged in a double-layer
-  around the centre; again the *hydrophobic tails* of molecules are supposed to be hidden
-  within the interior part of the double layer whereas the *hydrophilic heads* to be located
-  at the surfaces (both internal and external)
+- **vesicle** : also a spherically shaped assembly but with molecules arranged in a multi-layer
+  structure around the centre; again, the *hydrophobic tails* of molecules are supposed to be hidden
+  within the interior, effectively screened from the aqueous solution by the *hydrophilic heads*
+  to form both internal and external interfaces
 
 - **rod** : a cylindrically shaped stack of rings finished with semi-spherical caps at the bottom
   and at the top - the cylinder is aligned along the Z axis; this molecular arrangement can seed
@@ -74,6 +74,10 @@ with coordinates for a molecular structure in one of the following shapes:
 - **lattice** : molecules or whole molecular complexes (of the above shapes) are placed in the nodes
   of a 3D lattice - either cubic or hexagonal, which is useful for preparing homogeneous or
   bicontinuous phases
+
+**NOTE:** An extended set of less common or more intricate structural units can be added and
+made available on user's request (for example, 'conical rod' shapes, fused 'bi-vesicles',
+bicontinuous phases etc).
 
 To learn how to use the script in practice the user is referred to a few simple but instructive
 :doc:`Examples <examples>`.

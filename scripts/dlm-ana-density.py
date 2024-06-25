@@ -459,11 +459,18 @@ if __name__ == '__main__':
     for spec in range(numspecies):
         so += "      {:>8}".format(species[spec])
     so += "   all species\n"
-    for i in range(numbins):
-        so += "{0:14.7f}".format(r[i])
-        for spec in range(numspecies):
-            so +="{0:14.7f}".format(rdf[spec][i])
-        so += "{0:14.7f}\n".format(rdfall[i])
+    if sld:
+        for i in range(numbins):
+            so += "{0:14.7f}".format(r[i])
+            for spec in range(numspecies):
+                so +="{0:14.6e}".format(rdf[spec][i])
+            so += "{0:14.6e}\n".format(rdfall[i])
+    else:
+        for i in range(numbins):
+            so += "{0:14.7f}".format(r[i])
+            for spec in range(numspecies):
+                so +="{0:14.7f}".format(rdf[spec][i])
+            so += "{0:14.7f}\n".format(rdfall[i])
     open(output,"w").write(so)
     print("\nDensity profiles written to {0:s}".format(output))
 

@@ -219,8 +219,8 @@ class InputParser:
                                    'theta': 0.0
                                    },
                          # MEMBRANE parameters
-                         'membrane': {'nside'  : 10,
-                                      'zsep'   : 0
+                         'membrane': {'nside': 10,
+                                      'zsep' : 0
                                    },
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
@@ -337,7 +337,6 @@ class InputParser:
                   f"- not a string - FULL STOP!!!")
             sys.exit(1)
         self._options['output']['ext'] = value
-   
 
     # MOLECULE(s)
 
@@ -356,7 +355,7 @@ class InputParser:
     def getMolNames(self) -> (list, str):
         return self._options['molecule']['names']
 
-    def setMolNames(self, value: (list, str), index: int = -1) -> None:
+    def setMolNames(self, value: (list, str) = None, index: int = -1) -> None:
         if isinstance(value, str) or isinstance(value, list):
             lopt = -1
             if not isinstance(self._options['molecule']['names'], list):
@@ -919,10 +918,10 @@ class InputParser:
                 #     self.setMolNpick(max(abs(int(arg)), 1))
                 elif opt in ("-l", "--lring"):
                     self.setShapeLring(int(arg))
-                elif opt in ("-ns", "--nside"):                  
-                    self.setNside(int(arg)) 
-                elif opt in ("-z", "--zsep"):
-                    self.setZsep(float(arg))
+                # elif opt in ("-ns", "--nside"):
+                #     self.setNside(int(arg))
+                # elif opt in ("-z", "--zsep"):
+                #     self.setZsep(float(arg))
                 elif opt in ("-t", "--turns"):
                     self.setShapeTurns(int(arg))
                 elif opt in ("-n", "--nmols"):
@@ -956,7 +955,7 @@ class InputParser:
                 elif opt in ("--nside"):
                     self.setNside(int(arg))
                 elif opt in ("--zsep"):
-                    self.setZsep(float(zsep))
+                    self.setZsep(float(arg))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
                 elif opt in ("--offset"):
@@ -1236,7 +1235,7 @@ class InputParser:
                         self.setMolIDs((max(abs(int(idm)), 0)))
                 else:
                     self.setMolID(max(abs(int(idsl[0])), 0))
-    
+
             if args.rnames :
                 #names = args.rnames.replace('[','').replace(']','').split(',')
                 names = re.sub(r'[\[\]\(\)]', '', args.rnames).split(',')
@@ -1348,7 +1347,6 @@ class InputParser:
             else:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
 
-    
         # ARGUMENTS & HELP - END
 
         if self.getOutIsBase():

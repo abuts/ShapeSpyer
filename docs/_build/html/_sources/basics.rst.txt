@@ -13,7 +13,8 @@ basics.input module
     :show-inheritance:
 
 ..
-    Module contents---------------
+   Module contents
+   ---------------
 
 ..
-    automodule:: basics    :members:    :undoc-members:    :show-inheritance:
+   automodule:: basics    :members:    :undoc-members:    :show-inheritance:

@@ -3,7 +3,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -12,11 +12,11 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'FIELD_SDS_DPD', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.564622, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.2}, 'output': {'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'ext': '.dlm', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 0, 'type': 'ring'}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'FIELD_SDS_DPD', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.564622, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.2}, 'output': {'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'ext': '.dlm', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 0, 'type': 'ring'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'FIELD_SDS_DPD', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'ext': '.dlm', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ring', 'radius': 0.954929658551372, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.4, 'slvBuff': 1.2, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.564622}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'FIELD_SDS_DPD', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'ext': '.dlm', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ring', 'radius': 0.954929658551372, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 1.2, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.564622}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'FIELD_SDS_DPD', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'ext': '.dlm', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ring', 'radius': 0.954929658551372, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.4, 'slvBuff': 1.2, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.564622}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'FIELD_SDS_DPD', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A', 'ext': '.dlm', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ring', 'radius': 0.954929658551372, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 1.2, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.564622}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -58,19 +58,19 @@ FIELDFile.readInMols(): FIELD title: 'Alkyl sulphate simulation (SDS)
 FIELDFile.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied
 FIELDFile.readInMols(): Adding new molecular species - 0, mspec = 0
 FIELDFile.readInMols(): Atom => { index: 1, name: 'SO3OCH2', type: 'SDS', mass: 1.0, charge: -1.0;
- rvec: Vec3 => [ -0.030803517832 0.0 0.8661263569665714 ] }
+ rvec: Vec3[-0.03080352, 0.0, 0.86612636] }
 FIELDFile.readInMols(): Atom => { index: 2, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.009985904692 0.0 0.5996151743925714 ] }
+ rvec: Vec3[0.0099859, 0.0, 0.59961517] }
 FIELDFile.readInMols(): Atom => { index: 3, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.005162903568000001 0.0 0.22246292318657143 ] }
+ rvec: Vec3[0.0051629, 0.0, 0.22246292] }
 FIELDFile.readInMols(): Atom => { index: 4, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.0003393378220000005 0.0 -0.028972287365428562 ] }
+ rvec: Vec3[0.00033934, 0.0, -0.02897229] }
 FIELDFile.readInMols(): Atom => { index: 5, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.004484227923999998 0.0 -0.2804024163194285 ] }
+ rvec: Vec3[-0.00448423, 0.0, -0.28040242] }
 FIELDFile.readInMols(): Atom => { index: 6, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.011722681963999998 0.0 -0.6575591845014285 ] }
+ rvec: Vec3[-0.01172268, 0.0, -0.65755918] }
 FIELDFile.readInMols(): Atom => { index: 7, name: 'CH3', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.031522281638 0.0 -0.7212705663594285 ] }
+ rvec: Vec3[0.03152228, 0.0, -0.72127057] }
 FIELDFile.readInMols(): Molecule type 'SDS' with 7 particle(s) found ... 
 FIELDFile.readInMols(): File 'inp/FIELD_SDS_DPD' successfully read: lines = 53 & mspec = 1
 
@@ -94,8 +94,8 @@ shape.py::main(): Molecule distribution = [15]
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 105 atoms -> 1561.9649999999992 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -4.571776252597858e-16 -1.2168658184775391e-16 0.004576957088224634 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -3.3835368369528583e-16 1.6494742080145183e-16 0.005668650386597032 ]
+shape.py::main(): MolSys initial Rcom = Vec3[-0.0, -0.0, 0.00457696]
+shape.py::main(): MolSys initial Rcog = Vec3[-0.0, 0.0, 0.00566865]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-4.406429423090358, -4.480193519230388, -0.05366789525729072] @ (49, 77, 1)
 MolecularSystem.getDims(): min_xyz, min_ids = [4.5048716776329645, 4.480193519230389, 0.07210505786497963] @ (0, 28, 5)
@@ -108,9 +108,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 0.049221127271303795 2.791417890486108e-16 0.0035499309172474245 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 7.278449755379671e-17 7.278449755379671e-17 -0.0010916932983724007 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ -2.960594732333751e-17 2.960594732333751e-17 3.593355771666241e-18 ]
+shape.py::main(): MolSys final Rcob = Vec3[0.04922113, 0.0, 0.00354993]
+shape.py::main(): MolSys final Rcom = Vec3[0.0, 0.0, -0.00109169]
+shape.py::main(): MolSys final Rcog = Vec3[-0.0, 0.0, 0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A' ...

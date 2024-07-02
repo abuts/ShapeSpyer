@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,20 +32,17 @@ __version__ = "0.1.4 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 import sys, re #, os, yaml
 #import importlib.util
 
-#import numpy as npy
 from numpy import array, dot #, set_printoptions, random, cross, double
 from numpy.linalg import norm
 #numpy.set_printoptions(threshold=sys.maxsize)
 
 from math import sqrt, sin, cos  #, acos
 
-from basics.globals import TINY, Pi, InvM1  #, TwoPi
-from basics.functions import vec_align_matrix  #, get_mins, get_maxs
+from basics.globals import TINY, Pi, TwoPi
 from basics.mendeleyev import Chemistry
 
 from stage.protovector import Vec3
@@ -1530,7 +1527,7 @@ class Smiles(object):
 
     def getTriplet(self, zsign=1.0, xsign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
-        Pi2o3 = Pi*2.0/3.0  # 120 degrees
+        Pi2o3 = TwoPi/3.0  # 120 degrees
         rvecs.append(Vec3(xsign*cos(Pi2o3), 0.0,  zsign*sin(Pi2o3)))  # the default 'core' bond looking backwards
         rvecs.append(Vec3(xsign*cos(Pi2o3), 0.0, -zsign*sin(Pi2o3)))
         rvecs.append(Vec3(xsign, 0.0, 0.0))  # the default 'core' bond looking forwards
@@ -1539,7 +1536,7 @@ class Smiles(object):
 
     def getTripletO(self, zsign=1.0, xsign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
-        Pi2o3 = Pi*2.0/3.0  # 120 degrees
+        Pi2o3 = TwoPi/3.0  # 120 degrees
         rvecs.append(Vec3(xsign*cos(Pi2o3), 0.0,  zsign*sin(Pi2o3)))  # the default 'core' bond looking backwards
         rvecs.append(Vec3(xsign, 0.0, 0.0))  # the default 'core' bond looking forwards
         rvecs.append(Vec3(xsign*cos(Pi2o3), 0.0, -zsign*sin(Pi2o3)))
@@ -1548,7 +1545,7 @@ class Smiles(object):
 
     def getTripletI(self, zsign=1.0, xsign=1.0):
         rvecs = []  # [Vec3(0.0, 0.0, 0.0)]
-        Pi2o3 = Pi*2.0/3.0  # 120 degrees
+        Pi2o3 = TwoPi/3.0  # 120 degrees
         rvecs.append(Vec3(-xsign, 0.0, 0.0))  # the default 'core' bond looking forwards
         rvecs.append(Vec3(-xsign*cos(Pi2o3), 0.0, -zsign*sin(Pi2o3)))  # the default 'core' bond looking backwards
         rvecs.append(Vec3(-xsign*cos(Pi2o3), 0.0,  zsign*sin(Pi2o3)))
@@ -1757,13 +1754,10 @@ class Smiles(object):
             rvecB = rvecsT[0]
 
             if im > 0:
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for iv in range(len(rvecsT)):
-                    vec1 = rvecsT[iv] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[iv] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(rvecsT[iv])
+                    rvecsT[iv] = Vec3(*vec2)
 
             if isAroma:
                 if rvecsT[1][0] == -1.0:
@@ -1855,13 +1849,10 @@ class Smiles(object):
             rvecB = rvecsT[0]
 
             if im > 0:
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for iv in range(len(rvecsT)):
-                    vec1 = rvecsT[iv] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[iv] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(rvecsT[iv])
+                    rvecsT[iv] = Vec3(*vec2)
 
             if rvecsT[1][0] == -1.0:
                 rvecsT[1][2] *= -1.0
@@ -1938,13 +1929,10 @@ class Smiles(object):
             rvecB = rvecsT[0]
 
             if im > 0:
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for iv in range(len(rvecsT)):
-                    vec1 = rvecsT[iv] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[iv] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(rvecsT[iv])
+                    rvecsT[iv] = Vec3(*vec2)
 
             if rvecsT[1][0] == -1.0:
                 rvecsT[1][2] *= -1.0
@@ -2050,13 +2038,10 @@ class Smiles(object):
             rvecB = rvecsT[0]
 
             if im > 0:
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for iv in range(len(rvecsT)):
-                    vec1 = rvecsT[iv] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[iv] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(rvecsT[iv])
+                    rvecsT[iv] = Vec3(*vec2)
 
                 rvecs0 = rvecsT[2]
                 rvecsT[2] = rvecsT[3]
@@ -2139,13 +2124,10 @@ class Smiles(object):
             rvecB = rvecsT[0]
 
             if im > 0:
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for iv in range(len(rvecsT)):
-                    vec1 = rvecsT[iv] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[iv] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(rvecsT[iv])
+                    rvecsT[iv] = Vec3(*vec2)
 
             if im in {2,5}:  # ibond in {3,6}:
                 rvecsT[1][2] *= -1.0
@@ -2228,13 +2210,10 @@ class Smiles(object):
             #     rvecsT[3] = rvecs0
 
             if im > 0:
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for iv in range(len(rvecsT)):
-                    vec1 = rvecsT[iv] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[iv] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(rvecsT[iv])
+                    rvecsT[iv] = Vec3(*vec2)
 
             print(f"\n{class_method}: Final rvecsT = {rvecsT}")
 
@@ -2462,8 +2441,8 @@ class Smiles(object):
                       f"[{mi}; {iring}, {cring}] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
 
                 self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
-                self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
                 #self.molecule.addItem(Atom(aname, atype, amass=1.0,
+                self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
                                       aindx=natoms, arvec=rvecO))
                 #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
@@ -2533,8 +2512,8 @@ class Smiles(object):
                       f"[mi] : name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
 
                 self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
-                self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
                 #self.molecule.addItem(Atom(aname, atype, amass=1.0,
+                self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
                                       aindx=natoms, arvec=rvecO))
                 #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
@@ -2550,7 +2529,7 @@ class Smiles(object):
                     # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the 'core' bond looking forwards
                 elif mbonds == 3:  # in-plane triplet bonding
                     rvecsT = self.getTriplet(zsign, xsign)
-                    # Pi2o3 = Pi * 2.0 / 3.0  # 120 degrees
+                    # Pi2o3 = TwoPi / 3.0  # 120 degrees
                     # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'core' bond looking backwards
                     # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
                     # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'core' bond looking forwards
@@ -2576,14 +2555,12 @@ class Smiles(object):
                         print(f"\n{class_method}: Target rvecB = {rvecB} is not X-aligned! "
                               f"- FULL STOP!")
                         sys.exit(-10)
-                    avecB = rvecP         # the vector to be aligned (target) = the current backward 'core' bond
-                    avecP = rvecB*(-1.0)  # the alignment vector (director) = the previous forward 'core' bond
-                    rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                    rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                     vec1 = rvecP
-                    vec2 = dot(rotM, vec1)
+                    vec2 = rotM.dot(vec1)
                     #print(f"\n{class_method}: Initial rvecP: {vec1} -> {rvecP} "
                     #      f"(X-aligned?) ...")
-                    rvecP = Vec3(vec2[0], vec2[1], vec2[2])
+                    rvecP = Vec3(*vec2)
                     if abs(rvecP[0])-1.0 > TINY:
                         print(f"\n{class_method}: Adjusted rvecP = {rvecP} is not X-aligned! "
                               f"- FULL STOP!")
@@ -2592,93 +2569,29 @@ class Smiles(object):
                           f"(X-aligned?) ...")
                     vorg = self.molrvecs[-1]
                     for ia in range(len(self.molrvecs)-1):
-                        vec1 = self.molrvecs[ia] - vorg
-                        vec2 = dot(rotM, vec1)
-                        vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
+                        vec2 = rotM.dot(self.molrvecs[ia] - vorg)
+                        vec1 = Vec3(*vec2) + vorg
                         self.molrvecs[ia] = vec1
                         self.molecule[ia].setRvec(vec1)
 
                     if iring > pring:
                         ica = []
-                        irp = pring #iring-1  # len(molrings)-2
+                        irp = pring
                         vorg = molrings[irp][2][0]
                         for ia in range(len(molrings[irp][2])):
-                            vec1 = molrings[irp][2][ia] - vorg
-                            vec2 = dot(rotM, vec1)
-                            vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
+                            vec2 = rotM.dot(molrings[irp][2][ia] - vorg)
+                            vec1 = Vec3(*vec2) + vorg
                             molrings[irp][2][ia] = vec1
-
-                        # if not isAroma:
-                        #     for ia in range(len(self.rings[irp][1])):
-                        #         for ib in range(len(self.rings[iring][1])):
-                        #             if self.rings[iring][1][ib] == self.rings[irp][1][ia]:
-                        #                 ica.append((self.rings[iring][1][ib], ia, ib))
-                        #     if len(ica) > 0:
-                        #         icp = molrings[irp][1]
-                        #         icr = molrings[iring][1]
-                        #         iap = [ iac[1] for iac in ica ]
-                        #         iar = [ iac[2] for iac in ica ]
-                        #         if icp-1 not in iap:
-                        #             print(f"\n{class_method}: Mismatch in atoms on shared rings # "
-                        #                   f"{irp} & {iring} : atom # {mi}, {icp-1} not in {iap} / {ica} "
-                        #                   f"(previous ring)...")
-                        #         else:
-                        #             print(f"\n{class_method}: Atom shared between rings # "
-                        #                   f"{irp} & {iring} : atom # {mi}, {icp-1} found in {iap} / {ica} "
-                        #                   f"(previous ring)...")
-                        #         if icr-1 not in iar:
-                        #             print(f"\n{class_method}: Mismatch in atoms on shared rings # "
-                        #                   f"{irp} & {iring} : atom # {mi}, {icr-1} not in {iar} / {ica} "
-                        #                   f"(current ring)...")
-                        #         else:
-                        #             print(f"\n{class_method}: Atom shared between rings # "
-                        #                   f"{irp} & {iring} : atom # {mi}, {icr-1} found in {iar} / {ica} "
-                        #                   f"(current ring)...")
-                        #
-                        #         lring = len(self.rings[pring][1])           # length of the current ring set
-                        #         kring = int(len(molrings[pring][2])/lring)  # number of atoms per ring member (group)
-                        #         crprv = molrings[pring][1]-1
-                        #         #mring = len(self.rings[iring][1])           # length of the current ring set
-                        #         #nring = int(len(molrings[iring][2])/mring)  # number of atoms per ring member (group)
-                        #         #cring = molrings[iring][1]-1
-                        #         cring = iar[1]
-                        #         print(f"\n{class_method}: avecB = molrings[{pring}][2][{crprv*kring}]"
-                        #               f" - molrings[{pring}][2][{(crprv-1)*kring}]")
-                        #         print(f"\n{class_method}: avecP = molrings[{iring}][2][{cring*nring}]"
-                        #               f" - molrings[{iring}][2][{(icr-1)*nring}]")
-                        #
-                        #         avecB = molrings[pring][2][crprv*kring] - molrings[pring][2][(crprv-1)*kring] # the vector to be aligned (target) = the current backward 'core' bond
-                        #         avecP = molrings[iring][2][cring*nring] - molrings[iring][2][(icr-1)*nring] # the alignment vector (director) = the previous forward 'core' bond
-                        #         #avecB /= avecB.norm()
-                        #         #avecP /= avecP.norm()
-                        #         #avecB = avecB.vecProd(rvecP)
-                        #         #avecP = avecP.vecProd(rvecP)
-                        #         rotM = vec_align_matrix(avecP, avecB, InvM1)  # rotation matrix to align avecB -> avecP
-                        #         vorg = molrings[pring][2][(crprv-1)*kring]
-                        #         for ia in range(len(molrings[pring][2])):
-                        #             vec1 = molrings[pring][2][ia] - vorg
-                        #             vec2 = dot(rotM, vec1)
-                        #             vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
-                        #             molrings[pring][2][ia] = vec1
-                        #         vorg = self.molrvecs[-3]
-                        #         for ia in range(len(self.molrvecs)-3):
-                        #             vec1 = self.molrvecs[ia] - vorg
-                        #             vec2 = dot(rotM, vec1)
-                        #             vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
-                        #             self.molrvecs[ia] = vec1
-                        #             self.molecule[ia].setRvec(vec1)
 
                 # -> if isAlign and abs(rvecP[0]-1.0) > TINY:
 
-                ic = 1 #cbonds - nbonds #1
+                ic = 1
                 if iring < 0:
-                    avecB = rvecB         # the vector to be aligned (target) = the current backward 'core' bond
-                    avecP = rvecP*(-1.0)  # the alignment vector (director) = the previous forward 'core' bond
-                    rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                    rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                     for ir in range(len(rvecsT)):
-                        vec1 = rvecsT[ir] # - vorg
-                        vec2 = dot(rotM, vec1)
-                        rvecsT[ir] = Vec3(vec2[0], vec2[1], vec2[2])
+                        vec1 = rvecsT[ir]
+                        vec2 = rotM.dot(vec1)
+                        rvecsT[ir] = Vec3(*vec2)
                         if verbose:  # check the norm of the rotated vector for consistency
                             diff = norm(vec1) - norm(vec2)
                             if diff * diff > TINY:
@@ -2722,8 +2635,8 @@ class Smiles(object):
                         print(f"\n{class_method}: Setting coords for atom # {natoms}, "
                               f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
-                        self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
                         #self.molecule.addItem(Atom(bname, btype, amass=1.0,
+                        self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
                                                    aindx=natoms, arvec=self.molrvecs[-1]))
                         #self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
@@ -2939,8 +2852,8 @@ class Smiles(object):
                   f"name = {aname}, type = {atype}, ibond = {ibond} rvecO = {rvecO}")
 
             self.molrvecs.append(rvecO)  # first, put in the current 'core' atom
-            self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
             #self.molecule.addItem(Atom(aname, atype, amass=1.0,
+            self.molecule.addItem(Atom(aname, atype, amass=Chemistry.etable[atype]['mau'],
                                        aindx=natoms, arvec=rvecO))
             #self.molecule.addItem(Atom(aname, atype, aindx=natoms, arvec=rvecO))
 
@@ -2983,7 +2896,7 @@ class Smiles(object):
                             rvecsT[2] = rvecs0
             elif mbonds == 3:  # in-plane triplet bonding
                 rvecsT = self.getTriplet(zsign, xsign)
-                # Pi2o3 = Pi * 2.0 / 3.0  # 120 degrees
+                # Pi2o3 = TwoPi / 3.0  # 120 degrees
                 # rvecs.append(Vec3(cos(Pi2o3), 0.0, zsign * sin(Pi2o3)))  # the default 'core' bond looking backwards
                 # rvecs.append(Vec3(cos(Pi2o3), 0.0, -zsign * sin(Pi2o3)))
                 # rvecs.append(Vec3(1.0, 0.0, 0.0))  # the default 'core' bond looking forwards
@@ -3024,12 +2937,10 @@ class Smiles(object):
                         print(f"\n{class_method}: Target rvecB = {rvecB} is not X-aligned! "
                               f"- FULL STOP!")
                         sys.exit(-10)
-                    avecB = rvecP  # the vector to be aligned (target) = the current backward 'core' bond
-                    avecP = rvecB * (-1.0)  # .arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                    rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                    rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                     vec1 = rvecP
-                    vec2 = dot(rotM, vec1)
-                    rvecP = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec2 = rotM.dot(vec1)
+                    rvecP = Vec3(*vec2)
                     if abs(rvecP[0])-1.0 > TINY:
                         print(f"\n{class_method}: Adjusted rvecP = {rvecP} is not X-aligned! "
                               f"- FULL STOP!")
@@ -3038,19 +2949,16 @@ class Smiles(object):
                           f"(X-aligned?) ...")
                     vorg = self.molrvecs[-1]
                     for ia in range(len(self.molrvecs)-1):
-                        vec1 = self.molrvecs[ia] - vorg
-                        vec2 = dot(rotM, vec1)
-                        vec1 = Vec3(vec2[0], vec2[1], vec2[2]) + vorg
+                        vec2 = rotM.dot(self.molrvecs[ia] - vorg)
+                        vec1 = Vec3(*vec2) + vorg
                         self.molrvecs[ia] = vec1
                         self.molecule[ia].setRvec(vec1)
-                ic = 1 #cbonds - nbonds #1
-                avecB = rvecB  # the vector to be aligned (target) = the current backward 'core' bond
-                avecP = rvecP*(-1.0) #.arr3()  # the alignment vector (director) = the previous forward 'core' bond
-                rotM = vec_align_matrix(avecB, avecP, InvM1)  # rotation matrix to align avecB -> avecP
+                ic = 1
+                rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for ir in range(len(rvecsT)):
-                    vec1 = rvecsT[ir] #.arr3()  # - vorg
-                    vec2 = dot(rotM, vec1)
-                    rvecsT[ir] = Vec3(vec2[0], vec2[1], vec2[2])
+                    vec1 = rvecsT[ir]
+                    vec2 = rotM.dot(vec1)
+                    rvecsT[ir] = Vec3(*vec2)
                     if verbose:  # check the norm of the rotated vector for consistency
                         diff = norm(vec1) - norm(vec2)
                         if diff * diff > TINY:
@@ -3108,8 +3016,8 @@ class Smiles(object):
                         print(f"\n{class_method}: Setting coords for atom # {natoms}, "
                               f"name = {bname}, type = {btype}, rvec = {rvecsT[irc] * bdist + rvecO}")
                         self.molrvecs.append(rvecsT[irc] * bdist + rvecO)
-                        self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
                         #self.molecule.addItem(Atom(bname, btype, amass=1.0,
+                        self.molecule.addItem(Atom(bname, btype, amass=Chemistry.etable[btype]['mau'],
                                                    aindx=natoms, arvec=self.molrvecs[-1]))
                         #self.molecule.addItem(Atom(bname, btype, aindx=natoms, arvec=self.molrvecs[-1]))
                         if len(self.molrvecs) > 1:
@@ -3271,17 +3179,16 @@ class Smiles(object):
         #       *self.topology, sep='\n')
 
         if alignZ:
-            # Align molecule with the OZ axis
-            ovec = self.molecule[-1].getRvec().arr3()
-            bvec = self.molecule[0].getRvec().arr3() - ovec
-            #zvec = npy.array([0.0, 0.0, 1.0])
-            zvec = array([0.0, 0.0, 1.0])
-            rotM = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
+            # Align molecule to OZ axis
+            ovec = self.molecule[-1].getRvec()
+            bvec = self.molecule[0].getRvec() - ovec
+            rotM = bvec.getMatrixAligningTo(Vec3(0.,0.,1.))  # rotation matrix to align bvec || zvec
             for ia in range(len(self.molecule.items)):
-                vec1 = self.molecule[ia].getRvec().arr3() - ovec
-                vec2 = dot(rotM, vec1)
+                vec2 = rotM.dot((self.molecule[ia].getRvec() - ovec).arr3())
                 self.molecule[ia].setRvec(list(vec2))
             self.molecule.refresh()
+            #self.molecule.moveBy(Vec3(0.5,0.,0.), True)
+            #self.molecule.moveBy(Vec3(-0.5, 0., 0.), True)
 
         # Output the coordinates to stdout
         # print(f"# {self.molecule.name} GRO coords from SMILES: {self._spc}")
@@ -3301,7 +3208,7 @@ class Smiles(object):
                                               'POPI2', 'POPS2', 'POPC2', 'DOPC2', 'DLPC2',
                                               'DPPC2', 'DPPA2', 'POPE2', 'DLPE2', 'PEGDS',
                                               'PEGPO', 'PEGDT', 'PEGDT', 'ALC01','ALC31'}:
-            # Align molecule with the OZ axis
+            # Align molecule to OZ axis
             ibeg = 0
             iend = -1
             if self._mol in {'DLinK'}:
@@ -3309,13 +3216,11 @@ class Smiles(object):
                 iend = -8
             print(f"\n{self.__class__.__name__}.getMolecule(): Start and end = "
                   f"{ibeg} ({self.molecule[ibeg].name}) : {iend} ({self.molecule[iend].name})")
-            ovec = self.molecule[iend].getRvec().arr3()
-            bvec = self.molecule[ibeg].getRvec().arr3() - ovec
-            zvec = array([0.0, 0.0, 1.0])
-            rotM = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
+            ovec = self.molecule[iend].getRvec()
+            bvec = self.molecule[ibeg].getRvec() - ovec
+            rotM = bvec.getMatrixAligningTo(Vec3(0.,0.,1.))  # rotation matrix to align bvec || zvec
             for ia in range(len(self.molecule.items)):
-                vec1 = self.molecule[ia].getRvec().arr3() - ovec
-                vec2 = dot(rotM, vec1)
+                vec2 = rotM.dot((self.molecule[ia].getRvec().arr3() - ovec).arr3())
                 self.molecule[ia].setRvec(list(vec2))
 
             rbonds = []
@@ -3483,7 +3388,6 @@ class Smiles(object):
                 rbonds.append((12, 14, 30, -15.0))
                 rbonds.append((15, 16, 30, -15.0))
 
-
             rbm = []
             nb = 0
             for rb in rbonds:
@@ -3511,35 +3415,32 @@ class Smiles(object):
                             break
                 print(f"\n{self.__class__.__name__}.getMolecule(): Got rbond[{nb}] = {rb} -> {rbm[-1]}")
 
-                vec0 = self.molecule[rbm[-1][1]].getRvec().arr3()
-                ovec = self.molecule[rbm[-1][1]].getRvec().arr3()
-                bvec = self.molecule[rbm[-1][0]].getRvec().arr3() - ovec
-                zvec = array([0.0, 0.0, 1.0])
-                #zphi = 200.0*Pi/180.0
+                ovec = self.molecule[rbm[-1][1]].getRvec()
+                bvec = self.molecule[rbm[-1][0]].getRvec() - ovec
+                zvec = Vec3(*array([0.0, 0.0, 1.0]))
                 zphi = rb[3]*Pi/180.0
                 cphi = cos(zphi)
                 sphi = sin(zphi)
                 rotZ = array(([cphi, -sphi, 0.0],[sphi, cphi, 0.0],[0.0, 0.0, 1.0]))
-                rotF = vec_align_matrix(bvec, zvec, InvM1)  # rotation matrix to align bvec -> zvec
-                rotB = vec_align_matrix(zvec, bvec, InvM1)  # rotation matrix to align zvec -> bvec
-                #rotM = vec_align_matrix(bvec, zvec, InvM1) * rotZ * vec_align_matrix(zvec, bvec, InvM1)  # rotation matrix to align bvec -> zvec
+                rotF = bvec.getMatrixAligningTo(zvec)  # rotation matrix to align bvec || zvec
+                rotB = zvec.getMatrixAligningTo(bvec)  # rotation matrix to align zvec || bvec
                 for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
-                    vec1 = self.molecule[ia].getRvec().arr3() - ovec
-                    vec2 = dot(rotF, vec1)
-                    vec1 = dot(rotZ, vec2)
-                    vec2 = dot(rotB, vec1) + ovec
+                    vec1 = (self.molecule[ia].getRvec() - ovec).arr3()
+                    vec2 = rotF.dot(vec1)
+                    vec1 = rotZ.dot(vec2)
+                    vec2 = rotB.dot(vec1) + ovec.arr3()
                     self.molecule[ia].setRvec(list(vec2))
 
                 # for ia in range(len(self.molecule.items)):
-                #     vec1 = self.molecule[ia].getRvec().arr3() - ovec
+                #     vec1 = (self.molecule[ia].getRvec() - ovec).arr3()
                 #     vec2 = dot(rotF, vec1)
                 #     self.molecule[ia].setRvec(list(vec2))
-                # ovec = self.molecule[rbm[-1][1]].getRvec().arr3()
+                # ovec = self.molecule[rbm[-1][1]].getRvec()
                 # for ia in range(rbm[-1][1]+1, rbm[-1][2]+1):
-                #     vec2 = self.molecule[ia].getRvec().arr3() - ovec
+                #     vec2 = (self.molecule[ia].getRvec() - ovec).arr3()
                 #     #vec2 = dot(rotF, vec1)
                 #     vec1 = dot(rotZ, vec2)
-                #     #vec2 = dot(rotB, vec1) + ovec
+                #     #vec2 = dot(rotB, vec1) + ovec.arr3()
                 #     self.molecule[ia].setRvec(list(vec1))
                 # #ovec = vec0
                 # for ia in range(len(self.molecule.items)):

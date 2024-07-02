@@ -15,9 +15,11 @@
 # import os
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
+import pathlib
 import os
 import sys
 sys.path.insert(0, os.path.abspath('..'))
+sys.path.insert(0, pathlib.Path(__file__).parents[2].resolve().as_posix())
 #sys.path.insert(0, os.path.abspath('../..'))
 #sys.path.append(os.path.abspath('sphinxext'))
 
@@ -27,13 +29,13 @@ sys.path.insert(0, os.path.abspath('..'))
 # -- Project information -----------------------------------------------------
 
 project = 'shapespyer'
-copyright = '2020-2023, Dr Andrey Brukhno'
+copyright = '2020-2024, Dr Andrey Brukhno'
 author = 'Dr Andrey Brukhno'
 
 # The short X.Y version
-version = '0.1.5.dev'
+version = '0.1.6.dev'
 # The full version, including alpha/beta/rc tags
-release = '0.1.5 (Beta)'
+release = '0.1.6 (Beta)'
 
 
 # -- General configuration ---------------------------------------------------
@@ -47,8 +49,9 @@ release = '0.1.5 (Beta)'
 # ones.
 extensions = [
     'sphinx.ext.autodoc',
+    'sphinx.ext.duration',
     'sphinx.ext.doctest',
-    'sphinx.ext.intersphinx',
+    #'sphinx.ext.intersphinx',
     'sphinx.ext.coverage',
     'sphinx.ext.imgmath',
     'sphinx.ext.ifconfig',
@@ -65,7 +68,7 @@ napoleon_use_admonition_for_examples = False
 napoleon_use_admonition_for_notes = False
 napoleon_use_admonition_for_references = False
 napoleon_use_ivar = True #False
-#napoleon_use_param = True
+napoleon_use_param = True
 napoleon_use_rtype = True
 napoleon_preprocess_types = False
 napoleon_type_aliases = None
@@ -121,7 +124,7 @@ html_theme = 'nature'
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']
+#html_static_path = ['_static']
 
 # Custom sidebar templates, must be a dictionary that maps document names
 # to template names.
@@ -215,4 +218,4 @@ epub_exclude_files = ['search.html']
 # -- Options for intersphinx extension ---------------------------------------
 
 # Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {'https://docs.python.org/': None}
+#intersphinx_mapping = {'https://docs.python.org/': None}

@@ -3,7 +3,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -61,89 +61,89 @@ CONFIGFile.readInMols(): CONFIG title: 'CONFIG coords for molecule set SO4C12 fr
 
 CONFIGFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
 CONFIGFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.028940597620000005 0.0 0.84288748545 ] }
+ rvec: Vec3[-0.0289406, 0.0, 0.84288749] }
 CONFIGFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.06295962419 0.0 0.9677047488 ] }
+ rvec: Vec3[0.06295962, 0.0, 0.96770475] }
 CONFIGFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.11264098650000001 0.11839200423000001 0.84449317389 ] }
+ rvec: Vec3[-0.11264099, 0.118392, 0.84449317] }
 CONFIGFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.11264098650000001 -0.11839200423000001 0.84449317389 ] }
+ rvec: Vec3[-0.11264099, -0.118392, 0.84449317] }
 CONFIGFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.05810483954 0.0 0.71463737095 ] }
+ rvec: Vec3[0.05810484, 0.0, 0.71463737] }
 CONFIGFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.02668052639 0.0 0.5994833796 ] }
+ rvec: Vec3[-0.02668053, 0.0, 0.59948338] }
 CONFIGFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.08960012907 0.08899812732000001 0.60069041436 ] }
+ rvec: Vec3[-0.08960013, 0.08899813, 0.60069041] }
 CONFIGFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.08960012907 -0.08899812732000001 0.60069041436 ] }
+ rvec: Vec3[-0.08960013, -0.08899813, 0.60069041] }
 CONFIGFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.0598033273 0.0 0.47206068519000005 ] }
+ rvec: Vec3[0.05980333, 0.0, 0.47206069] }
 CONFIGFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.12272292997 -0.08899812732000001 0.47085365043 ] }
+ rvec: Vec3[0.12272293, -0.08899813, 0.47085365] }
 CONFIGFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.12272292997 0.08899812732000001 0.47085365043 ] }
+ rvec: Vec3[0.12272293, 0.08899813, 0.47085365] }
 CONFIGFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.03150398986 0.0 0.34804869451000003 ] }
+ rvec: Vec3[-0.03150399, 0.0, 0.34804869] }
 CONFIGFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09442359253 0.08899812732000001 0.34925572927000004 ] }
+ rvec: Vec3[-0.09442359, 0.08899813, 0.34925573] }
 CONFIGFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.09442359253 -0.08899812732000001 0.34925572927000004 ] }
+ rvec: Vec3[-0.09442359, -0.08899813, 0.34925573] }
 CONFIGFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.054979863840000004 0.0 0.2206260001 ] }
+ rvec: Vec3[0.05497986, 0.0, 0.220626] }
 CONFIGFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.11789946651000001 -0.08899812732000001 0.21941896534000002 ] }
+ rvec: Vec3[0.11789947, -0.08899813, 0.21941897] }
 CONFIGFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.11789946651000001 0.08899812732000001 0.21941896534000002 ] }
+ rvec: Vec3[0.11789947, 0.08899813, 0.21941897] }
 CONFIGFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.03632745332 0.0 0.09661400942000001 ] }
+ rvec: Vec3[-0.03632745, 0.0, 0.09661401] }
 CONFIGFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.099247056 0.08899812732000001 0.09782104418000001 ] }
+ rvec: Vec3[-0.09924706, 0.08899813, 0.09782104] }
 CONFIGFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.099247056 -0.08899812732000001 0.09782104418000001 ] }
+ rvec: Vec3[-0.09924706, -0.08899813, 0.09782104] }
 CONFIGFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.05015640037 0.0 -0.03080868499 ] }
+ rvec: Vec3[0.0501564, 0.0, -0.03080868] }
 CONFIGFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.11307600304000001 -0.08899812732000001 -0.03201571975 ] }
+ rvec: Vec3[0.113076, -0.08899813, -0.03201572] }
 CONFIGFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.11307600304000001 0.08899812732000001 -0.03201571975 ] }
+ rvec: Vec3[0.113076, 0.08899813, -0.03201572] }
 CONFIGFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.04115091679 0.0 -0.15482067568000002 ] }
+ rvec: Vec3[-0.04115092, 0.0, -0.15482068] }
 CONFIGFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10407051946000001 0.08899812732000001 -0.15361364092000002 ] }
+ rvec: Vec3[-0.10407052, 0.08899813, -0.15361364] }
 CONFIGFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10407051946000001 -0.08899812732000001 -0.15361364092000002 ] }
+ rvec: Vec3[-0.10407052, -0.08899813, -0.15361364] }
 CONFIGFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.04533293691 0.0 -0.28224337008 ] }
+ rvec: Vec3[0.04533294, 0.0, -0.28224337] }
 CONFIGFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10825253958000002 -0.08899812732000001 -0.28345040484 ] }
+ rvec: Vec3[0.10825254, -0.08899813, -0.2834504] }
 CONFIGFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10825253958000002 0.08899812732000001 -0.28345040484 ] }
+ rvec: Vec3[0.10825254, 0.08899813, -0.2834504] }
 CONFIGFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.04597438025 0.0 -0.40625536077 ] }
+ rvec: Vec3[-0.04597438, 0.0, -0.40625536] }
 CONFIGFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10889398292000002 0.08899812732000001 -0.40504832601 ] }
+ rvec: Vec3[-0.10889398, 0.08899813, -0.40504833] }
 CONFIGFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.10889398292000002 -0.08899812732000001 -0.40504832601 ] }
+ rvec: Vec3[-0.10889398, -0.08899813, -0.40504833] }
 CONFIGFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.04050947344 0.0 -0.5336780551700001 ] }
+ rvec: Vec3[0.04050947, 0.0, -0.53367806] }
 CONFIGFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10342907611000002 -0.08899812732000001 -0.5348850899300001 ] }
+ rvec: Vec3[0.10342908, -0.08899813, -0.53488509] }
 CONFIGFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.10342907611000002 0.08899812732000001 -0.5348850899300001 ] }
+ rvec: Vec3[0.10342908, 0.08899813, -0.53488509] }
 CONFIGFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.050797843720000006 0.0 -0.65769004586 ] }
+ rvec: Vec3[-0.05079784, 0.0, -0.65769005] }
 CONFIGFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.11371744639000002 0.08899812732000001 -0.6564830111000001 ] }
+ rvec: Vec3[-0.11371745, 0.08899813, -0.65648301] }
 CONFIGFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.11371744639000002 -0.08899812732000001 -0.6564830111000001 ] }
+ rvec: Vec3[-0.11371745, -0.08899813, -0.65648301] }
 CONFIGFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.03568600998 0.0 -0.7851127402700001 ] }
+ rvec: Vec3[0.03568601, 0.0, -0.78511274] }
 CONFIGFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.09860561265000001 -0.08899812732000001 -0.7863197750300001 ] }
+ rvec: Vec3[0.09860561, -0.08899813, -0.78631978] }
 CONFIGFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.09860561265000001 0.08899812732000001 -0.7863197750300001 ] }
+ rvec: Vec3[0.09860561, 0.08899813, -0.78631978] }
 CONFIGFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ -0.028940597620000005 0.0 -0.87288746094 ] }
+ rvec: Vec3[-0.0289406, 0.0, -0.87288746] }
 CONFIGFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
 
 CONFIGFile.readInMols(): Read-in Mmols = 1, Matms = 42, MolNames = SDS
@@ -169,13 +169,13 @@ shape.py::main(): Molecule distribution = [15]
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 630 atoms -> 3980.8199999999993 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -5.724224038219909e-15 1.8717070259053172e-15 0.01909106469457964 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -1.28856361207288e-15 -2.1316282072803005e-15 0.04515889355089056 ]
+shape.py::main(): MolSys initial Rcom = Vec3[-0.0, 0.0, 0.01909106]
+shape.py::main(): MolSys initial Rcog = Vec3[-0.0, -0.0, 0.04515889]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-28.796844175640494, -29.278906402978215, -1.3678719190705626] @ (295, 463, 9)
-MolecularSystem.getDims(): min_xyz, min_ids = [29.440182804759853, 29.278906402978222, 1.441836903528885] @ (1, 169, 36)
+MolecularSystem.getDims(): min_xyz, min_ids = [-28.796844175640494, -29.278906402978215, -1.3678719190705626] @ (337, 463, 9)
+MolecularSystem.getDims(): min_xyz, min_ids = [29.440182804759853, 29.27890640297822, 1.441836903528885] @ (1, 169, 36)
 
-shape.py::main(): MolSys rcob = [0.3216693145596796, 3.552713678800501e-15, 0.03698249222916117]
+shape.py::main(): MolSys rcob = [0.3216693145596796, 1.7763568394002505e-15, 0.03698249222916117]
 shape.py::main(): MolSys bbox = [58.23702698 58.55781281  2.80970882]
 shape.py::main(): MolSys sbox = [68.23702698 68.55781281 12.80970882] -> [68.23702698 68.55781281 12.80970882]
 shape.py::main(): MolSys hbox = [34.11851349 34.2789064   6.40485441]
@@ -183,9 +183,9 @@ shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 0.3216693145596809 5.684341886080802e-15 -0.008176401321729393 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ -1.1423459259309993e-15 3.312803185199899e-15 -0.02606782885631104 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ -2.1316282072803005e-15 2.3684757858670005e-15 3.1720657846433036e-17 ]
+shape.py::main(): MolSys final Rcob = Vec3[0.32166931, 0.0, -0.0081764]
+shape.py::main(): MolSys final Rcom = Vec3[-0.0, 0.0, -0.02606783]
+shape.py::main(): MolSys final Rcog = Vec3[-0.0, 0.0, 0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15' ...

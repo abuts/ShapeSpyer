@@ -1,8 +1,0 @@
-43c43
-<   base: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev
----
->   base: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev
-45c45
-<   file: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev
----
->   file: CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_lr16_fxz_rev

@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,11 +32,11 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 class Chemistry(object):
 
     enames = dict(  Hydrogen   = dict( element='H',  valency = (1,),    mau=1.0078, r=1, c=1 ),
+                    Deuterium  = dict( element='D',  valency = (1,),    mau=2.0141, r=1, c=1 ),
                     Helium     = dict( element='He', valency = (0,),    mau=4.0026, r=1, c=8 ),
                     Lithium    = dict( element='Li', valency = (1,),    mau=6.9410, r=2, c=1 ),
                     Beryllium  = dict( element='Be', valency = (2,),    mau=9.0122, r=2, c=2 ),
@@ -79,8 +79,9 @@ class Chemistry(object):
                    )
 
     etable = dict(  # ref for r_VdW: https://en.wikipedia.org/wiki/Van_der_Waals_radius
-                      # see also: https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf (slightly larger rvdw's - ???)
+                    # see also: https://physlab.lums.edu.pk/images/f/f6/Franck_ref2.pdf (slightly larger rvdw's - ???)
                     H  = dict( name = 'Hydrogen',   valency = (1,),    mau=1.0078, rvdw = 1.20, r=1, c=1 ),
+                    D  = dict( name = 'Deuterium',  valency = (1,),    mau=2.0141, rvdw = 1.20, r=1, c=1 ),
                     He = dict( name = 'Helium',     valency = (0,),    mau=4.0026, rvdw = 1.40, r=1, c=8 ),
                     Li = dict( name = 'Lithium',    valency = (1,),    mau=6.9410, rvdw = 1.82, r=2, c=1 ),
                     Be = dict( name = 'Beryllium',  valency = (2,),    mau=9.0122, rvdw = 1.53, r=2, c=2 ),
@@ -223,3 +224,23 @@ class Chemistry(object):
 
     btypes = dict(single=1.0, aromatic=1.5, double=2.0, triple=3.0, quadruple=4.0, nobond=0.0, sccw=1.0, scw=1.0)
     brank2char = { 1.0: ('s', '-'), 1.5: ('a', ':'), 2.0: ('d', '='), 3.0: ('t', '#'), 4.0: ('q', '$')}
+
+    etypes = list(etable.keys())
+
+    def isElement(aname: str = '') -> bool:
+        """
+        **Checks** if the input string `aname` corresponds to an element in the periodic table
+        based on the first two letters in the atom name (see basics.mendeleyev.Chemistry)
+        """
+        atype = aname
+        if len(atype) > 1:
+            atype = atype[0:2].capitalize()
+            if atype not in Chemistry.etypes:
+                atype = atype[0]
+        if atype in Chemistry.etypes:
+            return True, atype
+        else:
+            return False, None
+    # end of isElement()
+
+# end of class Chemistry(object)

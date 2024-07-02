@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -36,17 +36,12 @@ __version__ = "0.1.4 (Beta)"
 
 #import os
 #import sys
-
-#import array
 #import time
-#import struct
-#import math
 
 from basics.globals import *
 from ioports.iofiles import ioFile
 from stage.protospecies import Atom, Molecule
 from stage.protospecies import MoleculeSet as MolSet
-# from stage.protovector import Vec3, Point3, PointArr3
 
 
 #class groFile(object):
@@ -63,8 +58,8 @@ class groFile(ioFile):
         Mode for file operations, must be in ['r','w','a']
     try_open : boolean
         Flag to open the file upon creating the file object
-
     """
+
     #def __init__(self, fname: str, fmode='r', try_open=False):
     def __init__(self, *args, **keys):
         super(groFile, self).__init__( *args, **keys)
@@ -249,7 +244,9 @@ class groFile(ioFile):
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
                     atype = line[5:10].strip()
-                    aname, aindx = line[10:20].strip().split()
+                    #aname, aindx = line[10:20].strip().split()
+                    aname = line[10:15].strip()
+                    aindx = line[15:20].strip()
 
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                            arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))
@@ -359,7 +356,7 @@ class groFile(ioFile):
                     natms += 1
                     iprn = natms % 100000
 
-                    #rvec = mols[m][k][i].rvec.arr3() + npy.array(gbox)*0.5
+                    #rvec = mols[m][k][i].rvec.arr3() + np.array(gbox)*0.5
                     rvec = mols[m][k][i].rvec + gbox*0.5
                     line = '{:>5}{:<5}{:>5}{:>5}'.format(resid, resnm, mols[m][k][i].name, iprn) + \
                            ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))

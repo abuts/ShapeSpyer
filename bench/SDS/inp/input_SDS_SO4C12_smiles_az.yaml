@@ -1,6 +1,9 @@
 angle:
   alpha: 0.0
   theta: 0.0
+density:
+  names:
+  - NONE
 flags:
   alignz: true
   fxz: false

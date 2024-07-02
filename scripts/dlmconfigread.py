@@ -26,9 +26,9 @@ def read_config(filename):
     #   dimx            length of simulation box in x-direction
     #   dimy            length of simulation box in y-direction
     #   dimz            length of simulation box in z-direction
-    #   particledata    particle data read from CONFIG file: global particle ID, position (x, y, z),
-    #                   velocity (vx, vy, vz) if available, force (fx, fy, fz) if available for each
-    #                   particle (sorted by global ID)
+    #   particledata    particle data read from CONFIG file: global particle ID, species name, position 
+    #                   (x, y, z), velocity (vx, vy, vz) if available, force (fx, fy, fz) if available 
+    #                   for each particle (sorted by global ID)
     
     calcname = ''
     levcfg = 0

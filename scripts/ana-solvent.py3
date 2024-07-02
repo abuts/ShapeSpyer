@@ -13,15 +13,8 @@
 # system modules (for parsing arguments, options, handling I/O files etc)
 import os, sys, getopt, glob
 
-#import typing
-#from typing import IO
-
-import struct
-import array as arr
-import numpy as npy
-from numpy import exp, log, sin, cos, random
-
-#import math
+import numpy as np
+#from numpy import exp, log, sin, cos, random
 #import matplotlib.pyplot as plt
 
 print("\n##################################################")
@@ -34,7 +27,7 @@ print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
 
-Pi   = npy.pi
+Pi   = np.pi
 TwoPi= 2.0*Pi
 
 TINY = 1.0e-8
@@ -121,17 +114,17 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
    resix0 = 0
    catm   = []
    cxyz   = []
-   ratms  = npy.array([0.0, 0.0, 0.0])
+   ratms  = np.array([0.0, 0.0, 0.0])
 
    natmb  = 0
    batm   = []
    bxyz   = []
-   ratmb  = npy.array([0.0, 0.0, 0.0])
+   ratmb  = np.array([0.0, 0.0, 0.0])
 
-   hbox = npy.array([0.0,0.0,0.0])
+   hbox = np.array([0.0,0.0,0.0])
    is_boxin = len(box) > 0
    if is_boxin :
-      hbox = npy.array(box)*0.5
+      hbox = np.array(box)*0.5
 
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
@@ -171,10 +164,10 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
                    natmol = 0
                    catm   = []
                    cxyz   = []
-                   ratms  = npy.array([0.0, 0.0, 0.0])
+                   ratms  = np.array([0.0, 0.0, 0.0])
 
                 latm = line[20:].split()
-                apos = npy.array([float(latm[0]),float(latm[1]),float(latm[2])])
+                apos = np.array([float(latm[0]),float(latm[1]),float(latm[2])])
                 cxyz.append(apos)
                 catm.append(line[10:15].lstrip().rstrip())
 
@@ -182,7 +175,7 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
                 natmol += 1
 
                 if natmol == molatms :
-                   rmol = npy.linalg.norm(ratms/float(natmol))
+                   rmol = np.linalg.norm(ratms/float(natmol))
                    if rint <= rmol <= rout :
                       for j in range(molatms) :
                         natms += 1
@@ -191,7 +184,7 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
 
               else :
                 latm = line[20:].split()
-                apos = npy.array([float(latm[0]),float(latm[1]),float(latm[2])])
+                apos = np.array([float(latm[0]),float(latm[1]),float(latm[2])])
                 bxyz.append(apos-hbox)
                 batm.append(line[10:15].lstrip().rstrip())
 
@@ -231,8 +224,8 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
       if ierr == 0 :
          print("File '"+fname+"' successfully read: nlines = "+str(nlines)+ \
                "; natms = "+str(natms)+" / "+str(molatms)+" = nmols = "+str(natms/molatms)+ \
-               "; Rc(rest) = "+str(npy.linalg.norm(ratmb)/float(natmb))+ \
-               " =?= "+str(npy.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
+               "; Rc(rest) = "+str(np.linalg.norm(ratmb)/float(natmb))+ \
+               " =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
 
    return (ierr==0)
 
@@ -263,18 +256,18 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
    matm   = []
    catm   = []
    cxyz   = []
-   ratms  = npy.array([0.0, 0.0, 0.0])
+   ratms  = np.array([0.0, 0.0, 0.0])
 
    natmb  = 0
    batm   = []
    bxyz   = []
    bpos   = []
-   ratmb  = npy.array([0.0, 0.0, 0.0])
+   ratmb  = np.array([0.0, 0.0, 0.0])
 
-   hbox = npy.array([0.0,0.0,0.0])
+   hbox = np.array([0.0,0.0,0.0])
    is_boxin = len(box) > 0
    if is_boxin :
-      hbox = npy.array(box)*0.5
+      hbox = np.array(box)*0.5
 
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
@@ -318,10 +311,10 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
                    natmol = 0
                    catm   = []
                    cxyz   = []
-                   ratms  = npy.array([0.0, 0.0, 0.0])
+                   ratms  = np.array([0.0, 0.0, 0.0])
 
                 latm = line[20:].split()
-                apos = npy.array([float(latm[0]),float(latm[1]),float(latm[2])])
+                apos = np.array([float(latm[0]),float(latm[1]),float(latm[2])])
                 cxyz.append(apos)
                 catm.append(line[10:15].lstrip().rstrip())
 
@@ -329,7 +322,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
                 natmol += 1
 
                 if natmol == molatms :
-                   rmol = npy.linalg.norm(ratms/float(natmol))
+                   rmol = np.linalg.norm(ratms/float(natmol))
                    is_molin = False
                    if rint <= rmol <= rout :
                       for j in range(molatms) :
@@ -340,10 +333,10 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
                            for k in range(len(batm)) :
                               if batm[k][0] in anames : 
                                  if batm[k][1] == cnames[anames.index(batm[k][0])] :
-                                    datms = npy.linalg.norm(cxyz[j] - bxyz[k]- hbox)
+                                    datms = np.linalg.norm(cxyz[j] - bxyz[k]- hbox)
                                     is_molin = is_molin or (datms <= dshl)
                                     #if rint <= bpos[k] <= rout :
-                                    #   datms = npy.linalg.norm(cxyz[j] - bxyz[k]- hbox)
+                                    #   datms = np.linalg.norm(cxyz[j] - bxyz[k]- hbox)
                                     #   is_molin = is_molin or (datms <= dshl)
                       if is_molin :
                          moln = int((natms-1) / molatms)
@@ -358,12 +351,12 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
               elif resnm in cnames :
                  #if natms < 10: print("Read-in resix = " + str(resix) + ", resnm = " + resnm)
                  latm = line[20:].split()
-                 apos = npy.array([float(latm[0]),float(latm[1]),float(latm[2])]) - hbox
-                 rpos = npy.linalg.norm(apos)
+                 apos = np.array([float(latm[0]),float(latm[1]),float(latm[2])]) - hbox
+                 rpos = np.linalg.norm(apos)
                  if rint <= rpos <= rout :
                     bxyz.append(apos)
                     bpos.append(rpos)
-                    #bpos.append(npy.linalg.norm(apos))
+                    #bpos.append(np.linalg.norm(apos))
                     aname = line[10:15].lstrip().rstrip()
                     batm.append((aname,resnm))
 
@@ -374,7 +367,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
                     #    if resnm == cnames[anames.index(batm[k][0])] :
                     #    #if rint <= bpos[-1] <= rout:
                     #       for k in range(len(atms)) :
-                    #          datms = npy.linalg.norm(npy.array(axyz[k]) - apos - hbox)
+                    #          datms = np.linalg.norm(np.array(axyz[k]) - apos - hbox)
                     #          if datms <= dshl :
                     #             moln = int(k/molatms)
                     #             if moln not in matm :
@@ -418,8 +411,8 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
       if ierr == 0 :
          print("File '"+fname+"' successfully read: nlines = "+str(nlines)+ \
                "; natms = "+str(natms)+" / "+str(molatms)+" = nmols = "+str(natms/molatms)+ \
-               "; Rc(rest) = "+str(npy.linalg.norm(ratmb)/float(natmb))+ \
-               " =?= "+str(npy.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
+               "; Rc(rest) = "+str(np.linalg.norm(ratmb)/float(natmb))+ \
+               " =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
 
    return (ierr==0)
 
@@ -692,8 +685,8 @@ def main(argv) :
             hbox = 0.0
             hmax = 0.0
             if len(gbox)>0 : 
-               hbox = npy.array(gbox)*0.5
-               hmax = npy.amax(hbox)
+               hbox = np.array(gbox)*0.5
+               hmax = np.amax(hbox)
                if not is_box :
                   gbox[0] = 0.0
                   gbox[1] = 0.0

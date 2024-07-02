@@ -3,7 +3,7 @@
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
    :synopsis: abstraction classes for PDB oriented input/output
 
-.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk>
 
 """
 
@@ -14,14 +14,18 @@
 #                                                # 
 #  Shapespyer - soft matter structure generator  # 
 #                                                # 
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     # 
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  # 
-#                                                # 
+#                                                #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (PDB file IO and relevant tests)      #
+#                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.4 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,22 +36,15 @@ __version__ = "0.1.4 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # import os
 # import sys
-
-# import array
 # import time
-# import struct
-# import math
 
 from basics.globals import *
 from ioports.iofiles import ioFile
 from stage.protospecies import Atom, Molecule
 from stage.protospecies import MoleculeSet as MolSet
-# from stage.protovector import Vec3, Point3, PointArr3
-
 
 
 class pdbFile(ioFile):
@@ -63,8 +60,8 @@ class pdbFile(ioFile):
         Mode for file operations, must be in ['r','w','a']
     try_open : boolean
         Flag to open the file upon creating the file object
-
     """
+
     # def __init__(self, fname: str, fmode='r', try_open=False):
     def __init__(self, *args, **keys):
         super(pdbFile, self).__init__( *args, **keys)
@@ -81,7 +78,6 @@ class pdbFile(ioFile):
             print(f"{self.__class__.__name__}.readInMols(): Oops! Unkown mode '{self._fmode}' "
                   f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
-
     # end of __init__()
 
     def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=0.1):
@@ -283,12 +279,10 @@ class pdbFile(ioFile):
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
 
         return (ierr == 0)
-
 #   end of readInMols(...)
 
-
     def writeOutMols(self, rems=[], gbox=[],  mols=[]):
-    # # # NEED TO REFACTOR - ??? ### 
+    ### NEED TO REFACTOR - ??? ###
 
         if not self._is_open:
             self.open(fmode='w')
@@ -337,7 +331,7 @@ class pdbFile(ioFile):
                         self._fio.write("HEADER    " + rems + "\n")
                         nlines += 1
 
-                    if isinstance(gbox, list) or isinstance(gbox, npy.ndarray):
+                    if isinstance(gbox, list) or isinstance(gbox, np.ndarray):
                         self._fio.write('CRYST1')
                         if len(gbox) == 3:
                             self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*gbox)) # + "\n")
@@ -376,9 +370,7 @@ class pdbFile(ioFile):
                   f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
                   f"& n_atms = {str(natms)} / {str(nout)}\n")
         return (ierr == 0)
-
     # end of writeOutMols()
-
 
     def close(self):
         super(pdbFile, self).close()

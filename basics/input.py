@@ -14,17 +14,17 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: MSc Mariam Demir (c) October 2023    #
+#  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -35,7 +35,6 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # system modules for parsing arguments & options
 import os, sys, getopt, argparse, re #, yaml
@@ -153,9 +152,10 @@ class InputParser:
 
     _iexts  = {_sgro, _sxyz, _ssml, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
     _oexts  = {_sgro, _sxyz, _spdb, _sdlp, _sdlm} #, _sdpd]  # supported file extensions so far
-    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer']  #, 'band', 'mix'
+    _shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3',
+               'smiles', 'waves', 'bilayer', 'dens']  #, 'band', 'mix'
     _sfill  = ['rings0','rings','fibo','mesh']
-    _origin = {'cog', 'com', 'cob'}
+    _origin = {'cog', 'com', 'cob',}
 
     # AB: default surface XYZ file
     _fwav = 'config_wav.xyz'
@@ -240,7 +240,9 @@ class InputParser:
                                    'smiles': False,
                                    'inpbox': False,
                                    'random': False  # True
-                                   }
+                                   },
+                         #'density': {'names' : []}  # default {'ANY', 'ALL'}
+                         'density': {'names' : 'NONE'}  # default {'ANY', 'ALL'}
                          }
 
     # INPUT / OUTPUT
@@ -381,6 +383,35 @@ class InputParser:
         if self._options['molecule']['names'] is not None:
             self._options['molecule']['names'].clear()
 
+    def getDensNames(self) -> (list, str):
+        return self._options['density']['names']
+
+    def setDensNames(self, value: (list, str), index: int = -1) -> None:
+        if isinstance(value, str) or isinstance(value, list):
+            lopt = -1
+            if not isinstance(self._options['density']['names'], list):
+                self._options['density']['names'] = []
+            lopt = len(self._options['density']['names'])
+            if index > -1:
+                if index < lopt:
+                    self._options['density']['names'][index] = value
+                else:
+                    print(f"\n{self.__class__.__name__}.setDensNames('{value}'): "
+                          f"ERROR! Trying to reset residue/molecule name # {index} - "
+                          f"out of range [{0}, {lopt}) - FULL STOP!!!")
+                    sys.exit(1)
+            else:
+                self._options['density']['names'].append(value)
+        else:
+            print(f"\n{self.__class__.__name__}.setDensNames('{value}'): "
+                  f"ERROR! Incorrect input for '-r/--rnames' (residue/molecule names) "
+                  f"- not a string nor a list - FULL STOP!!!")
+            sys.exit(1)
+
+    def delDensNames(self) -> None:
+        if self._options['density']['names'] is not None:
+            self._options['density']['names'].clear()
+
     def getMolFracs(self) -> list:
         return self._options['molecule']['fracs']
 
@@ -518,10 +549,55 @@ class InputParser:
         self._options['shape']['fill'] = value
 
     def getShapeRadius(self) -> float:
-        return self._options['shape']['radius']
+        if isinstance(self._options['shape']['radius'], list):
+            return self._options['shape']['radius'][0]
+        elif isinstance(self._options['shape']['radius'], float):
+            return self._options['shape']['radius']
+        else:
+            print(f"\n{self.__class__.__name__}.getShapeRadius(): "
+                  f"ERROR! The value set with option '--cavr'"
+                  f"is not a list nor a float - FULL STOP!!!")
+            sys.exit(1)
 
-    def setShapeRadius(self, value: float) -> None:
-        self._options['shape']['radius'] = float(value)
+    def getDensRange(self) -> list:
+        rrange = self._options['shape']['radius']
+        if isinstance(rrange, list):
+            if len(rrange) > 2:
+                return rrange[:3]
+            elif len(rrange)==2:
+                return [rrange[0], 0.0, rrange[1]]
+            else:
+                return [rrange[0], 0.0, 0.1]
+        elif isinstance(self._options['shape']['radius'], float):
+            return [self._options['shape']['radius'], 0.0, 0.1]
+        else:
+            print(f"\n{self.__class__.__name__}.getDensRange(): "
+                  f"ERROR! The value set with option '--cavr'"
+                  f"is not a list nor a float - FULL STOP!!!")
+            sys.exit(1)
+
+    def setShapeRadius(self, value: (float, str, list) = 0.5) -> None:
+        if isinstance(value, float):
+            self._options['shape']['radius'] = value
+        elif isinstance(value, list):
+            value = [ float(val) for val in value ]
+            if len(value) < 2:
+                self._options['shape']['radius'] = value[0]
+            elif len(value) > 3:
+                self._options['shape']['radius'] = value[:3]
+            else:
+                self._options['shape']['radius'] = value
+        elif isinstance(value, str):
+            strl = value.strip().replace('[', '').replace(']', '').split(',')
+            dist = []
+            for lstr in strl:
+                dist.append(float(lstr))
+            self.setShapeRadius(dist)
+        else:
+            print(f"\n{self.__class__.__name__}.setShapeRadius('{value}'): "
+                  f"ERROR! Incorrect input for '--cavr' (the structure inner radius)"
+                  f"- not a string, float or list - FULL STOP!!!")
+            sys.exit(1)
 
     def getShapeLring(self) -> int:
         return self._options['shape']['lring']
@@ -866,11 +942,6 @@ class InputParser:
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
                               "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
                               "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
-                # AB: below is MS' version for reference (to be removed after verifying the above version)
-                # opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
-                #              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                #               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "ldpd=", "dmin=",
-                #               "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -918,10 +989,6 @@ class InputParser:
                 #     self.setMolNpick(max(abs(int(arg)), 1))
                 elif opt in ("-l", "--lring"):
                     self.setShapeLring(int(arg))
-                # elif opt in ("-ns", "--nside"):
-                #     self.setNside(int(arg))
-                # elif opt in ("-z", "--zsep"):
-                #     self.setZsep(float(arg))
                 elif opt in ("-t", "--turns"):
                     self.setShapeTurns(int(arg))
                 elif opt in ("-n", "--nmols"):
@@ -946,16 +1013,25 @@ class InputParser:
                         self.setMolResnm(str(arg.rstrip()))
                         self.setMolNames(str(arg.rstrip()))
                     if self.getMolResnm() == '***': self.setMolResnm('ALL')
+                elif opt in ("--dens"):
+                    names = re.sub(r'[\[\]\(\)]', '', arg).split(',')
+                    if len(names) > 1:
+                        for nm in names:
+                            self.setDensNames((str(nm.rstrip())))
+                    else:
+                        #self.setMolResnm(str(arg.rstrip()))
+                        self.setDensNames(str(arg.rstrip()))
                 elif opt in ("-c", "--cavr"):
-                    self.setShapeRadius(float(arg))
+                    self.setShapeRadius(arg.strip())
+                    #self.setShapeRadius(float(arg))
                 elif opt in ("-f", "--fill"):
                     self.setShapeFill(arg.rstrip())
                 elif opt in ("--layers"):
                     self.setShapeLayers(int(arg))
                 elif opt in ("--nside"):
-                    self.setNside(int(arg))
+                    self.setNside(abs(int(arg)))
                 elif opt in ("--zsep"):
-                    self.setZsep(float(arg))
+                    self.setZsep(abs(float(arg)))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
                 elif opt in ("--offset"):
@@ -1088,7 +1164,7 @@ class InputParser:
                                 help=hlp.SHAPE) #"shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
             parser.add_argument('-f', '--fill', default='rings0', required=False,
                                 help=hlp.FILL) #"type of filling in the shape {rings*/area/fibo/mesh}")
-            parser.add_argument("-c", "--cavr", type=float, default=0.25,
+            parser.add_argument("-c", "--cavr", type=str, default='0.25',
                                 help=hlp.CAVR) #"radius of internal cavity {0.5*}")
             parser.add_argument("-n", "--nmols", type=int, default=0,
                                 help=hlp.NMOLS) #"number of molecules in the largest ring within the output structure (>9)")
@@ -1137,7 +1213,9 @@ class InputParser:
                                 help=hlp.NY) #
             parser.add_argument("--nz", type=int, default=0,
                                 help=hlp.NZ) #
-    
+            parser.add_argument("--dens", default='NONE', required=False,
+                                help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
+
             # switches
             parser.add_argument("--rev", action="store_true", required=False,
                                 help=hlp.REVERSE) #"use reverse atom indexing, i.e. opposite to the input indexing [OFF]") # a switch!
@@ -1248,8 +1326,18 @@ class InputParser:
                     self.setMolNames(str(args.rnames.rstrip()))
                 if self.getMolResnm() == '***': self.setMolResnm('ALL')
 
+            if args.dens :
+                names = re.sub(r'[\[\]\(\)]', '', args.dens).split(',')
+                if len(names) > 1:
+                    for nm in names:
+                        self.setDensNames((str(nm.rstrip())))
+                else:
+                    #self.setMolResnm(str(arg.rstrip()))
+                    self.setDensNames(str(args.dens.rstrip()))
+
             if args.cavr :
-                self.setShapeRadius(float(args.cavr))
+                self.setShapeRadius(args.cavr.strip())
+                #self.setShapeRadius(float(args.cavr))
 
             if args.dmin :
                 self.setMinDist(float(args.dmin))

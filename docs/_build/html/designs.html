@@ -1,19 +1,18 @@
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html>
   <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>designs package &#8212; shapespyer 0.1.5 (Beta) documentation</title>
-    <link rel="stylesheet" href="_static/nature.css" type="text/css" />
-    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-    <script type="text/javascript" src="_static/jquery.js"></script>
-    <script type="text/javascript" src="_static/underscore.js"></script>
-    <script type="text/javascript" src="_static/doctools.js"></script>
-    <script type="text/javascript" src="_static/language_data.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>designs package &#8212; shapespyer 0.1.6 (Beta) documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="ioports package" href="ioports.html" />
@@ -34,8 +33,9 @@
         <li class="right" >
           <a href="basics.html" title="basics package"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" accesskey="U"><strong>Library / API</strong></a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">designs package</a></li> 
       </ul>
     </div>  
 
@@ -44,229 +44,390 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="designs-package">
+  <section id="designs-package">
 <h1>designs package<a class="headerlink" href="#designs-package" title="Permalink to this headline">¶</a></h1>
-<div class="section" id="module-designs.protoshape">
+<section id="module-designs.protoshape">
 <span id="designs-protoshape-module"></span><h2>designs.protoshape module<a class="headerlink" href="#module-designs.protoshape" title="Permalink to this headline">¶</a></h2>
-<span class="target" id="module-protoshape"></span><dl class="class">
-<dt id="designs.protoshape.Ring">
-<em class="property">class </em><code class="descclassname">designs.protoshape.</code><code class="descname">Ring</code><span class="sig-paren">(</span><em>nmols: int = 0</em>, <em>rint: float = 0.0</em>, <em>dmin: float = 0.5</em>, <em>ovec: stage.protovector.Vec3 = None</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<p>Class <strong>Ring(object)</strong> - generates a set of molecules arranged in a ‘ring’ configuration.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>nmols</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of molecules in a ring</li>
-<li><strong>rint</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Radius of the <em>interior</em> circle on which each molecule’s ‘bone’ <em>internal</em> atoms are placed</li>
-<li><strong>ovec</strong> (<em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a><em>]</em>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</li>
-<li><strong>mols_inp</strong> (<a class="reference internal" href="stage.html#stage.protospecies.MoleculeSet" title="stage.protospecies.MoleculeSet"><em>MoleculeSet</em></a>) – A minimal set of <em>distinct</em> molecular species (input)</li>
-<li><strong>mols_out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</li>
+<span class="target" id="module-protoshape"></span><p>The module contains the following classes: Ring &gt; Ball, Lattice, Bilayer
+where <cite>&gt;</cite> denotes inheritance relations: Parent &gt; Child.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="designs.protoshape.Bilayer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">designs.protoshape.</span></span><span class="sig-name descname"><span class="pre">Bilayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nside</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Bilayer" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class <strong>Bilayer(object)</strong> - generates a set of molecules arranged in a ‘bilayer’ configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nside</strong> (<em>int</em>) – Number of molecules on each side of the bilayer</p></li>
+<li><p><strong>mols_inp</strong> (<a class="reference internal" href="stage.html#stage.protospecies.MoleculeSet" title="stage.protospecies.MoleculeSet"><em>MoleculeSet</em></a>) – A minimal set of <em>distinct</em> molecular species (input)</p></li>
+<li><p><strong>mols_out</strong> (<em>list</em>) – The <em>final</em> set (list) of molecules arranged in a bilayer configuration in XY plane (output)</p></li>
 </ul>
-</td>
-</tr>
-</tbody>
-</table>
-<dl class="method">
-<dt id="designs.protoshape.Ring.shape">
-<code class="descname">shape</code><span class="sig-paren">(</span><em>rint: float = 0.0</em>, <em>alpha: int = 0.0</em>, <em>theta: int = 0.0</em>, <em>nmols: int = 0</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em>, <em>frcs=[]</em>, <em>is_invert=False</em>, <em>is_pinned=False</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.shape" title="Permalink to this definition">¶</a></dt>
-<dd><p>Old variant of the <strong>make</strong> method (deprecated - to be removed)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Bilayer.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nside</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Bilayer.make" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a minimal set of distinct molecules as input and populates
+a Bilayer object (<code class="docutils literal notranslate"><span class="pre">self</span></code>) with molecules placed accordingly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nside</strong> – as above</p></li>
+<li><p><strong>mols_inp</strong> – as above</p></li>
+<li><p><strong>mols_out</strong> – as above</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
+</dd>
+</dl>
 </dd></dl>
 
-<dl class="method">
-<dt id="designs.protoshape.Ring.make">
-<code class="descname">make</code><span class="sig-paren">(</span><em>rint: float = 0.0</em>, <em>alpha: float = 0.0</em>, <em>theta: float = 0.0</em>, <em>nmols: int = 0</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em>, <em>frcs=[]</em>, <em>is_flatxz=False</em>, <em>is_invert=False</em>, <em>is_pinned=False</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.make" title="Permalink to this definition">¶</a></dt>
-<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
-with molecules placed accordingly.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>rint</strong> – as above</li>
-<li><strong>alpha</strong> – azimuth angle</li>
-<li><strong>theta</strong> – altitude angle</li>
-<li><strong>nmols</strong> – as above</li>
-<li><strong>mols_inp</strong> – as above</li>
-<li><strong>mols_out</strong> – as above</li>
-<li><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</li>
-<li><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
-</td>
-</tr>
-</tbody>
-</table>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="designs.protoshape.Ball">
-<em class="property">class </em><code class="descclassname">designs.protoshape.</code><code class="descname">Ball</code><span class="sig-paren">(</span><em>isvesicle=False</em>, <em>nturns: int = 0</em>, <em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#designs.protoshape.Ring" title="designs.protoshape.Ring"><code class="xref py py-class docutils literal notranslate"><span class="pre">designs.protoshape.Ring</span></code></a></p>
-<p>Class <strong>Ball(Ring)</strong> - generates a set of molecules arranged in a ‘ball’ configuration (a.k.a. spherical micelle).</p>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">As a derivative of the ‘Ring’ class, the ‘Ball’ class inherits the properties of the ‘Ring’
-and extends it with extra features (so refer also to the ‘Ring’ class):</p>
-</div>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>isvesicle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.12)"><em>bool</em></a>) – <strong>True</strong> redefines the ‘Ball’ as a spherical <em>vesicle</em> rather than a micelle</li>
-<li><strong>nturns</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of circular turns, i.e. stacked rings, making up a ball</li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">If <code class="docutils literal notranslate"><span class="pre">nturns</span></code> = 0 (or not specified), its value is determined automatically in
-<cite>Ball.make()</cite> method, based on <code class="docutils literal notranslate"><span class="pre">self.nmols</span></code> - the number of molecules fitting on the ‘equatorial ring’.</p>
-</div>
-<dl class="method">
-<dt id="designs.protoshape.Ball.make">
-<code class="descname">make</code><span class="sig-paren">(</span><em>rmin: float = 0.0</em>, <em>alpha: float = 0.0</em>, <em>theta: float = 0.0</em>, <em>nturns: int = 0</em>, <em>nmols: int = 0</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em>, <em>frcl=[]</em>, <em>is_flatxz=False</em>, <em>is_invert=False</em>, <em>is_pinned=False</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.make" title="Permalink to this definition">¶</a></dt>
-<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
-with molecules placed accordingly.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>rint</strong> – as above</li>
-<li><strong>alpha</strong> – azimuth angle</li>
-<li><strong>theta</strong> – altitude angle</li>
-<li><strong>nmols</strong> – as above</li>
-<li><strong>mols_inp</strong> – as above</li>
-<li><strong>mols_out</strong> – as above</li>
-<li><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</li>
-<li><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
-</td>
-</tr>
-</tbody>
-</table>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="designs.protoshape.Rod">
-<em class="property">class </em><code class="descclassname">designs.protoshape.</code><code class="descname">Rod</code><span class="sig-paren">(</span><em>ntcaps: int = 0</em>, <em>nturns: int = 0</em>, <em>*args</em>, <em>**keys</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Rod" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#designs.protoshape.Ring" title="designs.protoshape.Ring"><code class="xref py py-class docutils literal notranslate"><span class="pre">designs.protoshape.Ring</span></code></a></p>
-<p>Class <strong>Rod(Ring)</strong> - generates a set of molecules arranged in a ‘rod’ configuration (a.k.a. cylindrical micelle).</p>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">As a derivative of the ‘Ring’ class, the ‘Rod’ class inherits the properties of the ‘Ring’
-and extends it with extra features (so refer also to the ‘Ring’ class):</p>
-</div>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>nturns</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of circular turns, i.e. stacked rings, making up the cylindrical body of a rod</li>
-<li><strong>ntcaps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.12)"><em>int</em></a>) – Number of turns, i.e. stacked rings (with reducing radius), for the caps of a rod</li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">If <code class="docutils literal notranslate"><span class="pre">ntcaps</span></code> = 0 (or not specified), its value is determined automatically in
-<cite>Rod.make()</cite> method, based on <code class="docutils literal notranslate"><span class="pre">self.nmols</span></code> - the number of molecules fitting on each ring in the body.</p>
-</div>
-<dl class="method">
-<dt id="designs.protoshape.Rod.make">
-<code class="descname">make</code><span class="sig-paren">(</span><em>rmin: float = 0.0</em>, <em>alpha: float = 0.0</em>, <em>theta: float = 0.0</em>, <em>nmols: int = 0</em>, <em>ntcaps: int = 0</em>, <em>nturns: int = 0</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em>, <em>frcs=[]</em>, <em>is_flatxz=False</em>, <em>is_invert=False</em>, <em>is_pinned=False</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Rod.make" title="Permalink to this definition">¶</a></dt>
-<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
-with molecules placed accordingly.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>rint</strong> – as above</li>
-<li><strong>alpha</strong> – azimuth angle</li>
-<li><strong>theta</strong> – altitude angle</li>
-<li><strong>nmols</strong> – as above</li>
-<li><strong>mols_inp</strong> – as above</li>
-<li><strong>mols_out</strong> – as above</li>
-<li><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</li>
-<li><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
-</td>
-</tr>
-</tbody>
-</table>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="designs.protoshape.Lattice">
-<em class="property">class </em><code class="descclassname">designs.protoshape.</code><code class="descname">Lattice</code><span class="sig-paren">(</span><em>nx: int = 0</em>, <em>ny: int = 0</em>, <em>nz: int = 0</em>, <em>ovec: stage.protovector.Vec3 = None</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Lattice" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.12)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<p>Class <strong>Lattice(object)</strong> - generates a set of molecules or molecular shapes arranged in a lattice.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>ny</strong><strong>, </strong><strong>nz</strong> (<em>nx</em><em>,</em>) – Number of nodes on three primary axes</li>
-<li><strong>ovec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.12)"><em>float</em></a>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</li>
-<li><strong>mols_inp</strong> (<a class="reference internal" href="stage.html#stage.protospecies.MoleculeSet" title="stage.protospecies.MoleculeSet"><em>MoleculeSet</em></a>) – A minimal set of <em>distinct</em> molecular species (input)</li>
-<li><strong>mols_out</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.12)"><em>list</em></a>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-<dl class="method">
-<dt id="designs.protoshape.Lattice.make">
-<code class="descname">make</code><span class="sig-paren">(</span><em>gbox: [] = None</em>, <em>nx: int = 0</em>, <em>ny: int = 0</em>, <em>nz: int = 0</em>, <em>mols_inp: [] = None</em>, <em>mols_out: [] = None</em>, <em>alpha: float = 0.0</em>, <em>theta: float = 0.0</em>, <em>hbuf: float = 0.0</em>, <em>ishape: int = 6</em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Lattice.make" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Bilayer.create_monolayer">
+<span class="sig-name descname"><span class="pre">create_monolayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nside</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Bilayer.create_monolayer" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="designs.protoshape.Ring">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">designs.protoshape.</span></span><span class="sig-name descname"><span class="pre">Ring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nmols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="stage.html#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class <strong>Ring(object)</strong> - generates a set of molecules arranged in a ‘ring’ configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nmols</strong> (<em>int</em>) – Number of molecules in a ring</p></li>
+<li><p><strong>rint</strong> (<em>float</em>) – Radius of the <em>interior</em> circle on which each molecule’s ‘bone’ <em>internal</em> atoms are placed</p></li>
+<li><p><strong>ovec</strong> (<em>[</em><em>float</em><em>,</em><em>float</em><em>,</em><em>float</em><em>]</em>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</p></li>
+<li><p><strong>mols_inp</strong> (<em>MoleculeSet list</em>) – A minimal set of <em>distinct</em> molecular species (input)</p></li>
+<li><p><strong>mols_out</strong> (<em>MoleculeSet list</em>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ring.sortMolsInserts">
+<span class="sig-name descname"><span class="pre">sortMolsInserts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mols_order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.sortMolsInserts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ring.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nmols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.make" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with molecules placed accordingly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rint</strong> – as above</p></li>
+<li><p><strong>alpha</strong> – azimuth angle</p></li>
+<li><p><strong>theta</strong> – altitude angle</p></li>
+<li><p><strong>nmols</strong> – as above</p></li>
+<li><p><strong>mols_inp</strong> – as above</p></li>
+<li><p><strong>mols_out</strong> – as above</p></li>
+<li><p><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</p></li>
+<li><p><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ring.alignMolTo">
+<span class="sig-name descname"><span class="pre">alignMolTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tvec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol_inp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.alignMolTo" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ring.alignMolsTo">
+<span class="sig-name descname"><span class="pre">alignMolsTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tvec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.alignMolsTo" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ring.alignMolsToAngs">
+<span class="sig-name descname"><span class="pre">alignMolsToAngs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.alignMolsToAngs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ring.makeNew">
+<span class="sig-name descname"><span class="pre">makeNew</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nmols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ring.makeNew" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with molecules placed accordingly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rint</strong> – as above</p></li>
+<li><p><strong>alpha</strong> – azimuth angle</p></li>
+<li><p><strong>theta</strong> – altitude angle</p></li>
+<li><p><strong>nmols</strong> – as above</p></li>
+<li><p><strong>mols_inp</strong> – as above</p></li>
+<li><p><strong>mols_out</strong> – as above</p></li>
+<li><p><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</p></li>
+<li><p><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="designs.protoshape.Ball">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">designs.protoshape.</span></span><span class="sig-name descname"><span class="pre">Ball</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isvesicle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlayers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#designs.protoshape.Ring" title="designs.protoshape.Ring"><code class="xref py py-class docutils literal notranslate"><span class="pre">designs.protoshape.Ring</span></code></a></p>
+<p>Class <strong>Ball(Ring)</strong> - generates a set of molecules arranged in a ‘ball’ configuration (a.k.a. spherical micelle).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As a derivative of the ‘Ring’ class, the ‘Ball’ class inherits the properties of the ‘Ring’
+and extends it with extra features (so refer also to the ‘Ring’ class):</p>
 </div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>isvesicle</strong> (<em>bool</em>) – <strong>True</strong> redefines the ‘Ball’ as a spherical <em>vesicle</em> rather than a micelle;
+<cite>nlayers=2</cite> is set automatically.</p></li>
+<li><p><strong>nlayers</strong> (<em>int</em>) – Number of (mono-)layers (or shells) making up a ball.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With <cite>fill=”rings”</cite> or unspecified, Ball.makeRings() method accepts <cite>nlring</cite> as input,
+which is the number of molecules fitting on the ‘equator’ ring. In this case(s)
+the total number of molecules (<cite>self.nmols</cite>) will be reported upon creation of the ball.</p>
+<p>By default, when <cite>fill</cite> parameter is not specified (<cite>=”rings0”</cite>), molecules are placed
+equidistantly on a number, <cite>int(nlring/2)+1</cite>, of equidistant rings parallel to
+the XY plane, which include ‘rings’ comprised of a single molecule at each pole.
+This corresponds to uniform latitude-longitude filling of the ball, with symmetrical
+placement and population of the rings, over either even or odd number of latitudes.
+If the number of latitudes is odd, the central one coincides with the equator;
+otherwise the equator remains unoccupied.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When <cite>fill=”rings”</cite>, the latitudes are chosen differently. In this case the objective
+is to equate the latitudal and longitudal distances between the molecules. That is,
+when the number of molecules fitting the equator, <cite>nlring = int(2 Pi rmin / dmin)</cite>, is
+even, the method will produce identical molecule distribution as the above.
+However, when <cite>nlring</cite> is odd, the method will start by populating the South pole with
+one molecule and then placing rings at latitudes separated by exactly <cite>dmin</cite> - the target
+min distance between molecules. The the last ring placed will then be half the <cite>dmin</cite>
+distance from the North pole (and the latter remains unoccupied, of course).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With ‘fill=fibo’, Ball.makeFibo() method accepts ‘nmols’ as input which specifies
+the total number of molecules in the generated ball structure. In this case molecules
+are placed on the inner surface following the Fibonacci ‘spiral’.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.isVesicle">
+<span class="sig-name descname"><span class="pre">isVesicle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.isVesicle" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getRint">
+<span class="sig-name descname"><span class="pre">getRint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getRint" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getLradii">
+<span class="sig-name descname"><span class="pre">getLradii</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getLradii" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getLayers">
+<span class="sig-name descname"><span class="pre">getLayers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getLayers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getNmols">
+<span class="sig-name descname"><span class="pre">getNmols</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getNmols" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getLmols">
+<span class="sig-name descname"><span class="pre">getLmols</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getLmols" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getLrings">
+<span class="sig-name descname"><span class="pre">getLrings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getLrings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.getLturns">
+<span class="sig-name descname"><span class="pre">getLturns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.getLturns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nturns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlring</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.make" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with molecules placed accordingly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rint</strong> – as above</p></li>
+<li><p><strong>alpha</strong> – azimuth angle</p></li>
+<li><p><strong>theta</strong> – altitude angle</p></li>
+<li><p><strong>nmols</strong> – as above</p></li>
+<li><p><strong>mols_inp</strong> – as above</p></li>
+<li><p><strong>mols_out</strong> – as above</p></li>
+<li><p><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</p></li>
+<li><p><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.makeRings">
+<span class="sig-name descname"><span class="pre">makeRings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlring</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'rings0'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.makeRings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Ball.makeFibo">
+<span class="sig-name descname"><span class="pre">makeFibo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nmols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Ball.makeFibo" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="designs.protoshape.Rod">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">designs.protoshape.</span></span><span class="sig-name descname"><span class="pre">Rod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ntcaps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nturns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Rod" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#designs.protoshape.Ring" title="designs.protoshape.Ring"><code class="xref py py-class docutils literal notranslate"><span class="pre">designs.protoshape.Ring</span></code></a></p>
+<p>Class <strong>Rod(Ring)</strong> - generates a set of molecules arranged in a ‘rod’ configuration (a.k.a. cylindrical micelle).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As a derivative of the ‘Ring’ class, the ‘Rod’ class inherits the properties of the ‘Ring’
+and extends it with extra features (so refer also to the ‘Ring’ class):</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nturns</strong> (<em>int</em>) – Number of circular turns, i.e. stacked rings, making up the cylindrical body of a rod</p></li>
+<li><p><strong>ntcaps</strong> (<em>int</em>) – Number of turns, i.e. stacked rings (with reducing radius), for the caps of a rod</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">ntcaps</span></code> = 0 (or not specified), its value is determined automatically in
+<cite>Rod.make()</cite> method, based on <code class="docutils literal notranslate"><span class="pre">self.nmols</span></code> - the number of molecules fitting on each ring in the body.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Rod.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlring</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntcaps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nturns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Rod.make" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with molecules placed accordingly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rint</strong> – as above</p></li>
+<li><p><strong>alpha</strong> – azimuth angle</p></li>
+<li><p><strong>theta</strong> – altitude angle</p></li>
+<li><p><strong>nmols</strong> – as above</p></li>
+<li><p><strong>mols_inp</strong> – as above</p></li>
+<li><p><strong>mols_out</strong> – as above</p></li>
+<li><p><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</p></li>
+<li><p><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Rod.makeNew">
+<span class="sig-name descname"><span class="pre">makeNew</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlring</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntcaps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nturns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frcs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_flatxz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_pinned</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Rod.makeNew" title="Permalink to this definition">¶</a></dt>
+<dd><p>Takes a minimal set of distinct molecules as input and populates a Ring object (<code class="docutils literal notranslate"><span class="pre">self</span></code>)
+with molecules placed accordingly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rint</strong> – as above</p></li>
+<li><p><strong>alpha</strong> – azimuth angle</p></li>
+<li><p><strong>theta</strong> – altitude angle</p></li>
+<li><p><strong>nmols</strong> – as above</p></li>
+<li><p><strong>mols_inp</strong> – as above</p></li>
+<li><p><strong>mols_out</strong> – as above</p></li>
+<li><p><strong>is_invert</strong> – <strong>True</strong> inverts the molecule ‘bone’ orientation</p></li>
+<li><p><strong>is_pinned</strong> – <strong>True</strong> creates holes through the structure along axes</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>None (<code class="docutils literal notranslate"><span class="pre">mols_out</span> <span class="pre">=</span> <span class="pre">self.mols_out</span></code>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="designs.protoshape.Lattice">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">designs.protoshape.</span></span><span class="sig-name descname"><span class="pre">Lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="stage.html#stage.protovector.Vec3" title="stage.protovector.Vec3"><span class="pre">stage.protovector.Vec3</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Lattice" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class <strong>Lattice(object)</strong> - generates a set of molecules or molecular shapes arranged in a lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>nx</strong> (<em>int</em>) – Number of nodes on three primary axes</p></li>
+<li><p><strong>ny</strong> (<em>int</em>) – Number of nodes on three primary axes</p></li>
+<li><p><strong>nz</strong> (<em>int</em>) – Number of nodes on three primary axes</p></li>
+<li><p><strong>ovec</strong> (<em>float</em>) – Radius-vector for the <em>origin</em> (centre) of the created ‘ring’</p></li>
+<li><p><strong>mols_inp</strong> (<a class="reference internal" href="stage.html#stage.protospecies.MoleculeSet" title="stage.protospecies.MoleculeSet"><em>MoleculeSet</em></a>) – A minimal set of <em>distinct</em> molecular species (input)</p></li>
+<li><p><strong>mols_out</strong> (<em>list</em>) – The <em>final</em> set (list) of molecules arranged in a ring configuration in XY plane (output)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="designs.protoshape.Lattice.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gbox</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hbuf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ishape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">be_verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#designs.protoshape.Lattice.make" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
 
 
+            <div class="clearer"></div>
           </div>
         </div>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-  <h3><a href="index.html">Table of Contents</a></h3>
-  <ul>
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
 <li><a class="reference internal" href="#">designs package</a><ul>
 <li><a class="reference internal" href="#module-designs.protoshape">designs.protoshape module</a></li>
 </ul>
 </li>
 </ul>
 
-  <h4>Previous topic</h4>
-  <p class="topless"><a href="basics.html"
-                        title="previous chapter">basics package</a></p>
-  <h4>Next topic</h4>
-  <p class="topless"><a href="ioports.html"
-                        title="next chapter">ioports package</a></p>
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="basics.html"
+                          title="previous chapter">basics package</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="ioports.html"
+                          title="next chapter">ioports package</a></p>
+  </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
     <ul class="this-page-menu">
@@ -275,17 +436,15 @@ with molecules placed accordingly.</p>
     </ul>
    </div>
 <div id="searchbox" style="display: none" role="search">
-  <h3>Quick search</h3>
+  <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
-      <input type="text" name="q" />
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
       <input type="submit" value="Go" />
-      <input type="hidden" name="check_keywords" value="yes" />
-      <input type="hidden" name="area" value="default" />
     </form>
     </div>
 </div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
+<script>$('#searchbox').show(0);</script>
         </div>
       </div>
       <div class="clearer"></div>
@@ -305,13 +464,14 @@ with molecules placed accordingly.</p>
         <li class="right" >
           <a href="basics.html" title="basics package"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.5 (Beta) documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" ><strong>Library / API</strong></a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">designs package</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2023, Dr Andrey Brukhno.
-      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 1.8.5.
+        &#169; Copyright 2020-2024, Dr Andrey Brukhno.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
     </div>
   </body>
 </html>

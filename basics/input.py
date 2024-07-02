@@ -219,8 +219,8 @@ class InputParser:
                                    'theta': 0.0
                                    },
                          # MEMBRANE parameters
-                         'membrane': {'nside'  : 10,
-                                      'zsep'   : 0
+                         'membrane': {'nside': 10,
+                                      'zsep' : 0
                                    },
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
@@ -339,7 +339,6 @@ class InputParser:
                   f"- not a string - FULL STOP!!!")
             sys.exit(1)
         self._options['output']['ext'] = value
-   
 
     # MOLECULE(s)
 
@@ -358,7 +357,7 @@ class InputParser:
     def getMolNames(self) -> (list, str):
         return self._options['molecule']['names']
 
-    def setMolNames(self, value: (list, str), index: int = -1) -> None:
+    def setMolNames(self, value: (list, str) = None, index: int = -1) -> None:
         if isinstance(value, str) or isinstance(value, list):
             lopt = -1
             if not isinstance(self._options['molecule']['names'], list):
@@ -941,18 +940,8 @@ class InputParser:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:n:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
-#<<<<<<< HEAD
-#                              "ldpd=", "dmin=", "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
-#                              "fill=", "origin=", "offset=", "dens="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
-#=======
                               "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
                               "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
-#>>>>>>> main
-                # AB: below is MS' version for reference (to be removed after verifying the above version)
-                # opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
-                #              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                #               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "ldpd=", "dmin=",
-                #               "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -1039,10 +1028,10 @@ class InputParser:
                     self.setShapeFill(arg.rstrip())
                 elif opt in ("--layers"):
                     self.setShapeLayers(int(arg))
-                elif opt in ("-ns", "--nside"):
-                    self.setNside(int(arg))
-                elif opt in ("-z", "--zsep"):
-                    self.setZsep(float(arg))
+                elif opt in ("--nside"):
+                    self.setNside(abs(int(arg)))
+                elif opt in ("--zsep"):
+                    self.setZsep(abs(float(arg)))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
                 elif opt in ("--offset"):
@@ -1324,7 +1313,7 @@ class InputParser:
                         self.setMolIDs((max(abs(int(idm)), 0)))
                 else:
                     self.setMolID(max(abs(int(idsl[0])), 0))
-    
+
             if args.rnames :
                 #names = args.rnames.replace('[','').replace(']','').split(',')
                 names = re.sub(r'[\[\]\(\)]', '', args.rnames).split(',')

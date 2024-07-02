@@ -81,6 +81,8 @@ class Bilayer (object):
         self.nside = nside
         self.mols_inp = mols_inp
         self.mols_out = mols_out
+        self.zsep = zsep 
+        self.dmin = dmin
 
     def __del__(self):
         if self.mols_inp is not None: del self.mols_inp
@@ -272,6 +274,7 @@ class Ring(object):
         self.mols_out = mols_out
         self.rblen = []
 
+ 
     def __del__(self):
         if self.mols_inp is not None: del self.mols_inp
         if self.mols_out is not None: del self.mols_out

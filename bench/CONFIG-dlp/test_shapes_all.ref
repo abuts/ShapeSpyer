@@ -14,10 +14,10 @@ TEST PASSED
 removed 'CLI_SDS_C12SO4_smiles_az.log'
 removed 'CONFIG_CLI_SDS_C12SO4_smiles_az'
 removed 'CONFIG_YAML_SDS_C12SO4_smiles_az'
-removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
 removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
+removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
@@ -35,10 +35,10 @@ TEST PASSED
 removed 'CLI_SDS_SO4C12_smiles_az.log'
 removed 'CONFIG_CLI_SDS_SO4C12_smiles_az'
 removed 'CONFIG_YAML_SDS_SO4C12_smiles_az'
-removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
 removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
 removed 'input_SDS_SO4C12_smiles_az.yaml'
+removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ring -r SDS -l 15 --fxz > SDS-single2.log
@@ -56,10 +56,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_ring_lr15_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_fxz'
-removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.log'
 removed 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
 removed 'input_SDS-single2_SDS_ring_lr15_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ball -r SDS -l 15 --fxz > SDS-single2.log
@@ -77,10 +77,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz'
-removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
 removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
@@ -98,10 +98,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz'
-removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
 removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ves -r SDS -l 15 --fxz > SDS-single2.log
@@ -119,10 +119,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
 removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
 removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ring -r SDS -l 15 > CONFIG_SO4C12_smiles_az.log
@@ -140,10 +140,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ball -r SDS -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
@@ -161,10 +161,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ves -r SDS -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
@@ -182,10 +182,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
@@ -203,10 +203,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -s bilayer -r POPC --nside 10 --origin=cob > POPC-single.log
@@ -224,10 +224,10 @@ TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob'
 removed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r NC15H34  > DTA.log
@@ -245,10 +245,10 @@ TEST PASSED
 removed 'CLI_DTA_NC15H34_smiles.log'
 removed 'CONFIG_CLI_DTA_NC15H34_smiles'
 removed 'CONFIG_YAML_DTA_NC15H34_smiles'
-removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'dumpC_DTA_NC15H34_smiles.yaml'
 removed 'dumpY_DTA_NC15H34_smiles.yaml'
 removed 'input_DTA_NC15H34_smiles.yaml'
+removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r C15H34N --alignz > DTA.log
@@ -266,10 +266,10 @@ TEST PASSED
 removed 'CLI_DTA_C15H34N_smiles_az.log'
 removed 'CONFIG_CLI_DTA_C15H34N_smiles_az'
 removed 'CONFIG_YAML_DTA_C15H34N_smiles_az'
-removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'dumpC_DTA_C15H34N_smiles_az.yaml'
 removed 'dumpY_DTA_C15H34N_smiles_az.yaml'
 removed 'input_DTA_C15H34N_smiles_az.yaml'
+removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -s smiles -r SDS,DTA  > SDS-DTA.log
@@ -287,10 +287,10 @@ TEST PASSED
 removed 'CLI_SDS-DTA_SDS-DTA_smiles.log'
 removed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
 removed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
-removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ring -r DTA -l 15 > CONFIG_NC15H34_smiles_az.log
@@ -308,10 +308,10 @@ TEST PASSED
 removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
 removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15'
 removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
 removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
 removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ball -r DTA -l 15 --rev > CONFIG_NC15H34_smiles_az.log
@@ -329,10 +329,10 @@ TEST PASSED
 removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
 removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev'
 removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
 removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
@@ -350,10 +350,10 @@ TEST PASSED
 removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
 removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz'
 removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
 removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
 removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
@@ -371,8 +371,8 @@ TEST PASSED
 removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 removed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz'
 removed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 removed 'CLI_YAML.diff'

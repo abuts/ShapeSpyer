@@ -1,7 +1,7 @@
 """
 .. module:: ioxyz
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: general input/output functions (for XYZ files), not abstracted in any class yet
+   :synopsis: general input/output functions for XYZ files, not abstracted in a class yet
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
@@ -14,7 +14,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -34,7 +34,6 @@ __version__ = "0.1.4 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 from basics.globals import *
 

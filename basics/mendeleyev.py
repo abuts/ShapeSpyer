@@ -14,14 +14,14 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -32,7 +32,6 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 class Chemistry(object):
 
@@ -225,3 +224,23 @@ class Chemistry(object):
 
     btypes = dict(single=1.0, aromatic=1.5, double=2.0, triple=3.0, quadruple=4.0, nobond=0.0, sccw=1.0, scw=1.0)
     brank2char = { 1.0: ('s', '-'), 1.5: ('a', ':'), 2.0: ('d', '='), 3.0: ('t', '#'), 4.0: ('q', '$')}
+
+    etypes = list(etable.keys())
+
+    def isElement(aname: str = '') -> bool:
+        """
+        **Checks** if the input string `aname` corresponds to an element in the periodic table
+        based on the first two letters in the atom name (see basics.mendeleyev.Chemistry)
+        """
+        atype = aname
+        if len(atype) > 1:
+            atype = atype[0:2].capitalize()
+            if atype not in Chemistry.etypes:
+                atype = atype[0]
+        if atype in Chemistry.etypes:
+            return True, atype
+        else:
+            return False, None
+    # end of isElement()
+
+# end of class Chemistry(object)

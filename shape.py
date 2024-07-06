@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-#!/usr/bin/env python3
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
@@ -8,18 +7,26 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 # (reading input from YAML file via InputParser) #
 #                                                #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY/DL_MESO DPD w-flows, tests)  #
+#                                                #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (Bilayer class, PDB file IO, tests)   #
+#                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -30,7 +37,6 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # import this to be able to check for the 'installed' status of am external package
 # one will also need to import sys (but that's done anyway)
@@ -46,7 +52,7 @@ __version__ = "0.1.5 (Beta)"
 # import struct
 # import array as arr
 
-# import numpy as npy
+# import numpy as np
 # from numpy import sin, cos, random
 # from numpy import exp, log
 
@@ -74,7 +80,7 @@ print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
 print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #")
+print("#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
@@ -127,6 +133,14 @@ def main(argv):
     # fcfg = 'CONFIG'
     # fhst = 'HISTORY'
     # ftrj = 'TRAJOUT'
+
+    # lvec = [1,1,1]
+    # ivec = Vec3(*lvec) # Vec3(1,1,1)
+    # ipvec = 2*ivec*5
+    # ivec *= 5.0
+    # ivec /= 5
+    # print(f"5.*{ivec} = -2.0 * {ipvec} / 5.0 = {-2.0*ipvec/5.0} - {ivec} = {-2.0*ipvec/5.0 - ivec} = (renorm) = {ipvec/ipvec.norm()}")
+    # sys.exit(0)
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
@@ -239,7 +253,7 @@ def main(argv):
         elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
             nmols = inpPars.getShapeNmols()
             # min radius of the interior surface
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), npy.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
             nmols = int(TINY + 3.04 * Pi * inpPars.getShapeRadius()**2 / DMIN**2)
             if nmols != inpPars.getShapeLring():
                 print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
@@ -285,6 +299,7 @@ def main(argv):
               f"number of given molecule indices ({len(inpPars.getMolIDs())}) - "
               f"setting it to {mpick}")
         inpPars.setMolNpick(mpick)
+
 
     sfrc  = ''
     fmax  = 0
@@ -461,7 +476,7 @@ def main(argv):
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif ishape == 8:
-            inpPars.setOutBase(inpPars.getOutBase()+ '_ns' + str(inpPars.getNside()))
+            inpPars.setOutBase(inpPars.getOutBase() + '_ns' + str(inpPars.getNside()) + '_zsep' + str(inpPars.getZsep()))
         elif abs(ishape) > 5: # and (ishape != 8):
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
@@ -693,12 +708,12 @@ def main(argv):
                 hbox = 0.0
                 hmax = 0.0
                 if len(gbox) > 0:
-                    hbox = npy.array(gbox) * 0.5
-                    hmax = npy.amax(hbox)
+                    hbox = np.array(gbox) * 0.5
+                    hmax = np.amax(hbox)
                     print(f"{sname}::main(): Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
 
-                    cbox = npy.array(gbox)
+                    cbox = np.array(gbox)
                     inpPars.setFlagBox(True)
                     if not inpPars.getFlagBox():
                         gbox[0] = 0.0
@@ -780,7 +795,7 @@ def main(argv):
                 #         gbox[0] *= 0.1
                 #         gbox[1] *= 0.1
                 #         gbox[2] *= 0.1
-                #         cbox = npy.array(gbox)
+                #         cbox = np.array(gbox)
                 #         inpPars.setFlagBox(True)
                 #         if not inpPars.getFlagBox():
                 #             gbox[0] = 0.0
@@ -875,8 +890,8 @@ def main(argv):
 
                     # AB: center the system at the origin
                     bmin, bmax = molsys.getDims()
-                    bbox = npy.array(bmax) - npy.array(bmin)
-                    borg = (npy.array(bmax) + npy.array(bmin))*0.5
+                    bbox = np.array(bmax) - np.array(bmin)
+                    borg = (np.array(bmax) + np.array(bmin))*0.5
                     rcob = Vec3(borg[0], borg[1], borg[2])
 
                     cbox = bbox.copy()
@@ -935,7 +950,9 @@ def main(argv):
                           f"< {len(mols_in)} (number of species read in) - resetting ...")
                     inpPars.delMolMext()
                     isreset_mext = True
-                if ishape != 4 and abs(ishape) < 6:
+                if (ishape != 4 and abs(ishape) < 6) or (ishape == 8): 
+
+
                     # AB: figure out the (back-)bone vectors for all species where needed
                     for m in range(len(mols_in)):
                         # AB: assuming atom indexing starts from 'head-group'
@@ -1059,7 +1076,6 @@ def main(argv):
                             axyz_inc.append(axyz_inp[ia])
                             for isf in range(msurf):
                                 mplace = 1
-                                #if len(inpPars.getMolFracs()) > 0: mplace = len(inpPars.getMolFracs()[isf])
                                 if len(inpFracs) > 0: mplace = len(inpFracs[isf])
                                 if latms == 1:
                                     print(f"\n{sname}::main(): ... generating layer {isf} with mplace = {mplace} ...")
@@ -1079,19 +1095,18 @@ def main(argv):
                                 m = 0
                                 if mplace > 1:
                                     frnd = random.random()
-                                    #while frnd > inpPars.getMolFracs()[0][m]:
                                     while frnd > inpFracs[0][m]:
                                         m += 1
 
-                                mols_in[m][0].alignBoneWithVec(tvec,
-                                                               is_flatxz=inpPars.getFlagFxz(),
-                                                               is_invert=inpPars.getFlagRev(),
-                                                               be_verbose=True)
+                                mols_in[m][0].alignBoneToVec(tvec,
+                                                             is_flatxz=inpPars.getFlagFxz(),
+                                                             is_invert=inpPars.getFlagRev(),
+                                                             be_verbose=True)
                                 inpPars.delMolMint()
                                 inpPars.delMolMext()  # Next two lines append to list:
                                 inpPars.setMolMint(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
                                 inpPars.setMolMext(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-                                vec0 = npy.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]])  # nm
+                                vec0 = np.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]])  # nm
 
                                 vec0 -= tvec.arr3()*DMIN4/tvec.norm()
                                 latms2 = latms/2
@@ -1150,7 +1165,7 @@ def main(argv):
                     gbox[1] = (ymax-ymin)
                     gbox[2] = (zmax-zmin)
 
-                    cbox = npy.array(gbox)
+                    cbox = np.array(gbox)
 
                     #sys.exit(0)
 
@@ -1350,9 +1365,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif ishape == 8:
-
-                    Bilayer(nside=inpPars.getNside()).make(
-                            mols_inp=mols_in, mols_out=mols_out)
+                    Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=inpPars.getNside()).make(zsep=inpPars.getZsep(), dmin=DMIN)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
@@ -1370,7 +1383,6 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else:  # ring/stack/spiral (depending on input)
-
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),
@@ -1388,7 +1400,7 @@ def main(argv):
 
 ##### - Structure placement - START
             if abs(ishape) < 6 or ishape == 8: # not for the lattice cases (???)
-                cbox = npy.array([0.0, 0.0, 0.0])
+                cbox = np.array([0.0, 0.0, 0.0])
                 rlen = 1.0
 
                 molsys = MolSys(sname='mols_out', stype='output',
@@ -1434,8 +1446,8 @@ def main(argv):
 
                 # AB: center the system at the origin and apply solvation buffer
                 bmin, bmax = molsys.getDims()
-                bbox = npy.array(bmax) - npy.array(bmin)
-                borg = (npy.array(bmax) + npy.array(bmin))*0.5
+                bbox = np.array(bmax) - np.array(bmin)
+                borg = (np.array(bmax) + np.array(bmin))*0.5
                 rcob = Vec3(borg[0], borg[1], borg[2])
 
                 cbox = bbox.copy()
@@ -1447,7 +1459,7 @@ def main(argv):
                     if ishape == 8:
                         cbox[2] += sbuf*rlen
                     else:
-                        cbox += npy.array([sbuf, sbuf, sbuf])*rlen
+                        cbox += np.array([sbuf, sbuf, sbuf])*rlen
 
                     box0 = cbox.copy()
                     if inpPars.getSolvBuff() < -TINY:
@@ -1463,7 +1475,7 @@ def main(argv):
 
                 hbox = cbox * 0.5
                 obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-                if rlen > 1.0 : obox = npy.array([0.0, 0.0, 0.0])
+                if rlen > 1.0 : obox = np.array([0.0, 0.0, 0.0])
 
                 if len(inpPars.getShapeOffset()) == 3:
                     rvoff = inpPars.getShapeOffset()
@@ -1472,7 +1484,7 @@ def main(argv):
                     else:
                         shift =Vec3(rvoff[0], rvoff[1], rvoff[2])
                     # print(f"\n{sname}::main(): MolSys will move structure "
-                    #       f"by offset {npy.array(shift)} ...")
+                    #       f"by offset {np.array(shift)} ...")
                 else:
                     shift = Vec3(0., 0., 0.)
 
@@ -1485,19 +1497,19 @@ def main(argv):
                 if inpPars.getShapeOrigin() == 'cob':
                     molsys.moveBy(shift-rcob)
                     print(f"\n{sname}::main(): MolSys placing bounding box "
-                          f"at {npy.array(shift+obox)} ...")
+                          f"at {np.array(shift+obox)} ...")
                     rcom +=shift-rcob
                     rcog +=shift-rcob
                 elif inpPars.getShapeOrigin() == 'cog':
                     molsys.moveBy(shift-rcog)
                     print(f"\n{sname}::main(): MolSys placing structure COG "
-                          f"at {npy.array(shift+obox)} ...")
+                          f"at {np.array(shift+obox)} ...")
                     rcob += shift-rcog
                     rcom += shift-rcog
                 elif inpPars.getShapeOrigin() == 'com':
                     molsys.moveBy(shift-rcom)
                     print(f"\n{sname}::main(): MolSys placing structure COM "
-                          f"at {npy.array(shift+obox)} ...")
+                          f"at {np.array(shift+obox)} ...")
                     rcob +=shift-rcom
                     rcog +=shift-rcom
 

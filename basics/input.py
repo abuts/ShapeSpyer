@@ -14,17 +14,17 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: MSc Mariam Demir (c) October 2023    #
+#  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.5 (Beta)"
+__version__ = "0.1.6 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -35,7 +35,6 @@ __version__ = "0.1.5 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 # system modules for parsing arguments & options
 import os, sys, getopt, argparse, re #, yaml
@@ -99,10 +98,13 @@ class InputParser:
     _options['angle']['theta'] : float
         Initial altitude angle (w.r.t. OZ axis)
 
+    _options['membrane']['nside'] : int
+        Number of molecules on the side of a bilayer
+    _options['membrane']['zsep'] : float
+        Z distance between lipid heads
+
     _options['other']['minDist'] : float
         Minimum distance between 'bone' atoms in the generated structure
-    _options['other']['nside'] : int
-        Number of molecules on the side of a bilayer
     _options['other']['slvBuff'] : float
         Solvation buffer size around the generated structure
     _options['other']['nlatt'] : int
@@ -216,6 +218,10 @@ class InputParser:
                          'angle': {'alpha': 0.0,
                                    'theta': 0.0
                                    },
+                         # MEMBRANE parameters
+                         'membrane': {'nside': 10,
+                                      'zsep' : 0
+                                   },
                          # AUXILARY parameters
                          'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
                                    'slvBuff': 1.0,    # default solvation buffer around the shape / nm
@@ -223,7 +229,6 @@ class InputParser:
                                    'nlatx'  : 0,
                                    'nlaty'  : 0,
                                    'nlatz'  : 0,
-                                   'nside'  : 10,
                                    'ldpd'   : 0.1     # DPD length unit / nm (defaults to 0.1 to assume angstroms in use)
                                    },
                          # FLAGS
@@ -334,7 +339,6 @@ class InputParser:
                   f"- not a string - FULL STOP!!!")
             sys.exit(1)
         self._options['output']['ext'] = value
-   
 
     # MOLECULE(s)
 
@@ -353,7 +357,7 @@ class InputParser:
     def getMolNames(self) -> (list, str):
         return self._options['molecule']['names']
 
-    def setMolNames(self, value: (list, str), index: int = -1) -> None:
+    def setMolNames(self, value: (list, str) = None, index: int = -1) -> None:
         if isinstance(value, str) or isinstance(value, list):
             lopt = -1
             if not isinstance(self._options['molecule']['names'], list):
@@ -703,10 +707,16 @@ class InputParser:
         self._options['other']['nlatt'] = value
 
     def getNside(self) -> int:
-        return self._options['other']['nside']
+        return self._options['membrane']['nside']
 
     def setNside(self, value: int) -> None:
-        self._options['other']['nside'] = value
+        self._options['membrane']['nside'] = value
+
+    def getZsep(self) -> float:
+        return self._options['membrane']['zsep']
+    
+    def setZsep(self, value: float) -> None:
+        self._options['membrane']['zsep'] = value
 
     def getNlatx(self) -> int:
         return self._options['other']['nlatx']
@@ -859,8 +869,11 @@ class InputParser:
 
         # reads input from yaml file
         # goes through each key and updates the dictionary attribute to these new values, using setattr
+        #print ("argd=", argd)
         for categ, opt in argd.items():
+            #print ("categ, opt=", categ, opt)
             for opt, val in argd[categ].items():
+                #print ("opt, val=", opt, val)
                 if (self._options[categ][opt] is not None
                   and isinstance(self._options[categ][opt], list)):
                     if isinstance(val, list):  # and len(val) > 0:
@@ -927,19 +940,15 @@ class InputParser:
                 opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:n:r:t:c:w:",
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
-                              "ldpd=", "dmin=", "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
-                              "fill=", "origin=", "offset=", "dens="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
-                # AB: below is MS' version for reference (to be removed after verifying the above version)
-                # opts, args = getopt.getopt(argv[1:], "d:b:i:o:x:s:p:l:m:r:t:c:w:",
-                #              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
-                #               "shape=", "npick=", "lring=", "molids=", "rnames=", "turns=", "alpha=", "theta=", "ldpd=", "dmin=",
-                #               "cavr=", "nside=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=", "origin="])  #, "tstep=" - deprecated
+                              "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
+                              "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
                 sys.exit(1)
     
             for opt, arg in opts:
+                #print ("options=", options)
                 if opt in ("-d", "--dio"):
                     #dio = arg.split(',')
                     dio = re.sub(r'[\[\]\(\)]', '', arg).split(',')
@@ -1020,7 +1029,9 @@ class InputParser:
                 elif opt in ("--layers"):
                     self.setShapeLayers(int(arg))
                 elif opt in ("--nside"):
-                    self.setNside(int(arg))
+                    self.setNside(abs(int(arg)))
+                elif opt in ("--zsep"):
+                    self.setZsep(abs(float(arg)))
                 elif opt in ("--origin"):
                     self.setShapeOrigin(arg.rstrip())
                 elif opt in ("--offset"):
@@ -1036,8 +1047,6 @@ class InputParser:
                 #    if abs(nstep) > 0: shape = 'band'
                 elif opt in ("--alpha"):
                     self.setAlpha(float(arg))
-                elif opt in ("--nside"):                         
-                    self.setNside(int(arg))         
                 elif opt in ("--theta"):
                     self.setTheta(float(arg))
                 elif opt in ("--dmin"):
@@ -1167,6 +1176,8 @@ class InputParser:
                                 help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
             parser.add_argument("--nside", type=int, default=10,
                                 help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
+            parser.add_argument("--zsep", type=float, default=0,
+                                help=hlp.ZSEP) #"xy distance between molecule in a layer")
             parser.add_argument("--origin", type=str, default='cog',
                                 help=hlp.ORIGIN) #"initial azimuth for each molecule in degrees {0.0*}")
             parser.add_argument("--offset", type=str, default="",
@@ -1287,7 +1298,10 @@ class InputParser:
                 self.setShapeLayers(int(args.layers))
 
             if args.nside:
-                self.setNside(int(args.nside))
+                self.setNside(abs(int(args.nside)))
+          
+            if args.zsep:
+                self.setZsep(abs(float(args.zsep)))
 
             if args.molids :
                 self.delMolIDs()
@@ -1299,7 +1313,7 @@ class InputParser:
                         self.setMolIDs((max(abs(int(idm)), 0)))
                 else:
                     self.setMolID(max(abs(int(idsl[0])), 0))
-    
+
             if args.rnames :
                 #names = args.rnames.replace('[','').replace(']','').split(',')
                 names = re.sub(r'[\[\]\(\)]', '', args.rnames).split(',')
@@ -1421,13 +1435,6 @@ class InputParser:
             else:
                 print(f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF")
 
-            # if args.nside :
-            #      if self.getNside() > 1:
-            #          self.setNside(self.getNside())
-            #      else:
-            #          self.setNside(abs(args.nside))
-
-    
         # ARGUMENTS & HELP - END
 
         if self.getOutIsBase():

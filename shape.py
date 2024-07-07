@@ -61,10 +61,10 @@ __version__ = "0.1.6 (Beta)"
 # from basics.globals import *
 
 # all the above is imported by way of the below
-# from basics.functions import *
-from basics.help import *
+#from basics.help import *
+#from basics.globals import *
 from basics.input import *
-from basics.globals import *
+from basics.functions import pbc
 
 from ioports.ioxyz import *
 from ioports import iogro, iopdb, ioconfig, iofield
@@ -133,14 +133,6 @@ def main(argv):
     # fcfg = 'CONFIG'
     # fhst = 'HISTORY'
     # ftrj = 'TRAJOUT'
-
-    # lvec = [1,1,1]
-    # ivec = Vec3(*lvec) # Vec3(1,1,1)
-    # ipvec = 2*ivec*5
-    # ivec *= 5.0
-    # ivec /= 5
-    # print(f"5.*{ivec} = -2.0 * {ipvec} / 5.0 = {-2.0*ipvec/5.0} - {ivec} = {-2.0*ipvec/5.0 - ivec} = (renorm) = {ipvec/ipvec.norm()}")
-    # sys.exit(0)
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
@@ -892,11 +884,11 @@ def main(argv):
                     bmin, bmax = molsys.getDims()
                     bbox = np.array(bmax) - np.array(bmin)
                     borg = (np.array(bmax) + np.array(bmin))*0.5
-                    rcob = Vec3(borg[0], borg[1], borg[2])
+                    rcob = Vec3(*borg)
 
                     cbox = bbox.copy()
                     box0 = cbox.copy()
-                    hbox = Vec3(gbox[0]*0.5, gbox[1]*0.5, gbox[2]*0.5,)
+                    hbox = Vec3(*gbox)*0.5
 
                     if inpPars.getShapeOrigin() == 'cob':
                         org = hbox
@@ -1171,7 +1163,7 @@ def main(argv):
 
                 # elif ishape == 5:  # spherical vesicle - ORIGINAL
                 #
-                #     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                #     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=inpPars.getShapeLring(),
                 #                                               frcl=inpFracs,
@@ -1192,7 +1184,7 @@ def main(argv):
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
                         ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
-                                     rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                     rint=rmin0, dmin=DMIN, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
                                         frcl=inpFracs,
@@ -1204,7 +1196,7 @@ def main(argv):
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
                         ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
-                                     rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                                     rint=rmin0, dmin=DMIN, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),
                                        frcl=inpFracs,
@@ -1257,7 +1249,7 @@ def main(argv):
 
                 # elif ishape == 3:  # ball = spherical micelle - ORIGINAL
                 #
-                #     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                #     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=inpPars.getShapeLring(),
                 #                                               frcl=inpFracs,
@@ -1278,7 +1270,7 @@ def main(argv):
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
-                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
                                         frcl=inpFracs,
@@ -1289,7 +1281,7 @@ def main(argv):
 
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
-                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),
                                        frcl=inpFracs,
@@ -1345,9 +1337,9 @@ def main(argv):
 
                 elif ishape == 2:  # rod/cylinder with caps
 
-                    # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                    # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(),
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
-                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(),
                         mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                              nlring=inpPars.getShapeLring(),
                                                              frcs=inpFracs,
@@ -1372,7 +1364,7 @@ def main(argv):
                 elif abs(ishape) > 5: #and (ishape != 8):  # lattice(s)
 
                     Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
-                            ovec=Vec3(0.0, 0.0, 0.0)).make(gbox=gbox,
+                            ovec=Vec3()).make(gbox=gbox,
                             mols_inp=mols_in, mols_out=mols_out,
                             alpha=inpPars.getAlpha(), theta=inpPars.getTheta(),
                             hbuf=inpPars.getSolvBuff(), ishape=ishape)
@@ -1383,7 +1375,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else:  # ring/stack/spiral (depending on input)
-                    Ring(rint=rmin, dmin=DMIN, ovec=Vec3(0.0, 0.0, 0.0),
+                    Ring(rint=rmin, dmin=DMIN, ovec=Vec3(),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),
@@ -1448,7 +1440,7 @@ def main(argv):
                 bmin, bmax = molsys.getDims()
                 bbox = np.array(bmax) - np.array(bmin)
                 borg = (np.array(bmax) + np.array(bmin))*0.5
-                rcob = Vec3(borg[0], borg[1], borg[2])
+                rcob = Vec3(*borg)
 
                 cbox = bbox.copy()
                 box0 = cbox.copy()
@@ -1475,18 +1467,18 @@ def main(argv):
 
                 hbox = cbox * 0.5
                 obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-                if rlen > 1.0 : obox = np.array([0.0, 0.0, 0.0])
+                if rlen > 1.0 : obox = np.array([0.0]*3)
 
                 if len(inpPars.getShapeOffset()) == 3:
                     rvoff = inpPars.getShapeOffset()
                     if abs(rvoff[0])+abs(rvoff[1])+abs(rvoff[2]) < TINY:
-                        shift =Vec3(-obox[0],-obox[1],-obox[2])
+                        shift =-Vec3(*obox)
                     else:
-                        shift =Vec3(rvoff[0], rvoff[1], rvoff[2])
+                        shift = Vec3(*rvoff)
                     # print(f"\n{sname}::main(): MolSys will move structure "
                     #       f"by offset {np.array(shift)} ...")
                 else:
-                    shift = Vec3(0., 0., 0.)
+                    shift = Vec3()
 
                 print(f"\n{sname}::main(): MolSys rcob = {list(rcob)}\n"
                       f"{sname}::main(): MolSys bbox = {bbox}\n"
@@ -1498,8 +1490,8 @@ def main(argv):
                     molsys.moveBy(shift-rcob)
                     print(f"\n{sname}::main(): MolSys placing bounding box "
                           f"at {np.array(shift+obox)} ...")
-                    rcom +=shift-rcob
-                    rcog +=shift-rcob
+                    rcom += shift-rcob
+                    rcog += shift-rcob
                 elif inpPars.getShapeOrigin() == 'cog':
                     molsys.moveBy(shift-rcog)
                     print(f"\n{sname}::main(): MolSys placing structure COG "
@@ -1510,11 +1502,14 @@ def main(argv):
                     molsys.moveBy(shift-rcom)
                     print(f"\n{sname}::main(): MolSys placing structure COM "
                           f"at {np.array(shift+obox)} ...")
-                    rcob +=shift-rcom
-                    rcog +=shift-rcom
+                    rcob += shift-rcom
+                    rcog += shift-rcom
 
-                # obox = cbox * 0.5  # set to [0.,0.,0.] in non-Gromacs cases
                 rcom, rcog = molsys.getRvecs(isupdate=True)
+
+                rpbc = molsys.getRcomPBC(cbox)
+                print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rpbc}")
+
                 print(f"\n{sname}::main(): MolSys final Rcob = {rcob+obox}")
                 print(f"{sname}::main(): MolSys final Rcom = {rcom+obox}")
                 print(f"{sname}::main(): MolSys final Rcog = {rcog+obox}\n")

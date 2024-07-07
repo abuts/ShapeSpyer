@@ -62,14 +62,14 @@ def pbc(dvec, box):
     if isVec3Like(dvec):
         if hasattr(box, '__len__'):
             if len(box) == 3:
-                print(f'Box = {box} is a vector => using pbc_rect()')
+                #print(f'Box = {box} is a vector => using pbc_rect()')
                 return pbc_rect(dvec, box)
             else:
                 print(f'Box = {box} does not qualify as either scalar or 3D vector '
                       f'- FULL STOP!!!')
                 sys.exit(1)
         else:
-            print(f'Box = {box} is a scalar => using pbc_cube()')
+            #print(f'Box = {box} is a scalar => using pbc_cube()')
             return pbc_cube(dvec, box)
     else:
         print(f'dVec = {dvec} does not qualify as 3D vector - FULL STOP!!!')

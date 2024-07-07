@@ -1486,6 +1486,25 @@ def main(argv):
                       f"{sname}::main(): MolSys hbox = {hbox}\n"
                       f"{sname}::main(): MolSys orig = {obox} + {list(shift)}")
 
+                # AB: output initial config
+                # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                # fout = dfout
+                # fout = fout.replace('.gro', '_ini.gro')
+                # fgrow = iogro.groFile(fout,'w')
+                # fgrow.writeOutMols(rems, cbox, mols_out)
+
+                # AB: just a test
+                rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rcom_pbc}")
+                print(f"{sname}::main(): MolSys *PBC* Rcog = {rcog_pbc}")
+
+                # AB: output initial PBC config
+                # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                # fout = dfout
+                # fout = fout.replace('.gro', '_pbc0.gro')
+                # fgrow = iogro.groFile(fout, 'w')
+                # fgrow.writeOutMols(rems, cbox, mols_out)
+
                 if inpPars.getShapeOrigin() == 'cob':
                     molsys.moveBy(shift-rcob)
                     print(f"\n{sname}::main(): MolSys placing bounding box "
@@ -1505,10 +1524,20 @@ def main(argv):
                     rcob += shift-rcom
                     rcog += shift-rcom
 
-                rcom, rcog = molsys.getRvecs(isupdate=True)
+                rcom, rcog = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
 
+                # AB: output final PBC config
+                # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                # fout = dfout
+                # fout = fout.replace('.gro', '_pbc1.gro')
+                # fgrow = iogro.groFile(fout, 'w')
+                # fgrow.writeOutMols(rems, cbox, mols_out)
+
+                # AB: just a test
                 rpbc = molsys.getRcomPBC(cbox)
                 print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rpbc}")
+                rpbc = molsys.getRcogPBC(cbox)
+                print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc}")
 
                 print(f"\n{sname}::main(): MolSys final Rcob = {rcob+obox}")
                 print(f"{sname}::main(): MolSys final Rcom = {rcom+obox}")

@@ -225,9 +225,9 @@ class Vec3(list):
         """
         **Alters and returns** `self` to the sum with another vector
         """
-        self[0] = self[0] + other[0]
-        self[1] = self[1] + other[1]
-        self[2] = self[2] + other[2]
+        self[0] += other[0]
+        self[1] += other[1]
+        self[2] += other[2]
         return self
 
     def __sub__(self, other):
@@ -242,9 +242,9 @@ class Vec3(list):
         """
         **Alters and returns** `self` to the difference between `self` and another vector
         """
-        self[0] = self[0] - other[0]
-        self[1] = self[1] - other[1]
-        self[2] = self[2] - other[2]
+        self[0] -= other[0]
+        self[1] -= other[1]
+        self[2] -= other[2]
         return self
 
     def __truediv__(self, other):
@@ -260,9 +260,9 @@ class Vec3(list):
         **Alters and returns** `self` by dividing it by a scalar
         """
         flo = 1.0 / float(other)
-        self[0] = self[0] * flo
-        self[1] = self[1] * flo
-        self[2] = self[2] * flo
+        self[0] *= flo  # self[0] * flo
+        self[1] *= flo  # self[1] * flo
+        self[2] *= flo  # self[2] * flo
         return self
 
     def __itruediv__(self, other):
@@ -270,9 +270,9 @@ class Vec3(list):
         **Alters and returns** `self` by dividing it by a scalar
         """
         flo = 1.0 / float(other)
-        self[0] = self[0] * flo
-        self[1] = self[1] * flo
-        self[2] = self[2] * flo
+        self[0] *= flo
+        self[1] *= flo
+        self[2] *= flo
         return self
 
     def __mul__(self, other):
@@ -293,11 +293,11 @@ class Vec3(list):
         """
         **Alters and returns** `self` by multiplying it by a scalar
         """
-        flo = float(other)
-        self[0] = self[0] * flo
-        self[1] = self[1] * flo
-        self[2] = self[2] * flo
-        return self
+        #flo = float(other)
+        self[0] *= other # flo # self[0] * flo
+        self[1] *= other # flo # self[1] * flo
+        self[2] *= other # flo # self[2] * flo
+        return self  # Vec3(self[0]*flo, self[1]*flo, self[2]*flo) #self
 
     def __abs__(self):
         """

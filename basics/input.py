@@ -358,7 +358,7 @@ class InputParser:
         return self._options['molecule']['names']
 
     def setMolNames(self, value: (list, str) = None, index: int = -1) -> None:
-        if isinstance(value, str) or isinstance(value, list):
+        if isinstance(value, str):
             lopt = -1
             if not isinstance(self._options['molecule']['names'], list):
                 self._options['molecule']['names'] = []
@@ -373,6 +373,10 @@ class InputParser:
                     sys.exit(1)
             else:
                 self._options['molecule']['names'].append(value)
+        elif isinstance(value, list):
+            if isinstance(self._options['molecule']['names'], list):
+                del(self._options['molecule']['names'])
+                self._options['molecule']['names'] = value
         else:
             print(f"\n{self.__class__.__name__}.setMolNames('{value}'): "
                   f"ERROR! Incorrect input for '-r/--rnames' (residue/molecule names) "
@@ -941,7 +945,7 @@ class InputParser:
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
                               "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
-                              "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
+                              "fill=", "origin=", "offset=", "dnames="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -1013,7 +1017,7 @@ class InputParser:
                         self.setMolResnm(str(arg.rstrip()))
                         self.setMolNames(str(arg.rstrip()))
                     if self.getMolResnm() == '***': self.setMolResnm('ALL')
-                elif opt in ("--dens"):
+                elif opt in ("--dnames"):
                     names = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(names) > 1:
                         for nm in names:
@@ -1172,6 +1176,8 @@ class InputParser:
                                 help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
             parser.add_argument("-t", "--turns", type=int, default=0,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
+            parser.add_argument("--dnames", default='NONE', required=False,
+                                help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
             parser.add_argument("--layers", type=int, default=1,
                                 help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
             parser.add_argument("--nside", type=int, default=10,
@@ -1213,8 +1219,6 @@ class InputParser:
                                 help=hlp.NY) #
             parser.add_argument("--nz", type=int, default=0,
                                 help=hlp.NZ) #
-            parser.add_argument("--dens", default='NONE', required=False,
-                                help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
 
             # switches
             parser.add_argument("--rev", action="store_true", required=False,
@@ -1326,18 +1330,16 @@ class InputParser:
                     self.setMolNames(str(args.rnames.rstrip()))
                 if self.getMolResnm() == '***': self.setMolResnm('ALL')
 
-            if args.dens :
-                names = re.sub(r'[\[\]\(\)]', '', args.dens).split(',')
+            if args.dnames :
+                names = re.sub(r'[\[\]\(\)]', '', args.dnames).split(',')
                 if len(names) > 1:
                     for nm in names:
                         self.setDensNames((str(nm.rstrip())))
                 else:
-                    #self.setMolResnm(str(arg.rstrip()))
-                    self.setDensNames(str(args.dens.rstrip()))
+                    self.setDensNames(str(args.dnames.rstrip()))
 
             if args.cavr :
                 self.setShapeRadius(args.cavr.strip())
-                #self.setShapeRadius(float(args.cavr))
 
             if args.dmin :
                 self.setMinDist(float(args.dmin))

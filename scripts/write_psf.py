@@ -95,10 +95,11 @@ def write_psf(psf_file, atoms, residues, atom_masses):
             for i in bond_dict[j]:
                 for k in bond_dict[j]:
                     if i < k:  # Avoid duplicates and self-loops
-                        all_angles.add(tuple(sorted((i, j, k))))
-                        angle_dict.setdefault((i, j), []).append(k)
-                        angle_dict.setdefault((k, j), []).append(i)
-
+                        for a in atoms:
+                            if a['index'] == j and  (('TIP' in a['resname'] and a['name'] == 'OH2') or ('TIP' not in a['resname'])):
+                                all_angles.add(tuple((i, j, k)))
+                                angle_dict.setdefault((i, j), []).append(k)
+                                angle_dict.setdefault((k, j), []).append(i)
         f.write(f'\n{len(all_angles):>8} !NTHETA: angles\n')
         for i, angle in enumerate(sorted(all_angles)):
             if i % 3 == 0 and i != 0:
@@ -111,8 +112,9 @@ def write_psf(psf_file, atoms, residues, atom_masses):
             for k in angle_dict[(i, j)]:
                 for l in bond_dict[k]:
                     if l != j:
-                        all_dihedrals.add(tuple(sorted((i, j, k, l))))
-
+                        for a in atoms:
+                            if a['index'] == j and  'TIP' not in a['resname']:
+                                all_dihedrals.add(tuple((i, j, k, l)))
         f.write(f'\n{len(all_dihedrals):>8} !NPHI: dihedrals\n')
         for i, dihedral in enumerate(sorted(all_dihedrals)):
             if i % 2 == 0 and i != 0:
@@ -128,7 +130,7 @@ def write_psf(psf_file, atoms, residues, atom_masses):
                     next(a['index'] for a in atoms if a['name'] == improper_atom and a['resid'] == atom['resid'])
                     for improper_atom in improper
                 ]
-                all_impropers.add(tuple(sorted(improper_indices)))
+                all_impropers.add(tuple(improper_indices))
 
         f.write(f'\n{len(all_impropers):>8} !NIMPHI: impropers\n')
         for i, improper in enumerate(sorted(all_impropers)):
@@ -136,6 +138,12 @@ def write_psf(psf_file, atoms, residues, atom_masses):
                 f.write('\n')
             f.write(f'{improper[0]:>8}{improper[1]:>8}{improper[2]:>8}{improper[3]:>8}')
         f.write('\n')
+
+        f.write(f'\n{"0":>8} !NDON: donors\n')
+        f.write('\n')
+        f.write(f'\n{"0":>8} !NACC: acceptors\n')
+        f.write('\n')
+        f.write(f'\n{"0":>8} !NNB\n')
 
 # Example usage
 

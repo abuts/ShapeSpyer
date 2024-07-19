@@ -1,77 +1,256 @@
 #!/usr/bin/env python3
 """Usage:
-    dlm-visualise-vmd.py [--in <histin>] [--out <vtfout>] [--mscale <mscale>] 
-                         [--lscale <lscale>] [--water <water>] 
-                         [--first <first>] [--last <last>] [--step <step>]
+    dlm-visualise-vmd.py [--in <input>] [--field <field>] [--out <out>] 
+                         [--mscale <mscale>] [--lscale <lscale>] 
+                         [--water <water>]  [--first <first>] [--last <last>] 
+                         [--step <step>]
 
-Converts DL_MESO_DPD HISTORY file into VMD trajectory (VTF) file
+Converts a DL_MESO_DPD HISTORY, export or CONFIG file into a VMD trajectory 
+(VTF) file
 
 Options:
-    --in <histin>       Name of DL_MESO_DPD-format HISTORY file to read in and
-                        convert [default: HISTORY]
-    --out <vtfout>      Name of VTF format file(s) to write 
-                        [default: traject.vtf]
-    --mscale <mscale>   DPD mass scale in daltons or unified atomic mass units 
-                        [default: 1.0]
-    --lscale <lscale>   DPD length scale in nm (default value equal to 
-                        1 Angstrom) [default: 0.1]
-    --water <water>     Get DPD mass and length scales from coarse-graining 
-                        level of <water> molecules per water bead: use instead 
-                        of mscale and lscale options
-    --first <first>     Starting DL_MESO_DPD HISTORY file frame number for 
-                        inclusion in VTF file [default: 1]
-    --last <last>       Finishing DL_MESO_DPD HISTORY file frame number for 
-                        inclusion in VTF file (value of 0 here will use last 
-                        available frame) [default: 0]
-    --step <step>       Incrementing number of frames in DL_MESO_DPD HISTORY 
-                        between frames in VTF file [default: 1]
+    --in <input>            Name of DL_MESO_DPD-formatted HISTORY, export or 
+                            CONFIG file to read in and convert 
+                            [default: HISTORY]
+    --field <field>         Name of DL_MESO_DPD FIELD file to read in 
+                            information about species and bond connectivity,
+                            only needed if reading an export or CONFIG file
+                            [default: FIELD]
+    --out <out>             Name of VTF format file(s) to write 
+                            [default: traject.vtf]
+    --mscale <mscale>       DPD mass scale in daltons or unified atomic mass 
+                            units [default: 1.0]
+    --lscale <lscale>       DPD length scale in nm (default value equal to 
+                            1 Angstrom) [default: 0.1]
+    --water <water>         Get DPD mass and length scales from coarse-graining 
+                            level of <water> molecules per water bead: use 
+                            instead of mscale and lscale options
+    --first <first>         Starting DL_MESO_DPD HISTORY file frame number for 
+                            inclusion in VTF file (ignored if using export or 
+                            CONFIG file) [default: 1]
+    --last <last>           Finishing DL_MESO_DPD HISTORY file frame number for 
+                            inclusion in VTF file (value of 0 here will use 
+                            last available frame, ignored if using export or
+                            CONFIG file) [default: 0]
+    --step <step>           Incrementing number of frames in DL_MESO_DPD 
+                            HISTORY between frames in VTF file (ignored if 
+                            using export or CONFIG file) [default: 1]
 
-michael.seaton@stfc.ac.uk, 07/06/24
+michael.seaton@stfc.ac.uk, 18/07/24
 """
 from docopt import docopt
 from tqdm import tqdm
-import dlmhistoryread as dlm
+import dlmconfigread as dlmc
+import dlmexportread as dlme
+import dlmfieldread as dlmf
+import dlmhistoryread as dlmh
 import numpy as np
 from statistics import mode
 import sys
-
+import os
 
 if __name__ == '__main__':
     # first check command-line arguments
 
     args = docopt(__doc__)
-    histin = args["--in"]
-    vtfout = args["--out"]
+    input = args["--in"]
+    field = args["--field"]
+    out = args["--out"]
     first = int(args["--first"])
     last = int(args["--last"])
     step = int(args["--step"])
+
+    # see what is actually available as an input file:
+    # check for HISTORY, export or CONFIG files - if using
+    # export or CONFIG, also look for a FIELD file to identify
+    # bead types, provide properties and work out bond 
+    # connectivity data
+
+    dlmhistory = False
+    dlmexport = False
+    dlmconfig = False
+    if os.path.isfile(input):
+        dlmhistory = (input[-7:] == 'HISTORY')
+        dlmexport = (input[-6:] == 'export')
+        dlmconfig = ('CONFIG' in input)
+        if dlmhistory:
+            bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast = dlmh.read_prepare(input)
+            if numframe<1:
+                sys.exit("ERROR: HISTORY file ({0:s}) does not include any trajectory data - try an export or CONFIG file instead".format(input))
+            else:
+                # if we have found a valid HISTORY file, get hold of information on species, molecules etc.
+                # and initial system volume, then calculate initial particle density to help with scaling 
+                nsyst, nusyst, timefirst, timelast, text, keytrj, _, speciesprop, moleculeprop, particleprop, bondtable, framesize, headerpos = dlmh.read_header(input, bo, ri, rd, intsize, longintsize, realsize, numframe)
+                _, dimx0, dimy0, dimz0, _, _, _, _ = dlmh.read_frame(input, ri, rd, 0, framesize, headerpos, keytrj)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                species = [x[0] for x in speciesprop]
+                molecules = [x for x in moleculeprop]
+        elif dlmexport:
+            if not os.path.isfile(field):
+                sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD export (restart) file")
+            else:
+            # if we have found a valid export file *and* a valid FIELD file, get hold of information
+            # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
+                bo, ri, rd, intsize, realsize, text, nsyst, nusyst = dlme.read_prepare(input, False)
+                _, _, dimx0, dimy0, dimz0, _, _, _, particledata = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
+                _, speciesprop, moleculeprop, interactprop, _, _, _, _ = dlmf.read_field(field)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                species = [x[0] for x in speciesprop]
+                molecules = [x[0] for x in moleculeprop]
+        elif dlmconfig:
+            if not os.path.isfile(field):
+                sys.exit("ERROR: Cannot find a FIELD file to go with a DL_MESO_DPD CONFIG file")
+            else:
+            # if we have found a valid CONFIG file *and* a valid FIELD file, get hold of information
+            # on species, molecules etc. and system volume then calculate initial particle density to help with scaling 
+                _, _, _, dimx0, dimy0, dimz0, particledata = dlmc.read_config(input)
+                nsyst = len(particledata)
+                _, speciesprop, moleculeprop, interactprop, _, _, _, _ = dlmf.read_field(field)
+                rho = float(nsyst) / (dimx0*dimy0*dimz0)
+                species = [x[0] for x in speciesprop]
+                molecules = [x[0] for x in moleculeprop]
+        else:
+            sys.exit("ERROR: Input file {0:s} not in a recognised DL_MESO_DPD format".format(input))
+    else:
+        sys.exit("ERROR: Cannot find the input file {0:s}".format(input))
+
+    if len(speciesprop)<1:
+        sys.exit("ERROR: Cannot find any DL_MESO_DPD simulation results in {0:s}".format(input))
+
+    # put together properties for each particle species: masses, charges and radii
+    # (for export and CONFIG files, need to extract radii from interactions given in FIELD file)
+
+    if dlmhistory:
+        masses = [x[1] for x in speciesprop]
+        radii = [x[2] for x in speciesprop]
+        charges = [x[3] for x in speciesprop]
+    else:
+        masses = [x[1] for x in speciesprop]
+        charges = [x[2] for x in speciesprop]
+        radii = []
+        for spec in range(len(speciesprop)):
+            specname = species[spec]
+            for inter in range(len(interactprop)):
+                if interactprop[inter][0] == specname and interactprop[inter][1] == specname:
+                    if interactprop[inter][2] == 'lj' or interactprop[inter][2] == 'wca' or interactprop[inter][2] == 'dpd':
+                        radii.append(interactprop[inter][4])
+                    elif interactprop[inter][2] == 'gas' or interactprop[inter][2]=='mdpd':
+                        radii.append(interactprop[inter][5])
+                    elif interactprop[inter][2] == 'mors' or interactprop[inter][2] == 'brow': 
+                        radii.append(interactprop[inter][6])
+                    elif interactprop[inter][2] == 'ndpd':
+                        bii = 0.5*((interactprop[inter][5]+1.0)/interactprop[inter][4])**(1.0/(interactprop[inter][5]-1.0)) if interactprop[inter][5]>1.0 else 0.0
+                        bii = min(1.0-bii, 1.0) if bii<1.0 else 1.0
+                        bii *= interactprop[inter][6]
+                        radii.append(bii)
+                    elif interactprop[inter][2] == 'gmdp':
+                        radii.append(interactprop[inter][7])
+                    elif interactprop[inter][2] == 'tab':
+                        radii.append(1.0) # not included in FIELD file, so assume usual value
+
+    # for export and CONFIG files only: put together bond tables
+    # based on connectivity data given for molecules in FIELD file
+    # after working out which molecules are available in export/CONFIG file
+
+    if dlmexport or dlmconfig:
+        bondtable = []
+        moltypes = len(moleculeprop)
+        molpop = np.zeros(moltypes, dtype=int)
+        if dlmexport:
+            # get molecule types directly from particles in export file:
+            # accumulate for all particles in each molecule and then 
+            # divide totals by number of particles per molecule
+            specnum = [x[1] for x in particledata]
+            moltypnum = [x[2] for x in particledata]
+            molnum = [0] * nsyst
+            for part in range(nusyst, nsyst):
+                moltyp = moltypnum[part]
+                if moltyp>0:
+                    molpop[moltyp-1] += 1
+            firstmol = nusyst
+            molnm = 0
+            for moltyp in range(moltypes):
+                numbeads = len(moleculeprop[moltyp][2])
+                molpop[moltyp] = molpop[moltyp] // numbeads
+                for mol in range(molpop[moltyp]):
+                    molnm += 1
+                    for part in range(numbeads):
+                        molnum[firstmol+part] = molnm
+                    firstmol += numbeads
+        else:
+            # find sequences of particle types (names) in CONFIG file
+            # based on specification in FIELD file, counting numbers of
+            # these and also working out the number of unbonded particles
+            # and assigning species/molecule numbers
+            specnum = [species.index(x[1])+1 for x in particledata]
+            molnum = [0] * nsyst
+            moltypnum = [0] * nsyst
+            nusyst = nsyst
+            beadspecies = [x[1] for x in particledata]
+            for moltyp in range(moltypes):
+                sequence = moleculeprop[moltyp][2]
+                numbeads = len(sequence)
+                upper_bound = nsyst - numbeads + 1
+                for part in range(upper_bound):
+                    if beadspecies[part:part+numbeads] == sequence:
+                        molpop[moltyp] += 1
+                        for bead in range(numbeads):
+                            moltypnum[part+bead] = moltyp+1
+                # correct number of molecules of current type 
+                # if all particles in molecule are identical
+                allsame = (all(x == sequence[0] for x in sequence) and numbeads>1)
+                if allsame:
+                    molpop[moltyp] = (molpop[moltyp] + numbeads - 1) // numbeads
+                nusyst -= molpop[moltyp]*numbeads
+            firstmol = nusyst
+            molnm = 0
+            for moltyp in range(moltypes):
+                numbeads = len(moleculeprop[moltyp][2])
+                for mol in range(molpop[moltyp]):
+                    molnm += 1
+                    for part in range(numbeads):
+                        molnum[firstmol+part] = molnm
+                    firstmol += numbeads
+        # use molecule definitions from FIELD file to construct bond table
+        # based on defined bonds and constraints for each molecule type
+        molstart = nusyst
+        for moltyp in range(len(moleculeprop)):
+            numbeads = len(moleculeprop[moltyp][2])
+            numbonds = len(moleculeprop[moltyp][4])
+            numcons = len(moleculeprop[moltyp][5])
+            for mole in range(molpop[moltyp]):
+                for bond in range(numbonds):
+                    pi = molstart + moleculeprop[moltyp][4][bond][1]
+                    pj = molstart + moleculeprop[moltyp][4][bond][2]
+                    bondtable.append([min(pi, pj), max(pi, pj)])
+                for con in range(numcons):
+                    pi = molstart + moleculeprop[moltyp][5][con][0]
+                    pj = molstart + moleculeprop[moltyp][5][con][1]
+                    bondtable.append([min(pi, pj), max(pi, pj)])
+                molstart += numbeads
+    else:
+        specnum = [x[1] for x in particleprop]
+        moltypnum = [x[2] for x in particleprop]
+        molnum = [x[3] for x in particleprop]
     
-    # read very beginning of DL_MESO_DPD HISTORY file to determine endianness,
-    # sizes of number types, filesize, number of frames and last timestep number
-    
-    bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast = dlm.read_prepare(histin)
+    # for HISTORY files only: if not specified last frame to use in 
+    # command-line argument or value for first and/or last frames are 
+    # too small/large, reset to defaults: also work out how many frames 
+    # are going into VTF file
 
-    # if not specified last frame to use in command-line argument or value for
-    # first and/or last frames are too small/large, reset to defaults:
-    # also work out how many frames are going into VTF file
-
-    if numframe<1:
-        sys.exit("No trajectory data available in "+histin+" file to write to VTF file")
-
-    if first>numframe:
-        first = numframe
-
-    first = first - 1
-
-    if last==0 or last<first:
-        last = numframe
-
-    numframes = (last - first - 1) // step + 1
-
-    # get information from DL_MESO_DPD HISTORY file header, including species,
-    # molecule, particle and bond data
-    
-    nsyst, nusyst, timefirst, timelast, text, keytrj, surfaceprop, speciesprop, moleculeprop, particleprop, bondtable, framesize, headerpos = dlm.read_header(histin, bo, ri, rd, intsize, longintsize, realsize, numframe)
+    if dlmhistory:
+        if numframe<1:
+            sys.exit("No trajectory data available in "+input+" file to write to VTF file")
+        if first>numframe:
+            first = numframe
+        first = first - 1
+        if last==0 or last<first:
+            last = numframe
+        numframes = (last - first - 1) // step + 1
+    else:
+        first = 0
+        last = 1
+        numframes = 1
 
     # determine length and mass scales either based on values provided by user
     # in nm and Daltons, or obtain these from degree of coarse-graining (number
@@ -81,11 +260,7 @@ if __name__ == '__main__':
         water = float(args["--water"])
         mscale = 18.01528 * water
         rhowater = 996.95 # density of liquid water at 298.15 K (in kg/m^3)
-        _, dimx, dimy, dimz, _, _, _, _ = dlm.read_frame(histin, ri, rd, 0, framesize, headerpos, keytrj)
-        # number density for simulation (number of beads per unit volume, volume is lengthscale cubed)
-        rho = float(nsyst) / (dimx*dimy*dimz)
-        # length scale given in Angstroms
-        lscale = 100.0*(rho * water * 0.1801528 / (6.02214076*rhowater))**(1.0/3.0)
+        lscale = 100.0*(rho * water * 0.1801528 / (6.02214076*rhowater))**(1.0/3.0) # use particle density already calculated above
     else:
         # mass scale in Daltons, rescale user-provided length scale from nm to angstroms:
         # if using default values, will effectively use DPD units directly in VTF file
@@ -95,20 +270,26 @@ if __name__ == '__main__':
     # determine filename to write VTF file based on user input 
     # (if given filename does not include '.vtf', add required extension)
     
-    filename = vtfout
-    if (vtfout[-4:]!='.vtf'):
+    filename = out
+    if (out[-4:]!='.vtf'):
         filename += '.vtf'
     
     # print some information about HISTORY file and user inputs
 
-    print("Converting {0:s} to {1:s}".format(histin, filename))
-    print("HISTORY file includes {0:d} frames and {1:d} beads per frame".format(numframe, nsyst))
-    if step==1:
-        print("Writing every frame from frame {0:d} to frame {1:d} to VTF file".format(first+1, last))
-    elif step==2:
-        print("Writing every other frame from frame {0:d} to frame {1:d} to VTF file".format(first+1, last))
-    else:
-        print("Writing from frame {0:d} to frame {1:d} with gaps of {2:d} gaps between them to VTF file".format(first+1, last, step))
+    print("Converting {0:s} to {1:s}".format(input, filename))
+    if dlmhistory:
+        print("HISTORY file includes {0:d} frames and {1:d} beads per frame".format(numframe, nsyst))
+        if step==1:
+            print("Writing every frame from frame {0:d} to frame {1:d} to VTF file".format(first+1, last))
+        elif step==2:
+            print("Writing every other frame from frame {0:d} to frame {1:d} to VTF file".format(first+1, last))
+        else:
+            print("Writing from frame {0:d} to frame {1:d} with gaps of {2:d} gaps between them to VTF file".format(first+1, last, step))
+    elif dlmconfig:
+        print("CONFIG file includes {0:d} beads".format(nsyst))
+    elif dlmexport:
+        print("export file includes {0:d} beads".format(nsyst))
+
     if args["--water"] != None:
         print("\nBasing DPD mass and length units on {0:f} water molecules per bead".format(water))
         print("DPD mass unit in VTF file = {0:f} u".format(mscale))
@@ -130,26 +311,25 @@ if __name__ == '__main__':
     # option 1: only one particle species available and no molecules
     
     if len(speciesprop)==1 and len(moleculeprop)==0:
-        fw.write('atom 0:{0:d}    radius {1:10.6f} mass {2:10.6f} charge {3:10.6f} name {4:8s}\n'.format(nsyst-1, speciesprop[0][2]*lscale, speciesprop[0][1]*mscale, speciesprop[0][3], speciesprop[0][0]))
+        fw.write('atom 0:{0:d}    radius {1:10.6f} mass {2:10.6f} charge {3:10.6f} name {4:8s}\n'.format(nsyst-1, radii[0]*lscale, masses[0]*mscale, charges[0], species[0]))
     else:
     # option 2: search for most common species among particles (preferably *not* in molecules)
     #           and use as default species, specifying particles of other species and
     #           those in molecules explicitly
-        speclist = [x[1] for x in particleprop]
         if nusyst > 0:
-            common_spec = mode(speclist[0:nusyst])
+            common_spec = mode(specnum[0:nusyst])
         else:
-            common_spec = mode(speclist[0:nsyst])
-        fw.write('atom default    radius {0:10.6f} mass {1:10.6f} charge {2:10.6f} name {3:8s}\n'.format(speciesprop[common_spec-1][2]*lscale, speciesprop[common_spec-1][1]*mscale, speciesprop[common_spec-1][3], speciesprop[common_spec-1][0]))
+            common_spec = mode(specnum[0:nsyst])
+        fw.write('atom default    radius {0:10.6f} mass {1:10.6f} charge {2:10.6f} name {3:8s}\n'.format(radii[common_spec-1]*lscale, masses[common_spec-1]*mscale, charges[common_spec-1], species[common_spec-1]))
         for i in range(nusyst):
-            if speclist[i]!=common_spec or i==nusyst-1:
-                spec = speclist[i] - 1
-                fw.write('atom {0:10d}    radius {1:10.6f} mass {2:10.6f} charge {3:10.6f} name {4:8s}\n'.format(i, speciesprop[spec][2]*lscale, speciesprop[spec][1]*mscale, speciesprop[spec][3], speciesprop[spec][0]))
+            if specnum[i]!=common_spec or i==nusyst-1:
+                spec = specnum[i] - 1
+                fw.write('atom {0:10d}    radius {1:10.6f} mass {2:10.6f} charge {3:10.6f} name {4:8s}\n'.format(i, radii[spec]*lscale, masses[spec]*mscale, charges[spec], species[spec]))
         for i in range(nusyst, nsyst):
-            spec = particleprop[i][1]-1
-            moletype = particleprop[i][2]-1
-            molenum = particleprop[i][3]
-            fw.write('atom {0:10d}    radius {1:10.6f} mass {2:10.6f} charge {3:10.6f} name {4:8s} resid {5:d} resname {6:8s}\n'.format(i, speciesprop[spec][2]*lscale, speciesprop[spec][1]*mscale, speciesprop[spec][3], speciesprop[spec][0], molenum, moleculeprop[moletype]))
+            spec = specnum[i]-1
+            moletype = moltypnum[i]-1
+            molenum = molnum[i]
+            fw.write('atom {0:10d}    radius {1:10.6f} mass {2:10.6f} charge {3:10.6f} name {4:8s} resid {5:d} resname {6:8s}\n'.format(i, radii[spec]*lscale, masses[spec]*mscale, charges[spec], species[spec], molenum, molecules[moletype]))
             
     # write bond tables to file (if available)
     
@@ -158,27 +338,60 @@ if __name__ == '__main__':
         for i in range(len(bondtable)):
             fw.write('bond {0:10d}:{1:10d}\n'.format(bondtable[i][0]-1, bondtable[i][1]-1))
     
-    # major loop through all required frames in DL_MESO_DPD HISTORY file
+    # either loop through all required frames in DL_MESO_DPD HISTORY file
+    # or go through available configuration in DL_MESO_DPD export or CONFIG file
+
+    if dlmhistory:
     
-    dimx0 = dimy0 = dimz0 = 0.0
+        dimx0 = dimy0 = dimz0 = 0.0
     
-    for frame in tqdm(range(first, last, step)):
-        # get all available information from DL_MESO_DPD HISTORY frame
-        time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlm.read_frame(histin, ri, rd, frame, framesize, headerpos, keytrj)
-        # write header for trajectory frame to VTF file, including dimensions if on first
-        # frame or if volume has changed
+        for frame in tqdm(range(first, last, step)):
+            # get all available information from DL_MESO_DPD HISTORY frame
+            time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlmh.read_frame(input, ri, rd, frame, framesize, headerpos, keytrj)
+            # write header for trajectory frame to VTF file, including dimensions if on first
+            # frame or if volume has changed
+            fw.write('\n')
+            fw.write('timestep indexed\n')
+            if dimx!=dimx0 or dimy!=dimy0 or dimz!=dimz0:
+                fw.write('pbc {0:12.6f} {1:12.6f} {2:12.6f} 90 90 90\n'.format(dimx*lscale, dimy*lscale, dimz*lscale))
+                dimx0 = dimx
+                dimy0 = dimy
+                dimz0 = dimz
+                halfx = 0.5 * dimx
+                halfy = 0.5 * dimy
+                halfz = 0.5 * dimz
+            # write frame data to VTF file
+            for i in range(nsyst):
+                fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, (particledata[i][1]+halfx)*lscale, (particledata[i][2]+halfy)*lscale, (particledata[i][3]+halfz)*lscale))
+
+    elif dlmexport:
+
+        # get all available information from DL_MESO_DPD export file
+        time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
+        # write header for trajectory frame to VTF file
         fw.write('\n')
         fw.write('timestep indexed\n')
-        if dimx!=dimx0 or dimy!=dimy0 or dimz!=dimz0:
-            fw.write('pbc {0:12.6f} {1:12.6f} {2:12.6f} 90 90 90\n'.format(dimx*lscale, dimy*lscale, dimz*lscale))
-            dimx0 = dimx
-            dimy0 = dimy
-            dimz0 = dimz
-            halfx = 0.5 * dimx
-            halfy = 0.5 * dimy
-            halfz = 0.5 * dimz
-        # write frame data to VTF or VCF file
+        fw.write('pbc {0:12.6f} {1:12.6f} {2:12.6f} 90 90 90\n'.format(dimx*lscale, dimy*lscale, dimz*lscale))
+        halfx = 0.5 * dimx
+        halfy = 0.5 * dimy
+        halfz = 0.5 * dimz
+        # write frame data to VTF file
         for i in range(nsyst):
-            fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, (particledata[i][1]+halfx)*lscale, (particledata[i][2]+halfy)*lscale, (particledata[i][3]+halfz)*lscale))
+            fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, (particledata[i][3]+halfx)*lscale, (particledata[i][4]+halfy)*lscale, (particledata[i][5]+halfz)*lscale))
+
+    else: # CONFIG file
+
+        # get all available information from DL_MESO_DPD CONFIG file
+        _, _, _, dimx, dimy, dimz, particledata = dlmc.read_config(input)
+        # write header for trajectory frame to VTF file
+        fw.write('\n')
+        fw.write('timestep indexed\n')
+        fw.write('pbc {0:12.6f} {1:12.6f} {2:12.6f} 90 90 90\n'.format(dimx*lscale, dimy*lscale, dimz*lscale))
+        halfx = 0.5 * dimx
+        halfy = 0.5 * dimy
+        halfz = 0.5 * dimz
+        # write frame data to VTF file
+        for i in range(nsyst):
+            fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, (particledata[i][2]+halfx)*lscale, (particledata[i][3]+halfy)*lscale, (particledata[i][4]+halfz)*lscale))
 
     fw.close()

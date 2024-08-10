@@ -279,6 +279,7 @@ if __name__ == '__main__':
     print("Converting {0:s} to {1:s}".format(input, filename))
     if dlmhistory:
         print("HISTORY file includes {0:d} frames and {1:d} beads per frame".format(numframe, nsyst))
+        print("Initial volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
         if step==1:
             print("Writing every frame from frame {0:d} to frame {1:d} to VTF file".format(first+1, last))
         elif step==2:
@@ -287,8 +288,10 @@ if __name__ == '__main__':
             print("Writing from frame {0:d} to frame {1:d} with gaps of {2:d} gaps between them to VTF file".format(first+1, last, step))
     elif dlmconfig:
         print("CONFIG file includes {0:d} beads".format(nsyst))
+        print("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
     elif dlmexport:
         print("export file includes {0:d} beads".format(nsyst))
+        print("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
 
     if args["--water"] != None:
         print("\nBasing DPD mass and length units on {0:f} water molecules per bead".format(water))

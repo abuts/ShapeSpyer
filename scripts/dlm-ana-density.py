@@ -255,7 +255,7 @@ if __name__ == '__main__':
                 print("Using final available frame for scattering length density profile (after {0:f} ns)\n".format(0.001*time*tscale))
             else:
                 time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, framenum-1, framesize, headerpos, keytrj)
-                print("Using frame {0:d} for scattering length density profile (after {0:f} ns)\n".format(framenum, 0.001*time*tscale))
+                print("Using frame {0:d} for scattering length density profile (after {1:f} ns)\n".format(framenum, 0.001*time*tscale))
         elif dlmexport:
             time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
             print("\nSimulation restart state available (at {0:f} ns) for scattering length density profile\n".format(0.001*time*tscale))
@@ -272,7 +272,7 @@ if __name__ == '__main__':
                 print("Using final available frame for mass density profile (after {0:f} ns)\n".format(0.001*time*tscale))
             else:
                 time, _, _, _, _, _, _, _ = dlmh.read_frame(input, ri, rd, framenum-1, framesize, headerpos, keytrj)
-                print("Using frame {0:d} for mass density profile (after {0:f} ns)\n".format(framenum, 0.001*time*tscale))
+                print("Using frame {0:d} for mass density profile (after {1:f} ns)\n".format(framenum, 0.001*time*tscale))
         elif dlmexport:
             time, _, _, _, _, _, _, _, _ = dlme.read_configuration(input, bo, ri, rd, intsize, realsize)
             print("\nSimulation restart state available (at {0:f} ns) for mass density profile\n".format(0.001*time*tscale))

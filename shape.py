@@ -173,10 +173,10 @@ def main(argv):
         print(f"{sname}::main(): Try: " + sname + " --help\n")
         sys.exit(1)
 
-    if inpPars.getShapeLayers() > 1:
+    if inpPars.getShapeLayers()[0] > 1:
         if inpPars.getShapeType()[:3] == 'bal':
             inpPars.setShapeType('ves')
-            print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()} > 1 "
+            print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()[0]} > 1 "
                   f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
         if not inpPars.getShapeType()=='ves':
             inpPars.setShapeLayers(1)
@@ -301,10 +301,10 @@ def main(argv):
         inpFracs.append(frcs.copy())
     msurf = len(inpFracs)
     print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
-    if msurf > inpPars.getShapeLayers():  # 2:
+    if msurf > inpPars.getShapeLayers()[0]:  # 2:
         # print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
         #       f"are not supported yet - FULL STOP!!!")
-        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {inpPars.getShapeLayers()} "
+        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {inpPars.getShapeLayers()[0]} "
               f"number of (mono-)layers - FULL STOP!!!")
         sys.exit(1)
     elif msurf > 0:
@@ -476,10 +476,10 @@ def main(argv):
         elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
             if inpPars.getShapeLring() > 1:
                 inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
-            if inpPars.getShapeLayers() > 2:
-                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()))
-            elif ishape != 5 and inpPars.getShapeLayers() > 1:
-                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()))
+            if inpPars.getShapeLayers()[0] > 2:
+                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
+            elif ishape != 5 and inpPars.getShapeLayers()[0] > 1:
+                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
         else:
             rm = round(inpPars.getShapeRadius() * 10., 2)
             srm = "{:<5}".format(rm).strip().rstrip('0')
@@ -586,7 +586,7 @@ def main(argv):
     rmin = inpPars.getShapeRadius()  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
     print(f"{sname}::main(): Using Nmol = " + str(max(inpPars.getShapeLring(),inpPars.getShapeNmols())))  # \n")
-    print(f"{sname}::main(): Using Nlay = " + str(inpPars.getShapeLayers()))  # \n")
+    print(f"{sname}::main(): Using Nlay = " + str(inpPars.getShapeLayers()[0]))  # \n")
     print(f"{sname}::main(): Using Dmin = " + str(DMIN) + " for min separation between heavy atoms")  # \n")
     print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
     print(f"{sname}::main(): Using Rbuf = " + str(inpPars.getSolvBuff()) + " for solvation buffer\n")
@@ -1299,7 +1299,7 @@ def main(argv):
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
-                        ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
+                        ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
                                      rint=rmin0, dmin=DMIN, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
@@ -1311,7 +1311,7 @@ def main(argv):
 
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
-                        ballO = Ball(isvesicle=True, nlayers=inpPars.getShapeLayers(),
+                        ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
                                      rint=rmin0, dmin=DMIN, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),

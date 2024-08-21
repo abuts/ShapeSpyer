@@ -166,7 +166,7 @@ class help:
    opt_dnames = "    n/a     | --dnames=<DNAMES> : "
    DNAMES     = "list of density names to calculate {NONE*} (using '--shape=dens'); example: '[CH2,C,H,O]'"
    opt_layers = "    n/a     | --layers=<LAYERS> : "
-   LAYERS     = "number of (mono-)layers in the output 'ves' structure {1*}"
+   LAYERS     = "number of (mono-)layers in the output 'ves' structure and scaling factors for dmin and layer radii {1*}"
    opt_nside  = "    n/a     | --nside=NSIDE>    : "
    NSIDE      = "number of molecules on the side of a bilayer"
    opt_zsep   = "    n/a     | --zsep=<ZSEP>     : "

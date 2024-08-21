@@ -204,11 +204,11 @@ class InputParser:
                                       },
                          # SHAPE specs
                          'shape': {'type'  : 'ring',  # default (see _shapes above)
-                                   'radius': 0.25,    # default internal radius of the shape / nm
-                                   'lring' : 0,       # default number of molecules in the largest (equatorial) ring
-                                   'turns' : 0,       # default number of turns (rings) in ball and rod shapes
-                                   'nmols' : 0,       # default number of molecules in (inner) ball shape
-                                   'layers': 1,       # default number of layers in vesicle shape
+                                   'radius': 0.25,    # internal radius of the shape / nm
+                                   'lring' : 0,       # number of molecules in the largest (equatorial) ring
+                                   'turns' : 0,       # number of turns (rings) in ball and rod shapes
+                                   'nmols' : 0,       # number of molecules in (inner) ball shape
+                                   'layers': [1,1,1], # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
                                    'nstep' : 0,
                                    'fill'  : 'rings0', # type of molecules' placement on the surface ['rings','area','fibo','mesh']
                                    'origin': 'cog',    # the origin is either COG, COM or COB (center of bounding box)
@@ -621,11 +621,38 @@ class InputParser:
     def setShapeNmols(self, value: int) -> None:
         self._options['shape']['nmols'] = int(value)
 
-    def getShapeLayers(self) -> int:
+    def getShapeLayers(self) -> []:
         return self._options['shape']['layers']
 
-    def setShapeLayers(self, value: int) -> None:
-        self._options['shape']['layers'] = int(value)
+    def setShapeLayers(self, value: (int, list, str)) -> None:
+        if isinstance(value, int):
+            self._options['shape']['layers'] = [value, 1.0, 1.0]
+        elif isinstance(value, list):
+            value = [ float(val) for val in value ]
+            if len(value) < 2:
+                self._options['shape']['layers'] = [int(value[0]), 1.0, 1.0]
+            elif len(value) == 2:
+                self._options['shape']['layers'] = [int(value[0]), value[1], 1.0]
+            else:
+                self._options['shape']['layers'] = [int(value[0]), value[1], value[2]]
+        elif isinstance(value, str):
+            strl = value.strip().replace('[', '').replace(']', '').split(',')
+            spec = []
+            for lstr in strl:
+                spec.append(float(lstr))
+            self.setShapeLayers(spec)
+        else:
+            print(f"\n{self.__class__.__name__}.setShapeLayers('{value}'): "
+                  f"ERROR! Incorrect input for '--layers' (the vesicle layers specs)"
+                  f"- not a string, list or integer - FULL STOP!!!")
+            sys.exit(1)
+        #
+        # if isinstance(value, list):
+        #     self._options['shape']['layers'] = value
+        # elif isinstance(value, str):
+        #     self._options['shape']['layers'] = value
+        # else:
+        #     self._options['shape']['layers'] = int(value)
 
     def getShapeNstep(self) -> int:
         return self._options['shape']['nstep']
@@ -1031,7 +1058,7 @@ class InputParser:
                 elif opt in ("-f", "--fill"):
                     self.setShapeFill(arg.rstrip())
                 elif opt in ("--layers"):
-                    self.setShapeLayers(int(arg))
+                    self.setShapeLayers(arg)
                 elif opt in ("--nside"):
                     self.setNside(abs(int(arg)))
                 elif opt in ("--zsep"):
@@ -1178,7 +1205,7 @@ class InputParser:
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
             parser.add_argument("--dnames", default='NONE', required=False,
                                 help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-            parser.add_argument("--layers", type=int, default=1,
+            parser.add_argument("--layers", type=str, default='1',
                                 help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
             parser.add_argument("--nside", type=int, default=10,
                                 help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
@@ -1299,7 +1326,7 @@ class InputParser:
                 self.setShapeNmols(int(args.nmols))
 
             if args.layers:
-                self.setShapeLayers(int(args.layers))
+                self.setShapeLayers(args.layers)
 
             if args.nside:
                 self.setNside(abs(int(args.nside)))

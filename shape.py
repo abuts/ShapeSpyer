@@ -895,7 +895,7 @@ def main(argv):
                     # box0 = cbox.copy()
                     hbox = Vec3(*gbox)*0.5
 
-                    #molsys.moveBy(-hbox)
+                    molsys.moveBy(-hbox)
 
                     rcom = molsys.items[0].getRcom(isupdate=True)
                     rcog = molsys.items[0].getRcog(isupdate=True)
@@ -921,20 +921,20 @@ def main(argv):
                             # rcom_mset /= molset.getMass()
                             # rcog_mset /= float(len(molset.items))
 
-                            # rcom0, rcog0 = molset.items[0].getRvecs(isupdate=True, box=cbox)
-                            # rcom_mset = rcom0.copy() * molset.items[0].getMass()
-                            # rcog_mset = rcog0.copy()
-                            # for mol in molset[1:]:
-                            #     rcom, rcog = mol.getRvecs(isupdate=True, box=cbox)
-                            #     rvec = rcom0 + pbc(rcom - rcom0, cbox)
-                            #     rcom0 = rcom.copy()
-                            #     mol.moveBy(rvec - rcom)
-                            #     rcom_mset += rcom * mol.getMass()
-                            #     rcog_mset += rcog
-                            # rcom_mset /= molset.getMass()
-                            # rcog_mset /= float(len(molset.items))
+                            rcom0, rcog0 = molset.items[0].getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                            rcom_mset = rcom0.copy() * molset.items[0].getMass()
+                            rcog_mset = rcog0.copy()
+                            for mol in molset[1:]:
+                                rcom, rcog = mol.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                                rvec = rcom0 + pbc(rcom - rcom0, cbox)
+                                rcom0 = rcom.copy()
+                                mol.moveBy(rvec - rcom)
+                                rcom_mset += rcom * mol.getMass()
+                                rcog_mset += rcog
+                            rcom_mset /= molset.getMass()
+                            rcog_mset /= float(len(molset.items))
 
-                            rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=cbox)#, isMolPBC=True)
+                            #rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
                             print(f"\n{sname}::main(): MolSet *PBC* Rcom[{im}] = {rcom_mset} "
                                   f"for {molset.name} of {molset.getMass()} m.a.u.- initial")
                             print(f"{sname}::main(): MolSet *PBC* Rcog[{im}] = {rcog_mset} "
@@ -982,7 +982,7 @@ def main(argv):
                         rcom_pbc = Vec3()
                         rcog_pbc = Vec3()
                         mass_mset= 0.0
-                        for im, molset in enumerate(molsys.items):
+                        for im, molset in enumerate(molsys.items[1:]):
                             rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
                             print(f"\n{sname}::main(): MolSet *PBC* Rcom[{im}] = {rcom_mset} "
                                   f"for {molset.name} of {molset.getMass()} m.a.u.- final")

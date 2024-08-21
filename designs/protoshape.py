@@ -698,10 +698,12 @@ class Ball(Ring):
     Parameters
     ----------
     isvesicle : bool
-        **True** redefines the 'Ball' as a spherical *vesicle* rather than a micelle;
-        `nlayers=2` is set automatically.
-    nlayers : int
-        Number of (mono-)layers (or shells) making up a ball.
+        **True** redefines the 'Ball' as a spherical *vesicle* rather than a micelle,
+        in which case `layers = [2, 1.0, 1.0]` is set automatically.
+    layers : [int, float, float]
+        int is the number of (mono-)layers (or shells) making up a ball,
+        the two floats are scaling factors for dmin and layer radii, respectively,
+        in the case of more than one layer.
 
     Note
     ----
@@ -737,14 +739,14 @@ class Ball(Ring):
 
     # def __init__(self, nturns: int = 1, rint: float = 0.0, ovec: Vec3 = None,
     #              mols_inp=None, mols_out=None):
-    def __init__(self, isvesicle=False, nlayers: int = 1, *args, **keys):
+    def __init__(self, isvesicle=False, layers: [] = [1, 1.0, 1.0], *args, **keys):
         super(Ball, self).__init__(*args, **keys)
         self.isvesicle = isvesicle
-        if isvesicle and nlayers < 2:
-            nlayers = 2
+        if isvesicle and layers[0] < 2:
+            layers = 2
         self.lnring = [self.nmols]  # <- Ring class
         self.lradii = [self.rint]   # <- Ring class
-        self.layers = nlayers       # for multilayered vesicles
+        self.layers = layers       # for multilayered vesicles
         self.ilayer = 0
         self.lturns = [0]
         self.lnmols = [0]
@@ -764,6 +766,15 @@ class Ball(Ring):
 
     def getLayers(self):
         return self.layers
+
+    def getLayersN(self):
+        return self.layers[0]
+
+    def getLayersScaleDmin(self):
+        return self.layers[1]
+
+    def getLayersScaleRadii(self):
+        return self.layers[2]
 
     def getNmols(self):
         return self.nmols
@@ -832,9 +843,9 @@ class Ball(Ring):
                 sys.exit(1)
 
         if self.ilayer > 0:
-            if self.ilayer >= self.layers:
+            if self.ilayer >= self.getLayersN():
                 print(f"{self.__class__.__name__}.make(info): "
-                      f"Ball is complete with {self.ilayer-1} =?= {self.layers} (monolayers)")
+                      f"Ball is complete with {self.ilayer-1} =?= {self.getLayersN()} (monolayers)")
                 return
             self.lnring.append(nlring)
             self.lturns.append(nturns)
@@ -878,10 +889,10 @@ class Ball(Ring):
             if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
 
         # add the outer layer in the case of vesicle
-        if self.ilayer < self.layers - 1:
+        if self.ilayer < self.getLayersN() - 1:
         #if self.isvesicle:
             self.ilayer += 1
-            #self.isvesicle = (self.ilayer < self.layers-1)
+            #self.isvesicle = (self.ilayer < self.getLayersN()-1)
             arad = alpha * Degs2Rad  # initial rotation angle on XY plane     (azimuth)  [radians]
             trad = theta * Degs2Rad  # initial rotation angle out of XY plane (altitude) [radians]
             cosa = cos(arad)
@@ -977,9 +988,9 @@ class Ball(Ring):
             nturns = nlring
 
         if self.ilayer > 0:
-            if self.ilayer >= self.layers:
+            if self.ilayer >= self.getLayersN():
                 print(f"{self.__class__.__name__}.make(info): "
-                      f"Ball is complete with {self.ilayer} =?= {self.layers} (monolayers)")
+                      f"Ball is complete with {self.ilayer} =?= {self.getLayersN()} (monolayers)")
                 return
             self.lnmols.append(nlring)
             self.lnring.append(nlring)
@@ -997,7 +1008,7 @@ class Ball(Ring):
         print(f"{self.__class__.__name__}.makeNew(info): "
               f"Number of rings (turns) in a ball: turns = {nturns}")
         print(f"{self.__class__.__name__}.makeNew(info): "
-              f"Number of (mono-)layers in a ball: layers = {self.ilayer} / {self.layers}")
+              f"Number of (mono-)layers in a ball: layers = {self.ilayer} / {self.getLayersN()}")
 
         nmols = 0
         if is_rings0:
@@ -1083,7 +1094,7 @@ class Ball(Ring):
                 ins = not ins
 
         # add the outer layer in the case of vesicle
-        if self.ilayer < self.layers - 1:
+        if self.ilayer < self.getLayersN() - 1:
             self.ilayer += 1
 
             rblen = []  # 'bone' length(s) for input molecule(s)
@@ -1094,13 +1105,25 @@ class Ball(Ring):
                     mols_inp[m][n].revBoneOrder()
             rbmax = max(rblen)
 
-            # AB: adjustment for multicomponent vesicles (hard-coded for now)
-            dscl = 1.0 #1.25 #1.5
-            #self.dmin *= dscl  # do not adjust dmin!
-            print(f"\n{self.__class__.__name__}.makeNew(info): "
-                  f"Outer layer ({self.ilayer}) rmin -> {rmin} "
-                  f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin*dscl}")
-            rmin = rmin + rbmax + self.dmin*dscl
+            # # AB: adjustment for multicomponent vesicles (hard-coded for now)
+            # dscl = 1.2 #1.25 #1.5
+            # # AB: scaling dmin as a means to reduce the nmols mismatch between layers
+            # self.dmin *= dscl
+            # print(f"\n{self.__class__.__name__}.makeNew(info): "
+            #       f"Outer layer ({self.ilayer}) rmin -> {rmin} "
+            #       f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin}")
+            #       #f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin * dscl}")
+            # rmin = rmin + rbmax + self.dmin #*dscl
+
+            # AB: adjustments for multilayered vesicles
+            # AB: scaling dmin to (possibly) reduce mismatch in nmols between layers
+            self.dmin *= self.getLayersScaleDmin() # 1.2 #1.25 #1.5
+            # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
+            rmin0 = rmin
+            rmin  = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
+            print(f"\n{self.__class__.__name__}.makeFibo(info): "
+                  f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+                  f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n")
 
             self.makeRings(rmin, 0, mols_inp, mols_out, frcl, fill,
                            is_flatxz, is_invert, is_pinned)
@@ -1281,7 +1304,7 @@ class Ball(Ring):
         #       f"Distances = {minSep} ({minIdx}) ~ {maxSep} ({maxIdx})")
 
         # add the outer layer in the case of vesicle
-        if self.ilayer < self.layers - 1:
+        if self.ilayer < self.getLayersN() - 1:
             self.ilayer += 1
 
             rblen = []  # 'bone' length(s) for input molecule(s)
@@ -1292,13 +1315,15 @@ class Ball(Ring):
                     mols_inp[m][n].revBoneOrder()
             rbmax = max(rblen)
 
-            # AB: adjustment for multicomponent vesicles (hard-coded for now)
-            dscl = 1.0 #1.25 #1.5
-            #self.dmin *= dscl  # do not adjust dmin!
+            # AB: adjustments for multilayered vesicles
+            # AB: scaling dmin to (possibly) reduce mismatch in nmols between layers
+            self.dmin *= self.getLayersScaleDmin() # 1.2 #1.25 #1.5
+            # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
+            rmin0 = rmin
+            rmin  = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
             print(f"\n{self.__class__.__name__}.makeFibo(info): "
-                  f"Outer layer ({self.ilayer}) rmin -> {rmin} "
-                  f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin*dscl}\n")
-            rmin = rmin + rbmax + self.dmin*dscl
+                  f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+                  f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n")
 
             self.makeFibo(rmin, 0, mols_inp, mols_out, frcl,
                           is_flatxz, is_invert, is_pinned)

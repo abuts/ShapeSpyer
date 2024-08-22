@@ -186,9 +186,28 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
                 residue_number = int(line[22:26].strip())
                 residue_mapping[int(line[6:11].strip())] = residue_number
 
+    new_lines = []
+    new_atom_index = 1
+
+    for line in lines:
+        if line.startswith("ATOM"):
+            atom_index = int(line[6:11].strip())
+
+            # Only process if this atom wasn't removed
+            if atom_index in residue_mapping:
+                new_line = line[:6] + f"{new_atom_index:>5}" + line[11:]
+                new_lines.append(new_line)
+                new_atom_index += 1
+        else:
+            new_lines.append(line)
+
+# Write or return new_lines as the updated PDB content
+
+
+
     # Write updated lines with new numbering
     with open(output_filename, 'w') as file:
-        for line in lines:
+        for  line in new_lines:
             if line.startswith("ATOM"):
                 atom_index = int(line[6:11].strip())
                 new_atom_index = atom_index
@@ -198,7 +217,7 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
                     new_residue_number = int(line[22:26].strip())
                 file.write(f"{line[:6]}{new_atom_index:>5} {line[12:16]} {line[17:21]} {new_residue_number:>4}{line[26:]}")
             else:
-                file.write(line)
+                 file.write(line)
 
 #  end of replace_water_with_ions()
 

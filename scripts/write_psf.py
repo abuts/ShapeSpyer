@@ -3,13 +3,14 @@
 """Usage:
     write_minfile.py 
     write_minfile.py (-h | --help)
-    write_minfile.py [--in <input>] [--out <output>] 
+    write_minfile.py [--in <input>] [--out <output>] [--yaml <yamlfile>] 
 
 
 Options:
     -h --help                Show this screen.
     --in <input>             PDB file whose topology is needed 
     --out <output>           Output topology PSF file 
+    --yaml <yamlfile>        YAML file from previous run
 
 """
 
@@ -19,6 +20,7 @@ from docopt import docopt
 args = docopt(__doc__, version='Naval Fate 2.0')
 pdb_file = args["--in"]
 psf_file = args["--out"]
+yamlfile = args["--yaml"]
 
 def parse_pdb(pdb_file):
     atoms = []
@@ -167,7 +169,8 @@ def write_psf(psf_file, atoms, residues, atom_masses):
 # Example usage
 
 curr_dir = os.getcwd() 
-yamlfile = curr_dir + "/input-dump.yaml"
+if yamlfile == None:
+    yamlfile = curr_dir + "/input-dump.yaml"
 if pdb_file == None:
     if yamlfile != None:
        try:
@@ -175,11 +178,12 @@ if pdb_file == None:
                 yaml_data = yaml.safe_load(file)
             yaml_dir = os.path.dirname(yamlfile)
             pdb_file = yaml_dir+"/"+yaml_data['output']['file']
-            if not os.path.isfile(pdb_file):
-                pdb_file = None
+            if os.path.isfile(pdb_file) == False:
+               pdb_file = "ref/" + yaml_data['output']['file']
        except FileNotFoundError:
            print("ERROR: Cannot open/find YAML file")
 
+print ("pdb_file=", pdb_file)
 rtf_files = ['toppar/top_all36_lipid.rtf', 'toppar/top_all36_water_ions.rtf']
 atoms = parse_pdb(pdb_file)
 residues, atom_masses = parse_rtf(rtf_files)

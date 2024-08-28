@@ -184,9 +184,9 @@ def read_header(filename, bo, ri, rd, intsize, longintsize, realsize, numframe):
     # out timestep of first frame)
 
     framesize = 7*realsize+intsize+nsyst*intsize+nsyst*3*(keytrj+1)*realsize
-    timefirst = np.fromfile(fr, dtype = np.dtype(rd), count = 1)
+    timefirst = np.fromfile(fr, dtype = np.dtype(rd), count = 1)[0]
     fr.seek(headerpos+(numframe-1)*framesize, 0)
-    timelast = np.fromfile(fr, dtype = np.dtype(rd), count = 1)
+    timelast = np.fromfile(fr, dtype = np.dtype(rd), count = 1)[0]
     
     fr.close()
     

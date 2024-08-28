@@ -365,7 +365,7 @@ if __name__ == '__main__':
                     _, startrun, _, _, numstep, terminate, _ = dlmo.read_prepare(equil+"/OUTPUT")
                 if startrun>0:
                     oldstep = stepnumber
-                    rundata, _, _, _ = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
+                    rundata, _, _, _, finished = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
                     stepnumber = int(rundata[-1,0])
                     simtime = float(rundata[-1,1])
                     pbar.update(stepnumber-oldstep if stepnumber>oldstep else 0)
@@ -388,7 +388,8 @@ if __name__ == '__main__':
         if stepnumber>0:
             # work out time-averages, fluctuations (standard deviations), 
             # initial and final values for system potential energy, pressure and temperature
-            rundata, averages, fluctuations, finaldatanames = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
+            _, startrun, _, _, numstep, terminate, datanames = dlmo.read_prepare(equil+"/OUTPUT")
+            rundata, averages, fluctuations, finaldatanames, finished = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
             pe_total_av = float(averages[pe_total_name])
             pe_total_fl = float(fluctuations[pe_total_name])
             pe_total_init = float(rundata[0,2+pe_total_name])

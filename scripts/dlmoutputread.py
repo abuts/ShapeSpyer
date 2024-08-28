@@ -104,6 +104,8 @@ def read_run(filename,startrun,terminate):
     #   fluctuations    fluctuations (standard deviations) for each property, including pressure tensors
     #                   (conservative, dissipative, random and kinetic contributions, plus overall values)
     #   datanames       names of data for averaged values and fluctuations (including pressure tensors)
+    #   finished        flag indicating if calculation has actually finished (detected by looking for
+    #                   citation message)
 
     with open(filename) as file:
         content = file.read().splitlines()
@@ -138,15 +140,18 @@ def read_run(filename,startrun,terminate):
     rundata = np.array(rundata)
     
     # if available, look for final averages and fluctuations for
-    # properties and pressure tensors and read these into lists
+    # properties and pressure tensors and read these into lists,
+    # and see if citation message has been printed (indicating
+    # calculation has finished properly)
 
     averages = []
     fluctuations = []
     datanames = []
     totaltensor = False
     numtensor = 0
+    finished = False
 
-    if terminate:
+    if avelines>0:
         for line in range(avelines,numlines):
             if "---" in content[line] and line+2<numlines:
                 if "---" in content[line+2]:
@@ -195,6 +200,8 @@ def read_run(filename,startrun,terminate):
                 averages.extend(data[0:3])
                 fluctuations.extend(data[3:6])
                 datanames += ['p_xx','p_xy','p_xz','p_yx','p_yy','p_yz','p_zx','p_zy','p_zz']
+            elif "Many thanks for using DL_MESO_DPD for your work" in content[line]:
+                finished = True
 
     # if no overall pressure tensor is included, work out average
     # and fluctuations from conservative, dissipative, random and 
@@ -210,4 +217,4 @@ def read_run(filename,startrun,terminate):
         fluctuations.extend(flutottensor)
         datanames += ['p_xx','p_xy','p_xz','p_yx','p_yy','p_yz','p_zx','p_zy','p_zz']
 
-    return rundata,averages,fluctuations,datanames
+    return rundata,averages,fluctuations,datanames,finished

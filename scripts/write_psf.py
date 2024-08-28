@@ -168,3 +168,4 @@ atoms = parse_pdb(pdb_file)
 residues, atom_masses = parse_rtf(rtf_files)
 write_psf(psf_output, atoms, residues, atom_masses)
 
+

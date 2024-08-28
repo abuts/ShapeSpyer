@@ -34,7 +34,7 @@ def get_charge(membrane_topology):
                 columns = line.split()
                 atom_type = columns[4]
                 if atom_type != 'TIP3':
-                    partial_charge = float(columns[6])
+                    partial_charge = float(columns[5])
                     total_charge_membrane += partial_charge
                     total_charge_membrane = float("{:.3f}".format(total_charge_membrane))
     return round(total_charge_membrane)

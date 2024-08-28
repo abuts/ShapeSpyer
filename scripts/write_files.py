@@ -1,15 +1,21 @@
 """Usage:
     write_minfile.py 
     write_minfile.py (-h | --help)
-    write_minfile.py [--out <outfile>] [--struct <structure>] [--temp <temperature>] [--steps <steps>] 
+    write_minfile.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
 
 
 Options:
     -h --help                Show this screen.
-    --out <outfile>          Custom input file for minimisation
+    --out_min <outfile1>     Custom input file for minimisation [default: min.conf]
+    --out_equil <outfile2>   Custom input file for equilibration [default: equil.conf]
+    --out_prod <outfile3>    Custom input file for production [default: prod_1.conf]
     --struct <structure>     Input structure (root) [default: ionized]    
     --temp <temperature>     Temperature for simulation (Kelvin) [default: 300]
-    --steps <steps>          Minimization steps [default: 10000]
+    --steps_min <steps1>     Minimization steps  [default: 10000]
+    --steps_equil <steps2>   Equilibration steps [default: 1000000]
+    --steps_prod <steps3>    Production steps    [default: 10000000]
+
+
 
 """
 
@@ -48,15 +54,23 @@ def write_constraintfile(struc):
             print(line.strip('\n'))
 
 args = docopt(__doc__, version='Naval Fate 2.0')
-outfile = args["--out"]
+outfile1 = args["--out_min"]
+outfile2 = args["--out_equil"]
+outfile3 = args["--out_prod"]
 struct = args["--struct"]
 temp = args["--temp"]
-steps = args["--steps"]
+steps1 = args["--steps_min"]
+steps2 = args["--steps_equil"]
+steps3 = args["--steps_prod"]
 
-shutil.copy('min_template.conf', 'min.conf')
+shutil.copy('min_template.conf', outfile1)
 write_constraintfile(struct)
+shutil.copy('equil_template.conf', outfile2)
+shutil.copy('prod_template.conf', outfile3)
 
-for line in fileinput.input("min.conf", inplace=True):
+
+# writing minimisation file
+for line in fileinput.input(outfile1, inplace=True):
     if line.startswith('structure'):
         structure = struct + ".psf"
         print(line.split()[0], 11*" ", structure)
@@ -81,6 +95,43 @@ for line in fileinput.input("min.conf", inplace=True):
         conskfile = struct + ".fix"
         print(line.split()[0], 11*" ", conskfile)
     elif line.startswith('minimize'):
-        print(line.split()[0], 12*" ", steps)
+        print(line.split()[0], 12*" ", steps1)
     else:
          print(line.strip('\n'))
+
+# writing equilibration file
+for line in fileinput.input(outfile2, inplace=True):
+    if line.startswith('structure'):
+        structure = struct + ".psf"
+        print(line.split()[0], 11*" ", structure)
+    elif line.startswith('coordinates'):
+        coord = struct + ".pdb"
+        print(line.split()[0], 9*" ", coord)
+    elif line.startswith('set'):
+        coord = struct + ".pdb"
+        print(line.split()[0], line.split()[1], 5*" ", temp)
+    elif line.startswith('consref'):
+        print(line.split()[0], 13*" ", coord)
+    elif line.startswith('conskfile'):
+        conskfile = struct + ".fix"
+        print(line.split()[0], 11*" ", conskfile)
+    elif line.startswith('run'):
+        print(line.split()[0], 12*" ", steps2)
+    else:
+        print(line.strip('\n'))
+
+# writing production file
+for line in fileinput.input(outfile3, inplace=True):
+    if line.startswith('structure'):
+        structure = struct + ".psf"
+        print(line.split()[0], 11*" ", structure)
+    elif line.startswith('coordinates'):
+        coord = struct + ".pdb"
+        print(line.split()[0], 9*" ", coord)
+    elif line.startswith('set'):
+        coord = struct + ".pdb"
+        print(line.split()[0], line.split()[1], 5*" ", temp)
+    elif line.startswith('run'):
+        print(line.split()[0], 12*" ", steps3)
+    else:
+        print(line.strip('\n'))

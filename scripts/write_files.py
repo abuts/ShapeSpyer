@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Usage:
     write_minfile.py 
     write_minfile.py (-h | --help)

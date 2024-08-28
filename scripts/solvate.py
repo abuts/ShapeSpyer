@@ -1,13 +1,14 @@
-
+#!/usr/bin/env python3
 """Usage:
     solvate.py 
     solvate.py (-h | --help) 
-    solvate.py [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
+    solvate.py [--inptop <topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
 
 Options:
     -h --help     Show this screen.
-    --out <outfile>         Solvated pdb 
-    --zlayer <float>        Thickness of the z layer
+    --inptop <topology>     Topology file for the input pdb 
+    --out <outfile>         Solvated pdb [default: solvated.pdb]
+    --zlayer <float>        Thickness of the z layer [default: 20.0]
     --cation <cation>       Species of salt cations - options: LI, NA, MG, K, CA, RU, CS, BA, ZN, CD. [default: NA]
     --anion <anion>         Species of salt anions  [default: CL]
     --saltconc <saltconc>   Set concentration of salt in solution to <saltconc>
@@ -26,17 +27,20 @@ def gridnum2id(n, Ncell):
 
 def get_charge(membrane_topology):
     total_charge_membrane = 0.0
-    with open(membrane_topology, 'r') as file:
-        for line in file:
-            if 'NBOND' in line:
-                break
-            if len(line.split()) > 6 and 'REMARK' not in line:  # Ensure the line has enough columns
-                columns = line.split()
-                atom_type = columns[4]
-                if atom_type != 'TIP3':
-                    partial_charge = float(columns[5])
-                    total_charge_membrane += partial_charge
-                    total_charge_membrane = float("{:.3f}".format(total_charge_membrane))
+    try:
+        with open(membrane_topology, 'r') as file:
+            for line in file:
+                if 'NBOND' in line:
+                    break
+                if len(line.split()) > 6 and 'REMARK' not in line:  # Ensure the line has enough columns
+                    columns = line.split()
+                    atom_type = columns[4]
+                    if atom_type != 'TIP3':
+                        partial_charge = float(columns[5])
+                        total_charge_membrane += partial_charge
+                        total_charge_membrane = float("{:.3f}".format(total_charge_membrane))
+    except TypeError:
+        print("ERROR: Please provide a topology input file")
     return round(total_charge_membrane)
 
 def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
@@ -226,7 +230,7 @@ def main (topology, yamlfile):
     rcut = 2.5
     curr_dir = os.getcwd()
     if yamlfile == None:
-       yamlfile = curr_dir + "/../input-dump.yaml"
+       yamlfile = curr_dir + "/input-dump.yaml"
     try:
         with open(yamlfile, 'r') as file:
             yaml_data = yaml.safe_load(file)
@@ -238,6 +242,7 @@ def main (topology, yamlfile):
         print("ERROR: Cannot open/find YAML file")
 
     args = docopt(__doc__, version='Naval Fate 2.0')
+    topology = args["--inptop"]
     outfile = args["--out"]
     zlayer = args["--zlayer"]
     saltconc = float(args["--saltconc"])
@@ -308,5 +313,5 @@ def main (topology, yamlfile):
 # end of main()
 
 if __name__ == '__main__':
-    main('bilayer.psf', yamlfile=None)
+    main(topology=None, yamlfile=None)
 

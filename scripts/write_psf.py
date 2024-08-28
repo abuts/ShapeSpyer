@@ -1,5 +1,24 @@
-import yaml
-import os
+#!/usr/bin/env python3
+
+"""Usage:
+    write_minfile.py 
+    write_minfile.py (-h | --help)
+    write_minfile.py [--in <input>] [--out <output>] 
+
+
+Options:
+    -h --help                Show this screen.
+    --in <input>             PDB file whose topology is needed 
+    --out <output>           Output topology PSF file 
+
+"""
+
+import yaml, os
+from docopt import docopt
+
+args = docopt(__doc__, version='Naval Fate 2.0')
+pdb_file = args["--in"]
+psf_file = args["--out"]
 
 def parse_pdb(pdb_file):
     atoms = []
@@ -149,23 +168,23 @@ def write_psf(psf_file, atoms, residues, atom_masses):
 
 curr_dir = os.getcwd() 
 yamlfile = curr_dir + "/input-dump.yaml"
-pdb_file = None
-if yamlfile != None:
-    try:
-        with open(yamlfile, 'r') as file:
-            yaml_data = yaml.safe_load(file)
-        yaml_dir = os.path.dirname(yamlfile)
-        pdb_file = yaml_dir+"/"+yaml_data['output']['file']
-        if not os.path.isfile(pdb_file):
-            pdb_file = None
-    except FileNotFoundError:
-        print("ERROR: Cannot open/find YAML file")
-                    
-rtf_files = ['toppar/top_all36_lipid.rtf', 'toppar/top_all36_water_ions.rtf']
-psf_output = 'output_structure.psf'
+if pdb_file == None:
+    if yamlfile != None:
+       try:
+            with open(yamlfile, 'r') as file:
+                yaml_data = yaml.safe_load(file)
+            yaml_dir = os.path.dirname(yamlfile)
+            pdb_file = yaml_dir+"/"+yaml_data['output']['file']
+            if not os.path.isfile(pdb_file):
+                pdb_file = None
+       except FileNotFoundError:
+           print("ERROR: Cannot open/find YAML file")
 
+rtf_files = ['toppar/top_all36_lipid.rtf', 'toppar/top_all36_water_ions.rtf']
 atoms = parse_pdb(pdb_file)
 residues, atom_masses = parse_rtf(rtf_files)
-write_psf(psf_output, atoms, residues, atom_masses)
-
+try:
+    write_psf(psf_file, atoms, residues, atom_masses)
+except TypeError:
+    print ("ERROR: Please provide an output file name") 
 

@@ -538,5 +538,3 @@ renamed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.yaml' -> './ref/dumpY_F
 renamed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.log' -> './ref/YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.log'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
-11.80user 5.53system 0:09.22elapsed 188%CPU (0avgtext+0avgdata 36004maxresident)k
-0inputs+9016outputs (17major+236511minor)pagefaults 0swaps

@@ -934,5 +934,3 @@ renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro' -> './ref/
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log'
 removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
 removed 'CLI_YAML.diff'
-27.06user 11.77system 0:20.25elapsed 191%CPU (0avgtext+0avgdata 47612maxresident)k
-0inputs+25760outputs (37major+422054minor)pagefaults 0swaps

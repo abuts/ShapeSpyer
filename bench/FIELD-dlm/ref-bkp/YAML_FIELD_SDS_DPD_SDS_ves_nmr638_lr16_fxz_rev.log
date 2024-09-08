@@ -1,0 +1,186 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
+shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
+
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': True, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'FIELD_SDS_DPD', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.564622, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev', 'ext': '.dlm', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 2, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}}
+
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'FIELD_SDS_DPD', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev', 'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev', 'ext': '.dlm', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.564622}, 'flags': {'fxz': True, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'FIELD_SDS_DPD', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev', 'base': 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev', 'ext': '.dlm', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.564622}, 'flags': {'fxz': True, 'rev': True, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+
+shape.py::main(): Parsing input parameters - DONE
+
+shape.py::main(): Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.2732395447351628,
+
+shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+
+shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
+
+shape.py::main(): Species' fractions from input = []
+shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): Created [] - empty input list of species
+shape.py::main(): Created [] - empty (output) list of species
+
+shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+shape.py::main(): Initial user-provided output name = CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev
+shape.py::main(): User-provided output file name 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev' => DL_POLY/DL_MESO format
+shape.py::main(): Using Nmol = 16
+shape.py::main(): Using Nlay = 2
+shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
+shape.py::main(): Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
+shape.py::main(): Using Rbuf = 1.0 for solvation buffer
+
+InputParser.dumpYaml(): 'yaml' found in sys.modules - proceeding ...
+shape.py::main(): Doing: input 'FIELD_SDS_DPD' => output 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_lr16_fxz_rev'
+
+FIELDFile.readInMols(): Ready for reading FIELD file 'inp/FIELD_SDS_DPD' ...
+FIELDFile.readInMols(): Reading FIELD file 'inp/FIELD_SDS_DPD' from line # 0 (file is_open = True)...
+FIELDFile.readInMols(): FIELD title: 'Alkyl sulphate simulation (SDS)
+'
+
+FIELDFile.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied
+FIELDFile.readInMols(): Adding new molecular species - 0, mspec = 0
+FIELDFile.readInMols(): Atom => { index: 1, name: 'SO3OCH2', type: 'SDS', mass: 1.0, charge: -1.0;
+ rvec: Vec3[-0.03080352, 0.0, 0.86612636] }
+FIELDFile.readInMols(): Atom => { index: 2, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.0099859, 0.0, 0.59961517] }
+FIELDFile.readInMols(): Atom => { index: 3, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.0051629, 0.0, 0.22246292] }
+FIELDFile.readInMols(): Atom => { index: 4, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.00033934, 0.0, -0.02897229] }
+FIELDFile.readInMols(): Atom => { index: 5, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.00448423, 0.0, -0.28040242] }
+FIELDFile.readInMols(): Atom => { index: 6, name: 'CH2CH2', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[-0.01172268, 0.0, -0.65755918] }
+FIELDFile.readInMols(): Atom => { index: 7, name: 'CH3', type: 'SDS', mass: 1.0, charge: 0.0;
+ rvec: Vec3[0.03152228, 0.0, -0.72127057] }
+FIELDFile.readInMols(): Molecule type 'SDS' with 7 particle(s) found ... 
+FIELDFile.readInMols(): File 'inp/FIELD_SDS_DPD' successfully read: lines = 53 & mspec = 1
+
+shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: None;
+ rcog: None }]
+shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [7], M_atms = 7
+
+shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
+shape.py::main(): Setting molecule 'bone' indices: [6] ... [0] ->  [0] ... [6] & (1 / 0)
+
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
+Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
+Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 0 / 2
+
+Ball.makeNew(info): Estimated molecule number = 80
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 7.796343665038751e-17
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
+Ball.makeNew(info): Placing 2-th ring of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
+Ball.makeNew(info): Placing 3-th ring of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
+Ball.makeNew(info): Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
+Ball.makeNew(info): Placing 5-th ring of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
+Ball.makeNew(info): Placing 6-th ring of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
+Ball.makeNew(info): Placing 7-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
+Ball.makeNew(info): Placing 8-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
+
+Ball.makeNew(info): Outer layer (1) rmin -> 1.2732395447351628 + 1.5886199978171065 + 0.5 * 1.0 = 3.3618595425522693
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 42 <-> Rmin = 3.3618595425522693
+Ball.makeNew(info): Number of rings (turns) in a ball: turns = 22
+Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
+
+Ball.makeNew(info): Estimated molecule number = 558
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.3618595425522693, theta = -90.0, rmin = 2.0585452639848108e-16
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.324310349114793, theta = -81.42857142857143, rmin = 0.5010591647879873
+Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.212501555735584, theta = -72.85714285714286, rmin = 0.9909254958099564
+Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -3.028930786100263, theta = -64.28571428571429, rmin = 1.4586561887106215
+Ball.makeNew(info): Placing 4-th ring of 23 mols at zorg = -2.7776987078609183, theta = -55.71428571428572, rmin = 1.893802912712286
+Ball.makeNew(info): Placing 5-th ring of 28 mols at zorg = -2.464417430496905, theta = -47.14285714285715, rmin = 2.2866452090590674
+Ball.makeNew(info): Placing 6-th ring of 33 mols at zorg = -2.0960851400628076, theta = -38.571428571428584, rmin = 2.6284076300029326
+Ball.makeNew(info): Placing 7-th ring of 36 mols at zorg = -1.6809297712761353, theta = -30.000000000000014, rmin = 2.9114557678053967
+Ball.makeNew(info): Placing 8-th ring of 39 mols at zorg = -1.2282252090519872, theta = -21.428571428571445, rmin = 3.12946679479092
+Ball.makeNew(info): Placing 9-th ring of 41 mols at zorg = -0.7480841252386798, theta = -12.857142857142874, rmin = 3.277570704869024
+Ball.makeNew(info): Placing 10-th ring of 42 mols at zorg = -0.2512320782393455, theta = -4.2857142857143025, rmin = 3.352459101422908
+Ball.makeNew(info): Placing 11-th ring of 42 mols at zorg = 0.25123207823934346, theta = 4.285714285714269, rmin = 3.352459101422908
+Ball.makeNew(info): Placing 12-th ring of 41 mols at zorg = 0.7480841252386778, theta = 12.85714285714284, rmin = 3.277570704869025
+Ball.makeNew(info): Placing 13-th ring of 39 mols at zorg = 1.228225209051985, theta = 21.42857142857141, rmin = 3.129466794790921
+Ball.makeNew(info): Placing 14-th ring of 36 mols at zorg = 1.6809297712761335, theta = 29.99999999999998, rmin = 2.9114557678053976
+Ball.makeNew(info): Placing 15-th ring of 33 mols at zorg = 2.0960851400628058, theta = 38.57142857142855, rmin = 2.6284076300029344
+Ball.makeNew(info): Placing 16-th ring of 28 mols at zorg = 2.4644174304969035, theta = 47.14285714285712, rmin = 2.2866452090590688
+Ball.makeNew(info): Placing 17-th ring of 23 mols at zorg = 2.777698707860917, theta = 55.71428571428569, rmin = 1.8938029127122877
+Ball.makeNew(info): Placing 18-th ring of 18 mols at zorg = 3.028930786100262, theta = 64.28571428571426, rmin = 1.4586561887106235
+Ball.makeNew(info): Placing 19-th ring of 12 mols at zorg = 3.2125015557355834, theta = 72.85714285714283, rmin = 0.9909254958099579
+Ball.makeNew(info): Placing 20-th ring of 6 mols at zorg = 3.324310349114793, theta = 81.4285714285714, rmin = 0.5010591647879887
+Ball.makeNew(info): Placing 21-th ring of 1 mols at zorg = 3.3618595425522693, theta = 89.99999999999997, rmin = 1.6988200742774113e-15
+
+shape.py::main(): Replacing '_ves' -> '_ves_nmr638' in the output file name ...
+
+shape.py::main(): Total number of molecules = 638
+shape.py::main(): Molecule distribution = [638]
+
+shape.py::main(): MolSys resetting mass (a.u.) of all 4466 atoms -> 66435.57800000049 (isMassElems = True)
+
+shape.py::main(): MolSys initial Rcom = Vec3[-0.0, 0.0, -0.00359251]
+shape.py::main(): MolSys initial Rcog = Vec3[-0.0, -0.0, -0.00444939]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-8.743260084665646, -8.718812156171229, -8.767776566214877] @ (2366, 2436, 560)
+MolecularSystem.getDims(): min_xyz, min_ids = [8.743260084665646, 8.718812156171229, 8.76777656621488] @ (2219, 2289, 4459)
+
+shape.py::main(): MolSys rcob = [0.0, 0.0, 1.7763568394002505e-15]
+shape.py::main(): MolSys bbox = [17.48652017 17.43762431 17.53555313]
+shape.py::main(): MolSys sbox = [19.25761658 19.20872073 19.30664955] -> [19.25761658 19.20872073 19.30664955]
+shape.py::main(): MolSys hbox = [9.62880829 9.60436036 9.65332477]
+shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+
+shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
+
+shape.py::main(): MolSys final Rcob = Vec3[0.0, 0.0, 0.00444939]
+shape.py::main(): MolSys final Rcom = Vec3[-0.0, -0.0, 0.00085688]
+shape.py::main(): MolSys final Rcog = Vec3[-0.0, -0.0, 0.0]
+
+CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('SDS') into CONFIG file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 2 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 3 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 4 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 5 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 6 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 7 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 8 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 9 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 10 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 20 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 30 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 40 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 50 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 60 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 70 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 80 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 90 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 100 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 200 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 300 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 400 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 500 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 600 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): Appending molecule 638 ('SDS') to file './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' ...
+CONFIGFile.writeOutMols(): File './CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev' successfully written: lines = 8937 : n_mols = 638 & n_atms = 4466 / 4466
+

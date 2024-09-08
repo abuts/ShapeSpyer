@@ -19,6 +19,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+removed 'new_logs.diff'
+removed 'new_yaml.diff'
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...

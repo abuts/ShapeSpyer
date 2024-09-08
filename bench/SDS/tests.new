@@ -1006,5 +1006,3 @@ renamed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.
 renamed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log' -> './ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
 removed 'CLI_YAML.diff'
-38.16user 12.72system 0:31.13elapsed 163%CPU (0avgtext+0avgdata 46560maxresident)k
-0inputs+43528outputs (32major+485788minor)pagefaults 0swaps

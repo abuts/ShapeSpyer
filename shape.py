@@ -1545,6 +1545,15 @@ def main(argv):
                 else:
                     # MS: if using GRO file as output, retain nm as lengthscale
                     #     but still calculate Rcom and Rcog for entire system
+                    # rcom = molsys.items[0].getRcom(isupdate=True)
+                    # rcog = molsys.items[0].getRcog(isupdate=True)
+                    # print(f"\n{sname}::main(): MolSys initial Rcom[0] = {rcom}")
+                    # print(f"{sname}::main(): MolSys initial Rcog[0] = {rcog}")
+                    # if len(molsys) > 1:
+                    #     rcom = molsys.items[1].getRcom(isupdate=True)
+                    #     rcog = molsys.items[1].getRcog(isupdate=True)
+                    #     print(f"\n{sname}::main(): MolSys initial Rcom[1] = {rcom}")
+                    #     print(f"{sname}::main(): MolSys initial Rcog[1] = {rcog}")
                     rcom, rcog = molsys.getRvecs(isupdate=True)
 
                 # MS: all distances and box sizes from this point onwards using and reporting

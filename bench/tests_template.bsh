@@ -54,7 +54,7 @@ else
     shift
   fi
   if [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
-    rm CLI* YAML* CONFIG* *yaml *log *diff
+    rm CLI* YAML* CONFIG* *yaml *log *txt *diff
     exit 0
   fi
 fi

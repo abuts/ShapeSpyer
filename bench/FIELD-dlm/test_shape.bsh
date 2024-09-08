@@ -12,6 +12,8 @@
 #                                              #
 ################################################
 
+SNAME="${0##*/}"
+
 if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
@@ -20,7 +22,7 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Helper script for CI/CD testing of shape.py - sctructure generation script  //
+//   Helper script for CI/CD testing of shape.py - structure generation script   //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
@@ -46,9 +48,9 @@ In the case of failure all the produced output files are moved to './fails/' for
  Main usage:
 =============
 
-> ${0##*/} -h
-> ${0##*/} --help
-> ${0##*/} <inp_file> <out_ext> <mol_name(s)> <shape> "<args>"
+> $SNAME -h
+> $SNAME --help
+> $SNAME <inp_file> <out_ext> <mol_name(s)> <shape> "<args>"
 
 -----------------------
  mandatory parameters: these are fed to shape.py

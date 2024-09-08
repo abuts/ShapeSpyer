@@ -11,6 +11,4 @@
 ################################################
 
 For instructions on creating and running tests
-run the provided scripts without arguments or 
-with '-h' or '--help' options.
-
+run each script with option '-h' or '--help'.

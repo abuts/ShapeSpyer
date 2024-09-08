@@ -1,5 +1,26 @@
-import yaml
-import os
+#!/usr/bin/env python3
+
+"""Usage:
+    write_minfile.py 
+    write_minfile.py (-h | --help)
+    write_minfile.py [--in <input>] [--out <output>] [--yaml <yamlfile>] 
+
+
+Options:
+    -h --help                Show this screen.
+    --in <input>             PDB file whose topology is needed 
+    --out <output>           Output topology PSF file 
+    --yaml <yamlfile>        YAML file from previous run
+
+"""
+
+import yaml, os
+from docopt import docopt
+
+args = docopt(__doc__, version='Naval Fate 2.0')
+pdb_file = args["--in"]
+psf_file = args["--out"]
+yamlfile = args["--yaml"]
 
 def parse_pdb(pdb_file):
     atoms = []
@@ -95,10 +116,11 @@ def write_psf(psf_file, atoms, residues, atom_masses):
             for i in bond_dict[j]:
                 for k in bond_dict[j]:
                     if i < k:  # Avoid duplicates and self-loops
-                        all_angles.add(tuple(sorted((i, j, k))))
-                        angle_dict.setdefault((i, j), []).append(k)
-                        angle_dict.setdefault((k, j), []).append(i)
-
+                        for a in atoms:
+                            if a['index'] == j and  (('TIP' in a['resname'] and a['name'] == 'OH2') or ('TIP' not in a['resname'])):
+                                all_angles.add(tuple((i, j, k)))
+                                angle_dict.setdefault((i, j), []).append(k)
+                                angle_dict.setdefault((k, j), []).append(i)
         f.write(f'\n{len(all_angles):>8} !NTHETA: angles\n')
         for i, angle in enumerate(sorted(all_angles)):
             if i % 3 == 0 and i != 0:
@@ -111,8 +133,9 @@ def write_psf(psf_file, atoms, residues, atom_masses):
             for k in angle_dict[(i, j)]:
                 for l in bond_dict[k]:
                     if l != j:
-                        all_dihedrals.add(tuple(sorted((i, j, k, l))))
-
+                        for a in atoms:
+                            if a['index'] == j and  'TIP' not in a['resname']:
+                                all_dihedrals.add(tuple((i, j, k, l)))
         f.write(f'\n{len(all_dihedrals):>8} !NPHI: dihedrals\n')
         for i, dihedral in enumerate(sorted(all_dihedrals)):
             if i % 2 == 0 and i != 0:
@@ -128,7 +151,7 @@ def write_psf(psf_file, atoms, residues, atom_masses):
                     next(a['index'] for a in atoms if a['name'] == improper_atom and a['resid'] == atom['resid'])
                     for improper_atom in improper
                 ]
-                all_impropers.add(tuple(sorted(improper_indices)))
+                all_impropers.add(tuple(improper_indices))
 
         f.write(f'\n{len(all_impropers):>8} !NIMPHI: impropers\n')
         for i, improper in enumerate(sorted(all_impropers)):
@@ -137,26 +160,35 @@ def write_psf(psf_file, atoms, residues, atom_masses):
             f.write(f'{improper[0]:>8}{improper[1]:>8}{improper[2]:>8}{improper[3]:>8}')
         f.write('\n')
 
+        f.write(f'\n{"0":>8} !NDON: donors\n')
+        f.write('\n')
+        f.write(f'\n{"0":>8} !NACC: acceptors\n')
+        f.write('\n')
+        f.write(f'\n{"0":>8} !NNB\n')
+
 # Example usage
 
 curr_dir = os.getcwd() 
-yamlfile = curr_dir + "/input-dump.yaml"
-pdb_file = None
-if yamlfile != None:
-    try:
-        with open(yamlfile, 'r') as file:
-            yaml_data = yaml.safe_load(file)
-        yaml_dir = os.path.dirname(yamlfile)
-        pdb_file = yaml_dir+"/"+yaml_data['output']['file']
-        if not os.path.isfile(pdb_file):
-            pdb_file = None
-    except FileNotFoundError:
-        print("ERROR: Cannot open/find YAML file")
-                    
-rtf_files = ['toppar/top_all36_lipid.rtf', 'toppar/top_all36_water_ions.rtf']
-psf_output = 'output_structure.psf'
+if yamlfile == None:
+    yamlfile = curr_dir + "/input-dump.yaml"
+if pdb_file == None:
+    if yamlfile != None:
+       try:
+            with open(yamlfile, 'r') as file:
+                yaml_data = yaml.safe_load(file)
+            yaml_dir = os.path.dirname(yamlfile)
+            pdb_file = yaml_dir+"/"+yaml_data['output']['file']
+            if os.path.isfile(pdb_file) == False:
+               pdb_file = "ref/" + yaml_data['output']['file']
+       except FileNotFoundError:
+           print("ERROR: Cannot open/find YAML file")
 
+print ("pdb_file=", pdb_file)
+rtf_files = ['toppar/top_all36_lipid.rtf', 'toppar/top_all36_water_ions.rtf']
 atoms = parse_pdb(pdb_file)
 residues, atom_masses = parse_rtf(rtf_files)
-write_psf(psf_output, atoms, residues, atom_masses)
+try:
+    write_psf(psf_file, atoms, residues, atom_masses)
+except TypeError:
+    print ("ERROR: Please provide an output file name") 
 

@@ -1,5 +1,9 @@
 #!/bin/bash
 
+SNAME="${0##*/}"
+OTIME=''
+BENCH=''
+
 if [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
@@ -8,12 +12,12 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - sctructure generation script     //
+//   Aggregator for CI/CD testing of shape.py - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
  The script aggregates all the test runs of 'shape.py' via calls 
- of 'test_shape_for.bsh' from within the current directory. 
+ of 'test_shape.bsh' from within the current directory. 
  In some cases extra comparisons of equivivalent outputs are done.
 
  Adding new tests must be done as follows:
@@ -21,93 +25,105 @@ cat <<EOF
  1. Run shape.py with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
- are correct to the best of their judgement, then run 'test_shape_for.bsh' 
+ are correct to the best of their judgement, then run 'test_shape.bsh' 
  with the same arguments which will create a NEW TEST. - Then run it again 
  by repeating the same command, to ascertain that the test would pass next time.
 
- 3. Finally, the command that generated the new test ('test_shape_for.bsh ...') 
+ 3. Finally, the command that generated the new test ('test_shape.bsh ...') 
  can be added to this script.
 
- NOTE: In case any files remain after unsuccessful test runs, clean current directory
- as follows:
+ Usage
+ =====
 
- > test_shapes_all.bsh --clean
+ Cleaning to remove any temporary file(s) after unsuccessful test runs:
+ '-c' or '--clean' option
+
+ > $SNAME --clean
+
+ Invoking 'time' command for benchmarking:
+ '-b' / '--bench' option (if used, must be the first option)
+
+ > $SNAME -b [other_option(s)]
 
 EOF
   exit 0
-
-elif [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
-
-  rm CLI* YAML* *yaml *log *diff
-  exit 0
-
+else
+  if [ "$1" == "-b" ] || [ "$1" == "--bench" ]; then
+    OTIME='time '
+    BENCH='-b'
+    shift
+  fi
+  if [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
+    rm CLI* YAML* CONFIG* *yaml *log *diff
+    exit 0
+  fi
 fi
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob --rev"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --dmin=0.4"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --dmin=0.4"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --zsep=4"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --zsep=4"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --mext=0 --mint=130"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --mext=0 --mint=130"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --mext=0 --mint=87"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=12 --origin=cob --mext=0 --mint=87"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh SDS.sml ".pdb" C12SO4 smiles ""
+${OTIME}./test_shape.bsh SDS.sml ".pdb" C12SO4 smiles ""
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh SDS.sml ".pdb" SO4C12 smiles ""
+${OTIME}./test_shape.bsh SDS.sml ".pdb" SO4C12 smiles ""
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh SDS.sml ".pdb" C12SO4 smiles "--alignz"
+${OTIME}./test_shape.bsh SDS.sml ".pdb" C12SO4 smiles "--alignz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh SDS.sml ".pdb" SO4C12 smiles "--alignz"
+${OTIME}./test_shape.bsh SDS.sml ".pdb" SO4C12 smiles "--alignz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh GRO_SO4C12_smiles.gro ".pdb" SDS ring "-l 15"
+${OTIME}./test_shape.bsh GRO_SO4C12_smiles.gro ".pdb" SDS ring "-l 15"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb ".gro" SDS ring "-l 15"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb ".gro" SDS ring "-l 15"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_C12SO4_smiles_az.pdb ".pdb" SDS ring "-l 15"
+${OTIME}./test_shape.bsh PDB_C12SO4_smiles_az.pdb ".pdb" SDS ring "-l 15"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=38 --mext=0  --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=38 --mext=0  --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -122,7 +138,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=38 --mext=0"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=38 --mext=0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -137,7 +153,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=0 --mext=38"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=0 --mext=38"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -152,7 +168,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=0 --mext=38 --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --mint=0 --mext=38 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -167,15 +183,15 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --dmin=0.4 --sbuff=1.2"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb ".pdb" SDS ring "-l 15 --dmin=0.4 --sbuff=1.2"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=38 --mext=0"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=38 --mext=0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -190,11 +206,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=0 --mext=38"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=0 --mext=38"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -209,7 +225,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=0 --mext=38 --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=0 --mext=38 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -224,7 +240,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=38 --mext=0 --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles_az.pdb .pdb SDS ball "-l 16 --fxz --mint=38 --mext=0 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -239,11 +255,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz --mint=0 --mext=38"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz --mint=0 --mext=38"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -258,11 +274,11 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz --mint=38 --mext=0"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS ves "-l 16 --fxz --mint=38 --mext=0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -277,15 +293,15 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -300,7 +316,7 @@ if [ "$DIFF" != "" ]; then
   #exit 1
 fi
 
-./test_shape_for.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev"
+${OTIME}./test_shape.bsh PDB_SO4C12_smiles.pdb .gro SDS rod "-l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev"
 
 #[[ $? -gt 0 ]] && exit 1
 

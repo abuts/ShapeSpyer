@@ -484,7 +484,7 @@ if __name__ == '__main__':
         charge = speciesprop[spec][2]
         pop = beadpop[spec]
         lfrzn = 1 if speciesprop[spec][4] else 0
-        sf += "{0:s} {1:f} {2:f} {3:d} {4:d}\n".format(name, mass, charge, pop, lfrzn)
+        sf += "{0:8s} {1:f} {2:f} {3:d} {4:d}\n".format(name, mass, charge, pop, lfrzn)
     sf += "\n"
     
     nmoldef = 0
@@ -501,7 +501,7 @@ if __name__ == '__main__':
                 sf += "nummols {0:d}\n".format(molepop[mol])
                 sf += "beads {0:d}\n".format(len(moleculeprop[mol][2]))
                 for i in range(len(moleculeprop[mol][2])):
-                    sf += "{0:s} {1:f} {2:f} {3:f}\n".format(moleculeprop[mol][2][i], moleculeprop[mol][3][i][0], moleculeprop[mol][3][i][1], moleculeprop[mol][3][i][2])
+                    sf += "{0:8s} {1:f} {2:f} {3:f}\n".format(moleculeprop[mol][2][i], moleculeprop[mol][3][i][0], moleculeprop[mol][3][i][1], moleculeprop[mol][3][i][2])
                 if len(moleculeprop[mol][4])>0:
                     sf += "bonds {0:d}\n".format(len(moleculeprop[mol][4]))
                     for i in range(len(moleculeprop[mol][4])):
@@ -525,7 +525,7 @@ if __name__ == '__main__':
     
     sf += "INTERACTIONS {0:d}\n".format(len(interactprop))
     for i in range(len(interactprop)):
-        sf += "{0:s} {1:s} {2:s}".format(interactprop[i][0], interactprop[i][1], interactprop[i][2])
+        sf += "{0:8s} {1:8s} {2:s}".format(interactprop[i][0], interactprop[i][1], interactprop[i][2])
         for j in range(len(interactprop[i])-3):
             sf += " {0:f}".format(interactprop[i][3+j])
         sf += " {0:f}\n".format(thermprop[i][3])

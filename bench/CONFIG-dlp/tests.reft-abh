@@ -1,0 +1,416 @@
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r C12SO4 --alignz > SDS.log
+Looking for pattern: 'CONFIG_CLI_SDS_C12SO4*' -> CONFIG_CLI_SDS_C12SO4* ...
+CONFOUT = CONFIG_CLI_SDS_C12SO4_smiles_az
+SUFFIX = C12SO4_smiles_az
+renamed 'SDS.log' -> 'CLI_SDS_C12SO4_smiles_az.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
+'inp/input_SDS_C12SO4_smiles_az.yaml' -> './input_SDS_C12SO4_smiles_az.yaml'
+
+> shape.py -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
+
+TEST PASSED
+removed 'CLI_SDS_C12SO4_smiles_az.log'
+removed 'CONFIG_CLI_SDS_C12SO4_smiles_az'
+removed 'CONFIG_YAML_SDS_C12SO4_smiles_az'
+removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
+removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
+removed 'input_SDS_C12SO4_smiles_az.yaml'
+removed 'YAML_SDS_C12SO4_smiles_az.log'
+removed 'CLI_YAML.diff'
+0.60user 0.51system 0:00.34elapsed 326%CPU (0avgtext+0avgdata 33336maxresident)k
+0inputs+232outputs (1major+14937minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
+Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...
+CONFOUT = CONFIG_CLI_SDS_SO4C12_smiles_az
+SUFFIX = SO4C12_smiles_az
+renamed 'SDS.log' -> 'CLI_SDS_SO4C12_smiles_az.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
+'inp/input_SDS_SO4C12_smiles_az.yaml' -> './input_SDS_SO4C12_smiles_az.yaml'
+
+> shape.py -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
+
+TEST PASSED
+removed 'CLI_SDS_SO4C12_smiles_az.log'
+removed 'CONFIG_CLI_SDS_SO4C12_smiles_az'
+removed 'CONFIG_YAML_SDS_SO4C12_smiles_az'
+removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
+removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
+removed 'input_SDS_SO4C12_smiles_az.yaml'
+removed 'YAML_SDS_SO4C12_smiles_az.log'
+removed 'CLI_YAML.diff'
+0.51user 0.38system 0:00.38elapsed 232%CPU (0avgtext+0avgdata 33556maxresident)k
+0inputs+232outputs (0major+15042minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ring -r SDS -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_ring_lr15_fxz
+SUFFIX = SDS_ring_lr15_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ring_lr15_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml'
+'inp/input_SDS-single2_SDS_ring_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ring_lr15_fxz.yaml'
+
+> shape.py -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_ring_lr15_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_fxz'
+removed 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
+removed 'input_SDS-single2_SDS_ring_lr15_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.log'
+removed 'CLI_YAML.diff'
+0.68user 0.45system 0:00.42elapsed 266%CPU (0avgtext+0avgdata 33548maxresident)k
+0inputs+272outputs (2major+15142minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ball -r SDS -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz
+SUFFIX = SDS_ball_nmr64_lr15_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+'inp/input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+
+> shape.py -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz'
+removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+removed 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
+removed 'CLI_YAML.diff'
+0.94user 0.43system 0:00.64elapsed 212%CPU (0avgtext+0avgdata 34068maxresident)k
+0inputs+856outputs (5major+15667minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz
+SUFFIX = SDS_rod_nmr208_lr15_nt10_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+'inp/input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' -> './input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+
+> shape.py -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz'
+removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+removed 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
+removed 'CLI_YAML.diff'
+1.25user 0.27system 0:01.10elapsed 138%CPU (0avgtext+0avgdata 37172maxresident)k
+0inputs+2512outputs (0major+17984minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ves -r SDS -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz
+SUFFIX = SDS_ves_nmr532_lr15_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+'inp/input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+
+> shape.py -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz'
+removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
+removed 'CLI_YAML.diff'
+2.46user 0.45system 0:02.27elapsed 128%CPU (0avgtext+0avgdata 44196maxresident)k
+0inputs+6288outputs (1major+21164minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ring -r SDS -l 15 > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15
+SUFFIX = SDS_ring_lr15
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+
+> shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
+removed 'CLI_YAML.diff'
+0.65user 0.30system 0:00.62elapsed 151%CPU (0avgtext+0avgdata 33664maxresident)k
+0inputs+288outputs (0major+15132minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ball -r SDS -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz
+SUFFIX = SDS_ball_nmr80_lr16_fxz
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+
+> shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
+removed 'CLI_YAML.diff'
+0.94user 0.13system 0:01.19elapsed 91%CPU (0avgtext+0avgdata 34272maxresident)k
+0inputs+1048outputs (0major+15789minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ves -r SDS -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev
+SUFFIX = SDS_ves_nmr644_lr16_fxz_rev
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+
+> shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
+removed 'CLI_YAML.diff'
+3.67user 0.17system 0:04.60elapsed 83%CPU (0avgtext+0avgdata 46444maxresident)k
+0inputs+7600outputs (0major+22170minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A
+SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+'inp/input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' -> './input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+
+> shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
+removed 'CLI_YAML.diff'
+1.34user 0.33system 0:01.09elapsed 154%CPU (0avgtext+0avgdata 37028maxresident)k
+0inputs+2528outputs (0major+17276minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -s bilayer -r POPC --nside 10 --origin=cob > POPC-single.log
+Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' -> CONFIG_CLI_POPC-single_POPC* ...
+CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob
+SUFFIX = POPC_bilayer_ns10_zsep0_cob
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+
+> shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
+removed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob'
+removed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
+removed 'CLI_YAML.diff'
+2.06user 0.46system 0:01.82elapsed 138%CPU (0avgtext+0avgdata 45684maxresident)k
+0inputs+7544outputs (0major+21639minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r NC15H34  > DTA.log
+Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' -> CONFIG_CLI_DTA_NC15H34* ...
+CONFOUT = CONFIG_CLI_DTA_NC15H34_smiles
+SUFFIX = NC15H34_smiles
+renamed 'DTA.log' -> 'CLI_DTA_NC15H34_smiles.log'
+renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles.yaml'
+'inp/input_DTA_NC15H34_smiles.yaml' -> './input_DTA_NC15H34_smiles.yaml'
+
+> shape.py -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
+
+TEST PASSED
+removed 'CLI_DTA_NC15H34_smiles.log'
+removed 'CONFIG_CLI_DTA_NC15H34_smiles'
+removed 'CONFIG_YAML_DTA_NC15H34_smiles'
+removed 'dumpC_DTA_NC15H34_smiles.yaml'
+removed 'dumpY_DTA_NC15H34_smiles.yaml'
+removed 'input_DTA_NC15H34_smiles.yaml'
+removed 'YAML_DTA_NC15H34_smiles.log'
+removed 'CLI_YAML.diff'
+0.63user 0.35system 0:00.40elapsed 245%CPU (0avgtext+0avgdata 33140maxresident)k
+0inputs+240outputs (4major+14865minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r C15H34N --alignz > DTA.log
+Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' -> CONFIG_CLI_DTA_C15H34N* ...
+CONFOUT = CONFIG_CLI_DTA_C15H34N_smiles_az
+SUFFIX = C15H34N_smiles_az
+renamed 'DTA.log' -> 'CLI_DTA_C15H34N_smiles_az.log'
+renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles_az.yaml'
+'inp/input_DTA_C15H34N_smiles_az.yaml' -> './input_DTA_C15H34N_smiles_az.yaml'
+
+> shape.py -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
+
+TEST PASSED
+removed 'CLI_DTA_C15H34N_smiles_az.log'
+removed 'CONFIG_CLI_DTA_C15H34N_smiles_az'
+removed 'CONFIG_YAML_DTA_C15H34N_smiles_az'
+removed 'dumpC_DTA_C15H34N_smiles_az.yaml'
+removed 'dumpY_DTA_C15H34N_smiles_az.yaml'
+removed 'input_DTA_C15H34N_smiles_az.yaml'
+removed 'YAML_DTA_C15H34N_smiles_az.log'
+removed 'CLI_YAML.diff'
+0.60user 0.41system 0:00.34elapsed 300%CPU (0avgtext+0avgdata 33444maxresident)k
+0inputs+248outputs (0major+15059minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -s smiles -r SDS,DTA  > SDS-DTA.log
+Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' -> CONFIG_CLI_SDS-DTA_SDS-DTA* ...
+CONFOUT = CONFIG_CLI_SDS-DTA_SDS-DTA_smiles
+SUFFIX = SDS-DTA_smiles
+renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+'inp/input_SDS-DTA_SDS-DTA_smiles.yaml' -> './input_SDS-DTA_SDS-DTA_smiles.yaml'
+
+> shape.py -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-DTA_SDS-DTA_smiles.log'
+removed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
+removed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
+removed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
+removed 'CLI_YAML.diff'
+0.63user 0.28system 0:00.38elapsed 235%CPU (0avgtext+0avgdata 33632maxresident)k
+0inputs+392outputs (2major+15049minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ring -r DTA -l 15 > CONFIG_NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15
+SUFFIX = DTA_ring_lr15
+renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+'inp/input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml' -> './input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+
+> shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
+removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15'
+removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15'
+removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
+removed 'CLI_YAML.diff'
+0.76user 0.42system 0:00.42elapsed 279%CPU (0avgtext+0avgdata 33628maxresident)k
+0inputs+320outputs (1major+15205minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ball -r DTA -l 15 --rev > CONFIG_NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev
+SUFFIX = DTA_ball_nmr64_lr15_rev
+renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+'inp/input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' -> './input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+
+> shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
+removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev'
+removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev'
+removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
+removed 'CLI_YAML.diff'
+0.94user 0.39system 0:00.60elapsed 219%CPU (0avgtext+0avgdata 34440maxresident)k
+0inputs+1008outputs (0major+15878minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz
+SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_fxz
+renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+'inp/input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' -> './input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+
+> shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
+removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz'
+removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz'
+removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
+removed 'CLI_YAML.diff'
+1.02user 0.48system 0:00.74elapsed 203%CPU (0avgtext+0avgdata 34872maxresident)k
+0inputs+1224outputs (4major+16002minor)pagefaults 0swaps
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz
+SUFFIX = DTA_ves_nmr588_lr16_fxz
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+
+> shape.py -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
+removed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz'
+removed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz'
+removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
+removed 'CLI_YAML.diff'
+3.23user 0.33system 0:02.95elapsed 121%CPU (0avgtext+0avgdata 47564maxresident)k
+0inputs+8240outputs (0major+22811minor)pagefaults 0swaps
+23.00user 6.65system 0:20.40elapsed 145%CPU (0avgtext+0avgdata 47564maxresident)k
+0inputs+41072outputs (20major+309076minor)pagefaults 0swaps

@@ -1,0 +1,116 @@
+#!/bin/bash
+
+SNAME="${0##*/}"
+OTIME=''
+BENCH=''
+
+if [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multi-component systems    //
+//   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+ The script aggregates all the test runs of 'shape.py' via calls 
+ of 'test_shape.bsh' from within the current directory. 
+ In some cases extra comparisons of equivivalent outputs are done.
+
+ Adding new tests must be done as follows:
+
+ 1. Run shape.py with arguments not covered by the current set of tests.
+
+ 2. If all goes alright and the developer is satisfied that the outputs 
+ are correct to the best of their judgement, then run 'test_shape.bsh' 
+ with the same arguments which will create a NEW TEST. - Then run it again 
+ by repeating the same command, to ascertain that the test would pass next time.
+
+ 3. Finally, the command that generated the new test ('test_shape.bsh ...') 
+ can be added to this script.
+
+ Usage
+ =====
+
+ Cleaning to remove any temporary file(s) after unsuccessful test runs:
+ '-c' or '--clean' option
+
+ > $SNAME --clean
+
+ Invoking 'time' command for benchmarking:
+ '-b' / '--bench' option (if used, must be the first option)
+
+ > $SNAME -b [other_option(s)]
+
+EOF
+  exit 0
+else
+  if [ "$1" == "-b" ] || [ "$1" == "--bench" ]; then
+    OTIME='time '
+    BENCH='-b'
+    shift
+  fi
+  if [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
+    rm CLI* YAML* CONFIG* *yaml *log *diff
+    exit 0
+  fi
+fi
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ]; then
+if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
+
+  #echo
+  #cp -v ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+
+  echo
+  echo "> write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
+  #echo
+
+  ${OTIME}write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+
+  if [ -f POPC_bilayer.psf ] ; then
+    if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0.psf ]; then
+
+      DIFF="$(diff -q ref/POPC-single_POPC_bilayer_ns10_zsep0.psf POPC_bilayer.psf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/POPC-single_POPC_bilayer_ns10_zsep0.psf"
+        echo "./POPC_bilayer.psf"
+        echo
+        exit 1
+      else
+        echo
+        echo "TEST PASSED"
+      fi
+      rm POPC_bilayer.psf
+    else
+      echo
+      echo "Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv ./POPC_bilayer.psf ref/POPC-single_POPC_bilayer_ns10_zsep0.psf
+    fi
+  else
+    echo
+    echo "Output file './POPC_bilayer.psf' not found! - TEST FAILED"
+    echo
+    exit 1
+  fi
+else
+  echo
+  #echo "Referebce file ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb not found - TEST FAILED"
+  echo "Referebce file ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb not found - TEST FAILED"
+  echo
+  exit 1
+fi
+
+exit 0

@@ -32,7 +32,7 @@ shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'NC15H34' =?= 'NC15H34' (rnames) ...
+shape.py::main(): names suffix = 'NC15H34' =?= 'NC15H34' (rnames)  based on unique names '['NC15H34']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -745,11 +745,23 @@ shape.py::main(): MolSys sbox = [25.54062033 13.64429641 17.40226474] -> [25.540
 shape.py::main(): MolSys hbox = [12.77031016  6.8221482   8.70113237]
 shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'DTA': box = [25.54062033 13.64429641 17.40226474] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[5.28802026, 0.55521909, 2.14510911]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[5.36088733, 0.55458084, 2.17196668]
+
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
+
+Applying PBC to molecules in set 'DTA': box = [25.54062033 13.64429641 17.40226474] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.07286708, 0.00063825, -0.02685757]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
 
 shape.py::main(): MolSys final Rcob = Vec3[1.31386727, -0.52600346, -0.02018384]
 shape.py::main(): MolSys final Rcom = Vec3[-0.07286708, 0.00063825, -0.02685757]
-shape.py::main(): MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
+shape.py::main(): MolSys final Rcog = Vec3[0.0, -0.0, -0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_DTA_NC15H34_smiles' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_DTA_NC15H34_smiles' ...

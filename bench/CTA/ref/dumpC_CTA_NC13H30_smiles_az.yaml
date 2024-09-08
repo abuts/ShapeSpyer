@@ -1,6 +1,9 @@
 angle:
   alpha: 0.0
   theta: 0.0
+density:
+  names:
+  - NONE
 flags:
   alignz: true
   fxz: false
@@ -17,6 +20,9 @@ input:
   file: CTA.sml
   isbase: false
   path: inp
+membrane:
+  nside: 10
+  zsep: 0
 molecule:
   fracs: []
   mext: []
@@ -35,7 +41,6 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  nside: 10
   slvBuff: 1.0
 output:
   base: CLI_CTA_NC13H30_smiles_az
@@ -45,7 +50,10 @@ output:
   path: .
 shape:
   fill: rings0
-  layers: 1
+  layers:
+  - 1
+  - 1.0
+  - 1.0
   lring: 1
   nmols: 0
   nstep: 0

@@ -6,7 +6,7 @@
                           [--freq <freq> | --freqstep <freqstep>]
                           [--frametime <frametime> | --framestep <framestep>]
                           [--dlmeso <dpd>] [--numcore <numcore>] [--restart] 
-                          [--plot] [--visual]
+                          [--walltime <walltime>] [--plot] [--visual]
 
 Prepares input files for DL_MESO_DPD production run calculation (converting
 export file from equilibration run to CONFIG file, preparing CONTROL and FIELD
@@ -47,6 +47,8 @@ Options:
                             renames any previous run's OUTPUT files, adds 
                             restart instruction to CONTROL file and resumes 
                             calculation from where it left off
+    --walltime <walltime>   Sets maximum duration of DL_MESO_DPD calculation 
+                            in minutes [default: 60]
     --plot                  Plot time progressions of system potential 
                             energies, pressures and temperatures during 
                             simulation to files in output folder
@@ -112,9 +114,9 @@ def config_write(fw, text, levcfg, dimx, dimy, dimz, particledata, speciesprop, 
 
 if __name__ == '__main__':
     # first check command-line arguments, including folder names for 
-    # equilibration and production run: some other options (e.g.
-    # mass/length/time scales and configuration key) are hard-coded
-    # here
+    # equilibration and production run and maximum walltime for calculation: 
+    # some other options (e.g. mass/length/time scales and configuration key) 
+    # are hard-coded here
 
     args = docopt(__doc__)
     equil = args["--in"]
@@ -123,6 +125,7 @@ if __name__ == '__main__':
     expin = equil+"/export"
     field = equil+"/FIELD"
     conout = prod+"/CONFIG"
+    walltime = float(args["--walltime"])
 
     # check if meant to be restarting and if the required input and
     # restart files are available: if not, warn user and proceed
@@ -271,11 +274,13 @@ if __name__ == '__main__':
     print("DPD time scale = {0:f} ps".format(tscale))
     print("Production run time for DPD calculation = {0:f} ns ({1:d} timesteps)".format(simtime, numsteps))
     print("Frequency of trajectory frames = {0:f} ns ({1:d} timesteps)".format(freq, freqstep))
+    print("Maximum calculation time = {0:f} minutes".format(walltime))
 
     # read CONTROL file from equilibration run and create new one 
-    # for production run, changing directive for number of timesteps,
-    # adding directives for trajectory file (HISTORY) and
-    # statistics (CORREL), and adding restart directive if needed
+    # for production run, changing directive for number of timesteps
+    # and job (calculation) time, adding directives for trajectory 
+    # file (HISTORY) and statistics (CORREL), and adding restart 
+    # directive if needed
 
     with open(equil+"/CONTROL") as f:
         lines = f.readlines()
@@ -287,6 +292,8 @@ if __name__ == '__main__':
         if lines[line].startswith("steps"):
             sc += 'steps {0:d}\n'.format(numsteps)
             sc += 'trajectory 0 {0:d} 0\n'.format(freqstep)
+        elif lines[line].startswith("job time"):
+            sc += 'job time {0:f}\n'.format(walltime*60.0)
         elif lines[line].startswith("print every"):
             words = lines[line].replace(',',' ').replace('\t',' ').lower().split()
             correlfreq = int(words[2]) if len(words)>2 else 100
@@ -380,7 +387,7 @@ if __name__ == '__main__':
                     _, startrun, _, _, numstep, terminate, _ = dlmo.read_prepare(prod+"/OUTPUT")
                 if startrun>0:
                     oldstep = stepnumber
-                    rundata, _, _, _ = dlmo.read_run(prod+"/OUTPUT", startrun, terminate)
+                    rundata, _, _, _, finished = dlmo.read_run(prod+"/OUTPUT", startrun, terminate)
                     stepnumber = int(rundata[-1,0])
                     simtime = float(rundata[-1,1])
                     pbar.update(stepnumber-oldstep if stepnumber>oldstep else 0)
@@ -402,8 +409,9 @@ if __name__ == '__main__':
         # print out/plot/visualise information if any obtainable from OUTPUT file (and export file)
         if stepnumber>0:
             # work out time-averages, fluctuations (standard deviations), 
-            # initial and final values for system potential energy, pressure and temperature
-            rundata, averages, fluctuations, finaldatanames = dlmo.read_run(prod+"/OUTPUT", startrun, terminate)
+            # initial and final values for system potential energy, pressure and 
+            _, startrun, _, _, numstep, terminate, datanames = dlmo.read_prepare(prod+"/OUTPUT")
+            rundata, averages, fluctuations, finaldatanames, finished = dlmo.read_run(prod+"/OUTPUT", startrun, terminate)
             pe_total_av = float(averages[pe_total_name])
             pe_total_fl = float(fluctuations[pe_total_name])
             pe_total_init = float(rundata[0,2+pe_total_name])

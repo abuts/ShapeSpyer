@@ -1,0 +1,32 @@
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+SUFFIX = POPC_bilayer_ns10_zsep0
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+
+> shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
+removed 'CLI_YAML.diff'
+1.99user 0.58system 0:01.70elapsed 151%CPU (0avgtext+0avgdata 45684maxresident)k
+0inputs+5920outputs (6major+21699minor)pagefaults 0swaps
+
+> write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+490.95user 0.12system 8:11.88elapsed 99%CPU (0avgtext+0avgdata 67284maxresident)k
+0inputs+15320outputs (0major+17047minor)pagefaults 0swaps
+
+TEST PASSED
+492.95user 0.71system 8:13.59elapsed 100%CPU (0avgtext+0avgdata 67284maxresident)k
+0inputs+21240outputs (6major+39419minor)pagefaults 0swaps

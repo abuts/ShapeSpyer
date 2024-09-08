@@ -106,8 +106,8 @@ shape.py::main(): MolSys resetting mass (a.u.) of all 2400 atoms -> 34613.399999
 shape.py::main(): MolSys initial Rcom = Vec3[4.06950389, 3.16263981, -0.0]
 shape.py::main(): MolSys initial Rcog = Vec3[4.16366453, 3.16263981, -0.0]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [0.263394285776652, -0.6780376109775424, -3.760873653192802] @ (1, 1205, 1200)
-MolecularSystem.getDims(): min_xyz, min_ids = [8.372743767715487, 7.0033172234768575, 3.760873653192802] @ (1086, 113, 0)
+MolecularSystem.getDims(): min_xyz, min_ids = [0.26339428577665197, -0.6780376109775424, -3.7608736531928018] @ (1, 1205, 1200)
+MolecularSystem.getDims(): min_xyz, min_ids = [8.372743767715487, 7.0033172234768575, 3.7608736531928018] @ (1086, 113, 0)
 
 shape.py::main(): MolSys rcob = [4.31806902674607, 3.1626398062496577, 0.0]
 shape.py::main(): MolSys bbox = [8.10934948 7.68135483 7.52174731]

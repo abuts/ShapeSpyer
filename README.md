@@ -1,9 +1,8 @@
 This package includes Python tools and Bash shell scripts for preparation,
 running and analyses of soft matter simulations.
 
-===========================
-Key functionality includes:
-===========================
+Key functionality:
+==================
 * Main toolkit: Python package for generation of various molecular aggregates 
   and pre-assembled structures to seed molecular dynamics (MD) simulations
   aimed at studying equilibration (relaxation) processes in soft matter and
@@ -21,7 +20,6 @@ Key functionality includes:
 The official webpage at Scientific Computing Department (SCD), STFC/UKRI:
 https://www.scd.stfc.ac.uk/Pages/Shapespyer.aspx
 
-===================
 Project description
 ===================
 Started in April 2020, the Shapespyer project is a thriving collaboration between SCD, ISIS 
@@ -42,7 +40,6 @@ developed as an experimentalist-oriented Python framework providing a straightfo
 workflow to facilitate the analysis of self-assembled nanostructures, ubiquitous in 
 soft condensed matter, and specifically those with biomolecular applications.
 
-==========
 Background
 ==========
 In the domain of functional soft matter and biomolecular simulation, the task of preparing 
@@ -55,7 +52,6 @@ is reachable in a practical simulation scenario. Therefore, it is vital to have 
 facilitating the generation and initial equilibration of pre-assembled molecular complexes with 
 predetermined composition and structure. 
 
-=======
 Concept
 =======
 Taking a number of sample (template) molecules as inputs, automatically generate a predefined 

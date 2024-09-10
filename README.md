@@ -20,11 +20,7 @@ Key functionality:
 The official webpage at Scientific Computing Department (SCD), STFC/UKRI:
 https://www.scd.stfc.ac.uk/Pages/Shapespyer.aspx
 
-.. image:: docs/images/SCD-STFC-UKRI-ISIS-Diamond-ALC.jpg
-  :width: 725
-  :alt: SCD-ISIS-Diamond-ALC-logos
-
-![alt SCD-ISIS-Diamond-ALC-logos](./docs/images/SCD-STFC-UKRI-ISIS-Diamond-ALC.jpg)
+![SCD-ISIS-Diamond-ALC-logos](./docs/images/SCD-STFC-UKRI-ISIS-Diamond-ALC-small.jpg)
 
 Project description
 ===================

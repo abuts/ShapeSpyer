@@ -24,6 +24,8 @@ https://www.scd.stfc.ac.uk/Pages/Shapespyer.aspx
   :width: 725
   :alt: SCD-ISIS-Diamond-ALC-logos
 
+![alt SCD-ISIS-Diamond-ALC-logos](./docs/images/SCD-STFC-UKRI-ISIS-Diamond-ALC.jpg)
+
 Project description
 ===================
 Started in April 2020, the Shapespyer project is a thriving collaboration between SCD, ISIS 

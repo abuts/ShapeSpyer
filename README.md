@@ -20,6 +20,10 @@ Key functionality:
 The official webpage at Scientific Computing Department (SCD), STFC/UKRI:
 https://www.scd.stfc.ac.uk/Pages/Shapespyer.aspx
 
+.. image:: docs/images/SCD-STFC-UKRI-ISIS-Diamond-ALC.jpg
+  :width: 725
+  :alt: SCD-ISIS-Diamond-ALC-logos
+
 Project description
 ===================
 Started in April 2020, the Shapespyer project is a thriving collaboration between SCD, ISIS 

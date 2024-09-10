@@ -45,10 +45,22 @@ soft condensed matter, and specifically those with biomolecular applications.
 ==========
 Background
 ==========
-In the domain of functional soft matter and biomolecular simulation, the task of preparing complex molecular structures of interest is both challenging and tedious. The naive approach using an initial configuration with randomised positions of solute molecules is most often fruitless due to the complexity of the (unknown) pathways that lead to self-assembly of any particular shape of a molecular aggregate. Unfortunately, pre-equilibration into and further relaxation of a specific molecular complex can easily require simulation times way beyond what is reachable in a practical simulation scenario. Therefore, it is vital to have efficient tools facilitating the generation and initial equilibration of pre-assembled molecular complexes with predetermined composition and structure. 
+In the domain of functional soft matter and biomolecular simulation, the task of preparing 
+complex molecular structures of interest is both challenging and tedious. The naive approach 
+using an initial configuration with randomised positions of solute molecules is most often 
+fruitless due to the complexity of the (unknown) pathways that lead to self-assembly of any 
+particular shape of a molecular aggregate. Unfortunately, pre-equilibration into and further 
+relaxation of a specific molecular complex can easily require simulation times way beyond what 
+is reachable in a practical simulation scenario. Therefore, it is vital to have efficient tools 
+facilitating the generation and initial equilibration of pre-assembled molecular complexes with 
+predetermined composition and structure. 
 
 =======
 Concept
 =======
-Taking a number of sample (template) molecules as inputs, automatically generate a predefined larger, possibly multicomponent, structure that could be used as input for molecular dynamics (MD) or Monte Carlo (MC) simulations carried out on virtually any computing platform. The results from these calculations include equilibrated structures and trajectories that can be analysed and compared with results from small angle scattering (SAS) experiments.​
+Taking a number of sample (template) molecules as inputs, automatically generate a predefined 
+larger, possibly multicomponent, structure that could be used as input for molecular dynamics (MD) 
+or Monte Carlo (MC) simulations carried out on virtually any computing platform. The results from 
+these calculations include equilibrated structures and trajectories that can be analysed and 
+compared with results from small angle scattering (SAS) experiments.​
 

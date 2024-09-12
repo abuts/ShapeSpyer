@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
 """Usage:
-    write_minfile.py 
-    write_minfile.py (-h | --help)
-    write_minfile.py [--in <input>] [--out <output>] [--yaml <yamlfile>] 
+    write_psf.py 
+    write_psf.py (-h | --help)
+    write_psf.py [--in <input>] [--out <output>] [--yaml <yamlfile>] 
 
 
 Options:

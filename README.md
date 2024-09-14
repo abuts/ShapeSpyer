@@ -63,4 +63,9 @@ these calculations include equilibrated structures and trajectories that can be 
 compared with results from small angle scattering (SAS) experiments.​
 
 ![Shapespyer - Supported structures](./docs/images/SMILES_examples0.png)
+
 ![Shapespyer - Supported structures](./docs/images/SHAPES_examples0.png)
+
+![Shapespyer - Supported structures](./docs/images/Workflow_diagram-2024_1160x880.png)
+
+![Shapespyer - Supported structures](./docs/images/SAS-calcs_diagram-2024_1120x660.png)

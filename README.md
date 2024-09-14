@@ -17,8 +17,7 @@ Key functionality:
 
 * Parsing SMILES strings (from 'smiles.sml') and generating 3D chemical structures
 
-The official webpage at Scientific Computing Department (SCD), STFC/UKRI:
-https://www.scd.stfc.ac.uk/Pages/Shapespyer.aspx
+**[The official webpage at Scientific Computing Department (SCD), STFC/UKRI (click)](https://www.scd.stfc.ac.uk/Pages/Shapespyer.aspx)**
 
 ![ALC-UKRI-SCD-ISIS-Diamond-logos](./docs/images/ALC-SCD-STFC-UKRI-ISIS-Diamond_790x110.png)
 

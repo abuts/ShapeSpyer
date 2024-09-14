@@ -62,3 +62,5 @@ or Monte Carlo (MC) simulations carried out on virtually any computing platform
 these calculations include equilibrated structures and trajectories that can be analysed and 
 compared with results from small angle scattering (SAS) experiments.​
 
+![Shapespyer - Supported structures](./docs/images/SMILES_examples0.png)
+![Shapespyer - Supported structures](./docs/images/SHAPES_examples0.png)

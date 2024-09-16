@@ -1,10 +1,11 @@
 """
 .. module:: iofiles
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction for input/output files
+   :synopsis: provides abstraction classes for input/output files
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
+The module contains class ioFile(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -21,7 +22,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)

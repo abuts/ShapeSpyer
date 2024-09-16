@@ -6,13 +6,14 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
+#               ver. 0.1.7 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-# (reading input from YAML file via InputParser) #
+#      (YAML IO, InputParser, topology analyses) #
 #                                                #
 #  Contrib: Dr Michael Seaton (c) 2024           #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -20,13 +21,13 @@
 #                                                #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#          (Bilayer class, PDB file IO, tests)   #
+#        (PDB IO, Bilayer, NAMD w-flows, tests)  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -69,16 +70,22 @@ from basics.functions import pbc
 from ioports.ioxyz import *
 from ioports import iogro, iopdb, ioconfig, iofield
 from stage.protovector import Vec3
-from stage.protospecies import Atom, Molecule  #, Molecule, MoleculeSet
-from stage.protospecies import MoleculeSet as MolSet
-from stage.protospecies import MolecularSystem as MolSys
-from designs.protoshape import Ring, Ball, Rod, Lattice, Bilayer  #, Vesicle, Lattice
+
+from stage.protoatom import Atom
+from stage.protomolecule import Molecule
+from stage.protomoleculeset import MoleculeSet as MolSet
+from stage.protomolecularsystem import MolecularSystem as MolSys
+
+from designs.protoshape import Ring, Ball, Rod
+from designs.protolayer import Bilayer
+from designs.protolattice import Lattice
 from designs.smiles import smlFile, Smiles
 
 
 print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
+print("#               ver. 0.1.7 (beta)                #")
 print("#                                                #")
 print("#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")

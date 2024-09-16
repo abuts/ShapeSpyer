@@ -1,10 +1,11 @@
 """
 .. module:: iogro
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction classes for Gromacs oriented input/output
+   :synopsis: provides classes for Gromacs oriented input/output
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
+The module contains class groFile(ioFile)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -21,7 +22,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -40,11 +41,12 @@ __version__ = "0.1.6 (Beta)"
 
 from basics.globals import *
 from ioports.iofiles import ioFile
-from stage.protospecies import Atom, Molecule
-from stage.protospecies import MoleculeSet as MolSet
+from stage.protoatom import Atom
+from stage.protomolecule import Molecule
+from stage.protomoleculeset import MoleculeSet as MolSet
+#from stage.protomolecularsystem import MolecularSystem as MolSys
 
 
-#class groFile(object):
 class groFile(ioFile):
 
     """

@@ -1,10 +1,12 @@
 """
 .. module:: ioxyz
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: general input/output functions for XYZ files, not abstracted in a class yet
+   :synopsis: general input/output functions for XYZ files (not abstracted in a class yet)
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
+The module contains functions: read_mol_xyz(...), write_mol_xyz(...)
+to be promoted to / replaced by class xyzFile(ioFiles)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

@@ -1,16 +1,127 @@
-DIFF in SDS - checking for failures...
-22,23d21
+DIFF in CONFIG-dlp - checking for failures...
+22,23c22,23
 < removed 'new_logs.diff'
 < removed 'new_yaml.diff'
+---
+> 0.75user 0.56system 0:00.50elapsed 262%CPU (0avgtext+0avgdata 40624maxresident)k
+> 27784inputs+976outputs (126major+19505minor)pagefaults 0swaps
+44a45,46
+> 0.66user 0.52system 0:00.31elapsed 381%CPU (0avgtext+0avgdata 32968maxresident)k
+> 16inputs+232outputs (1major+14989minor)pagefaults 0swaps
+65a68,69
+> 0.76user 0.46system 0:00.35elapsed 344%CPU (0avgtext+0avgdata 33516maxresident)k
+> 184inputs+280outputs (1major+15359minor)pagefaults 0swaps
+86a91,92
+> 1.04user 0.48system 0:00.79elapsed 192%CPU (0avgtext+0avgdata 34520maxresident)k
+> 736inputs+856outputs (0major+16140minor)pagefaults 0swaps
+107a114,115
+> 2.19user 0.32system 0:02.03elapsed 123%CPU (0avgtext+0avgdata 38348maxresident)k
+> 2400inputs+2520outputs (0major+18574minor)pagefaults 0swaps
+128a137,138
+> 3.08user 0.43system 0:02.76elapsed 127%CPU (0avgtext+0avgdata 46784maxresident)k
+> 6160inputs+6288outputs (4major+23265minor)pagefaults 0swaps
+149a160,161
+> 0.73user 0.54system 0:00.39elapsed 322%CPU (0avgtext+0avgdata 33488maxresident)k
+> 184inputs+296outputs (0major+15220minor)pagefaults 0swaps
+170a183,184
+> 1.02user 0.51system 0:00.66elapsed 229%CPU (0avgtext+0avgdata 34544maxresident)k
+> 928inputs+1048outputs (4major+16142minor)pagefaults 0swaps
+191a206,207
+> 3.54user 0.52system 0:03.20elapsed 127%CPU (0avgtext+0avgdata 50032maxresident)k
+> 7480inputs+7608outputs (2major+25279minor)pagefaults 0swaps
+212a229,230
+> 1.61user 0.53system 0:01.27elapsed 168%CPU (0avgtext+0avgdata 37700maxresident)k
+> 2400inputs+2536outputs (3major+17910minor)pagefaults 0swaps
+233a252,253
+> 2.82user 0.54system 0:02.52elapsed 133%CPU (0avgtext+0avgdata 48868maxresident)k
+> 7416inputs+7552outputs (4major+23592minor)pagefaults 0swaps
+254a275,276
+> 0.66user 0.51system 0:00.30elapsed 392%CPU (0avgtext+0avgdata 32948maxresident)k
+> 24inputs+248outputs (0major+15088minor)pagefaults 0swaps
+275a298,299
+> 0.60user 0.50system 0:00.33elapsed 336%CPU (0avgtext+0avgdata 33200maxresident)k
+> 16inputs+248outputs (2major+15094minor)pagefaults 0swaps
+296a321,322
+> 0.69user 0.45system 0:00.37elapsed 308%CPU (0avgtext+0avgdata 33040maxresident)k
+> 40inputs+400outputs (1major+15129minor)pagefaults 0swaps
+317a344,345
+> 0.72user 0.46system 0:00.41elapsed 288%CPU (0avgtext+0avgdata 33568maxresident)k
+> 216inputs+320outputs (0major+15286minor)pagefaults 0swaps
+338a367,368
+> 1.20user 0.27system 0:01.04elapsed 141%CPU (0avgtext+0avgdata 34644maxresident)k
+> 880inputs+1008outputs (1major+16263minor)pagefaults 0swaps
+359a390,391
+> 1.41user 0.25system 0:01.27elapsed 131%CPU (0avgtext+0avgdata 34924maxresident)k
+> 1104inputs+1232outputs (1major+16535minor)pagefaults 0swaps
+380a413,416
+> 3.82user 0.40system 0:03.61elapsed 116%CPU (0avgtext+0avgdata 51312maxresident)k
+> 8120inputs+8248outputs (2major+24606minor)pagefaults 0swaps
+> 27.40user 8.34system 0:22.21elapsed 160%CPU (0avgtext+0avgdata 51312maxresident)k
+> 66088inputs+41896outputs (152major+326258minor)pagefaults 0swaps
 ...
-DIFF in CTA - checking for failures...
-22,24d21
-< removed 'new_conf.diff'
+DIFF in FIELD-dlm - checking for failures...
+22,23c22,23
 < removed 'new_logs.diff'
 < removed 'new_yaml.diff'
+---
+> 0.66user 0.55system 0:00.33elapsed 361%CPU (0avgtext+0avgdata 33520maxresident)k
+> 40inputs+128outputs (2major+15172minor)pagefaults 0swaps
+44a45,46
+> 0.69user 0.53system 0:00.36elapsed 342%CPU (0avgtext+0avgdata 33280maxresident)k
+> 128inputs+224outputs (4major+15267minor)pagefaults 0swaps
+65a68,69
+> 0.89user 0.48system 0:00.51elapsed 270%CPU (0avgtext+0avgdata 34068maxresident)k
+> 400inputs+504outputs (5major+15849minor)pagefaults 0swaps
+86a91,92
+> 1.18user 0.51system 0:00.84elapsed 202%CPU (0avgtext+0avgdata 35920maxresident)k
+> 1120inputs+1240outputs (5major+16971minor)pagefaults 0swaps
+107a114,115
+> 0.70user 0.51system 0:00.34elapsed 351%CPU (0avgtext+0avgdata 33252maxresident)k
+> 32inputs+120outputs (0major+15108minor)pagefaults 0swaps
+128a137,138
+> 0.70user 0.54system 0:00.39elapsed 319%CPU (0avgtext+0avgdata 33400maxresident)k
+> 160inputs+256outputs (3major+15258minor)pagefaults 0swaps
+149a160,161
+> 1.19user 0.54system 0:00.86elapsed 199%CPU (0avgtext+0avgdata 36152maxresident)k
+> 1232inputs+1344outputs (3major+17201minor)pagefaults 0swaps
+170a183,184
+> 0.85user 0.50system 0:00.48elapsed 279%CPU (0avgtext+0avgdata 33720maxresident)k
+> 400inputs+504outputs (2major+15591minor)pagefaults 0swaps
+191a206,207
+> 0.81user 0.59system 0:00.53elapsed 261%CPU (0avgtext+0avgdata 34412maxresident)k
+> 664inputs+760outputs (4major+15791minor)pagefaults 0swaps
+212a229,230
+> 0.69user 0.49system 0:00.30elapsed 389%CPU (0avgtext+0avgdata 33460maxresident)k
+> 40inputs+120outputs (1major+15004minor)pagefaults 0swaps
+233a252,253
+> 0.68user 0.54system 0:00.35elapsed 343%CPU (0avgtext+0avgdata 33376maxresident)k
+> 128inputs+224outputs (0major+15199minor)pagefaults 0swaps
+254a275,276
+> 0.73user 0.50system 0:00.39elapsed 313%CPU (0avgtext+0avgdata 33792maxresident)k
+> 160inputs+264outputs (3major+15343minor)pagefaults 0swaps
+275a298,299
+> 1.20user 0.47system 0:00.80elapsed 207%CPU (0avgtext+0avgdata 36260maxresident)k
+> 1136inputs+1264outputs (2major+16813minor)pagefaults 0swaps
+296a321,322
+> 1.04user 0.51system 0:00.71elapsed 220%CPU (0avgtext+0avgdata 35492maxresident)k
+> 832inputs+944outputs (3major+16481minor)pagefaults 0swaps
+317a344,347
+> 1.00user 0.55system 0:00.69elapsed 225%CPU (0avgtext+0avgdata 35432maxresident)k
+> 832inputs+952outputs (3major+16552minor)pagefaults 0swaps
+> 13.10user 7.90system 0:07.98elapsed 263%CPU (0avgtext+0avgdata 36260maxresident)k
+> 7304inputs+8856outputs (40major+239522minor)pagefaults 0swaps
 ...
-DIFF in PDB - checking for failures...
-22,23d21
+DIFF in namd - checking for failures...
+22,23c22,23
 < removed 'new_logs.diff'
 < removed 'new_yaml.diff'
+---
+> 3.51user 0.49system 0:03.25elapsed 123%CPU (0avgtext+0avgdata 48688maxresident)k
+> 0inputs+5928outputs (1major+23674minor)pagefaults 0swaps
+26a27,28
+> 442.50user 0.10system 7:28.30elapsed 98%CPU (0avgtext+0avgdata 67260maxresident)k
+> 48inputs+15320outputs (0major+17042minor)pagefaults 0swaps
+28a31,32
+> 446.02user 0.60system 7:31.58elapsed 98%CPU (0avgtext+0avgdata 67260maxresident)k
+> 48inputs+21248outputs (1major+41391minor)pagefaults 0swaps
 ...

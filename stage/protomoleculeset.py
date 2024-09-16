@@ -6,7 +6,7 @@
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
-The module contains class MoleculeSet(Molecule)
+The module contains class MoleculeSet(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

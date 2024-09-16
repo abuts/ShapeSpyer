@@ -21,7 +21,7 @@ Key functionality:
 
 ![ALC-UKRI-SCD-ISIS-Diamond-logos](./docs/images/ALC-SCD-STFC-UKRI-ISIS-Diamond_790x110.png)
 
-PARTNERS
+Partners
 ========
 International:
 --------------
@@ -32,9 +32,11 @@ SasView & SASSIE teams.
 
 National (UK):
 --------------
-Tom Headen, ISIS;
+Tom Headen, ISIS, RAL;
 Jian Lu, Manchester University;
-Lorna Dougan, University of Leeds; SasView & SASSIE
+Lorna Dougan, University of Leeds;
+Valeria Losasso, Computational Biology group, SCD, STFC;
+SAS and Reflectometry beamlines, ISIS, RAL.
 
 Project description
 ===================

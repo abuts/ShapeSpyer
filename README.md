@@ -21,6 +21,21 @@ Key functionality:
 
 ![ALC-UKRI-SCD-ISIS-Diamond-logos](./docs/images/ALC-SCD-STFC-UKRI-ISIS-Diamond_790x110.png)
 
+PARTNERS
+========
+International:
+--------------
+Hanna Barriga, KTH (Sweden); 
+Margaret Holme, Chalmers (Sweden);
+Karen Edler, Lund University (Sweden);
+SasView & SASSIE teams.
+
+National (UK):
+--------------
+Tom Headen, ISIS;
+Jian Lu, Manchester University;
+Lorna Dougan, University of Leeds; SasView & SASSIE
+
 Project description
 ===================
 Started in April 2020, the Shapespyer project is a thriving collaboration between SCD, ISIS 

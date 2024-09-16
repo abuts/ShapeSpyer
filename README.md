@@ -25,17 +25,17 @@ Partners
 ========
 International:
 --------------
-Hanna Barriga, KTH (Sweden); 
-Margaret Holme, Chalmers (Sweden);
-Karen Edler, Lund University (Sweden);
+Hanna Barriga, KTH, Sweden (*nanoscale structure and dynamics in biological processes*); 
+Margaret Holme, Chalmers, Sweden (*design, characterisation and application of lipid self assembled structures for biomedical applications*);
+Karen Edler, Lund University, Sweden (*functional hierarchically structured materials*);
 SasView & SASSIE teams.
 
 National (UK):
 --------------
 Tom Headen, ISIS, RAL;
-Jian Lu, Manchester University;
-Lorna Dougan, University of Leeds;
-Valeria Losasso, Computational Biology group, SCD, STFC;
+Jian Lu, Biological Physics, Manchester University (*bio- and soft matter physics, self-assembly, interfaces*);
+Lorna Dougan, School of Physics and Astronomy, University of Leeds (*hierarchical biomechanics, extreme biophysics*);
+Valeria Losasso, Computational Biology group, SCD, DL, STFC (*lipid bilayers, multi-lamellae*);
 SAS and Reflectometry beamlines, ISIS, RAL.
 
 Project description

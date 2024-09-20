@@ -148,8 +148,8 @@ class help:
    # parameters
    # shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
    opt_shape  = "-s <SHAPE>  | --shape=<SHAPE>   : "
-   SHAPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles}"
-   opt_fill   = "-f <FILL>    | --fill=<FILL>     : "
+   SHAPE      = "geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}"
+   opt_fill   = "-f <FILL>   | --fill=<FILL>     : "
    FILL       = "type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}"
    opt_npick  = "-p <NPICK>  | --npick=<NPICK>   : "
    NPICK      = "number of molecules to pick up from input {1*}"
@@ -163,11 +163,13 @@ class help:
    RNAMES     = "list of residue (molecule) names to pick up from input {ANY*}; example: 'SDS,CTAB'"
    opt_turns  = "-t <TURNS>  | --turns=<TURNS>   : "
    TURNS      = "number of full turns in a 'rod', i.e. stack of rings, or a band spiral (>0) {0*}"
-   opt_layers = "    n/a     | --layers=<LAYERS>   : "
-   LAYERS     = "number of (mono-)layers in the output 'ves' structure {1*}"
-   opt_nside  = "    n/a     | --nside=NSIDE>   : "
+   opt_dnames = "    n/a     | --dnames=<DNAMES> : "
+   DNAMES     = "list of density names to calculate {NONE*} (using '--shape=dens'); example: '[CH2,C,H,O]'"
+   opt_layers = "    n/a     | --layers=<LAYERS> : "
+   LAYERS     = "number of (mono-)layers in the output 'ves' structure and scaling factors for dmin and layer radii {1*}"
+   opt_nside  = "    n/a     | --nside=NSIDE>    : "
    NSIDE      = "number of molecules on the side of a bilayer"
-   opt_zsep   = "    n/a     | --zsep=<ZSEP>   : "
+   opt_zsep   = "    n/a     | --zsep=<ZSEP>     : "
    ZSEP       = "xy distance between molecules in a bilayer" #HERE
    opt_origin = "    n/a     | --origin=<ORIGIN> : "
    ORIGIN     = "either COG, COM or COB (center of bounding box) is placed at the origin {'cog'*,'com','cob'}"
@@ -212,8 +214,6 @@ class help:
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
    opt_alignz = "    n/a     | --alignz          : "
    ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
-   opt_dnames = "    n/a     | --dnames=<DNAMES> : "
-   DNAMES     = "list of density names to calculate {NONE*}; example: '[C,H,O]'"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
@@ -234,15 +234,16 @@ class help:
        print(self.opt_ldpd + self.LDPD)
        print(self.opt_fout + self.FONAME)
        print(self.opt_xout + self.FOEXT)
+       print(self.opt_shape + self.SHAPE)
+       print(self.opt_fill + self.FILL)
        print(self.opt_rnames + self.RNAMES)
        print(self.opt_molids + self.MOLIDS)
        #print(self.opt_npick + self.NPICK)
-       print(self.opt_shape + self.SHAPE)
-       print(self.opt_fill + self.FILL)
        print(self.opt_cavr + self.CAVR)
        print(self.opt_nmols + self.NMOLS)
        print(self.opt_lring + self.LRING)
        print(self.opt_turns + self.TURNS)
+       print(self.opt_dnames + self.DNAMES)
        print(self.opt_layers + self.LAYERS)
        print(self.opt_nside + self.NSIDE)
        print(self.opt_origin + self.ORIGIN)
@@ -265,7 +266,6 @@ class help:
        print(self.opt_pin + self.PINNED)
        print(self.opt_fxz + self.FLATTEN)
        print(self.opt_alignz + self.ALIGNZ)
-       print(self.opt_dnames + self.DNAMES)
        print("============\n")
 
    def disclaimer(self):

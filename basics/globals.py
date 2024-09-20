@@ -41,6 +41,7 @@ from numpy import sin, cos, double, random
 
 global HUGE; HUGE = 1.0e100
 global TINY; TINY = 1.0e-12
+global TNST; TNST = 1.0e-15
 
 global Pi; Pi = np.pi
 global TwoPi;   TwoPi = 2.0 * Pi

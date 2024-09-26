@@ -5,6 +5,7 @@
 
 .. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
 
+The module contains class InputParser(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -24,7 +25,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -42,7 +43,7 @@ import importlib.util
 
 from basics.help import *
 
-class InputParser:
+class InputParser(object):
     """
     Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
 

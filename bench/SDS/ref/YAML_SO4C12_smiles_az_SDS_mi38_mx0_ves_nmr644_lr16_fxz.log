@@ -3,7 +3,7 @@
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -12,11 +12,11 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SO4C12_smiles_az.gro', 'isbase': False, 'path': 'inp'}, 'molecule': {'fracs': [], 'mext': [0], 'mint': [38], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'slvBuff': 1.0}, 'output': {'base': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz', 'ext': '.gro', 'file': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 2, 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SO4C12_smiles_az.gro', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [0], 'mint': [38], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz', 'ext': '.gro', 'file': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': [2, 1.0, 1.0], 'lring': 16, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.2732395447351628, 'turns': 0, 'type': 'ves'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SO4C12_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz.gro', 'base': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [38], 'mext': [0], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SO4C12_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz.gro', 'base': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [38], 'mext': [0], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 2, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SO4C12_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz.gro', 'base': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [38], 'mext': [0], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'nside': 10, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SO4C12_smiles_az.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz.gro', 'base': 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_lr16_fxz', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [38], 'mext': [0], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.2732395447351628, 'lring': 16, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 2, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -33,7 +33,7 @@ shape.py::main(): Requested molecule 'bone' indices: [38] ... [0] & (1)
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames)  based on unique names '['SDS']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -59,89 +59,89 @@ groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12 from SMILES
 
 groFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
 groFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.589 0.618 2.263 ] }
+ rvec: Vec3[0.589, 0.618, 2.263] }
 groFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.681 0.618 2.388 ] }
+ rvec: Vec3[0.681, 0.618, 2.388] }
 groFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.506 0.737 2.265 ] }
+ rvec: Vec3[0.506, 0.737, 2.265] }
 groFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.506 0.5 2.265 ] }
+ rvec: Vec3[0.506, 0.5, 2.265] }
 groFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.676 0.618 2.135 ] }
+ rvec: Vec3[0.676, 0.618, 2.135] }
 groFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.592 0.618 2.02 ] }
+ rvec: Vec3[0.592, 0.618, 2.02] }
 groFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.529 0.707 2.021 ] }
+ rvec: Vec3[0.529, 0.707, 2.021] }
 groFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.529 0.529 2.021 ] }
+ rvec: Vec3[0.529, 0.529, 2.021] }
 groFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.678 0.618 1.892 ] }
+ rvec: Vec3[0.678, 0.618, 1.892] }
 groFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.741 0.529 1.891 ] }
+ rvec: Vec3[0.741, 0.529, 1.891] }
 groFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.741 0.707 1.891 ] }
+ rvec: Vec3[0.741, 0.707, 1.891] }
 groFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.587 0.618 1.768 ] }
+ rvec: Vec3[0.587, 0.618, 1.768] }
 groFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.524 0.707 1.77 ] }
+ rvec: Vec3[0.524, 0.707, 1.77] }
 groFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.524 0.529 1.77 ] }
+ rvec: Vec3[0.524, 0.529, 1.77] }
 groFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.673 0.618 1.641 ] }
+ rvec: Vec3[0.673, 0.618, 1.641] }
 groFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.736 0.529 1.64 ] }
+ rvec: Vec3[0.736, 0.529, 1.64] }
 groFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.736 0.707 1.64 ] }
+ rvec: Vec3[0.736, 0.707, 1.64] }
 groFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.582 0.618 1.517 ] }
+ rvec: Vec3[0.582, 0.618, 1.517] }
 groFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.519 0.707 1.518 ] }
+ rvec: Vec3[0.519, 0.707, 1.518] }
 groFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.519 0.529 1.518 ] }
+ rvec: Vec3[0.519, 0.529, 1.518] }
 groFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.668 0.618 1.389 ] }
+ rvec: Vec3[0.668, 0.618, 1.389] }
 groFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.731 0.529 1.388 ] }
+ rvec: Vec3[0.731, 0.529, 1.388] }
 groFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.731 0.707 1.388 ] }
+ rvec: Vec3[0.731, 0.707, 1.388] }
 groFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.577 0.618 1.265 ] }
+ rvec: Vec3[0.577, 0.618, 1.265] }
 groFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.514 0.707 1.267 ] }
+ rvec: Vec3[0.514, 0.707, 1.267] }
 groFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.514 0.529 1.267 ] }
+ rvec: Vec3[0.514, 0.529, 1.267] }
 groFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.664 0.618 1.138 ] }
+ rvec: Vec3[0.664, 0.618, 1.138] }
 groFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.726 0.529 1.137 ] }
+ rvec: Vec3[0.726, 0.529, 1.137] }
 groFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.726 0.707 1.137 ] }
+ rvec: Vec3[0.726, 0.707, 1.137] }
 groFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.572 0.618 1.014 ] }
+ rvec: Vec3[0.572, 0.618, 1.014] }
 groFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.509 0.707 1.015 ] }
+ rvec: Vec3[0.509, 0.707, 1.015] }
 groFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.509 0.529 1.015 ] }
+ rvec: Vec3[0.509, 0.529, 1.015] }
 groFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.659 0.618 0.887 ] }
+ rvec: Vec3[0.659, 0.618, 0.887] }
 groFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.722 0.529 0.885 ] }
+ rvec: Vec3[0.722, 0.529, 0.885] }
 groFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.722 0.707 0.885 ] }
+ rvec: Vec3[0.722, 0.707, 0.885] }
 groFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.567 0.618 0.763 ] }
+ rvec: Vec3[0.567, 0.618, 0.763] }
 groFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.505 0.707 0.764 ] }
+ rvec: Vec3[0.505, 0.707, 0.764] }
 groFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.505 0.529 0.764 ] }
+ rvec: Vec3[0.505, 0.529, 0.764] }
 groFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.654 0.618 0.635 ] }
+ rvec: Vec3[0.654, 0.618, 0.635] }
 groFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.717 0.529 0.634 ] }
+ rvec: Vec3[0.717, 0.529, 0.634] }
 groFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.717 0.707 0.634 ] }
+ rvec: Vec3[0.717, 0.707, 0.634] }
 groFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 => [ 0.589 0.618 0.547 ] }
+ rvec: Vec3[0.589, 0.618, 0.547] }
 groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
 
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
@@ -175,47 +175,48 @@ Ball.makeNew(info): Placing 6-th ring of 11 mols at zorg = 0.9003163161571061, t
 Ball.makeNew(info): Placing 7-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
 Ball.makeNew(info): Placing 8-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
 
-Ball.makeNew(info): Outer layer (1) rmin -> 1.2732395447351628 + 1.6292970877037736 + 0.5 * 1.0 = 3.4025366324389363
-Ball.makeNew(info): Number of molecules on 'equator':  lring = 42 <-> Rmin = 3.4025366324389363
+Ball.makeFibo(info): Outer layer (1) rmin -> (1.2732395447351628 + 1.6292970877037745 + 0.5) * 1.0 = 3.4025366324389372
+
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 42 <-> Rmin = 3.4025366324389372
 Ball.makeNew(info): Number of rings (turns) in a ball: turns = 22
 Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
 
 Ball.makeNew(info): Estimated molecule number = 564
-Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.4025366324389363, theta = -90.0, rmin = 2.0834527979489788e-16
-Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.3645331095158597, theta = -81.42857142857143, rmin = 0.507121770446148
-Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.251371476649801, theta = -72.85714285714286, rmin = 1.002915278534029
-Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -3.0655795777250185, theta = -64.28571428571429, rmin = 1.4763053165670696
-Ball.makeNew(info): Placing 4-th ring of 24 mols at zorg = -2.8113076967516197, theta = -55.71428571428572, rmin = 1.9167171333491024
-Ball.makeNew(info): Placing 5-th ring of 29 mols at zorg = -2.4942358473789166, theta = -47.14285714285715, rmin = 2.3143126566518357
-Ball.makeNew(info): Placing 6-th ring of 33 mols at zorg = -2.1214468907764354, theta = -38.571428571428584, rmin = 2.660210259491511
-Ball.makeNew(info): Placing 7-th ring of 37 mols at zorg = -1.7012683162194688, theta = -30.000000000000014, rmin = 2.946683160999273
-Ball.makeNew(info): Placing 8-th ring of 39 mols at zorg = -1.243086218739426, theta = -21.428571428571445, rmin = 3.167332029937659
-Ball.makeNew(info): Placing 9-th ring of 41 mols at zorg = -0.757135629270886, theta = -12.857142857142874, rmin = 3.3172279351858647
-Ball.makeNew(info): Placing 10-th ring of 42 mols at zorg = -0.25427188097339953, theta = -4.2857142857143025, rmin = 3.3930224499161725
-Ball.makeNew(info): Placing 11-th ring of 42 mols at zorg = 0.2542718809733975, theta = 4.285714285714269, rmin = 3.3930224499161725
-Ball.makeNew(info): Placing 12-th ring of 41 mols at zorg = 0.7571356292708838, theta = 12.85714285714284, rmin = 3.3172279351858656
-Ball.makeNew(info): Placing 13-th ring of 39 mols at zorg = 1.2430862187394238, theta = 21.42857142857141, rmin = 3.16733202993766
-Ball.makeNew(info): Placing 14-th ring of 37 mols at zorg = 1.701268316219467, theta = 29.99999999999998, rmin = 2.9466831609992745
-Ball.makeNew(info): Placing 15-th ring of 33 mols at zorg = 2.1214468907764337, theta = 38.57142857142855, rmin = 2.6602102594915125
-Ball.makeNew(info): Placing 16-th ring of 29 mols at zorg = 2.494235847378915, theta = 47.14285714285712, rmin = 2.3143126566518366
-Ball.makeNew(info): Placing 17-th ring of 24 mols at zorg = 2.8113076967516184, theta = 55.71428571428569, rmin = 1.9167171333491042
-Ball.makeNew(info): Placing 18-th ring of 18 mols at zorg = 3.065579577725017, theta = 64.28571428571426, rmin = 1.4763053165670716
-Ball.makeNew(info): Placing 19-th ring of 12 mols at zorg = 3.2513714766498008, theta = 72.85714285714283, rmin = 1.0029152785340305
-Ball.makeNew(info): Placing 20-th ring of 6 mols at zorg = 3.3645331095158597, theta = 81.4285714285714, rmin = 0.5071217704461496
-Ball.makeNew(info): Placing 21-th ring of 1 mols at zorg = 3.4025366324389363, theta = 89.99999999999997, rmin = 1.719375084380598e-15
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.4025366324389372, theta = -90.0, rmin = 2.0834527979489792e-16
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.3645331095158606, theta = -81.42857142857143, rmin = 0.5071217704461483
+Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.251371476649802, theta = -72.85714285714286, rmin = 1.0029152785340292
+Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -3.0655795777250194, theta = -64.28571428571429, rmin = 1.47630531656707
+Ball.makeNew(info): Placing 4-th ring of 24 mols at zorg = -2.81130769675162, theta = -55.71428571428572, rmin = 1.9167171333491029
+Ball.makeNew(info): Placing 5-th ring of 29 mols at zorg = -2.494235847378917, theta = -47.14285714285715, rmin = 2.314312656651836
+Ball.makeNew(info): Placing 6-th ring of 33 mols at zorg = -2.121446890776436, theta = -38.571428571428584, rmin = 2.6602102594915116
+Ball.makeNew(info): Placing 7-th ring of 37 mols at zorg = -1.7012683162194693, theta = -30.000000000000014, rmin = 2.946683160999274
+Ball.makeNew(info): Placing 8-th ring of 39 mols at zorg = -1.2430862187394265, theta = -21.428571428571445, rmin = 3.16733202993766
+Ball.makeNew(info): Placing 9-th ring of 41 mols at zorg = -0.7571356292708862, theta = -12.857142857142874, rmin = 3.3172279351858656
+Ball.makeNew(info): Placing 10-th ring of 42 mols at zorg = -0.2542718809733996, theta = -4.2857142857143025, rmin = 3.3930224499161734
+Ball.makeNew(info): Placing 11-th ring of 42 mols at zorg = 0.25427188097339753, theta = 4.285714285714269, rmin = 3.3930224499161734
+Ball.makeNew(info): Placing 12-th ring of 41 mols at zorg = 0.7571356292708841, theta = 12.85714285714284, rmin = 3.3172279351858664
+Ball.makeNew(info): Placing 13-th ring of 39 mols at zorg = 1.2430862187394243, theta = 21.42857142857141, rmin = 3.167332029937661
+Ball.makeNew(info): Placing 14-th ring of 37 mols at zorg = 1.7012683162194675, theta = 29.99999999999998, rmin = 2.9466831609992754
+Ball.makeNew(info): Placing 15-th ring of 33 mols at zorg = 2.121446890776434, theta = 38.57142857142855, rmin = 2.6602102594915134
+Ball.makeNew(info): Placing 16-th ring of 29 mols at zorg = 2.4942358473789157, theta = 47.14285714285712, rmin = 2.3143126566518375
+Ball.makeNew(info): Placing 17-th ring of 24 mols at zorg = 2.8113076967516193, theta = 55.71428571428569, rmin = 1.9167171333491047
+Ball.makeNew(info): Placing 18-th ring of 18 mols at zorg = 3.065579577725018, theta = 64.28571428571426, rmin = 1.476305316567072
+Ball.makeNew(info): Placing 19-th ring of 12 mols at zorg = 3.2513714766498016, theta = 72.85714285714283, rmin = 1.0029152785340307
+Ball.makeNew(info): Placing 20-th ring of 6 mols at zorg = 3.3645331095158606, theta = 81.4285714285714, rmin = 0.5071217704461497
+Ball.makeNew(info): Placing 21-th ring of 1 mols at zorg = 3.4025366324389372, theta = 89.99999999999997, rmin = 1.7193750843805985e-15
 
-shape.py::main(): Replacing '_ves_' -> '_ves_nmr644_' in the output file name ...
+shape.py::main(): Replacing '_ves' -> '_ves_nmr644' in the output file name ...
 
 shape.py::main(): Total number of molecules = 644
 shape.py::main(): Molecule distribution = [644]
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 27048 atoms -> 170909.87200000233 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3 => [ -3.6059744283973907e-07 -1.295225390884728e-06 -0.0012048044882333516 ]
-shape.py::main(): MolSys initial Rcog = Vec3 => [ -1.005060152368724e-06 -3.6100628412033465e-06 -0.002967476505237149 ]
+shape.py::main(): MolSys initial Rcom = Vec3[-3.6e-07, -1.3e-06, -0.0012048]
+shape.py::main(): MolSys initial Rcog = Vec3[-1.01e-06, -3.61e-06, -0.00296748]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-5.107211496494169, -5.095623962403068, -5.11717052031827] @ (16127, 16589, 3401)
-MolecularSystem.getDims(): min_xyz, min_ids = [5.107211496494169, 5.095623962403068, 5.117170520318271] @ (15245, 15707, 27047)
+MolecularSystem.getDims(): min_xyz, min_ids = [-5.1072114964941715, -5.095623962403071, -5.117170520318273] @ (16127, 16589, 3401)
+MolecularSystem.getDims(): min_xyz, min_ids = [5.1072114964941715, 5.095623962403071, 5.117170520318274] @ (15245, 15707, 27047)
 
 shape.py::main(): MolSys rcob = [0.0, 0.0, 4.440892098500626e-16]
 shape.py::main(): MolSys bbox = [10.21442299 10.19124792 10.23434104]
@@ -223,11 +224,33 @@ shape.py::main(): MolSys sbox = [11.21442299 11.19124792 11.23434104] -> [11.214
 shape.py::main(): MolSys hbox = [5.6072115  5.59562396 5.61717052]
 shape.py::main(): MolSys orig = [5.6072115  5.59562396 5.61717052] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'SDS': box = [11.21442299 11.19124792 11.23434104] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-3.6e-07, -1.3e-06, -0.0012048]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[-1.01e-06, -3.61e-06, -0.00296748]
+
 shape.py::main(): MolSys placing structure COG at [5.6072115  5.59562396 5.61717052] ...
 
-shape.py::main(): MolSys final Rcob = Vec3 => [ 5.607212501554321 5.59562757246591 5.620137996823508 ]
-shape.py::main(): MolSys final Rcom = Vec3 => [ 5.607212140956879 5.595626277240518 5.6189331923352706 ]
-shape.py::main(): MolSys final Rcog = Vec3 => [ 5.607211496494169 5.595623962403068 5.617170520318257 ]
+Applying PBC to molecules in set 'SDS': box = [11.21442299 11.19124792 11.23434104] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[6.4e-07, 2.31e-06, 0.00176267]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
+
+shape.py::main(): MolSys final Rcob = Vec3[5.6072125, 5.59562757, 5.620138]
+shape.py::main(): MolSys final Rcom = Vec3[5.60721214, 5.59562628, 5.61893319]
+shape.py::main(): MolSys final Rcog = Vec3[5.6072115, 5.59562396, 5.61717052]
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro' from line # 0 ...

@@ -1,6 +1,9 @@
 angle:
   alpha: 0.0
   theta: 0.0
+density:
+  names:
+  - NONE
 flags:
   alignz: false
   fxz: false
@@ -17,6 +20,9 @@ input:
   file: SO4C12_smiles_az.gro
   isbase: false
   path: inp
+membrane:
+  nside: 10
+  zsep: 0
 molecule:
   fracs: []
   mext:
@@ -37,7 +43,6 @@ other:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  nside: 10
   slvBuff: 1.0
 output:
   base: YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15
@@ -47,7 +52,13 @@ output:
   path: .
 shape:
   fill: rings0
-  layers: 1
+  layers:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1.0
+  - 1.0
   lring: 15
   nmols: 0
   nstep: 0

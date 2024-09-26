@@ -5,6 +5,7 @@
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
+The module contains classes: smlFile(ioFile) & Smiles(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -21,7 +22,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -46,7 +47,8 @@ from basics.globals import TINY, Pi, TwoPi
 from basics.mendeleyev import Chemistry
 
 from stage.protovector import Vec3
-from stage.protospecies import Atom, Molecule
+from stage.protoatom import Atom
+from stage.protomolecule import Molecule
 
 from ioports.iofiles import ioFile
 

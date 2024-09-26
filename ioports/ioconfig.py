@@ -1,10 +1,11 @@
 """
 .. module:: ioconfig
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: general input/output for DL_POLY/DL_MESO CONFIG files
+   :synopsis: provides classes for DL_POLY/DL_MESO CONFIG input/output
 
 .. moduleauthor:: Dr Michael Seaton <michael.seaton[@]stfc.ac.uk>
 
+The module contains class CONFIGFile(ioFile)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -25,7 +26,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -39,8 +40,12 @@ __version__ = "0.1.6 (Beta)"
 
 from basics.globals import *
 from ioports.iofiles import ioFile
-from stage.protospecies import Atom, Molecule
-from stage.protospecies import MoleculeSet as MolSet
+#from stage.protospecies import Atom, Molecule
+#from stage.protospecies import MoleculeSet as MolSet
+from stage.protoatom import Atom
+from stage.protomolecule import Molecule
+from stage.protomoleculeset import MoleculeSet as MolSet
+
 
 class CONFIGFile(ioFile):
 

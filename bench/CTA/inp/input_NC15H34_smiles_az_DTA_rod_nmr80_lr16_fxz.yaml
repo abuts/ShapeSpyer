@@ -1,6 +1,9 @@
 angle:
   alpha: 0.0
   theta: 0.0
+density:
+  names:
+  - NONE
 flags:
   alignz: false
   fxz: true
@@ -47,7 +50,10 @@ output:
   path: .
 shape:
   fill: rings0
-  layers: 1
+  layers:
+  - 1
+  - 1.0
+  - 1.0
   lring: 16
   nmols: 0
   nstep: 0

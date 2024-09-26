@@ -3,7 +3,7 @@
 OTIME=''
 BENCH=''
 SNAME="${0##*/}"
-TDIRS="$(find "./" -mindepth 1 -maxdepth 1 -type d | sed 's/.\///g')"
+TDIRS="$(find "./" -mindepth 1 -maxdepth 1 -type d | sed 's/.\///g' | sed 's/\///g')"
 #TDIRS='SDS CTA CONFIG-dlp FIELD-dlm PDB namd'
 
 #AB: just a test

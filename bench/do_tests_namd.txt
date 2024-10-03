@@ -1,0 +1,15 @@
+
+Using 'time' command for benchmarking...
+
+
+Working on tests in namd
+
+removed './tests_diff.log'
+In namd : running tests...
+DIFF in namd - checking for failures...
+DONE in namd - PASSED... but log files differ!
+
+real	7m29.398s
+user	7m30.987s
+sys	0m9.754s
+

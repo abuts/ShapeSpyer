@@ -1,0 +1,216 @@
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r C12SO4 --alignz > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS_C12SO4*' -> CONFIG_CLI_SDS_C12SO4* ...
+ls: CONFIG_CLI_SDS_C12SO4*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...
+ls: CONFIG_CLI_SDS_SO4C12*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ring -r SDS -l 15 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+ls: CONFIG_CLI_SDS-single2_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ball -r SDS -l 15 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+ls: CONFIG_CLI_SDS-single2_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+ls: CONFIG_CLI_SDS-single2_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ves -r SDS -l 15 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+ls: CONFIG_CLI_SDS-single2_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ring -r SDS -l 15 > CONFIG_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+ls: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_SO4C12_smiles_az.log -> CLI_CONFIG_SO4C12_smiles_az_.log
+
+Input file 'input_CONFIG_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ball -r SDS -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+ls: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_SO4C12_smiles_az.log -> CLI_CONFIG_SO4C12_smiles_az_.log
+
+Input file 'input_CONFIG_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ves -r SDS -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+ls: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_SO4C12_smiles_az.log -> CLI_CONFIG_SO4C12_smiles_az_.log
+
+Input file 'input_CONFIG_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+ls: CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_SO4C12_smiles_az.log -> CLI_CONFIG_SO4C12_smiles_az_.log
+
+Input file 'input_CONFIG_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -s bilayer -r POPC --nside 10 --origin=cob > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' -> CONFIG_CLI_POPC-single_POPC* ...
+ls: CONFIG_CLI_POPC-single_POPC*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r NC15H34  > DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' -> CONFIG_CLI_DTA_NC15H34* ...
+ls: CONFIG_CLI_DTA_NC15H34*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+DTA.log -> CLI_DTA_.log
+
+Input file 'input_DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r C15H34N --alignz > DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' -> CONFIG_CLI_DTA_C15H34N* ...
+ls: CONFIG_CLI_DTA_C15H34N*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+DTA.log -> CLI_DTA_.log
+
+Input file 'input_DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -s smiles -r SDS,DTA  > SDS-DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' -> CONFIG_CLI_SDS-DTA_SDS-DTA* ...
+ls: CONFIG_CLI_SDS-DTA_SDS-DTA*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-DTA.log -> CLI_SDS-DTA_.log
+
+Input file 'input_SDS-DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ring -r DTA -l 15 > CONFIG_NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+ls: CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_NC15H34_smiles_az.log -> CLI_CONFIG_NC15H34_smiles_az_.log
+
+Input file 'input_CONFIG_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ball -r DTA -l 15 --rev > CONFIG_NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+ls: CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_NC15H34_smiles_az.log -> CLI_CONFIG_NC15H34_smiles_az_.log
+
+Input file 'input_CONFIG_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+ls: CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CONFIG_NC15H34_smiles_az.log -> CLI_CONFIG_NC15H34_smiles_az_.log
+
+Input file 'input_CONFIG_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_NC15H34_smiles_az_DTA* ...
+ls: CONFIG_CLI_NC15H34_smiles_az_DTA*: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+

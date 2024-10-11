@@ -5,6 +5,7 @@
 
 .. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
 
+The module contains class InputParser(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -24,7 +25,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -42,7 +43,7 @@ import importlib.util
 
 from basics.help import *
 
-class InputParser:
+class InputParser(object):
     """
     Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
 
@@ -204,11 +205,11 @@ class InputParser:
                                       },
                          # SHAPE specs
                          'shape': {'type'  : 'ring',  # default (see _shapes above)
-                                   'radius': 0.25,    # default internal radius of the shape / nm
-                                   'lring' : 0,       # default number of molecules in the largest (equatorial) ring
-                                   'turns' : 0,       # default number of turns (rings) in ball and rod shapes
-                                   'nmols' : 0,       # default number of molecules in (inner) ball shape
-                                   'layers': 1,       # default number of layers in vesicle shape
+                                   'radius': 0.25,    # internal radius of the shape / nm
+                                   'lring' : 0,       # number of molecules in the largest (equatorial) ring
+                                   'turns' : 0,       # number of turns (rings) in ball and rod shapes
+                                   'nmols' : 0,       # number of molecules in (inner) ball shape
+                                   'layers': [1,1,1], # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
                                    'nstep' : 0,
                                    'fill'  : 'rings0', # type of molecules' placement on the surface ['rings','area','fibo','mesh']
                                    'origin': 'cog',    # the origin is either COG, COM or COB (center of bounding box)
@@ -358,7 +359,7 @@ class InputParser:
         return self._options['molecule']['names']
 
     def setMolNames(self, value: (list, str) = None, index: int = -1) -> None:
-        if isinstance(value, str) or isinstance(value, list):
+        if isinstance(value, str):
             lopt = -1
             if not isinstance(self._options['molecule']['names'], list):
                 self._options['molecule']['names'] = []
@@ -373,6 +374,10 @@ class InputParser:
                     sys.exit(1)
             else:
                 self._options['molecule']['names'].append(value)
+        elif isinstance(value, list):
+            if isinstance(self._options['molecule']['names'], list):
+                del(self._options['molecule']['names'])
+                self._options['molecule']['names'] = value
         else:
             print(f"\n{self.__class__.__name__}.setMolNames('{value}'): "
                   f"ERROR! Incorrect input for '-r/--rnames' (residue/molecule names) "
@@ -617,11 +622,38 @@ class InputParser:
     def setShapeNmols(self, value: int) -> None:
         self._options['shape']['nmols'] = int(value)
 
-    def getShapeLayers(self) -> int:
+    def getShapeLayers(self) -> []:
         return self._options['shape']['layers']
 
-    def setShapeLayers(self, value: int) -> None:
-        self._options['shape']['layers'] = int(value)
+    def setShapeLayers(self, value: (int, list, str)) -> None:
+        if isinstance(value, int):
+            self._options['shape']['layers'] = [value, 1.0, 1.0]
+        elif isinstance(value, list):
+            value = [ float(val) for val in value ]
+            if len(value) < 2:
+                self._options['shape']['layers'] = [int(value[0]), 1.0, 1.0]
+            elif len(value) == 2:
+                self._options['shape']['layers'] = [int(value[0]), value[1], 1.0]
+            else:
+                self._options['shape']['layers'] = [int(value[0]), value[1], value[2]]
+        elif isinstance(value, str):
+            strl = value.strip().replace('[', '').replace(']', '').split(',')
+            spec = []
+            for lstr in strl:
+                spec.append(float(lstr))
+            self.setShapeLayers(spec)
+        else:
+            print(f"\n{self.__class__.__name__}.setShapeLayers('{value}'): "
+                  f"ERROR! Incorrect input for '--layers' (the vesicle layers specs)"
+                  f"- not a string, list or integer - FULL STOP!!!")
+            sys.exit(1)
+        #
+        # if isinstance(value, list):
+        #     self._options['shape']['layers'] = value
+        # elif isinstance(value, str):
+        #     self._options['shape']['layers'] = value
+        # else:
+        #     self._options['shape']['layers'] = int(value)
 
     def getShapeNstep(self) -> int:
         return self._options['shape']['nstep']
@@ -941,7 +973,7 @@ class InputParser:
                              ["rev", "pin", "fxz", "alignz", "smiles", "dio=", "box=", "inp=", "out=", "xout=", "frc=", "waves=",
                               "shape=", "layers=", "lring=", "nmols=", "molids=", "rnames=", "turns=", "alpha=", "theta=",
                               "ldpd=", "dmin=", "cavr=", "nside=", "zsep=", "sbuff=", "mint=", "mext=", "rmb=", "rme=", "nl=", "nx=", "ny=", "nz=",
-                              "fill=", "origin=", "offset="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
+                              "fill=", "origin=", "offset=", "dnames="])  #, "npick=", "shift="])  #, "tstep=" - deprecated
             except getopt.GetoptError:
                 print(f"{self.__class__.__name__}.parseCLI(): Too few options: " + argv + "\n")
                 print(f"{self.__class__.__name__}.parseCLI(): Try: " + sname + " --help\n")
@@ -1013,7 +1045,7 @@ class InputParser:
                         self.setMolResnm(str(arg.rstrip()))
                         self.setMolNames(str(arg.rstrip()))
                     if self.getMolResnm() == '***': self.setMolResnm('ALL')
-                elif opt in ("--dens"):
+                elif opt in ("--dnames"):
                     names = re.sub(r'[\[\]\(\)]', '', arg).split(',')
                     if len(names) > 1:
                         for nm in names:
@@ -1027,7 +1059,7 @@ class InputParser:
                 elif opt in ("-f", "--fill"):
                     self.setShapeFill(arg.rstrip())
                 elif opt in ("--layers"):
-                    self.setShapeLayers(int(arg))
+                    self.setShapeLayers(arg)
                 elif opt in ("--nside"):
                     self.setNside(abs(int(arg)))
                 elif opt in ("--zsep"):
@@ -1172,7 +1204,9 @@ class InputParser:
                                 help=hlp.LRING) #"number of molecules in the largest ring within the output structure (>9)")
             parser.add_argument("-t", "--turns", type=int, default=0,
                                 help=hlp.TURNS) #"number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-            parser.add_argument("--layers", type=int, default=1,
+            parser.add_argument("--dnames", default='NONE', required=False,
+                                help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
+            parser.add_argument("--layers", type=str, default='1',
                                 help=hlp.LAYERS) #"number of (mono-)layers in the vesicle structure (>0)")
             parser.add_argument("--nside", type=int, default=10,
                                 help=hlp.NSIDE) #"number of molecules in the side of the bilayer")
@@ -1213,8 +1247,6 @@ class InputParser:
                                 help=hlp.NY) #
             parser.add_argument("--nz", type=int, default=0,
                                 help=hlp.NZ) #
-            parser.add_argument("--dens", default='NONE', required=False,
-                                help=hlp.DNAMES) #"list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
 
             # switches
             parser.add_argument("--rev", action="store_true", required=False,
@@ -1295,7 +1327,7 @@ class InputParser:
                 self.setShapeNmols(int(args.nmols))
 
             if args.layers:
-                self.setShapeLayers(int(args.layers))
+                self.setShapeLayers(args.layers)
 
             if args.nside:
                 self.setNside(abs(int(args.nside)))
@@ -1326,18 +1358,16 @@ class InputParser:
                     self.setMolNames(str(args.rnames.rstrip()))
                 if self.getMolResnm() == '***': self.setMolResnm('ALL')
 
-            if args.dens :
-                names = re.sub(r'[\[\]\(\)]', '', args.dens).split(',')
+            if args.dnames :
+                names = re.sub(r'[\[\]\(\)]', '', args.dnames).split(',')
                 if len(names) > 1:
                     for nm in names:
                         self.setDensNames((str(nm.rstrip())))
                 else:
-                    #self.setMolResnm(str(arg.rstrip()))
-                    self.setDensNames(str(args.dens.rstrip()))
+                    self.setDensNames(str(args.dnames.rstrip()))
 
             if args.cavr :
                 self.setShapeRadius(args.cavr.strip())
-                #self.setShapeRadius(float(args.cavr))
 
             if args.dmin :
                 self.setMinDist(float(args.dmin))

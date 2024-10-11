@@ -1,11 +1,11 @@
 """
 .. module:: protoshape
    :platform: Linux - tested, Windows [WSL Ubuntu] - tested
-   :synopsis: contains classes for generating molecular structures in various shapes
+   :synopsis: provides classes for generating molecular structures of symmetrical shapes
 
 .. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
 
-The module contains the following classes: Ring > Ball, Lattice, Bilayer
+The module contains the following classes: Ring(object) > Ball(Ring) > Rod(Ring)
 where `>` denotes inheritance relations: Parent > Child.
 """
 
@@ -19,15 +19,11 @@ where `>` denotes inheritance relations: Parent > Child.
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: Dr Valeria Losasso (c) 2024          #
-#          Daresbury Laboratory, SCD, STFC/UKRI  #
-#          (Bilayer class and relevant tests)    #
-#                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.6 (Beta)"
+__version__ = "0.1.7 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -41,208 +37,16 @@ __version__ = "0.1.6 (Beta)"
 
 import sys
 from math import sqrt, sin, cos  #, acos, asin
-from numpy import arange, array, ndarray, dot, random, arccos  #, cross, double
+from numpy import arange, array, dot, random, arccos #, ndarray  #, cross, double
 from numpy.linalg import norm
 
 from basics.globals import TINY, Pi, TwoPi, Degs2Rad, PiOver2  #, Rad2Degs
-from basics.functions import get_mins, get_maxs
+#from basics.functions import get_mins, get_maxs
 from stage.protovector import Vec3
-from stage.protospecies import Atom, Molecule, MoleculeSet
-
-class Bilayer (object):
-
-    """
-    Class **Bilayer(object)** - generates a set of molecules arranged in a 'bilayer' configuration.
-
-    If `zsep = 0` (default), the two leaflets are separated by distance `dmin` (nm)
-    between the *interior* atoms defined by `mint` indices for each species.
-
-    In contrast, if `zsep > 0`, the two leaflets are arranged so that distance `zsep` (nm)
-    is maintained between their exterior atoms defined by `mext` indices for each species.
-
-    Parameters
-    ----------
-    zsep : float
-        z distance between the two layers of a bilayer
-    dmin : float
-        spacing in x-y between bilayer molecules
-    nside : int
-        Number of molecules on each side of the bilayer
-    mols_inp : MoleculeSet list
-        A minimal set of *distinct* molecular species (input)
-    mols_out : MoleculeSet list
-        The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
-    """
-
-    def __init__(self, zsep: float = 0.0, dmin: float = 0.5, nside: int = 0,
-                 mols_inp: [] = None, mols_out: [] = None):
-        self.zsep  = zsep
-        self.dmin  = dmin
-        self.nside = nside
-        self.mols_inp = mols_inp
-        self.mols_out = mols_out
-        self.zsep = zsep 
-        self.dmin = dmin
-
-    def __del__(self):
-        if self.mols_inp is not None: del self.mols_inp
-        if self.mols_out is not None: del self.mols_out
-
-    def make(self, zsep: float = 0.0, nside: int = 0, dmin: float = 0.0,
-             mols_inp: [] = None, mols_out: [] = None, invVec = [1., -1., -1.]):
-        """
-        Takes a minimal set of distinct molecules as input and populates
-        a Bilayer object (``self``) with molecules placed accordingly.
-
-        :param nside: as above
-        :param dmin: as above
-        :param zsep: as above
-        :param mols_inp: as above
-        :param mols_out: as above
-
-        :return: None (`mols_out = self.mols_out`)
-        """
-
-        # AB: reset attributes of self if meaningful input is provided
-        # AB: otherwise attempt using attributes of self (if meaningful)
-
-        if isinstance(mols_inp, list) and len(mols_inp) > 0:  # reset self.mols_inp with the current input
-            self.mols_inp = mols_inp
-        elif isinstance(self.mols_inp, list) and len(self.mols_inp) > 0:  # reset local mols_inp
-            mols_inp = self.mols_inp
-        else:  # AB: raise Exception(message) and halt execution
-            raise Exception(f"{self.__class__.__name__}.make(): "
-                            f"Incorrect type of 'mols_inp' - must be non-empty list")
-
-        if isinstance(mols_out, list) and len(mols_out) > 0:  # reset self.mols_out with the current input
-            self.mols_out = mols_out
-        elif isinstance(self.mols_out, list) and len(self.mols_out) > 0:  # reset local mols_out
-            mols_out = self.mols_out
-        else:  # AB: raise Exception(message) and halt execution
-            raise Exception(f"{self.__class__.__name__}.make(): "
-                            f"Incorrect type of 'mols_out' - must be non-empty list")
-
-        if zsep > TINY:
-            self.zsep = zsep
-        elif self.zsep > TINY:
-            zsep = self.zsep
-        # AB: zsep can be 0!
-        # else:
-        #     raise Exception(f"{self.__class__.__name__}.make(): "
-        #                     f"Incorrect input for 'zsep' = {zsep} - must be > 0")
-
-        if nside > 0:
-           self.nside = nside
-        elif self.nside > 0:
-           nside = self.nside
-        else:
-            raise Exception(f"{self.__class__.__name__}.make(): "
-                            f"Incorrect input for 'nside' = {nside} - must be > 0")
-
-        if dmin > TINY:
-           self.dmin = dmin
-        elif self.dmin > TINY:
-           dmin = self.dmin
-        else:
-            raise Exception(f"{self.__class__.__name__}.make(): "
-                            f"Incorrect input for 'dmin' = {dmin} - must be > 0")
-
-        # AB: make sure the inversion list (or array) is suitable
-        if (isinstance(invVec, list) or isinstance(invVec, ndarray)) and len(invVec) == 3:
-            for iv in invVec:
-                if iv > TINY:    iv = 1.0
-                elif iv < -TINY: iv =-1.0
-                else:            iv = 0.0
-            invVec[2] = -1.0
-            if isinstance(invVec, list):
-                invVec = array(invVec)
-        else:
-            invVec = array([1.0, 1.0, -1.0])
-
-        isZext = False
-        zini = 0.0
-        if zsep < TINY:
-            zini = 0.5*dmin
-        else:
-            zini = 0.5*zsep
-            isZext = True
-
-        z_axis = array([0.0, 0.0, 1.0])
-        for m in range(len(mols_inp)):
-            # AB: get reference atom index
-            mref = mols_inp[m][0].getBoneInt()
-            if isZext:
-                mref = mols_inp[m][0].getBoneExt()
-            for n in range(len(mols_inp[m])):
-                # align the molecule to the z axis
-                # upon alignment mint-th atom is placed at the origin
-                mols_inp[m][n].alignBoneToVec(z_axis)
-                # AB: get the Z shift
-                z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
-                # AB: translate the molecule
-                mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
-
-        # create upper monolayer from single molecule input
-        # MS: converting all distances from angstroms to nm
-        self.create_monolayer(nside, dmin, mols_inp, mols_out)
-
-        mols_inp_inv = mols_inp.copy()
-
-        for m in range(len(mols_inp_inv)):
-            for n in range(len(mols_inp_inv[m])):
-                # AB: apply coordinates inversion
-                for i in range (len(mols_inp_inv[m][n])):
-                    mols_inp_inv[m][n][i].rvec[0] = invVec[0]*mols_inp_inv[m][n][i].rvec[0]
-                    mols_inp_inv[m][n][i].rvec[1] = invVec[1]*mols_inp_inv[m][n][i].rvec[1]
-                    mols_inp_inv[m][n][i].rvec[2] = invVec[2]*mols_inp_inv[m][n][i].rvec[2]
-
-        # create second layer
-        self.create_monolayer(nside, dmin, mols_inp_inv, mols_out)
-    # end of make()
-
-    def create_monolayer(self, nside, dmin, mols_inp, mols_out):
-        natms = 0
-        for m in range(len(mols_inp)):
-            # AB: in general, all template molecules in list mols_inp[m] must be the same (except their positions)
-            # AB: but for the bilayer scenario there is only one template molecule per species
-            matms = len(mols_inp[m][0])
-            for k in range(nside):  # iterate over molecules on each side of the monolayer
-                mlast = mols_out[m].nitems
-                mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
-                for i in range(matms):
-                    vec0 = mols_inp[m][0].items[i].getRvec()
-                    # replicate over x
-                    #vec1 = array([(k+1)*dmin, 0, 0])
-                    vec1 = Vec3((k+1)*dmin, 0.0, 0.0)
-                    vec2 = vec0 + vec1
-                    mols_out[m].items[mlast].addItem(
-                        Atom(aname=mols_inp[m][0].items[i].name,
-                             atype=mols_inp[m][0].items[i].type,
-                             aindx=natms,
-                             arvec=Vec3(*vec2)))
-                             #arvec=[vec2[0], vec2[1], vec2[2]]))
-                    natms += 1
-                for k1 in range (nside-1):  # expand along y
-                    mlast = mols_out[m].nitems  # len(mols_out[m].items)
-                    mols_out[m].addItem(Molecule(mindx=mlast,
-                                                 aname=mols_inp[m].name,
-                                                 atype='output'))
-                    for i in range(matms):
-                        vec0 = mols_inp[m][0].items[i].getRvec()
-                        # replicate all the molecules in x over y
-                        #vec1 = array([(k+1)*dmin, (k1+1)*dmin, 0])
-                        vec1 = Vec3((k+1)*dmin, (k1+1)*dmin, 0.0)
-                        vec2 = vec0 + vec1
-                        mols_out[m].items[mlast].addItem(
-                             Atom(aname=mols_inp[m][0].items[i].name,
-                                  atype=mols_inp[m][0].items[i].type,
-                                  aindx=natms,
-                                  arvec=Vec3(*vec2)))
-                                  #arvec = [vec2[0], vec2[1], vec2[2]]))
-                        natms += 1
-    # end of create_monolayer()
-
-# end of class Bilayer(object)
+#from stage.protospecies import Atom, Molecule #, MoleculeSet
+from stage.protoatom import Atom
+from stage.protomolecule import Molecule
+#from stage.protomoleculeset import MoleculeSet #as MolSet
 
 
 class Ring(object):
@@ -698,10 +502,12 @@ class Ball(Ring):
     Parameters
     ----------
     isvesicle : bool
-        **True** redefines the 'Ball' as a spherical *vesicle* rather than a micelle;
-        `nlayers=2` is set automatically.
-    nlayers : int
-        Number of (mono-)layers (or shells) making up a ball.
+        **True** redefines the 'Ball' as a spherical *vesicle* rather than a micelle,
+        in which case `layers = [2, 1.0, 1.0]` is set automatically.
+    layers : [int, float, float]
+        int is the number of (mono-)layers (or shells) making up a ball,
+        the two floats are scaling factors for dmin and layer radii, respectively,
+        in the case of more than one layer.
 
     Note
     ----
@@ -737,14 +543,14 @@ class Ball(Ring):
 
     # def __init__(self, nturns: int = 1, rint: float = 0.0, ovec: Vec3 = None,
     #              mols_inp=None, mols_out=None):
-    def __init__(self, isvesicle=False, nlayers: int = 1, *args, **keys):
+    def __init__(self, isvesicle=False, layers: [] = [1, 1.0, 1.0], *args, **keys):
         super(Ball, self).__init__(*args, **keys)
         self.isvesicle = isvesicle
-        if isvesicle and nlayers < 2:
-            nlayers = 2
+        if isvesicle and layers[0] < 2:
+            layers = 2
         self.lnring = [self.nmols]  # <- Ring class
         self.lradii = [self.rint]   # <- Ring class
-        self.layers = nlayers       # for multilayered vesicles
+        self.layers = layers       # for multilayered vesicles
         self.ilayer = 0
         self.lturns = [0]
         self.lnmols = [0]
@@ -764,6 +570,15 @@ class Ball(Ring):
 
     def getLayers(self):
         return self.layers
+
+    def getLayersN(self):
+        return self.layers[0]
+
+    def getLayersScaleDmin(self):
+        return self.layers[1]
+
+    def getLayersScaleRadii(self):
+        return self.layers[2]
 
     def getNmols(self):
         return self.nmols
@@ -832,9 +647,9 @@ class Ball(Ring):
                 sys.exit(1)
 
         if self.ilayer > 0:
-            if self.ilayer >= self.layers:
+            if self.ilayer >= self.getLayersN():
                 print(f"{self.__class__.__name__}.make(info): "
-                      f"Ball is complete with {self.ilayer-1} =?= {self.layers} (monolayers)")
+                      f"Ball is complete with {self.ilayer-1} =?= {self.getLayersN()} (monolayers)")
                 return
             self.lnring.append(nlring)
             self.lturns.append(nturns)
@@ -878,10 +693,10 @@ class Ball(Ring):
             if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
 
         # add the outer layer in the case of vesicle
-        if self.ilayer < self.layers - 1:
+        if self.ilayer < self.getLayersN() - 1:
         #if self.isvesicle:
             self.ilayer += 1
-            #self.isvesicle = (self.ilayer < self.layers-1)
+            #self.isvesicle = (self.ilayer < self.getLayersN()-1)
             arad = alpha * Degs2Rad  # initial rotation angle on XY plane     (azimuth)  [radians]
             trad = theta * Degs2Rad  # initial rotation angle out of XY plane (altitude) [radians]
             cosa = cos(arad)
@@ -977,9 +792,9 @@ class Ball(Ring):
             nturns = nlring
 
         if self.ilayer > 0:
-            if self.ilayer >= self.layers:
+            if self.ilayer >= self.getLayersN():
                 print(f"{self.__class__.__name__}.make(info): "
-                      f"Ball is complete with {self.ilayer} =?= {self.layers} (monolayers)")
+                      f"Ball is complete with {self.ilayer} =?= {self.getLayersN()} (monolayers)")
                 return
             self.lnmols.append(nlring)
             self.lnring.append(nlring)
@@ -997,7 +812,7 @@ class Ball(Ring):
         print(f"{self.__class__.__name__}.makeNew(info): "
               f"Number of rings (turns) in a ball: turns = {nturns}")
         print(f"{self.__class__.__name__}.makeNew(info): "
-              f"Number of (mono-)layers in a ball: layers = {self.ilayer} / {self.layers}")
+              f"Number of (mono-)layers in a ball: layers = {self.ilayer} / {self.getLayersN()}")
 
         nmols = 0
         if is_rings0:
@@ -1083,7 +898,7 @@ class Ball(Ring):
                 ins = not ins
 
         # add the outer layer in the case of vesicle
-        if self.ilayer < self.layers - 1:
+        if self.ilayer < self.getLayersN() - 1:
             self.ilayer += 1
 
             rblen = []  # 'bone' length(s) for input molecule(s)
@@ -1094,13 +909,25 @@ class Ball(Ring):
                     mols_inp[m][n].revBoneOrder()
             rbmax = max(rblen)
 
-            # AB: adjustment for multicomponent vesicles (hard-coded for now)
-            dscl = 1.0 #1.25 #1.5
-            #self.dmin *= dscl  # do not adjust dmin!
-            print(f"\n{self.__class__.__name__}.makeNew(info): "
-                  f"Outer layer ({self.ilayer}) rmin -> {rmin} "
-                  f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin*dscl}")
-            rmin = rmin + rbmax + self.dmin*dscl
+            # # AB: adjustment for multicomponent vesicles (hard-coded for now)
+            # dscl = 1.2 #1.25 #1.5
+            # # AB: scaling dmin as a means to reduce the nmols mismatch between layers
+            # self.dmin *= dscl
+            # print(f"\n{self.__class__.__name__}.makeNew(info): "
+            #       f"Outer layer ({self.ilayer}) rmin -> {rmin} "
+            #       f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin}")
+            #       #f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin * dscl}")
+            # rmin = rmin + rbmax + self.dmin #*dscl
+
+            # AB: adjustments for multilayered vesicles
+            # AB: scaling dmin to (possibly) reduce mismatch in nmols between layers
+            self.dmin *= self.getLayersScaleDmin() # 1.2 #1.25 #1.5
+            # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
+            rmin0 = rmin
+            rmin  = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
+            print(f"\n{self.__class__.__name__}.makeFibo(info): "
+                  f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+                  f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n")
 
             self.makeRings(rmin, 0, mols_inp, mols_out, frcl, fill,
                            is_flatxz, is_invert, is_pinned)
@@ -1281,7 +1108,7 @@ class Ball(Ring):
         #       f"Distances = {minSep} ({minIdx}) ~ {maxSep} ({maxIdx})")
 
         # add the outer layer in the case of vesicle
-        if self.ilayer < self.layers - 1:
+        if self.ilayer < self.getLayersN() - 1:
             self.ilayer += 1
 
             rblen = []  # 'bone' length(s) for input molecule(s)
@@ -1292,13 +1119,15 @@ class Ball(Ring):
                     mols_inp[m][n].revBoneOrder()
             rbmax = max(rblen)
 
-            # AB: adjustment for multicomponent vesicles (hard-coded for now)
-            dscl = 1.0 #1.25 #1.5
-            #self.dmin *= dscl  # do not adjust dmin!
+            # AB: adjustments for multilayered vesicles
+            # AB: scaling dmin to (possibly) reduce mismatch in nmols between layers
+            self.dmin *= self.getLayersScaleDmin() # 1.2 #1.25 #1.5
+            # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
+            rmin0 = rmin
+            rmin  = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
             print(f"\n{self.__class__.__name__}.makeFibo(info): "
-                  f"Outer layer ({self.ilayer}) rmin -> {rmin} "
-                  f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin*dscl}\n")
-            rmin = rmin + rbmax + self.dmin*dscl
+                  f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+                  f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n")
 
             self.makeFibo(rmin, 0, mols_inp, mols_out, frcl,
                           is_flatxz, is_invert, is_pinned)
@@ -1557,288 +1386,3 @@ class Rod(Ring):
     # end of Rod.makeNew()
 
 # end of class Rod
-
-
-class Lattice(object):
-
-    """
-    Class **Lattice(object)** - generates a set of molecules or molecular shapes arranged in a lattice.
-
-    Parameters
-    ----------
-    nx, ny, nz : int
-        Number of nodes on three primary axes
-    ovec : float
-        Radius-vector for the *origin* (centre) of the created 'ring'
-    mols_inp : MoleculeSet
-        A minimal set of *distinct* molecular species (input)
-    mols_out : list
-        The *final* set (list) of molecules arranged in a ring configuration in XY plane (output)
-    """
-
-    def __init__(self, nx: int = 0, ny: int = 0, nz: int = 0,
-                 ovec: Vec3 = None, mols_inp: [] = None, mols_out: [] = None):
-        self.nx = 1
-        self.ny = 1
-        self.nz = 1
-        if nx > 0 : self.nx = nx
-        if ny > 0 : self.ny = ny
-        if nz > 0 : self.nz = nz
-        self.mols_inp = mols_inp
-        self.mols_out = mols_out
-
-    def __del__(self):
-        if self.mols_inp is not None: del self.mols_inp
-        if self.mols_out is not None: del self.mols_out
-
-    def make(self, gbox: [] = None, nx: int = 0, ny: int = 0, nz: int = 0,
-             mols_inp: [] = None, mols_out: [] = None,
-             alpha: float = 0.0, theta: float = 0.0,
-             hbuf: float = 0.0, ishape: int = 6, be_verbose=False):
-
-        mmols = sum(mols.nitems for mols in mols_inp)
-        matms = sum(mol.nitems for mols in mols_inp for mol in mols)
-
-        print(f"{self.__class__.__name__}.make(): Got {mmols} molecules of {len(mols_inp)} two species "
-              f"with {matms} atoms in total ...\n")
-
-        atoms = [a for molset in mols_inp for mol in molset.items for a in mol.items]
-        atms0 = [a.getName() for a in atoms]
-        axyz0 = [a.getRvec() for a in atoms]
-        matms = len(atms0)
-
-        print(f"{self.__class__.__name__}.make(): Got {matms} =?= {len(atoms)} atoms with {len(atms0)} names "
-              f" and {len(axyz0)} positions ...\n")
-
-        hbox = 0.0
-        if len(gbox) > 0:
-            hbox = array(gbox) * 0.5
-        else:
-            print(f"{self.__class__.__name__}.make(): Missing box dimensions - FULL STOP!!!\n")
-            sys.exit(5)
-
-        if nx > 0 : self.nx = nx
-        if ny > 0 : self.ny = ny
-        if nz > 0 : self.nz = nz
-
-        dbx = gbox[0] / float(self.nx)
-        dby = gbox[1] / float(self.ny)
-        dbz = gbox[2] / float(self.nz)
-        hbx = dbx / 2.0
-        hby = dby / 2.0
-        hbz = dbz / 2.0
-
-        vmin = []
-        imin = []
-        vmax = []
-        imax = []
-
-        if abs(alpha) > TINY or abs(theta) > TINY:
-            alpha = alpha * Degs2Rad  # initial rotation angle on XY plane   (azimuth)
-            theta = theta * Degs2Rad  # initial rotation angle from XY plane (altitude)
-            cosa = cos(alpha)
-            sina = sin(alpha)
-            cost = cos(theta)
-            sint = sin(theta)
-
-            vmin, imin = get_mins(axyz0)
-            vmax, imax = get_maxs(axyz0)
-
-            print(f"{self.__class__.__name__}.make(): Box(xyz) = {gbox}")
-            print(f"{self.__class__.__name__}.make(): Hbx(xyz) = {hbox}")
-            print(f"{self.__class__.__name__}.make(): Min(xyz) = {vmin} @ {imin}")
-            print(f"{self.__class__.__name__}.make(): Max(xyz) = {vmax} @ {imax}\n")
-
-            mint = imin[2]
-            mext = imax[2]
-
-            vec0 = array(axyz0[mext]) - array(axyz0[mint])  # the primary alignment vector for molecule
-            vec2 = array([cosa * cost, sina * cost, sint])  # the initial alignment vector (director)
-            rotM = vec0.getMatrixAligningTo(vec2)  # rotation matrix to align vec0 || vec2 (no scaling)
-
-            # the 'origin' is midway between the tips
-            vorg = (array(axyz0[mext]) + array(axyz0[mint])) * 0.5
-
-            # place the read-in molecule(s) in correct orientation
-            for i in range(matms) :
-                vec1 = array(axyz0[i]) #-vorg
-                vec3 = dot(rotM,vec1)
-                diff = norm(vec1) - norm(vec3)
-                if diff*diff > TINY :
-                   print(f"{self.__class__.__name__}.make(): Vector diff upon rotation ({i}) = {diff}\n")
-                axyz0[i] = list(vec3)
-
-        vmin, imin = get_mins(axyz0)
-        vmax, imax = get_maxs(axyz0)
-
-        print(f"{self.__class__.__name__}.make(): Box(xyz) = {gbox}")
-        print(f"{self.__class__.__name__}.make(): Hbx(xyz) = {hbox}")
-        print(f"{self.__class__.__name__}.make(): Min(xyz) = {vmin} @ {imin}")
-        print(f"{self.__class__.__name__}.make(): Max(xyz) = {vmax} @ {imax}\n")
-
-        # put first COM in the box origin (i.e. subtract from all the coordinates)
-
-        vcom = array([0.0, 0.0, 0.0])
-        for i in range(matms):
-            vcom += array(axyz0[i])
-        vcom = vcom / float(matms)
-
-        for i in range(matms):
-            axyz0[i][0] = axyz0[i][0] - vcom[0]
-            axyz0[i][1] = axyz0[i][1] - vcom[1]
-            axyz0[i][2] = axyz0[i][2] - vcom[2]
-
-        vmin, imin = get_mins(axyz0)
-        vmax, imax = get_maxs(axyz0)
-
-        cbox = array([vmax[0] - vmin[0] + hbuf, vmax[1] - vmin[1] + hbuf, vmax[2] - vmin[2] + hbuf])
-        lbox = array([cbox[0] * float(self.nx), cbox[1] * float(self.ny), cbox[2] * float(self.nz)])
-
-        gbox[0] = lbox[0]
-        gbox[1] = lbox[1]
-        gbox[2] = lbox[2]
-
-        print(f"{self.__class__.__name__}.make(): Lbox(xyz) = {list(lbox)}")
-        print(f"{self.__class__.__name__}.make(): Cbox(xyz) = {list(cbox)}")
-        print(f"{self.__class__.__name__}.make(): Min(xyz) = {vmin} @ {imin}")
-        print(f"{self.__class__.__name__}.make(): Max(xyz) = {vmax} @ {imax}\n")
-
-        mmols = len(mols_inp)
-
-        # generate the lattice
-    
-        if abs(ishape) == 6:
-    
-            dxyz = array(-(lbox - cbox) * 0.5)
-            for i in range(self.nx):
-                dxyz[0] += cbox[0]
-                dxyz[1] = -(lbox[1] - cbox[1]) * 0.5
-                for j in range(self.ny):
-                    dxyz[1] += cbox[1]
-                    dxyz[2] = -(lbox[2] - cbox[2]) * 0.5
-                    for k in range(self.nz):
-                        dxyz[2] += cbox[2]
-                        l = 0
-                        #for m in range(len(mols_inp)):
-                        for m in range(mmols):
-                            if m >= len(mols_out):
-                                mols_out.append(MoleculeSet(m, 0,
-                                                            sname=mols_inp[m].name,
-                                                            stype='output'))
-                            for n in range(len(mols_inp[m])):
-                                mlast = len(mols_out[m])
-                                mols_out[m].addItem(Molecule(mindx=mlast,
-                                                             aname=mols_inp[m][n].name,
-                                                             atype='output'))
-                                matms = mols_inp[m][0].nitems
-                                for ia in range(matms):
-                                    #l += 1
-                                    mols_out[m].items[mlast].addItem(
-                                        Atom(aname=mols_inp[m][n][ia].name,
-                                             atype=mols_inp[m][n][ia].type,
-                                             aindx=ia,
-                                             #arvec=list(array(mols_inp[m][n][ia].getRvec() + dxyz))))
-                                             arvec=list(array(axyz0[l]) + dxyz)))
-                                    l += 1
-
-            if ishape < 0:
-                dxyz = array(-lbox * 0.5)
-                for i in range(self.nx):
-                    dxyz[0] += cbox[0]
-                    dxyz[1] = -lbox[1] * 0.5
-                    for j in range(self.ny):
-                        dxyz[1] += cbox[1]
-                        dxyz[2] = -lbox[2] * 0.5
-                        for k in range(self.nz):
-                            dxyz[2] += cbox[2]
-                            l = 0
-                            #for m in range(len(mols_inp)):
-                            for m in range(mmols):
-                                if m >= len(mols_out):
-                                    mols_out.append(MoleculeSet(m, 0,
-                                                                sname=mols_inp[m].name,
-                                                                stype='output'))
-                                for n in range(len(mols_inp[m])):
-                                    mlast = len(mols_out[m])
-                                    mols_out[m].addItem(Molecule(mindx=mlast,
-                                                                 aname=mols_inp[m][n].name,
-                                                                 atype='output'))
-                                    matms = mols_inp[m][0].nitems
-                                    for ia in range(matms):
-                                        #l += 1
-                                        mols_out[m].items[mlast].addItem(
-                                            Atom(aname=mols_inp[m][n][ia].name,
-                                                 atype=mols_inp[m][n][ia].type,
-                                                 aindx=ia,
-                                                 #arvec=list(array(mols_inp[m][n][ia].getRvec() + dxyz))))
-                                                 arvec=list(array(axyz0[l]) + dxyz)))
-                                        l += 1
-
-        else:
-    
-            cos30 = 0.866025403784
-    
-            cell = min(cbox)
-            cbox[0] = cell
-            cbox[1] = cell
-            cbox[2] = cell
-            lbox = array([cbox[0]*float(self.nx), cbox[1]*float(self.ny)*cos30, cbox[2]*float(self.nz)*cos30])
-    
-            gbox[0] = lbox[0]
-            gbox[1] = lbox[1]
-            gbox[2] = lbox[2]
-    
-            dxyz = array(-cbox * 0.5)
-    
-            dxyz[2] = -cbox[2] * cos30 * 0.5
-            for k in range(self.nz):
-                dxyz[2] += cbox[2] * cos30
-                dxyz[1] = -cbox[1] * cos30 * 0.5
-                dx = 0.0
-                nyd = k % 2
-                if nyd == 0:
-                    dxyz[1] += cbox[1] * cos30 / 3.0  # *0.25
-                    # dx = cbox[0]*0.25
-                else:
-                    dxyz[1] -= cbox[1] * cos30 / 3.0  # *0.25
-                    # dx = -cbox[0]*0.25
-                for j in range(self.ny):
-                    dxyz[1] += cbox[1] * cos30
-    
-                    dxyz[0] = -cbox[0] * 0.5
-                    nxd = j % 2
-                    if nxd == 0:
-                        dxyz[0] += cbox[0] * 0.25
-                    else:
-                        dxyz[0] -= cbox[0] * 0.25
-                    for i in range(self.nx):  # range(self.nx+nxd) :
-                        dxyz[0] += cbox[0]
-    
-                        l = 0
-                        #for m in range(len(mols_inp)):
-                        for m in range(mmols):
-                            if m >= len(mols_out):
-                                mols_out.append(MoleculeSet(m, 0,
-                                                            sname=mols_inp[m].name,
-                                                            stype='output'))
-                            for n in range(len(mols_inp[m])):
-                                mlast = len(mols_out[m])
-                                mols_out[m].addItem(Molecule(mindx=mlast,
-                                                             aname=mols_inp[m][n].name,
-                                                             atype='output'))
-                                matms = mols_inp[m][0].nitems
-                                for ia in range(matms):
-                                    #l += 1
-                                    mols_out[m].items[mlast].addItem(
-                                        Atom(aname=mols_inp[m][n][ia].name,
-                                             atype=mols_inp[m][n][ia].type,
-                                             aindx=ia,
-                                             #arvec=list(array(mols_inp[m][n][ia].getRvec() + dxyz))))
-                                             arvec = list(array(axyz0[l]) + dxyz)))
-                                    l += 1
-
-    # end Lattice.make(...)
-
-# end of class Lattice()
-
-

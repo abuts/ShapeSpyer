@@ -19,6 +19,9 @@ removed 'input_DTA_NC15H34_smiles.yaml'
 removed 'YAML_DTA_NC15H34_smiles.gro'
 removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'CLI_YAML.diff'
+removed 'new_conf.diff'
+removed 'new_logs.diff'
+removed 'new_yaml.diff'
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34 --alignz > DTA.log
 Looking for pattern: 'CLI_DTA_NC15H34*.gro' -> CLI_DTA_NC15H34*.gro ...

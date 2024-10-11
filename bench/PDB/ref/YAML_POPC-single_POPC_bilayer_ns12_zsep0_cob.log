@@ -12,11 +12,11 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'POPC-single.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 12, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['POPC'], 'npick': 1, 'resnm': 'POPC'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob', 'ext': '.pdb', 'file': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 1, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cob', 'radius': 0.5, 'turns': 0, 'type': 'bilayer'}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'POPC-single.pdb', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 12, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['POPC'], 'npick': 1, 'resnm': 'POPC'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob', 'ext': '.pdb', 'file': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': [1, 1.0, 1.0], 'lring': 1, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cob', 'radius': 0.5, 'turns': 0, 'type': 'bilayer'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'POPC-single.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb', 'base': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'POPC', 'names': ['POPC'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'bilayer', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cob', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 12, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'POPC-single.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb', 'base': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'POPC', 'names': ['POPC'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'bilayer', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 1, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cob', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 12, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'POPC-single.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb', 'base': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'POPC', 'names': ['POPC'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'bilayer', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cob', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 12, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'POPC-single.pdb', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb', 'base': 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob', 'ext': '.pdb', 'isbase': True}, 'molecule': {'resnm': 'POPC', 'names': ['POPC'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'bilayer', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 1, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cob', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 12, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -33,7 +33,7 @@ shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'POPC' =?= 'POPC' (rnames) ...
+shape.py::main(): names suffix = 'POPC' =?= 'POPC' (rnames)  based on unique names '['POPC']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -349,11 +349,11 @@ shape.py::main(): Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [
 shape.py::main(): Total number of molecules OUT = 288
 shape.py::main(): Molecule distribution = [288]
 
-MolecularSystem.init(): Input for box does not qualify as Vec3() - skipping ...
+MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
 
 shape.py::main(): MolSys resetting mass (a.u.) of all 38592 atoms -> 218901.4847999985 (isMassElems = True)
 
-shape.py::main(): MolSys initial Rcom = Vec3[34.27646896, 27.5, 0.0]
+shape.py::main(): MolSys initial Rcom = Vec3[34.27646896, 27.5, -0.0]
 shape.py::main(): MolSys initial Rcog = Vec3[34.96650704, 27.5, -0.0]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [0.48511844091713496, -6.322020694978444, -30.197709697979583] @ (21, 19361, 19310)
@@ -365,10 +365,32 @@ shape.py::main(): MolSys sbox = [71.09980182 67.64404139 70.3954194 ] -> [71.099
 shape.py::main(): MolSys hbox = [35.54990091 33.82202069 35.1977097 ]
 shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'POPC': box = [71.09980182 67.64404139 70.3954194 ] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-1.27343195, -0.68501725, -0.0]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.58339387, -0.68501725, -0.0]
+
 shape.py::main(): MolSys placing bounding box at [0. 0. 0.] ...
 
+Applying PBC to molecules in set 'POPC': box = [71.09980182 67.64404139 70.3954194 ] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-1.75855039, -0.0, -0.0]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[-1.06851231, -0.0, -0.0]
+
 shape.py::main(): MolSys final Rcob = Vec3[36.03501935, 27.5, 0.0]
-shape.py::main(): MolSys final Rcom = Vec3[-1.75855039, 0.0, -0.0]
+shape.py::main(): MolSys final Rcom = Vec3[-1.75855039, -0.0, -0.0]
 shape.py::main(): MolSys final Rcog = Vec3[-1.06851231, -0.0, -0.0]
 
 pdbFile.writeOutMols(): Ready for writing PDB file './YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb' ...

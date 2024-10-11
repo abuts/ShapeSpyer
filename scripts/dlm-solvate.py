@@ -59,8 +59,6 @@ michael.seaton@stfc.ac.uk, 17/04/24
 """
 from docopt import docopt
 from tqdm import tqdm
-import dlmconfigread as dlmc
-import dlmfieldread as dlmf
 import yaml
 import math
 from fractions import Fraction
@@ -69,6 +67,404 @@ import sys
 import shutil
 import numpy as np
 import itertools
+
+def read_config(filename): 
+    """Reads DL_MESO_DPD CONFIG file to find information about particles at initial configuration"""
+
+    # inputs:
+    #   filename        name of CONFIG file to start reading
+    # outputs:
+    #   calcname        name of calculation from first line of CONFIG file
+    #   levcfg          key for level of information available in CONFIG file per particle (0 = positions,
+    #                   1 = positions and velocities, 2 = positions, velocities and forces)
+    #   incom           key about type of boundary condition (normally ignored as all DL_MESO_DPD
+    #                   simulations use orthorhombic boxes, but zero value means no bounding box provided:
+    #                   need to estimate its size)
+    #   dimx            length of simulation box in x-direction
+    #   dimy            length of simulation box in y-direction
+    #   dimz            length of simulation box in z-direction
+    #   particledata    particle data read from CONFIG file: global particle ID, species name, position 
+    #                   (x, y, z), velocity (vx, vy, vz) if available, force (fx, fy, fz) if available 
+    #                   for each particle (sorted by global ID)
+    
+    calcname = ''
+    levcfg = 0
+    incom = 0
+    dimx = dimy = dimz = 0.0
+    particledata = []
+
+    try:
+        with open(filename) as file:
+            content = file.read().splitlines()
+
+        calcname = content[0][0:80]
+        nbeads = 0
+
+    # first find information level and boundary condition keys
+    
+        words = content[1].replace(',',' ').replace('\t',' ').lower().split()
+        if len(words)>1:
+            levcfg = int(words[0])
+            incom = int(words[1])
+        else:
+            sys.exit("ERROR: Cannot find information or boundary keys in CONFIG file")
+    
+    # if available, get hold of number of particles from same line
+    
+        if len(words)>2:
+            nbeads = int(words[2])
+    
+    # if boundary condition key is greater than zero, read in boundary box size
+    # (if not, will need to estimate the box size later on)
+    
+        if incom>0:
+            words = content[2].replace(',',' ').replace('\t',' ').lower().split()
+            dimx = float(words[0])
+            words = content[3].replace(',',' ').replace('\t',' ').lower().split()
+            dimy = float(words[1])
+            words = content[4].replace(',',' ').replace('\t',' ').lower().split()
+            dimz = float(words[2])
+
+    # work out number of particles based on number of remaining lines
+    # (and check against number in line 2 if available)
+    
+        headersize = 5 if incom>0 else 2
+        nsyst = (len(content) - headersize) // (levcfg+2)
+    
+        if nbeads>0 and nbeads!=nsyst:
+            print("WARNING: Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
+    
+    # read in particle data
+    
+        for i in range(nsyst):
+            framedata = np.zeros(3*(levcfg+1))
+            words = content[headersize+(levcfg+2)*i].replace(',',' ').replace('\t',' ').split()
+            namspe = words[0]
+            gindex = int(words[1])
+            words = content[headersize+(levcfg+2)*i+1].replace(',',' ').replace('\t',' ').lower().split()
+            framedata[0] = float(words[0])
+            framedata[1] = float(words[1])
+            framedata[2] = float(words[2])
+            if levcfg>0:
+                words = content[headersize+(levcfg+2)*i+2].replace(',',' ').replace('\t',' ').lower().split()
+                framedata[3] = float(words[0])
+                framedata[4] = float(words[1])
+                framedata[5] = float(words[2])
+            if levcfg>1:
+                words = content[headersize+(levcfg+2)*i+3].replace(',',' ').replace('\t',' ').lower().split()
+                framedata[6] = float(words[0])
+                framedata[7] = float(words[1])
+                framedata[8] = float(words[2])
+            partdata = [gindex, namspe]
+            partdata += tuple(framedata)
+            particledata.append(partdata)
+        
+    # sort particle data by global ID
+    
+        particledata = sorted(particledata, key = lambda x: x[0])
+
+    # if boundary key is zero and no box size defined,
+    # estimate box size based on particle positions
+    
+        if incom==0:
+            L = np.array([np.round(max(x[i] for x in particledata) - min(x[i] for x in particledata), 0) for i in range(2, 5)])
+            dimx = L[0]
+            dimy = L[1]
+            dimz = L[2]
+
+    except FileNotFoundError:
+        print("ERROR: Cannot open CONFIG file")
+    
+    return calcname, levcfg, incom, dimx, dimy, dimz, particledata
+    
+def read_field(filename):
+    """Reads DL_MESO_DPD FIELD file to find information about particles, molecules, interactions and external fields"""
+
+    # inputs:
+    #   filename        name of FIELD file to start reading
+    # outputs:
+    #   calcname        name of calculation from first line of FIELD file
+    #   speciesprop     information about all available species: name, mass, charge, (non-bonded) population,
+    #                   frozen property for each species
+    #   moleculeprop    information about all available molecules: name, population, bead species, initial
+    #                   insertion positions, bonds, constraints, angles, dihedrals, isomer switch
+    #   interactprop    information about all available pairwise interactions: names of both bead species,
+    #                   functional form, parameters (including lengthscale or cutoff distance)
+    #   thermprop       information about all available thermostat function properties: names of both bead
+    #                   species, functional form of dissipative switching function, dissipative force parameter,
+    #                   lengthscale parameters (including cutoff distance)
+    
+    calcname = ''
+    speciesprop = []
+    moleculeprop = []
+    interactprop = []
+    thermprop = []
+
+    try:
+        with open(filename) as file:
+            content = file.read().splitlines()
+
+        numspe = 0
+        numpot = 0
+        numspot = 0
+        numtherm = 0
+        moldef = 0
+        speciesnames = []
+    
+        calcname = content[0][0:80]
+
+    # check for close directive and discard any lines after this one
+
+        endline = 0
+        for i in range(1, len(content)):
+            words = content[i].replace(',',' ').replace('\t',' ').lower().split()
+            if len(words)>0:
+                if words[0].startswith('close'):
+                    endline = i + 1
+                    break
+    
+        content = content[0:endline]
+    
+    # first search for particle species types, also put together list of species names for checking of molecules
+    
+        for i in range(1, len(content)):
+            words = content[i].replace(',',' ').replace('\t',' ').lower().split()
+            if(len(words)>0):
+                if(words[0].startswith('species')):
+                    numspe = int(words[1])
+                    for j in range(numspe):
+                        mass = 0.0
+                        charge = 0.0
+                        pop = 0
+                        lfrzn = False
+                        words = content[i+j+1].replace(',',' ').replace('\t',' ').split()
+                        namspe = words[0][0:8]
+                        mass = float(words[1])
+                        charge = float(words[2])
+                        if(len(words)>3):
+                            pop = int(words[3])
+                        if(len(words)>4):
+                            lfrzn = (int(words[4])>0)
+                        speciesprop.append([namspe, mass, charge, pop, lfrzn])
+                        speciesnames.append(namspe)
+                    break
+                
+    # now search for information about molecules
+    
+        linecount = 0
+        for i in range(1, len(content)):
+            words = content[i].replace(',',' ').replace('\t',' ').lower().split()
+            if(len(words)>0):
+                if(words[0].startswith('molecul')):
+                    moldef = int(words[1])
+                    for j in range(moldef):
+                        molpop = 0
+                        molspec = []
+                        molpos = []
+                        molbond = []
+                        molcon = []
+                        molang = []
+                        moldhd = []
+                        isomer = True
+                        words = content[i+linecount+1].replace(',',' ').replace('\t',' ').split()
+                        nammol = words[0][0:8]
+                        linecount += 1
+                        while i+linecount+1:
+                            words = content[i+linecount+1].replace(',',' ').replace('\t',' ').split()
+                            if(words[0].lower().startswith('nummol')):
+                                molpop = int(words[1])
+                                linecount += 1
+                            elif(words[0].lower().startswith('bead')):
+                                numbead = int(words[1])
+                                linecount += 1
+                                x0 = 0.0
+                                y0 = 0.0
+                                z0 = 0.0
+                                for k in range(numbead):
+                                    words = content[i+linecount+1].replace(',',' ').replace('\t',' ').split()
+                                    if words[0][0:8] not in speciesnames:
+                                        sys.exit("Species "+words[0]+" in molecule "+str(j+1)+" not defined in FIELD file.")
+                                    molspec.append(words[0][0:8])
+                                    x = float(words[1]) if len(words)>1 else 0.0
+                                    y = float(words[2]) if len(words)>2 else 0.0
+                                    z = float(words[3]) if len(words)>3 else 0.0
+                                    x0 += x
+                                    y0 += y
+                                    z0 += z
+                                    molpos.append([x,y,z])
+                                    linecount += 1
+                                x0 = x0 / float(numbead)
+                                y0 = y0 / float(numbead)
+                                z0 = z0 / float(numbead)
+                                for k in range(numbead):
+                                    molpos[k][0] = molpos[k][0] - x0
+                                    molpos[k][1] = molpos[k][1] - y0
+                                    molpos[k][2] = molpos[k][2] - z0
+                            elif(words[0].lower().startswith('bond')):
+                                numbond = int(words[1])
+                                linecount += 1
+                                for k in range(numbond):
+                                    words = content[i+linecount+1].replace(',',' ').replace('\t',' ').lower().split()
+                                    bondtype = words[0][0:4]
+                                    bond1 = int(words[1])
+                                    bond2 = int(words[2])
+                                    abond = float(words[3]) if len(words)>3 else 0.0
+                                    bbond = float(words[4]) if len(words)>4 else 0.0
+                                    cbond = float(words[5]) if len(words)>5 else 0.0
+                                    dbond = float(words[6]) if len(words)>6 else 0.0
+                                    molbond.append([bondtype, bond1, bond2, abond, bbond, cbond, dbond])
+                                    linecount += 1
+                            elif(words[0].lower().startswith('cons')):
+                                numcon = int(words[1])
+                                linecount += 1
+                                for k in range(numcon):
+                                    words = content[i+linecount+1].replace(',',' ').replace('\t',' ').split()
+                                    con1 = int(words[1])
+                                    con2 = int(words[2])
+                                    conlen = float(words[3])
+                                    molcon.append([con1, con2, conlen])
+                                    linecount += 1
+                            elif(words[0].lower().startswith('angle')):
+                                numang = int(words[1])
+                                linecount += 1
+                                for k in range(numang):
+                                    words = content[i+linecount+1].replace(',',' ').replace('\t',' ').lower().split()
+                                    angtype = words[0][0:4]
+                                    ang1 = int(words[1])
+                                    ang2 = int(words[2])
+                                    ang3 = int(words[3])
+                                    aang = float(words[4]) if len(words)>4 else 0.0
+                                    bang = float(words[5]) if len(words)>5 else 0.0
+                                    cang = float(words[6]) if len(words)>6 else 0.0
+                                    dang = float(words[7]) if len(words)>7 else 0.0
+                                    molang.append([angtype, ang1, ang2, ang3, aang, bang, cang, dang])
+                                    linecount += 1
+                            elif(words[0].lower().startswith('dihed')):
+                                numdhd = int(words[1])
+                                linecount += 1
+                                for k in range(numdhd):
+                                    words = content[i+linecount+1].replace(',',' ').replace('\t',' ').lower().split()
+                                    dhdtype = words[0][0:4]
+                                    dhd1 = int(words[1])
+                                    dhd2 = int(words[2])
+                                    dhd3 = int(words[3])
+                                    dhd4 = int(words[4])
+                                    adhd = float(words[5]) if len(words)>5 else 0.0
+                                    bdhd = float(words[6]) if len(words)>6 else 0.0
+                                    cdhd = float(words[7]) if len(words)>7 else 0.0
+                                    ddhd = float(words[8]) if len(words)>8 else 0.0
+                                    moldhd.append([dhdtype, dhd1, dhd2, dhd3, dhd4, adhd, bdhd, cdhd, ddhd])
+                                    linecount +=    1
+                            elif (words[0].lower().startswith('no') and words[1].lower().startswith('iso')):
+                                isomer = False
+                                linecount += 1
+                            elif(words[0].lower().startswith('finish')):
+                                linecount += 1
+                                break
+                        moleculeprop.append([nammol, molpop, molspec, molpos, molbond, molcon, molang, moldhd, isomer])
+                    break
+
+    # now search for information about interactions (standard) and thermostat properties
+    
+        for i in range(1, len(content)):
+            words = content[i].replace(',',' ').replace('\t',' ').lower().split()
+            if(len(words)>0):
+                if(words[0].startswith('interact')):
+                    numpot = int(words[1])
+                    for j in range(numpot):
+                        words = content[i+j+1].replace(',',' ').replace('\t',' ').split()
+                        namspe1 = words[0][0:8]
+                        if namspe1 not in speciesnames:
+                            sys.exit("Species "+namspe1+" in interaction "+str(j+1)+" not defined in FIELD file.")
+                        namspe2 = words[1][0:8]
+                        if namspe2 not in speciesnames:
+                            sys.exit("Species "+namspe2+" in interaction "+str(j+1)+" not defined in FIELD file.")
+                        pottype = words[2].lower()
+                        if pottype.startswith('lj'):
+                            interactprop.append([namspe1, namspe2, 'lj', float(words[3]), float(words[4])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[5]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('wca'):
+                            interactprop.append([namspe1, namspe2, 'wca', float(words[3]), float(words[4])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[5]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('dpd'):
+                            interactprop.append([namspe1, namspe2, 'dpd', float(words[3]), float(words[4])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[5]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('mors'):
+                            interactprop.append([namspe1, namspe2, 'mors', float(words[3]), float(words[4]), float(words[5]), float(words[6])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[7]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('gas'):
+                            interactprop.append([namspe1, namspe2, 'gas', float(words[3]), float(words[4]), float(words[5])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[6]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('brow'):
+                            interactprop.append([namspe1, namspe2, 'brow', float(words[3]), float(words[4]), float(words[5]), float(words[6])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[7]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('ndpd'):
+                            interactprop.append([namspe1, namspe2, 'ndpd', float(words[3]), float(words[4]), float(words[5]), float(words[6])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[7]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('mdpd'):
+                            interactprop.append([namspe1, namspe2, 'mdpd', float(words[3]), float(words[4]), float(words[5]), float(words[6])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[7]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('gmdp'):
+                            interactprop.append([namspe1, namspe2, 'gmdp', float(words[3]), float(words[4]), float(words[5]), float(words[6]), float(words[7]), float(words[8])])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[9]), 0.0, 0.0, 0.0])
+                        elif pottype.startswith('tab'):
+                            interactprop.append([namspe1, namspe2, 'tab'])
+                            thermprop.append([namspe1, namspe2, 'quad', float(words[3])])
+                        else:
+                            sys.exit("Type of interaction "+str(j+1)+" not recognised from FIELD file.")
+                    break
+
+        for i in range(1, len(content)):
+            words = content[i].replace(',',' ').replace('\t',' ').lower().split()
+            if(len(words)>0):
+                if(words[0].startswith('therm')):
+                    numtherm = int(words[1])
+                    for j in range(numtherm):
+                        words = content[i+j+1].replace(',',' ').replace('\t',' ').split()
+                        namspe1 = words[0][0:8]
+                        if namspe1 not in speciesnames:
+                            sys.exit("Species "+namspe1+" in thermostat specification "+str(j+1)+" not defined in FIELD file.")
+                        namspe2 = words[1][0:8]
+                        if namspe2 not in speciesnames:
+                            sys.exit("Species "+namspe2+" in thermostat specification "+str(j+1)+" not defined in FIELD file.")
+                        thermtype = words[2].lower()
+                        # check if entry already exists in thermostat properties list
+                        therm = -1
+                        for k in range(len(thermprop)):
+                            if (thermprop[i][0]==namspe1 and thermprop[i][1]==namspe2) or (thermprop[i][0]==namspe2 and thermprop[i][1]==namspe1):
+                                therm = k
+                        if thermtype.startswith('quad'):
+                            if therm>=0:
+                                thermprop[therm][2] = 'quad'
+                                thermprop[therm][4] = float(words[3])
+                            else:
+                                thermprop.append([namspe1, namspe2, 'quad', 0.0, float(words[3]), 0.0, 0.0])
+                        elif thermtype.startswith('pow'):
+                            if therm>=0:
+                                thermprop[therm][2] = 'pow' if float(words[4])!=2.0 else 'quad'
+                                thermprop[therm][4] = float(words[3])
+                                thermprop[therm][5] = float(words[4]) if float(words[4])!=2.0 else 0.0
+                            else:
+                                thermprop.append([namspe1, namspe2, 'pow', 0.0, float(words[3]), float(words[4]), 0.0])
+                        elif thermtype.startswith('rpow'):
+                            if therm>=0:
+                                thermprop[therm][2] = 'rpow'
+                                thermprop[therm][4] = float(words[3])
+                                thermprop[therm][5] = float(words[4])
+                                thermprop[therm][6] = float(words[5])
+                            else:
+                                thermprop.append([namspe1, namspe2, 'rpow', 0.0, float(words[3]), float(words[4]), float(words[5])])
+                        elif thermtype.startswith('tab'):
+                            if therm>=0:
+                                thermprop[therm][2] = 'tab'
+                            else:
+                                thermprop.append([namspe1, namspe2, 'tab', 0.0, 0.0, 0.0, 0.0])
+                    break
+
+    except FileNotFoundError:
+        print("ERROR: Cannot open FIELD file")
+
+    return calcname, speciesprop, moleculeprop, interactprop, thermprop
 
 def config_write(fw, text, levcfg, dimx, dimy, dimz, particledata, lscale, vscale, fscale):
 
@@ -169,7 +565,7 @@ if __name__ == '__main__':
         
     if confin != None:
         try:
-            calcname, levcfg, incom, dimx, dimy, dimz, particledata = dlmc.read_config(confin)
+            calcname, levcfg, incom, dimx, dimy, dimz, particledata = read_config(confin)
         except FileNotFoundError:
             print("ERROR: Cannot open/find CONFIG file")
     else:
@@ -198,7 +594,7 @@ if __name__ == '__main__':
         
     if fieldin != None:
         try:
-            calcname, speciesprop, moleculeprop, interactprop, surfaceprop, thermprop, frozenprop, externprop = dlmf.read_field(fieldin)
+            calcname, speciesprop, moleculeprop, interactprop, thermprop = read_field(fieldin)
         except FileNotFoundError:
             print("ERROR: Cannot open/find FIELD file")
     else:
@@ -484,7 +880,7 @@ if __name__ == '__main__':
         charge = speciesprop[spec][2]
         pop = beadpop[spec]
         lfrzn = 1 if speciesprop[spec][4] else 0
-        sf += "{0:s} {1:f} {2:f} {3:d} {4:d}\n".format(name, mass, charge, pop, lfrzn)
+        sf += "{0:8s} {1:f} {2:f} {3:d} {4:d}\n".format(name, mass, charge, pop, lfrzn)
     sf += "\n"
     
     nmoldef = 0
@@ -501,7 +897,7 @@ if __name__ == '__main__':
                 sf += "nummols {0:d}\n".format(molepop[mol])
                 sf += "beads {0:d}\n".format(len(moleculeprop[mol][2]))
                 for i in range(len(moleculeprop[mol][2])):
-                    sf += "{0:s} {1:f} {2:f} {3:f}\n".format(moleculeprop[mol][2][i], moleculeprop[mol][3][i][0], moleculeprop[mol][3][i][1], moleculeprop[mol][3][i][2])
+                    sf += "{0:8s} {1:f} {2:f} {3:f}\n".format(moleculeprop[mol][2][i], moleculeprop[mol][3][i][0], moleculeprop[mol][3][i][1], moleculeprop[mol][3][i][2])
                 if len(moleculeprop[mol][4])>0:
                     sf += "bonds {0:d}\n".format(len(moleculeprop[mol][4]))
                     for i in range(len(moleculeprop[mol][4])):
@@ -525,7 +921,7 @@ if __name__ == '__main__':
     
     sf += "INTERACTIONS {0:d}\n".format(len(interactprop))
     for i in range(len(interactprop)):
-        sf += "{0:s} {1:s} {2:s}".format(interactprop[i][0], interactprop[i][1], interactprop[i][2])
+        sf += "{0:8s} {1:8s} {2:s}".format(interactprop[i][0], interactprop[i][1], interactprop[i][2])
         for j in range(len(interactprop[i])-3):
             sf += " {0:f}".format(interactprop[i][3+j])
         sf += " {0:f}\n".format(thermprop[i][3])

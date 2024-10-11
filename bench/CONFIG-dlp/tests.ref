@@ -19,6 +19,8 @@ removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
 removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'CLI_YAML.diff'
+removed 'new_logs.diff'
+removed 'new_yaml.diff'
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
 Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...

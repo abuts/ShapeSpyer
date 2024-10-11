@@ -19,6 +19,8 @@ removed 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb'
 removed 'CLI_YAML.diff'
+removed 'new_logs.diff'
+removed 'new_yaml.diff'
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob --rev > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...

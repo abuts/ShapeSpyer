@@ -3,7 +3,7 @@
 OTIME=''
 BENCH=''
 SNAME="${0##*/}"
-TDIRS="$(find "./" -mindepth 1 -maxdepth 1 -type d | sed 's/.\///g')"
+TDIRS="$(find "./" -mindepth 1 -maxdepth 1 -type d | sed 's/.\///g' | sed 's/\///g')"
 #TDIRS='SDS CTA CONFIG-dlp FIELD-dlm PDB namd'
 
 #AB: just a test
@@ -100,7 +100,7 @@ else
     for d in $TDIRS; do
       cd $d
       echo "In $d : removing CLI* YAML* *yaml *log *txt *diff"
-      rm CLI* YAML* *yaml *log *txt *diff
+      rm CLI* YAML* *yaml *log *txt *diff*
       if [ ! -z "$RB" ]; then
         echo "In $d : removing backups..."
         rm -rv *bkp
@@ -109,8 +109,8 @@ else
       cd ../
     done
 
-    echo "In bench (./) : removing *log *txt *diff"
-    rm *log *txt *diff
+    echo "In bench (./) : removing *log *txt *diff*"
+    rm *log *txt *diff*
     echo
     echo "Cleaning done, but check for subdir 'fails' in each subdir!"
     exit 0
@@ -158,10 +158,42 @@ else
       du -hs ref-bkp
       du -hs ref
 
+      [[ -f ./new_conf.diffs ]] && rm -v ./new_conf.diffs
+      [[ -f ./new_yaml.diffs ]] && rm -v ./new_yaml.diffs
+      [[ -f ./new_logs.diffs ]] && rm -v ./new_logs.diffs
+
+      # check the new outputs against the old ones:
+      #for f in $(ls -A 'ref-bkp'); do [[ ! "${f:(-4)}" =~ ^(yaml|.yml|.log)$ ]] && [[ "$(diff -q ref-bkp/${f} ref/${f})" != "" ]] && echo "File '${f}' altered upon renewal!"; done;
+      for f in $(ls -A 'ref-bkp'); do
+        if [ -f ref/${f} ]; then
+          if [[ ! "${f:(-4)}" =~ ^(yaml|.yml|.log)$ ]]; then
+            if [ "$(diff -q ref-bkp/${f} ref/${f})" != "" ]; then
+              echo "File '${f}' altered upon renewal!" >> ./new_conf.diffs
+            fi
+          elif [[ "${f:(-4)}" =~ ^(yaml|.yml)$ ]]; then
+            if [ "$(diff -q ref-bkp/${f} ref/${f})" != "" ]; then
+              echo "File '${f}' altered upon renewal!" >> ./new_yaml.diffs
+            fi
+          elif [[ "${f:(-4)}" == ".log" ]]; then
+            if [ "$(diff -q ref-bkp/${f} ref/${f})" != "" ]; then
+              echo "File '${f}' altered upon renewal!" >> ./new_logs.diffs
+            fi
+          fi
+        else
+          echo "File '${f}' missing upon renewal!" >> ./new_conf.diffs
+        fi
+      done
+
+      if [ -f ./new_conf.diffs ]; then
+        echo
+        echo "In $d : some of new configs DIFFER - check report in 'new_conf.diffs'..."
+        echo
+      fi
+
       echo "In $d : running tests..."
       ${OTIME}./tests.bsh ${BENCH} > tests.txt 2>&1
       if [ -d fails ]; then
-        echo "In $d : some tests FAILED (check subdirectory 'fails')..."
+        echo "In $d : some of new tests FAILED - check subdirectory 'fails'..."
       else
         mv -v tests.txt tests.ref
         echo "In $d : ALL new tests PASSED..."

@@ -40,5 +40,3 @@ pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 
 Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf' not found! - NEW TEST CASE CREATED
 
-503.41user 0.55system 8:24.05elapsed 99%CPU (0avgtext+0avgdata 67180maxresident)k
-0inputs+21256outputs (3major+39310minor)pagefaults 0swaps

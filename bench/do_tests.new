@@ -1,0 +1,89 @@
+
+Working on tests in CONFIG-dlp
+FIELD-dlm
+namd
+CTA
+SDS
+PDB
+
+In CONFIG-dlp : backing-up ref -> ref-bkp (will be renewed!)
+renamed 'inp' -> 'inp-bkp'
+In CONFIG-dlp : removing inp/*yaml (will be renewed!)
+In CONFIG-dlp : renewing reference outputs...
+In CONFIG-dlp : check the sizes of input and reference directories:
+116K	inp-bkp
+116K	inp
+20M	ref-bkp
+20M	ref
+In CONFIG-dlp : running tests...
+renamed 'tests.txt' -> 'tests.ref'
+In CONFIG-dlp : ALL new tests PASSED...
+
+In FIELD-dlm : backing-up ref -> ref-bkp (will be renewed!)
+renamed 'inp' -> 'inp-bkp'
+In FIELD-dlm : removing inp/*yaml (will be renewed!)
+In FIELD-dlm : renewing reference outputs...
+In FIELD-dlm : check the sizes of input and reference directories:
+76K	inp-bkp
+76K	inp
+4.1M	ref-bkp
+4.2M	ref
+In FIELD-dlm : running tests...
+renamed 'tests.txt' -> 'tests.ref'
+In FIELD-dlm : ALL new tests PASSED...
+
+In namd : backing-up ref -> ref-bkp (will be renewed!)
+renamed 'inp' -> 'inp-bkp'
+In namd : removing inp/*yaml (will be renewed!)
+In namd : renewing reference outputs...
+In namd : check the sizes of input and reference directories:
+60K	inp-bkp
+60K	inp
+11M	ref-bkp
+11M	ref
+In namd : running tests...
+renamed 'tests.txt' -> 'tests.ref'
+In namd : ALL new tests PASSED...
+
+In CTA : backing-up ref -> ref-bkp (will be renewed!)
+renamed 'inp' -> 'inp-bkp'
+In CTA : removing inp/*yaml (will be renewed!)
+In CTA : renewing reference outputs...
+In CTA : check the sizes of input and reference directories:
+132K	inp-bkp
+132K	inp
+13M	ref-bkp
+13M	ref
+
+In CTA : some of new configs DIFFER - check report in 'new_conf.diffs'...
+
+In CTA : running tests...
+renamed 'tests.txt' -> 'tests.ref'
+In CTA : ALL new tests PASSED...
+
+In SDS : backing-up ref -> ref-bkp (will be renewed!)
+renamed 'inp' -> 'inp-bkp'
+In SDS : removing inp/*yaml (will be renewed!)
+In SDS : renewing reference outputs...
+In SDS : check the sizes of input and reference directories:
+136K	inp-bkp
+136K	inp
+21M	ref-bkp
+21M	ref
+In SDS : running tests...
+renamed 'tests.txt' -> 'tests.ref'
+In SDS : ALL new tests PASSED...
+
+In PDB : backing-up ref -> ref-bkp (will be renewed!)
+renamed 'inp' -> 'inp-bkp'
+In PDB : removing inp/*yaml (will be renewed!)
+In PDB : renewing reference outputs...
+In PDB : check the sizes of input and reference directories:
+196K	inp-bkp
+196K	inp
+43M	ref-bkp
+44M	ref
+In PDB : running tests...
+renamed 'tests.txt' -> 'tests.ref'
+In PDB : ALL new tests PASSED...
+

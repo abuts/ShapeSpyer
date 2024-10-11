@@ -1,0 +1,312 @@
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34  > DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_DTA_NC15H34*.gro' -> CLI_DTA_NC15H34*.gro ...
+ls: CLI_DTA_NC15H34*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+DTA.log -> CLI_DTA_.log
+
+Input file 'input_DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34 --alignz > DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_DTA_NC15H34*.gro' -> CLI_DTA_NC15H34*.gro ...
+ls: CLI_DTA_NC15H34*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+DTA.log -> CLI_DTA_.log
+
+Input file 'input_DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N   > DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_DTA_C15H34N*.gro' -> CLI_DTA_C15H34N*.gro ...
+ls: CLI_DTA_C15H34N*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+DTA.log -> CLI_DTA_.log
+
+Input file 'input_DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N --alignz > DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_DTA_C15H34N*.gro' -> CLI_DTA_C15H34N*.gro ...
+ls: CLI_DTA_C15H34N*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+DTA.log -> CLI_DTA_.log
+
+Input file 'input_DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SDS,DTA  > SDS-DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-DTA_SDS,DTA*.gro' -> CLI_SDS-DTA_SDS-DTA*.gro ...
+ls: CLI_SDS-DTA_SDS-DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-DTA.log -> CLI_SDS-DTA_.log
+
+Input file 'input_SDS-DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SO4C12,NC15H34  > SDS-DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-DTA_SO4C12,NC15H34*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
+ls: CLI_SDS-DTA_SO4C12-NC15H34*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-DTA.log -> CLI_SDS-DTA_.log
+
+Input file 'input_SDS-DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [SO4C12,NC15H34] --alignz > SDS-DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-DTA_[SO4C12,NC15H34]*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
+ls: CLI_SDS-DTA_SO4C12-NC15H34*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-DTA.log -> CLI_SDS-DTA_.log
+
+Input file 'input_SDS-DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [NC15H34,SO4C12] --alignz > SDS-DTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-DTA_[NC15H34,SO4C12]*.gro' -> CLI_SDS-DTA_NC15H34-SO4C12*.gro ...
+ls: CLI_SDS-DTA_NC15H34-SO4C12*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-DTA.log -> CLI_SDS-DTA_.log
+
+Input file 'input_SDS-DTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA10  > CTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_CTA_CTA10*.gro' -> CLI_CTA_CTA10*.gro ...
+ls: CLI_CTA_CTA10*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CTA.log -> CLI_CTA_.log
+
+Input file 'input_CTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C13H30N  > CTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_CTA_C13H30N*.gro' -> CLI_CTA_C13H30N*.gro ...
+ls: CLI_CTA_C13H30N*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CTA.log -> CLI_CTA_.log
+
+Input file 'input_CTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC13H30 --alignz > CTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_CTA_NC13H30*.gro' -> CLI_CTA_NC13H30*.gro ...
+ls: CLI_CTA_NC13H30*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CTA.log -> CLI_CTA_.log
+
+Input file 'input_CTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC19H42 --alignz > CTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_CTA_NC19H42*.gro' -> CLI_CTA_NC19H42*.gro ...
+ls: CLI_CTA_NC19H42*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CTA.log -> CLI_CTA_.log
+
+Input file 'input_CTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA16  > CTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_CTA_CTA16*.gro' -> CLI_CTA_CTA16*.gro ...
+ls: CLI_CTA_CTA16*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CTA.log -> CLI_CTA_.log
+
+Input file 'input_CTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C19H42N  > CTA.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_CTA_C19H42N*.gro' -> CLI_CTA_C19H42N*.gro ...
+ls: CLI_CTA_C19H42N*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+CTA.log -> CLI_CTA_.log
+
+Input file 'input_CTA_.yaml' not found in ./ nor './inp'!
+Input file 'input_CTA_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --rev > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --rev > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --mint=0 --mext=46 > NC15H34_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
+ls: CLI_NC15H34_smiles_az_DTA*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+NC15H34_smiles_az.log -> CLI_NC15H34_smiles_az_.log
+
+Input file 'input_NC15H34_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+

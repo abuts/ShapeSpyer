@@ -33,7 +33,7 @@ shape.py::main(): Number of requested unique molecules (1) =/= number of given m
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'SO4C12-NC15H34' =?= 'SO4C12-NC15H34' (rnames) ...
+shape.py::main(): names suffix = 'SO4C12-NC15H34' =?= 'SO4C12-NC15H34' (rnames)  based on unique names '['SO4C12', 'NC15H34']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -249,7 +249,7 @@ Smiles.getTopology(): Partial topology for SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC'
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(16, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('C', 12), ('O', 4), ('S', 1)], 17 in total
+with counts = [('S', 1), ('C', 12), ('O', 4)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -1355,7 +1355,7 @@ shape.py::main(): Added new molecule 1 based on SMILES '[N+](C)(C)(C)CCCCCCCCCCC
 shape.py::main(): MolSys resetting mass (a.u.) of all 493 atoms -> 493.8252 (isMassElems = True)
 
 shape.py::main(): MolSys initial Rcom = Vec3[0.01301057, 0.01275065, 1.05433606]
-shape.py::main(): MolSys initial Rcog = Vec3[0.01458221, 0.01473074, 0.92848826]
+shape.py::main(): MolSys initial Rcog = Vec3[0.01573088, 0.01355228, 0.9240402]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-0.16216076014557282, -0.18636916558607478, 0.0] @ (56, 54, 41)
 MolecularSystem.getDims(): min_xyz, min_ids = [0.19092769884897817, 0.18656837748560878, 1.8405922097421645] @ (45, 48, 1)
@@ -1366,11 +1366,29 @@ shape.py::main(): MolSys sbox = [1.35308846 1.37293754 2.84059221] -> [1.3530884
 shape.py::main(): MolSys hbox = [0.67654423 0.68646877 1.4202961 ]
 shape.py::main(): MolSys orig = [0.67654423 0.68646877 1.4202961 ] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'SDS': box = [1.35308846 1.37293754 2.84059221] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+Applying PBC to molecules in set 'DTA': box = [1.35308846 1.37293754 2.84059221] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[0.01301057, 0.01275065, 1.05433606]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.01573088, 0.01355228, 0.9240402]
+
 shape.py::main(): MolSys placing structure COG at [0.67654423 0.68646877 1.4202961 ] ...
 
-shape.py::main(): MolSys final Rcob = Vec3[0.67634549, 0.67183763, 1.41210395]
-shape.py::main(): MolSys final Rcom = Vec3[0.67497258, 0.68448868, 1.5461439]
-shape.py::main(): MolSys final Rcog = Vec3[0.6776929, 0.68529031, 1.41584804]
+Applying PBC to molecules in set 'SDS': box = [1.35308846 1.37293754 2.84059221] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+Applying PBC to molecules in set 'DTA': box = [1.35308846 1.37293754 2.84059221] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.00272032, -0.00080163, 0.13029586]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, 0.0, 0.0]
+
+shape.py::main(): MolSys final Rcob = Vec3[0.67519682, 0.67301609, 1.41655201]
+shape.py::main(): MolSys final Rcom = Vec3[0.67382391, 0.68566714, 1.55059196]
+shape.py::main(): MolSys final Rcog = Vec3[0.67654423, 0.68646877, 1.4202961]
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' from line # 0 ...

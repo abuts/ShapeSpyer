@@ -1,0 +1,336 @@
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r C12SO4 --alignz > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS_C12SO4*.gro' -> CLI_SDS_C12SO4*.gro ...
+ls: CLI_SDS_C12SO4*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r SO4C12 --alignz > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS_SO4C12*.gro' -> CLI_SDS_SO4C12*.gro ...
+ls: CLI_SDS_SO4C12*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ring -r SDS -l 15 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+ls: CLI_SDS-single2_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ball -r SDS -l 15 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+ls: CLI_SDS-single2_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+ls: CLI_SDS-single2_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+ls: CLI_SDS-single2_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz --rev > SDS-single2.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+ls: CLI_SDS-single2_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS-single2.log -> CLI_SDS-single2_.log
+
+Input file 'input_SDS-single2_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+ls: CLI_SO4C12_smiles_az_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SO4C12_smiles_az.log -> CLI_SO4C12_smiles_az_.log
+
+Input file 'input_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+

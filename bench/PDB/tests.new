@@ -1258,5 +1258,3 @@ renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A
 renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
 removed 'CLI_YAML.diff'
-51.35user 14.34system 0:44.57elapsed 147%CPU (0avgtext+0avgdata 51692maxresident)k
-0inputs+89448outputs (46major+637208minor)pagefaults 0swaps

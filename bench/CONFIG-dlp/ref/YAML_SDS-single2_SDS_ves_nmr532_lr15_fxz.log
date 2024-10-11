@@ -12,11 +12,11 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SDS-single2.gro', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'ext': '.dlp', 'file': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 2, 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.1936620731892151, 'turns': 0, 'type': 'ves'}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': True, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'SDS-single2.gro', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'ext': '.dlp', 'file': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': [2, 1.0, 1.0], 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 1.1936620731892151, 'turns': 0, 'type': 'ves'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'base': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'base': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 2, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'base': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': 2, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'SDS-single2.gro', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'base': 'CONFIG_YAML_SDS-single2_SDS_ves_lr15_fxz', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'ves', 'radius': 1.1936620731892151, 'lring': 15, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 2, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': True, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -33,7 +33,7 @@ shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
+shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames)  based on unique names '['SDS']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -175,7 +175,8 @@ Ball.makeNew(info): Placing 5-th ring of 11 mols at zorg = 0.7442361294990291, t
 Ball.makeNew(info): Placing 6-th ring of 6 mols at zorg = 1.0754523667393419, theta = 64.2857142857143, rmin = 0.5179105635581526
 Ball.makeNew(info): Placing 7-th ring of 1 mols at zorg = 1.1936620731892151, theta = 90.00000000000003, rmin = -4.570017250508478e-16
 
-Ball.makeNew(info): Outer layer (1) rmin -> 1.1936620731892151 + 1.4372285830722962 + 0.5 * 1.0 = 3.1308906562615113
+Ball.makeFibo(info): Outer layer (1) rmin -> (1.1936620731892151 + 1.4372285830722962 + 0.5) * 1.0 = 3.1308906562615113
+
 Ball.makeNew(info): Number of molecules on 'equator':  lring = 39 <-> Rmin = 3.1308906562615113
 Ball.makeNew(info): Number of rings (turns) in a ball: turns = 20
 Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
@@ -221,11 +222,33 @@ shape.py::main(): MolSys sbox = [103.0899582 103.1600054 103.5374459] -> [103.08
 shape.py::main(): MolSys hbox = [51.5449791  51.5800027  51.76872295]
 shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'SDS': box = [103.0899582 103.1600054 103.5374459] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[0.0021828, 0.00159318, -0.26195255]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.00369921, 0.00256529, -0.46064829]
+
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
+
+Applying PBC to molecules in set 'SDS': box = [103.0899582 103.1600054 103.5374459] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.00151641, -0.00097211, 0.19869574]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0]
 
 shape.py::main(): MolSys final Rcob = Vec3[0.06306335, -0.00532039, 0.46064829]
 shape.py::main(): MolSys final Rcom = Vec3[-0.00151641, -0.00097211, 0.19869574]
-shape.py::main(): MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
+shape.py::main(): MolSys final Rcog = Vec3[-0.0, 0.0, 0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz' ...

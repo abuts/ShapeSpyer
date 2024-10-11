@@ -646,5 +646,3 @@ renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' -> './ref/dumpY_N
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'CLI_YAML.diff'
-21.53user 6.76system 0:18.25elapsed 155%CPU (0avgtext+0avgdata 47540maxresident)k
-0inputs+41408outputs (17major+309595minor)pagefaults 0swaps

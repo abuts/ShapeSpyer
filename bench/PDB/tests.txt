@@ -1,0 +1,420 @@
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob --rev > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --dmin=0.4 > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --zsep=4 > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=87 > POPC-single.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+ls: CLI_POPC-single_POPC*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+POPC-single.log -> CLI_POPC-single_.log
+
+Input file 'input_POPC-single_.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4  > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS_C12SO4*.pdb' -> CLI_SDS_C12SO4*.pdb ...
+ls: CLI_SDS_C12SO4*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12  > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS_SO4C12*.pdb' -> CLI_SDS_SO4C12*.pdb ...
+ls: CLI_SDS_SO4C12*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4 --alignz > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS_C12SO4*.pdb' -> CLI_SDS_C12SO4*.pdb ...
+ls: CLI_SDS_C12SO4*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12 --alignz > SDS.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_SDS_SO4C12*.pdb' -> CLI_SDS_SO4C12*.pdb ...
+ls: CLI_SDS_SO4C12*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+SDS.log -> CLI_SDS_.log
+
+Input file 'input_SDS_.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -s ring -r SDS -l 15 > GRO_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_GRO_SO4C12_smiles_SDS*.pdb' -> CLI_GRO_SO4C12_smiles_SDS*.pdb ...
+ls: CLI_GRO_SO4C12_smiles_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+GRO_SO4C12_smiles.log -> CLI_GRO_SO4C12_smiles_.log
+
+Input file 'input_GRO_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_GRO_SO4C12_smiles_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ring -r SDS -l 15 > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_C12SO4_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_C12SO4_smiles_az_SDS*.pdb' -> CLI_PDB_C12SO4_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_C12SO4_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_C12SO4_smiles_az.log -> CLI_PDB_C12SO4_smiles_az_.log
+
+Input file 'input_PDB_C12SO4_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_C12SO4_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --rev > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > PDB_SO4C12_smiles_az.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
+ls: CLI_PDB_SO4C12_smiles_az_SDS*.pdb: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles_az.log -> CLI_PDB_SO4C12_smiles_az_.log
+
+Input file 'input_PDB_SO4C12_smiles_az_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_ves.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_rod.yaml'  not found in ./ neither!
+
+
+> shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
+./test_shape.bsh: line 95: shape.py: command not found
+Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
+ls: CLI_PDB_SO4C12_smiles_SDS*.gro: No such file or directory
+CONFOUT = 
+SUFFIX = 
+PDB_SO4C12_smiles.log -> CLI_PDB_SO4C12_smiles_.log
+
+Input file 'input_PDB_SO4C12_smiles_.yaml' not found in ./ nor './inp'!
+Input file 'input_PDB_SO4C12_smiles_rod.yaml'  not found in ./ neither!
+

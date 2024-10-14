@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Usage:
-    write_minfile.py 
-    write_minfile.py (-h | --help)
-    write_minfile.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
+    write_files.py 
+    write_files.py (-h | --help)
+    write_files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
 
 
 Options:
@@ -108,7 +108,7 @@ for line in fileinput.input(outfile2, inplace=True):
     elif line.startswith('coordinates'):
         coord = struct + ".pdb"
         print(line.split()[0], 9*" ", coord)
-    elif line.startswith('set'):
+    elif line.startswith('set temp'):
         coord = struct + ".pdb"
         print(line.split()[0], line.split()[1], 5*" ", temp)
     elif line.startswith('consref'):

@@ -3,8 +3,8 @@
 OTIME=''
 BENCH=''
 SNAME="${0##*/}"
-TDIRS="$(find "./" -mindepth 1 -maxdepth 1 -type d | sed 's/.\///g')"
-#TDIRS='SDS CTA CONFIG-dlp FIELD-dlm PDB namd'
+TDIRS="$(find "./" -mindepth 1 -maxdepth 1 -type d | sed 's/.\///g' | sed 's/\///g')"
+#TDIRS='SDS CTA CONFIG-dlp FIELD-dlm PDB NAMD'
 
 #AB: just a test
 #echo
@@ -246,7 +246,7 @@ fi
 
 [[ -f ./tests_diff.log ]] && rm -v ./tests_diff.log
 
-#for d in SDS CTA CONFIG-dlp FIELD-dlm PDB namd; do cd $d; ./tests.bsh > tests.txt; [[ -f tests.ref ]] && [[ -f tests.txt ]] && [[ $(diff -q tests.ref tests.txt) ]] && echo "DIFF in $d - check for failures!" || echo "DONE in $d - PASSED..."; cd -; done
+#for d in SDS CTA CONFIG-dlp FIELD-dlm PDB NAMD; do cd $d; ./tests.bsh > tests.txt; [[ -f tests.ref ]] && [[ -f tests.txt ]] && [[ $(diff -q tests.ref tests.txt) ]] && echo "DIFF in $d - check for failures!" || echo "DONE in $d - PASSED..."; cd -; done
 for d in $TDIRS; do
   cd $d
   #pwd

@@ -1,25 +1,79 @@
 #!/usr/bin/env python3
 
-"""Usage:
+"""
+.. module:: write_psf
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested
+       :synopsis: part of the NAMD workflow.
+
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk>,
+                  BSc Saul Beck <saul.beck[@]stfc.ac.uk>
+
+The script creates NAMD .psf file based on input .pdb file.
+
+Usage:
     write_psf.py
     write_psf.py (-h | --help)
-    write_psf.py [--in <input>] [--out <output>] [--yaml <yamlfile>]
-
+    write_psf.py [-i <input>] [-o <output>] [-y <yaml_file>]
+    write_psf.py [--inp <input>] [--out <output>] [--yaml <yaml_file>]
 
 Options:
-    -h --help                Show this screen.
-    --in <input>             PDB file whose topology is needed
-    --out <output>           Output topology PSF file
-    --yaml <yamlfile>        YAML file from previous run
+    -h --help                Show help page.
+    -i --inp <input>         Input PDB file for the system (3D coordinates etc)
+    -o --out <output>        Output topology PSF file
+    -y --yaml <yaml_file>    Input YAML file that was used to generate the PDB file (alternative to the input PDB)
 
 """
-import yaml
-import os
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
+import os, yaml
 from docopt import docopt
 from typing import Dict, List, Tuple, Any
 from collections import defaultdict
 
+from functools import wraps
+from time import time
 
+def timing(func):
+    @wraps(func)
+    def wrap(*args, **kwargs):
+        ts = time()
+        result = func(*args, **kwargs)
+        te = time()
+        print(f"function:{func.__name__} took: {te-ts} sec")
+        # print('func:%r args:[%r, %r] took: %2.4f sec' % \
+        #   (f.__name__, args, kw, te-ts))
+        return result
+    return wrap
+
+@timing
 def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
     atoms = []
     with open(pdb_file, "r") as f:
@@ -40,8 +94,9 @@ def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
                 }
             )
     return atoms
+# end of parse_pdb()
 
-
+@timing
 def parse_rtf(rtf_files: List[str]) -> Tuple[Dict[str, Dict], Dict[str, float]]:
     residues = {}
     atom_masses = {}
@@ -81,8 +136,9 @@ def parse_rtf(rtf_files: List[str]) -> Tuple[Dict[str, Dict], Dict[str, float]]:
                         list(zip(parts[::4], parts[1::4], parts[2::4], parts[3::4]))
                     )
     return residues, atom_masses
+# end of parse_rtf()
 
-
+@timing
 def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dict):
     # Using a lookup dictionaries for efficient access
     atom_lookup = {(a["resid"], a["name"]): a["index"] for a in atoms}
@@ -140,7 +196,6 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         for j, bonded_atoms in bond_dict.items():
             if not _is_valid_angle(j, resname_lookup):
                 continue
-
             for i in bonded_atoms:
                 for k in bonded_atoms:
                     if i < k:
@@ -172,7 +227,6 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         for atom in atoms:
             resname = atom["resname"]
             resid = atom["resid"]
-
             for improper in residues[resname]["impropers"]:
                 try:
                     improper_indices = tuple(
@@ -189,13 +243,14 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         # Write empty sections
         for section in ["NDON: donors", "NACC: acceptors", "NNB"]:
             f.write(f'\n{"0":>8} !{section}\n\n')
+# end of write_psf()
 
-
+#@timing  # AB: it doesn't make sense for functions called frequently
 def _is_valid_angle(atom_idx: int, resname_lookup: Dict[int, str]) -> bool:
     resname = resname_lookup[atom_idx]
     return ("TIP" not in resname) or ("TIP" in resname and atom_idx == "OH2")
 
-
+#@timing  # AB: it doesn't make sense for functions called frequently
 def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
     """Write items in groups with specified items per line."""
     for i, item in enumerate(items):
@@ -205,10 +260,11 @@ def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
     f.write("\n")
 
 
+@timing
 def main():
     args = docopt(__doc__, version="3.0")
-    pdb_file = args["--in"]
-    psf_file = args["--out"]
+    pdb_file = args["--inp"]
+    psf_file = args["--out"] or "output.psf"
     yamlfile = args["--yaml"] or os.path.join(os.getcwd(), "input-dump.yaml")
 
     # Handle yaml input if no PDB file specified

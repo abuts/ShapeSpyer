@@ -22,5 +22,9 @@ removed 'CLI_YAML.diff'
 
 > write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+function:parse_pdb took: 0.04017353057861328 sec
+function:parse_rtf took: 0.008406877517700195 sec
+function:write_psf took: 0.8282895088195801 sec
+function:main took: 0.8867442607879639 sec
 
 TEST PASSED

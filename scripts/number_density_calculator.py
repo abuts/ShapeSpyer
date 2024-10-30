@@ -90,8 +90,7 @@ class NumberDensityCalculator:
             for atom_index, (residue_name, atom_name) in enumerate(self.atom_residue_pairs):
                 z_coord = coordinates[atom_index, 2]  # Get the z-coordinate of the atom
                 bin_index = int(z_coord / self.bin_size)  # Calculate the bin index
-                if 0 <= bin_index < num_bins:  # Ensure the bin index is valid
-                    frame_densities[(residue_name, atom_name)][bin_index] += 1
+                frame_densities[(residue_name, atom_name)][bin_index] += 1
 
             # Normalise the bin counts by the volume of the slice
             for pair, density in frame_densities.items():

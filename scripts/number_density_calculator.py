@@ -9,12 +9,10 @@ Options:
   -t <topology_file>       Input topology file.
 
 Description:
-  This script calculates number densities per atom type along the z-axis from a NAMD DCD trajectory, based on a provided topology file. 
-  It generates number density profiles by binning the z-coordinates of atoms into specified bins along the z-dimension, normalising by the slice volume (area * bin height).
 """
 
 import numpy as np
-import os
+import os, math
 from DCD_READER import DCDReader  # Import your custom DCD reader
 from docopt import docopt
 
@@ -136,17 +134,24 @@ class NumberDensityCalculator:
 
             # Average densities across frames for each bin
             average_density = np.mean(densities_array, axis=0)
+            shift = -(len(average_density) // 2) - 1
 
+            average_densities = np.roll(average_density, shift)
             # Generate z-values corresponding to the bin positions
             z_values = np.linspace(0, average_z_length, len(average_density))
-
+            mid_z = average_z_length/2
+            z_values = [(i if i < mid_z else i - average_z_length) for i in z_values]
+            z_values = sorted(list(z_values))
             # Save the data to a file
             file_name = f"{atom_name}_{residue_name}.dat"
             with open(file_name, 'w') as f:
-                for z, d in zip(z_values, average_density):
+                z1 = None
+                for z, d in zip(z_values, average_densities):
                     if np.isnan(d):  # Replace NaN values with 0
                         d = 0.0
-                    f.write(f"{z:.8f} {d:.8f}\n")
+                    if z != z1: 
+                       f.write(f"{z:.8f} {d:.8f}\n")
+                       z1 = z
             print(f"Saved {file_name}")
 
         # end of save_results()

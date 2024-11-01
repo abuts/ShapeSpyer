@@ -87,6 +87,8 @@ if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
         echo "ref/POPC-single_POPC_bilayer_ns10_zsep0.psf"
         echo "./POPC_bilayer.psf"
         echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *psf *diff ./fails/
         exit 1
       else
         echo

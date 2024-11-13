@@ -3222,7 +3222,7 @@ class Smiles(object):
             bvec = self.molecule[ibeg].getRvec() - ovec
             rotM = bvec.getMatrixAligningTo(Vec3(0.,0.,1.))  # rotation matrix to align bvec || zvec
             for ia in range(len(self.molecule.items)):
-                vec2 = rotM.dot((self.molecule[ia].getRvec().arr3() - ovec).arr3())
+                vec2 = rotM.dot((self.molecule[ia].getRvec().arr3() - ovec.arr3()))
                 self.molecule[ia].setRvec(list(vec2))
 
             rbonds = []

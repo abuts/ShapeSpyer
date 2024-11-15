@@ -44,7 +44,7 @@ from numpy.linalg import norm
 
 from basics.globals import TINY, Pi #, InvM1
 from basics.functions import pbc #, isVec3Like, pbc_rect #, pbc_cube
-#from basics.mendeleyev import Chemistry
+from basics.mendeleyev import Chemistry
 from stage.protovector import Vec3
 #from stage.protoatom import Atom
 #from stage.protoatomset import AtomSet
@@ -322,9 +322,10 @@ class MoleculeSet(object):
                   f"in [{rmin}, {rmax}; {dbin}] - skipping calculation ...")
             return
 
-        emass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
-        elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
-        elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
+        # emass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
+        emass = { elem:elem["mau"] for elem in Chemistry.etable }
+        elems_csl = Chemistry.ecsl # dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
+        elems_sld = Chemistry.esld # dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
 
         alist  = list(set(dlist))
         flist = [name.casefold() for name in alist]

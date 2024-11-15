@@ -646,8 +646,8 @@ def main(argv):
                 # if inpPars.getOutExt() == sgro:
                 #    rscale = 0.1  # angstrom -> nm
 
-                dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
-                #dbkinks = ['C','O','P'] # ['C'] #  ['C','O','P']
+                #dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
+                dbkinks = ['C'] #  ['C','O','P'] # ['C','O','P']
                 if len(dbkinks) > 0:
                     print(f"{sname}::main(): Will generate molecules from scratch with SMILES: {smiles} "
                           f"with double bond 'kinks' for atoms {dbkinks}\n")

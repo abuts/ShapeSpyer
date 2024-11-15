@@ -228,6 +228,38 @@ class Chemistry(object):
 
     etypes = list(etable.keys())
 
+    # coherent scattering length
+    ecsl = dict(D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847)
+    # scattering length densities
+    esld = dict(D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107)
+
+    # Define atomic groups in terms of elements and their counts
+    egrp = dict( PO4={"P": 1, "O": 4},
+                 SO4={"S": 1, "O": 4},
+                 CH3={"C": 1, "H": 3},
+                 CH2={"C": 1, "H": 2},
+                 C2O4={"C": 2, "O": 4},
+                 C3OH5={"C": 3, "O": 1, "H": 5},
+                 H2O={"O": 1, "H": 2},
+                 alk={"C": 1, "H": 2},
+                 gly={"C": 3, "O": 1, "H": 5},
+                 water={"O": 1, "H": 2},
+                 chol={"C": 5, "H": 13, "N": 1},
+                 coo={"C": 2, "O": 4}
+                 )
+
+    # Valeria's definitions
+    ecomp = {
+        "PO4": {"P": 1, "O": 4},
+        "CH3": {"C": 1, "H": 3},
+        "alk": {"C": 1, "H": 2},
+        "gly": {"C": 3, "O": 1, "H": 5},
+        "water": {"O": 1, "H": 2},
+        "chol": {"C": 5, "H": 13, "N": 1},
+        "coo": {"C": 2, "O": 4}
+        # Add other components as needed
+    }
+
     def isElement(aname: str = '') -> bool:
         """
         **Checks** if the input string `aname` corresponds to an element in the periodic table

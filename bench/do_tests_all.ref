@@ -33,7 +33,7 @@ In PDB : running tests...
 DIFF in PDB - checking for failures...
 DONE in PDB - PASSED... but log files differ!
 
-real	2m23.322s
-user	3m0.934s
-sys	0m57.576s
+real	2m17.299s
+user	2m57.526s
+sys	1m1.618s
 

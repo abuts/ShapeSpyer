@@ -8548,7 +8548,7 @@ to manipulate the visualisation properties!</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.---Creating-the-first-topology-for-the-generated-structure">1.   Creating the first topology for the generated structure<a class="anchor-link" href="#1.---Creating-the-first-topology-for-the-generated-structure">¶</a></h2><p>Let's look at the relevant options in the relevant script write_psf.py by running its help feature:</p>
+<h2 id="1.---Creating-the-first-topology-for-the-generated-structure">1.   Creating the first topology for the generated structure<a class="anchor-link" href="#1.---Creating-the-first-topology-for-the-generated-structure">¶</a></h2><p>Let's look at the relevant options in the relevant script namd-write-psf.py by running its help feature:</p>
 </div>
 </div>
 </div>
@@ -8560,7 +8560,7 @@ to manipulate the visualisation properties!</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>write_psf.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-write-psf.py<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -8574,9 +8574,9 @@ to manipulate the visualisation properties!</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Usage:
-    write_psf.py 
-    write_psf.py (-h | --help)
-    write_psf.py [--in &lt;input&gt;] [--out &lt;output&gt;] [--yaml &lt;yamlfile&gt;] 
+    namd-write-psf.py 
+    namd-write-psf.py (-h | --help)
+    namd-write-psf.py [--in &lt;input&gt;] [--out &lt;output&gt;] [--yaml &lt;yamlfile&gt;] 
 
 
 Options:
@@ -8609,7 +8609,7 @@ The script needs an input file (if not specified, it will be taken from the YAML
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>write_psf.py<span class="w"> </span>--out<span class="w"> </span>bilayer.psf
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-write-psf.py<span class="w"> </span>--out<span class="w"> </span>bilayer.psf
 </pre></div>
 </div>
 </div>
@@ -19372,7 +19372,7 @@ ATOM  37370  CLA CLA     5       6.493 -19.629 -39.846  1.00  0.00      CL
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.---Creating-the-topology-for-the-solvated/ionized-system">3.   Creating the topology for the solvated/ionized system<a class="anchor-link" href="#3.---Creating-the-topology-for-the-solvated/ionized-system">¶</a></h2><p>This is needed to run the simulation. We are going to run again write_psf.py (grab a bigger cup of coffee). This time we need to indicate our input file, as it's not generated through <code>shape.py</code>.</p>
+<h2 id="3.---Creating-the-topology-for-the-solvated/ionized-system">3.   Creating the topology for the solvated/ionized system<a class="anchor-link" href="#3.---Creating-the-topology-for-the-solvated/ionized-system">¶</a></h2><p>This is needed to run the simulation. We are going to run again namd-write-psf.py (grab a bigger cup of coffee). This time we need to indicate our input file, as it's not generated through <code>shape.py</code>.</p>
 </div>
 </div>
 </div>
@@ -19384,7 +19384,7 @@ ATOM  37370  CLA CLA     5       6.493 -19.629 -39.846  1.00  0.00      CL
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>write_psf.py<span class="w"> </span>--in<span class="w"> </span>ionized.pdb<span class="w"> </span>--out<span class="w"> </span>ionized.psf
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-write-psf.py<span class="w"> </span>--in<span class="w"> </span>ionized.pdb<span class="w"> </span>--out<span class="w"> </span>ionized.psf
 </pre></div>
 </div>
 </div>
@@ -19467,7 +19467,7 @@ input-dump.yaml
 <li>a file which is equivalent to <code>ionized.pdb</code> but contains the information about the atoms to be constrained.</li>
 </ul>
 <p>These two will be calculated automatically upon creation of the custom minimisation file.
-The help function of the script <code>write_files.py</code> suggests us the custom parameters we can use to modify the templates:</p>
+The help function of the script <code>namd-write-files.py</code> suggests us the custom parameters we can use to modify the templates:</p>
 </div>
 </div>
 </div>
@@ -19479,7 +19479,7 @@ The help function of the script <code>write_files.py</code> suggests us the cust
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>write_files.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-write-files.py<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -19493,9 +19493,9 @@ The help function of the script <code>write_files.py</code> suggests us the cust
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Usage:
-    write_files.py 
-    write_files.py (-h | --help)
-    write_files.py [--out_min &lt;outfile1&gt;] [--out_equil &lt;outfile2&gt;] [--out_prod &lt;outfile3&gt;]  [--struct &lt;structure&gt;] [--temp &lt;temperature&gt;] [--steps_min &lt;steps1&gt;] [--steps_equil &lt;steps2&gt;] [--steps_prod &lt;steps3&gt;] 
+    namd-write-files.py 
+    namd-write-files.py (-h | --help)
+    namd-write-files.py [--out_min &lt;outfile1&gt;] [--out_equil &lt;outfile2&gt;] [--out_prod &lt;outfile3&gt;]  [--struct &lt;structure&gt;] [--temp &lt;temperature&gt;] [--steps_min &lt;steps1&gt;] [--steps_equil &lt;steps2&gt;] [--steps_prod &lt;steps3&gt;] 
 
 
 Options:
@@ -19538,7 +19538,7 @@ Options:
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>write_files.py<span class="w"> </span>--out_min<span class="w"> </span>min.conf<span class="w"> </span>--out_equil<span class="w"> </span>equil.conf<span class="w"> </span>--out_prod<span class="w"> </span>prod.conf<span class="w"> </span>--struct<span class="w"> </span>ionized<span class="w"> </span>--temp<span class="w"> </span><span class="m">300</span><span class="w"> </span>--steps_min<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_equil<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_prod<span class="w"> </span><span class="m">1000</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-write-files.py<span class="w"> </span>--out_min<span class="w"> </span>min.conf<span class="w"> </span>--out_equil<span class="w"> </span>equil.conf<span class="w"> </span>--out_prod<span class="w"> </span>prod.conf<span class="w"> </span>--struct<span class="w"> </span>ionized<span class="w"> </span>--temp<span class="w"> </span><span class="m">300</span><span class="w"> </span>--steps_min<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_equil<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_prod<span class="w"> </span><span class="m">1000</span>
 </pre></div>
 </div>
 </div>

@@ -71,10 +71,10 @@ if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
   #cp -v ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 
   echo
-  echo "> write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
+  echo "> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
   #echo
 
-  ${OTIME}write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+  ${OTIME}namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 
   if [ -f POPC_bilayer.psf ] ; then
     if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0.psf ]; then

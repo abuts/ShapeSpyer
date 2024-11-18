@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""Usage:
+
+"""
+This script adds water and ions to the bilayer built by shape.py. The user can choose whether to not add
+any ions, just neutralise the system or add a specific ionic strength in mM. The ion type can also
+be chosen.
+
+. module:: namd-bilayer-postprocessing.py
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
+       :synopsis: part of the NAMD workflow.
+
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
+
+Usage:
     solvate.py 
     solvate.py (-h | --help) 
     solvate.py [--inptop <topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
@@ -14,6 +26,24 @@ Options:
     --saltconc <saltconc>   Set concentration of salt in solution to <saltconc>
                             mM/L (if set to 0.0 and system charge greater or lower than 0, neutralise) [default: 0.0]
 """
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
 
 import yaml
 import math, os

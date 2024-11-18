@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+
+This script prepares the NAMD input files for minimisation, equilibration and production,
+allowing the choice of file names, temperature and number of MD steps for each phase.
+
+. module:: namd-write-files.py
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
+       :synopsis: part of the NAMD workflow.
+
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
+
+This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR.
+
+Usage:
     write_files.py 
     write_files.py (-h | --help)
     write_files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
@@ -19,6 +32,24 @@ Options:
 
 
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
 
 from docopt import docopt
 import shutil, fileinput

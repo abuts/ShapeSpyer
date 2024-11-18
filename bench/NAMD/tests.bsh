@@ -59,6 +59,8 @@ else
   fi
 fi
 
+###########################
+
 #./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
 ${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10"
 
@@ -115,4 +117,110 @@ else
   exit 1
 fi
 
+###########
+if [ -f inp/ionized.pdb ]; then
+
+  echo
+  echo "> namd-write-files.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
+  ${OTIME} namd-write-files.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+
+ if [ -f min.conf ] ; then
+    if [ -f ref/min.conf ]; then
+      DIFF="$(diff -q ref/min.conf min.conf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/min.conf"
+        echo "./min.conf"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *conf *diff ./fails/
+        exit 1
+      else
+        echo
+        echo "TEST 1 PASSED"
+      fi
+      rm min.conf
+ 
+   else
+      echo
+      echo "Output file 'ref/min.conf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv ./min.conf ref/min.conf
+    fi
+ else
+    echo
+    echo "Output file './min.conf' not found! - TEST FAILED"
+    echo
+    exit 1
+ fi
+ if [ -f equil.conf ] ; then
+    if [ -f ref/equil.conf ]; then
+      DIFF="$(diff -q ref/equil.conf equil.conf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/equil.conf"
+        echo "./equil.conf"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *conf *diff ./fails/
+        exit 1
+      else
+        echo
+        echo "TEST 2 PASSED"
+      fi
+      rm equil.conf
+
+   else
+      echo
+      echo "Output file 'ref/equil.conf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv ./equil.conf ref/equil.conf
+    fi
+ else
+    echo
+    echo "Output file './equil.conf' not found! - TEST FAILED"
+    echo
+    exit 1
+ fi
+ if [ -f prod_1.conf ] ; then
+    if [ -f ref/prod_1.conf ]; then
+      DIFF="$(diff -q ref/prod_1.conf prod_1.conf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/prod_1.conf"
+        echo "./prod_1.conf"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *conf *diff ./fails/
+        exit 1
+      else
+        echo
+        echo "TEST 3 PASSED"
+      fi
+      rm prod_1.conf
+
+   else
+      echo
+      echo "Output file 'ref/prod_1.conf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv ./prod_1.conf ref/prod_1.conf
+   fi
+ else
+    echo
+    echo "Output file './prod_1.conf' not found! - TEST FAILED"
+    echo
+    exit 1
+ fi
+fi
+
+
+
+
 exit 0
+

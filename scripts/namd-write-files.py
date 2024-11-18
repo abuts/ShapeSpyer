@@ -53,6 +53,27 @@ __version__ = "0.1.7 (Beta)"
 
 from docopt import docopt
 import shutil, fileinput
+import os
+
+def find_file(filename, start_dir='.'):
+    """
+    Search for a file in the given directory and its subdirectories.
+    
+    :param filename: Name of the file to search for
+    :param start_dir: Directory to start the search from (default is current directory)
+    :return: Full path to the file if found, None otherwise
+    """
+    # Check current directory
+    if os.path.exists(os.path.join(start_dir, filename)):
+        return os.path.join(start_dir, filename)
+    
+    # Walk through subdirectories
+    for root, dirs, files in os.walk(start_dir):
+        if filename in files:
+            return os.path.join(root, filename)
+    
+    return None  # File not found
+
 
 def calculate_box(pdb):
     x = []
@@ -95,10 +116,19 @@ steps1 = args["--steps_min"]
 steps2 = args["--steps_equil"]
 steps3 = args["--steps_prod"]
 
-shutil.copy('min_template.conf', outfile1)
+# Generalisation to make the script look into subdirectories in test routines
+template_min = 'min_template.conf'
+template_min = find_file(template_min)
+shutil.copy(template_min, outfile1)
 write_constraintfile(struct)
-shutil.copy('equil_template.conf', outfile2)
-shutil.copy('prod_template.conf', outfile3)
+
+template_equil = 'equil_template.conf'
+template_equil = find_file(template_equil)
+shutil.copy(template_equil, outfile2)
+
+template_prod = 'prod_template.conf'
+template_prod = find_file(template_prod)
+shutil.copy(template_prod, outfile3)
 
 
 # writing minimisation file

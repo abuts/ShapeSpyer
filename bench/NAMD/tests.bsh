@@ -73,10 +73,10 @@ if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
   #cp -v ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 
   echo
-  echo "> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
+  echo "> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
   #echo
 
-  ${OTIME}namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+  ${OTIME}namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 
   if [ -f POPC_bilayer.psf ] ; then
     if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0.psf ]; then
@@ -121,10 +121,10 @@ fi
 if [ -f inp/ionized.pdb ]; then
 
   echo
-  echo "> namd-write-files.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
-  ${OTIME} namd-write-files.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+  echo "> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
+  ${OTIME} namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
 
- if [ -f min.conf ] ; then
+  if [ -f min.conf ] ; then
     if [ -f ref/min.conf ]; then
       DIFF="$(diff -q ref/min.conf min.conf)"
 
@@ -143,19 +143,19 @@ if [ -f inp/ionized.pdb ]; then
       fi
       rm min.conf
  
-   else
+    else
       echo
       echo "Output file 'ref/min.conf' not found! - NEW TEST CASE CREATED"
       echo
       mv ./min.conf ref/min.conf
     fi
- else
+  else
     echo
     echo "Output file './min.conf' not found! - TEST FAILED"
     echo
     exit 1
- fi
- if [ -f equil.conf ] ; then
+  fi
+  if [ -f equil.conf ] ; then
     if [ -f ref/equil.conf ]; then
       DIFF="$(diff -q ref/equil.conf equil.conf)"
 
@@ -174,19 +174,19 @@ if [ -f inp/ionized.pdb ]; then
       fi
       rm equil.conf
 
-   else
+    else
       echo
       echo "Output file 'ref/equil.conf' not found! - NEW TEST CASE CREATED"
       echo
       mv ./equil.conf ref/equil.conf
     fi
- else
+  else
     echo
     echo "Output file './equil.conf' not found! - TEST FAILED"
     echo
     exit 1
- fi
- if [ -f prod_1.conf ] ; then
+  fi
+  if [ -f prod_1.conf ] ; then
     if [ -f ref/prod_1.conf ]; then
       DIFF="$(diff -q ref/prod_1.conf prod_1.conf)"
 
@@ -205,22 +205,18 @@ if [ -f inp/ionized.pdb ]; then
       fi
       rm prod_1.conf
 
-   else
+    else
       echo
       echo "Output file 'ref/prod_1.conf' not found! - NEW TEST CASE CREATED"
       echo
       mv ./prod_1.conf ref/prod_1.conf
-   fi
- else
+    fi
+  else
     echo
     echo "Output file './prod_1.conf' not found! - TEST FAILED"
     echo
     exit 1
- fi
+  fi
 fi
 
-
-
-
 exit 0
-

@@ -1,27 +1,18 @@
 #!/usr/bin/env python3
-
 """
-.. module:: write_psf
-       :platform: Linux - tested, Windows [WSL Ubuntu] - tested
-       :synopsis: part of the NAMD workflow.
-
-.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk>,
-                  BSc Saul Beck <saul.beck[@]stfc.ac.uk>
-
 The script creates NAMD .psf file based on input .pdb file.
 
 Usage:
-    write_psf.py
-    write_psf.py (-h | --help)
-    write_psf.py [-i <input>] [-o <output>] [-y <yaml_file>]
-    write_psf.py [--inp <input>] [--out <output>] [--yaml <yaml_file>]
+    namd-write-psf.py
+    namd-write-psf.py (-h | --help)
+    namd-write-psf.py [-i <input>] [-o <output>] [-y <yaml_file>]
+    namd-write-psf.py [--inp <input>] [--out <output>] [--yaml <yaml_file>]
 
 Options:
     -h --help                Show help page.
     -i --inp <input>         Input PDB file for the system (3D coordinates etc)
     -o --out <output>        Output topology PSF file
     -y --yaml <yaml_file>    Input YAML file that was used to generate the PDB file (alternative to the input PDB)
-
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -52,25 +43,16 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+
 import os, yaml
 from docopt import docopt
 from typing import Dict, List, Tuple, Any
 from collections import defaultdict
 
-from functools import wraps
-from time import time
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
 
-def timing(func):
-    @wraps(func)
-    def wrap(*args, **kwargs):
-        ts = time()
-        result = func(*args, **kwargs)
-        te = time()
-        print(f"function:{func.__name__} took: {te-ts} sec")
-        # print('func:%r args:[%r, %r] took: %2.4f sec' % \
-        #   (f.__name__, args, kw, te-ts))
-        return result
-    return wrap
 
 @timing
 def parse_pdb(pdb_file: str) -> List[Dict[str, Any]]:
@@ -288,7 +270,7 @@ def main():
         write_psf(psf_file, atoms, residues, atom_masses)
     except TypeError:
         print("ERROR: Please provide an output file name")
-
+# end of main()
 
 if __name__ == "__main__":
     main()

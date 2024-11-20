@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+The script converts a DL_MESO_DPD HISTORY, export or CONFIG file into a VMD trajectory
+(VTF) file.
+
+Usage:
     dlm-visualise-vmd.py [--in <input>] [--field <field>] [--out <out>] 
                          [--mscale <mscale>] [--lscale <lscale>] 
                          [--water <water>]  [--first <first>] [--last <last>] 
                          [--step <step>]
-
-Converts a DL_MESO_DPD HISTORY, export or CONFIG file into a VMD trajectory 
-(VTF) file
 
 Options:
     --in <input>            Name of DL_MESO_DPD-formatted HISTORY, export or 
@@ -38,6 +39,37 @@ Options:
 
 michael.seaton@stfc.ac.uk, 18/07/24
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
 from docopt import docopt
 from tqdm import tqdm
 import numpy as np
@@ -45,6 +77,12 @@ from statistics import mode
 import sys
 import os
 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
+@timing
 def read_config(filename):
     """Reads DL_MESO_DPD CONFIG file to find information about particles at initial configuration"""
 
@@ -154,6 +192,7 @@ def read_config(filename):
     
     return calcname, levcfg, incom, dimx, dimy, dimz, particledata
 
+@timing
 def read_export_prepare(filename,byteswap):
     """Reads first few values in DL_MESO_DPD export file to find essential information for reading further"""
     
@@ -211,6 +250,7 @@ def read_export_prepare(filename,byteswap):
 
     return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
 
+@timing
 def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     """Reads DL_MESO_DPD export file to find information about simulation and obtain configuration"""
     
@@ -272,6 +312,7 @@ def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     
     return time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata
 
+@timing
 def read_field(filename):
     """Reads DL_MESO_DPD FIELD file to find information about particles and molecules"""
 
@@ -494,6 +535,7 @@ def read_field(filename):
 
     return speciesprop, moleculeprop, interactprop
 
+@timing
 def read_history_prepare(filename):
     """Reads first few values in DL_MESO_DPD HISTORY file to find essential information for reading further"""
     
@@ -571,6 +613,7 @@ def read_history_prepare(filename):
     
     return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
 
+@timing
 def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, numframe):
     """Reads DL_MESO_DPD HISTORY file header to find information about simulation"""
     
@@ -675,6 +718,7 @@ def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, nu
     
     return nsyst, nusyst, timefirst, timelast, text, keytrj, surfaceprop, speciesprop, moleculeprop, particleprop, bondtable, framesize, headerpos
 
+@timing
 def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj):
     """Reads trajectory frame from DL_MESO_DPD HISTORY file"""
     
@@ -731,7 +775,8 @@ def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj)
     
     return time, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata
 
-if __name__ == '__main__':
+@timing
+def main():
     # first check command-line arguments
 
     args = docopt(__doc__)
@@ -1080,3 +1125,7 @@ if __name__ == '__main__':
             fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, (particledata[i][2]+halfx)*lscale, (particledata[i][3]+halfy)*lscale, (particledata[i][4]+halfz)*lscale))
 
     fw.close()
+# end of main()
+
+if __name__ == "__main__":
+    main()

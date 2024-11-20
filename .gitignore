@@ -4,10 +4,15 @@ __pycache__
 *~
 .idea
 venv
+dlmp
 prod
-backup*
 tests
 extras
-dlmp
+*backup*
+*back
+*bak
+*bkp
 README.md
+build
+*.egg-info
 .ipynb_checkpoints

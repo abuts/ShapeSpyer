@@ -1,13 +1,5 @@
-!/usr/bin/env python3
-
+#!/usr/bin/env python3
 """
-This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR. 
-. module:: namd-bilayer-calculate-ndens.py
-       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
-       :synopsis: part of the NAMD workflow.
-
-.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
-
 This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR. 
 
 Usage:
@@ -17,8 +9,6 @@ Usage:
 Options:
   -h --help                Show this screen.
   -m <molecule>            Membrane component
-
-
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -39,10 +29,17 @@ Options:
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
+
 import os, shutil
 from docopt import docopt
 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
 # Function to calculate density of groups
+@timing
 def calc_density_split(mylist, molecule, outfile, split=None):
     list_atoms = mylist
     list_z = []
@@ -50,7 +47,6 @@ def calc_density_split(mylist, molecule, outfile, split=None):
         # sum up number densities from atoms belonging to same group
         filename = str(list_atoms[0]) + "_" + molecule + '.dat' 
         with open(filename, 'r') as f:
-  
             for line in f:
                 linesplit = line.split(' ')
                 list_z.append(linesplit[0])
@@ -60,16 +56,15 @@ def calc_density_split(mylist, molecule, outfile, split=None):
              filename = str(list_atoms[0]) + "_" + molecule + '.dat' 
              with open(filename, 'r') as f:
                 for line in f:
-
                    linesplit = line.split(' ')
                    lists[i].append(linesplit[1])
-        sum = 0 
+        ssum = 0 # AB: name 'sum' would shadow the built-in function
         for j in range(0, len(lists[0])):
             for i in range (0, len(list_atoms)):
                 val = float((lists[i])[j])
-                sum = sum + val
-            list_final.append(sum)
-            sum = 0
+                ssum = ssum + val
+            list_final.append(ssum)
+            ssum = 0
         c = [list_z, list_final]
         with open(outfile, 'a') as file:
             for x in zip(*c):
@@ -104,7 +99,9 @@ def calc_density_split(mylist, molecule, outfile, split=None):
                     with open ('tmp', 'a') as g:
                         g.write(str(linesplit[0]) + " " + str(newval) + "\n")
             shutil.move('tmp', outfile)
+# end of calc_density_split()
 
+@timing
 def group_by_atom_type_and_moieties(molecule):
     # create groups
     total_atom_list = []
@@ -164,7 +161,9 @@ def group_by_atom_type_and_moieties(molecule):
     # density methyl
     mylist = ["C316", "H16X", "H16Y", "H16Z", "C216", "H16R", "H16S", "H16T"]
     calc_density_split(mylist, molecule, 'CH3.dat', split='CH3')
+# end of group_by_atom_type_and_moieties()
 
+@timing
 def main():
     """
     Main function to parse command line arguments and run the grouping process.

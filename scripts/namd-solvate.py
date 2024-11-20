@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
-
 """
 This script adds water and ions to the bilayer built by shape.py. The user can choose whether to not add
 any ions, just neutralise the system or add a specific ionic strength in mM. The ion type can also
 be chosen.
 
-. module:: namd-bilayer-postprocessing.py
-       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
-       :synopsis: part of the NAMD workflow.
-
-.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
-
 Usage:
-    solvate.py 
-    solvate.py (-h | --help) 
-    solvate.py [--inptop <topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
+    namd-solvate.py
+    namd-solvate.py (-h | --help) 
+    namd-solvate.py [--inptop <topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
 
 Options:
     -h --help     Show this screen.
@@ -51,10 +44,17 @@ from docopt import docopt
 import numpy as np
 import random
 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
+#@timing  # AB: uncomment for thorough benchmarking only
 def gridnum2id(n, Ncell):
     """Map 3d grid number to cell ID"""
     return ((n[0] * Ncell[0] + n[1]) * Ncell[1] + n[2])
 
+#@timing  # AB: uncomment for thorough benchmarking only
 def get_charge(membrane_topology):
     total_charge_membrane = 0.0
     try:
@@ -73,6 +73,7 @@ def get_charge(membrane_topology):
         print("ERROR: Please provide a topology input file")
     return round(total_charge_membrane)
 
+#@timing  # AB: uncomment for thorough benchmarking only
 def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
     #  Append a water molecule to the input PDB file
     with open ('singlewat.pdb', 'r') as f:
@@ -100,9 +101,9 @@ def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
             line = "ATOM  " + '{:>5}{:>5}'.format(atom_data[atom][0],  atom) + \
                     '{:>5} {:>4}'.format(atom_data[atom][1], atom_data[atom][2]) + '{:>12.3f}{:>8.3f}{:>8.3f}'.format(atom_data[atom][3], atom_data[atom][4], atom_data[atom][5]) + "  0.00  0.00      W   " 
             g.write(line + "\n")
-
 # end of append_water()
 
+#@timing  # AB: uncomment for thorough benchmarking only
 def get_pdb_bounds(pdb_file):
     #  Get the coordinates from the PDB file, their min and max, and the pdb length
     x_coords, y_coords, z_coords = [], [], []
@@ -116,6 +117,7 @@ def get_pdb_bounds(pdb_file):
     len_pdb = len(x_coords)
     return min(x_coords), max(x_coords), min(y_coords), max(y_coords), min(z_coords), max(z_coords), x_coords, y_coords, z_coords, len_pdb
 
+#@timing  # AB: uncomment for thorough benchmarking only
 def calculate_n_ions(saltconc, volume):
     # calculate the number of cations and anions needed, based on volume and concentration
     volume_liters = volume * 10**(-27)
@@ -125,6 +127,7 @@ def calculate_n_ions(saltconc, volume):
     n_anions = n_cations
     return n_cations, n_anions
 
+@timing
 def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutralise=False, cation='NA', anion='CL'):
     # Replace water molecules with the required ions, assigning them the water oxygen coordinates
     dict_ion_string = {
@@ -235,10 +238,7 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
         else:
             new_lines.append(line)
 
-# Write or return new_lines as the updated PDB content
-
-
-
+    # Write or return new_lines as the updated PDB content
     # Write updated lines with new numbering
     with open(output_filename, 'w') as file:
         for  line in new_lines:
@@ -253,8 +253,9 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
             else:
                  file.write(line)
 
-#  end of replace_water_with_ions()
+# end of replace_water_with_ions()
 
+@timing
 def main (topology, yamlfile):
     # main routine
     rcut = 2.5

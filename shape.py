@@ -58,28 +58,28 @@ __version__ = "0.1.7 (Beta)"
 # from numpy import exp, log
 
 # local project modules
-# import basics.globals as org
-# from basics.globals import *
+# import shapes.basics.globals as org
+# from shapes.basics.globals import *
 
 # all the above is imported by way of the below
-#from basics.help import *
-#from basics.globals import *
-from basics.input import *
-from basics.functions import pbc
+#from shapes.basics.help import *
+#from shapes.basics.globals import *
+from shapes.basics.input import *
+from shapes.basics.functions import pbc
 
-from ioports.ioxyz import *
-from ioports import iogro, iopdb, ioconfig, iofield
-from stage.protovector import Vec3
+from shapes.ioports.ioxyz import *
+from shapes.ioports import iogro, iopdb, ioconfig, iofield
+from shapes.stage.protovector import Vec3
 
-from stage.protoatom import Atom
-from stage.protomolecule import Molecule
-from stage.protomoleculeset import MoleculeSet as MolSet
-from stage.protomolecularsystem import MolecularSystem as MolSys
+from shapes.stage.protoatom import Atom
+from shapes.stage.protomolecule import Molecule
+from shapes.stage.protomoleculeset import MoleculeSet as MolSet
+from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
 
-from designs.protoshape import Ring, Ball, Rod
-from designs.protolayer import Bilayer
-from designs.protolattice import Lattice
-from designs.smiles import smlFile, Smiles
+from shapes.designs.protoshape import Ring, Ball, Rod
+from shapes.designs.protolayer import Bilayer
+from shapes.designs.protolattice import Lattice
+from shapes.designs.smiles import smlFile, Smiles
 
 
 print("\n##################################################")
@@ -1134,8 +1134,8 @@ def main(argv):
                 # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
                 if ishape == -2:  # surface placement
-                # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into designs/protoshapes.py as a class)
-                # TODO: coordinate with reworking of ioports/ioxyz.py into similar form as other input files
+                # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into shapes.designs/protoshapes.py as a class)
+                # TODO: coordinate with reworking of shapes.ioports/ioxyz.py into similar form as other input files
 
                     atms_inp = []
                     axyz_inp = []

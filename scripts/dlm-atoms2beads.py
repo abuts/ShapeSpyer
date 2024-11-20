@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+The script determines positions (centres-of-mass) of coarse-grained beads for a
+given molecule from a specified mapping and an atomistic configuration
+for the molecule: uses known atomic masses and identifies each atom
+from its elemental symbol (first character or first two characters
+in its name)
+
+Usage:
     convert_atoms_to_beads.py (--map <map>) (--configin <configin>) 
                               [--lscale <lscale> | --water <water>]
                               (--molecule <mole>) [--molenum <molenum>]
                               [--com] [--out <output>]
-
-Determines positions (centres-of-mass) of coarse-grained beads for a
-given molecule from a specified mapping and an atomistic configuration 
-for the molecule: uses known atomic masses and identifies each atom
-from its elemental symbol (first character or first two characters
-in its name)
 
 Options:
     --map <map>             Mapping file indicating the atoms in the molecule
@@ -44,19 +45,56 @@ Options:
 
 michael.seaton@stfc.ac.uk, 13/09/24
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
 from docopt import docopt
 import numpy as np
 import os
 import sys
-import re
 
-sys.path.insert(1, '/home/srb73435/Codes/shapespyer') # temporary line: indicates location of Shapespyer directory 
-                                                      #                 to find its modules (see below)
+# AB: The following is not needed - see below
+# sys.path.insert(1, '/home/srb73435/Codes/shapespyer')
+# temporary line: indicates location of Shapespyer directory
+# to find its modules (see below)
 
-from ioports import iogro, iopdb, ioconfig
-from basics.mendeleyev import Chemistry
+# AB: The following imports only work upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+from shapes.ioports import iogro, iopdb, ioconfig
+from shapes.basics.mendeleyev import Chemistry
+
 
 # Function to parse the mapping file (courtesy of Valeria Losasso)
+@timing
 def parse_mapping_file(file_path):
     mapping = {}
     bead_list = []
@@ -74,9 +112,10 @@ def parse_mapping_file(file_path):
                         bead_list.append(bead)
     return mapping, bead_list
 
-if __name__ == '__main__':
 
-    # first check command-line arguments, including folder names for 
+@timing
+def main():
+    # first check command-line arguments, including folder names for
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
@@ -354,3 +393,7 @@ if __name__ == '__main__':
         print("\nWritten coarse-grained configuration of {0:s} molecule to {1:s}".format(mole, output))
     
     print("\nALL DONE!")
+# end of main()
+
+if __name__ == "__main__":
+    main()

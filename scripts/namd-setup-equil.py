@@ -1,22 +1,12 @@
 #!/usr/bin/env python3
 """
-
 This script prepares the NAMD input files for minimisation, equilibration and production,
 allowing the choice of file names, temperature and number of MD steps for each phase.
 
-. module:: namd-write-files.py
-       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
-       :synopsis: part of the NAMD workflow.
-
-.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
-
-This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR.
-
 Usage:
-    write_files.py 
-    write_files.py (-h | --help)
-    write_files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
-
+    namd-write-files.py 
+    namd-write-files.py (-h | --help)
+    namd-write-files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
 
 Options:
     -h --help                Show this screen.
@@ -28,9 +18,6 @@ Options:
     --steps_min <steps1>     Minimization steps  [default: 10000]
     --steps_equil <steps2>   Equilibration steps [default: 1000000]
     --steps_prod <steps3>    Production steps    [default: 10000000]
-
-
-
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -51,9 +38,15 @@ Options:
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
+
+import os
 from docopt import docopt
 import shutil, fileinput
-import os
+
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
 
 def find_file(filename, start_dir='.'):
     """
@@ -74,7 +67,7 @@ def find_file(filename, start_dir='.'):
     
     return None  # File not found
 
-
+#@timing
 def calculate_box(pdb):
     x = []
     y = []
@@ -96,6 +89,7 @@ def calculate_box(pdb):
     center_z = "{:.2f}".format(min(z) + float(cell_z)/2)
     return cell_x, cell_y, cell_z, center_x, center_y, center_z
 
+@timing
 def write_constraintfile(struc):
     pdb_file = struc + ".pdb"
     constr_file = struc + ".fix"
@@ -129,7 +123,6 @@ shutil.copy(template_equil, outfile2)
 template_prod = 'prod_template.conf'
 template_prod = find_file(template_prod)
 shutil.copy(template_prod, outfile3)
-
 
 # writing minimisation file
 for line in fileinput.input(outfile1, inplace=True):

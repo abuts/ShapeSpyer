@@ -1,14 +1,6 @@
-!/usr/bin/env python3
-
+#!/usr/bin/env python3
 """
-.. module:: namd-bilayer-calculate-ndens.py
-       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
-       :synopsis: part of the NAMD workflow.
-
-.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
-
-The script calculates the number densities of every single atom, averaged over a DCD trajectory 
-c
+The script calculates the number densities of every single atom, averaged over a DCD trajectory.
 
 Usage:
   namd-bilayer-calculate-ndens.py -d <dcd_file> -t <topology_file>
@@ -18,9 +10,8 @@ Options:
   -h --help                Show this screen.
   -d <dcd_file>            Input DCD file.
   -t <topology_file>       Input topology file.
-
-
 """
+
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
@@ -41,9 +32,13 @@ __version__ = "0.1.7 (Beta)"
 
 
 import numpy as np
-import os, math
-from ioports.iodcd import DCDFile
+from shapes.ioports.iodcd import DCDFile
 from docopt import docopt
+
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
 
 class NumberDensityCalculator:
     """
@@ -67,7 +62,8 @@ class NumberDensityCalculator:
         self.densities = {}  # Dictionary to store density data for each atom-residue pair
         self.atom_residue_pairs = self.parse_topology()  # Parse topology to get atom-residue pairs
         self.calculate_number_densities()  # Calculate the number densities for the trajectory
-    
+
+    @timing
     def parse_topology(self):
         """
         Parse the topology file to extract atom-residue pairs.
@@ -91,7 +87,9 @@ class NumberDensityCalculator:
                         residue_name = fields[3]  # Residue name is in the 4th column
                         atom_residue_pairs.append((residue_name, atom_name))  # Append the atom-residue pair
         return atom_residue_pairs
-    
+    # end of parse_topology()
+
+    @timing
     def calculate_number_densities(self):
         """
         Calculate the number densities of atoms along the z-axis for each frame in the DCD trajectory.
@@ -138,9 +136,9 @@ class NumberDensityCalculator:
 
         # Determine the total number of bins based on the maximum z_length across all frames
         self.total_bins = int(max_z_length / self.bin_size)
+    # end of calculate_number_densities()
 
-        # end of calculate_number_densities()
-    
+    @timing
     def save_results(self):
         """
         Save the averaged number densities for each atom-residue pair into separate files.
@@ -186,9 +184,12 @@ class NumberDensityCalculator:
                        f.write(f"{z:.8f} {d:.8f}\n")
                        z1 = z
             print(f"Saved {file_name}")
+    # end of save_results()
 
-        # end of save_results()
+# end of class NumberDensityCalculator
 
+
+@timing
 def main():
     """
     Main function to parse command line arguments and run the number density calculation.

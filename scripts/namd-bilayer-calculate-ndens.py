@@ -1,15 +1,44 @@
+!/usr/bin/env python3
+
 """
+.. module:: namd-bilayer-calculate-ndens.py
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
+       :synopsis: part of the NAMD workflow.
+
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
+
+The script calculates the number densities of every single atom, averaged over a DCD trajectory 
+c
+
 Usage:
-  number_density_calculator.py -d <dcd_file> -t <topology_file>
-  number_density_calculator.py (-h | --help)
+  namd-bilayer-calculate-ndens.py -d <dcd_file> -t <topology_file>
+  namd-bilayer-calculate-ndens.py (-h | --help)
 
 Options:
   -h --help                Show this screen.
   -d <dcd_file>            Input DCD file.
   -t <topology_file>       Input topology file.
 
-Description:
+
 """
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
 
 import numpy as np
 import os, math

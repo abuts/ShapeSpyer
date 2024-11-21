@@ -1,15 +1,43 @@
+!/usr/bin/env python3
+
 """
+This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR. 
+. module:: namd-bilayer-calculate-ndens.py
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
+       :synopsis: part of the NAMD workflow.
+
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
+
+This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR. 
+
 Usage:
-  postprocessing_bilayer.py -m <molecule>
-  postprocessing_bilayer.py (-h | --help)
+  namd-bilayer-postprocessing.py -m <molecule>
+  namd-bilayer-postprocessing.py (-h | --help)
 
 Options:
   -h --help                Show this screen.
   -m <molecule>            Membrane component
 
-Description:
-  This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR. 
+
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
 
 import os, shutil
 from docopt import docopt

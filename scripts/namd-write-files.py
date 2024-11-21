@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+
+This script prepares the NAMD input files for minimisation, equilibration and production,
+allowing the choice of file names, temperature and number of MD steps for each phase.
+
+. module:: namd-write-files.py
+       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
+       :synopsis: part of the NAMD workflow.
+
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
+
+This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR.
+
+Usage:
     write_files.py 
     write_files.py (-h | --help)
     write_files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
@@ -20,8 +33,47 @@ Options:
 
 """
 
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
 from docopt import docopt
 import shutil, fileinput
+import os
+
+def find_file(filename, start_dir='.'):
+    """
+    Search for a file in the given directory and its subdirectories.
+    
+    :param filename: Name of the file to search for
+    :param start_dir: Directory to start the search from (default is current directory)
+    :return: Full path to the file if found, None otherwise
+    """
+    # Check current directory
+    if os.path.exists(os.path.join(start_dir, filename)):
+        return os.path.join(start_dir, filename)
+    
+    # Walk through subdirectories
+    for root, dirs, files in os.walk(start_dir):
+        if filename in files:
+            return os.path.join(root, filename)
+    
+    return None  # File not found
+
 
 def calculate_box(pdb):
     x = []
@@ -64,10 +116,19 @@ steps1 = args["--steps_min"]
 steps2 = args["--steps_equil"]
 steps3 = args["--steps_prod"]
 
-shutil.copy('min_template.conf', outfile1)
+# Generalisation to make the script look into subdirectories in test routines
+template_min = 'min_template.conf'
+template_min = find_file(template_min)
+shutil.copy(template_min, outfile1)
 write_constraintfile(struct)
-shutil.copy('equil_template.conf', outfile2)
-shutil.copy('prod_template.conf', outfile3)
+
+template_equil = 'equil_template.conf'
+template_equil = find_file(template_equil)
+shutil.copy(template_equil, outfile2)
+
+template_prod = 'prod_template.conf'
+template_prod = find_file(template_prod)
+shutil.copy(template_prod, outfile3)
 
 
 # writing minimisation file

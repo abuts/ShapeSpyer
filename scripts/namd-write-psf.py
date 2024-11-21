@@ -52,7 +52,6 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-
 import os, yaml
 from docopt import docopt
 from typing import Dict, List, Tuple, Any

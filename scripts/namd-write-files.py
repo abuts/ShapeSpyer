@@ -1,22 +1,12 @@
 #!/usr/bin/env python3
 """
-
 This script prepares the NAMD input files for minimisation, equilibration and production,
 allowing the choice of file names, temperature and number of MD steps for each phase.
 
-. module:: namd-write-files.py
-       :platform: Linux - tested, Windows [WSL Ubuntu] - tested, MacOS - tested
-       :synopsis: part of the NAMD workflow.
-
-.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk
-
-This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR.
-
 Usage:
-    write_files.py 
-    write_files.py (-h | --help)
-    write_files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
-
+    namd-write-files.py 
+    namd-write-files.py (-h | --help)
+    namd-write-files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
 
 Options:
     -h --help                Show this screen.
@@ -28,9 +18,6 @@ Options:
     --steps_min <steps1>     Minimization steps  [default: 10000]
     --steps_equil <steps2>   Equilibration steps [default: 1000000]
     --steps_prod <steps3>    Production steps    [default: 10000000]
-
-
-
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -58,11 +45,19 @@ import os
 def find_file(filename, start_dir='.'):
     """
     Search for a file in the given directory and its subdirectories.
-    
-    :param filename: Name of the file to search for
-    :param start_dir: Directory to start the search from (default is current directory)
-    :return: Full path to the file if found, None otherwise
+
+    Parameters
+    ----------
+    filename: str
+        Name of the file to search for
+    start_dir: str
+        Directory to start the search from (default is current directory)
+
+    Returns
+    -------
+        Full path to the file if found, None otherwise
     """
+
     # Check current directory
     if os.path.exists(os.path.join(start_dir, filename)):
         return os.path.join(start_dir, filename)

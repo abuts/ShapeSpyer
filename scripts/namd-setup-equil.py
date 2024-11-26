@@ -51,11 +51,19 @@ from shapes.basics.functions import timing
 def find_file(filename, start_dir='.'):
     """
     Search for a file in the given directory and its subdirectories.
-    
-    :param filename: Name of the file to search for
-    :param start_dir: Directory to start the search from (default is current directory)
-    :return: Full path to the file if found, None otherwise
+
+    Parameters
+    ----------
+    filename: str
+        Name of the file to search for
+    start_dir: str
+        Directory to start the search from (default is current directory)
+
+    Returns
+    -------
+        Full path to the file if found, None otherwise
     """
+
     # Check current directory
     if os.path.exists(os.path.join(start_dir, filename)):
         return os.path.join(start_dir, filename)

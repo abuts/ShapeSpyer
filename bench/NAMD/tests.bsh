@@ -96,12 +96,12 @@ if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
         echo
         echo "TEST PASSED"
       fi
-      rm POPC_bilayer.psf
+      rm -v POPC_bilayer.psf
     else
       echo
       echo "Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf' not found! - NEW TEST CASE CREATED"
       echo
-      mv ./POPC_bilayer.psf ref/POPC-single_POPC_bilayer_ns10_zsep0.psf
+      mv -v ./POPC_bilayer.psf ref/POPC-single_POPC_bilayer_ns10_zsep0.psf
     fi
   else
     echo
@@ -124,7 +124,7 @@ if [ -f inp/ionized.pdb ]; then
   echo "> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
   ${OTIME} namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
 
-  if [ -f min.conf ] ; then
+  if [ -f min.conf ]; then
     if [ -f ref/min.conf ]; then
       DIFF="$(diff -q ref/min.conf min.conf)"
 
@@ -139,15 +139,14 @@ if [ -f inp/ionized.pdb ]; then
         exit 1
       else
         echo
-        echo "TEST 1 PASSED"
+        echo "TEST 1 PASSED - min.conf"
       fi
-      rm min.conf
- 
+      rm -v min.conf
     else
       echo
       echo "Output file 'ref/min.conf' not found! - NEW TEST CASE CREATED"
       echo
-      mv ./min.conf ref/min.conf
+      mv -v ./min.conf ref/min.conf
     fi
   else
     echo
@@ -155,7 +154,7 @@ if [ -f inp/ionized.pdb ]; then
     echo
     exit 1
   fi
-  if [ -f equil.conf ] ; then
+  if [ -f equil.conf ]; then
     if [ -f ref/equil.conf ]; then
       DIFF="$(diff -q ref/equil.conf equil.conf)"
 
@@ -170,15 +169,14 @@ if [ -f inp/ionized.pdb ]; then
         exit 1
       else
         echo
-        echo "TEST 2 PASSED"
+        echo "TEST 2 PASSED - equil.conf"
       fi
-      rm equil.conf
-
+      rm -v equil.conf
     else
       echo
       echo "Output file 'ref/equil.conf' not found! - NEW TEST CASE CREATED"
       echo
-      mv ./equil.conf ref/equil.conf
+      mv -v ./equil.conf ref/equil.conf
     fi
   else
     echo
@@ -186,7 +184,7 @@ if [ -f inp/ionized.pdb ]; then
     echo
     exit 1
   fi
-  if [ -f prod_1.conf ] ; then
+  if [ -f prod_1.conf ]; then
     if [ -f ref/prod_1.conf ]; then
       DIFF="$(diff -q ref/prod_1.conf prod_1.conf)"
 
@@ -201,15 +199,14 @@ if [ -f inp/ionized.pdb ]; then
         exit 1
       else
         echo
-        echo "TEST 3 PASSED"
+        echo "TEST 3 PASSED - prod_1.conf"
       fi
-      rm prod_1.conf
-
+      rm -v prod_1.conf
     else
       echo
       echo "Output file 'ref/prod_1.conf' not found! - NEW TEST CASE CREATED"
       echo
-      mv ./prod_1.conf ref/prod_1.conf
+      mv -v ./prod_1.conf ref/prod_1.conf
     fi
   else
     echo

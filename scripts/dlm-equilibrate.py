@@ -737,8 +737,8 @@ if __name__ == '__main__':
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
-            _, startrun, startstep, termstep, numstep, datanames, terminate = dlmo.read_prepare(equil+"/OUTPUT")
-            rundata, _, _, _ = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
+            _, startrun, startstep, termstep, numstep, datanames, terminate = read_output_prepare(equil+"/OUTPUT")
+            rundata, _, _, _ = read_output_run(equil+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
                 print("WARNING: Previously attempted simulation in directory {0:s} did not start!".format(equil))
                 print("         Will continue as though running a new calculation")

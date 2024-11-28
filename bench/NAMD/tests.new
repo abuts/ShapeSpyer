@@ -35,7 +35,7 @@ renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb' -> './ref/YAML_POPC-singl
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
 removed 'CLI_YAML.diff'
 
-> write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 
 Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf' not found! - NEW TEST CASE CREATED

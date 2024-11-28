@@ -20,7 +20,7 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
 removed 'CLI_YAML.diff'
 
-> write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 
 TEST PASSED

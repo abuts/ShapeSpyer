@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
-"""Usage:
-    dlm-solvate.py [--yaml <yaml>] [--cin <confin>] [--fin <fieldin>] 
-                   [--out <out>] [--lscale <lscale>] [--rho <rho>] 
-                   [--rcut <rcut>] [--molconc <molconc>] 
-                   [--saltconc <saltconc>] [--cation <cation>] 
-                   [--anion <anion>] [--cion <cion>] [--solv <solv>]
-
-Solvates configuration previously constructed using Shapespyer
+"""
+The script solvates configuration previously constructed using Shapespyer
 (shape.py) by adding solvent, counterion and salt beads to simulation
 box at randomised locations at least a cutoff distance away from
 the beads in the original structure. Uses overall particle density
@@ -16,6 +10,13 @@ structure, determines overall system charge to work out required
 number of counterion beads, substitutes solvent beads with salt ion
 pairs if requested. writes resulting configuration and interaction
 data to new CONFIG and FIELD files to run with DL_MESO_DPD.
+
+Usage:
+    dlm-solvate.py [--yaml <yaml>] [--cin <confin>] [--fin <fieldin>] 
+                   [--out <out>] [--lscale <lscale>] [--rho <rho>] 
+                   [--rcut <rcut>] [--molconc <molconc>] 
+                   [--saltconc <saltconc>] [--cation <cation>] 
+                   [--anion <anion>] [--cion <cion>] [--solv <solv>]
 
 Options:
     --yaml <yamlin>         Input YAML file used by shape.py to construct
@@ -56,7 +57,39 @@ Options:
                             simulation box
 
 michael.seaton@stfc.ac.uk, 17/04/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
 from docopt import docopt
 from tqdm import tqdm
 import yaml
@@ -68,7 +101,13 @@ import shutil
 import numpy as np
 import itertools
 
-def read_config(filename): 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
+@timing
+def read_config(filename):
     """Reads DL_MESO_DPD CONFIG file to find information about particles at initial configuration"""
 
     # inputs:
@@ -177,6 +216,7 @@ def read_config(filename):
     
     return calcname, levcfg, incom, dimx, dimy, dimz, particledata
     
+@timing
 def read_field(filename):
     """Reads DL_MESO_DPD FIELD file to find information about particles, molecules, interactions and external fields"""
 
@@ -466,6 +506,7 @@ def read_field(filename):
 
     return calcname, speciesprop, moleculeprop, interactprop, thermprop
 
+@timing
 def config_write(fw, text, levcfg, dimx, dimy, dimz, particledata, lscale, vscale, fscale):
 
     # writes particle data to DL_MESO_DPD CONFIG file (assuming it is already open)
@@ -499,11 +540,12 @@ def config_write(fw, text, levcfg, dimx, dimy, dimz, particledata, lscale, vscal
         if(levcfg>1):
             fw.write('{0:20.10f}{1:20.10f}{2:20.10f}\n'.format(particledata[i][7]*fscale, particledata[i][8]*fscale, particledata[i][9]*fscale))
 
+#@timing
 def gridnum2id(n, Ncell):
     """Map 3d grid number to cell ID"""
     return ((n[0] * Ncell[0] + n[1]) * Ncell[1] + n[2])
 
-
+#@timing
 def id2gridnum(ID, Ncell):
     """Map cell ID to 3d grid number"""
     gn = np.zeros(3).astype(int)
@@ -513,8 +555,9 @@ def id2gridnum(ID, Ncell):
     return gn
 
 
-if __name__ == '__main__':
-    # first check command-line arguments, including folder names for 
+@timing
+def main():
+    # first check command-line arguments, including folder names for
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
@@ -680,8 +723,8 @@ if __name__ == '__main__':
             for i in range(len(particledata)):
                 if particledata[i][1] == speciesname[spec] and moltypes[i]==0:
                     numbead += 1
-                    moltype[i] = -spec-1 # assign negative species number as molecule type
-            conc = float(numbead) / (6.02214076e-4*volume*(dpdlen**3))
+                    moltypes[i] = -spec-1 # assign negative species number as molecule type
+            conc = float(numbead) / (6.02214076e-4*volume0*(dpdlen**3))
             if conc0 == 0.0:
                 conc0 = conc
                 conctype = speciesname[spec]
@@ -786,7 +829,7 @@ if __name__ == '__main__':
                 print("{0:s}".format(speciesprop[spec][0]))
         testspec = ''
         while not (testspec[0:8].rstrip() in speciesname):
-            testspec = input("Enter name of species for counterions: ")
+            testspec = input("Enter name of species for solvent: ")
         solv = testspec[0:8].rstrip()
     spec = speciesname.index(solv)
     if speciesprop[spec][2] != 0.0:
@@ -931,4 +974,8 @@ if __name__ == '__main__':
     print("Created interaction data for solvated system in {0:s}".format(out+"/FIELD"))
     
     print("\nALL DONE!\n")
+# end of main()
+
+if __name__ == "__main__":
+    main()
 

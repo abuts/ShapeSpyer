@@ -22,7 +22,7 @@ removed 'CLI_YAML.diff'
 1.99user 0.58system 0:01.70elapsed 151%CPU (0avgtext+0avgdata 45684maxresident)k
 0inputs+5920outputs (6major+21699minor)pagefaults 0swaps
 
-> write_psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 490.95user 0.12system 8:11.88elapsed 99%CPU (0avgtext+0avgdata 67284maxresident)k
 0inputs+15320outputs (0major+17047minor)pagefaults 0swaps

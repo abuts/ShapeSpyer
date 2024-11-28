@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+The script prepares input files for DL_MESO_DPD equilibration run calculation - creating
+CONTROL file for existing CONFIG and FIELD files (obtained after solvating
+structure originally created using Shapespyer) - and runs DL_MESO_DPD
+to allow structure to relax into a stable state before carrying out
+a production run.
+
+Usage:
     dlm-equilibrate.py [--in <solvate>] [--out <equil>]
                        (--lscale <lscale> | --water <water>)
                        [--equiltime <equiltime> | --equilstep <equilstep>]
                        [--dlmeso <dpd>] [--numcore <numcore>] [--restart]
                        [--plot] [--visual]
-
-Prepares input files for DL_MESO_DPD equilibration run calculation - creating
-CONTROL file for existing CONFIG and FIELD files (obtained after solvating
-structure originally created using Shapespyer) - and runs DL_MESO_DPD
-to allow structure to relax into a stable state before carrying out
-a production run
 
 Options:
     --in <solvate>          Folder with input/output files from previous 
@@ -46,7 +47,39 @@ Options:
                             using VMD and visualise equilibrated system
 
 michael.seaton@stfc.ac.uk, 06/06/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
 from docopt import docopt
 from pathlib import Path
 from datetime import datetime
@@ -62,7 +95,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 from statistics import mode
 
-def read_config(filename): 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
+@timing
+def read_config(filename):
     """Reads DL_MESO_DPD CONFIG file to find information about initial configuration"""
 
     # inputs:
@@ -163,6 +202,7 @@ def read_config(filename):
     
     return calcname, dimx, dimy, dimz
     
+@timing
 def read_export_prepare(filename,byteswap):
     """Reads first few values in DL_MESO_DPD export file to find essential information for reading further"""
     
@@ -219,6 +259,7 @@ def read_export_prepare(filename,byteswap):
 
     return bo, ri, rd, intsize, realsize, nsyst, nusyst
 
+@timing
 def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     """Reads DL_MESO_DPD export file to find information about simulation and obtain configuration"""
     
@@ -275,6 +316,7 @@ def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     
     return dimx, dimy, dimz, particledata
 
+@timing
 def read_field(filename):
     """Reads DL_MESO_DPD FIELD file to find information about particles and molecules"""
 
@@ -497,6 +539,7 @@ def read_field(filename):
 
     return speciesprop, moleculeprop, interactprop
 
+@timing
 def read_output_prepare(filename):
     """Scans DL_MESO_DPD OUTPUT file to find essential information for reading further"""
     
@@ -574,6 +617,7 @@ def read_output_prepare(filename):
     
     return numlines, startrun, startstep, termstep, numstep, terminate, datanames
 
+@timing
 def read_output_run(filename,startrun,terminate):
     """Reads statistical properties written to OUTPUT file during DL_MESO_DPD calculation, including any averaged values"""
 
@@ -706,8 +750,9 @@ def read_output_run(filename,startrun,terminate):
     return rundata,averages,fluctuations,datanames,finished
 
 
-if __name__ == '__main__':
-    # first check command-line arguments, including folder names for 
+@timing
+def main():
+    # first check command-line arguments, including folder names for
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
@@ -737,8 +782,8 @@ if __name__ == '__main__':
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
-            _, startrun, startstep, termstep, numstep, datanames, terminate = dlmo.read_prepare(equil+"/OUTPUT")
-            rundata, _, _, _ = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
+            _, startrun, startstep, termstep, numstep, terminate, datanames = read_output_prepare(equil+"/OUTPUT")
+            rundata, _, _, _ = read_output_run(equil+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
                 print("WARNING: Previously attempted simulation in directory {0:s} did not start!".format(equil))
                 print("         Will continue as though running a new calculation")
@@ -1176,4 +1221,7 @@ if __name__ == '__main__':
 
             
             print("ALL DONE!\n")
+# end of main()
 
+if __name__ == "__main__":
+    main()

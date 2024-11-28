@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+Determines solvation profile from DL_MESO_DPD results - either equilibration
+or production runs - by finding numbers of solvent particles within spheres
+of various sizes centred about the centre-of-mass of molecular structure,
+using provided configurations/trajectory frames.
+
+Usage:
     dlm-ana-solvation.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                          (--lscale <lscale> | --water <water>) 
                          [--solvent <solvent>] [--molsolv <molsolv>] 
                          [--averaged] [--frame <frame>] 
                          [--dr <dr>] [--rmin <rmin>] [--rmax <rmax>]  
                          [--masses <masses>] [--plot <plot>]
-
-Determines solvation profile from DL_MESO_DPD results - either equilibration 
-or production runs - by finding numbers of solvent particles within spheres
-of various sizes centred about the centre-of-mass of molecular structure, 
-using provided configurations/trajectory frames
 
 Options:
     --in <input>            File from DL_MESO_DPD calculation - a HISTORY file 
@@ -56,7 +57,39 @@ Options:
                             <plot>.pdf (only use if name specified)
 
 michael.seaton@stfc.ac.uk, 07/06/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
 from docopt import docopt
 from tqdm import tqdm
 import os
@@ -65,7 +98,13 @@ import math
 import numpy as np
 import matplotlib.pyplot as plt
 
-def read_config(filename): 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
+@timing
+def read_config(filename):
     """Reads DL_MESO_DPD CONFIG file to find information about particles at initial configuration"""
 
     # inputs:
@@ -167,7 +206,9 @@ def read_config(filename):
         print("ERROR: Cannot open CONFIG file")
     
     return dimx, dimy, dimz, particledata
+# end of read_config()
 
+@timing
 def read_export_prepare(filename,byteswap):
     """Reads first few values in DL_MESO_DPD export file to find essential information for reading further"""
     
@@ -224,7 +265,9 @@ def read_export_prepare(filename,byteswap):
         print("ERROR: Cannot open export file")
 
     return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
+# end of read_export_prepare()
 
+@timing
 def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     """Reads DL_MESO_DPD export file to find information about simulation and obtain configuration"""
     
@@ -281,7 +324,9 @@ def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     fr.close()
     
     return time, dimx, dimy, dimz, particledata
+# end of read_export_configuration()
 
+@timing
 def read_field(filename):
     """Reads DL_MESO_DPD FIELD file to find information about particles and molecules"""
 
@@ -459,7 +504,9 @@ def read_field(filename):
         print("ERROR: Cannot open FIELD file")
 
     return speciesprop, moleculeprop
+# end of read_field()
 
+@timing
 def read_history_prepare(filename):
     """Reads first few values in DL_MESO_DPD HISTORY file to find essential information for reading further"""
     
@@ -536,7 +583,9 @@ def read_history_prepare(filename):
         print("ERROR: Cannot open HISTORY file")
     
     return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
+# end of read_history_prepare()
 
+@timing
 def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, numframe):
     """Reads DL_MESO_DPD HISTORY file header to find information about simulation"""
     
@@ -632,7 +681,9 @@ def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, nu
     fr.close()
 
     return nsyst, nusyst, keytrj, speciesprop, moleculeprop, particleprop, framesize, headerpos
+# end of read_history_header()
 
+@timing
 def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj):
     """Reads trajectory frame from DL_MESO_DPD HISTORY file"""
     
@@ -685,9 +736,12 @@ def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj)
     fr.close()
     
     return time, dimx, dimy, dimz, particledata
+# end of read_history_frame()
 
-if __name__ == '__main__':
-    # first check command-line arguments, including folder names for 
+
+@timing
+def main():
+    # first check command-line arguments, including folder names for
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
@@ -1082,4 +1136,7 @@ if __name__ == '__main__':
         print("Solvation profile plotted in {0:s}".format(plotname))
 
     print("ALL DONE!\n")
+# end of main()
 
+if __name__ == "__main__":
+    main()

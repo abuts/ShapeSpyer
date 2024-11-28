@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Usage:
+"""
+The script determines radii of gyration (overall, those around coordinate axes, and
+optionally those around principal component axes) for a molecular structure
+from DL_MESO_DPD results - either equilibration or production runs - after
+finding its centre-of-mass for available configurations/trajectory frames.
+
+Usage:
     dlm-ana-gyration.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                         (--lscale <lscale> | --water <water>)
                         [--masses <masses>] [--pca] [--plot <plot>]
-
-Determines radii of gyration (overall, those around coordinate axes, and
-optionally those around principal component axes) for a molecular structure 
-from DL_MESO_DPD results - either equilibration or production runs - after 
-finding its centre-of-mass for available configurations/trajectory frames
 
 Options:
     --in <input>            File from DL_MESO_DPD calculation - a HISTORY file 
@@ -43,7 +44,39 @@ Options:
                             will plot radii around coordinate axes
 
 michael.seaton@stfc.ac.uk, 20/06/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Michael Seaton (c) 2024           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DL_POLY / DL_MESO DPD workflows)     #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
+
 from docopt import docopt
 import os
 import sys
@@ -52,6 +85,12 @@ import numpy as np
 from numpy.linalg import eig
 import matplotlib.pyplot as plt
 
+# AB: The following import only works upon installing Shapespyer:
+# pip3 install $PATH_TO_shapespyer
+from shapes.basics.functions import timing
+
+
+@timing
 def read_config(filename): 
     """Reads DL_MESO_DPD CONFIG file to find information about particles at initial configuration"""
 
@@ -155,6 +194,7 @@ def read_config(filename):
     
     return dimx, dimy, dimz, particledata
     
+@timing
 def read_export_prepare(filename,byteswap):
     """Reads first few values in DL_MESO_DPD export file to find essential information for reading further"""
     
@@ -212,6 +252,7 @@ def read_export_prepare(filename,byteswap):
 
     return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
 
+@timing
 def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     """Reads DL_MESO_DPD export file to find information about simulation and obtain configuration"""
 
@@ -274,6 +315,7 @@ def read_export_configuration(filename, bo, ri, rd, intsize, realsize):
     return time, temp, dimx, dimy, dimz, shrdx, shrdy, shrdz, particledata
 
 
+@timing
 def read_field(filename):
     """Reads DL_MESO_DPD FIELD file to find information about particles and molecules"""
 
@@ -452,6 +494,7 @@ def read_field(filename):
 
     return speciesprop, moleculeprop
 
+@timing
 def read_history_prepare(filename):
     """Reads first few values in DL_MESO_DPD HISTORY file to find essential information for reading further"""
     
@@ -529,6 +572,7 @@ def read_history_prepare(filename):
     
     return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
 
+@timing
 def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, numframe):
     """Reads DL_MESO_DPD HISTORY file header to find information about simulation"""
     
@@ -625,6 +669,7 @@ def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, nu
     
     return nsyst, nusyst, keytrj, speciesprop, moleculeprop, particleprop, framesize, headerpos
 
+@timing
 def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj):
     """Reads trajectory frame from DL_MESO_DPD HISTORY file"""
     
@@ -679,8 +724,9 @@ def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj)
     return time, dimx, dimy, dimz, particledata
 
 
-if __name__ == '__main__':
-    # first check command-line arguments, including folder names for 
+@timing
+def main():
+    # first check command-line arguments, including folder names for
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
@@ -1128,4 +1174,7 @@ if __name__ == '__main__':
         print("Radii of gyration plotted in {0:s}".format(plotname))
 
     print("ALL DONE!\n")
+# end of main()
 
+if __name__ == "__main__":
+    main()

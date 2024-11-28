@@ -19,8 +19,8 @@ removed 'input_DTA_NC15H34_smiles.yaml'
 removed 'YAML_DTA_NC15H34_smiles.gro'
 removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'CLI_YAML.diff'
-0.58user 0.31system 0:00.70elapsed 126%CPU (0avgtext+0avgdata 33444maxresident)k
-0inputs+248outputs (1major+15025minor)pagefaults 0swaps
+0.65user 0.50system 0:00.30elapsed 382%CPU (0avgtext+0avgdata 33144maxresident)k
+56inputs+256outputs (5major+15073minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34 --alignz > DTA.log
 Looking for pattern: 'CLI_DTA_NC15H34*.gro' -> CLI_DTA_NC15H34*.gro ...
@@ -42,8 +42,8 @@ removed 'input_DTA_NC15H34_smiles_az.yaml'
 removed 'YAML_DTA_NC15H34_smiles_az.gro'
 removed 'YAML_DTA_NC15H34_smiles_az.log'
 removed 'CLI_YAML.diff'
-0.52user 0.21system 0:00.55elapsed 133%CPU (0avgtext+0avgdata 33508maxresident)k
-0inputs+240outputs (4major+15059minor)pagefaults 0swaps
+0.67user 0.50system 0:00.30elapsed 386%CPU (0avgtext+0avgdata 32780maxresident)k
+24inputs+248outputs (4major+15061minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N   > DTA.log
 Looking for pattern: 'CLI_DTA_C15H34N*.gro' -> CLI_DTA_C15H34N*.gro ...
@@ -65,8 +65,8 @@ removed 'input_DTA_C15H34N_smiles.yaml'
 removed 'YAML_DTA_C15H34N_smiles.gro'
 removed 'YAML_DTA_C15H34N_smiles.log'
 removed 'CLI_YAML.diff'
-0.56user 0.19system 0:00.87elapsed 87%CPU (0avgtext+0avgdata 33628maxresident)k
-0inputs+240outputs (0major+14883minor)pagefaults 0swaps
+0.68user 0.49system 0:00.30elapsed 388%CPU (0avgtext+0avgdata 32760maxresident)k
+24inputs+240outputs (6major+15066minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N --alignz > DTA.log
 Looking for pattern: 'CLI_DTA_C15H34N*.gro' -> CLI_DTA_C15H34N*.gro ...
@@ -88,8 +88,8 @@ removed 'input_DTA_C15H34N_smiles_az.yaml'
 removed 'YAML_DTA_C15H34N_smiles_az.gro'
 removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'CLI_YAML.diff'
-0.59user 0.17system 0:00.65elapsed 116%CPU (0avgtext+0avgdata 33352maxresident)k
-0inputs+240outputs (0major+15028minor)pagefaults 0swaps
+0.60user 0.54system 0:00.30elapsed 378%CPU (0avgtext+0avgdata 32772maxresident)k
+24inputs+240outputs (4major+15103minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SDS,DTA  > SDS-DTA.log
 Looking for pattern: 'CLI_SDS-DTA_SDS,DTA*.gro' -> CLI_SDS-DTA_SDS-DTA*.gro ...
@@ -111,8 +111,8 @@ removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'YAML_SDS-DTA_SDS-DTA_smiles.gro'
 removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'CLI_YAML.diff'
-0.61user 0.23system 0:00.68elapsed 124%CPU (0avgtext+0avgdata 33560maxresident)k
-0inputs+384outputs (1major+14929minor)pagefaults 0swaps
+0.68user 0.49system 0:00.31elapsed 378%CPU (0avgtext+0avgdata 32980maxresident)k
+32inputs+392outputs (1major+15115minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SO4C12,NC15H34  > SDS-DTA.log
 Looking for pattern: 'CLI_SDS-DTA_SO4C12,NC15H34*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
@@ -134,8 +134,8 @@ removed 'input_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
 removed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro'
 removed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.log'
 removed 'CLI_YAML.diff'
-0.51user 0.27system 0:00.60elapsed 128%CPU (0avgtext+0avgdata 33440maxresident)k
-0inputs+408outputs (2major+14923minor)pagefaults 0swaps
+0.72user 0.44system 0:00.31elapsed 368%CPU (0avgtext+0avgdata 33236maxresident)k
+40inputs+416outputs (6major+15194minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [SO4C12,NC15H34] --alignz > SDS-DTA.log
 Looking for pattern: 'CLI_SDS-DTA_[SO4C12,NC15H34]*.gro' -> CLI_SDS-DTA_SO4C12-NC15H34*.gro ...
@@ -157,8 +157,8 @@ removed 'input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
 removed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro'
 removed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
 removed 'CLI_YAML.diff'
-0.66user 0.43system 0:00.47elapsed 233%CPU (0avgtext+0avgdata 33464maxresident)k
-0inputs+408outputs (2major+14869minor)pagefaults 0swaps
+0.66user 0.51system 0:00.31elapsed 374%CPU (0avgtext+0avgdata 33048maxresident)k
+40inputs+416outputs (0major+15041minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [NC15H34,SO4C12] --alignz > SDS-DTA.log
 Looking for pattern: 'CLI_SDS-DTA_[NC15H34,SO4C12]*.gro' -> CLI_SDS-DTA_NC15H34-SO4C12*.gro ...
@@ -180,8 +180,8 @@ removed 'input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
 removed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro'
 removed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
 removed 'CLI_YAML.diff'
-0.58user 0.49system 0:00.43elapsed 250%CPU (0avgtext+0avgdata 33384maxresident)k
-0inputs+416outputs (0major+14968minor)pagefaults 0swaps
+0.65user 0.50system 0:00.31elapsed 366%CPU (0avgtext+0avgdata 33068maxresident)k
+40inputs+424outputs (3major+15099minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA10  > CTA.log
 Looking for pattern: 'CLI_CTA_CTA10*.gro' -> CLI_CTA_CTA10*.gro ...
@@ -203,8 +203,8 @@ removed 'input_CTA_CTA10_smiles.yaml'
 removed 'YAML_CTA_CTA10_smiles.gro'
 removed 'YAML_CTA_CTA10_smiles.log'
 removed 'CLI_YAML.diff'
-0.57user 0.42system 0:00.35elapsed 284%CPU (0avgtext+0avgdata 33312maxresident)k
-0inputs+216outputs (0major+14915minor)pagefaults 0swaps
+0.62user 0.53system 0:00.30elapsed 384%CPU (0avgtext+0avgdata 32784maxresident)k
+32inputs+224outputs (3major+15125minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C13H30N  > CTA.log
 Looking for pattern: 'CLI_CTA_C13H30N*.gro' -> CLI_CTA_C13H30N*.gro ...
@@ -226,8 +226,8 @@ removed 'input_CTA_C13H30N_smiles.yaml'
 removed 'YAML_CTA_C13H30N_smiles.gro'
 removed 'YAML_CTA_C13H30N_smiles.log'
 removed 'CLI_YAML.diff'
-0.63user 0.38system 0:00.39elapsed 259%CPU (0avgtext+0avgdata 33412maxresident)k
-0inputs+216outputs (1major+14896minor)pagefaults 0swaps
+0.62user 0.52system 0:00.29elapsed 384%CPU (0avgtext+0avgdata 32732maxresident)k
+24inputs+224outputs (3major+15057minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC13H30 --alignz > CTA.log
 Looking for pattern: 'CLI_CTA_NC13H30*.gro' -> CLI_CTA_NC13H30*.gro ...
@@ -249,8 +249,8 @@ removed 'input_CTA_NC13H30_smiles_az.yaml'
 removed 'YAML_CTA_NC13H30_smiles_az.gro'
 removed 'YAML_CTA_NC13H30_smiles_az.log'
 removed 'CLI_YAML.diff'
-0.58user 0.41system 0:00.39elapsed 256%CPU (0avgtext+0avgdata 33492maxresident)k
-0inputs+224outputs (0major+14970minor)pagefaults 0swaps
+0.63user 0.52system 0:00.30elapsed 387%CPU (0avgtext+0avgdata 33128maxresident)k
+24inputs+224outputs (2major+15062minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC19H42 --alignz > CTA.log
 Looking for pattern: 'CLI_CTA_NC19H42*.gro' -> CLI_CTA_NC19H42*.gro ...
@@ -272,8 +272,8 @@ removed 'input_CTA_NC19H42_smiles_az.yaml'
 removed 'YAML_CTA_NC19H42_smiles_az.gro'
 removed 'YAML_CTA_NC19H42_smiles_az.log'
 removed 'CLI_YAML.diff'
-0.78user 0.42system 0:00.41elapsed 288%CPU (0avgtext+0avgdata 33452maxresident)k
-0inputs+288outputs (1major+15086minor)pagefaults 0swaps
+0.62user 0.52system 0:00.30elapsed 372%CPU (0avgtext+0avgdata 32704maxresident)k
+24inputs+288outputs (0major+15051minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA16  > CTA.log
 Looking for pattern: 'CLI_CTA_CTA16*.gro' -> CLI_CTA_CTA16*.gro ...
@@ -295,8 +295,8 @@ removed 'input_CTA_CTA16_smiles.yaml'
 removed 'YAML_CTA_CTA16_smiles.gro'
 removed 'YAML_CTA_CTA16_smiles.log'
 removed 'CLI_YAML.diff'
-0.62user 0.32system 0:00.53elapsed 176%CPU (0avgtext+0avgdata 33356maxresident)k
-0inputs+272outputs (0major+14988minor)pagefaults 0swaps
+0.65user 0.52system 0:00.30elapsed 387%CPU (0avgtext+0avgdata 32964maxresident)k
+24inputs+272outputs (2major+14983minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C19H42N  > CTA.log
 Looking for pattern: 'CLI_CTA_C19H42N*.gro' -> CLI_CTA_C19H42N*.gro ...
@@ -318,8 +318,8 @@ removed 'input_CTA_C19H42N_smiles.yaml'
 removed 'YAML_CTA_C19H42N_smiles.gro'
 removed 'YAML_CTA_C19H42N_smiles.log'
 removed 'CLI_YAML.diff'
-0.64user 0.33system 0:00.45elapsed 213%CPU (0avgtext+0avgdata 33160maxresident)k
-0inputs+272outputs (0major+14978minor)pagefaults 0swaps
+0.65user 0.50system 0:00.30elapsed 374%CPU (0avgtext+0avgdata 33032maxresident)k
+24inputs+272outputs (1major+15138minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -341,8 +341,8 @@ removed 'input_NC15H34_smiles_az_DTA_ring_lr15.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15.log'
 removed 'CLI_YAML.diff'
-0.72user 0.40system 0:00.43elapsed 258%CPU (0avgtext+0avgdata 33740maxresident)k
-0inputs+248outputs (1major+15146minor)pagefaults 0swaps
+0.78user 0.45system 0:00.37elapsed 328%CPU (0avgtext+0avgdata 33272maxresident)k
+160inputs+256outputs (2major+15257minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -364,8 +364,8 @@ removed 'input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.log'
 removed 'CLI_YAML.diff'
-0.69user 0.47system 0:00.38elapsed 301%CPU (0avgtext+0avgdata 33760maxresident)k
-0inputs+256outputs (3major+15166minor)pagefaults 0swaps
+0.75user 0.47system 0:00.37elapsed 324%CPU (0avgtext+0avgdata 33208maxresident)k
+152inputs+264outputs (2major+15241minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -387,8 +387,8 @@ removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log'
 removed 'CLI_YAML.diff'
-0.59user 0.27system 0:00.53elapsed 162%CPU (0avgtext+0avgdata 33632maxresident)k
-0inputs+248outputs (2major+15161minor)pagefaults 0swaps
+0.70user 0.51system 0:00.38elapsed 313%CPU (0avgtext+0avgdata 33108maxresident)k
+152inputs+256outputs (1major+15320minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -410,8 +410,8 @@ removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log'
 removed 'CLI_YAML.diff'
-0.94user 0.36system 0:00.86elapsed 151%CPU (0avgtext+0avgdata 34396maxresident)k
-0inputs+688outputs (4major+15670minor)pagefaults 0swaps
+1.03user 0.46system 0:00.66elapsed 225%CPU (0avgtext+0avgdata 34724maxresident)k
+584inputs+696outputs (3major+16100minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -433,8 +433,8 @@ removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
 removed 'CLI_YAML.diff'
-0.99user 0.22system 0:00.81elapsed 150%CPU (0avgtext+0avgdata 34216maxresident)k
-0inputs+696outputs (1major+15823minor)pagefaults 0swaps
+1.03user 0.47system 0:00.65elapsed 230%CPU (0avgtext+0avgdata 34356maxresident)k
+584inputs+720outputs (2major+16057minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -456,8 +456,8 @@ removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log'
 removed 'CLI_YAML.diff'
-0.80user 0.44system 0:00.58elapsed 212%CPU (0avgtext+0avgdata 34180maxresident)k
-0inputs+688outputs (0major+15824minor)pagefaults 0swaps
+1.04user 0.45system 0:00.66elapsed 227%CPU (0avgtext+0avgdata 34660maxresident)k
+584inputs+696outputs (5major+16026minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -479,8 +479,8 @@ removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-0.94user 0.52system 0:00.69elapsed 212%CPU (0avgtext+0avgdata 34844maxresident)k
-0inputs+816outputs (0major+15929minor)pagefaults 0swaps
+1.08user 0.51system 0:00.74elapsed 214%CPU (0avgtext+0avgdata 34816maxresident)k
+712inputs+824outputs (3major+16701minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -502,8 +502,8 @@ removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
-0.87user 0.37system 0:00.72elapsed 172%CPU (0avgtext+0avgdata 34744maxresident)k
-0inputs+824outputs (2major+15922minor)pagefaults 0swaps
+1.11user 0.47system 0:00.76elapsed 208%CPU (0avgtext+0avgdata 35020maxresident)k
+712inputs+832outputs (2major+16324minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -525,8 +525,8 @@ removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-0.89user 0.36system 0:00.64elapsed 195%CPU (0avgtext+0avgdata 34724maxresident)k
-0inputs+816outputs (0major+15968minor)pagefaults 0swaps
+1.10user 0.48system 0:00.76elapsed 207%CPU (0avgtext+0avgdata 35016maxresident)k
+712inputs+824outputs (3major+16382minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -548,8 +548,8 @@ removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-3.86user 0.45system 0:04.26elapsed 101%CPU (0avgtext+0avgdata 47328maxresident)k
-0inputs+5320outputs (1major+22660minor)pagefaults 0swaps
+3.88user 0.50system 0:03.57elapsed 123%CPU (0avgtext+0avgdata 51060maxresident)k
+5192inputs+5328outputs (5major+24702minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -571,8 +571,8 @@ removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
-4.02user 0.34system 0:04.69elapsed 92%CPU (0avgtext+0avgdata 47708maxresident)k
-0inputs+5336outputs (0major+22779minor)pagefaults 0swaps
+3.83user 0.51system 0:03.50elapsed 124%CPU (0avgtext+0avgdata 51028maxresident)k
+5192inputs+5320outputs (3major+24806minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
@@ -594,7 +594,7 @@ removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro'
 removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-3.10user 0.48system 0:02.84elapsed 126%CPU (0avgtext+0avgdata 47676maxresident)k
-16inputs+5312outputs (2major+22617minor)pagefaults 0swaps
-26.97user 9.40system 0:25.13elapsed 144%CPU (0avgtext+0avgdata 47708maxresident)k
-16inputs+25320outputs (28major+422051minor)pagefaults 0swaps
+3.90user 0.54system 0:03.59elapsed 124%CPU (0avgtext+0avgdata 50952maxresident)k
+5192inputs+5336outputs (0major+24967minor)pagefaults 0swaps
+29.46user 13.04system 0:20.39elapsed 208%CPU (0avgtext+0avgdata 51060maxresident)k
+20376inputs+25488outputs (71major+432936minor)pagefaults 0swaps

@@ -328,7 +328,7 @@ elif [ -z $(grep -c "\[ ${CLUST} \]" "${TNAME}.ndx") ]; then
   num=$(grep "\[ ${SPEC} \]" -n -m1 gnames.txt | awk -F ':' '{print $1}')
 
   NSPEC=$(($num - 1))
-  echo "NSPEC = '$NSPEC' / $num for $SPEC in ${SOLUT[@]} of ${#SOLUT[@]}"
+  echo "NSPEC = '$NSPEC' / $num for $SPEC in "'${SOLUT[@]}'" of ${#SOLUT[@]}"
 
   SPECS=${SOLUT[0]}
   for i in $(seq 0 $(expr ${#SOLUT[@]} - 1)); do

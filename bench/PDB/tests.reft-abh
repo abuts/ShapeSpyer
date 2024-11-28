@@ -19,8 +19,8 @@ removed 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb'
 removed 'CLI_YAML.diff'
-2.15user 0.48system 0:01.87elapsed 140%CPU (0avgtext+0avgdata 45700maxresident)k
-0inputs+5920outputs (0major+21654minor)pagefaults 0swaps
+2.80user 0.51system 0:02.58elapsed 127%CPU (0avgtext+0avgdata 48672maxresident)k
+5816inputs+5928outputs (5major+23715minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob --rev > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -42,8 +42,8 @@ removed 'input_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.pdb'
 removed 'CLI_YAML.diff'
-2.16user 0.46system 0:01.85elapsed 142%CPU (0avgtext+0avgdata 45700maxresident)k
-0inputs+5912outputs (0major+21660minor)pagefaults 0swaps
+2.90user 0.52system 0:02.68elapsed 127%CPU (0avgtext+0avgdata 48616maxresident)k
+5768inputs+5920outputs (0major+23675minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -65,8 +65,8 @@ removed 'input_POPC-single_POPC_bilayer_ns12_zsep0_cob.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.pdb'
 removed 'CLI_YAML.diff'
-3.17user 0.43system 0:03.13elapsed 115%CPU (0avgtext+0avgdata 51472maxresident)k
-0inputs+8456outputs (0major+24715minor)pagefaults 0swaps
+3.82user 0.49system 0:03.55elapsed 121%CPU (0avgtext+0avgdata 55904maxresident)k
+8312inputs+8480outputs (1major+27470minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --dmin=0.4 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -88,8 +88,8 @@ removed 'input_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.pdb'
 removed 'CLI_YAML.diff'
-3.47user 0.27system 0:04.05elapsed 92%CPU (0avgtext+0avgdata 51700maxresident)k
-0inputs+8456outputs (3major+24842minor)pagefaults 0swaps
+4.03user 0.46system 0:03.76elapsed 119%CPU (0avgtext+0avgdata 55900maxresident)k
+8312inputs+8464outputs (0major+27516minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --zsep=4 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -111,8 +111,8 @@ removed 'input_POPC-single_POPC_bilayer_ns12_zsep4.0_cob.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep4.0_cob.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep4.0_cob.pdb'
 removed 'CLI_YAML.diff'
-2.96user 0.37system 0:02.90elapsed 115%CPU (0avgtext+0avgdata 51688maxresident)k
-0inputs+8456outputs (0major+24846minor)pagefaults 0swaps
+3.88user 0.44system 0:03.61elapsed 119%CPU (0avgtext+0avgdata 55844maxresident)k
+8312inputs+8464outputs (0major+27593minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -134,8 +134,8 @@ removed 'input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.yaml'
 removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.log'
 removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.pdb'
 removed 'CLI_YAML.diff'
-2.70user 0.37system 0:02.47elapsed 124%CPU (0avgtext+0avgdata 51688maxresident)k
-0inputs+8464outputs (0major+24872minor)pagefaults 0swaps
+3.94user 0.43system 0:03.65elapsed 119%CPU (0avgtext+0avgdata 55604maxresident)k
+8312inputs+8472outputs (4major+27410minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=87 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -157,8 +157,8 @@ removed 'input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.yaml'
 removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.log'
 removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.pdb'
 removed 'CLI_YAML.diff'
-2.69user 0.45system 0:02.45elapsed 128%CPU (0avgtext+0avgdata 51584maxresident)k
-0inputs+8456outputs (0major+24625minor)pagefaults 0swaps
+3.92user 0.50system 0:03.67elapsed 120%CPU (0avgtext+0avgdata 55920maxresident)k
+8312inputs+8464outputs (0major+27511minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4  > SDS.log
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' -> CLI_SDS_C12SO4*.pdb ...
@@ -180,8 +180,8 @@ removed 'input_SDS_C12SO4_smiles.yaml'
 removed 'YAML_SDS_C12SO4_smiles.log'
 removed 'YAML_SDS_C12SO4_smiles.pdb'
 removed 'CLI_YAML.diff'
-0.66user 0.39system 0:00.34elapsed 309%CPU (0avgtext+0avgdata 33380maxresident)k
-0inputs+224outputs (0major+14905minor)pagefaults 0swaps
+0.68user 0.49system 0:00.33elapsed 351%CPU (0avgtext+0avgdata 33012maxresident)k
+32inputs+232outputs (3major+15143minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12  > SDS.log
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' -> CLI_SDS_SO4C12*.pdb ...
@@ -203,8 +203,8 @@ removed 'input_SDS_SO4C12_smiles.yaml'
 removed 'YAML_SDS_SO4C12_smiles.log'
 removed 'YAML_SDS_SO4C12_smiles.pdb'
 removed 'CLI_YAML.diff'
-0.57user 0.35system 0:00.37elapsed 251%CPU (0avgtext+0avgdata 33624maxresident)k
-0inputs+232outputs (3major+14987minor)pagefaults 0swaps
+0.65user 0.52system 0:00.30elapsed 389%CPU (0avgtext+0avgdata 33140maxresident)k
+24inputs+240outputs (3major+15068minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4 --alignz > SDS.log
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' -> CLI_SDS_C12SO4*.pdb ...
@@ -226,8 +226,8 @@ removed 'input_SDS_C12SO4_smiles_az.yaml'
 removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'YAML_SDS_C12SO4_smiles_az.pdb'
 removed 'CLI_YAML.diff'
-0.77user 0.42system 0:00.40elapsed 293%CPU (0avgtext+0avgdata 33408maxresident)k
-0inputs+232outputs (0major+15065minor)pagefaults 0swaps
+0.67user 0.47system 0:00.30elapsed 379%CPU (0avgtext+0avgdata 32768maxresident)k
+24inputs+240outputs (0major+15158minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12 --alignz > SDS.log
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' -> CLI_SDS_SO4C12*.pdb ...
@@ -249,8 +249,8 @@ removed 'input_SDS_SO4C12_smiles_az.yaml'
 removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'YAML_SDS_SO4C12_smiles_az.pdb'
 removed 'CLI_YAML.diff'
-0.57user 0.27system 0:00.43elapsed 194%CPU (0avgtext+0avgdata 33512maxresident)k
-0inputs+232outputs (0major+14937minor)pagefaults 0swaps
+0.65user 0.48system 0:00.29elapsed 382%CPU (0avgtext+0avgdata 32764maxresident)k
+24inputs+232outputs (4major+15084minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -s ring -r SDS -l 15 > GRO_SO4C12_smiles.log
 Looking for pattern: 'CLI_GRO_SO4C12_smiles_SDS*.pdb' -> CLI_GRO_SO4C12_smiles_SDS*.pdb ...
@@ -272,8 +272,8 @@ removed 'input_GRO_SO4C12_smiles_SDS_ring_lr15.yaml'
 removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15.log'
 removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15.pdb'
 removed 'CLI_YAML.diff'
-0.62user 0.22system 0:00.73elapsed 116%CPU (0avgtext+0avgdata 33628maxresident)k
-0inputs+240outputs (0major+15085minor)pagefaults 0swaps
+0.71user 0.49system 0:00.36elapsed 334%CPU (0avgtext+0avgdata 33220maxresident)k
+160inputs+248outputs (0major+15224minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ring -r SDS -l 15 > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -295,8 +295,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_ring_lr15.yaml'
 removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15.log'
 removed 'CLI_YAML.diff'
-0.65user 0.20system 0:00.83elapsed 102%CPU (0avgtext+0avgdata 33352maxresident)k
-0inputs+224outputs (0major+15102minor)pagefaults 0swaps
+0.71user 0.48system 0:00.36elapsed 329%CPU (0avgtext+0avgdata 33500maxresident)k
+128inputs+224outputs (2major+15204minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_C12SO4_smiles_az.log
 Looking for pattern: 'CLI_PDB_C12SO4_smiles_az_SDS*.pdb' -> CLI_PDB_C12SO4_smiles_az_SDS*.pdb ...
@@ -318,8 +318,8 @@ removed 'input_PDB_C12SO4_smiles_az_SDS_ring_lr15.yaml'
 removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.log'
 removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.pdb'
 removed 'CLI_YAML.diff'
-0.68user 0.19system 0:00.90elapsed 97%CPU (0avgtext+0avgdata 33540maxresident)k
-0inputs+240outputs (0major+15135minor)pagefaults 0swaps
+0.71user 0.51system 0:00.36elapsed 341%CPU (0avgtext+0avgdata 33240maxresident)k
+160inputs+248outputs (4major+15429minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -341,8 +341,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.pdb'
 removed 'CLI_YAML.diff'
-0.58user 0.26system 0:00.70elapsed 120%CPU (0avgtext+0avgdata 33748maxresident)k
-0inputs+240outputs (0major+15094minor)pagefaults 0swaps
+0.71user 0.52system 0:00.37elapsed 333%CPU (0avgtext+0avgdata 33112maxresident)k
+160inputs+248outputs (3major+15203minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --rev > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -364,8 +364,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.pdb'
 removed 'CLI_YAML.diff'
-0.61user 0.19system 0:00.74elapsed 108%CPU (0avgtext+0avgdata 33628maxresident)k
-0inputs+256outputs (0major+15103minor)pagefaults 0swaps
+0.73user 0.49system 0:00.35elapsed 341%CPU (0avgtext+0avgdata 33240maxresident)k
+152inputs+256outputs (4major+15261minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -387,8 +387,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.pdb'
 removed 'CLI_YAML.diff'
-0.65user 0.25system 0:00.55elapsed 162%CPU (0avgtext+0avgdata 33752maxresident)k
-0inputs+248outputs (8major+15169minor)pagefaults 0swaps
+0.72user 0.48system 0:00.36elapsed 335%CPU (0avgtext+0avgdata 33224maxresident)k
+152inputs+248outputs (1major+15298minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -410,8 +410,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.pdb'
 removed 'CLI_YAML.diff'
-0.68user 0.38system 0:00.44elapsed 242%CPU (0avgtext+0avgdata 33620maxresident)k
-0inputs+240outputs (1major+15262minor)pagefaults 0swaps
+0.73user 0.44system 0:00.37elapsed 317%CPU (0avgtext+0avgdata 33132maxresident)k
+152inputs+248outputs (0major+15301minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -433,8 +433,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.pdb'
 removed 'CLI_YAML.diff'
-0.76user 0.37system 0:00.46elapsed 242%CPU (0avgtext+0avgdata 33756maxresident)k
-0inputs+248outputs (1major+15211minor)pagefaults 0swaps
+0.66user 0.50system 0:00.36elapsed 319%CPU (0avgtext+0avgdata 33272maxresident)k
+152inputs+256outputs (3major+15326minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -456,8 +456,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.pdb'
 removed 'CLI_YAML.diff'
-0.72user 0.40system 0:00.36elapsed 307%CPU (0avgtext+0avgdata 33544maxresident)k
-0inputs+248outputs (4major+15192minor)pagefaults 0swaps
+0.69user 0.52system 0:00.36elapsed 337%CPU (0avgtext+0avgdata 33336maxresident)k
+152inputs+248outputs (4major+15239minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -479,8 +479,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.pdb'
 removed 'CLI_YAML.diff'
-0.64user 0.35system 0:00.40elapsed 248%CPU (0avgtext+0avgdata 33628maxresident)k
-0inputs+248outputs (1major+15119minor)pagefaults 0swaps
+0.66user 0.56system 0:00.37elapsed 326%CPU (0avgtext+0avgdata 33348maxresident)k
+152inputs+256outputs (1major+15193minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -502,8 +502,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.pdb'
 removed 'CLI_YAML.diff'
-1.03user 0.40system 0:00.64elapsed 222%CPU (0avgtext+0avgdata 34228maxresident)k
-0inputs+856outputs (0major+15846minor)pagefaults 0swaps
+1.07user 0.48system 0:00.69elapsed 222%CPU (0avgtext+0avgdata 34356maxresident)k
+744inputs+872outputs (4major+16178minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -525,8 +525,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.pdb'
 removed 'CLI_YAML.diff'
-0.91user 0.52system 0:00.64elapsed 224%CPU (0avgtext+0avgdata 34168maxresident)k
-0inputs+848outputs (2major+15848minor)pagefaults 0swaps
+1.04user 0.50system 0:00.69elapsed 222%CPU (0avgtext+0avgdata 34504maxresident)k
+744inputs+848outputs (4major+16214minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -548,8 +548,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.pdb'
 removed 'CLI_YAML.diff'
-0.82user 0.35system 0:00.62elapsed 187%CPU (0avgtext+0avgdata 34164maxresident)k
-0inputs+848outputs (2major+15742minor)pagefaults 0swaps
+0.98user 0.53system 0:00.67elapsed 226%CPU (0avgtext+0avgdata 34580maxresident)k
+744inputs+856outputs (2major+16118minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -571,8 +571,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.pdb'
 removed 'CLI_YAML.diff'
-0.94user 0.41system 0:00.63elapsed 215%CPU (0avgtext+0avgdata 34288maxresident)k
-0inputs+848outputs (0major+15886minor)pagefaults 0swaps
+0.98user 0.43system 0:00.72elapsed 194%CPU (0avgtext+0avgdata 34544maxresident)k
+744inputs+848outputs (1major+16084minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -594,8 +594,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.pdb'
 removed 'CLI_YAML.diff'
-0.85user 0.35system 0:00.68elapsed 177%CPU (0avgtext+0avgdata 34312maxresident)k
-0inputs+848outputs (2major+15922minor)pagefaults 0swaps
+1.04user 0.46system 0:00.67elapsed 224%CPU (0avgtext+0avgdata 34584maxresident)k
+744inputs+848outputs (2major+16152minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > PDB_SO4C12_smiles_az.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_az_SDS*.pdb' -> CLI_PDB_SO4C12_smiles_az_SDS*.pdb ...
@@ -617,8 +617,8 @@ removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log'
 removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.pdb'
 removed 'CLI_YAML.diff'
-0.89user 0.35system 0:00.61elapsed 202%CPU (0avgtext+0avgdata 34224maxresident)k
-0inputs+856outputs (1major+15877minor)pagefaults 0swaps
+1.03user 0.49system 0:00.67elapsed 228%CPU (0avgtext+0avgdata 34584maxresident)k
+744inputs+856outputs (2major+16209minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -640,8 +640,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
-3.13user 0.42system 0:02.85elapsed 124%CPU (0avgtext+0avgdata 46532maxresident)k
-0inputs+4896outputs (0major+22466minor)pagefaults 0swaps
+3.60user 0.54system 0:03.30elapsed 125%CPU (0avgtext+0avgdata 49284maxresident)k
+4776inputs+4904outputs (2major+24176minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -663,8 +663,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-3.12user 0.40system 0:03.00elapsed 117%CPU (0avgtext+0avgdata 46532maxresident)k
-0inputs+4904outputs (0major+22319minor)pagefaults 0swaps
+3.60user 0.53system 0:03.30elapsed 125%CPU (0avgtext+0avgdata 49524maxresident)k
+4776inputs+4912outputs (3major+24466minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -686,8 +686,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.yaml'
 removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-3.79user 0.25system 0:04.29elapsed 94%CPU (0avgtext+0avgdata 46620maxresident)k
-0inputs+4896outputs (0major+22253minor)pagefaults 0swaps
+3.50user 0.57system 0:03.23elapsed 125%CPU (0avgtext+0avgdata 49460maxresident)k
+4776inputs+4904outputs (0major+24266minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -709,8 +709,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-3.35user 0.42system 0:03.06elapsed 123%CPU (0avgtext+0avgdata 46592maxresident)k
-0inputs+4896outputs (2major+22329minor)pagefaults 0swaps
+3.61user 0.49system 0:03.26elapsed 126%CPU (0avgtext+0avgdata 49556maxresident)k
+4776inputs+4920outputs (2major+24387minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -732,8 +732,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.ya
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
-1.19user 0.22system 0:01.06elapsed 133%CPU (0avgtext+0avgdata 37148maxresident)k
-0inputs+1656outputs (0major+17261minor)pagefaults 0swaps
+1.61user 0.49system 0:01.25elapsed 167%CPU (0avgtext+0avgdata 37964maxresident)k
+1544inputs+1664outputs (3major+17943minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -755,8 +755,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
-1.49user 0.43system 0:01.10elapsed 174%CPU (0avgtext+0avgdata 37004maxresident)k
-0inputs+1656outputs (0major+17182minor)pagefaults 0swaps
+1.57user 0.55system 0:01.27elapsed 166%CPU (0avgtext+0avgdata 38184maxresident)k
+1544inputs+1664outputs (4major+18078minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -778,8 +778,8 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.ya
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
-1.36user 0.47system 0:01.05elapsed 174%CPU (0avgtext+0avgdata 36740maxresident)k
-0inputs+1656outputs (1major+17281minor)pagefaults 0swaps
+1.61user 0.50system 0:01.27elapsed 166%CPU (0avgtext+0avgdata 38008maxresident)k
+1544inputs+1664outputs (0major+18057minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
 Looking for pattern: 'CLI_PDB_SO4C12_smiles_SDS*.gro' -> CLI_PDB_SO4C12_smiles_SDS*.gro ...
@@ -801,7 +801,7 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
-1.42user 0.42system 0:01.10elapsed 167%CPU (0avgtext+0avgdata 37116maxresident)k
-0inputs+1656outputs (1major+17249minor)pagefaults 0swaps
-52.94user 12.66system 0:47.91elapsed 136%CPU (0avgtext+0avgdata 51700maxresident)k
-0inputs+88816outputs (32major+638287minor)pagefaults 0swaps
+1.59user 0.52system 0:01.27elapsed 166%CPU (0avgtext+0avgdata 38032maxresident)k
+1544inputs+1664outputs (4major+17976minor)pagefaults 0swaps
+62.02user 17.58system 0:50.82elapsed 156%CPU (0avgtext+0avgdata 55920maxresident)k
+84536inputs+89048outputs (75major+670599minor)pagefaults 0swaps

@@ -18,6 +18,10 @@ The module contains classes Frame(ABC) and DCDFrame
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
+#  Contrib: Dr Saul Beck (c) 2024                #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DCD file IO and relevant tests)      #
+#                                                #
 ##################################################
 
 

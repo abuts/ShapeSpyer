@@ -15,8 +15,12 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: [Author Name] (c) 2020 - 2024         #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+#  Contrib: Dr Saul Beck (c) 2024                #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DCD file IO and relevant tests)      #
 #                                                #
 ##################################################
 

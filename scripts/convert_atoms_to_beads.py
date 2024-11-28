@@ -50,8 +50,11 @@ import os
 import sys
 import re
 
-sys.path.insert(1, '/home/srb73435/Codes/shapespyer') # temporary line: indicates location of Shapespyer directory 
-                                                      #                 to find its modules (see below)
+# finds absolute location of main Shapespyer directory (parent of directory for script)
+# to point to location of its modules for import (file I/O and chemistry information)
+
+syspath = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(1, syspath)
 
 from ioports import iogro, iopdb, ioconfig
 from basics.mendeleyev import Chemistry
@@ -88,7 +91,6 @@ if __name__ == '__main__':
 
     args = docopt(__doc__)
     map = args["--map"]
-    print(args["--com"])
 
 # parse the mapping file
 

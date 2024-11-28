@@ -880,7 +880,7 @@ if __name__ == '__main__':
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
-            _, startrun, startstep, termstep, numstep, datanames, terminate = read_output_prepare(prod+"/OUTPUT")
+            _, startrun, startstep, termstep, numstep, terminate, datanames = read_output_prepare(prod+"/OUTPUT")
             rundata, _, _, _ = read_output_run(prod+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
                 print("WARNING: Previously attempted simulation in directory {0:s} did not start!".format(prod))

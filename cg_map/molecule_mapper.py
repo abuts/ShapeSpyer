@@ -20,7 +20,6 @@ The module contains class MoleculeMapper
 #                                                #
 #  Contrib: Dr Saul Beck (c) 2024                #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#          (DCD file IO and relevant tests)      #
 #                                                #
 ##################################################
 

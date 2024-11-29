@@ -21,7 +21,6 @@ The module contains the class MartiniMappingConverter
 #                                                #
 #  Contrib: Dr Saul Beck (c) 2024                #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#          (DCD file IO and relevant tests)      #
 #                                                #
 ##################################################
 

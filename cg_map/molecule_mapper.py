@@ -12,7 +12,7 @@ The module contains class MoleculeMapper
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
 ##################################################
-#                                                #
+#                                                # 
 #  Shapespyer - soft matter structure generator  #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
@@ -49,7 +49,7 @@ class MoleculeMapper:
         ------
         ValueError
             If the file format is not supported or file cannot be parsed
-        """
+        """ 
         filepath = Path(filepath)
         
         if not filepath.exists():
@@ -267,10 +267,10 @@ class MoleculeMapper:
     
     def calculate_mass(self, bead_name):
         """
-        Calculate the total mass of a molecular bead.
+        Calculate the total mass of a molecular bead. 
 
         Parameters
-        ----------
+        ---------- 
         bead_name : str
             Identifier of the bead
 
@@ -279,6 +279,9 @@ class MoleculeMapper:
         float
             Total mass of the bead (0.0 if not specified)
         """
+
+        # TODO - Calculate mass using martini weights  
+
         bead = self.get_bead_info(bead_name)
         if not bead:
             return 0.0

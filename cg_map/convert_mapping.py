@@ -26,8 +26,6 @@ The module contains the class MartiniMappingConverter
 ##################################################
 
 import json
-from os import walk
-
 
 class MartiniMappingConverter:
     """

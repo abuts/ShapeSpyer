@@ -1,3 +1,30 @@
+"""
+.. module:: MoleculeMapper
+   :platform: Linux - tested, Windows (WSL Ubuntu) - NOT TESTED
+   :synopsis: Class for loading / saving CG Mapping files
+
+.. moduleauthor:: Saul Beck <saul.beck[@]stfc.ac.uk>
+
+The module contains class MoleculeMapper 
+"""
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+#  Contrib: Dr Saul Beck (c) 2024                #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DCD file IO and relevant tests)      #
+#                                                #
+##################################################
+
+
 import yaml
 import json
 from pathlib import Path
@@ -115,6 +142,10 @@ class MoleculeMapper:
     def _validate_connectivity(self):
         """
         Validate molecular connectivity by ensuring all bond and angle references exist.
+
+        Note this will only check the valid number of angles / bonds not if they are valid
+
+        TODO - Check if bonds / angles are valid. 
         """
         all_bead_names = set(self.bead_dict.keys())
         

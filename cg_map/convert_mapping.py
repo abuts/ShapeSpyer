@@ -1,6 +1,56 @@
+"""
+.. module:: convert_mapping 
+   :platform: Linux - tested, Windows (WSL Ubuntu) - NOT TESTED
+   :synopsis: Class for converting mapping files from the Martini Force Field Initiative website
+
+
+.. moduleauthor:: Saul Beck <saul.beck[@]stfc.ac.uk>
+
+The module contains the class MartiniMappingConverter 
+"""
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andggvrey Brukhno (c) 2020 - 2024  #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+#  Contrib: Dr Saul Beck (c) 2024                #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DCD file IO and relevant tests)      #
+#                                                #
+##################################################
+
 import json
+from os import walk
+
 
 class MartiniMappingConverter:
+    """
+    Converter for Martini mapping files to JSON format.
+    
+    Handles parsing and conversion of .map and .itp files containing molecular mapping
+    information obtainable form the from the Martini Force Field Initiative website
+    
+    https://cgmartini.nl/
+    
+
+    Attributes
+    ----------
+    beads : dict
+        Dictionary storing bead information including atoms, weights, type, charge, mass
+    bonds : list
+        List of bond definitions between beads
+    angles : list
+        List of angle definitions between beads
+    residue_name : str
+        Name of the residue being mapped
+    """
+
     def __init__(self):
         self.beads = {}
         self.bonds = []
@@ -8,7 +58,21 @@ class MartiniMappingConverter:
         self.residue_name = ""
 
     def parse_map_file(self, map_content: str):
-        """Parse .map file content to extract mapping information."""
+        """
+        Parse .map file content to extract mapping information.
+        
+        Parameters
+        ----------
+        map_content : str
+            Content of the .map file as string
+
+        Notes
+        -----
+        Processes the file content to extract:
+        - Residue name from [molecule] section
+        - Atom to bead mappings from [atoms] section
+        Updates the instance's beads dictionary and residue_name
+        """
         current_section = ""
         bead_map = {}
         
@@ -26,7 +90,6 @@ class MartiniMappingConverter:
             elif current_section == "atoms":
                 parts = line.split()
                 if len(parts) >= 3:
-                    atom_num = parts[0]
                     atom_name = parts[1]
                     bead_names = parts[2:]
                     
@@ -35,7 +98,6 @@ class MartiniMappingConverter:
                             bead_map[bead_name] = []
                         bead_map[bead_name].append(atom_name)
         
-        # Initialize beads dictionary
         for bead_name, atoms in bead_map.items():
             self.beads[bead_name] = {
                 "atoms": atoms,
@@ -46,7 +108,22 @@ class MartiniMappingConverter:
             }
 
     def parse_itp_file(self, itp_content: str):
-        """Parse .itp file content to extract additional information."""
+        """
+        Parse .itp file content to extract additional information.
+        
+        Parameters
+        ----------
+        itp_content : str
+            Content of the .itp file as string
+
+        Notes
+        -----
+        Processes the file content to extract:
+        - Bead types and charges from [atoms] section
+        - Bond definitions from [bonds] section
+        - Angle definitions from [angles] section
+        Updates the instance's beads, bonds, and angles attributes
+        """
         current_section = ""
         
         for line in itp_content.split('\n'):
@@ -72,10 +149,8 @@ class MartiniMappingConverter:
             elif current_section == "bonds":
                 parts = line.split()
                 if len(parts) >= 4:
-                    # Convert 1-based to 0-based indexing for the bond indices
                     idx1, idx2 = int(parts[0])-1, int(parts[1])-1
                     length = float(parts[3])
-                    # We need to map indices back to bead names using the atom order
                     bead_names = list(self.beads.keys())
                     if idx1 < len(bead_names) and idx2 < len(bead_names):
                         self.bonds.append([bead_names[idx1], bead_names[idx2], length])
@@ -83,10 +158,8 @@ class MartiniMappingConverter:
             elif current_section == "angles":
                 parts = line.split()
                 if len(parts) >= 5:
-                    # Convert 1-based to 0-based indexing for the angle indices
                     idx1, idx2, idx3 = int(parts[0])-1, int(parts[1])-1, int(parts[2])-1
                     angle = float(parts[3])
-                    # Map indices back to bead names
                     bead_names = list(self.beads.keys())
                     if all(idx < len(bead_names) for idx in [idx1, idx2, idx3]):
                         self.angles.append([
@@ -97,7 +170,14 @@ class MartiniMappingConverter:
                         ])
 
     def to_json(self) -> dict:
-        """Convert the parsed data to the required JSON format."""
+        """
+        Convert the parsed data to JSON format.
+        
+        Returns
+        -------
+        dict
+            Dictionary containing structured mapping data with beads, bonds, and angles
+        """
         return {
             "beads": {
                 "residue": self.residue_name,
@@ -108,31 +188,31 @@ class MartiniMappingConverter:
         }
 
 def convert_mapping_files(map_file_path: str, itp_file_path: str, output_path: str):
-    """Convert Martini mapping files to JSON format."""
+    """
+    Convert Martini mapping files to JSON format.
+    
+    Parameters
+    ----------
+    map_file_path : str
+        Path to the input .map file
+    itp_file_path : str
+        Path to the input .itp file
+    output_path : str
+        Path where the output JSON file should be saved
+
+    Notes
+    -----
+    Reads and processes both input files, combines their information,
+    and saves the result in JSON format
+    """
     converter = MartiniMappingConverter()
     
-    # Read and parse map file
     with open(map_file_path, 'r') as f:
         converter.parse_map_file(f.read())
     
-    # Read and parse itp file
     with open(itp_file_path, 'r') as f:
         converter.parse_itp_file(f.read())
     
-    # Convert to JSON and save
     output_data = converter.to_json()
     with open(output_path, 'w') as f:
         json.dump(output_data, f, indent=2)
-
-# Example usage
-if __name__ == "__main__":
-    
-    map_file = "DMPC.gromos.map"
-    itp_file = "martini_v2.0_DLPC_01.itp"
-    output_file = "dmpc_mapping.json"
-    
-    try:
-        convert_mapping_files(map_file, itp_file, output_file)
-        print(f"Successfully converted mapping files to {output_file}")
-    except Exception as e:
-        print(f"Error during conversion: {str(e)}")

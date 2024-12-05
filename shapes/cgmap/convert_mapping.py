@@ -16,7 +16,7 @@ The module contains the class MartiniMappingConverter
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andggvrey Brukhno (c) 2020 - 2024  #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: Dr Saul Beck (c) 2024                #
@@ -31,10 +31,8 @@ class MartiniMappingConverter:
     Converter for Martini mapping files to JSON format.
     
     Handles parsing and conversion of .map and .itp files containing molecular mapping
-    information obtainable form the from the Martini Force Field Initiative website
-    
+    information obtainable from the Martini Force Field Initiative website
     https://cgmartini.nl/
-    
 
     Attributes
     ----------
@@ -103,6 +101,7 @@ class MartiniMappingConverter:
                 "charge": 0.0,
                 "mass": 0.0
             }
+    # end of parse_map_file()
 
     def parse_itp_file(self, itp_content: str):
         """
@@ -147,24 +146,33 @@ class MartiniMappingConverter:
                 parts = line.split()
                 if len(parts) >= 4:
                     idx1, idx2 = int(parts[0])-1, int(parts[1])-1
-                    length = float(parts[3])
+                    bfunc  = parts[2]         # function to restrain the bond
+                    length = float(parts[3])  # target bond length / nm
                     bead_names = list(self.beads.keys())
                     if idx1 < len(bead_names) and idx2 < len(bead_names):
-                        self.bonds.append([bead_names[idx1], bead_names[idx2], length])
+                        self.bonds.append([
+                            bead_names[idx1],
+                            bead_names[idx2],
+                            length,
+                            bfunc
+                        ])
                         
             elif current_section == "angles":
-                parts = line.split()
+                parts = line.splitparse_itp_file(()
                 if len(parts) >= 5:
                     idx1, idx2, idx3 = int(parts[0])-1, int(parts[1])-1, int(parts[2])-1
-                    angle = float(parts[3])
+                    afunc = parts[3]         # function to restrain the angle
+                    angle = float(parts[4])  # target angle / degrees
                     bead_names = list(self.beads.keys())
                     if all(idx < len(bead_names) for idx in [idx1, idx2, idx3]):
                         self.angles.append([
                             bead_names[idx1],
                             bead_names[idx2],
                             bead_names[idx3],
-                            angle
+                            angle,
+                            afunc
                         ])
+    # end of parse_itp_file()
 
     def to_json(self) -> dict:
         """
@@ -176,10 +184,15 @@ class MartiniMappingConverter:
             Dictionary containing structured mapping data with beads, bonds, and angles
         """
         return {
+            # AB: "residue" describes and belongs to the whole dataset,
+            # AB: i.e. "beads", "bonds", "angles"
+            # AB: so why is it kept inside the "beads" section?
             "beads": {
                 "residue": self.residue_name,
                 **{k: v for k, v in self.beads.items()}
             },
+            # AB: bonds and angles come from .itp file for Martini CG topology
+            # AB: i.e. no AA->CG mapping is done here!
             "bonds": self.bonds,
             "angles": self.angles
         }
@@ -213,3 +226,4 @@ def convert_mapping_files(map_file_path: str, itp_file_path: str, output_path: s
     output_data = converter.to_json()
     with open(output_path, 'w') as f:
         json.dump(output_data, f, indent=2)
+# end of convert_mapping_files()

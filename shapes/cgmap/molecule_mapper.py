@@ -28,6 +28,7 @@ import yaml
 import json
 from pathlib import Path
 
+
 class MoleculeMapper:
     @classmethod
     def from_file(cls, filepath):
@@ -67,7 +68,8 @@ class MoleculeMapper:
                     raise ValueError(f"Error parsing JSON file: {e}")
             else:
                 raise ValueError(f"Unsupported file format: {filepath.suffix}")
-                
+
+            print(f"mapping_data : {mapping_data}\n")
         return cls(mapping_data)
 
     def __init__(self, mapping_data):
@@ -84,6 +86,9 @@ class MoleculeMapper:
         self.bonds = mapping_data.get('bonds', [])
         self.angles = mapping_data.get('angles', [])
         
+        # AB: the code below does not comply with the json file format we discussed
+        # AB: it's either using a different mapping data structure or it's buggy - ???
+
         self.bead_dict = {bead['name']: bead for bead in self.beads}
         self._validate_mapping()
         
@@ -150,14 +155,14 @@ class MoleculeMapper:
         
         # Check bonds
         for bond in self.bonds:
-            if len(bond) != 3:
+            if len(bond) != 4:  # AB: must be 4 due to inclusion of the function id
                 raise ValueError(f"Invalid bond format: {bond}. Expected [bead1, bead2, length]")
             if bond[0] not in all_bead_names or bond[1] not in all_bead_names:
                 raise ValueError(f"Bond references non-existent bead: {bond}")
                 
         # Check angles
         for angle in self.angles:
-            if len(angle) != 4:
+            if len(angle) != 5:  # AB: must be 5 due to inclusion of the function id
                 raise ValueError(f"Invalid angle format: {angle}. Expected [bead1, bead2, bead3, angle]")
             if any(bead not in all_bead_names for bead in angle[:3]):
                 raise ValueError(f"Angle references non-existent bead: {angle}")
@@ -208,6 +213,8 @@ class MoleculeMapper:
         list
             Collection of bead configurations for the specified residue
         """
+        # AB: the comprehension below does not comply with the json file format we discussed
+        # AB: it's either using a different mapping data structure or it's buggy - ???
         return [bead for bead in self.beads if bead['residue'] == residue]
     
     def get_bonds_containing_bead(self, bead_name):
@@ -276,7 +283,7 @@ class MoleculeMapper:
         Returns
         -------
         float
-            Total mass of the bead (0.0 if not specified)
+            Total mass of the bead (0.0 if not specified)MoleculeMapper
         """
 
         # TODO - Calculate mass using martini weights  

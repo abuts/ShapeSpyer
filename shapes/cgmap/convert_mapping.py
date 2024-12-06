@@ -158,7 +158,7 @@ class MartiniMappingConverter:
                         ])
                         
             elif current_section == "angles":
-                parts = line.splitparse_itp_file(()
+                parts = line.split()
                 if len(parts) >= 5:
                     idx1, idx2, idx3 = int(parts[0])-1, int(parts[1])-1, int(parts[2])-1
                     afunc = parts[3]         # function to restrain the angle

@@ -55,6 +55,7 @@ Options:
                             PDF file <plot>.pdf (only use if name specified)
 
 michael.seaton@stfc.ac.uk, 21/06/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

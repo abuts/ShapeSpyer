@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""
-The script determines positions (centres-of-mass) of coarse-grained beads for a
-given molecule from a specified mapping and an atomistic configuration
+"""Usage:
+    dlm_atoms2beads.py (--map <map>) (--configin <configin>)
+                       [--lscale <lscale> | --water <water>]
+                       (--molecule <mole>) [--molenum <molenum>]
+                       [--com] [--out <output>]
+
+Determines positions (centres-of-mass) of coarse-grained beads for a
+given molecule from a specified mapping and an atomistic configuration 
 for the molecule: uses known atomic masses and identifies each atom
 from its elemental symbol (first character or first two characters
 in its name)
-
-Usage:
-    convert_atoms_to_beads.py (--map <map>) (--configin <configin>) 
-                              [--lscale <lscale> | --water <water>]
-                              (--molecule <mole>) [--molenum <molenum>]
-                              [--com] [--out <output>]
 
 Options:
     --map <map>             Mapping file indicating the atoms in the molecule
@@ -44,6 +43,7 @@ Options:
                             to screen in any case)
 
 michael.seaton@stfc.ac.uk, 13/09/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

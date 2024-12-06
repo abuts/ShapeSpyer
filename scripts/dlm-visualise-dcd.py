@@ -38,6 +38,7 @@ Options:
                             using export or CONFIG file) [default: 1]
 
 michael.seaton@stfc.ac.uk, 18/07/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

@@ -57,6 +57,7 @@ Options:
                             simulation box
 
 michael.seaton@stfc.ac.uk, 17/04/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -722,8 +723,8 @@ def main():
             for i in range(len(particledata)):
                 if particledata[i][1] == speciesname[spec] and moltypes[i]==0:
                     numbead += 1
-                    moltype[i] = -spec-1 # assign negative species number as molecule type
-            conc = float(numbead) / (6.02214076e-4*volume*(dpdlen**3))
+                    moltypes[i] = -spec-1 # assign negative species number as molecule type
+            conc = float(numbead) / (6.02214076e-4*volume0*(dpdlen**3))
             if conc0 == 0.0:
                 conc0 = conc
                 conctype = speciesname[spec]
@@ -828,7 +829,7 @@ def main():
                 print("{0:s}".format(speciesprop[spec][0]))
         testspec = ''
         while not (testspec[0:8].rstrip() in speciesname):
-            testspec = input("Enter name of species for counterions: ")
+            testspec = input("Enter name of species for solvent: ")
         solv = testspec[0:8].rstrip()
     spec = speciesname.index(solv)
     if speciesprop[spec][2] != 0.0:

@@ -47,6 +47,7 @@ Options:
                             using VMD and visualise equilibrated system
 
 michael.seaton@stfc.ac.uk, 06/06/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -781,8 +782,8 @@ def main():
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
-            _, startrun, startstep, termstep, numstep, datanames, terminate = dlmo.read_prepare(equil+"/OUTPUT")
-            rundata, _, _, _ = dlmo.read_run(equil+"/OUTPUT", startrun, terminate)
+            _, startrun, startstep, termstep, numstep, terminate, datanames = read_output_prepare(equil+"/OUTPUT")
+            rundata, _, _, _ = read_output_run(equil+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
                 print("WARNING: Previously attempted simulation in directory {0:s} did not start!".format(equil))
                 print("         Will continue as though running a new calculation")

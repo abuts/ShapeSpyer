@@ -57,6 +57,7 @@ Options:
                             VTF file to open using VMD and visualise
 
 michael.seaton@stfc.ac.uk, 06/06/24
+andrey.brukhno@stfc.ac.uk, amended 28/11/2024
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -925,7 +926,7 @@ def main():
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
-            _, startrun, startstep, termstep, numstep, datanames, terminate = read_output_prepare(prod+"/OUTPUT")
+            _, startrun, startstep, termstep, numstep, terminate, datanames = read_output_prepare(prod+"/OUTPUT")
             rundata, _, _, _ = read_output_run(prod+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
                 print("WARNING: Previously attempted simulation in directory {0:s} did not start!".format(prod))

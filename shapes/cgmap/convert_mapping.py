@@ -51,6 +51,7 @@ class MartiniMappingConverter:
         self.bonds = []
         self.angles = []
         self.residue_name = ""
+        self.molecule = ""
 
     def parse_map_file(self, map_content: str):
         """
@@ -82,6 +83,7 @@ class MartiniMappingConverter:
                 
             if current_section == "molecule":
                 self.residue_name = line.strip()
+                self.molecule = line.strip()
             elif current_section == "atoms":
                 parts = line.split()
                 if len(parts) >= 3:
@@ -102,7 +104,8 @@ class MartiniMappingConverter:
                 "mass": 0.0
             }
     # end of parse_map_file()
-
+    
+    # TODO Abstract and put into IO Class
     def parse_itp_file(self, itp_content: str):
         """
         Parse .itp file content to extract additional information.
@@ -181,49 +184,46 @@ class MartiniMappingConverter:
         Returns
         -------
         dict
-            Dictionary containing structured mapping data with beads, bonds, and angles
+            Dictionary containing structured mapping data with molecule name at the top level,
+            followed by beads, bonds, and angles
         """
         return {
-            # AB: "residue" describes and belongs to the whole dataset,
-            # AB: i.e. "beads", "bonds", "angles"
-            # AB: so why is it kept inside the "beads" section?
-            "beads": {
-                "residue": self.residue_name,
-                **{k: v for k, v in self.beads.items()}
-            },
-            # AB: bonds and angles come from .itp file for Martini CG topology
-            # AB: i.e. no AA->CG mapping is done here!
-            "bonds": self.bonds,
-            "angles": self.angles
-        }
+                    self.molecule: {
+                        "residue": self.residue_name,
+                        "beads": self.beads,
+                        "bonds": self.bonds,
+                        "angles": self.angles
+                    }
+                }
+    # end of to_json()
 
 def convert_mapping_files(map_file_path: str, itp_file_path: str, output_path: str):
-    """
-    Convert Martini mapping files to JSON format.
-    
-    Parameters
-    ----------
-    map_file_path : str
-        Path to the input .map file
-    itp_file_path : str
-        Path to the input .itp file
-    output_path : str
-        Path where the output JSON file should be saved
+        """
+        Convert Martini mapping files to JSON format.
+        
+        Parameters
+        ----------
+        map_file_path : str
+            Path to the input .map file
+        itp_file_path : str
+            Path to the input .itp file
+        output_path : str
+            Path where the output JSON file should be saved
 
-    Notes
-    -----
-    Reads and processes both input files, combines their information,
-    and saves the result in JSON format
-    """
-    converter = MartiniMappingConverter()
-    
-    with open(map_file_path, 'r') as f:
-        converter.parse_map_file(f.read())
-    
-    with open(itp_file_path, 'r') as f:
-        converter.parse_itp_file(f.read())
-    
-    output_data = converter.to_json()
-    with open(output_path, 'w') as f:
-        json.dump(output_data, f, indent=2)
+        Notes
+        -----
+        Reads and processes both input files, combines their information,
+        and saves the result in JSON format
+        """
+        converter = MartiniMappingConverter()
+        
+        with open(map_file_path, 'r') as f:
+            converter.parse_map_file(f.read())
+        
+        with open(itp_file_path, 'r') as f:
+            converter.parse_itp_file(f.read())
+        
+        output_data = converter.to_json()
+        with open(output_path, 'w') as f:
+            json.dump(output_data, f, indent=2)
 # end of convert_mapping_files()

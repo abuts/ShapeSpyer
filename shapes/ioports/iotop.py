@@ -8,6 +8,21 @@
 The module contains classes Topology(iofile, ABC), ITPTopology(Topology) and PSFTopology(Topology)
 """
 
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+#  Contrib: Dr Saul Beck (c) 2024                #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Dict, List, Union, Type

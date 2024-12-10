@@ -511,16 +511,73 @@ class ITPTopology(Topology):
                 for i, (bead_name, bead_data) in enumerate(self.beads.items(), 1):
                     atom_line = ATOM_LINE_FORMAT.format(
                         nr=i,                                      # Atom number (1-based)
-                        type=bead_data['type'],                    # Atom type
-                        residue=self.residue_name or self._parameters.molecule or DEFAULT_RESIDUE,  # Residue name TODO Clean this
-                        name=bead_name,                            # Atom name
-                        cgnr=i,                                    # Charge group number
-                        charge=bead_data['charge'],                # Atomic charge
-                        mass=bead_data.get('mass', DEFAULT_MASS)   # Atomic mass
+                        type=bead_data['type'],                   
+                        residue=self.residue_name or self._parameters.molecule or DEFAULT_RESIDUE,  # TODO Residue name  Clean this
+                        name=bead_name,                           
+                        cgnr=i,                                   
+                        charge=bead_data['charge'],               
+                        mass=bead_data.get('mass', DEFAULT_MASS)  
                     )
                     self._fio.write(atom_line)
                     
                 self._fio.write("\n")
+                
+            if self.bonds:
+                self._fio.write(SECTION_HEADERS["bonds"])
+                
+              
+                bead_names = list(self.beads.keys())
+                
+                # Process each bond
+                for bond in self.bonds:
+                    #each bond should have [bead1_name, bead2_name, length, func]
+                    
+                    bead1_name, bead2_name, length, func = bond
+                    
+                    # Convert bead names to indices (1 based)
+                    try:
+                        idx1 = bead_names.index(bead1_name) + 1
+                        idx2 = bead_names.index(bead2_name) + 1
+                    except ValueError as e:
+                        raise ValueError(f"Bond references undefined bead: {e}")
+                        
+                    self._fio.write(BOND_LINE_FORMAT.format(
+                        idx1=idx1,
+                        idx2=idx2, 
+                        func=func,
+                        length=length
+                    ))
+                    
+            if self.angles:
+                self._fio.write(SECTION_HEADERS["angles"])
+                
+
+                bead_names = list(self.beads.keys())
+                
+                # Process each angle
+                for angle in self.angles:
+                    # [bead1, bead2, bead3, angle_value, func]
+                    bead1_name, bead2_name, bead3_name, angle_value, func = angle
+                    
+                    # 1-based indexing
+                    try:
+                        idx1 = bead_names.index(bead1_name) + 1
+                        idx2 = bead_names.index(bead2_name) + 1
+                        idx3 = bead_names.index(bead3_name) + 1
+                    except ValueError as e:
+                        raise ValueError(f"Angle references undefined bead: {e}")
+                        
+
+                    self._fio.write(ANGLE_LINE_FORMAT.format(
+                        idx1=idx1,
+                        idx2=idx2,
+                        idx3=idx3,
+                        func=func,
+                        angle=angle_value
+                    ))
+
+                self._fio.write("\n")
+                    
 
         
         if self.is_open:

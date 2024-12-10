@@ -133,11 +133,8 @@ class smlFile(ioFile):
         mids = len(smlids)
         mfound = 0
 
-        # AB: helper lists for molecular species
-        # previously declared in globals.py, now only used locally here, in iogro.readInSmiles()
-        # mnatm = []  # helper list of atom numbers per molecule
-        # molnm = []  # helper list of molecule names
-        mnmol = []  # helper list of molecular species to be read in
+        # AB: helper list for molecular species to be read in
+        mnmol = []
 
         # arrange for abnormal EOF handling
         if self._lnum == nrems + 1:
@@ -145,7 +142,7 @@ class smlFile(ioFile):
             mlast = 0
             #for i in range(matms):
             while self._fio:
-                # do not lstrip here - relaying on field widths in Smiles files!
+                # do not lstrip here - relying on field widths in Smiles files!
                 line = self._fio.readline().rstrip()
                 if not line:  # or len(line.split())!=4 :
                     break
@@ -314,13 +311,10 @@ class Smiles(object):
 
     Parameters
     ----------
-    natoms : int
-        Number of atoms in a molecule 'smile'
     smile : string
         Smile string representing a molecule
-    ovec : [float,float,float]
-        Radius-vector for the *origin* (centre) of the generated molecule
-
+    name : string
+        A short name for the Smile string
     """
 
     _features = ['bonds', #'sbonds',
@@ -349,30 +343,28 @@ class Smiles(object):
                   '+-',
                   '{}']
 
-    def __init__(self, smile: str = '', name: str = ''): #, natoms: int = 0
+    def __init__(self, smile: str = '', name: str = ''):
         #self.natoms = natoms
         self._spc = smile
         self._mol = name
         self._fio = None
-        # AB: molecule topology
+        # AB: molecule topology and configuration
         self.molecule  = None
         self.topology  = []
-        self.molatoms  = []
         self.molrvecs  = []
-        self.molbonds  = []
-        self.molangles = []
-        self.moldiheds = []
+        # AB: bits of molecular topology common in simulation
+        # AB: need to be abstracted in a special class!
+        #self.molatoms  = []
+        #self.molbonds  = []
+        #self.molangles = []
+        #self.moldiheds = []
         # AB: auxilary / intermediary collections
         self.bonds = []
-        self.bondsTot = []
         self.sbonds = []
         self.dbonds = []
         self.tbonds = []
         self.qbonds = []
         self.nobond = []
-        self.angles = []
-        self.anglesTot = []
-        self.charges = []
         self.atoms = []
         self.elements = []
         self.branches = []
@@ -383,7 +375,7 @@ class Smiles(object):
         self.hcws = []
     # end of __init__()
 
-    def __parseSbonds__(self, ips: int = 0):
+    def _parseSbonds(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseSbonds()"
 
         ipc = [ips,ips,ips,ips]
@@ -420,9 +412,9 @@ class Smiles(object):
             if nend == len(self.sbonds):
                 break
         return len(self.sbonds)
-    # end of __parseSbonds__()
+    # end of _parseSbonds()
 
-    def __parseDbonds__(self, ips: int = 0):
+    def _parseDbonds(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseDbonds()"
 
         ip = ips - 1
@@ -449,9 +441,9 @@ class Smiles(object):
             else:
                 return len(self.dbonds)
             self.dbonds.append(ip)
-    # end of __parseDbonds__()
+    # end of _parseDbonds()
 
-    def __parseTbonds__(self, ips: int = 0):
+    def _parseTbonds(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseTbonds()"
 
         ip = ips - 1
@@ -478,9 +470,9 @@ class Smiles(object):
             else:
                 return len(self.tbonds)
             self.tbonds.append(ip)
-    # end of __parseTbonds__()
+    # end of _parseTbonds()
 
-    def __parseQbonds__(self, ips: int = 0):
+    def _parseQbonds(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseQbonds()"
 
         ip = ips - 1
@@ -507,18 +499,18 @@ class Smiles(object):
             else:
                 return len(self.qbonds)
             self.qbonds.append(ip)
-    # end of __parseQbonds__()
+    # end of _parseQbonds()
 
-    def __parseNonbonded__(self, ips: int = 0):
+    def _parseNonbonded(self, ips: int = 0):
         ip = ips - 1
         while True:
             ip = self._spc.find(self._criteria[4], ip+1)
             if ip == -1:
                 return len(self.nobond)
             self.nobond.append(ip)
-    # end of __parseNonbonded__()
+    # end of _parseNonbonded()
 
-    def __setBond__(self, iac=0, ian=0): #, bond=''):
+    def _setBond(self, iac=0, ian=0): #, bond=''):
         #import re
         class_method = f"{self.__class__.__name__}.setBond()"
 
@@ -535,10 +527,6 @@ class Smiles(object):
                 return
 
         if atc[0] == 'c' and atn[0] == 'c':
-            # AB: old style
-            #atc[1]["bonds"].append((ian, 1.5))
-            #self.bonds.append([1.5, (iac, ian)])
-            # AB: new style
             brank = 1.5
             btype = (re.sub(r'[-+]', '', atc[0].upper()) + Chemistry.brank2char[brank][0]
                      + re.sub(r'[-+]', '', atn[0].upper()))
@@ -578,21 +566,15 @@ class Smiles(object):
                   f"for atom pair '{atc[0]} -?- {atn[0]}' ({iac}, {ian}) - FULL STOP!")
             sys.exit(-8)
 
-        # AB: old style
-        # atc[1]["bonds"].append((ian, brank))
-        # self.bonds.append([brank, (iac, ian)])
-        # AB: new style
-        #atce = re.sub(r'[-+]', '', atc)
-        #atne = re.sub(r'[-+]', '', atn)
         btype = (re.sub(r'[-+]', '', atc[0].upper()) + Chemistry.brank2char[brank][0]
                  + re.sub(r'[-+]', '', atn[0].upper()))
         bdist = Chemistry.ebonds[btype]['dist']
         atc[1]["bonds"].append((ian, brank, bdist))
         self.bonds.append([brank, (iac, ian), bdist, btype])
         return
-    # end of __setBond__()
+    # end of _setBond()
 
-    def __parseBonds__(self, ips: int = 0):  # list of self.atoms must be collected first!
+    def _parseBonds(self, ips: int = 0):  # list of self.atoms must be collected first!
         class_method = f"{self.__class__.__name__}.parseBonds()"
 
         ibeg = 0
@@ -608,28 +590,28 @@ class Smiles(object):
                 print(f"{class_method}: Setting consecutive bonds "
                       f"ibeg = {ibeg} ... iend = {iend} ")
                 for ia in range(ibeg, iend):
-                    self.__setBond__(ia, ia+1)
+                    self._setBond(ia, ia+1)
 
                 ibeg = br[1][-1] + 1
                 print(f"{class_method}: Setting outmost(?) bonds "
                       f"iac = {iac} ... iab = {iab} ... ibegN = {ibeg}")
-                self.__setBond__(iac, iab)
-                self.__setBond__(iac, ibeg)
+                self._setBond(iac, iab)
+                self._setBond(iac, ibeg)
                 print(f"{class_method}: Setting consecutive bonds "
                       f"ib = {br[1][0]} ... ie = {br[1][-1]} ")
                 for ib in range(len(br[1])-1):
-                    self.__setBond__(br[1][ib], br[1][ib + 1])
+                    self._setBond(br[1][ib], br[1][ib + 1])
         if len(self.rings) > 0:
             #for rg in self.rings:
             for ir in range(len(self.rings)):
                 rg = self.rings[ir]
                 irb = rg[1][0]
                 ire = rg[1][-1]
-                self.__setBond__(irb, ire)
+                self._setBond(irb, ire)
 
         iend = len(self.atoms)-1
         for ia in range(ibeg, iend):
-            self.__setBond__(ia, ia+1)
+            self._setBond(ia, ia+1)
         print(f"{class_method}: Setting consecutive bonds "
               f"ibeg = {ibeg} ... iend = {iend} off branch")
 
@@ -640,7 +622,7 @@ class Smiles(object):
         #    for ru in self.runits:
         #        iac = ru[0]
         #        iab = ru[1][0]
-        #        self.__setBond__(iac, iab)
+        #        self._setBond(iac, iab)
 
         # sorting bonds out (necessary!)
         for ib in range(len(self.bonds)-1):
@@ -655,9 +637,9 @@ class Smiles(object):
                     self.bonds[ic] = bondT
 
         return len(self.bonds)
-    # end of __parseBonds__()
+    # end of _parseBonds()
 
-    def __parseAtoms__(self, ibeg: int = 0, iend: int = 0):
+    def _parseAtoms(self, ibeg: int = 0, iend: int = 0):
         for ipc in range(ibeg, iend):
             if self._spc[ipc].isalpha():
                 self.atoms.append([self._spc[ipc],
@@ -666,9 +648,9 @@ class Smiles(object):
                 #self.topology.append([se, dict(valency=val[0], charge=0.0, hatoms=0, cbonds=0, geometry=0, isaroma=isAroma,
                 #                              bonds=None, branch=None, rings=None)])
         return self.atoms
-    # end of __parseAtoms__()
+    # end of _parseAtoms()
 
-    def __parseElements__(self, ips: int = 0):
+    def _parseElements(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseElements()"
 
         ipb = ips - 1
@@ -678,7 +660,7 @@ class Smiles(object):
             if ipb == -1:
                 ipe = ip0
                 break
-            self.__parseAtoms__(ip0, ipb)
+            self._parseAtoms(ip0, ipb)
             ipe = self._spc.find(self._criteria[5][1], ipb+1)  # position of closing ']'
             if ipe == -1:
                 print(f"{class_method}: Invalid specs for elements, "
@@ -690,12 +672,12 @@ class Smiles(object):
                                dict(  # valency=val[0], charge=0.0, hatoms=0, cbonds=0, geometry=0, isaroma=isAroma,
                                     bonds=[], branch=[], rings=[], runits=[]), ipb+1])
             ipb = ipe
-        self.__parseAtoms__(ipe, len(self._spc))
+        self._parseAtoms(ipe, len(self._spc))
 
         return len(self.atoms) # len(self.elements)
-    # end of __parseElements__()
+    # end of _parseElements()
 
-    def __parseBranches__(self, ips: int = 0):
+    def _parseBranches(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseBranches()"
 
         ipe = ips - 1
@@ -761,9 +743,9 @@ class Smiles(object):
         #sys.exit(1)
 
         return len(self.branches)
-    # end of __parseBranches__()
+    # end of _parseBranches()
 
-    def __listNumbers__(self, record: str = '', be_verbose = False):
+    def _listNumbers(self, record: str = '', be_verbose = False):
         class_method = f"{self.__class__.__name__}.listNumbers()"
         
         if len(record) < 1:
@@ -798,15 +780,15 @@ class Smiles(object):
             print(f"\n{class_method}: Positions of numbers in '{record}' =\n"
                   f" {self.numbers} \n")
         return self.numbers
-    # end of __listNumbers__()
+    # end of _listNumbers()
 
-    def __parseRings__(self, ips: int = 0):
+    def _parseRings(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseRings()"
 
         if len(self.numbers) < 1:
-            if len(self.__listNumbers__(be_verbose=True)) < 1:  # no numbers => no rings
+            if len(self._listNumbers(be_verbose=True)) < 1:  # no numbers => no rings
                 return 0
-            #if len(self.__listNumbers__(be_verbose=True)) % 2 != 0:
+            #if len(self._listNumbers(be_verbose=True)) % 2 != 0:
             #    print(f"{class_method}: Invalid specs for rings - "
             #          f"odd number of rings found - FULL STOP!")
             #    sys.exit(1)
@@ -917,9 +899,9 @@ class Smiles(object):
                 self.atoms[ia][1]["rings"].append(ir)
 
         return len(self.rings)
-    # end of __parseRings__()
+    # end of _parseRings()
 
-    def __parseRings0__(self, ips: int = 0):
+    def _parseRings0(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseRings()"
         
         ipc = [ips,ips,ips,ips,ips,ips,ips,ips,ips,ips]
@@ -1017,14 +999,14 @@ class Smiles(object):
                 self.atoms[ia][1]["rings"].append(ir)
 
         return len(self.rings)
-    # end of __parseRings0__()
+    # end of _parseRings0()
 
     # TODO: add chirality parser
-    def __parseChirality__(self):
+    def _parseChirality(self):
         pass
-    # end of __parseChirality__()
+    # end of _parseChirality()
 
-    def __parseRunits__(self, ips: int = 0):
+    def _parseRunits(self, ips: int = 0):
         class_method = f"{self.__class__.__name__}.parseRunits()"
 
         ipe = ips - 1
@@ -1156,43 +1138,43 @@ class Smiles(object):
             sys.exit(0)
 
         return len(self.runits)
-    # end of __parseRunits__()
+    # end of _parseRunits()
 
-    def __parseProperty__(self, type = None):
+    def _parseProperty(self, type = None):
         class_method = f"{self.__class__.__name__}.parseProperty()"
 
         if isinstance(type,str):
             if type in self._features:
                 it = self._features.index(type)
                 if it == 0:
-                    self.__parseBonds__()
+                    self._parseBonds()
                     return len(self.bonds)
                 elif it == 1:
-                    self.__parseDbonds__()
+                    self._parseDbonds()
                     return len(self.dbonds)
                 elif it == 2:
-                    self.__parseTbonds__()
+                    self._parseTbonds()
                     return len(self.tbonds)
                 elif it == 3:
-                    self.__parseQbonds__()
+                    self._parseQbonds()
                     return len(self.qbonds)
                 elif it == 4:
-                    self.__parseNonbonded__()
+                    self._parseNonbonded()
                     return len(self.nobond)
                 elif it == 5:
-                    self.__parseElements__()
+                    self._parseElements()
                     return len(self.atoms)
                 elif it == 6:
-                    self.__parseBranches__()
+                    self._parseBranches()
                     return len(self.branches)
                 elif it == 7:
-                    self.__parseRings__()
+                    self._parseRings()
                     return len(self.rings)
                 elif it == 8:
-                    self.__parseChirality__()
+                    self._parseChirality()
                     return len(self.hccws)+len(self.hcws)
                 elif it == 11:
-                    self.__parseRunits__()
+                    self._parseRunits()
                     return len(self.runits)
                 else:
                     print(f"{class_method}: Unknown feature '{type}' (should not happen here!) - FULL STOP!")
@@ -1206,7 +1188,7 @@ class Smiles(object):
             print(f"{class_method}: Missing feature spec in this call - FULL STOP!")
             sys.exit(1)
             return -1
-    # end of __parseProperty__()
+    # end of _parseProperty()
 
     def getTopology(self, smile: str = '', name: str = '', withHatoms=True, verbose=False):
         #class_method = f"{self.__class__.__name__}.getTopology()"
@@ -1237,7 +1219,7 @@ class Smiles(object):
         ### Parsing the SMILES string ###
 
         # Order is important below!
-        if self.__parseProperty__(type="elements") > 0:
+        if self._parseProperty(type="elements") > 0:
             print(f"{class_method}: Elements = {self.elements} ...",
                   f"{len(self.elements)} in total\n")
             atoms = [(ia, self.atoms[ia]) for ia in range(len(self.atoms))]
@@ -1246,7 +1228,7 @@ class Smiles(object):
                   #*self.atoms,sep="\n")
             print(f"{len(self.atoms)} in total\n")
 
-        if self.__parseProperty__(type="branches") > 0:
+        if self._parseProperty(type="branches") > 0:
             print(f"{class_method}: Branches = ",
                   *self.branches, sep="\n")
             print(f"{len(self.branches)} in total\n")
@@ -1254,7 +1236,7 @@ class Smiles(object):
             #    print(f"{class_method}: branch {ip} = "
             #          f"'{self._spc[self.branches[ip][-1][0]:self.branches[ip][-1][1] + 1]}'\n")
 
-        if self.__parseProperty__(type="rings") > 0:
+        if self._parseProperty(type="rings") > 0:
             print(f"{class_method}: Rings = ",  # {self.rings} ...",
                   *self.rings, sep="\n")
             print(f"{len(self.rings)} in total\n")
@@ -1262,7 +1244,7 @@ class Smiles(object):
             #    print(f"{class_method}: ring {ip} / {self.rings[ip][0]} = "
             #          f"'{self._spc[self.rings[ip][-3]:self.rings[ip][-2] + 1]}'\n")
 
-        if self.__parseProperty__(type="runits") > 0:
+        if self._parseProperty(type="runits") > 0:
             print(f"{class_method}: R-units = ",
                   *self.runits, sep="\n")
             print(f"{len(self.runits)} in total\n")
@@ -1270,7 +1252,7 @@ class Smiles(object):
             #    print(f"{class_method}: r-unit {ip} = "
             #          f"'{self._spc[self.runits[ip][-3][0]:self.runits[ip][-3][1] + 1]}'\n")
 
-        if self.__parseProperty__(type="bonds") > 0:
+        if self._parseProperty(type="bonds") > 0:
             print(f"{class_method}: Bonds = ",  # {self.bonds}, "
                   *self.bonds, sep="\n")
             print(f"{len(self.bonds)} in total\n")
@@ -1281,19 +1263,19 @@ class Smiles(object):
         # *self.atoms,sep="\n")
         print(f"{len(self.atoms)} in total\n")
 
-        if self.__parseProperty__(type="dbonds") > 0:
+        if self._parseProperty(type="dbonds") > 0:
             print(f"{class_method}: D-bonds = {self.dbonds}, "
                   f"{len(self.dbonds)} in total\n")
 
-        if self.__parseProperty__(type="tbonds") > 0:
+        if self._parseProperty(type="tbonds") > 0:
             print(f"{class_method}: T-bonds = {self.tbonds}, "
                   f"{len(self.tbonds)} in total\n")
 
-        if self.__parseProperty__(type="qbonds") > 0:
+        if self._parseProperty(type="qbonds") > 0:
             print(f"{class_method}: Q-bonds = {self.qbonds}, "
                   f"{len(self.qbonds)} in total\n")
 
-        if self.__parseProperty__(type="nobond") > 0:
+        if self._parseProperty(type="nobond") > 0:
             print(f"{class_method}: No-bond = {self.nobond}, "
                   f"{len(self.nobond)} in total\n")
 

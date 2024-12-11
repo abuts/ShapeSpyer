@@ -618,19 +618,222 @@ class PSFTopology(Topology):
             if mode == "r":
                 self.read()
 
+
     def read(self) -> None:
+        
+        
+        # TODO Fix Res / Molecule 
+   
+   
+        # https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node24.html#:~:text=A%20PSF%20file%2C%20also%20called,field%20to%20a%20molecular%20system.
+        # https://charmm-gui.org/?doc=lecture&module=pdb&lesson=6
+        
+        
         try:
             if not self.is_open():
                 self.open('r')
                 
             if self._fio is None:
                 raise IOError("File handle is None")
+            
+            
+            current_section = None
+            atoms_seen = 0
+            ntitle_count = 0
+            expected_ntitle = 0
+            
+            self._parameters.remarks = []
+            self._parameters.patches = []
+            self._parameters.segments = {}
                 
-            psf_content = self._fio.read()
+            for line in self._fio:
+                line = line.strip()
+                
+                # Skip empty lines
+                if not line:
+                    continue
+                    
+                # Check for section headers
+                if '!' in line:
+                    header_parts = line.split('!')
+                    if len(header_parts) >= 2:
+                        count_str = header_parts[0].strip()
+                        section_type = header_parts[1].split(':')[0].strip()
+                        
+                        try:
+                            count = int(count_str)
+                        except ValueError:
+                            continue
+                            
+                        current_section = section_type
+                        continue
+                
+                # Process PSF header and REMARKS
+                if line.startswith('PSF'):
+                    self._parameters.psf_type = line.strip()
+                    continue
+                    
+                if 'NTITLE' in line:
+                    try:
+                        expected_ntitle = line.split()[0]
+                    except ValueError:
+                        pass
+                    current_section = 'NTITLE'
+                    continue
+                    
+                if current_section == 'NTITLE':
+                    if line.startswith('REMARKS'):
+                        remark = line[7:].strip()  # Remove 'REMARKS' prefix
+                        self._parameters.remarks.append(remark)
+                            
+                        # Extract molecule/residue info
+                        if 'segment' in remark.lower():
+                            try:
+                            
+                                seg_info = remark.split('{')[1].split('}')[0].strip()
+                                seg_name = remark.split()[1]
+                                
+                                # Extract molecule name from segment if not set
+                                if not self._parameters.molecule:
+                                    self._parameters.molecule = seg_name
+                                
+                                # Store segment info
+                                self._parameters.segments[seg_name] = seg_info
+                            except IndexError:
+                                pass
+                        
+                        # Extract residue info from patches
+                        elif 'patch' in remark.lower():
+                            self._parameters.patches.append(remark)
+                            # Try to extract residue info from patch line
+                            if ':' in remark:
+                                try:
+                                    
+                                    # TODO - Fix 
+                                    
+                                    res_info = remark.split(':')[1].strip()
+                                    if not self._parameters.residue:
+                                        self._parameters.residue = res_info
+                                except IndexError:
+                                    pass
+                        
+                        ntitle_count += 1
+                        if ntitle_count >= expected_ntitle:
+                            current_section = None
+                    continue
+                
+                # Parse sections
+                if current_section == 'NATOM':
+                    # Format: ID SEGID RESID RESNAME ATOMNAME ATOMTYPE CHARGE MASS
+                    
+                    parts = line.split()
+                    if len(parts) >= 8:
+                        atom_id = int(parts[0])
+                        segment_id = parts[1]
+                        residue_id = int(parts[2])
+                        residue_name = parts[3]
+                        atom_name = parts[4]
+                        atom_type = parts[5]
+                        charge = float(parts[6])
+                        mass = float(parts[7])
+                        self.beads[atom_name] = {
+                            'type': atom_type,
+                            'charge': charge,
+                            'mass': mass
+                        }
+                        
+                      
+                        if not self._parameters.molecule:
+                            self._parameters.molecule = segment_id
+                            
+                        if not self._parameters.residue:
+                            self._parameters.residue = residue_name + "Hellooo"
+                        
+                        # Store extended segment information
+                        if segment_id not in self._parameters.segments:
+                            self._parameters.segments[segment_id] = {}
+
+                        
+                        if not self._parameters.residue and len(parts) >= 4:
+                            self._parameters.residue = parts[3]
+                        
+                        atoms_seen += 1
+                        
+                elif current_section == 'NBOND':
+                  
+                    indices = [int(idx) for idx in line.split()]
+                    bead_names = list(self.beads.keys())
+                    
+                    
+                    for i in range(0, len(indices), 2):
+                        if i + 1 < len(indices):
+                            idx1, idx2 = indices[i] - 1, indices[i + 1] - 1  # Convert to 0-based
+                            if idx1 < len(bead_names) and idx2 < len(bead_names):
+                                self.bonds.append([
+                                    bead_names[idx1],
+                                    bead_names[idx2],
+                                    1.0,  # Default bond length TODO 
+                                    "1"   # Default bond function type TODO 
+                                ])
+                                
+                elif current_section == 'NTHETA':
+                    # Angles are listed as triplets
+                    indices = [int(idx) for idx in line.split()]
+                    bead_names = list(self.beads.keys())
+             
+                    for i in range(0, len(indices), 3):
+                        if i + 2 < len(indices):
+                            idx1, idx2, idx3 = indices[i] - 1, indices[i + 1] - 1, indices[i + 2] - 1
+                            if all(idx < len(bead_names) for idx in [idx1, idx2, idx3]):
+                                self.angles.append([
+                                    bead_names[idx1],
+                                    bead_names[idx2],
+                                    bead_names[idx3],
+                                    180.0,  # Default angle TODO
+                                    "1"     # Default angle function type TODO
+                                ])
+                                
+                elif current_section == 'NPHI':
+                    # Dihedrals quadruplets of atom indices
+                    indices = [int(idx) for idx in line.split()]
+                    bead_names = list(self.beads.keys())
+                    
            
-           
+                    for i in range(0, len(indices), 4):
+                        if i + 3 < len(indices):
+                            idx1, idx2, idx3, idx4 = [indices[j] - 1 for j in range(i, i + 4)]
+                            if all(idx < len(bead_names) for idx in [idx1, idx2, idx3, idx4]):
+                                self.dihedrals.append([
+                                    bead_names[idx1],
+                                    bead_names[idx2],
+                                    bead_names[idx3],
+                                    bead_names[idx4],
+                                    "1",    # Default dihedral function type TODO
+                                    [0.0]   # Default dihedral parameters TODO
+                                ])
+                                
+                elif current_section == 'NIMPHI':
+                    # Impropers are listed as quadruplets of atom indices
+                    indices = [int(idx) for idx in line.split()]
+                    bead_names = list(self.beads.keys())
+                    
+                    
+                    for i in range(0, len(indices), 4):
+                        if i + 3 < len(indices):
+                            idx1, idx2, idx3, idx4 = [indices[j] - 1 for j in range(i, i + 4)]
+                            if all(idx < len(bead_names) for idx in [idx1, idx2, idx3, idx4]):
+                                self.impropers.append([
+                                    bead_names[idx1],
+                                    bead_names[idx2],
+                                    bead_names[idx3],
+                                    bead_names[idx4],
+                                    "2",    # Default improper function type TODO
+                                    [0.0]   # Default improper parameters TODO
+                                ])
+                                
+            print(self._parameters)
+                                
         finally:
-            # Required by iofiles class
             if self.is_open():
                 self.close()
                 

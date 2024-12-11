@@ -1,6 +1,6 @@
 """
 .. module:: iotop
-   :platform: Linux - tested, Windows (WSL Ubuntu) - NOT TESTED 
+   :platform: Linux - NOT TESTED, Windows (WSL Ubuntu) - NOT TESTED 
    :synopsis: Topology handling 
 
 .. moduleauthor:: Saul Beck <saul.beck[@]stfc.ac.uk>
@@ -29,6 +29,14 @@ from typing import Dict, List, Union, Type
 from dataclasses import dataclass
 
 from shapes.ioports.iofiles import ioFile
+
+#TODO - Add / Fix docstrings
+#TODO - Format / clean up code 
+#TODO - Fix res / mol name from PSF reader
+#TODO - Check / reference default values 
+#TODO - Move into separate classes? 
+#TODO - Add tests
+#TODO - Remove magic numbers
 
 
 @dataclass
@@ -188,6 +196,7 @@ class Topology(ioFile, ABC):
 
 @Topology.register_topology_type('.itp')
 class ITPTopology(Topology):
+    
     """
     ITP-specific topology implementation.
     
@@ -198,6 +207,7 @@ class ITPTopology(Topology):
 
     https://userguide.mdanalysis.org/stable/formats/reference/itp.html
     https://manual.gromacs.org/2024.4/reference-manual/topologies/topology-file-formats.html
+    
     """
 
 
@@ -427,7 +437,7 @@ class ITPTopology(Topology):
         dihedrals, and impropers in GROMACS .itp format.
         """
         
-        NUMBER_WIDTH = 6        # Atom/bead number width
+        NUMBER_WIDTH = 6     # Atom/bead number width
         TYPE_WIDTH = 10     # Atom/bead type width
         NAME_WIDTH = 6      # Atom/bead name width
         CHARGE_WIDTH = 10   # Charge value width
@@ -453,7 +463,7 @@ class ITPTopology(Topology):
         ANGLE_LINE_FORMAT = (f"{{idx1:{INDEX_WIDTH}d}} {{idx2:{INDEX_WIDTH}d}} "
                                 f"{{idx3:{INDEX_WIDTH}d}} {{func:{FUNC_WIDTH}s}} "
                                 f"{{angle:{PARAM_WIDTH}.2f}}\n")
-            
+        
         DIHEDRAL_LINE_FORMAT = (f"{{idx1:{INDEX_WIDTH}d}} {{idx2:{INDEX_WIDTH}d}} "
                                 f"{{idx3:{INDEX_WIDTH}d}} {{idx4:{INDEX_WIDTH}d}} "
                                 f"{{func:{FUNC_WIDTH}s}} {{params}}\n")
@@ -587,6 +597,12 @@ class PSFTopology(Topology):
     
     Handles reading and writing of .psf files. Implements all methods required by the Topology 
     base class.
+    
+    References:
+    
+    https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node24.html#:~:text=A%20PSF%20file%2C%20also%20called,field%20to%20a%20molecular%20system.
+    https://charmm-gui.org/?doc=lecture&module=pdb&lesson=6
+        
 
     """
     
@@ -625,9 +641,7 @@ class PSFTopology(Topology):
         # TODO Fix Res / Molecule 
    
    
-        # https://www.ks.uiuc.edu/Training/Tutorials/namd/namd-tutorial-win-html/node24.html#:~:text=A%20PSF%20file%2C%20also%20called,field%20to%20a%20molecular%20system.
-        # https://charmm-gui.org/?doc=lecture&module=pdb&lesson=6
-        
+
         
         try:
             if not self.is_open():
@@ -742,12 +756,12 @@ class PSFTopology(Topology):
                             'mass': mass
                         }
                         
-                      
                         if not self._parameters.molecule:
                             self._parameters.molecule = segment_id
                             
+                        # TODO - This is not correct 
                         if not self._parameters.residue:
-                            self._parameters.residue = residue_name + "Hellooo"
+                            self._parameters.residue = residue_name
                         
                         # Store extended segment information
                         if segment_id not in self._parameters.segments:
@@ -893,7 +907,7 @@ class PSFTopology(Topology):
                 else:  
                     proper_dihedrals.append(dihedral)
             
-            # Add explicit impropers
+            # Add impropers
             improper_dihedrals.extend(self.impropers)
             
            

@@ -76,7 +76,7 @@ class HISTORYConstants:
     NUM_TIMESTEP_FLOATS: int = 1
     NUM_RESERVED_INTS: int = 10
     TITLE_LINE_SIZE: int = 80
-    BYTES_PER_FLOAT: int = 4
+    BYTES_PER_FLOAT: int = 8
     NUM_COORDINATES: int = 3
     CELL_RECORD_SIZE: int = 56
     EXPECTED_ENDIAN_VALUE: int = 1
@@ -127,9 +127,10 @@ class HISTORYFile(ioFile):
             HISTORYFile._warning_shown = True
 
         # Either check extension or name includes 'HISTORY' - TO DO!
-        if self._ext != ".dcd":
+
+        if "HISTORY" not in self._fname or (self._ext != ".dlp" and self._ext != ".dlm"):
             print(
-                f"{self.__class__.__name__}:: Wrong extension '{self._ext}' for DCD file '{self._fname}' - FULL STOP!!!"
+                f"{self.__class__.__name__}:: Wrong extension '{self._ext}' or file name for HISTORY file '{self._fname}' - FULL STOP!!!"
             )
             sys.exit(1)
 
@@ -344,34 +345,67 @@ class HISTORYFile(ioFile):
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 
-        with open(self._fname, "rb") as self.input_file:
-            self._read_header()
-            self._read_frames()
+        if self.is_binary:
+            with open(self._fname, "rb") as self.input_file:
+                self._read_header()
+                self._read_frames()
+        else:
+            with open(self._fname, "rt") as self.input_file:
+                self._read_header()
+                self._read_frames()
 
     # end of read_trajectory()
 
     def _read_header(self) -> None:
         """Read and process the HISTORY file header."""
+        # DL_MESO_DPD version of HISTORY file (binary)
+        if self.is_binary:
+
+            if self._is_big_endian:
+                ENDIAN_PREFIX = ">"
+            else:
+                ENDIAN_PREFIX = "<"
+        
+        # Read first items: endianness check, real number sizes, 
+        # projected size of HISTORY file, number of available tra jectory frames 
+        # and timestep number for last frame
+
+            endcheck = struct.unpack(ENDIAN_PREFIX+"i", f.read(4))[0]
+            if (endcheck != HISTORYConstants.EXPECTED_ENDIAN_VALUE):
+                print(
+                    f"{self.__class__.__name__}.read_trajectory(): Oops! Unrecognised endianness "
+                    f"for reading file '{self._fname}' - FULL STOP!!!"
+                )
+                sys.exit(1)
+
+            HISTORYConstants.BYTES_PER_FLOAT = struct.unpack(ENDIAN_PREFIX+"i", f.read(4))[0]
+            filesize = struct.unpack(ENDIAN_PREFIX+"q", f.read(8))[0]
+            numframe = struct.unpack(ENDIAN_PREFIX+"i", f.read(4))[0]
+            nsteplast = struct.unpack(ENDIAN_PREFIX+"i", f.read(4))[0]
+
         # Read first record (simulation parameters)
-        record_1_data, record_length, _ = self._fort_read_bin(
-            self.input_file,
-            f"{DCDConstants.CORD_VELD_SIZE}B,"
-            f"{DCDConstants.NUM_SIMULATION_PARAMS}i,"
-            f"{DCDConstants.NUM_TIMESTEP_FLOATS}f,"
-            f"{DCDConstants.NUM_RESERVED_INTS}i",
-        )
+        #record_1_data, record_length, _ = self._fort_read_bin(
+        #    self.input_file,
+        #    f"{DCDConstants.CORD_VELD_SIZE}B,"
+        #    f"{DCDConstants.NUM_SIMULATION_PARAMS}i,"
+        #    f"{DCDConstants.NUM_TIMESTEP_FLOATS}f,"
+        #    f"{DCDConstants.NUM_RESERVED_INTS}i",
+        #)
 
         # Read title record
-        _, _, _ = self._fort_read_bin(
-            self.input_file, f"i,{DCDConstants.TITLE_LINE_SIZE}B"
-        )
+            _, _, _ = self._fort_read_bin(
+                self.input_file, f"i,{DCDConstants.TITLE_LINE_SIZE}B"
+            )
 
         # Read number of atoms
-        atoms_data, _, _ = self._fort_read_bin(self.input_file, "i")
+            atoms_data, _, _ = self._fort_read_bin(self.input_file, "i")
         # Extract the actual integer value from the numpy array or tuple
-        self._number_of_atoms = int(
-            atoms_data[0] if isinstance(atoms_data, tuple) else atoms_data
-        )
+            self._number_of_atoms = int(
+                atoms_data[0] if isinstance(atoms_data, tuple) else atoms_data
+            )
+            
+        # DL_POLY version of HISTORY file (text)
+        else:
 
     # end of _read_header()
 
@@ -442,13 +476,20 @@ class HISTORYFile(ioFile):
     # end of _check_endianness()
 
     def _calculate_frame_size(self) -> int:
-        """Calculate the size of each frame in bytes."""
-        return (
-            HISTORYConstants.NUM_COORDINATES
-            * (self._number_of_atoms + 2)
-            * HISTORYConstants.BYTES_PER_FLOAT
-            + HISTORYConstants.CELL_RECORD_SIZE
-        )
+        """Calculate the size of each frame in bytes (binary) or number of lines (text)."""
+        if self.is_binary:
+            return (
+                HISTORYConstants.NUM_COORDINATES * (self._number_of_atoms + 2)
+                HISTORYConstants.NUM_COORDINATES
+                * (self._number_of_atoms + 2)
+                * HISTORYConstants.BYTES_PER_FLOAT
+                + HISTORYConstants.CELL_RECORD_SIZE
+            )
+        else:
+            return (
+
+
+            )
 
     # end of _calculate_frame_size()
 

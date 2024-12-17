@@ -33,8 +33,6 @@ from shapes.ioports.iofiles import ioFile
 #TODO - Add / Fix docstrings
 #TODO - Format / clean up code 
 #TODO - Move into separate classes? 
-#TODO - Fix PSF write dihedrals section - 
-# ValueError: Dihedral references undefined bead: Unknown format code 'f' for object of type 'str'
 
 
 
@@ -730,8 +728,14 @@ class ITPTopology(Topology):
                 
                 # Format dihedral line
                 index_str = " ".join(f"{idx:>{COL_WIDTH}d}" for idx in indices)
-                param_str = " ".join(f"{p:>8.2f}" for p in params)
-                
+
+
+                #Check if digit and format correctly - Fixes bug
+                param_str = " ".join(
+                    f"{float(p):>8.2f}" if p.replace('.', '', 1).isdigit() else f"{p:>8}"
+                    for p in params
+                )
+
                 self._fio.write(f"{index_str} {func:>{COL_WIDTH}} {param_str}\n")
                 
             except ValueError as e:

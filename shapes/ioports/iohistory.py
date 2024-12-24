@@ -36,7 +36,7 @@ __version__ = "0.1.7 (Beta)"
 # TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+# TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
 
 
 import textwrap
@@ -71,15 +71,11 @@ class HISTORYConstants:
     """Constants used in HISTORY file processing."""
 
     INITIAL_HEADER_SIZE: int = 140
-    #CORD_VELD_SIZE: int = 4
     NUM_SIMULATION_PARAMS: int = 9
     NUM_TIMESTEP_FLOATS: int = 1
-    #NUM_RESERVED_INTS: int = 10
-    #TITLE_LINE_SIZE: int = 80
     BYTES_PER_INT: int = 4
     BYTES_PER_FLOAT: int = 8
     NUM_COORDINATES: int = 3
-    #CELL_RECORD_SIZE: int = 56
     EXPECTED_ENDIAN_VALUE: int = 1
     LITTLE_ENDIAN_PREFIX: str = "<"
     BIG_ENDIAN_PREFIX: str = ">"
@@ -118,8 +114,15 @@ class HISTORYFile(ioFile):
         self._number_of_moltypes: int = 0
         self._number_of_bonds: int = 0
         self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
+        self._atom_names: List[] = []
+        self._mol_names: List[] = []
+        self._atom_masses: List[float] = []
+        self._atom_charges: List[float] = []
+        self._mol_numbers: List[] = []
+        self._bonds: List[Tuple[int, int]] = []
         self._is_binary: Optional[bool] = None
         self._is_big_endian: Optional[bool] = None
+        self._trajectory_key: int = 0
         self._lnum = 0
         self.input_file = None
 
@@ -392,6 +395,11 @@ class HISTORYFile(ioFile):
             numframe = struct.unpack(intread, self.input_file.read(4))[0]
             nsteplast = struct.unpack(intread, self.input_file.read(4))[0]
 
+            if HISTORYConstants.BYTES_PER_FLOAT == 4:
+                floatread = ENDIAN_PREFIX+"f"
+            else:
+                floatread = ENDIAN_PREFIX+"d"
+
         # Read title record
 
             header = self.input_file.read(80).decode('ascii')
@@ -405,6 +413,53 @@ class HISTORYFile(ioFile):
             self._number_of_species = numspe
             self._number_of_moltypes = nmoldef
             self._number_of_bonds = numbonds
+            self._trajectory_key = keytrj
+
+        # Read in names of particle (species) and molecule types
+
+            species_names = []
+            masses = []
+            charges = []
+            for i in range(numspe):
+                namspe = self.input_file.read(8).decode('ascii').strip()
+                mass, rc, qi = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 3)
+                lfrzn = (struct.unpack(intread, self.input_file.read(4))[0] > 0)
+                species_names.append(namspe)
+                masses.append(mass)
+                charges.append(qi)
+
+            mole_names = []
+            for i in range(nmoldef):
+                mole_names.append(self.input_file.read(8).decode('ascii').strip())
+
+        # Read in information about all particles and 
+        # work out names of particle/molecule types and 
+        # molecule numbers (residues), masses and charges
+
+            particle_prop = []
+            for i in range(nsyst):
+                glob, spec, mole, chain = np.fromfile(self.input_file, dtype = np.dtype(intread), count = 4)
+                particle_prop.append([glob, spec, mole, chain])
+            particle_prop = sorted(particle_prop, key = lambda x: x[0])
+
+            for i in range(nsyst):
+                spec = particle_prop[i][1]-1
+                mole = particle_prop[i][2]-1
+                self._atom_names.append(species_names[spec])
+                self._atom_masses.append(masses[spec])
+                self._atom_charges.append(charges[spec])
+                if mole<0:
+                    self._mol_names.append('NONE')
+                else:
+                    self._mol_names.append(mole_names[mole])
+                self._mol_numbers.append(particle_prop[i][3])
+
+        # Read in table of bonds/constraints 
+        # (particle pairs connected together in molecules)
+
+            for i in range(numbonds):
+                bond1, bond2 = np.fromfile(self.input_file, dtype = np.dtype(intread), count = 2)
+                self._bonds.append([min(bond1, bond2)-1, max(bond1, bond2)-1])
             
         # DL_POLY version of HISTORY file (text)
         else:
@@ -426,11 +481,11 @@ class HISTORYFile(ioFile):
                 )
                 sys.exit(1)
 
-            keytrj = data[0]
-            incom = data[1]
+            self._trajectory_key = data[0]
+            #incom = data[1]
             self._number_of_atoms = data[2]
-            numframe = data[3]
-            numlines = data[4]
+            #numframe = data[3]
+            #numlines = data[4]
 
 
     # end of _read_header()
@@ -514,6 +569,48 @@ class HISTORYFile(ioFile):
     def _read_coordinates(self) -> npt.NDArray:
         """Read atomic coordinates."""
         coords = np.zeros((3, self._number_of_atoms))
+        if self._is_binary:
+            if self._is_big_endian:
+                ENDIAN_PREFIX = ">"
+            else:
+                ENDIAN_PREFIX = "<"        
+            intread = ENDIAN_PREFIX + "i"
+            if HISTORYConstants.BYTES_PER_FLOAT == 4:
+                floatread = ENDIAN_PREFIX + "f"
+            else:
+                floatread = ENDIAN_PREFIX + "d"
+            # Read in particle numbers first to determine order
+            gloindex = np.fromfile(self.input_file, dtype = np.dtype(intread), count = self._number_of_atoms)
+            # Read in data for each particle and assign coordinates
+            for i in range(self._number_of_atoms):
+                framedata = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = (self._trajectory_key+1)*3)
+                part = gloindex[i]
+                coords[0:3, part] = framedata[0:3]
+        else:
+            # Check if need to read in atom names, masses and charges
+            # (i.e. from first available frame) and prepare lists
+            atomdata = False
+            if len(self._atom_names)==0:
+                atomdata = True
+                self._atom_names = [None] * self._number_of_atoms
+                self._atom_masses = [0.0] * self._number_of_atoms
+                self._atom_charges = [0.0] * self._number_of_atoms
+            # Read in data for each atom: if not already filled,
+            # put in atom names, masses and charges
+            for i in range(self._number_of_atoms):
+                line = self.input_file.readline()
+                words = line.split()                
+                iatm = int(words[1])
+                if atomdata:
+                    atmnam = words[0]
+                    weight = float(words[2])
+                    charge = float(words[3])
+                    self._atom_names[iatm] = atmnam
+                    self._atom_masses[iatm] = weight
+                    self._atom_charges[iatm] = charge
+            # Read in line with atom coordinates and assign
+                line = self.input_file.readline()
+
 
         for i in range(3):
             data, _, _ = self._fort_read_bin(

@@ -221,7 +221,7 @@ class AtomSet(Atom):
         """
         return AtomSet(self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
 
-    def addItem(self, atom: Atom, do_refresh=True) -> None:
+    def addItem(self, atom: Atom, do_refresh=False) -> None:
         """
         **Appends new Atom object** `atom` to the end of `self.items` list;
         if `do_refresh=True`, then also updates all cumulative attributes:
@@ -530,6 +530,7 @@ class AtomSet(Atom):
         """
         **Translates AtomSet** by `dvec` and updates `self.rvec` and `self.rcog` accordingly
         """
+        from shapes.basics.globals import TINY
         if isinstance(dvec, Vec3):
             for atom in self.items:
                 atom.setRvec(atom.getRvec() + dvec)
@@ -540,7 +541,7 @@ class AtomSet(Atom):
             # rvec = Vec3()
             # mass = 0.0
             # for atom in self.items:
-            #     atom.setRvec(atom.getRvec() + dvec)
+            #     #atom.setRvec(atom.getRvec() + dvec)
             #     rcog += atom.getRvec()
             #     rvec += atom.getRvec() * atom.getMass()
             #     mass += atom.getMass()

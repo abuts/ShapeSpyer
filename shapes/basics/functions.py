@@ -34,6 +34,7 @@ __version__ = "0.1.6 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 
+from shapes.stage.protovector import Vec3
 from shapes.basics.globals import *
 from math import copysign
 
@@ -47,7 +48,7 @@ def timing(func):
         ts = time()
         result = func(*args, **kwargs)
         te = time()
-        print(f"function:{func.__name__} took: {te-ts} sec")
+        print(f"function:{func.__name__}() took: {te-ts} sec\n")
         # print('func:%r args:[%r, %r] took: %2.4f sec' % \
         #   (f.__name__, args, kw, te-ts))
         return result
@@ -72,7 +73,7 @@ def pbc_cube(dvec, box):
 def isVec3Like(vec):
     return (hasattr(vec, '__len__') and len(vec) == 3)
 
-def pbc(dvec, box):
+def pbc_all(dvec, box):
     #if hasattr(dvec, '__len__') and len(dvec) == 3:
     if isVec3Like(dvec):
         if hasattr(box, '__len__'):
@@ -90,6 +91,27 @@ def pbc(dvec, box):
         print(f'dVec = {dvec} does not qualify as 3D vector - FULL STOP!!!')
         sys.exit(1)
 
+def pbc(dvec, box):
+    hbox = box*0.5
+    if dvec[0] >= hbox[0]:
+    #if (dvec[0] - hbox[0]) > TINY:
+        dvec[0] -= box[0]
+    elif dvec[0] < -hbox[0]:
+    #elif (dvec[0] + hbox[0]) < -TINY:
+        dvec[0] += box[0]
+    if dvec[1] >= hbox[1]:
+    #if (dvec[1] - hbox[1]) > TINY:
+        dvec[1] -= box[1]
+    elif dvec[1] < -hbox[1]:
+    #elif (dvec[1] + hbox[1]) < -TINY:
+        dvec[1] += box[1]
+    if dvec[2] >= hbox[2]:
+    #if (dvec[2] - hbox[2]) > TINY:
+        dvec[2] -= box[2]
+    elif dvec[2] < -hbox[2]:
+    #elif (dvec[2] + hbox[2]) < -TINY:
+        dvec[2] += box[2]
+    return dvec
 
 def get_mins(axyz):
     vmin = [0., 0., 0.]

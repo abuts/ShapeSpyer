@@ -107,15 +107,16 @@ class Molecule(AtomSet):
             self.rvec = Vec3()
             self.rcog = Vec3()
             if box is not None:  # AB: restore molecule by 'undoing PBC'
-                rvec0 = self.items[0].getRvec()
+                rvec0 = self.items[0].getRvec().copy()
+                rvec1 = rvec0.copy()
                 self.mass += self.items[0].getMass()
                 self.chrg += self.items[0].getCharge()
                 self.rcog += rvec0
                 self.rvec += rvec0 * self.mass
                 for atom in self.items[1:]:
-                    rvec  = rvec0+pbc(atom.getRvec()-rvec0, box)
+                    rvec1 += pbc(atom.getRvec()-rvec0, box)
                     rvec0 = atom.getRvec().copy()
-                    atom.setRvec(rvec)
+                    atom.setRvec(rvec1.copy())
                     self.mass += atom.getMass()
                     self.chrg += atom.getCharge()
                     self.rcog += atom.getRvec()
@@ -167,13 +168,14 @@ class Molecule(AtomSet):
         if self.nitems > 0:
             self.rvec = Vec3()
             if box is not None:  # AB: restore molecule by 'undoing PBC'
-                rvec0 = self.items[0].getRvec()
+                rvec0 = self.items[0].getRvec().copy()
+                rvec1 = rvec0.copy()
                 self.mass += self.items[0].getMass()
                 self.rvec += rvec0 * self.mass
                 for atom in self.items[1:]:
-                    rvec  = rvec0 + pbc(atom.getRvec()-rvec0, box)
+                    rvec1 += pbc(atom.getRvec()-rvec0, box)
                     rvec0 = atom.getRvec().copy()
-                    atom.setRvec(rvec)
+                    atom.setRvec(rvec1.copy())
                     self.mass += atom.getMass()
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
@@ -216,12 +218,13 @@ class Molecule(AtomSet):
             self.rcog = Vec3()
             if box is not None:  # AB: restore molecule by 'undoing PBC'
                 #atm0 = self.items[0]
-                rvec0 = self.items[0].getRvec()
+                rvec0 = self.items[0].getRvec().copy()
+                rvec1 = rvec0.copy()
                 self.rcog += rvec0
                 for atom in self.items[1:]:
-                    rvec  = rvec0 + pbc(atom.getRvec()-rvec0, box)
+                    rvec1 += pbc(atom.getRvec()-rvec0, box)
                     rvec0 = atom.getRvec().copy()
-                    atom.setRvec(rvec)
+                    atom.setRvec(rvec1.copy())
                     self.rcog += atom.getRvec()
                 self.rcog /= float(self.nitems)
                 if isMolPBC:  # AB: put molecule COG back into box if necessary
@@ -260,13 +263,14 @@ class Molecule(AtomSet):
             self.rcog = Vec3()
             if box is not None:  # AB: restore molecule by 'undoing PBC'
                 rvec0 = self.items[0].getRvec().copy()
+                rvec1 = rvec0.copy()
                 self.mass += self.items[0].getMass()
                 self.rcog += rvec0
                 self.rvec += rvec0 * self.mass
                 for atom in self.items[1:]:
-                    rvec  = rvec0+pbc(atom.getRvec()-rvec0, box)
+                    rvec1 += pbc(atom.getRvec()-rvec0, box)
                     rvec0 = atom.getRvec().copy()
-                    atom.setRvec(rvec)
+                    atom.setRvec(rvec1.copy())
                     self.mass += atom.getMass()
                     self.rcog += atom.getRvec()
                     self.rvec += atom.getRvec() * atom.getMass()
@@ -274,7 +278,7 @@ class Molecule(AtomSet):
                 self.rcog /= float(self.nitems)
                 if self.indx < 6:
                     print(f"{self.__class__.__name__}.updateRvecs(): Molecule {self.indx} "
-                          f"has been restored w.r.t. PBC ...")
+                          f"has been restored w.r.t. PBC & isMolPBC = {isMolPBC} ...")
                 if isMolPBC:  # AB: put molecule COM back into box if necessary
                     dcom = pbc(self.rvec.copy(), box) - self.rvec
                     dcog = pbc(self.rcog.copy(), box) - self.rcog

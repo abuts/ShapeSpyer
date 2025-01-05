@@ -264,9 +264,9 @@ class Molecule(AtomSet):
             if box is not None:  # AB: restore molecule by 'undoing PBC'
                 rvec0 = self.items[0].getRvec().copy()
                 rvec1 = rvec0.copy()
-                self.mass += self.items[0].getMass()
-                self.rcog += rvec0
-                self.rvec += rvec0 * self.mass
+                self.mass = self.items[0].getMass()
+                self.rcog = rvec0
+                self.rvec = rvec0 * self.mass
                 for atom in self.items[1:]:
                     rvec1 += pbc(atom.getRvec()-rvec0, box)
                     rvec0 = atom.getRvec().copy()

@@ -487,9 +487,6 @@ class groFile(ioFile):
                   f"for writing file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
-        print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
-              f"from line # {str(self._lnum)} ...")
-
         imols = len(mols)                    # mnmol[0] - number of molecule types / sets of unique molecules
         mmols = sum(len(ms) for ms in mols)  # mnmol[len(mnmol) - 1] - total number of molecules in all sets
 
@@ -497,6 +494,9 @@ class groFile(ioFile):
         for mts in mols:
             for mol in mts:
                 nout += len(mol)
+
+        print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
+              f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
         hbox = gbox*0.5
         ierr  = 0

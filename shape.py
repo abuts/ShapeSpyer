@@ -869,9 +869,9 @@ def main(argv):
                     print(f"\n{sname}::main(): DensNames = {inpPars.getDensNames()} - "
                           f"doing density calcs ...")
 
+                    rlen  = 1.0
                     rgrid = inpPars.getDensRange()
 
-                    rlen = 1.0
                     molsys = MolSys(sname='mols_inp', stype='input',
                                     molsets=mols_in, vbox=list(gbox[:3]))
 
@@ -891,38 +891,40 @@ def main(argv):
                               f"{int(mtot)} atoms -> {molsys.getMass()} "
                               f"(isMassElems = {molsys.isMassElems})",flush=True)
 
-                    #if inpPars.getInpFile()[-4:] == sgro:
+                    hbox = Vec3(*gbox) * 0.5
+                    if inpPars.getInpFile()[-4:] == sgro:
+                        # AB: center the system at the origin
+                        molsys.moveBy(-hbox)
 
-                    cbox = np.array(gbox)
-
-                    # AB: center the system at the origin
                     bmin, bmax = molsys.getDims()
                     bbox = np.array(bmax) - np.array(bmin)
                     borg = (np.array(bmax) + np.array(bmin))*0.5
                     rcob = Vec3(*borg)
+                    cbox = np.array(gbox)
 
-                    # cbox = bbox.copy()
-                    # box0 = cbox.copy()
-                    hbox = Vec3(*gbox)*0.5
-                    molsys.moveBy(-hbox)
-
-                    #rcom, rcog = molsys.getRvecs(isupdate=True) #, box=cbox, isMolPBC=True)
-                    #print(f"\n{sname}::main(0): MolSys(inp) initial Rcom[:] = {rcom}")
-                    #print(f"{sname}::main(0): MolSys(inp) initial Rcog[:] = {rcog}\n",flush=True)
+                    # AB: unwrapping molecules over PBC (tests)
+                    # rcom, rcog = molsys.getRvecs(isupdate=True)
+                    # print(f"\n{sname}::main(0): MolSys(inp) initial Rcom[:] = {rcom}")
+                    # print(f"{sname}::main(0): MolSys(inp) initial Rcog[:] = {rcog}\n",flush=True)
 
                     # rcom, rcog = molsys.items[0].getRvecs(isupdate=True)
                     # # rcom = molsys.items[0].getRcom(isupdate=True)
                     # # rcog = molsys.items[0].getRcog(isupdate=True)
                     # print(f"\n{sname}::main(0): MolSys(inp) initial Rcom[0] = {rcom}")
-                    # print(f"{sname}::main(0): MolSys(inp) initial Rcog[0] = {rcog}\n")
+                    # print(f"{sname}::main(0): MolSys(inp) initial Rcog[0] = {rcog}\n",flush=True)
 
-                    # rcom, rcog = molsys.items[1].getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-                    # print(f"\n{sname}::main(0): MolSys(inp*) initial Rcom[1] = {rcom}")
-                    # print(f"{sname}::main(0): MolSys(inp*) initial Rcog[1] = {rcog}\n",flush=True)
+                    # AB: putting molecules back into the primary cell (tests)
+                    # rcom, rcog = molsys.items[-1].getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                    # print(f"\n{sname}::main(0): MolSys(inp*) initial Rcom[-1] = {rcom}")
+                    # print(f"{sname}::main(0): MolSys(inp*) initial Rcog[-1] = {rcog}\n",flush=True)
 
+                    # molsys.items[0].neibs = molsys.items[0].findNeighbours(cbox, dmax=1.33, nmax = 3)
+                    # molsys.items[0].clust = molsys.items[0].findClusters(cbox) #, dmax=1.5)
+
+                    # AB: unwrapping molecular cluster(s) and putting them back into the primary cell
                     rcom, rcog = molsys.items[0].getRvecs(isupdate=True, box=cbox)
-                    #print(f"\n{sname}::main(0): MolSys(inp*) initial Rcom[0] = {rcom}")
-                    #print(f"{sname}::main(0): MolSys(inp*) initial Rcog[0] = {rcog}\n",flush=True)
+                    print(f"\n{sname}::main(1): MolSys(inp*) initial Rcom[0] = {rcom}")
+                    print(f"{sname}::main(1): MolSys(inp*) initial Rcog[0] = {rcog}\n",flush=True)
 
                     # AB: output initial config
                     # mols_out = molsys.items
@@ -931,20 +933,17 @@ def main(argv):
                     # fout = fout.replace('.gro', '_inp.gro')
                     # fgrow = iogro.groFile(fout, 'w')
                     # fgrow.writeOutMols(rems, cbox, mols_out)
-                    #molsys.moveBy(hbox)
-### working <<<
-                    #molsys.items[0].neibs = molsys.items[0].findNeighbours(cbox, dmax=1.33, nmax = 3)
-                    #molsys.items[0].clust = molsys.items[0].findClusters(cbox) #, dmax=1.5)
 
-                    #rcom = molsys.items[0].getRcom(isupdate=True)
-                    #rcog = molsys.items[0].getRcog(isupdate=True)
-                    #rcom, rcog = molsys.items[0].getRvecs() #isupdate=True)
-                    print(f"\n{sname}::main(1): MolSys(out*) cluster Rcom[0] = {rcom}")
-                    print(f"{sname}::main(1): MolSys(out*) cluster Rcog[0] = {rcog}",flush=True)
+                    # AB: testing the result of the above upon unwrapping molecules again
+                    # rcom = molsys.items[0].getRcom(isupdate=True)
+                    # rcog = molsys.items[0].getRcog(isupdate=True)
+                    # rcom, rcog = molsys.items[0].getRvecs() #isupdate=True)
+                    # print(f"\n{sname}::main(1): MolSys(out*) cluster Rcom[0] = {rcom}")
+                    # print(f"{sname}::main(1): MolSys(out*) cluster Rcog[0] = {rcog}",flush=True)
 
                     org = Vec3()
                     if inpPars.getShapeOrigin() == 'cob':
-                        org = hbox
+                        org = borg  # hbox
                     elif inpPars.getShapeOrigin() == 'com':
                         org = rcom
                     else:
@@ -958,29 +957,53 @@ def main(argv):
                     print(f"{sname}::main(2): MolSys(out*) final Rcog[0] = {rcog}\n",flush=True)
 
                     # AB: output config for cluster(s)
-                    if inpPars.getMolNames()[-1] == 'TIP3':
-                        mols_out = molsys.items[0:len(molsys.items)-1]
-                    else:
-                        mols_out = molsys.items
+                    mols_out = molsys.items[0:-1]
                     rems = "GRO coords for molecule set " + setname[:-1] + rems_add
                     fout = dfout
                     fout = fout.replace('.gro', '_cls.gro')
                     fgrow = iogro.groFile(fout, 'w')
                     fgrow.writeOutMols(rems, cbox, mols_out)
-                    #molsys.moveBy(hbox)
 
-                    rcom, rcog = molsys.items[1].getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-                    print(f"\n{sname}::main(2): MolSys(out*) final Rcom[1] = {rcom}")
-                    print(f"{sname}::main(2): MolSys(out*) final Rcog[1] = {rcog}\n",flush=True)
+                    if molsys.items[-1][0].name in inpPars.getMolNames():
+                        # AB: get solvent molecules back into the primary cell
+                        rcom, rcog = molsys.items[-1].getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                        print(f"\n{sname}::main(2): MolSys(out*) final Rcom[-1] = {rcom}")
+                        print(f"{sname}::main(2): MolSys(out*) final Rcog[-1] = {rcog}\n",flush=True)
 
-                    # AB: output final config
-                    # mols_out = molsys.items
-                    # rems = ("GRO coords for molecular system " + setname[:] + rems_add)
-                    # fout = dfout
-                    # fout = fout.replace('.gro', '_out.gro')
-                    # fgrow = iogro.groFile(fout, 'w')
-                    # fgrow.writeOutMols(rems, cbox, mols_out)
-### working >>>
+                    bmin, bmax = molsys.getDims()
+                    bbox = np.array(bmax) - np.array(bmin)
+                    borg = (np.array(bmax) + np.array(bmin))*0.5
+                    rcob = Vec3(*borg)
+
+                    # AB: get system COM/COG
+                    rcom, rcog = molsys.getRvecs()
+                    print(f"\n{sname}::main(2): MolSys(out*) system Rcom[:] = {rcom}")
+                    print(f"{sname}::main(2): MolSys(out*) system Rcog[:] = {rcog}\n",flush=True)
+
+                    if molsys.items[-1][0].name in inpPars.getMolNames():
+                        # AB: output final config
+                        mols_out = molsys.items[:]
+                        rems = rems_inp[0] + " for " + setname[:] + rems_add
+                        fout = dfout
+                        fout = fout.replace('.gro', '_out.gro')
+                        fgrow = iogro.groFile(fout, 'w')
+                        fgrow.writeOutMols(rems, cbox, mols_out)
+
+                    # AB: skip density profile calculations
+                    if inpPars.getDensNames()[0] in {'msys', 'mset'}:
+                        sys.exit(0)
+
+                    if not isElemMass:
+                        isElemMass = molsys.setMassElems()
+                        if not isElemMass:
+                            print(f"\n{sname}::main(): MolSys failed to reset mass (a.u.) of all "
+                                  f"{int(mtot)} atoms -> {molsys.getMass()} "
+                                  f"(isMassElems = {molsys.isMassElems})")
+                        else:
+                            print(f"\n{sname}::main(): MolSys resetting mass (a.u.) of all "
+                                  f"{int(mtot)} atoms -> {molsys.getMass()} "
+                                  f"(isMassElems = {molsys.isMassElems})", flush=True)
+                    #
                     inpName = inpPars.getInpFile()[:-4]
                     sframe  = ''
                     if 'frame' in inpName:

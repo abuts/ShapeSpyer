@@ -433,6 +433,8 @@ class MoleculeSet(object):
                 self.neibs = self.findNeighbours(box, dmax=dmax, nmax=mmax)
                 self.clust = self.findClusters(box)
                 #
+                self.mass = 0.0
+                self.rvec = Vec3()
                 for mol in self.items:
                     self.mass += mol.mass
                     self.rvec += mol.rvec * mol.mass
@@ -445,6 +447,8 @@ class MoleculeSet(object):
                           f"Applying PBC to molecules in set '{self.name}': "
                           f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
                           f"isMolPBC = {is_MolPBC}\n")
+                self.mass = 0.0
+                self.rvec = Vec3()
                 for mol in self.items:
                     mol.updateRvecs(**kwargs)
                     self.mass += mol.mass

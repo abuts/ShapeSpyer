@@ -297,10 +297,11 @@ class MoleculeSet(object):
             if len(mnbr[k]) < mmax:
                 kvec = self.items[k].getRvec()
                 for l in range(k+1, self.nitems):
-                    dv = pbc(kvec - self.items[l].getRvec(), box)
-                    if dv[0]*dv[0]+dv[1]*dv[1]+dv[2]*dv[2] < dmax2:
-                        mnbr[k].append(l)
-                        mnbr[l].append(k)
+                    if len(mnbr[l]) < mmax:
+                        dv = pbc(kvec - self.items[l].getRvec(), box)
+                        if dv[0]*dv[0]+dv[1]*dv[1]+dv[2]*dv[2] < dmax2:
+                            mnbr[k].append(l)
+                            mnbr[l].append(k)
         nnbrs = [len(nbr) for nbr in mnbr]
         # print(f"\nfindNeighbours(): nnbrs = {nnbrs} / {len(nnbrs)} ({sum(nnbrs)})\n")
         print(f"\nfindNeighbours(): min = {min(nnbrs)}, max = {max(nnbrs)}, avr = {sum(nnbrs)/len(mnbr)}; dmax = {dmax}\n")
@@ -309,8 +310,9 @@ class MoleculeSet(object):
 
     @timing
     def findClusters(self, box):
-        from sys import setrecursionlimit
-        setrecursionlimit(self.nitems)
+        #from sys import setrecursionlimit
+        if self.nitems > sys.getrecursionlimit() :
+            sys.setrecursionlimit(self.nitems)
 
         clusters = []
         mnbr = self.neibs

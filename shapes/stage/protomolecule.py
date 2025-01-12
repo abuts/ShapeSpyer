@@ -96,10 +96,10 @@ class Molecule(AtomSet):
         **Recalculates** the cumulative attributes:
         `self.mass`, `self.charge`, `self.rvec` (COM) & `self.rcog` (COG).
         """
-        if self.rcog is not None:
-            del self.rcog
-        if self.rvec is not None:
-            del self.rvec
+        # if self.rcog is not None:
+        #     del self.rcog
+        # if self.rvec is not None:
+        #     del self.rvec
         self.mass = 0.0
         self.chrg = 0.0
         self.nitems = len(self.items)
@@ -123,27 +123,11 @@ class Molecule(AtomSet):
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
-                #
-                # atm0 = self.items[0]
-                # self.mass = atm0.getMass()
-                # self.chrg = atm0.getCharge()
-                # self.rcog = atm0.getRvec().copy()
-                # self.rvec = atm0.getRvec().copy() * atm0.getMass()
-                # for atom in self.items[1:]:
-                #     dvec = pbc(atom.getRvec()-atm0.getRvec(), box)
-                #     atom.setRvec(atm0.getRvec()+dvec)
-                #     self.mass += atom.getMass()
-                #     self.chrg += atom.getCharge()
-                #     self.rcog += atom.getRvec()
-                #     self.rvec += atom.getRvec() * atom.getMass()
-                #     atm0 = atom
-                # self.rvec /= self.mass
-                # self.rcog /= float(self.nitems)
                 if isMolPBC:  # AB: put molecule COM back into box if necessary
                     dcom = pbc(self.rvec.copy(), box) - self.rvec
                     dcog = pbc(self.rcog.copy(), box) - self.rcog
                     self.moveBy(dcom)
-                    if abs(pbc(dcom-dcog), box) > TINY:
+                    if abs(pbc(dcom-dcog, box)) > TINY:
                         print(f"{self.__class__.__name__}.refresh(): ERROR! "
                               f"|dRcom-dRcog| = {abs(dcom-dcog)} > {TINY} - FULL STOP!!!")
                         sys.exit(1)
@@ -161,8 +145,9 @@ class Molecule(AtomSet):
         **Updates Vec3 object:** `self.rvec` (COM),
         which entails recalculating `self.mass` too.
         """
-        if self.rvec is not None:
-            del self.rvec
+        # if self.rvec is not None:
+        #     print(f"Deleting {self.name} # {self.indx} molecule's Rvec = {self.rvec} ...")
+        #     del super(Molecule, self).self.rvec
         self.mass = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -211,8 +196,8 @@ class Molecule(AtomSet):
         """
         **Updates Vec3 object:** `self.rcog` (COG) only.
         """
-        if self.rcog is not None:
-            del self.rcog
+        # if self.rcog is not None:
+        #     del self.rcog
         self.nitems = len(self.items)
         if self.nitems > 0:
             self.rcog = Vec3()
@@ -252,10 +237,10 @@ class Molecule(AtomSet):
         **Updates two Vec3 objects:** `self.rvec` (COM) and `self.rcog` (COG) in one go,
         which entails recalculating `self.mass` too.
         """
-        if self.rcog is not None:
-            del self.rcog
-        if self.rvec is not None:
-            del self.rvec
+        # if self.rcog is not None:
+        #     del self.rcog
+        # if self.rvec is not None:
+        #     del self.rvec
         self.mass = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:

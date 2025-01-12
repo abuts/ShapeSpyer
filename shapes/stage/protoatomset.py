@@ -178,6 +178,7 @@ class AtomSet(Atom):
         self.rcog = rcog
         super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
                                       arvec=rcom, be_verbose=be_verbose)
+        self.rvec = rcom
         self.bone_beg = 0
         self.bone_end = self.nitems-1
         if be_verbose:

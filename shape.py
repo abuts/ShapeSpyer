@@ -709,7 +709,9 @@ def main(argv):
                 # AB: unfortunately this method does not speed things up.
                 #     fgro.readInMolsTot(rems_inp, mols_in, gbox)
                 # else:
-                fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
+                fgro.readInMols(rems_inp, mols_in, gbox,
+                                tuple(inpPars.getMolNames()),
+                                tuple(inpPars.getMolIDs()))
 
                 hbox = 0.0
                 hmax = 0.0
@@ -787,7 +789,7 @@ def main(argv):
                 # MS: automatically rescales positions and box size from angstroms to nm
                 #     (removes restriction to only use PDB files for bilayers)
                 
-                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
+                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()), lenscale=0.1)
 
                 #if ishape != 8:  # AB: any better solution?
                 #    DMIN *= 10.0
@@ -875,7 +877,7 @@ def main(argv):
                     molsys = MolSys(sname='mols_inp', stype='input',
                                     molsets=mols_in, vbox=list(gbox[:3]))
 
-                    mtot = molsys.getMass()
+                    mtot = sum([len(mol) for mset in molsys.items for mol in mset])
                     if inpPars.getShapeOrigin() == 'com':
                         isElemMass = molsys.setMassElems()
                         if not isElemMass:
@@ -1504,7 +1506,7 @@ def main(argv):
                 molsys = MolSys(sname='mols_out', stype='output',
                                 molsets=mols_out, vbox=gbox)
 
-                mtot = molsys.getMass()
+                mtot = sum([len(mol) for mset in molsys.items for mol in mset])
                 isElemMass = molsys.setMassElems()
                 if not isElemMass:
                     print(f"\n{sname}::main(): MolSys failed to reset mass (a.u.) of all "
@@ -1535,15 +1537,6 @@ def main(argv):
                 else:
                     # MS: if using GRO file as output, retain nm as lengthscale
                     #     but still calculate Rcom and Rcog for entire system
-                    # rcom = molsys.items[0].getRcom(isupdate=True)
-                    # rcog = molsys.items[0].getRcog(isupdate=True)
-                    # print(f"\n{sname}::main(): MolSys initial Rcom[0] = {rcom}")
-                    # print(f"{sname}::main(): MolSys initial Rcog[0] = {rcog}")
-                    # if len(molsys) > 1:
-                    #     rcom = molsys.items[1].getRcom(isupdate=True)
-                    #     rcog = molsys.items[1].getRcog(isupdate=True)
-                    #     print(f"\n{sname}::main(): MolSys initial Rcom[1] = {rcom}")
-                    #     print(f"{sname}::main(): MolSys initial Rcog[1] = {rcog}")
                     rcom, rcog = molsys.getRvecs(isupdate=True)
 
                 # MS: all distances and box sizes from this point onwards using and reporting
@@ -1552,11 +1545,11 @@ def main(argv):
                 print(f"{sname}::main(): MolSys initial Rcog = {rcog}")
 
                 # AB: center the system at the origin and apply solvation buffer
+                # AB: but first find the bounding box dims and center
                 bmin, bmax = molsys.getDims()
                 bbox = np.array(bmax) - np.array(bmin)
                 borg = (np.array(bmax) + np.array(bmin))*0.5
                 rcob = Vec3(*borg)
-
                 cbox = bbox.copy()
                 box0 = cbox.copy()
 
@@ -1608,18 +1601,19 @@ def main(argv):
                 # fgrow = iogro.groFile(fout,'w')
                 # fgrow.writeOutMols(rems, cbox, mols_out)
 
-                # AB: just a test
+                # AB: get COM & COG for the entire system
                 rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
                 print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rcom_pbc}")
                 print(f"{sname}::main(): MolSys *PBC* Rcog = {rcog_pbc}")
 
-                # AB: output initial PBC config
+                # AB: output config upon applying PBC to whole molecules
                 # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
                 # fout = dfout
                 # fout = fout.replace('.gro', '_pbc0.gro')
                 # fgrow = iogro.groFile(fout, 'w')
                 # fgrow.writeOutMols(rems, cbox, mols_out)
 
+                # AB: translate the system according to the input
                 if inpPars.getShapeOrigin() == 'cob':
                     molsys.moveBy(shift-rcob)
                     print(f"\n{sname}::main(): MolSys placing bounding box "
@@ -1639,9 +1633,10 @@ def main(argv):
                     rcob += shift-rcom
                     rcog += shift-rcom
 
+                # AB: just a test
                 rcom, rcog = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
 
-                # AB: output final PBC config
+                # AB: output final PBC config (upon moving the system)
                 # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
                 # fout = dfout
                 # fout = fout.replace('.gro', '_pbc1.gro')
@@ -1677,7 +1672,7 @@ def main(argv):
             elif inpPars.getOutFile()[-4:] == spdb:
                 rems = "PDB coords for molecule set " + setname[:-1] + rems_add
                 fpdb = iopdb.pdbFile(dfout,'w')
-                fpdb.writeOutMols(rems, cbox, mols_out)
+                fpdb.writeOutMols(rems, cbox, mols_out) #, lenscale=10.0)
             elif inpPars.getOutFile()[:6] == 'CONFIG' or inpPars.getOutFile()[-4:] == sdlp or inpPars.getOutFile()[-4:] == sdlm:
                 rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
                 fconfw = ioconfig.CONFIGFile(dfout,'w')

@@ -103,7 +103,7 @@ class groFile(ioFile):
 #    # end of open()
 
     @timing
-    def readInMolsTot(self, rems=[], mols=[], box=[]):
+    def readInMolsTot(self, rems=[], mols=[], box=[], lenscale=1.0):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
         if not self.is_open():
@@ -217,7 +217,9 @@ class groFile(ioFile):
             #aindx = line[15:20].strip()
 
             mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                   arvec=[float(latm[0]), float(latm[1]), float(latm[2])]))
+                                                   arvec = [float(latm[0])*lenscale,
+                                                            float(latm[1])*lenscale,
+                                                            float(latm[2])*lenscale]))
             # if nmols <= nout:
             #     print(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -249,9 +251,9 @@ class groFile(ioFile):
         self._lnum += 1
         line = fstr[nend]
         lbox = line.split()
-        box.append(float(lbox[0]))
-        box.append(float(lbox[1]))
-        box.append(float(lbox[2]))
+        box.append(float(lbox[0])*lenscale)
+        box.append(float(lbox[1])*lenscale)
+        box.append(float(lbox[2])*lenscale)
 
         # arrange for abnormal EOF handling
         if self._lnum != nend+1:
@@ -277,7 +279,7 @@ class groFile(ioFile):
     # end of readInMolsTot()
 
     @timing
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=()):
+    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=1.0):
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
         if not self.is_open():
@@ -409,7 +411,9 @@ class groFile(ioFile):
                     #aindx = line[15:20].strip()
 
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                           arvec=Vec3(float(latm[0]), float(latm[1]), float(latm[2]))))
+                                                            arvec=[float(latm[0]) * lenscale,
+                                                                   float(latm[1]) * lenscale,
+                                                                   float(latm[2]) * lenscale]))
                     # if nmols <= nout:
                     #     print(f"{self.__class__.__name__}.readInMols(): "
                     #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -440,9 +444,9 @@ class groFile(ioFile):
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
-            box.append(float(lbox[0]))
-            box.append(float(lbox[1]))
-            box.append(float(lbox[2]))
+            box.append(float(lbox[0])*lenscale)
+            box.append(float(lbox[1])*lenscale)
+            box.append(float(lbox[2])*lenscale)
 
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:
@@ -477,7 +481,7 @@ class groFile(ioFile):
     # end of readInMols()
 
     @timing
-    def writeOutMols(self, rem, gbox, mols):
+    def writeOutMols(self, rem, gbox, mols, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
         if not self._is_open:
             self.open(fmode='w')
@@ -498,7 +502,8 @@ class groFile(ioFile):
         print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
               f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
-        hbox = gbox*0.5
+        gbox  = Vec3(*gbox)*lenscale
+        hbox  = gbox*0.5
         ierr  = 0
         nlines = 0
         natms  = 0
@@ -527,7 +532,10 @@ class groFile(ioFile):
                     natms += 1
                     #iprn = natms % 100000
 
-                    rvec = mols[m][k][i].rvec + hbox
+                    rvec = mols[m][k][i].rvec*lenscale + hbox
+                    # round tiny negative coordinates up to zero and avoid printing -0.0
+                    # avec = mols[m][k][i].rvec*lenscale + hbox
+                    # rvec = [0.0 if abs(rv*lenscale) < TINY else rv*lenscale for rv in avec]
                     line = '{:>5}{:<5}{:>5}{:>5}'.format((resid % 100000), resnm,
                             mols[m][k][i].name, (natms % 100000)) + \
                             ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))

@@ -1,0 +1,1250 @@
+
+Reading file: 'POPC_bilayer_ns10_zsep0.psf' ...
+
+MoleculeTopology::
+  atoms = [
+    {'name': 'N', 'type': 'NTL', 'charge': -0.6, 'group': (1,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C12', 'type': 'CTL2', 'charge': -0.1, 'group': (2,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H12A', 'type': 'HL', 'charge': 0.25, 'group': (3,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H12B', 'type': 'HL', 'charge': 0.25, 'group': (4,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C13', 'type': 'CTL5', 'charge': -0.35, 'group': (5,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13A', 'type': 'HL', 'charge': 0.25, 'group': (6,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13B', 'type': 'HL', 'charge': 0.25, 'group': (7,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13C', 'type': 'HL', 'charge': 0.25, 'group': (8,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C14', 'type': 'CTL5', 'charge': -0.35, 'group': (9,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14A', 'type': 'HL', 'charge': 0.25, 'group': (10,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14B', 'type': 'HL', 'charge': 0.25, 'group': (11,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14C', 'type': 'HL', 'charge': 0.25, 'group': (12,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C15', 'type': 'CTL5', 'charge': -0.35, 'group': (13,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15A', 'type': 'HL', 'charge': 0.25, 'group': (14,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15B', 'type': 'HL', 'charge': 0.25, 'group': (15,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15C', 'type': 'HL', 'charge': 0.25, 'group': (16,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C11', 'type': 'CTL2', 'charge': -0.08, 'group': (17,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H11A', 'type': 'HAL2', 'charge': 0.09, 'group': (18,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H11B', 'type': 'HAL2', 'charge': 0.09, 'group': (19,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'P', 'type': 'PL', 'charge': 1.5, 'group': (20,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O13', 'type': 'O2L', 'charge': -0.78, 'group': (21,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O14', 'type': 'O2L', 'charge': -0.78, 'group': (22,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O12', 'type': 'OSLP', 'charge': -0.57, 'group': (23,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O11', 'type': 'OSLP', 'charge': -0.57, 'group': (24,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C1', 'type': 'CTL2', 'charge': -0.08, 'group': (25,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'HA', 'type': 'HAL2', 'charge': 0.09, 'group': (26,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'HB', 'type': 'HAL2', 'charge': 0.09, 'group': (27,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C2', 'type': 'CTL1', 'charge': 0.17, 'group': (28,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'HS', 'type': 'HAL1', 'charge': 0.09, 'group': (29,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O21', 'type': 'OSL', 'charge': -0.49, 'group': (30,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C21', 'type': 'CL', 'charge': 0.9, 'group': (31,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O22', 'type': 'OBL', 'charge': -0.63, 'group': (32,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C22', 'type': 'CTL2', 'charge': -0.22, 'group': (33,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H2R', 'type': 'HAL2', 'charge': 0.09, 'group': (34,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H2S', 'type': 'HAL2', 'charge': 0.09, 'group': (35,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C3', 'type': 'CTL2', 'charge': 0.08, 'group': (36,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'HX', 'type': 'HAL2', 'charge': 0.09, 'group': (37,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'HY', 'type': 'HAL2', 'charge': 0.09, 'group': (38,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O31', 'type': 'OSL', 'charge': -0.49, 'group': (39,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C31', 'type': 'CL', 'charge': 0.9, 'group': (40,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'O32', 'type': 'OBL', 'charge': -0.63, 'group': (41,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C32', 'type': 'CTL2', 'charge': -0.22, 'group': (42,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H2X', 'type': 'HAL2', 'charge': 0.09, 'group': (43,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H2Y', 'type': 'HAL2', 'charge': 0.09, 'group': (44,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C23', 'type': 'CTL2', 'charge': -0.18, 'group': (45,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H3R', 'type': 'HAL2', 'charge': 0.09, 'group': (46,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H3S', 'type': 'HAL2', 'charge': 0.09, 'group': (47,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C24', 'type': 'CTL2', 'charge': -0.18, 'group': (48,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H4R', 'type': 'HAL2', 'charge': 0.09, 'group': (49,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H4S', 'type': 'HAL2', 'charge': 0.09, 'group': (50,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C25', 'type': 'CTL2', 'charge': -0.18, 'group': (51,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H5R', 'type': 'HAL2', 'charge': 0.09, 'group': (52,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H5S', 'type': 'HAL2', 'charge': 0.09, 'group': (53,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C26', 'type': 'CTL2', 'charge': -0.18, 'group': (54,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H6R', 'type': 'HAL2', 'charge': 0.09, 'group': (55,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H6S', 'type': 'HAL2', 'charge': 0.09, 'group': (56,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C27', 'type': 'CTL2', 'charge': -0.18, 'group': (57,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H7R', 'type': 'HAL2', 'charge': 0.09, 'group': (58,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H7S', 'type': 'HAL2', 'charge': 0.09, 'group': (59,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C28', 'type': 'CTL2', 'charge': -0.18, 'group': (60,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H8R', 'type': 'HAL2', 'charge': 0.09, 'group': (61,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H8S', 'type': 'HAL2', 'charge': 0.09, 'group': (62,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C29', 'type': 'CEL1', 'charge': -0.15, 'group': (63,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H91', 'type': 'HEL1', 'charge': 0.15, 'group': (64,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C210', 'type': 'CEL1', 'charge': -0.15, 'group': (65,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H101', 'type': 'HEL1', 'charge': 0.15, 'group': (66,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C211', 'type': 'CTL2', 'charge': -0.18, 'group': (67,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H11R', 'type': 'HAL2', 'charge': 0.09, 'group': (68,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H11S', 'type': 'HAL2', 'charge': 0.09, 'group': (69,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C212', 'type': 'CTL2', 'charge': -0.18, 'group': (70,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H12R', 'type': 'HAL2', 'charge': 0.09, 'group': (71,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H12S', 'type': 'HAL2', 'charge': 0.09, 'group': (72,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C213', 'type': 'CTL2', 'charge': -0.18, 'group': (73,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13R', 'type': 'HAL2', 'charge': 0.09, 'group': (74,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13S', 'type': 'HAL2', 'charge': 0.09, 'group': (75,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C214', 'type': 'CTL2', 'charge': -0.18, 'group': (76,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14R', 'type': 'HAL2', 'charge': 0.09, 'group': (77,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14S', 'type': 'HAL2', 'charge': 0.09, 'group': (78,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C215', 'type': 'CTL2', 'charge': -0.18, 'group': (79,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15R', 'type': 'HAL2', 'charge': 0.09, 'group': (80,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15S', 'type': 'HAL2', 'charge': 0.09, 'group': (81,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C216', 'type': 'CTL2', 'charge': -0.18, 'group': (82,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H16R', 'type': 'HAL2', 'charge': 0.09, 'group': (83,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H16S', 'type': 'HAL2', 'charge': 0.09, 'group': (84,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C217', 'type': 'CTL2', 'charge': -0.18, 'group': (85,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H17R', 'type': 'HAL2', 'charge': 0.09, 'group': (86,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H17S', 'type': 'HAL2', 'charge': 0.09, 'group': (87,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C218', 'type': 'CTL3', 'charge': -0.27, 'group': (88,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H18R', 'type': 'HAL3', 'charge': 0.09, 'group': (89,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H18S', 'type': 'HAL3', 'charge': 0.09, 'group': (90,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H18T', 'type': 'HAL3', 'charge': 0.09, 'group': (91,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C33', 'type': 'CTL2', 'charge': -0.18, 'group': (92,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H3X', 'type': 'HAL2', 'charge': 0.09, 'group': (93,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H3Y', 'type': 'HAL2', 'charge': 0.09, 'group': (94,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C34', 'type': 'CTL2', 'charge': -0.18, 'group': (95,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H4X', 'type': 'HAL2', 'charge': 0.09, 'group': (96,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H4Y', 'type': 'HAL2', 'charge': 0.09, 'group': (97,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C35', 'type': 'CTL2', 'charge': -0.18, 'group': (98,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H5X', 'type': 'HAL2', 'charge': 0.09, 'group': (99,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H5Y', 'type': 'HAL2', 'charge': 0.09, 'group': (100,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C36', 'type': 'CTL2', 'charge': -0.18, 'group': (101,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H6X', 'type': 'HAL2', 'charge': 0.09, 'group': (102,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H6Y', 'type': 'HAL2', 'charge': 0.09, 'group': (103,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C37', 'type': 'CTL2', 'charge': -0.18, 'group': (104,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H7X', 'type': 'HAL2', 'charge': 0.09, 'group': (105,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H7Y', 'type': 'HAL2', 'charge': 0.09, 'group': (106,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C38', 'type': 'CTL2', 'charge': -0.18, 'group': (107,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H8X', 'type': 'HAL2', 'charge': 0.09, 'group': (108,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H8Y', 'type': 'HAL2', 'charge': 0.09, 'group': (109,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C39', 'type': 'CTL2', 'charge': -0.18, 'group': (110,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H9X', 'type': 'HAL2', 'charge': 0.09, 'group': (111,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H9Y', 'type': 'HAL2', 'charge': 0.09, 'group': (112,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C310', 'type': 'CTL2', 'charge': -0.18, 'group': (113,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H10X', 'type': 'HAL2', 'charge': 0.09, 'group': (114,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H10Y', 'type': 'HAL2', 'charge': 0.09, 'group': (115,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C311', 'type': 'CTL2', 'charge': -0.18, 'group': (116,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H11X', 'type': 'HAL2', 'charge': 0.09, 'group': (117,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H11Y', 'type': 'HAL2', 'charge': 0.09, 'group': (118,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C312', 'type': 'CTL2', 'charge': -0.18, 'group': (119,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H12X', 'type': 'HAL2', 'charge': 0.09, 'group': (120,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H12Y', 'type': 'HAL2', 'charge': 0.09, 'group': (121,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C313', 'type': 'CTL2', 'charge': -0.18, 'group': (122,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13X', 'type': 'HAL2', 'charge': 0.09, 'group': (123,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H13Y', 'type': 'HAL2', 'charge': 0.09, 'group': (124,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C314', 'type': 'CTL2', 'charge': -0.18, 'group': (125,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14X', 'type': 'HAL2', 'charge': 0.09, 'group': (126,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H14Y', 'type': 'HAL2', 'charge': 0.09, 'group': (127,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C315', 'type': 'CTL2', 'charge': -0.18, 'group': (128,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15X', 'type': 'HAL2', 'charge': 0.09, 'group': (129,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H15Y', 'type': 'HAL2', 'charge': 0.09, 'group': (130,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'C316', 'type': 'CTL3', 'charge': -0.27, 'group': (131,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H16X', 'type': 'HAL3', 'charge': 0.09, 'group': (132,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H16Y', 'type': 'HAL3', 'charge': 0.09, 'group': (133,), 'residue': {'indx': 1, 'name': 'POPC'}}
+    {'name': 'H16Z', 'type': 'HAL3', 'charge': 0.09, 'group': (134,), 'residue': {'indx': 1, 'name': 'POPC'}}
+  ]
+  bonds = [
+    {'name': 'N-C12', 'type': 'NTL-CTL2', 'indx': '(0, 1)', 'func': '(-1, None, None)'}
+    {'name': 'N-C13', 'type': 'NTL-CTL5', 'indx': '(0, 4)', 'func': '(-1, None, None)'}
+    {'name': 'N-C14', 'type': 'NTL-CTL5', 'indx': '(0, 8)', 'func': '(-1, None, None)'}
+    {'name': 'N-C15', 'type': 'NTL-CTL5', 'indx': '(0, 12)', 'func': '(-1, None, None)'}
+    {'name': 'C12-H12A', 'type': 'CTL2-HL', 'indx': '(1, 2)', 'func': '(-1, None, None)'}
+    {'name': 'C12-H12B', 'type': 'CTL2-HL', 'indx': '(1, 3)', 'func': '(-1, None, None)'}
+    {'name': 'C12-C11', 'type': 'CTL2-CTL2', 'indx': '(1, 16)', 'func': '(-1, None, None)'}
+    {'name': 'C13-H13A', 'type': 'CTL5-HL', 'indx': '(4, 5)', 'func': '(-1, None, None)'}
+    {'name': 'C13-H13B', 'type': 'CTL5-HL', 'indx': '(4, 6)', 'func': '(-1, None, None)'}
+    {'name': 'C13-H13C', 'type': 'CTL5-HL', 'indx': '(4, 7)', 'func': '(-1, None, None)'}
+    {'name': 'C14-H14A', 'type': 'CTL5-HL', 'indx': '(8, 9)', 'func': '(-1, None, None)'}
+    {'name': 'C14-H14B', 'type': 'CTL5-HL', 'indx': '(8, 10)', 'func': '(-1, None, None)'}
+    {'name': 'C14-H14C', 'type': 'CTL5-HL', 'indx': '(8, 11)', 'func': '(-1, None, None)'}
+    {'name': 'C15-H15A', 'type': 'CTL5-HL', 'indx': '(12, 13)', 'func': '(-1, None, None)'}
+    {'name': 'C15-H15B', 'type': 'CTL5-HL', 'indx': '(12, 14)', 'func': '(-1, None, None)'}
+    {'name': 'C15-H15C', 'type': 'CTL5-HL', 'indx': '(12, 15)', 'func': '(-1, None, None)'}
+    {'name': 'C11-H11A', 'type': 'CTL2-HAL2', 'indx': '(16, 17)', 'func': '(-1, None, None)'}
+    {'name': 'C11-H11B', 'type': 'CTL2-HAL2', 'indx': '(16, 18)', 'func': '(-1, None, None)'}
+    {'name': 'C11-O12', 'type': 'CTL2-OSLP', 'indx': '(16, 22)', 'func': '(-1, None, None)'}
+    {'name': 'P-O13', 'type': 'PL-O2L', 'indx': '(19, 20)', 'func': '(-1, None, None)'}
+    {'name': 'P-O14', 'type': 'PL-O2L', 'indx': '(19, 21)', 'func': '(-1, None, None)'}
+    {'name': 'P-O12', 'type': 'PL-OSLP', 'indx': '(19, 22)', 'func': '(-1, None, None)'}
+    {'name': 'P-O11', 'type': 'PL-OSLP', 'indx': '(19, 23)', 'func': '(-1, None, None)'}
+    {'name': 'O11-C1', 'type': 'OSLP-CTL2', 'indx': '(23, 24)', 'func': '(-1, None, None)'}
+    {'name': 'C1-HA', 'type': 'CTL2-HAL2', 'indx': '(24, 25)', 'func': '(-1, None, None)'}
+    {'name': 'C1-HB', 'type': 'CTL2-HAL2', 'indx': '(24, 26)', 'func': '(-1, None, None)'}
+    {'name': 'C1-C2', 'type': 'CTL2-CTL1', 'indx': '(24, 27)', 'func': '(-1, None, None)'}
+    {'name': 'C2-HS', 'type': 'CTL1-HAL1', 'indx': '(27, 28)', 'func': '(-1, None, None)'}
+    {'name': 'C2-O21', 'type': 'CTL1-OSL', 'indx': '(27, 29)', 'func': '(-1, None, None)'}
+    {'name': 'C2-C3', 'type': 'CTL1-CTL2', 'indx': '(27, 35)', 'func': '(-1, None, None)'}
+    {'name': 'O21-C21', 'type': 'OSL-CL', 'indx': '(29, 30)', 'func': '(-1, None, None)'}
+    {'name': 'C21-O22', 'type': 'CL-OBL', 'indx': '(30, 31)', 'func': '(-1, None, None)'}
+    {'name': 'C21-C22', 'type': 'CL-CTL2', 'indx': '(30, 32)', 'func': '(-1, None, None)'}
+    {'name': 'C22-H2R', 'type': 'CTL2-HAL2', 'indx': '(32, 33)', 'func': '(-1, None, None)'}
+    {'name': 'C22-H2S', 'type': 'CTL2-HAL2', 'indx': '(32, 34)', 'func': '(-1, None, None)'}
+    {'name': 'C22-C23', 'type': 'CTL2-CTL2', 'indx': '(32, 44)', 'func': '(-1, None, None)'}
+    {'name': 'C3-HX', 'type': 'CTL2-HAL2', 'indx': '(35, 36)', 'func': '(-1, None, None)'}
+    {'name': 'C3-HY', 'type': 'CTL2-HAL2', 'indx': '(35, 37)', 'func': '(-1, None, None)'}
+    {'name': 'C3-O31', 'type': 'CTL2-OSL', 'indx': '(35, 38)', 'func': '(-1, None, None)'}
+    {'name': 'O31-C31', 'type': 'OSL-CL', 'indx': '(38, 39)', 'func': '(-1, None, None)'}
+    {'name': 'C31-O32', 'type': 'CL-OBL', 'indx': '(39, 40)', 'func': '(-1, None, None)'}
+    {'name': 'C31-C32', 'type': 'CL-CTL2', 'indx': '(39, 41)', 'func': '(-1, None, None)'}
+    {'name': 'C32-H2X', 'type': 'CTL2-HAL2', 'indx': '(41, 42)', 'func': '(-1, None, None)'}
+    {'name': 'C32-H2Y', 'type': 'CTL2-HAL2', 'indx': '(41, 43)', 'func': '(-1, None, None)'}
+    {'name': 'C32-C33', 'type': 'CTL2-CTL2', 'indx': '(41, 91)', 'func': '(-1, None, None)'}
+    {'name': 'C23-H3R', 'type': 'CTL2-HAL2', 'indx': '(44, 45)', 'func': '(-1, None, None)'}
+    {'name': 'C23-H3S', 'type': 'CTL2-HAL2', 'indx': '(44, 46)', 'func': '(-1, None, None)'}
+    {'name': 'C23-C24', 'type': 'CTL2-CTL2', 'indx': '(44, 47)', 'func': '(-1, None, None)'}
+    {'name': 'C24-H4R', 'type': 'CTL2-HAL2', 'indx': '(47, 48)', 'func': '(-1, None, None)'}
+    {'name': 'C24-H4S', 'type': 'CTL2-HAL2', 'indx': '(47, 49)', 'func': '(-1, None, None)'}
+    {'name': 'C24-C25', 'type': 'CTL2-CTL2', 'indx': '(47, 50)', 'func': '(-1, None, None)'}
+    {'name': 'C25-H5R', 'type': 'CTL2-HAL2', 'indx': '(50, 51)', 'func': '(-1, None, None)'}
+    {'name': 'C25-H5S', 'type': 'CTL2-HAL2', 'indx': '(50, 52)', 'func': '(-1, None, None)'}
+    {'name': 'C25-C26', 'type': 'CTL2-CTL2', 'indx': '(50, 53)', 'func': '(-1, None, None)'}
+    {'name': 'C26-H6R', 'type': 'CTL2-HAL2', 'indx': '(53, 54)', 'func': '(-1, None, None)'}
+    {'name': 'C26-H6S', 'type': 'CTL2-HAL2', 'indx': '(53, 55)', 'func': '(-1, None, None)'}
+    {'name': 'C26-C27', 'type': 'CTL2-CTL2', 'indx': '(53, 56)', 'func': '(-1, None, None)'}
+    {'name': 'C27-H7R', 'type': 'CTL2-HAL2', 'indx': '(56, 57)', 'func': '(-1, None, None)'}
+    {'name': 'C27-H7S', 'type': 'CTL2-HAL2', 'indx': '(56, 58)', 'func': '(-1, None, None)'}
+    {'name': 'C27-C28', 'type': 'CTL2-CTL2', 'indx': '(56, 59)', 'func': '(-1, None, None)'}
+    {'name': 'C28-H8R', 'type': 'CTL2-HAL2', 'indx': '(59, 60)', 'func': '(-1, None, None)'}
+    {'name': 'C28-H8S', 'type': 'CTL2-HAL2', 'indx': '(59, 61)', 'func': '(-1, None, None)'}
+    {'name': 'C28-C29', 'type': 'CTL2-CEL1', 'indx': '(59, 62)', 'func': '(-1, None, None)'}
+    {'name': 'C29-H91', 'type': 'CEL1-HEL1', 'indx': '(62, 63)', 'func': '(-1, None, None)'}
+    {'name': 'C29-C210', 'type': 'CEL1-CEL1', 'indx': '(62, 64)', 'func': '(-1, None, None)'}
+    {'name': 'C210-H101', 'type': 'CEL1-HEL1', 'indx': '(64, 65)', 'func': '(-1, None, None)'}
+    {'name': 'C210-C211', 'type': 'CEL1-CTL2', 'indx': '(64, 66)', 'func': '(-1, None, None)'}
+    {'name': 'C211-H11R', 'type': 'CTL2-HAL2', 'indx': '(66, 67)', 'func': '(-1, None, None)'}
+    {'name': 'C211-H11S', 'type': 'CTL2-HAL2', 'indx': '(66, 68)', 'func': '(-1, None, None)'}
+    {'name': 'C211-C212', 'type': 'CTL2-CTL2', 'indx': '(66, 69)', 'func': '(-1, None, None)'}
+    {'name': 'C212-H12R', 'type': 'CTL2-HAL2', 'indx': '(69, 70)', 'func': '(-1, None, None)'}
+    {'name': 'C212-H12S', 'type': 'CTL2-HAL2', 'indx': '(69, 71)', 'func': '(-1, None, None)'}
+    {'name': 'C212-C213', 'type': 'CTL2-CTL2', 'indx': '(69, 72)', 'func': '(-1, None, None)'}
+    {'name': 'C213-H13R', 'type': 'CTL2-HAL2', 'indx': '(72, 73)', 'func': '(-1, None, None)'}
+    {'name': 'C213-H13S', 'type': 'CTL2-HAL2', 'indx': '(72, 74)', 'func': '(-1, None, None)'}
+    {'name': 'C213-C214', 'type': 'CTL2-CTL2', 'indx': '(72, 75)', 'func': '(-1, None, None)'}
+    {'name': 'C214-H14R', 'type': 'CTL2-HAL2', 'indx': '(75, 76)', 'func': '(-1, None, None)'}
+    {'name': 'C214-H14S', 'type': 'CTL2-HAL2', 'indx': '(75, 77)', 'func': '(-1, None, None)'}
+    {'name': 'C214-C215', 'type': 'CTL2-CTL2', 'indx': '(75, 78)', 'func': '(-1, None, None)'}
+    {'name': 'C215-H15R', 'type': 'CTL2-HAL2', 'indx': '(78, 79)', 'func': '(-1, None, None)'}
+    {'name': 'C215-H15S', 'type': 'CTL2-HAL2', 'indx': '(78, 80)', 'func': '(-1, None, None)'}
+    {'name': 'C215-C216', 'type': 'CTL2-CTL2', 'indx': '(78, 81)', 'func': '(-1, None, None)'}
+    {'name': 'C216-H16R', 'type': 'CTL2-HAL2', 'indx': '(81, 82)', 'func': '(-1, None, None)'}
+    {'name': 'C216-H16S', 'type': 'CTL2-HAL2', 'indx': '(81, 83)', 'func': '(-1, None, None)'}
+    {'name': 'C216-C217', 'type': 'CTL2-CTL2', 'indx': '(81, 84)', 'func': '(-1, None, None)'}
+    {'name': 'C217-H17R', 'type': 'CTL2-HAL2', 'indx': '(84, 85)', 'func': '(-1, None, None)'}
+    {'name': 'C217-H17S', 'type': 'CTL2-HAL2', 'indx': '(84, 86)', 'func': '(-1, None, None)'}
+    {'name': 'C217-C218', 'type': 'CTL2-CTL3', 'indx': '(84, 87)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H18R', 'type': 'CTL3-HAL3', 'indx': '(87, 88)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H18S', 'type': 'CTL3-HAL3', 'indx': '(87, 89)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H18T', 'type': 'CTL3-HAL3', 'indx': '(87, 90)', 'func': '(-1, None, None)'}
+    {'name': 'C33-H3X', 'type': 'CTL2-HAL2', 'indx': '(91, 92)', 'func': '(-1, None, None)'}
+    {'name': 'C33-H3Y', 'type': 'CTL2-HAL2', 'indx': '(91, 93)', 'func': '(-1, None, None)'}
+    {'name': 'C33-C34', 'type': 'CTL2-CTL2', 'indx': '(91, 94)', 'func': '(-1, None, None)'}
+    {'name': 'C34-H4X', 'type': 'CTL2-HAL2', 'indx': '(94, 95)', 'func': '(-1, None, None)'}
+    {'name': 'C34-H4Y', 'type': 'CTL2-HAL2', 'indx': '(94, 96)', 'func': '(-1, None, None)'}
+    {'name': 'C34-C35', 'type': 'CTL2-CTL2', 'indx': '(94, 97)', 'func': '(-1, None, None)'}
+    {'name': 'C35-H5X', 'type': 'CTL2-HAL2', 'indx': '(97, 98)', 'func': '(-1, None, None)'}
+    {'name': 'C35-H5Y', 'type': 'CTL2-HAL2', 'indx': '(97, 99)', 'func': '(-1, None, None)'}
+    {'name': 'C35-C36', 'type': 'CTL2-CTL2', 'indx': '(97, 100)', 'func': '(-1, None, None)'}
+    {'name': 'C36-H6X', 'type': 'CTL2-HAL2', 'indx': '(100, 101)', 'func': '(-1, None, None)'}
+    {'name': 'C36-H6Y', 'type': 'CTL2-HAL2', 'indx': '(100, 102)', 'func': '(-1, None, None)'}
+    {'name': 'C36-C37', 'type': 'CTL2-CTL2', 'indx': '(100, 103)', 'func': '(-1, None, None)'}
+    {'name': 'C37-H7X', 'type': 'CTL2-HAL2', 'indx': '(103, 104)', 'func': '(-1, None, None)'}
+    {'name': 'C37-H7Y', 'type': 'CTL2-HAL2', 'indx': '(103, 105)', 'func': '(-1, None, None)'}
+    {'name': 'C37-C38', 'type': 'CTL2-CTL2', 'indx': '(103, 106)', 'func': '(-1, None, None)'}
+    {'name': 'C38-H8X', 'type': 'CTL2-HAL2', 'indx': '(106, 107)', 'func': '(-1, None, None)'}
+    {'name': 'C38-H8Y', 'type': 'CTL2-HAL2', 'indx': '(106, 108)', 'func': '(-1, None, None)'}
+    {'name': 'C38-C39', 'type': 'CTL2-CTL2', 'indx': '(106, 109)', 'func': '(-1, None, None)'}
+    {'name': 'C39-H9X', 'type': 'CTL2-HAL2', 'indx': '(109, 110)', 'func': '(-1, None, None)'}
+    {'name': 'C39-H9Y', 'type': 'CTL2-HAL2', 'indx': '(109, 111)', 'func': '(-1, None, None)'}
+    {'name': 'C39-C310', 'type': 'CTL2-CTL2', 'indx': '(109, 112)', 'func': '(-1, None, None)'}
+    {'name': 'C310-H10X', 'type': 'CTL2-HAL2', 'indx': '(112, 113)', 'func': '(-1, None, None)'}
+    {'name': 'C310-H10Y', 'type': 'CTL2-HAL2', 'indx': '(112, 114)', 'func': '(-1, None, None)'}
+    {'name': 'C310-C311', 'type': 'CTL2-CTL2', 'indx': '(112, 115)', 'func': '(-1, None, None)'}
+    {'name': 'C311-H11X', 'type': 'CTL2-HAL2', 'indx': '(115, 116)', 'func': '(-1, None, None)'}
+    {'name': 'C311-H11Y', 'type': 'CTL2-HAL2', 'indx': '(115, 117)', 'func': '(-1, None, None)'}
+    {'name': 'C311-C312', 'type': 'CTL2-CTL2', 'indx': '(115, 118)', 'func': '(-1, None, None)'}
+    {'name': 'C312-H12X', 'type': 'CTL2-HAL2', 'indx': '(118, 119)', 'func': '(-1, None, None)'}
+    {'name': 'C312-H12Y', 'type': 'CTL2-HAL2', 'indx': '(118, 120)', 'func': '(-1, None, None)'}
+    {'name': 'C312-C313', 'type': 'CTL2-CTL2', 'indx': '(118, 121)', 'func': '(-1, None, None)'}
+    {'name': 'C313-H13X', 'type': 'CTL2-HAL2', 'indx': '(121, 122)', 'func': '(-1, None, None)'}
+    {'name': 'C313-H13Y', 'type': 'CTL2-HAL2', 'indx': '(121, 123)', 'func': '(-1, None, None)'}
+    {'name': 'C313-C314', 'type': 'CTL2-CTL2', 'indx': '(121, 124)', 'func': '(-1, None, None)'}
+    {'name': 'C314-H14X', 'type': 'CTL2-HAL2', 'indx': '(124, 125)', 'func': '(-1, None, None)'}
+    {'name': 'C314-H14Y', 'type': 'CTL2-HAL2', 'indx': '(124, 126)', 'func': '(-1, None, None)'}
+    {'name': 'C314-C315', 'type': 'CTL2-CTL2', 'indx': '(124, 127)', 'func': '(-1, None, None)'}
+    {'name': 'C315-H15X', 'type': 'CTL2-HAL2', 'indx': '(127, 128)', 'func': '(-1, None, None)'}
+    {'name': 'C315-H15Y', 'type': 'CTL2-HAL2', 'indx': '(127, 129)', 'func': '(-1, None, None)'}
+    {'name': 'C315-C316', 'type': 'CTL2-CTL3', 'indx': '(127, 130)', 'func': '(-1, None, None)'}
+    {'name': 'C316-H16X', 'type': 'CTL3-HAL3', 'indx': '(130, 131)', 'func': '(-1, None, None)'}
+    {'name': 'C316-H16Y', 'type': 'CTL3-HAL3', 'indx': '(130, 132)', 'func': '(-1, None, None)'}
+    {'name': 'C316-H16Z', 'type': 'CTL3-HAL3', 'indx': '(130, 133)', 'func': '(-1, None, None)'}
+  ]
+  angles = [
+    {'name': 'N-C12-H12A', 'type': 'NTL-CTL2-HL', 'indx': '(0, 1, 2)', 'func': '(-1, None, None)'}
+    {'name': 'C12-H12A-N', 'type': 'CTL2-HL-NTL', 'indx': '(1, 2, 0)', 'func': '(-1, None, None)'}
+    {'name': 'H12A-N-C12', 'type': 'HL-NTL-CTL2', 'indx': '(2, 0, 1)', 'func': '(-1, None, None)'}
+    {'name': 'N-C13-H13A', 'type': 'NTL-CTL5-HL', 'indx': '(0, 4, 5)', 'func': '(-1, None, None)'}
+    {'name': 'C13-H13A-N', 'type': 'CTL5-HL-NTL', 'indx': '(4, 5, 0)', 'func': '(-1, None, None)'}
+    {'name': 'H13A-N-C13', 'type': 'HL-NTL-CTL5', 'indx': '(5, 0, 4)', 'func': '(-1, None, None)'}
+    {'name': 'N-C14-H14A', 'type': 'NTL-CTL5-HL', 'indx': '(0, 8, 9)', 'func': '(-1, None, None)'}
+    {'name': 'C14-H14A-N', 'type': 'CTL5-HL-NTL', 'indx': '(8, 9, 0)', 'func': '(-1, None, None)'}
+    {'name': 'H14A-N-C14', 'type': 'HL-NTL-CTL5', 'indx': '(9, 0, 8)', 'func': '(-1, None, None)'}
+    {'name': 'N-C15-H15A', 'type': 'NTL-CTL5-HL', 'indx': '(0, 12, 13)', 'func': '(-1, None, None)'}
+    {'name': 'C15-H15A-N', 'type': 'CTL5-HL-NTL', 'indx': '(12, 13, 0)', 'func': '(-1, None, None)'}
+    {'name': 'H15A-N-C15', 'type': 'HL-NTL-CTL5', 'indx': '(13, 0, 12)', 'func': '(-1, None, None)'}
+    {'name': 'C12-N-C13', 'type': 'CTL2-NTL-CTL5', 'indx': '(1, 0, 4)', 'func': '(-1, None, None)'}
+    {'name': 'N-C13-C12', 'type': 'NTL-CTL5-CTL2', 'indx': '(0, 4, 1)', 'func': '(-1, None, None)'}
+    {'name': 'C13-C12-N', 'type': 'CTL5-CTL2-NTL', 'indx': '(4, 1, 0)', 'func': '(-1, None, None)'}
+    {'name': 'C12-C11-H11A', 'type': 'CTL2-CTL2-HAL2', 'indx': '(1, 16, 17)', 'func': '(-1, None, None)'}
+    {'name': 'C11-H11A-C12', 'type': 'CTL2-HAL2-CTL2', 'indx': '(16, 17, 1)', 'func': '(-1, None, None)'}
+    {'name': 'H11A-C12-C11', 'type': 'HAL2-CTL2-CTL2', 'indx': '(17, 1, 16)', 'func': '(-1, None, None)'}
+    {'name': 'H12A-C12-H12B', 'type': 'HL-CTL2-HL', 'indx': '(2, 1, 3)', 'func': '(-1, None, None)'}
+    {'name': 'C12-H12B-H12A', 'type': 'CTL2-HL-HL', 'indx': '(1, 3, 2)', 'func': '(-1, None, None)'}
+    {'name': 'H12B-H12A-C12', 'type': 'HL-HL-CTL2', 'indx': '(3, 2, 1)', 'func': '(-1, None, None)'}
+    {'name': 'C13-N-C14', 'type': 'CTL5-NTL-CTL5', 'indx': '(4, 0, 8)', 'func': '(-1, None, None)'}
+    {'name': 'N-C14-C13', 'type': 'NTL-CTL5-CTL5', 'indx': '(0, 8, 4)', 'func': '(-1, None, None)'}
+    {'name': 'C14-C13-N', 'type': 'CTL5-CTL5-NTL', 'indx': '(8, 4, 0)', 'func': '(-1, None, None)'}
+    {'name': 'H13A-C13-H13C', 'type': 'HL-CTL5-HL', 'indx': '(5, 4, 7)', 'func': '(-1, None, None)'}
+    {'name': 'C13-H13C-H13B', 'type': 'CTL5-HL-HL', 'indx': '(4, 7, 6)', 'func': '(-1, None, None)'}
+    {'name': 'H13C-H13B-C13', 'type': 'HL-HL-CTL5', 'indx': '(7, 6, 4)', 'func': '(-1, None, None)'}
+    {'name': 'H14A-C14-H14B', 'type': 'HL-CTL5-HL', 'indx': '(9, 8, 10)', 'func': '(-1, None, None)'}
+    {'name': 'C14-H14B-H14A', 'type': 'CTL5-HL-HL', 'indx': '(8, 10, 9)', 'func': '(-1, None, None)'}
+    {'name': 'H14B-H14A-C14', 'type': 'HL-HL-CTL5', 'indx': '(10, 9, 8)', 'func': '(-1, None, None)'}
+    {'name': 'H15A-C15-H15B', 'type': 'HL-CTL5-HL', 'indx': '(13, 12, 14)', 'func': '(-1, None, None)'}
+    {'name': 'C15-H15B-H15A', 'type': 'CTL5-HL-HL', 'indx': '(12, 14, 13)', 'func': '(-1, None, None)'}
+    {'name': 'H15B-H15A-C15', 'type': 'HL-HL-CTL5', 'indx': '(14, 13, 12)', 'func': '(-1, None, None)'}
+    {'name': 'C11-O12-P', 'type': 'CTL2-OSLP-PL', 'indx': '(16, 22, 19)', 'func': '(-1, None, None)'}
+    {'name': 'O12-P-H11A', 'type': 'OSLP-PL-HAL2', 'indx': '(22, 19, 17)', 'func': '(-1, None, None)'}
+    {'name': 'P-H11A-C11', 'type': 'PL-HAL2-CTL2', 'indx': '(19, 17, 16)', 'func': '(-1, None, None)'}
+    {'name': 'H11B-C11-O12', 'type': 'HAL2-CTL2-OSLP', 'indx': '(18, 16, 22)', 'func': '(-1, None, None)'}
+    {'name': 'C11-O12-P', 'type': 'CTL2-OSLP-PL', 'indx': '(16, 22, 19)', 'func': '(-1, None, None)'}
+    {'name': 'O12-P-O11', 'type': 'OSLP-PL-OSLP', 'indx': '(22, 19, 23)', 'func': '(-1, None, None)'}
+    {'name': 'O13-P-O12', 'type': 'O2L-PL-OSLP', 'indx': '(20, 19, 22)', 'func': '(-1, None, None)'}
+    {'name': 'P-O12-O13', 'type': 'PL-OSLP-O2L', 'indx': '(19, 22, 20)', 'func': '(-1, None, None)'}
+    {'name': 'O12-O13-P', 'type': 'OSLP-O2L-PL', 'indx': '(22, 20, 19)', 'func': '(-1, None, None)'}
+    {'name': 'O14-P-O11', 'type': 'O2L-PL-OSLP', 'indx': '(21, 19, 23)', 'func': '(-1, None, None)'}
+    {'name': 'P-O11-O12', 'type': 'PL-OSLP-OSLP', 'indx': '(19, 23, 22)', 'func': '(-1, None, None)'}
+    {'name': 'O11-O12-P', 'type': 'OSLP-OSLP-PL', 'indx': '(23, 22, 19)', 'func': '(-1, None, None)'}
+    {'name': 'O11-C1-HB', 'type': 'OSLP-CTL2-HAL2', 'indx': '(23, 24, 26)', 'func': '(-1, None, None)'}
+    {'name': 'C1-HB-O11', 'type': 'CTL2-HAL2-OSLP', 'indx': '(24, 26, 23)', 'func': '(-1, None, None)'}
+    {'name': 'HB-O11-C1', 'type': 'HAL2-OSLP-CTL2', 'indx': '(26, 23, 24)', 'func': '(-1, None, None)'}
+    {'name': 'C1-C2-O21', 'type': 'CTL2-CTL1-OSL', 'indx': '(24, 27, 29)', 'func': '(-1, None, None)'}
+    {'name': 'C2-O21-C1', 'type': 'CTL1-OSL-CTL2', 'indx': '(27, 29, 24)', 'func': '(-1, None, None)'}
+    {'name': 'O21-C1-C2', 'type': 'OSL-CTL2-CTL1', 'indx': '(29, 24, 27)', 'func': '(-1, None, None)'}
+    {'name': 'HA-C1-C2', 'type': 'HAL2-CTL2-CTL1', 'indx': '(25, 24, 27)', 'func': '(-1, None, None)'}
+    {'name': 'C1-C2-HB', 'type': 'CTL2-CTL1-HAL2', 'indx': '(24, 27, 26)', 'func': '(-1, None, None)'}
+    {'name': 'C2-HB-C1', 'type': 'CTL1-HAL2-CTL2', 'indx': '(27, 26, 24)', 'func': '(-1, None, None)'}
+    {'name': 'C2-C3-HX', 'type': 'CTL1-CTL2-HAL2', 'indx': '(27, 35, 36)', 'func': '(-1, None, None)'}
+    {'name': 'C3-HX-C2', 'type': 'CTL2-HAL2-CTL1', 'indx': '(35, 36, 27)', 'func': '(-1, None, None)'}
+    {'name': 'HX-C2-C3', 'type': 'HAL2-CTL1-CTL2', 'indx': '(36, 27, 35)', 'func': '(-1, None, None)'}
+    {'name': 'HS-C2-O21', 'type': 'HAL1-CTL1-OSL', 'indx': '(28, 27, 29)', 'func': '(-1, None, None)'}
+    {'name': 'C2-O21-HS', 'type': 'CTL1-OSL-HAL1', 'indx': '(27, 29, 28)', 'func': '(-1, None, None)'}
+    {'name': 'O21-HS-C2', 'type': 'OSL-HAL1-CTL1', 'indx': '(29, 28, 27)', 'func': '(-1, None, None)'}
+    {'name': 'O21-C21-O22', 'type': 'OSL-CL-OBL', 'indx': '(29, 30, 31)', 'func': '(-1, None, None)'}
+    {'name': 'C21-O22-O21', 'type': 'CL-OBL-OSL', 'indx': '(30, 31, 29)', 'func': '(-1, None, None)'}
+    {'name': 'O22-O21-C21', 'type': 'OBL-OSL-CL', 'indx': '(31, 29, 30)', 'func': '(-1, None, None)'}
+    {'name': 'C21-C22-H2S', 'type': 'CL-CTL2-HAL2', 'indx': '(30, 32, 34)', 'func': '(-1, None, None)'}
+    {'name': 'C22-H2S-C21', 'type': 'CTL2-HAL2-CL', 'indx': '(32, 34, 30)', 'func': '(-1, None, None)'}
+    {'name': 'H2S-C21-C22', 'type': 'HAL2-CL-CTL2', 'indx': '(34, 30, 32)', 'func': '(-1, None, None)'}
+    {'name': 'C22-C23-H3R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(32, 44, 45)', 'func': '(-1, None, None)'}
+    {'name': 'C23-H3R-C22', 'type': 'CTL2-HAL2-CTL2', 'indx': '(44, 45, 32)', 'func': '(-1, None, None)'}
+    {'name': 'H3R-C22-C23', 'type': 'HAL2-CTL2-CTL2', 'indx': '(45, 32, 44)', 'func': '(-1, None, None)'}
+    {'name': 'H2R-C22-H2S', 'type': 'HAL2-CTL2-HAL2', 'indx': '(33, 32, 34)', 'func': '(-1, None, None)'}
+    {'name': 'C22-H2S-H2R', 'type': 'CTL2-HAL2-HAL2', 'indx': '(32, 34, 33)', 'func': '(-1, None, None)'}
+    {'name': 'H2S-H2R-C22', 'type': 'HAL2-HAL2-CTL2', 'indx': '(34, 33, 32)', 'func': '(-1, None, None)'}
+    {'name': 'C3-O31-C31', 'type': 'CTL2-OSL-CL', 'indx': '(35, 38, 39)', 'func': '(-1, None, None)'}
+    {'name': 'O31-C31-HX', 'type': 'OSL-CL-HAL2', 'indx': '(38, 39, 36)', 'func': '(-1, None, None)'}
+    {'name': 'C31-HX-C3', 'type': 'CL-HAL2-CTL2', 'indx': '(39, 36, 35)', 'func': '(-1, None, None)'}
+    {'name': 'HY-C3-O31', 'type': 'HAL2-CTL2-OSL', 'indx': '(37, 35, 38)', 'func': '(-1, None, None)'}
+    {'name': 'C3-O31-O31', 'type': 'CTL2-OSL-OSL', 'indx': '(35, 38, 38)', 'func': '(-1, None, None)'}
+    {'name': 'O31-O31-C31', 'type': 'OSL-OSL-CL', 'indx': '(38, 38, 39)', 'func': '(-1, None, None)'}
+    {'name': 'C31-C32-H2X', 'type': 'CL-CTL2-HAL2', 'indx': '(39, 41, 42)', 'func': '(-1, None, None)'}
+    {'name': 'C32-H2X-C31', 'type': 'CTL2-HAL2-CL', 'indx': '(41, 42, 39)', 'func': '(-1, None, None)'}
+    {'name': 'H2X-C31-C32', 'type': 'HAL2-CL-CTL2', 'indx': '(42, 39, 41)', 'func': '(-1, None, None)'}
+    {'name': 'O32-C31-C32', 'type': 'OBL-CL-CTL2', 'indx': '(40, 39, 41)', 'func': '(-1, None, None)'}
+    {'name': 'C31-C32-C32', 'type': 'CL-CTL2-CTL2', 'indx': '(39, 41, 41)', 'func': '(-1, None, None)'}
+    {'name': 'C32-C32-C33', 'type': 'CTL2-CTL2-CTL2', 'indx': '(41, 41, 91)', 'func': '(-1, None, None)'}
+    {'name': 'C32-C33-C34', 'type': 'CTL2-CTL2-CTL2', 'indx': '(41, 91, 94)', 'func': '(-1, None, None)'}
+    {'name': 'C33-C34-H2X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(91, 94, 42)', 'func': '(-1, None, None)'}
+    {'name': 'C34-H2X-C32', 'type': 'CTL2-HAL2-CTL2', 'indx': '(94, 42, 41)', 'func': '(-1, None, None)'}
+    {'name': 'H2Y-C32-C33', 'type': 'HAL2-CTL2-CTL2', 'indx': '(43, 41, 91)', 'func': '(-1, None, None)'}
+    {'name': 'C32-C33-C23', 'type': 'CTL2-CTL2-CTL2', 'indx': '(41, 91, 44)', 'func': '(-1, None, None)'}
+    {'name': 'C33-C23-C24', 'type': 'CTL2-CTL2-CTL2', 'indx': '(91, 44, 47)', 'func': '(-1, None, None)'}
+    {'name': 'C23-C24-C25', 'type': 'CTL2-CTL2-CTL2', 'indx': '(44, 47, 50)', 'func': '(-1, None, None)'}
+    {'name': 'C24-C25-H3R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(47, 50, 45)', 'func': '(-1, None, None)'}
+    {'name': 'C25-H3R-C23', 'type': 'CTL2-HAL2-CTL2', 'indx': '(50, 45, 44)', 'func': '(-1, None, None)'}
+    {'name': 'H3S-C23-C24', 'type': 'HAL2-CTL2-CTL2', 'indx': '(46, 44, 47)', 'func': '(-1, None, None)'}
+    {'name': 'C23-C24-C24', 'type': 'CTL2-CTL2-CTL2', 'indx': '(44, 47, 47)', 'func': '(-1, None, None)'}
+    {'name': 'C24-C24-C25', 'type': 'CTL2-CTL2-CTL2', 'indx': '(47, 47, 50)', 'func': '(-1, None, None)'}
+    {'name': 'C24-C25-C26', 'type': 'CTL2-CTL2-CTL2', 'indx': '(47, 50, 53)', 'func': '(-1, None, None)'}
+    {'name': 'C25-C26-H4R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(50, 53, 48)', 'func': '(-1, None, None)'}
+    {'name': 'C26-H4R-C24', 'type': 'CTL2-HAL2-CTL2', 'indx': '(53, 48, 47)', 'func': '(-1, None, None)'}
+    {'name': 'H4S-C24-C25', 'type': 'HAL2-CTL2-CTL2', 'indx': '(49, 47, 50)', 'func': '(-1, None, None)'}
+    {'name': 'C24-C25-C25', 'type': 'CTL2-CTL2-CTL2', 'indx': '(47, 50, 50)', 'func': '(-1, None, None)'}
+    {'name': 'C25-C25-C26', 'type': 'CTL2-CTL2-CTL2', 'indx': '(50, 50, 53)', 'func': '(-1, None, None)'}
+    {'name': 'C25-C26-C27', 'type': 'CTL2-CTL2-CTL2', 'indx': '(50, 53, 56)', 'func': '(-1, None, None)'}
+    {'name': 'C26-C27-H5R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(53, 56, 51)', 'func': '(-1, None, None)'}
+    {'name': 'C27-H5R-C25', 'type': 'CTL2-HAL2-CTL2', 'indx': '(56, 51, 50)', 'func': '(-1, None, None)'}
+    {'name': 'H5S-C25-C26', 'type': 'HAL2-CTL2-CTL2', 'indx': '(52, 50, 53)', 'func': '(-1, None, None)'}
+    {'name': 'C25-C26-C26', 'type': 'CTL2-CTL2-CTL2', 'indx': '(50, 53, 53)', 'func': '(-1, None, None)'}
+    {'name': 'C26-C26-C27', 'type': 'CTL2-CTL2-CTL2', 'indx': '(53, 53, 56)', 'func': '(-1, None, None)'}
+    {'name': 'C26-C27-C28', 'type': 'CTL2-CTL2-CTL2', 'indx': '(53, 56, 59)', 'func': '(-1, None, None)'}
+    {'name': 'C27-C28-H6R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(56, 59, 54)', 'func': '(-1, None, None)'}
+    {'name': 'C28-H6R-C26', 'type': 'CTL2-HAL2-CTL2', 'indx': '(59, 54, 53)', 'func': '(-1, None, None)'}
+    {'name': 'H6S-C26-C27', 'type': 'HAL2-CTL2-CTL2', 'indx': '(55, 53, 56)', 'func': '(-1, None, None)'}
+    {'name': 'C26-C27-C27', 'type': 'CTL2-CTL2-CTL2', 'indx': '(53, 56, 56)', 'func': '(-1, None, None)'}
+    {'name': 'C27-C27-C28', 'type': 'CTL2-CTL2-CTL2', 'indx': '(56, 56, 59)', 'func': '(-1, None, None)'}
+    {'name': 'C27-C28-C29', 'type': 'CTL2-CTL2-CEL1', 'indx': '(56, 59, 62)', 'func': '(-1, None, None)'}
+    {'name': 'C28-C29-H7R', 'type': 'CTL2-CEL1-HAL2', 'indx': '(59, 62, 57)', 'func': '(-1, None, None)'}
+    {'name': 'C29-H7R-C27', 'type': 'CEL1-HAL2-CTL2', 'indx': '(62, 57, 56)', 'func': '(-1, None, None)'}
+    {'name': 'H7S-C27-C28', 'type': 'HAL2-CTL2-CTL2', 'indx': '(58, 56, 59)', 'func': '(-1, None, None)'}
+    {'name': 'C27-C28-C28', 'type': 'CTL2-CTL2-CTL2', 'indx': '(56, 59, 59)', 'func': '(-1, None, None)'}
+    {'name': 'C28-C28-C29', 'type': 'CTL2-CTL2-CEL1', 'indx': '(59, 59, 62)', 'func': '(-1, None, None)'}
+    {'name': 'H8R-C28-H8S', 'type': 'HAL2-CTL2-HAL2', 'indx': '(60, 59, 61)', 'func': '(-1, None, None)'}
+    {'name': 'C28-H8S-H8R', 'type': 'CTL2-HAL2-HAL2', 'indx': '(59, 61, 60)', 'func': '(-1, None, None)'}
+    {'name': 'H8S-H8R-C28', 'type': 'HAL2-HAL2-CTL2', 'indx': '(61, 60, 59)', 'func': '(-1, None, None)'}
+    {'name': 'C29-C210-H101', 'type': 'CEL1-CEL1-HEL1', 'indx': '(62, 64, 65)', 'func': '(-1, None, None)'}
+    {'name': 'C210-H101-C29', 'type': 'CEL1-HEL1-CEL1', 'indx': '(64, 65, 62)', 'func': '(-1, None, None)'}
+    {'name': 'H101-C29-C210', 'type': 'HEL1-CEL1-CEL1', 'indx': '(65, 62, 64)', 'func': '(-1, None, None)'}
+    {'name': 'C210-C211-H11R', 'type': 'CEL1-CTL2-HAL2', 'indx': '(64, 66, 67)', 'func': '(-1, None, None)'}
+    {'name': 'C211-H11R-C210', 'type': 'CTL2-HAL2-CEL1', 'indx': '(66, 67, 64)', 'func': '(-1, None, None)'}
+    {'name': 'H11R-C210-C211', 'type': 'HAL2-CEL1-CTL2', 'indx': '(67, 64, 66)', 'func': '(-1, None, None)'}
+    {'name': 'H101-C210-C211', 'type': 'HEL1-CEL1-CTL2', 'indx': '(65, 64, 66)', 'func': '(-1, None, None)'}
+    {'name': 'C210-C211-C211', 'type': 'CEL1-CTL2-CTL2', 'indx': '(64, 66, 66)', 'func': '(-1, None, None)'}
+    {'name': 'C211-C211-C212', 'type': 'CTL2-CTL2-CTL2', 'indx': '(66, 66, 69)', 'func': '(-1, None, None)'}
+    {'name': 'C211-C212-C213', 'type': 'CTL2-CTL2-CTL2', 'indx': '(66, 69, 72)', 'func': '(-1, None, None)'}
+    {'name': 'C212-C213-H11R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(69, 72, 67)', 'func': '(-1, None, None)'}
+    {'name': 'C213-H11R-C211', 'type': 'CTL2-HAL2-CTL2', 'indx': '(72, 67, 66)', 'func': '(-1, None, None)'}
+    {'name': 'H11S-C211-C212', 'type': 'HAL2-CTL2-CTL2', 'indx': '(68, 66, 69)', 'func': '(-1, None, None)'}
+    {'name': 'C211-C212-C212', 'type': 'CTL2-CTL2-CTL2', 'indx': '(66, 69, 69)', 'func': '(-1, None, None)'}
+    {'name': 'C212-C212-C213', 'type': 'CTL2-CTL2-CTL2', 'indx': '(69, 69, 72)', 'func': '(-1, None, None)'}
+    {'name': 'C212-C213-C214', 'type': 'CTL2-CTL2-CTL2', 'indx': '(69, 72, 75)', 'func': '(-1, None, None)'}
+    {'name': 'C213-C214-H12R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(72, 75, 70)', 'func': '(-1, None, None)'}
+    {'name': 'C214-H12R-C212', 'type': 'CTL2-HAL2-CTL2', 'indx': '(75, 70, 69)', 'func': '(-1, None, None)'}
+    {'name': 'H12S-C212-C213', 'type': 'HAL2-CTL2-CTL2', 'indx': '(71, 69, 72)', 'func': '(-1, None, None)'}
+    {'name': 'C212-C213-C213', 'type': 'CTL2-CTL2-CTL2', 'indx': '(69, 72, 72)', 'func': '(-1, None, None)'}
+    {'name': 'C213-C213-C214', 'type': 'CTL2-CTL2-CTL2', 'indx': '(72, 72, 75)', 'func': '(-1, None, None)'}
+    {'name': 'C213-C214-C215', 'type': 'CTL2-CTL2-CTL2', 'indx': '(72, 75, 78)', 'func': '(-1, None, None)'}
+    {'name': 'C214-C215-H13R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(75, 78, 73)', 'func': '(-1, None, None)'}
+    {'name': 'C215-H13R-C213', 'type': 'CTL2-HAL2-CTL2', 'indx': '(78, 73, 72)', 'func': '(-1, None, None)'}
+    {'name': 'H13S-C213-C214', 'type': 'HAL2-CTL2-CTL2', 'indx': '(74, 72, 75)', 'func': '(-1, None, None)'}
+    {'name': 'C213-C214-C214', 'type': 'CTL2-CTL2-CTL2', 'indx': '(72, 75, 75)', 'func': '(-1, None, None)'}
+    {'name': 'C214-C214-C215', 'type': 'CTL2-CTL2-CTL2', 'indx': '(75, 75, 78)', 'func': '(-1, None, None)'}
+    {'name': 'C214-C215-C216', 'type': 'CTL2-CTL2-CTL2', 'indx': '(75, 78, 81)', 'func': '(-1, None, None)'}
+    {'name': 'C215-C216-H14R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(78, 81, 76)', 'func': '(-1, None, None)'}
+    {'name': 'C216-H14R-C214', 'type': 'CTL2-HAL2-CTL2', 'indx': '(81, 76, 75)', 'func': '(-1, None, None)'}
+    {'name': 'H14S-C214-C215', 'type': 'HAL2-CTL2-CTL2', 'indx': '(77, 75, 78)', 'func': '(-1, None, None)'}
+    {'name': 'C214-C215-C215', 'type': 'CTL2-CTL2-CTL2', 'indx': '(75, 78, 78)', 'func': '(-1, None, None)'}
+    {'name': 'C215-C215-C216', 'type': 'CTL2-CTL2-CTL2', 'indx': '(78, 78, 81)', 'func': '(-1, None, None)'}
+    {'name': 'C215-C216-C217', 'type': 'CTL2-CTL2-CTL2', 'indx': '(78, 81, 84)', 'func': '(-1, None, None)'}
+    {'name': 'C216-C217-H15R', 'type': 'CTL2-CTL2-HAL2', 'indx': '(81, 84, 79)', 'func': '(-1, None, None)'}
+    {'name': 'C217-H15R-C215', 'type': 'CTL2-HAL2-CTL2', 'indx': '(84, 79, 78)', 'func': '(-1, None, None)'}
+    {'name': 'H15S-C215-C216', 'type': 'HAL2-CTL2-CTL2', 'indx': '(80, 78, 81)', 'func': '(-1, None, None)'}
+    {'name': 'C215-C216-C216', 'type': 'CTL2-CTL2-CTL2', 'indx': '(78, 81, 81)', 'func': '(-1, None, None)'}
+    {'name': 'C216-C216-C217', 'type': 'CTL2-CTL2-CTL2', 'indx': '(81, 81, 84)', 'func': '(-1, None, None)'}
+    {'name': 'C216-C217-C218', 'type': 'CTL2-CTL2-CTL3', 'indx': '(81, 84, 87)', 'func': '(-1, None, None)'}
+    {'name': 'C217-C218-H16R', 'type': 'CTL2-CTL3-HAL2', 'indx': '(84, 87, 82)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H16R-C216', 'type': 'CTL3-HAL2-CTL2', 'indx': '(87, 82, 81)', 'func': '(-1, None, None)'}
+    {'name': 'H16S-C216-C217', 'type': 'HAL2-CTL2-CTL2', 'indx': '(83, 81, 84)', 'func': '(-1, None, None)'}
+    {'name': 'C216-C217-C217', 'type': 'CTL2-CTL2-CTL2', 'indx': '(81, 84, 84)', 'func': '(-1, None, None)'}
+    {'name': 'C217-C217-C218', 'type': 'CTL2-CTL2-CTL3', 'indx': '(84, 84, 87)', 'func': '(-1, None, None)'}
+    {'name': 'C217-C218-H18T', 'type': 'CTL2-CTL3-HAL3', 'indx': '(84, 87, 90)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H18T-H17R', 'type': 'CTL3-HAL3-HAL2', 'indx': '(87, 90, 85)', 'func': '(-1, None, None)'}
+    {'name': 'H18T-H17R-C217', 'type': 'HAL3-HAL2-CTL2', 'indx': '(90, 85, 84)', 'func': '(-1, None, None)'}
+    {'name': 'H17S-C217-C218', 'type': 'HAL2-CTL2-CTL3', 'indx': '(86, 84, 87)', 'func': '(-1, None, None)'}
+    {'name': 'C217-C218-H18R', 'type': 'CTL2-CTL3-HAL3', 'indx': '(84, 87, 88)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H18R-C218', 'type': 'CTL3-HAL3-CTL3', 'indx': '(87, 88, 87)', 'func': '(-1, None, None)'}
+    {'name': 'H18S-C218-H18T', 'type': 'HAL3-CTL3-HAL3', 'indx': '(89, 87, 90)', 'func': '(-1, None, None)'}
+    {'name': 'C218-H18T-C33', 'type': 'CTL3-HAL3-CTL2', 'indx': '(87, 90, 91)', 'func': '(-1, None, None)'}
+    {'name': 'H18T-C33-C34', 'type': 'HAL3-CTL2-CTL2', 'indx': '(90, 91, 94)', 'func': '(-1, None, None)'}
+    {'name': 'C33-C34-C35', 'type': 'CTL2-CTL2-CTL2', 'indx': '(91, 94, 97)', 'func': '(-1, None, None)'}
+    {'name': 'C34-C35-H3X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(94, 97, 92)', 'func': '(-1, None, None)'}
+    {'name': 'C35-H3X-C33', 'type': 'CTL2-HAL2-CTL2', 'indx': '(97, 92, 91)', 'func': '(-1, None, None)'}
+    {'name': 'H3Y-C33-C34', 'type': 'HAL2-CTL2-CTL2', 'indx': '(93, 91, 94)', 'func': '(-1, None, None)'}
+    {'name': 'C33-C34-C34', 'type': 'CTL2-CTL2-CTL2', 'indx': '(91, 94, 94)', 'func': '(-1, None, None)'}
+    {'name': 'C34-C34-C35', 'type': 'CTL2-CTL2-CTL2', 'indx': '(94, 94, 97)', 'func': '(-1, None, None)'}
+    {'name': 'C34-C35-C36', 'type': 'CTL2-CTL2-CTL2', 'indx': '(94, 97, 100)', 'func': '(-1, None, None)'}
+    {'name': 'C35-C36-H4X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(97, 100, 95)', 'func': '(-1, None, None)'}
+    {'name': 'C36-H4X-C34', 'type': 'CTL2-HAL2-CTL2', 'indx': '(100, 95, 94)', 'func': '(-1, None, None)'}
+    {'name': 'H4Y-C34-C35', 'type': 'HAL2-CTL2-CTL2', 'indx': '(96, 94, 97)', 'func': '(-1, None, None)'}
+    {'name': 'C34-C35-C35', 'type': 'CTL2-CTL2-CTL2', 'indx': '(94, 97, 97)', 'func': '(-1, None, None)'}
+    {'name': 'C35-C35-C36', 'type': 'CTL2-CTL2-CTL2', 'indx': '(97, 97, 100)', 'func': '(-1, None, None)'}
+    {'name': 'C35-C36-C37', 'type': 'CTL2-CTL2-CTL2', 'indx': '(97, 100, 103)', 'func': '(-1, None, None)'}
+    {'name': 'C36-C37-H5X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(100, 103, 98)', 'func': '(-1, None, None)'}
+    {'name': 'C37-H5X-C35', 'type': 'CTL2-HAL2-CTL2', 'indx': '(103, 98, 97)', 'func': '(-1, None, None)'}
+    {'name': 'H5Y-C35-C36', 'type': 'HAL2-CTL2-CTL2', 'indx': '(99, 97, 100)', 'func': '(-1, None, None)'}
+    {'name': 'C35-C36-C36', 'type': 'CTL2-CTL2-CTL2', 'indx': '(97, 100, 100)', 'func': '(-1, None, None)'}
+    {'name': 'C36-C36-C37', 'type': 'CTL2-CTL2-CTL2', 'indx': '(100, 100, 103)', 'func': '(-1, None, None)'}
+    {'name': 'C36-C37-C38', 'type': 'CTL2-CTL2-CTL2', 'indx': '(100, 103, 106)', 'func': '(-1, None, None)'}
+    {'name': 'C37-C38-H6X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(103, 106, 101)', 'func': '(-1, None, None)'}
+    {'name': 'C38-H6X-C36', 'type': 'CTL2-HAL2-CTL2', 'indx': '(106, 101, 100)', 'func': '(-1, None, None)'}
+    {'name': 'H6Y-C36-C37', 'type': 'HAL2-CTL2-CTL2', 'indx': '(102, 100, 103)', 'func': '(-1, None, None)'}
+    {'name': 'C36-C37-C37', 'type': 'CTL2-CTL2-CTL2', 'indx': '(100, 103, 103)', 'func': '(-1, None, None)'}
+    {'name': 'C37-C37-C38', 'type': 'CTL2-CTL2-CTL2', 'indx': '(103, 103, 106)', 'func': '(-1, None, None)'}
+    {'name': 'C37-C38-C39', 'type': 'CTL2-CTL2-CTL2', 'indx': '(103, 106, 109)', 'func': '(-1, None, None)'}
+    {'name': 'C38-C39-H7X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(106, 109, 104)', 'func': '(-1, None, None)'}
+    {'name': 'C39-H7X-C37', 'type': 'CTL2-HAL2-CTL2', 'indx': '(109, 104, 103)', 'func': '(-1, None, None)'}
+    {'name': 'H7Y-C37-C38', 'type': 'HAL2-CTL2-CTL2', 'indx': '(105, 103, 106)', 'func': '(-1, None, None)'}
+    {'name': 'C37-C38-C38', 'type': 'CTL2-CTL2-CTL2', 'indx': '(103, 106, 106)', 'func': '(-1, None, None)'}
+    {'name': 'C38-C38-C39', 'type': 'CTL2-CTL2-CTL2', 'indx': '(106, 106, 109)', 'func': '(-1, None, None)'}
+    {'name': 'C38-C39-C310', 'type': 'CTL2-CTL2-CTL2', 'indx': '(106, 109, 112)', 'func': '(-1, None, None)'}
+    {'name': 'C39-C310-H8X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(109, 112, 107)', 'func': '(-1, None, None)'}
+    {'name': 'C310-H8X-C38', 'type': 'CTL2-HAL2-CTL2', 'indx': '(112, 107, 106)', 'func': '(-1, None, None)'}
+    {'name': 'H8Y-C38-C39', 'type': 'HAL2-CTL2-CTL2', 'indx': '(108, 106, 109)', 'func': '(-1, None, None)'}
+    {'name': 'C38-C39-C39', 'type': 'CTL2-CTL2-CTL2', 'indx': '(106, 109, 109)', 'func': '(-1, None, None)'}
+    {'name': 'C39-C39-C310', 'type': 'CTL2-CTL2-CTL2', 'indx': '(109, 109, 112)', 'func': '(-1, None, None)'}
+    {'name': 'C39-C310-C311', 'type': 'CTL2-CTL2-CTL2', 'indx': '(109, 112, 115)', 'func': '(-1, None, None)'}
+    {'name': 'C310-C311-H9X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(112, 115, 110)', 'func': '(-1, None, None)'}
+    {'name': 'C311-H9X-C39', 'type': 'CTL2-HAL2-CTL2', 'indx': '(115, 110, 109)', 'func': '(-1, None, None)'}
+    {'name': 'H9Y-C39-C310', 'type': 'HAL2-CTL2-CTL2', 'indx': '(111, 109, 112)', 'func': '(-1, None, None)'}
+    {'name': 'C39-C310-C310', 'type': 'CTL2-CTL2-CTL2', 'indx': '(109, 112, 112)', 'func': '(-1, None, None)'}
+    {'name': 'C310-C310-C311', 'type': 'CTL2-CTL2-CTL2', 'indx': '(112, 112, 115)', 'func': '(-1, None, None)'}
+    {'name': 'C310-C311-C312', 'type': 'CTL2-CTL2-CTL2', 'indx': '(112, 115, 118)', 'func': '(-1, None, None)'}
+    {'name': 'C311-C312-H10X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(115, 118, 113)', 'func': '(-1, None, None)'}
+    {'name': 'C312-H10X-C310', 'type': 'CTL2-HAL2-CTL2', 'indx': '(118, 113, 112)', 'func': '(-1, None, None)'}
+    {'name': 'H10Y-C310-C311', 'type': 'HAL2-CTL2-CTL2', 'indx': '(114, 112, 115)', 'func': '(-1, None, None)'}
+    {'name': 'C310-C311-C311', 'type': 'CTL2-CTL2-CTL2', 'indx': '(112, 115, 115)', 'func': '(-1, None, None)'}
+    {'name': 'C311-C311-C312', 'type': 'CTL2-CTL2-CTL2', 'indx': '(115, 115, 118)', 'func': '(-1, None, None)'}
+    {'name': 'C311-C312-C313', 'type': 'CTL2-CTL2-CTL2', 'indx': '(115, 118, 121)', 'func': '(-1, None, None)'}
+    {'name': 'C312-C313-H11X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(118, 121, 116)', 'func': '(-1, None, None)'}
+    {'name': 'C313-H11X-C311', 'type': 'CTL2-HAL2-CTL2', 'indx': '(121, 116, 115)', 'func': '(-1, None, None)'}
+    {'name': 'H11Y-C311-C312', 'type': 'HAL2-CTL2-CTL2', 'indx': '(117, 115, 118)', 'func': '(-1, None, None)'}
+    {'name': 'C311-C312-C312', 'type': 'CTL2-CTL2-CTL2', 'indx': '(115, 118, 118)', 'func': '(-1, None, None)'}
+    {'name': 'C312-C312-C313', 'type': 'CTL2-CTL2-CTL2', 'indx': '(118, 118, 121)', 'func': '(-1, None, None)'}
+    {'name': 'C312-C313-C314', 'type': 'CTL2-CTL2-CTL2', 'indx': '(118, 121, 124)', 'func': '(-1, None, None)'}
+    {'name': 'C313-C314-H12X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(121, 124, 119)', 'func': '(-1, None, None)'}
+    {'name': 'C314-H12X-C312', 'type': 'CTL2-HAL2-CTL2', 'indx': '(124, 119, 118)', 'func': '(-1, None, None)'}
+    {'name': 'H12Y-C312-C313', 'type': 'HAL2-CTL2-CTL2', 'indx': '(120, 118, 121)', 'func': '(-1, None, None)'}
+    {'name': 'C312-C313-C313', 'type': 'CTL2-CTL2-CTL2', 'indx': '(118, 121, 121)', 'func': '(-1, None, None)'}
+    {'name': 'C313-C313-C314', 'type': 'CTL2-CTL2-CTL2', 'indx': '(121, 121, 124)', 'func': '(-1, None, None)'}
+    {'name': 'C313-C314-C315', 'type': 'CTL2-CTL2-CTL2', 'indx': '(121, 124, 127)', 'func': '(-1, None, None)'}
+    {'name': 'C314-C315-H13X', 'type': 'CTL2-CTL2-HAL2', 'indx': '(124, 127, 122)', 'func': '(-1, None, None)'}
+    {'name': 'C315-H13X-C313', 'type': 'CTL2-HAL2-CTL2', 'indx': '(127, 122, 121)', 'func': '(-1, None, None)'}
+    {'name': 'H13Y-C313-C314', 'type': 'HAL2-CTL2-CTL2', 'indx': '(123, 121, 124)', 'func': '(-1, None, None)'}
+    {'name': 'C313-C314-C314', 'type': 'CTL2-CTL2-CTL2', 'indx': '(121, 124, 124)', 'func': '(-1, None, None)'}
+    {'name': 'C314-C314-C315', 'type': 'CTL2-CTL2-CTL2', 'indx': '(124, 124, 127)', 'func': '(-1, None, None)'}
+    {'name': 'C314-C315-C316', 'type': 'CTL2-CTL2-CTL3', 'indx': '(124, 127, 130)', 'func': '(-1, None, None)'}
+    {'name': 'C315-C316-H14X', 'type': 'CTL2-CTL3-HAL2', 'indx': '(127, 130, 125)', 'func': '(-1, None, None)'}
+    {'name': 'C316-H14X-C314', 'type': 'CTL3-HAL2-CTL2', 'indx': '(130, 125, 124)', 'func': '(-1, None, None)'}
+    {'name': 'H14Y-C314-C315', 'type': 'HAL2-CTL2-CTL2', 'indx': '(126, 124, 127)', 'func': '(-1, None, None)'}
+    {'name': 'C314-C315-C315', 'type': 'CTL2-CTL2-CTL2', 'indx': '(124, 127, 127)', 'func': '(-1, None, None)'}
+    {'name': 'C315-C315-C316', 'type': 'CTL2-CTL2-CTL3', 'indx': '(127, 127, 130)', 'func': '(-1, None, None)'}
+    {'name': 'C315-C316-H16Z', 'type': 'CTL2-CTL3-HAL3', 'indx': '(127, 130, 133)', 'func': '(-1, None, None)'}
+    {'name': 'C316-H16Z-H15X', 'type': 'CTL3-HAL3-HAL2', 'indx': '(130, 133, 128)', 'func': '(-1, None, None)'}
+    {'name': 'H16Z-H15X-C315', 'type': 'HAL3-HAL2-CTL2', 'indx': '(133, 128, 127)', 'func': '(-1, None, None)'}
+    {'name': 'H15Y-C315-C316', 'type': 'HAL2-CTL2-CTL3', 'indx': '(129, 127, 130)', 'func': '(-1, None, None)'}
+    {'name': 'C315-C316-H16X', 'type': 'CTL2-CTL3-HAL3', 'indx': '(127, 130, 131)', 'func': '(-1, None, None)'}
+    {'name': 'C316-H16X-C316', 'type': 'CTL3-HAL3-CTL3', 'indx': '(130, 131, 130)', 'func': '(-1, None, None)'}
+    {'name': 'H16Y-C316-H16Z', 'type': 'HAL3-CTL3-HAL3', 'indx': '(132, 130, 133)', 'func': '(-1, None, None)'}
+  ]
+  diheds = [
+    {'name': 'N-C12-C11-H11A', 'type': 'NTL-CTL2-CTL2-HAL2', 'indx': '(0, 1, 16, 17)', 'func': '(-1, None, None, None)'}
+    {'name': 'N-C12-C11-H11B', 'type': 'NTL-CTL2-CTL2-HAL2', 'indx': '(0, 1, 16, 18)', 'func': '(-1, None, None, None)'}
+    {'name': 'N-C12-C11-O12', 'type': 'NTL-CTL2-CTL2-OSLP', 'indx': '(0, 1, 16, 22)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C13-H13A', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 4, 5)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C13-H13B', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 4, 6)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C13-H13C', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 4, 7)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C14-H14A', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 8, 9)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C14-H14B', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 8, 10)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C14-H14C', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 8, 11)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C15-H15A', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 12, 13)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C15-H15B', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 12, 14)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-N-C15-H15C', 'type': 'CTL2-NTL-CTL5-HL', 'indx': '(1, 0, 12, 15)', 'func': '(-1, None, None, None)'}
+    {'name': 'C12-C11-O12-P', 'type': 'CTL2-CTL2-OSLP-PL', 'indx': '(1, 16, 22, 19)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12A-C12-N-C13', 'type': 'HL-CTL2-NTL-CTL5', 'indx': '(2, 1, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12A-C12-N-C14', 'type': 'HL-CTL2-NTL-CTL5', 'indx': '(2, 1, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12A-C12-N-C15', 'type': 'HL-CTL2-NTL-CTL5', 'indx': '(2, 1, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12A-C12-C11-H11A', 'type': 'HL-CTL2-CTL2-HAL2', 'indx': '(2, 1, 16, 17)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12A-C12-C11-H11B', 'type': 'HL-CTL2-CTL2-HAL2', 'indx': '(2, 1, 16, 18)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12A-C12-C11-O12', 'type': 'HL-CTL2-CTL2-OSLP', 'indx': '(2, 1, 16, 22)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12B-C12-N-C13', 'type': 'HL-CTL2-NTL-CTL5', 'indx': '(3, 1, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12B-C12-N-C14', 'type': 'HL-CTL2-NTL-CTL5', 'indx': '(3, 1, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12B-C12-N-C15', 'type': 'HL-CTL2-NTL-CTL5', 'indx': '(3, 1, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12B-C12-C11-H11A', 'type': 'HL-CTL2-CTL2-HAL2', 'indx': '(3, 1, 16, 17)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12B-C12-C11-H11B', 'type': 'HL-CTL2-CTL2-HAL2', 'indx': '(3, 1, 16, 18)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12B-C12-C11-O12', 'type': 'HL-CTL2-CTL2-OSLP', 'indx': '(3, 1, 16, 22)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C12-H12A', 'type': 'CTL5-NTL-CTL2-HL', 'indx': '(4, 0, 1, 2)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C12-H12B', 'type': 'CTL5-NTL-CTL2-HL', 'indx': '(4, 0, 1, 3)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C12-C11', 'type': 'CTL5-NTL-CTL2-CTL2', 'indx': '(4, 0, 1, 16)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C14-H14A', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(4, 0, 8, 9)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C14-H14B', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(4, 0, 8, 10)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C14-H14C', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(4, 0, 8, 11)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C15-H15A', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(4, 0, 12, 13)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C15-H15B', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(4, 0, 12, 14)', 'func': '(-1, None, None, None)'}
+    {'name': 'C13-N-C15-H15C', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(4, 0, 12, 15)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13A-C13-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(5, 4, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13A-C13-N-C14', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(5, 4, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13A-C13-N-C15', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(5, 4, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13B-C13-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(6, 4, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13B-C13-N-C14', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(6, 4, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13B-C13-N-C15', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(6, 4, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13C-C13-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(7, 4, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13C-C13-N-C14', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(7, 4, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13C-C13-N-C15', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(7, 4, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C12-H12A', 'type': 'CTL5-NTL-CTL2-HL', 'indx': '(8, 0, 1, 2)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C12-H12B', 'type': 'CTL5-NTL-CTL2-HL', 'indx': '(8, 0, 1, 3)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C12-C11', 'type': 'CTL5-NTL-CTL2-CTL2', 'indx': '(8, 0, 1, 16)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C13-H13A', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(8, 0, 4, 5)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C13-H13B', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(8, 0, 4, 6)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C13-H13C', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(8, 0, 4, 7)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C15-H15A', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(8, 0, 12, 13)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C15-H15B', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(8, 0, 12, 14)', 'func': '(-1, None, None, None)'}
+    {'name': 'C14-N-C15-H15C', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(8, 0, 12, 15)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14A-C14-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(9, 8, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14A-C14-N-C13', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(9, 8, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14A-C14-N-C15', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(9, 8, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14B-C14-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(10, 8, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14B-C14-N-C13', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(10, 8, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14B-C14-N-C15', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(10, 8, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14C-C14-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(11, 8, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14C-C14-N-C13', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(11, 8, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14C-C14-N-C15', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(11, 8, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C12-H12A', 'type': 'CTL5-NTL-CTL2-HL', 'indx': '(12, 0, 1, 2)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C12-H12B', 'type': 'CTL5-NTL-CTL2-HL', 'indx': '(12, 0, 1, 3)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C12-C11', 'type': 'CTL5-NTL-CTL2-CTL2', 'indx': '(12, 0, 1, 16)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C13-H13A', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(12, 0, 4, 5)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C13-H13B', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(12, 0, 4, 6)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C13-H13C', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(12, 0, 4, 7)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C14-H14A', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(12, 0, 8, 9)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C14-H14B', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(12, 0, 8, 10)', 'func': '(-1, None, None, None)'}
+    {'name': 'C15-N-C14-H14C', 'type': 'CTL5-NTL-CTL5-HL', 'indx': '(12, 0, 8, 11)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15A-C15-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(13, 12, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15A-C15-N-C13', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(13, 12, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15A-C15-N-C14', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(13, 12, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15B-C15-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(14, 12, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15B-C15-N-C13', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(14, 12, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15B-C15-N-C14', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(14, 12, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15C-C15-N-C12', 'type': 'HL-CTL5-NTL-CTL2', 'indx': '(15, 12, 0, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15C-C15-N-C13', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(15, 12, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15C-C15-N-C14', 'type': 'HL-CTL5-NTL-CTL5', 'indx': '(15, 12, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'C11-C12-N-C13', 'type': 'CTL2-CTL2-NTL-CTL5', 'indx': '(16, 1, 0, 4)', 'func': '(-1, None, None, None)'}
+    {'name': 'C11-C12-N-C14', 'type': 'CTL2-CTL2-NTL-CTL5', 'indx': '(16, 1, 0, 8)', 'func': '(-1, None, None, None)'}
+    {'name': 'C11-C12-N-C15', 'type': 'CTL2-CTL2-NTL-CTL5', 'indx': '(16, 1, 0, 12)', 'func': '(-1, None, None, None)'}
+    {'name': 'C11-O12-P-O13', 'type': 'CTL2-OSLP-PL-O2L', 'indx': '(16, 22, 19, 20)', 'func': '(-1, None, None, None)'}
+    {'name': 'C11-O12-P-O14', 'type': 'CTL2-OSLP-PL-O2L', 'indx': '(16, 22, 19, 21)', 'func': '(-1, None, None, None)'}
+    {'name': 'C11-O12-P-O11', 'type': 'CTL2-OSLP-PL-OSLP', 'indx': '(16, 22, 19, 23)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11A-C11-C12-N', 'type': 'HAL2-CTL2-CTL2-NTL', 'indx': '(17, 16, 1, 0)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11A-C11-C12-H12A', 'type': 'HAL2-CTL2-CTL2-HL', 'indx': '(17, 16, 1, 2)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11A-C11-C12-H12B', 'type': 'HAL2-CTL2-CTL2-HL', 'indx': '(17, 16, 1, 3)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11A-C11-O12-P', 'type': 'HAL2-CTL2-OSLP-PL', 'indx': '(17, 16, 22, 19)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11B-C11-C12-N', 'type': 'HAL2-CTL2-CTL2-NTL', 'indx': '(18, 16, 1, 0)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11B-C11-C12-H12A', 'type': 'HAL2-CTL2-CTL2-HL', 'indx': '(18, 16, 1, 2)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11B-C11-C12-H12B', 'type': 'HAL2-CTL2-CTL2-HL', 'indx': '(18, 16, 1, 3)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11B-C11-O12-P', 'type': 'HAL2-CTL2-OSLP-PL', 'indx': '(18, 16, 22, 19)', 'func': '(-1, None, None, None)'}
+    {'name': 'P-O12-C11-C12', 'type': 'PL-OSLP-CTL2-CTL2', 'indx': '(19, 22, 16, 1)', 'func': '(-1, None, None, None)'}
+    {'name': 'P-O12-C11-H11A', 'type': 'PL-OSLP-CTL2-HAL2', 'indx': '(19, 22, 16, 17)', 'func': '(-1, None, None, None)'}
+    {'name': 'P-O12-C11-H11B', 'type': 'PL-OSLP-CTL2-HAL2', 'indx': '(19, 22, 16, 18)', 'func': '(-1, None, None, None)'}
+    {'name': 'P-O11-C1-HA', 'type': 'PL-OSLP-CTL2-HAL2', 'indx': '(19, 23, 24, 25)', 'func': '(-1, None, None, None)'}
+    {'name': 'P-O11-C1-HB', 'type': 'PL-OSLP-CTL2-HAL2', 'indx': '(19, 23, 24, 26)', 'func': '(-1, None, None, None)'}
+    {'name': 'P-O11-C1-C2', 'type': 'PL-OSLP-CTL2-CTL1', 'indx': '(19, 23, 24, 27)', 'func': '(-1, None, None, None)'}
+    {'name': 'O13-P-O12-C11', 'type': 'O2L-PL-OSLP-CTL2', 'indx': '(20, 19, 22, 16)', 'func': '(-1, None, None, None)'}
+    {'name': 'O13-P-O11-C1', 'type': 'O2L-PL-OSLP-CTL2', 'indx': '(20, 19, 23, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'O14-P-O12-C11', 'type': 'O2L-PL-OSLP-CTL2', 'indx': '(21, 19, 22, 16)', 'func': '(-1, None, None, None)'}
+    {'name': 'O14-P-O11-C1', 'type': 'O2L-PL-OSLP-CTL2', 'indx': '(21, 19, 23, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'O12-C11-C12-N', 'type': 'OSLP-CTL2-CTL2-NTL', 'indx': '(22, 16, 1, 0)', 'func': '(-1, None, None, None)'}
+    {'name': 'O12-C11-C12-H12A', 'type': 'OSLP-CTL2-CTL2-HL', 'indx': '(22, 16, 1, 2)', 'func': '(-1, None, None, None)'}
+    {'name': 'O12-C11-C12-H12B', 'type': 'OSLP-CTL2-CTL2-HL', 'indx': '(22, 16, 1, 3)', 'func': '(-1, None, None, None)'}
+    {'name': 'O12-P-O11-C1', 'type': 'OSLP-PL-OSLP-CTL2', 'indx': '(22, 19, 23, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'O11-P-O12-C11', 'type': 'OSLP-PL-OSLP-CTL2', 'indx': '(23, 19, 22, 16)', 'func': '(-1, None, None, None)'}
+    {'name': 'O11-C1-C2-HS', 'type': 'OSLP-CTL2-CTL1-HAL1', 'indx': '(23, 24, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'O11-C1-C2-O21', 'type': 'OSLP-CTL2-CTL1-OSL', 'indx': '(23, 24, 27, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'O11-C1-C2-C3', 'type': 'OSLP-CTL2-CTL1-CTL2', 'indx': '(23, 24, 27, 35)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-O11-P-O13', 'type': 'CTL2-OSLP-PL-O2L', 'indx': '(24, 23, 19, 20)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-O11-P-O14', 'type': 'CTL2-OSLP-PL-O2L', 'indx': '(24, 23, 19, 21)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-O11-P-O12', 'type': 'CTL2-OSLP-PL-OSLP', 'indx': '(24, 23, 19, 22)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-C2-O21-C21', 'type': 'CTL2-CTL1-OSL-CL', 'indx': '(24, 27, 29, 30)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-C2-C3-HX', 'type': 'CTL2-CTL1-CTL2-HAL2', 'indx': '(24, 27, 35, 36)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-C2-C3-HY', 'type': 'CTL2-CTL1-CTL2-HAL2', 'indx': '(24, 27, 35, 37)', 'func': '(-1, None, None, None)'}
+    {'name': 'C1-C2-C3-O31', 'type': 'CTL2-CTL1-CTL2-OSL', 'indx': '(24, 27, 35, 38)', 'func': '(-1, None, None, None)'}
+    {'name': 'HA-C1-O11-P', 'type': 'HAL2-CTL2-OSLP-PL', 'indx': '(25, 24, 23, 19)', 'func': '(-1, None, None, None)'}
+    {'name': 'HA-C1-C2-HS', 'type': 'HAL2-CTL2-CTL1-HAL1', 'indx': '(25, 24, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'HA-C1-C2-O21', 'type': 'HAL2-CTL2-CTL1-OSL', 'indx': '(25, 24, 27, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'HA-C1-C2-C3', 'type': 'HAL2-CTL2-CTL1-CTL2', 'indx': '(25, 24, 27, 35)', 'func': '(-1, None, None, None)'}
+    {'name': 'HB-C1-O11-P', 'type': 'HAL2-CTL2-OSLP-PL', 'indx': '(26, 24, 23, 19)', 'func': '(-1, None, None, None)'}
+    {'name': 'HB-C1-C2-HS', 'type': 'HAL2-CTL2-CTL1-HAL1', 'indx': '(26, 24, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'HB-C1-C2-O21', 'type': 'HAL2-CTL2-CTL1-OSL', 'indx': '(26, 24, 27, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'HB-C1-C2-C3', 'type': 'HAL2-CTL2-CTL1-CTL2', 'indx': '(26, 24, 27, 35)', 'func': '(-1, None, None, None)'}
+    {'name': 'C2-C1-O11-P', 'type': 'CTL1-CTL2-OSLP-PL', 'indx': '(27, 24, 23, 19)', 'func': '(-1, None, None, None)'}
+    {'name': 'C2-O21-C21-O22', 'type': 'CTL1-OSL-CL-OBL', 'indx': '(27, 29, 30, 31)', 'func': '(-1, None, None, None)'}
+    {'name': 'C2-O21-C21-C22', 'type': 'CTL1-OSL-CL-CTL2', 'indx': '(27, 29, 30, 32)', 'func': '(-1, None, None, None)'}
+    {'name': 'C2-C3-O31-C31', 'type': 'CTL1-CTL2-OSL-CL', 'indx': '(27, 35, 38, 39)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-C1-O11', 'type': 'HAL1-CTL1-CTL2-OSLP', 'indx': '(28, 27, 24, 23)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-C1-HA', 'type': 'HAL1-CTL1-CTL2-HAL2', 'indx': '(28, 27, 24, 25)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-C1-HB', 'type': 'HAL1-CTL1-CTL2-HAL2', 'indx': '(28, 27, 24, 26)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-O21-C21', 'type': 'HAL1-CTL1-OSL-CL', 'indx': '(28, 27, 29, 30)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-C3-HX', 'type': 'HAL1-CTL1-CTL2-HAL2', 'indx': '(28, 27, 35, 36)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-C3-HY', 'type': 'HAL1-CTL1-CTL2-HAL2', 'indx': '(28, 27, 35, 37)', 'func': '(-1, None, None, None)'}
+    {'name': 'HS-C2-C3-O31', 'type': 'HAL1-CTL1-CTL2-OSL', 'indx': '(28, 27, 35, 38)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C2-C1-O11', 'type': 'OSL-CTL1-CTL2-OSLP', 'indx': '(29, 27, 24, 23)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C2-C1-HA', 'type': 'OSL-CTL1-CTL2-HAL2', 'indx': '(29, 27, 24, 25)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C2-C1-HB', 'type': 'OSL-CTL1-CTL2-HAL2', 'indx': '(29, 27, 24, 26)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C2-C3-HX', 'type': 'OSL-CTL1-CTL2-HAL2', 'indx': '(29, 27, 35, 36)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C2-C3-HY', 'type': 'OSL-CTL1-CTL2-HAL2', 'indx': '(29, 27, 35, 37)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C2-C3-O31', 'type': 'OSL-CTL1-CTL2-OSL', 'indx': '(29, 27, 35, 38)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C21-C22-H2R', 'type': 'OSL-CL-CTL2-HAL2', 'indx': '(29, 30, 32, 33)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C21-C22-H2S', 'type': 'OSL-CL-CTL2-HAL2', 'indx': '(29, 30, 32, 34)', 'func': '(-1, None, None, None)'}
+    {'name': 'O21-C21-C22-C23', 'type': 'OSL-CL-CTL2-CTL2', 'indx': '(29, 30, 32, 44)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-O21-C2-C1', 'type': 'CL-OSL-CTL1-CTL2', 'indx': '(30, 29, 27, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-O21-C2-HS', 'type': 'CL-OSL-CTL1-HAL1', 'indx': '(30, 29, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-O21-C2-C3', 'type': 'CL-OSL-CTL1-CTL2', 'indx': '(30, 29, 27, 35)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-C22-C23-H3R', 'type': 'CL-CTL2-CTL2-HAL2', 'indx': '(30, 32, 44, 45)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-C22-C23-H3S', 'type': 'CL-CTL2-CTL2-HAL2', 'indx': '(30, 32, 44, 46)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-C22-C23-C24', 'type': 'CL-CTL2-CTL2-CTL2', 'indx': '(30, 32, 44, 47)', 'func': '(-1, None, None, None)'}
+    {'name': 'O22-C21-O21-C2', 'type': 'OBL-CL-OSL-CTL1', 'indx': '(31, 30, 29, 27)', 'func': '(-1, None, None, None)'}
+    {'name': 'O22-C21-C22-H2R', 'type': 'OBL-CL-CTL2-HAL2', 'indx': '(31, 30, 32, 33)', 'func': '(-1, None, None, None)'}
+    {'name': 'O22-C21-C22-H2S', 'type': 'OBL-CL-CTL2-HAL2', 'indx': '(31, 30, 32, 34)', 'func': '(-1, None, None, None)'}
+    {'name': 'O22-C21-C22-C23', 'type': 'OBL-CL-CTL2-CTL2', 'indx': '(31, 30, 32, 44)', 'func': '(-1, None, None, None)'}
+    {'name': 'C22-C21-O21-C2', 'type': 'CTL2-CL-OSL-CTL1', 'indx': '(32, 30, 29, 27)', 'func': '(-1, None, None, None)'}
+    {'name': 'C22-C23-C24-H4R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(32, 44, 47, 48)', 'func': '(-1, None, None, None)'}
+    {'name': 'C22-C23-C24-H4S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(32, 44, 47, 49)', 'func': '(-1, None, None, None)'}
+    {'name': 'C22-C23-C24-C25', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(32, 44, 47, 50)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2R-C22-C21-O21', 'type': 'HAL2-CTL2-CL-OSL', 'indx': '(33, 32, 30, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2R-C22-C21-O22', 'type': 'HAL2-CTL2-CL-OBL', 'indx': '(33, 32, 30, 31)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2R-C22-C23-H3R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(33, 32, 44, 45)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2R-C22-C23-H3S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(33, 32, 44, 46)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2R-C22-C23-C24', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(33, 32, 44, 47)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2S-C22-C21-O21', 'type': 'HAL2-CTL2-CL-OSL', 'indx': '(34, 32, 30, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2S-C22-C21-O22', 'type': 'HAL2-CTL2-CL-OBL', 'indx': '(34, 32, 30, 31)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2S-C22-C23-H3R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(34, 32, 44, 45)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2S-C22-C23-H3S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(34, 32, 44, 46)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2S-C22-C23-C24', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(34, 32, 44, 47)', 'func': '(-1, None, None, None)'}
+    {'name': 'C3-C2-C1-O11', 'type': 'CTL2-CTL1-CTL2-OSLP', 'indx': '(35, 27, 24, 23)', 'func': '(-1, None, None, None)'}
+    {'name': 'C3-C2-C1-HA', 'type': 'CTL2-CTL1-CTL2-HAL2', 'indx': '(35, 27, 24, 25)', 'func': '(-1, None, None, None)'}
+    {'name': 'C3-C2-C1-HB', 'type': 'CTL2-CTL1-CTL2-HAL2', 'indx': '(35, 27, 24, 26)', 'func': '(-1, None, None, None)'}
+    {'name': 'C3-C2-O21-C21', 'type': 'CTL2-CTL1-OSL-CL', 'indx': '(35, 27, 29, 30)', 'func': '(-1, None, None, None)'}
+    {'name': 'C3-O31-C31-O32', 'type': 'CTL2-OSL-CL-OBL', 'indx': '(35, 38, 39, 40)', 'func': '(-1, None, None, None)'}
+    {'name': 'C3-O31-C31-C32', 'type': 'CTL2-OSL-CL-CTL2', 'indx': '(35, 38, 39, 41)', 'func': '(-1, None, None, None)'}
+    {'name': 'HX-C3-C2-C1', 'type': 'HAL2-CTL2-CTL1-CTL2', 'indx': '(36, 35, 27, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'HX-C3-C2-HS', 'type': 'HAL2-CTL2-CTL1-HAL1', 'indx': '(36, 35, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'HX-C3-C2-O21', 'type': 'HAL2-CTL2-CTL1-OSL', 'indx': '(36, 35, 27, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'HX-C3-O31-C31', 'type': 'HAL2-CTL2-OSL-CL', 'indx': '(36, 35, 38, 39)', 'func': '(-1, None, None, None)'}
+    {'name': 'HY-C3-C2-C1', 'type': 'HAL2-CTL2-CTL1-CTL2', 'indx': '(37, 35, 27, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'HY-C3-C2-HS', 'type': 'HAL2-CTL2-CTL1-HAL1', 'indx': '(37, 35, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'HY-C3-C2-O21', 'type': 'HAL2-CTL2-CTL1-OSL', 'indx': '(37, 35, 27, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'HY-C3-O31-C31', 'type': 'HAL2-CTL2-OSL-CL', 'indx': '(37, 35, 38, 39)', 'func': '(-1, None, None, None)'}
+    {'name': 'O31-C3-C2-C1', 'type': 'OSL-CTL2-CTL1-CTL2', 'indx': '(38, 35, 27, 24)', 'func': '(-1, None, None, None)'}
+    {'name': 'O31-C3-C2-HS', 'type': 'OSL-CTL2-CTL1-HAL1', 'indx': '(38, 35, 27, 28)', 'func': '(-1, None, None, None)'}
+    {'name': 'O31-C3-C2-O21', 'type': 'OSL-CTL2-CTL1-OSL', 'indx': '(38, 35, 27, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'O31-C31-C32-H2X', 'type': 'OSL-CL-CTL2-HAL2', 'indx': '(38, 39, 41, 42)', 'func': '(-1, None, None, None)'}
+    {'name': 'O31-C31-C32-H2Y', 'type': 'OSL-CL-CTL2-HAL2', 'indx': '(38, 39, 41, 43)', 'func': '(-1, None, None, None)'}
+    {'name': 'O31-C31-C32-C33', 'type': 'OSL-CL-CTL2-CTL2', 'indx': '(38, 39, 41, 91)', 'func': '(-1, None, None, None)'}
+    {'name': 'C31-O31-C3-C2', 'type': 'CL-OSL-CTL2-CTL1', 'indx': '(39, 38, 35, 27)', 'func': '(-1, None, None, None)'}
+    {'name': 'C31-O31-C3-HX', 'type': 'CL-OSL-CTL2-HAL2', 'indx': '(39, 38, 35, 36)', 'func': '(-1, None, None, None)'}
+    {'name': 'C31-O31-C3-HY', 'type': 'CL-OSL-CTL2-HAL2', 'indx': '(39, 38, 35, 37)', 'func': '(-1, None, None, None)'}
+    {'name': 'C31-C32-C33-H3X', 'type': 'CL-CTL2-CTL2-HAL2', 'indx': '(39, 41, 91, 92)', 'func': '(-1, None, None, None)'}
+    {'name': 'C31-C32-C33-H3Y', 'type': 'CL-CTL2-CTL2-HAL2', 'indx': '(39, 41, 91, 93)', 'func': '(-1, None, None, None)'}
+    {'name': 'C31-C32-C33-C34', 'type': 'CL-CTL2-CTL2-CTL2', 'indx': '(39, 41, 91, 94)', 'func': '(-1, None, None, None)'}
+    {'name': 'O32-C31-O31-C3', 'type': 'OBL-CL-OSL-CTL2', 'indx': '(40, 39, 38, 35)', 'func': '(-1, None, None, None)'}
+    {'name': 'O32-C31-C32-H2X', 'type': 'OBL-CL-CTL2-HAL2', 'indx': '(40, 39, 41, 42)', 'func': '(-1, None, None, None)'}
+    {'name': 'O32-C31-C32-H2Y', 'type': 'OBL-CL-CTL2-HAL2', 'indx': '(40, 39, 41, 43)', 'func': '(-1, None, None, None)'}
+    {'name': 'O32-C31-C32-C33', 'type': 'OBL-CL-CTL2-CTL2', 'indx': '(40, 39, 41, 91)', 'func': '(-1, None, None, None)'}
+    {'name': 'C32-C31-O31-C3', 'type': 'CTL2-CL-OSL-CTL2', 'indx': '(41, 39, 38, 35)', 'func': '(-1, None, None, None)'}
+    {'name': 'C32-C33-C34-H4X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(41, 91, 94, 95)', 'func': '(-1, None, None, None)'}
+    {'name': 'C32-C33-C34-H4Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(41, 91, 94, 96)', 'func': '(-1, None, None, None)'}
+    {'name': 'C32-C33-C34-C35', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(41, 91, 94, 97)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2X-C32-C31-O31', 'type': 'HAL2-CTL2-CL-OSL', 'indx': '(42, 41, 39, 38)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2X-C32-C31-O32', 'type': 'HAL2-CTL2-CL-OBL', 'indx': '(42, 41, 39, 40)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2X-C32-C33-H3X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(42, 41, 91, 92)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2X-C32-C33-H3Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(42, 41, 91, 93)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2X-C32-C33-C34', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(42, 41, 91, 94)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2Y-C32-C31-O31', 'type': 'HAL2-CTL2-CL-OSL', 'indx': '(43, 41, 39, 38)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2Y-C32-C31-O32', 'type': 'HAL2-CTL2-CL-OBL', 'indx': '(43, 41, 39, 40)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2Y-C32-C33-H3X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(43, 41, 91, 92)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2Y-C32-C33-H3Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(43, 41, 91, 93)', 'func': '(-1, None, None, None)'}
+    {'name': 'H2Y-C32-C33-C34', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(43, 41, 91, 94)', 'func': '(-1, None, None, None)'}
+    {'name': 'C23-C22-C21-O21', 'type': 'CTL2-CTL2-CL-OSL', 'indx': '(44, 32, 30, 29)', 'func': '(-1, None, None, None)'}
+    {'name': 'C23-C22-C21-O22', 'type': 'CTL2-CTL2-CL-OBL', 'indx': '(44, 32, 30, 31)', 'func': '(-1, None, None, None)'}
+    {'name': 'C23-C24-C25-H5R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(44, 47, 50, 51)', 'func': '(-1, None, None, None)'}
+    {'name': 'C23-C24-C25-H5S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(44, 47, 50, 52)', 'func': '(-1, None, None, None)'}
+    {'name': 'C23-C24-C25-C26', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(44, 47, 50, 53)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3R-C23-C22-C21', 'type': 'HAL2-CTL2-CTL2-CL', 'indx': '(45, 44, 32, 30)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3R-C23-C22-H2R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(45, 44, 32, 33)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3R-C23-C22-H2S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(45, 44, 32, 34)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3R-C23-C24-H4R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(45, 44, 47, 48)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3R-C23-C24-H4S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(45, 44, 47, 49)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3R-C23-C24-C25', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(45, 44, 47, 50)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3S-C23-C22-C21', 'type': 'HAL2-CTL2-CTL2-CL', 'indx': '(46, 44, 32, 30)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3S-C23-C22-H2R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(46, 44, 32, 33)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3S-C23-C22-H2S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(46, 44, 32, 34)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3S-C23-C24-H4R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(46, 44, 47, 48)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3S-C23-C24-H4S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(46, 44, 47, 49)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3S-C23-C24-C25', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(46, 44, 47, 50)', 'func': '(-1, None, None, None)'}
+    {'name': 'C24-C23-C22-C21', 'type': 'CTL2-CTL2-CTL2-CL', 'indx': '(47, 44, 32, 30)', 'func': '(-1, None, None, None)'}
+    {'name': 'C24-C23-C22-H2R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(47, 44, 32, 33)', 'func': '(-1, None, None, None)'}
+    {'name': 'C24-C23-C22-H2S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(47, 44, 32, 34)', 'func': '(-1, None, None, None)'}
+    {'name': 'C24-C25-C26-H6R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(47, 50, 53, 54)', 'func': '(-1, None, None, None)'}
+    {'name': 'C24-C25-C26-H6S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(47, 50, 53, 55)', 'func': '(-1, None, None, None)'}
+    {'name': 'C24-C25-C26-C27', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(47, 50, 53, 56)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4R-C24-C23-C22', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(48, 47, 44, 32)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4R-C24-C23-H3R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(48, 47, 44, 45)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4R-C24-C23-H3S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(48, 47, 44, 46)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4R-C24-C25-H5R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(48, 47, 50, 51)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4R-C24-C25-H5S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(48, 47, 50, 52)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4R-C24-C25-C26', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(48, 47, 50, 53)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4S-C24-C23-C22', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(49, 47, 44, 32)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4S-C24-C23-H3R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(49, 47, 44, 45)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4S-C24-C23-H3S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(49, 47, 44, 46)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4S-C24-C25-H5R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(49, 47, 50, 51)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4S-C24-C25-H5S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(49, 47, 50, 52)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4S-C24-C25-C26', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(49, 47, 50, 53)', 'func': '(-1, None, None, None)'}
+    {'name': 'C25-C24-C23-C22', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(50, 47, 44, 32)', 'func': '(-1, None, None, None)'}
+    {'name': 'C25-C24-C23-H3R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(50, 47, 44, 45)', 'func': '(-1, None, None, None)'}
+    {'name': 'C25-C24-C23-H3S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(50, 47, 44, 46)', 'func': '(-1, None, None, None)'}
+    {'name': 'C25-C26-C27-H7R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(50, 53, 56, 57)', 'func': '(-1, None, None, None)'}
+    {'name': 'C25-C26-C27-H7S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(50, 53, 56, 58)', 'func': '(-1, None, None, None)'}
+    {'name': 'C25-C26-C27-C28', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(50, 53, 56, 59)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5R-C25-C24-C23', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(51, 50, 47, 44)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5R-C25-C24-H4R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(51, 50, 47, 48)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5R-C25-C24-H4S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(51, 50, 47, 49)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5R-C25-C26-H6R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(51, 50, 53, 54)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5R-C25-C26-H6S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(51, 50, 53, 55)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5R-C25-C26-C27', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(51, 50, 53, 56)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5S-C25-C24-C23', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(52, 50, 47, 44)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5S-C25-C24-H4R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(52, 50, 47, 48)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5S-C25-C24-H4S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(52, 50, 47, 49)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5S-C25-C26-H6R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(52, 50, 53, 54)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5S-C25-C26-H6S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(52, 50, 53, 55)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5S-C25-C26-C27', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(52, 50, 53, 56)', 'func': '(-1, None, None, None)'}
+    {'name': 'C26-C25-C24-C23', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(53, 50, 47, 44)', 'func': '(-1, None, None, None)'}
+    {'name': 'C26-C25-C24-H4R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(53, 50, 47, 48)', 'func': '(-1, None, None, None)'}
+    {'name': 'C26-C25-C24-H4S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(53, 50, 47, 49)', 'func': '(-1, None, None, None)'}
+    {'name': 'C26-C27-C28-H8R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(53, 56, 59, 60)', 'func': '(-1, None, None, None)'}
+    {'name': 'C26-C27-C28-H8S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(53, 56, 59, 61)', 'func': '(-1, None, None, None)'}
+    {'name': 'C26-C27-C28-C29', 'type': 'CTL2-CTL2-CTL2-CEL1', 'indx': '(53, 56, 59, 62)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6R-C26-C25-C24', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(54, 53, 50, 47)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6R-C26-C25-H5R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(54, 53, 50, 51)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6R-C26-C25-H5S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(54, 53, 50, 52)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6R-C26-C27-H7R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(54, 53, 56, 57)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6R-C26-C27-H7S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(54, 53, 56, 58)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6R-C26-C27-C28', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(54, 53, 56, 59)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6S-C26-C25-C24', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(55, 53, 50, 47)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6S-C26-C25-H5R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(55, 53, 50, 51)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6S-C26-C25-H5S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(55, 53, 50, 52)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6S-C26-C27-H7R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(55, 53, 56, 57)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6S-C26-C27-H7S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(55, 53, 56, 58)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6S-C26-C27-C28', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(55, 53, 56, 59)', 'func': '(-1, None, None, None)'}
+    {'name': 'C27-C26-C25-C24', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(56, 53, 50, 47)', 'func': '(-1, None, None, None)'}
+    {'name': 'C27-C26-C25-H5R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(56, 53, 50, 51)', 'func': '(-1, None, None, None)'}
+    {'name': 'C27-C26-C25-H5S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(56, 53, 50, 52)', 'func': '(-1, None, None, None)'}
+    {'name': 'C27-C28-C29-H91', 'type': 'CTL2-CTL2-CEL1-HEL1', 'indx': '(56, 59, 62, 63)', 'func': '(-1, None, None, None)'}
+    {'name': 'C27-C28-C29-C210', 'type': 'CTL2-CTL2-CEL1-CEL1', 'indx': '(56, 59, 62, 64)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7R-C27-C26-C25', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(57, 56, 53, 50)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7R-C27-C26-H6R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(57, 56, 53, 54)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7R-C27-C26-H6S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(57, 56, 53, 55)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7R-C27-C28-H8R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(57, 56, 59, 60)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7R-C27-C28-H8S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(57, 56, 59, 61)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7R-C27-C28-C29', 'type': 'HAL2-CTL2-CTL2-CEL1', 'indx': '(57, 56, 59, 62)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7S-C27-C26-C25', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(58, 56, 53, 50)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7S-C27-C26-H6R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(58, 56, 53, 54)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7S-C27-C26-H6S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(58, 56, 53, 55)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7S-C27-C28-H8R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(58, 56, 59, 60)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7S-C27-C28-H8S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(58, 56, 59, 61)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7S-C27-C28-C29', 'type': 'HAL2-CTL2-CTL2-CEL1', 'indx': '(58, 56, 59, 62)', 'func': '(-1, None, None, None)'}
+    {'name': 'C28-C27-C26-C25', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(59, 56, 53, 50)', 'func': '(-1, None, None, None)'}
+    {'name': 'C28-C27-C26-H6R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(59, 56, 53, 54)', 'func': '(-1, None, None, None)'}
+    {'name': 'C28-C27-C26-H6S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(59, 56, 53, 55)', 'func': '(-1, None, None, None)'}
+    {'name': 'C28-C29-C210-H101', 'type': 'CTL2-CEL1-CEL1-HEL1', 'indx': '(59, 62, 64, 65)', 'func': '(-1, None, None, None)'}
+    {'name': 'C28-C29-C210-C211', 'type': 'CTL2-CEL1-CEL1-CTL2', 'indx': '(59, 62, 64, 66)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8R-C28-C27-C26', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(60, 59, 56, 53)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8R-C28-C27-H7R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(60, 59, 56, 57)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8R-C28-C27-H7S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(60, 59, 56, 58)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8R-C28-C29-H91', 'type': 'HAL2-CTL2-CEL1-HEL1', 'indx': '(60, 59, 62, 63)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8R-C28-C29-C210', 'type': 'HAL2-CTL2-CEL1-CEL1', 'indx': '(60, 59, 62, 64)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8S-C28-C27-C26', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(61, 59, 56, 53)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8S-C28-C27-H7R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(61, 59, 56, 57)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8S-C28-C27-H7S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(61, 59, 56, 58)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8S-C28-C29-H91', 'type': 'HAL2-CTL2-CEL1-HEL1', 'indx': '(61, 59, 62, 63)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8S-C28-C29-C210', 'type': 'HAL2-CTL2-CEL1-CEL1', 'indx': '(61, 59, 62, 64)', 'func': '(-1, None, None, None)'}
+    {'name': 'C29-C28-C27-C26', 'type': 'CEL1-CTL2-CTL2-CTL2', 'indx': '(62, 59, 56, 53)', 'func': '(-1, None, None, None)'}
+    {'name': 'C29-C28-C27-H7R', 'type': 'CEL1-CTL2-CTL2-HAL2', 'indx': '(62, 59, 56, 57)', 'func': '(-1, None, None, None)'}
+    {'name': 'C29-C28-C27-H7S', 'type': 'CEL1-CTL2-CTL2-HAL2', 'indx': '(62, 59, 56, 58)', 'func': '(-1, None, None, None)'}
+    {'name': 'C29-C210-C211-H11R', 'type': 'CEL1-CEL1-CTL2-HAL2', 'indx': '(62, 64, 66, 67)', 'func': '(-1, None, None, None)'}
+    {'name': 'C29-C210-C211-H11S', 'type': 'CEL1-CEL1-CTL2-HAL2', 'indx': '(62, 64, 66, 68)', 'func': '(-1, None, None, None)'}
+    {'name': 'C29-C210-C211-C212', 'type': 'CEL1-CEL1-CTL2-CTL2', 'indx': '(62, 64, 66, 69)', 'func': '(-1, None, None, None)'}
+    {'name': 'H91-C29-C28-C27', 'type': 'HEL1-CEL1-CTL2-CTL2', 'indx': '(63, 62, 59, 56)', 'func': '(-1, None, None, None)'}
+    {'name': 'H91-C29-C28-H8R', 'type': 'HEL1-CEL1-CTL2-HAL2', 'indx': '(63, 62, 59, 60)', 'func': '(-1, None, None, None)'}
+    {'name': 'H91-C29-C28-H8S', 'type': 'HEL1-CEL1-CTL2-HAL2', 'indx': '(63, 62, 59, 61)', 'func': '(-1, None, None, None)'}
+    {'name': 'H91-C29-C210-H101', 'type': 'HEL1-CEL1-CEL1-HEL1', 'indx': '(63, 62, 64, 65)', 'func': '(-1, None, None, None)'}
+    {'name': 'H91-C29-C210-C211', 'type': 'HEL1-CEL1-CEL1-CTL2', 'indx': '(63, 62, 64, 66)', 'func': '(-1, None, None, None)'}
+    {'name': 'C210-C29-C28-C27', 'type': 'CEL1-CEL1-CTL2-CTL2', 'indx': '(64, 62, 59, 56)', 'func': '(-1, None, None, None)'}
+    {'name': 'C210-C29-C28-H8R', 'type': 'CEL1-CEL1-CTL2-HAL2', 'indx': '(64, 62, 59, 60)', 'func': '(-1, None, None, None)'}
+    {'name': 'C210-C29-C28-H8S', 'type': 'CEL1-CEL1-CTL2-HAL2', 'indx': '(64, 62, 59, 61)', 'func': '(-1, None, None, None)'}
+    {'name': 'C210-C211-C212-H12R', 'type': 'CEL1-CTL2-CTL2-HAL2', 'indx': '(64, 66, 69, 70)', 'func': '(-1, None, None, None)'}
+    {'name': 'C210-C211-C212-H12S', 'type': 'CEL1-CTL2-CTL2-HAL2', 'indx': '(64, 66, 69, 71)', 'func': '(-1, None, None, None)'}
+    {'name': 'C210-C211-C212-C213', 'type': 'CEL1-CTL2-CTL2-CTL2', 'indx': '(64, 66, 69, 72)', 'func': '(-1, None, None, None)'}
+    {'name': 'H101-C210-C29-C28', 'type': 'HEL1-CEL1-CEL1-CTL2', 'indx': '(65, 64, 62, 59)', 'func': '(-1, None, None, None)'}
+    {'name': 'H101-C210-C29-H91', 'type': 'HEL1-CEL1-CEL1-HEL1', 'indx': '(65, 64, 62, 63)', 'func': '(-1, None, None, None)'}
+    {'name': 'H101-C210-C211-H11R', 'type': 'HEL1-CEL1-CTL2-HAL2', 'indx': '(65, 64, 66, 67)', 'func': '(-1, None, None, None)'}
+    {'name': 'H101-C210-C211-H11S', 'type': 'HEL1-CEL1-CTL2-HAL2', 'indx': '(65, 64, 66, 68)', 'func': '(-1, None, None, None)'}
+    {'name': 'H101-C210-C211-C212', 'type': 'HEL1-CEL1-CTL2-CTL2', 'indx': '(65, 64, 66, 69)', 'func': '(-1, None, None, None)'}
+    {'name': 'C211-C210-C29-C28', 'type': 'CTL2-CEL1-CEL1-CTL2', 'indx': '(66, 64, 62, 59)', 'func': '(-1, None, None, None)'}
+    {'name': 'C211-C210-C29-H91', 'type': 'CTL2-CEL1-CEL1-HEL1', 'indx': '(66, 64, 62, 63)', 'func': '(-1, None, None, None)'}
+    {'name': 'C211-C212-C213-H13R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(66, 69, 72, 73)', 'func': '(-1, None, None, None)'}
+    {'name': 'C211-C212-C213-H13S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(66, 69, 72, 74)', 'func': '(-1, None, None, None)'}
+    {'name': 'C211-C212-C213-C214', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(66, 69, 72, 75)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11R-C211-C210-C29', 'type': 'HAL2-CTL2-CEL1-CEL1', 'indx': '(67, 66, 64, 62)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11R-C211-C210-H101', 'type': 'HAL2-CTL2-CEL1-HEL1', 'indx': '(67, 66, 64, 65)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11R-C211-C212-H12R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(67, 66, 69, 70)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11R-C211-C212-H12S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(67, 66, 69, 71)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11R-C211-C212-C213', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(67, 66, 69, 72)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11S-C211-C210-C29', 'type': 'HAL2-CTL2-CEL1-CEL1', 'indx': '(68, 66, 64, 62)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11S-C211-C210-H101', 'type': 'HAL2-CTL2-CEL1-HEL1', 'indx': '(68, 66, 64, 65)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11S-C211-C212-H12R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(68, 66, 69, 70)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11S-C211-C212-H12S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(68, 66, 69, 71)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11S-C211-C212-C213', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(68, 66, 69, 72)', 'func': '(-1, None, None, None)'}
+    {'name': 'C212-C211-C210-C29', 'type': 'CTL2-CTL2-CEL1-CEL1', 'indx': '(69, 66, 64, 62)', 'func': '(-1, None, None, None)'}
+    {'name': 'C212-C211-C210-H101', 'type': 'CTL2-CTL2-CEL1-HEL1', 'indx': '(69, 66, 64, 65)', 'func': '(-1, None, None, None)'}
+    {'name': 'C212-C213-C214-H14R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(69, 72, 75, 76)', 'func': '(-1, None, None, None)'}
+    {'name': 'C212-C213-C214-H14S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(69, 72, 75, 77)', 'func': '(-1, None, None, None)'}
+    {'name': 'C212-C213-C214-C215', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(69, 72, 75, 78)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12R-C212-C211-C210', 'type': 'HAL2-CTL2-CTL2-CEL1', 'indx': '(70, 69, 66, 64)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12R-C212-C211-H11R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(70, 69, 66, 67)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12R-C212-C211-H11S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(70, 69, 66, 68)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12R-C212-C213-H13R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(70, 69, 72, 73)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12R-C212-C213-H13S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(70, 69, 72, 74)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12R-C212-C213-C214', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(70, 69, 72, 75)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12S-C212-C211-C210', 'type': 'HAL2-CTL2-CTL2-CEL1', 'indx': '(71, 69, 66, 64)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12S-C212-C211-H11R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(71, 69, 66, 67)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12S-C212-C211-H11S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(71, 69, 66, 68)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12S-C212-C213-H13R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(71, 69, 72, 73)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12S-C212-C213-H13S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(71, 69, 72, 74)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12S-C212-C213-C214', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(71, 69, 72, 75)', 'func': '(-1, None, None, None)'}
+    {'name': 'C213-C212-C211-C210', 'type': 'CTL2-CTL2-CTL2-CEL1', 'indx': '(72, 69, 66, 64)', 'func': '(-1, None, None, None)'}
+    {'name': 'C213-C212-C211-H11R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(72, 69, 66, 67)', 'func': '(-1, None, None, None)'}
+    {'name': 'C213-C212-C211-H11S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(72, 69, 66, 68)', 'func': '(-1, None, None, None)'}
+    {'name': 'C213-C214-C215-H15R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(72, 75, 78, 79)', 'func': '(-1, None, None, None)'}
+    {'name': 'C213-C214-C215-H15S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(72, 75, 78, 80)', 'func': '(-1, None, None, None)'}
+    {'name': 'C213-C214-C215-C216', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(72, 75, 78, 81)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13R-C213-C212-C211', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(73, 72, 69, 66)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13R-C213-C212-H12R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(73, 72, 69, 70)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13R-C213-C212-H12S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(73, 72, 69, 71)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13R-C213-C214-H14R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(73, 72, 75, 76)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13R-C213-C214-H14S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(73, 72, 75, 77)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13R-C213-C214-C215', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(73, 72, 75, 78)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13S-C213-C212-C211', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(74, 72, 69, 66)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13S-C213-C212-H12R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(74, 72, 69, 70)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13S-C213-C212-H12S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(74, 72, 69, 71)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13S-C213-C214-H14R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(74, 72, 75, 76)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13S-C213-C214-H14S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(74, 72, 75, 77)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13S-C213-C214-C215', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(74, 72, 75, 78)', 'func': '(-1, None, None, None)'}
+    {'name': 'C214-C213-C212-C211', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(75, 72, 69, 66)', 'func': '(-1, None, None, None)'}
+    {'name': 'C214-C213-C212-H12R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(75, 72, 69, 70)', 'func': '(-1, None, None, None)'}
+    {'name': 'C214-C213-C212-H12S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(75, 72, 69, 71)', 'func': '(-1, None, None, None)'}
+    {'name': 'C214-C215-C216-H16R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(75, 78, 81, 82)', 'func': '(-1, None, None, None)'}
+    {'name': 'C214-C215-C216-H16S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(75, 78, 81, 83)', 'func': '(-1, None, None, None)'}
+    {'name': 'C214-C215-C216-C217', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(75, 78, 81, 84)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14R-C214-C213-C212', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(76, 75, 72, 69)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14R-C214-C213-H13R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(76, 75, 72, 73)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14R-C214-C213-H13S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(76, 75, 72, 74)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14R-C214-C215-H15R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(76, 75, 78, 79)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14R-C214-C215-H15S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(76, 75, 78, 80)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14R-C214-C215-C216', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(76, 75, 78, 81)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14S-C214-C213-C212', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(77, 75, 72, 69)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14S-C214-C213-H13R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(77, 75, 72, 73)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14S-C214-C213-H13S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(77, 75, 72, 74)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14S-C214-C215-H15R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(77, 75, 78, 79)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14S-C214-C215-H15S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(77, 75, 78, 80)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14S-C214-C215-C216', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(77, 75, 78, 81)', 'func': '(-1, None, None, None)'}
+    {'name': 'C215-C214-C213-C212', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(78, 75, 72, 69)', 'func': '(-1, None, None, None)'}
+    {'name': 'C215-C214-C213-H13R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(78, 75, 72, 73)', 'func': '(-1, None, None, None)'}
+    {'name': 'C215-C214-C213-H13S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(78, 75, 72, 74)', 'func': '(-1, None, None, None)'}
+    {'name': 'C215-C216-C217-H17R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(78, 81, 84, 85)', 'func': '(-1, None, None, None)'}
+    {'name': 'C215-C216-C217-H17S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(78, 81, 84, 86)', 'func': '(-1, None, None, None)'}
+    {'name': 'C215-C216-C217-C218', 'type': 'CTL2-CTL2-CTL2-CTL3', 'indx': '(78, 81, 84, 87)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15R-C215-C214-C213', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(79, 78, 75, 72)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15R-C215-C214-H14R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(79, 78, 75, 76)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15R-C215-C214-H14S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(79, 78, 75, 77)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15R-C215-C216-H16R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(79, 78, 81, 82)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15R-C215-C216-H16S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(79, 78, 81, 83)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15R-C215-C216-C217', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(79, 78, 81, 84)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15S-C215-C214-C213', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(80, 78, 75, 72)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15S-C215-C214-H14R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(80, 78, 75, 76)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15S-C215-C214-H14S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(80, 78, 75, 77)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15S-C215-C216-H16R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(80, 78, 81, 82)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15S-C215-C216-H16S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(80, 78, 81, 83)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15S-C215-C216-C217', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(80, 78, 81, 84)', 'func': '(-1, None, None, None)'}
+    {'name': 'C216-C215-C214-C213', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(81, 78, 75, 72)', 'func': '(-1, None, None, None)'}
+    {'name': 'C216-C215-C214-H14R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(81, 78, 75, 76)', 'func': '(-1, None, None, None)'}
+    {'name': 'C216-C215-C214-H14S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(81, 78, 75, 77)', 'func': '(-1, None, None, None)'}
+    {'name': 'C216-C217-C218-H18R', 'type': 'CTL2-CTL2-CTL3-HAL3', 'indx': '(81, 84, 87, 88)', 'func': '(-1, None, None, None)'}
+    {'name': 'C216-C217-C218-H18S', 'type': 'CTL2-CTL2-CTL3-HAL3', 'indx': '(81, 84, 87, 89)', 'func': '(-1, None, None, None)'}
+    {'name': 'C216-C217-C218-H18T', 'type': 'CTL2-CTL2-CTL3-HAL3', 'indx': '(81, 84, 87, 90)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16R-C216-C215-C214', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(82, 81, 78, 75)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16R-C216-C215-H15R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(82, 81, 78, 79)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16R-C216-C215-H15S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(82, 81, 78, 80)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16R-C216-C217-H17R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(82, 81, 84, 85)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16R-C216-C217-H17S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(82, 81, 84, 86)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16R-C216-C217-C218', 'type': 'HAL2-CTL2-CTL2-CTL3', 'indx': '(82, 81, 84, 87)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16S-C216-C215-C214', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(83, 81, 78, 75)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16S-C216-C215-H15R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(83, 81, 78, 79)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16S-C216-C215-H15S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(83, 81, 78, 80)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16S-C216-C217-H17R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(83, 81, 84, 85)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16S-C216-C217-H17S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(83, 81, 84, 86)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16S-C216-C217-C218', 'type': 'HAL2-CTL2-CTL2-CTL3', 'indx': '(83, 81, 84, 87)', 'func': '(-1, None, None, None)'}
+    {'name': 'C217-C216-C215-C214', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(84, 81, 78, 75)', 'func': '(-1, None, None, None)'}
+    {'name': 'C217-C216-C215-H15R', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(84, 81, 78, 79)', 'func': '(-1, None, None, None)'}
+    {'name': 'C217-C216-C215-H15S', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(84, 81, 78, 80)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17R-C217-C216-C215', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(85, 84, 81, 78)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17R-C217-C216-H16R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(85, 84, 81, 82)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17R-C217-C216-H16S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(85, 84, 81, 83)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17R-C217-C218-H18R', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(85, 84, 87, 88)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17R-C217-C218-H18S', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(85, 84, 87, 89)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17R-C217-C218-H18T', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(85, 84, 87, 90)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17S-C217-C216-C215', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(86, 84, 81, 78)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17S-C217-C216-H16R', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(86, 84, 81, 82)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17S-C217-C216-H16S', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(86, 84, 81, 83)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17S-C217-C218-H18R', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(86, 84, 87, 88)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17S-C217-C218-H18S', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(86, 84, 87, 89)', 'func': '(-1, None, None, None)'}
+    {'name': 'H17S-C217-C218-H18T', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(86, 84, 87, 90)', 'func': '(-1, None, None, None)'}
+    {'name': 'C218-C217-C216-C215', 'type': 'CTL3-CTL2-CTL2-CTL2', 'indx': '(87, 84, 81, 78)', 'func': '(-1, None, None, None)'}
+    {'name': 'C218-C217-C216-H16R', 'type': 'CTL3-CTL2-CTL2-HAL2', 'indx': '(87, 84, 81, 82)', 'func': '(-1, None, None, None)'}
+    {'name': 'C218-C217-C216-H16S', 'type': 'CTL3-CTL2-CTL2-HAL2', 'indx': '(87, 84, 81, 83)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18R-C218-C217-C216', 'type': 'HAL3-CTL3-CTL2-CTL2', 'indx': '(88, 87, 84, 81)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18R-C218-C217-H17R', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(88, 87, 84, 85)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18R-C218-C217-H17S', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(88, 87, 84, 86)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18S-C218-C217-C216', 'type': 'HAL3-CTL3-CTL2-CTL2', 'indx': '(89, 87, 84, 81)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18S-C218-C217-H17R', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(89, 87, 84, 85)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18S-C218-C217-H17S', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(89, 87, 84, 86)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18T-C218-C217-C216', 'type': 'HAL3-CTL3-CTL2-CTL2', 'indx': '(90, 87, 84, 81)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18T-C218-C217-H17R', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(90, 87, 84, 85)', 'func': '(-1, None, None, None)'}
+    {'name': 'H18T-C218-C217-H17S', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(90, 87, 84, 86)', 'func': '(-1, None, None, None)'}
+    {'name': 'C33-C32-C31-O31', 'type': 'CTL2-CTL2-CL-OSL', 'indx': '(91, 41, 39, 38)', 'func': '(-1, None, None, None)'}
+    {'name': 'C33-C32-C31-O32', 'type': 'CTL2-CTL2-CL-OBL', 'indx': '(91, 41, 39, 40)', 'func': '(-1, None, None, None)'}
+    {'name': 'C33-C34-C35-H5X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(91, 94, 97, 98)', 'func': '(-1, None, None, None)'}
+    {'name': 'C33-C34-C35-H5Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(91, 94, 97, 99)', 'func': '(-1, None, None, None)'}
+    {'name': 'C33-C34-C35-C36', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(91, 94, 97, 100)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3X-C33-C32-C31', 'type': 'HAL2-CTL2-CTL2-CL', 'indx': '(92, 91, 41, 39)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3X-C33-C32-H2X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(92, 91, 41, 42)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3X-C33-C32-H2Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(92, 91, 41, 43)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3X-C33-C34-H4X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(92, 91, 94, 95)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3X-C33-C34-H4Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(92, 91, 94, 96)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3X-C33-C34-C35', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(92, 91, 94, 97)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3Y-C33-C32-C31', 'type': 'HAL2-CTL2-CTL2-CL', 'indx': '(93, 91, 41, 39)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3Y-C33-C32-H2X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(93, 91, 41, 42)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3Y-C33-C32-H2Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(93, 91, 41, 43)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3Y-C33-C34-H4X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(93, 91, 94, 95)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3Y-C33-C34-H4Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(93, 91, 94, 96)', 'func': '(-1, None, None, None)'}
+    {'name': 'H3Y-C33-C34-C35', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(93, 91, 94, 97)', 'func': '(-1, None, None, None)'}
+    {'name': 'C34-C33-C32-C31', 'type': 'CTL2-CTL2-CTL2-CL', 'indx': '(94, 91, 41, 39)', 'func': '(-1, None, None, None)'}
+    {'name': 'C34-C33-C32-H2X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(94, 91, 41, 42)', 'func': '(-1, None, None, None)'}
+    {'name': 'C34-C33-C32-H2Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(94, 91, 41, 43)', 'func': '(-1, None, None, None)'}
+    {'name': 'C34-C35-C36-H6X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(94, 97, 100, 101)', 'func': '(-1, None, None, None)'}
+    {'name': 'C34-C35-C36-H6Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(94, 97, 100, 102)', 'func': '(-1, None, None, None)'}
+    {'name': 'C34-C35-C36-C37', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(94, 97, 100, 103)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4X-C34-C33-C32', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(95, 94, 91, 41)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4X-C34-C33-H3X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(95, 94, 91, 92)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4X-C34-C33-H3Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(95, 94, 91, 93)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4X-C34-C35-H5X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(95, 94, 97, 98)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4X-C34-C35-H5Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(95, 94, 97, 99)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4X-C34-C35-C36', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(95, 94, 97, 100)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4Y-C34-C33-C32', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(96, 94, 91, 41)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4Y-C34-C33-H3X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(96, 94, 91, 92)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4Y-C34-C33-H3Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(96, 94, 91, 93)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4Y-C34-C35-H5X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(96, 94, 97, 98)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4Y-C34-C35-H5Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(96, 94, 97, 99)', 'func': '(-1, None, None, None)'}
+    {'name': 'H4Y-C34-C35-C36', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(96, 94, 97, 100)', 'func': '(-1, None, None, None)'}
+    {'name': 'C35-C34-C33-C32', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(97, 94, 91, 41)', 'func': '(-1, None, None, None)'}
+    {'name': 'C35-C34-C33-H3X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(97, 94, 91, 92)', 'func': '(-1, None, None, None)'}
+    {'name': 'C35-C34-C33-H3Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(97, 94, 91, 93)', 'func': '(-1, None, None, None)'}
+    {'name': 'C35-C36-C37-H7X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(97, 100, 103, 104)', 'func': '(-1, None, None, None)'}
+    {'name': 'C35-C36-C37-H7Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(97, 100, 103, 105)', 'func': '(-1, None, None, None)'}
+    {'name': 'C35-C36-C37-C38', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(97, 100, 103, 106)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5X-C35-C34-C33', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(98, 97, 94, 91)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5X-C35-C34-H4X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(98, 97, 94, 95)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5X-C35-C34-H4Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(98, 97, 94, 96)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5X-C35-C36-H6X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(98, 97, 100, 101)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5X-C35-C36-H6Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(98, 97, 100, 102)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5X-C35-C36-C37', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(98, 97, 100, 103)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5Y-C35-C34-C33', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(99, 97, 94, 91)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5Y-C35-C34-H4X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(99, 97, 94, 95)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5Y-C35-C34-H4Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(99, 97, 94, 96)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5Y-C35-C36-H6X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(99, 97, 100, 101)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5Y-C35-C36-H6Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(99, 97, 100, 102)', 'func': '(-1, None, None, None)'}
+    {'name': 'H5Y-C35-C36-C37', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(99, 97, 100, 103)', 'func': '(-1, None, None, None)'}
+    {'name': 'C36-C35-C34-C33', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(100, 97, 94, 91)', 'func': '(-1, None, None, None)'}
+    {'name': 'C36-C35-C34-H4X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(100, 97, 94, 95)', 'func': '(-1, None, None, None)'}
+    {'name': 'C36-C35-C34-H4Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(100, 97, 94, 96)', 'func': '(-1, None, None, None)'}
+    {'name': 'C36-C37-C38-H8X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(100, 103, 106, 107)', 'func': '(-1, None, None, None)'}
+    {'name': 'C36-C37-C38-H8Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(100, 103, 106, 108)', 'func': '(-1, None, None, None)'}
+    {'name': 'C36-C37-C38-C39', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(100, 103, 106, 109)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6X-C36-C35-C34', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(101, 100, 97, 94)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6X-C36-C35-H5X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(101, 100, 97, 98)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6X-C36-C35-H5Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(101, 100, 97, 99)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6X-C36-C37-H7X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(101, 100, 103, 104)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6X-C36-C37-H7Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(101, 100, 103, 105)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6X-C36-C37-C38', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(101, 100, 103, 106)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6Y-C36-C35-C34', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(102, 100, 97, 94)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6Y-C36-C35-H5X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(102, 100, 97, 98)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6Y-C36-C35-H5Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(102, 100, 97, 99)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6Y-C36-C37-H7X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(102, 100, 103, 104)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6Y-C36-C37-H7Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(102, 100, 103, 105)', 'func': '(-1, None, None, None)'}
+    {'name': 'H6Y-C36-C37-C38', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(102, 100, 103, 106)', 'func': '(-1, None, None, None)'}
+    {'name': 'C37-C36-C35-C34', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(103, 100, 97, 94)', 'func': '(-1, None, None, None)'}
+    {'name': 'C37-C36-C35-H5X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(103, 100, 97, 98)', 'func': '(-1, None, None, None)'}
+    {'name': 'C37-C36-C35-H5Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(103, 100, 97, 99)', 'func': '(-1, None, None, None)'}
+    {'name': 'C37-C38-C39-H9X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(103, 106, 109, 110)', 'func': '(-1, None, None, None)'}
+    {'name': 'C37-C38-C39-H9Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(103, 106, 109, 111)', 'func': '(-1, None, None, None)'}
+    {'name': 'C37-C38-C39-C310', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(103, 106, 109, 112)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7X-C37-C36-C35', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(104, 103, 100, 97)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7X-C37-C36-H6X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(104, 103, 100, 101)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7X-C37-C36-H6Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(104, 103, 100, 102)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7X-C37-C38-H8X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(104, 103, 106, 107)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7X-C37-C38-H8Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(104, 103, 106, 108)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7X-C37-C38-C39', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(104, 103, 106, 109)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7Y-C37-C36-C35', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(105, 103, 100, 97)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7Y-C37-C36-H6X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(105, 103, 100, 101)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7Y-C37-C36-H6Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(105, 103, 100, 102)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7Y-C37-C38-H8X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(105, 103, 106, 107)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7Y-C37-C38-H8Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(105, 103, 106, 108)', 'func': '(-1, None, None, None)'}
+    {'name': 'H7Y-C37-C38-C39', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(105, 103, 106, 109)', 'func': '(-1, None, None, None)'}
+    {'name': 'C38-C37-C36-C35', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(106, 103, 100, 97)', 'func': '(-1, None, None, None)'}
+    {'name': 'C38-C37-C36-H6X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(106, 103, 100, 101)', 'func': '(-1, None, None, None)'}
+    {'name': 'C38-C37-C36-H6Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(106, 103, 100, 102)', 'func': '(-1, None, None, None)'}
+    {'name': 'C38-C39-C310-H10X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(106, 109, 112, 113)', 'func': '(-1, None, None, None)'}
+    {'name': 'C38-C39-C310-H10Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(106, 109, 112, 114)', 'func': '(-1, None, None, None)'}
+    {'name': 'C38-C39-C310-C311', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(106, 109, 112, 115)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8X-C38-C37-C36', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(107, 106, 103, 100)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8X-C38-C37-H7X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(107, 106, 103, 104)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8X-C38-C37-H7Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(107, 106, 103, 105)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8X-C38-C39-H9X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(107, 106, 109, 110)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8X-C38-C39-H9Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(107, 106, 109, 111)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8X-C38-C39-C310', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(107, 106, 109, 112)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8Y-C38-C37-C36', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(108, 106, 103, 100)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8Y-C38-C37-H7X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(108, 106, 103, 104)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8Y-C38-C37-H7Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(108, 106, 103, 105)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8Y-C38-C39-H9X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(108, 106, 109, 110)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8Y-C38-C39-H9Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(108, 106, 109, 111)', 'func': '(-1, None, None, None)'}
+    {'name': 'H8Y-C38-C39-C310', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(108, 106, 109, 112)', 'func': '(-1, None, None, None)'}
+    {'name': 'C39-C38-C37-C36', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(109, 106, 103, 100)', 'func': '(-1, None, None, None)'}
+    {'name': 'C39-C38-C37-H7X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(109, 106, 103, 104)', 'func': '(-1, None, None, None)'}
+    {'name': 'C39-C38-C37-H7Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(109, 106, 103, 105)', 'func': '(-1, None, None, None)'}
+    {'name': 'C39-C310-C311-H11X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(109, 112, 115, 116)', 'func': '(-1, None, None, None)'}
+    {'name': 'C39-C310-C311-H11Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(109, 112, 115, 117)', 'func': '(-1, None, None, None)'}
+    {'name': 'C39-C310-C311-C312', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(109, 112, 115, 118)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9X-C39-C38-C37', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(110, 109, 106, 103)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9X-C39-C38-H8X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(110, 109, 106, 107)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9X-C39-C38-H8Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(110, 109, 106, 108)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9X-C39-C310-H10X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(110, 109, 112, 113)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9X-C39-C310-H10Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(110, 109, 112, 114)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9X-C39-C310-C311', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(110, 109, 112, 115)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9Y-C39-C38-C37', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(111, 109, 106, 103)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9Y-C39-C38-H8X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(111, 109, 106, 107)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9Y-C39-C38-H8Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(111, 109, 106, 108)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9Y-C39-C310-H10X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(111, 109, 112, 113)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9Y-C39-C310-H10Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(111, 109, 112, 114)', 'func': '(-1, None, None, None)'}
+    {'name': 'H9Y-C39-C310-C311', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(111, 109, 112, 115)', 'func': '(-1, None, None, None)'}
+    {'name': 'C310-C39-C38-C37', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(112, 109, 106, 103)', 'func': '(-1, None, None, None)'}
+    {'name': 'C310-C39-C38-H8X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(112, 109, 106, 107)', 'func': '(-1, None, None, None)'}
+    {'name': 'C310-C39-C38-H8Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(112, 109, 106, 108)', 'func': '(-1, None, None, None)'}
+    {'name': 'C310-C311-C312-H12X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(112, 115, 118, 119)', 'func': '(-1, None, None, None)'}
+    {'name': 'C310-C311-C312-H12Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(112, 115, 118, 120)', 'func': '(-1, None, None, None)'}
+    {'name': 'C310-C311-C312-C313', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(112, 115, 118, 121)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10X-C310-C39-C38', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(113, 112, 109, 106)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10X-C310-C39-H9X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(113, 112, 109, 110)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10X-C310-C39-H9Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(113, 112, 109, 111)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10X-C310-C311-H11X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(113, 112, 115, 116)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10X-C310-C311-H11Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(113, 112, 115, 117)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10X-C310-C311-C312', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(113, 112, 115, 118)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10Y-C310-C39-C38', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(114, 112, 109, 106)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10Y-C310-C39-H9X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(114, 112, 109, 110)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10Y-C310-C39-H9Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(114, 112, 109, 111)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10Y-C310-C311-H11X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(114, 112, 115, 116)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10Y-C310-C311-H11Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(114, 112, 115, 117)', 'func': '(-1, None, None, None)'}
+    {'name': 'H10Y-C310-C311-C312', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(114, 112, 115, 118)', 'func': '(-1, None, None, None)'}
+    {'name': 'C311-C310-C39-C38', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(115, 112, 109, 106)', 'func': '(-1, None, None, None)'}
+    {'name': 'C311-C310-C39-H9X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(115, 112, 109, 110)', 'func': '(-1, None, None, None)'}
+    {'name': 'C311-C310-C39-H9Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(115, 112, 109, 111)', 'func': '(-1, None, None, None)'}
+    {'name': 'C311-C312-C313-H13X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(115, 118, 121, 122)', 'func': '(-1, None, None, None)'}
+    {'name': 'C311-C312-C313-H13Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(115, 118, 121, 123)', 'func': '(-1, None, None, None)'}
+    {'name': 'C311-C312-C313-C314', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(115, 118, 121, 124)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11X-C311-C310-C39', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(116, 115, 112, 109)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11X-C311-C310-H10X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(116, 115, 112, 113)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11X-C311-C310-H10Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(116, 115, 112, 114)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11X-C311-C312-H12X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(116, 115, 118, 119)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11X-C311-C312-H12Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(116, 115, 118, 120)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11X-C311-C312-C313', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(116, 115, 118, 121)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11Y-C311-C310-C39', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(117, 115, 112, 109)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11Y-C311-C310-H10X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(117, 115, 112, 113)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11Y-C311-C310-H10Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(117, 115, 112, 114)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11Y-C311-C312-H12X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(117, 115, 118, 119)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11Y-C311-C312-H12Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(117, 115, 118, 120)', 'func': '(-1, None, None, None)'}
+    {'name': 'H11Y-C311-C312-C313', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(117, 115, 118, 121)', 'func': '(-1, None, None, None)'}
+    {'name': 'C312-C311-C310-C39', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(118, 115, 112, 109)', 'func': '(-1, None, None, None)'}
+    {'name': 'C312-C311-C310-H10X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(118, 115, 112, 113)', 'func': '(-1, None, None, None)'}
+    {'name': 'C312-C311-C310-H10Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(118, 115, 112, 114)', 'func': '(-1, None, None, None)'}
+    {'name': 'C312-C313-C314-H14X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(118, 121, 124, 125)', 'func': '(-1, None, None, None)'}
+    {'name': 'C312-C313-C314-H14Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(118, 121, 124, 126)', 'func': '(-1, None, None, None)'}
+    {'name': 'C312-C313-C314-C315', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(118, 121, 124, 127)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12X-C312-C311-C310', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(119, 118, 115, 112)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12X-C312-C311-H11X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(119, 118, 115, 116)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12X-C312-C311-H11Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(119, 118, 115, 117)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12X-C312-C313-H13X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(119, 118, 121, 122)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12X-C312-C313-H13Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(119, 118, 121, 123)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12X-C312-C313-C314', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(119, 118, 121, 124)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12Y-C312-C311-C310', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(120, 118, 115, 112)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12Y-C312-C311-H11X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(120, 118, 115, 116)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12Y-C312-C311-H11Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(120, 118, 115, 117)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12Y-C312-C313-H13X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(120, 118, 121, 122)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12Y-C312-C313-H13Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(120, 118, 121, 123)', 'func': '(-1, None, None, None)'}
+    {'name': 'H12Y-C312-C313-C314', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(120, 118, 121, 124)', 'func': '(-1, None, None, None)'}
+    {'name': 'C313-C312-C311-C310', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(121, 118, 115, 112)', 'func': '(-1, None, None, None)'}
+    {'name': 'C313-C312-C311-H11X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(121, 118, 115, 116)', 'func': '(-1, None, None, None)'}
+    {'name': 'C313-C312-C311-H11Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(121, 118, 115, 117)', 'func': '(-1, None, None, None)'}
+    {'name': 'C313-C314-C315-H15X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(121, 124, 127, 128)', 'func': '(-1, None, None, None)'}
+    {'name': 'C313-C314-C315-H15Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(121, 124, 127, 129)', 'func': '(-1, None, None, None)'}
+    {'name': 'C313-C314-C315-C316', 'type': 'CTL2-CTL2-CTL2-CTL3', 'indx': '(121, 124, 127, 130)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13X-C313-C312-C311', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(122, 121, 118, 115)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13X-C313-C312-H12X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(122, 121, 118, 119)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13X-C313-C312-H12Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(122, 121, 118, 120)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13X-C313-C314-H14X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(122, 121, 124, 125)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13X-C313-C314-H14Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(122, 121, 124, 126)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13X-C313-C314-C315', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(122, 121, 124, 127)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13Y-C313-C312-C311', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(123, 121, 118, 115)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13Y-C313-C312-H12X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(123, 121, 118, 119)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13Y-C313-C312-H12Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(123, 121, 118, 120)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13Y-C313-C314-H14X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(123, 121, 124, 125)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13Y-C313-C314-H14Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(123, 121, 124, 126)', 'func': '(-1, None, None, None)'}
+    {'name': 'H13Y-C313-C314-C315', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(123, 121, 124, 127)', 'func': '(-1, None, None, None)'}
+    {'name': 'C314-C313-C312-C311', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(124, 121, 118, 115)', 'func': '(-1, None, None, None)'}
+    {'name': 'C314-C313-C312-H12X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(124, 121, 118, 119)', 'func': '(-1, None, None, None)'}
+    {'name': 'C314-C313-C312-H12Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(124, 121, 118, 120)', 'func': '(-1, None, None, None)'}
+    {'name': 'C314-C315-C316-H16X', 'type': 'CTL2-CTL2-CTL3-HAL3', 'indx': '(124, 127, 130, 131)', 'func': '(-1, None, None, None)'}
+    {'name': 'C314-C315-C316-H16Y', 'type': 'CTL2-CTL2-CTL3-HAL3', 'indx': '(124, 127, 130, 132)', 'func': '(-1, None, None, None)'}
+    {'name': 'C314-C315-C316-H16Z', 'type': 'CTL2-CTL2-CTL3-HAL3', 'indx': '(124, 127, 130, 133)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14X-C314-C313-C312', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(125, 124, 121, 118)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14X-C314-C313-H13X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(125, 124, 121, 122)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14X-C314-C313-H13Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(125, 124, 121, 123)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14X-C314-C315-H15X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(125, 124, 127, 128)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14X-C314-C315-H15Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(125, 124, 127, 129)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14X-C314-C315-C316', 'type': 'HAL2-CTL2-CTL2-CTL3', 'indx': '(125, 124, 127, 130)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14Y-C314-C313-C312', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(126, 124, 121, 118)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14Y-C314-C313-H13X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(126, 124, 121, 122)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14Y-C314-C313-H13Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(126, 124, 121, 123)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14Y-C314-C315-H15X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(126, 124, 127, 128)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14Y-C314-C315-H15Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(126, 124, 127, 129)', 'func': '(-1, None, None, None)'}
+    {'name': 'H14Y-C314-C315-C316', 'type': 'HAL2-CTL2-CTL2-CTL3', 'indx': '(126, 124, 127, 130)', 'func': '(-1, None, None, None)'}
+    {'name': 'C315-C314-C313-C312', 'type': 'CTL2-CTL2-CTL2-CTL2', 'indx': '(127, 124, 121, 118)', 'func': '(-1, None, None, None)'}
+    {'name': 'C315-C314-C313-H13X', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(127, 124, 121, 122)', 'func': '(-1, None, None, None)'}
+    {'name': 'C315-C314-C313-H13Y', 'type': 'CTL2-CTL2-CTL2-HAL2', 'indx': '(127, 124, 121, 123)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15X-C315-C314-C313', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(128, 127, 124, 121)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15X-C315-C314-H14X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(128, 127, 124, 125)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15X-C315-C314-H14Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(128, 127, 124, 126)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15X-C315-C316-H16X', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(128, 127, 130, 131)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15X-C315-C316-H16Y', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(128, 127, 130, 132)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15X-C315-C316-H16Z', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(128, 127, 130, 133)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15Y-C315-C314-C313', 'type': 'HAL2-CTL2-CTL2-CTL2', 'indx': '(129, 127, 124, 121)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15Y-C315-C314-H14X', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(129, 127, 124, 125)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15Y-C315-C314-H14Y', 'type': 'HAL2-CTL2-CTL2-HAL2', 'indx': '(129, 127, 124, 126)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15Y-C315-C316-H16X', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(129, 127, 130, 131)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15Y-C315-C316-H16Y', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(129, 127, 130, 132)', 'func': '(-1, None, None, None)'}
+    {'name': 'H15Y-C315-C316-H16Z', 'type': 'HAL2-CTL2-CTL3-HAL3', 'indx': '(129, 127, 130, 133)', 'func': '(-1, None, None, None)'}
+    {'name': 'C316-C315-C314-C313', 'type': 'CTL3-CTL2-CTL2-CTL2', 'indx': '(130, 127, 124, 121)', 'func': '(-1, None, None, None)'}
+    {'name': 'C316-C315-C314-H14X', 'type': 'CTL3-CTL2-CTL2-HAL2', 'indx': '(130, 127, 124, 125)', 'func': '(-1, None, None, None)'}
+    {'name': 'C316-C315-C314-H14Y', 'type': 'CTL3-CTL2-CTL2-HAL2', 'indx': '(130, 127, 124, 126)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16X-C316-C315-C314', 'type': 'HAL3-CTL3-CTL2-CTL2', 'indx': '(131, 130, 127, 124)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16X-C316-C315-H15X', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(131, 130, 127, 128)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16X-C316-C315-H15Y', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(131, 130, 127, 129)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16Y-C316-C315-C314', 'type': 'HAL3-CTL3-CTL2-CTL2', 'indx': '(132, 130, 127, 124)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16Y-C316-C315-H15X', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(132, 130, 127, 128)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16Y-C316-C315-H15Y', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(132, 130, 127, 129)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16Z-C316-C315-C314', 'type': 'HAL3-CTL3-CTL2-CTL2', 'indx': '(133, 130, 127, 124)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16Z-C316-C315-H15X', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(133, 130, 127, 128)', 'func': '(-1, None, None, None)'}
+    {'name': 'H16Z-C316-C315-H15Y', 'type': 'HAL3-CTL3-CTL2-HAL2', 'indx': '(133, 130, 127, 129)', 'func': '(-1, None, None, None)'}
+    {'name': 'C21-O21-C22-O22', 'type': 'CL-OSL-CTL2-OBL', 'indx': '(30, 29, 32, 31)', 'func': '(-2, None, None, None)'}
+    {'name': 'C31-O31-C32-O32', 'type': 'CL-OSL-CTL2-OBL', 'indx': '(39, 38, 41, 40)', 'func': '(-2, None, None, None)'}
+  ]
+

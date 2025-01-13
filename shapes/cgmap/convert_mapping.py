@@ -125,6 +125,7 @@ class MartiniMappingConverter:
         - Angle definitions from [angles] section
         Updates the instance's beads, bonds, and angles attributes
         """
+#<<<<<<< HEAD
         # Update bead information
         for bead_name, bead_data in itp_topology.beads.items():
             if bead_name in self._topology.beads:
@@ -139,6 +140,61 @@ class MartiniMappingConverter:
         self.bonds = itp_topology.bonds.copy()
         self.angles = itp_topology.angles.copy()
         # end of parse_itp_file()
+# =======
+#         current_section = ""
+#
+#         for line in itp_content.split('\n'):
+#             line = line.strip()
+#             if not line or line.startswith(';'):
+#                 continue
+#
+#             if line.startswith('['):
+#                 current_section = line.strip('[]').strip()
+#                 continue
+#
+#             if current_section == "atoms":
+#                 parts = line.split()
+#                 if len(parts) >= 7:
+#                     bead_name = parts[4]
+#                     bead_type = parts[1]
+#                     charge = float(parts[6])
+#
+#                     if bead_name in self.beads:
+#                         self.beads[bead_name]["type"] = bead_type
+#                         self.beads[bead_name]["charge"] = charge
+#
+#             elif current_section == "bonds":
+#                 parts = line.split()
+#                 if len(parts) >= 4:
+#                     idx1, idx2 = int(parts[0])-1, int(parts[1])-1
+#                     bfunc  = parts[2]         # function to restrain the bond
+#                     length = float(parts[3])  # target bond length / nm
+#                     bead_names = list(self.beads.keys())
+#                     if idx1 < len(bead_names) and idx2 < len(bead_names):
+#                         self.bonds.append([
+#                             bead_names[idx1],
+#                             bead_names[idx2],
+#                             length,
+#                             bfunc
+#                         ])
+#
+#             elif current_section == "angles":
+#                 parts = line.split()
+#                 if len(parts) >= 5:
+#                     idx1, idx2, idx3 = int(parts[0])-1, int(parts[1])-1, int(parts[2])-1
+#                     afunc = parts[3]         # function to restrain the angle
+#                     angle = float(parts[4])  # target angle / degrees
+#                     bead_names = list(self.beads.keys())
+#                     if all(idx < len(bead_names) for idx in [idx1, idx2, idx3]):
+#                         self.angles.append([
+#                             bead_names[idx1],
+#                             bead_names[idx2],
+#                             bead_names[idx3],
+#                             angle,
+#                             afunc
+#                         ])
+#     # end of parse_itp_file()
+# >>>>>>> refactor_ab
 
     def to_json(self) -> dict:
         """

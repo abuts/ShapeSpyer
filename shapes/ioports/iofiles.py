@@ -110,6 +110,9 @@ class ioFile(object):
     #end of open()
 
 
+    def read(self):
+        return self._fio.read()
+
     def is_open(self):
         return self._is_open
 

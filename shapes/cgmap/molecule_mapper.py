@@ -118,6 +118,14 @@ class MoleculeMapper:
     def _validate_connectivity(self):
         """
         Validate molecular connectivity by ensuring all bond and angle references exist.
+<<<<<<< Updated upstream
+=======
+
+        Note this will only check the valid number of angles / bonds not if they are valid
+
+        
+        #TODO - Check if bonds / angles are valid. 
+>>>>>>> Stashed changes
         """
         all_bead_names = set(self.beads.keys())
         

@@ -1,19 +1,18 @@
 """
-.. module:: convert_mapping 
+.. module:: convert_mapping
    :platform: Linux - tested, Windows (WSL Ubuntu) - NOT TESTED
-   :synopsis: Class for converting mapping files from the Martini Force Field Initiative website
-
+   :synopsis: Class for converting a .map and .itp file to a JSON mapping file.
 
 .. moduleauthor:: Saul Beck <saul.beck[@]stfc.ac.uk>
 
-The module contains the class MartiniMappingConverter 
+The module contains class MartiniMappingConverter 
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
 ##################################################
-#                                                #
+#                                                # 
 #  Shapespyer - soft matter structure generator  #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
@@ -38,8 +37,8 @@ class MartiniMappingConverter:
 
     Attributes
     ----------
-    beads : dict
-        Dictionary storing bead information including atoms, weights, type, charge, mass
+    beads : list
+        List of bead dictionaries, each containing bead information
     bonds : list
         List of bond definitions between beads
     angles : list
@@ -70,10 +69,10 @@ class MartiniMappingConverter:
         Processes the file content to extract:
         - Residue name from [molecule] section
         - Atom to bead mappings from [atoms] section
-        Updates the instance's beads dictionary and residue_name
+        Updates the instance's beads list and residue_name
         """
         current_section = ""
-        bead_map = {}
+        bead_map = {}  # Temporary dictionary to map bead names to atoms
         
         for line in map_content.split('\n'):
             line = line.strip()
@@ -98,14 +97,17 @@ class MartiniMappingConverter:
                             bead_map[bead_name] = []
                         bead_map[bead_name].append(atom_name)
         
+        # Convert bead_map to a list of bead dictionaries
         for bead_name, atoms in bead_map.items():
-            self.beads[bead_name] = {
+            self.beads.append({
+                "name": bead_name,
+                "residue": self.residue_name,
                 "atoms": atoms,
                 "weights": [],
                 "type": "",
                 "charge": 0.0,
                 "mass": 0.0
-            }
+            })
     # end of parse_map_file()
     
     def update_from_itp(self, itp_topology:ITPTopology) -> None:
@@ -245,4 +247,22 @@ def convert_mapping_files(map_file_path: str, itp_file_path: str, output_path: s
         output_data = converter.to_json()
         with open(output_path, 'w') as f:
             json.dump(output_data, f, indent=2)
+# =======
+#     Notes
+#     -----
+#     Reads and processes both input files, combines their information,
+#     and saves the result in JSON format
+#     """
+#     converter = MartiniMappingConverter()
+#
+#     with open(map_file_path, 'r') as f:
+#         converter.parse_map_file(f.read())
+#
+#     with open(itp_file_path, 'r') as f:
+#         converter.parse_itp_file(f.read())
+#
+#     output_data = converter.to_json()
+#     with open(output_path, 'w') as f:
+#         json.dump(output_data, f, indent=2)
+# >>>>>>> Stashed changes
 # end of convert_mapping_files()

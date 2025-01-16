@@ -71,16 +71,12 @@ class HISTORYConstants:
     """Constants used in HISTORY file processing."""
 
     INITIAL_HEADER_SIZE: int = 140
-    NUM_SIMULATION_PARAMS: int = 9
-    NUM_TIMESTEP_FLOATS: int = 1
     BYTES_PER_INT: int = 4
     BYTES_PER_FLOAT: int = 8
-    NUM_COORDINATES: int = 3
     EXPECTED_ENDIAN_VALUE: int = 1
     LITTLE_ENDIAN_PREFIX: str = "<"
     BIG_ENDIAN_PREFIX: str = ">"
     
-
 # end of HISTORYConstants
 
 
@@ -123,7 +119,9 @@ class HISTORYFile(ioFile):
         self._is_binary: Optional[bool] = None
         self._is_big_endian: Optional[bool] = None
         self._trajectory_key: int = 0
+        self._boundary_key: int = 0
         self._lnum = 0
+        self._file_size = 0
         self.input_file = None
 
         if not hasattr(HISTORYFile, "_warning_shown"):
@@ -391,7 +389,18 @@ class HISTORYFile(ioFile):
                 sys.exit(1)
 
             HISTORYConstants.BYTES_PER_FLOAT = struct.unpack(intread, self.input_file.read(4))[0]
-            filesize = struct.unpack(longintread, self.input_file.read(8))[0]
+            self._file_size = struct.unpack(longintread, self.input_file.read(8))[0]
+            if (self._file_size > os.path.getsize(self._fname)):
+                print(
+                    f"{self.__class__.__name__}.read_trajectory(): Oops! Actual size of file "
+                    f"'{self._fname}' less than specified value and likely incomplete or corrupted - FULL STOP!!!"
+                )
+            elif (self._file_size < os.path.getsize(self._fname)):
+                print(
+                    f"{self.__class__.__name__}.read_trajectory(): WARNING! Actual size of file "
+                    f"'{self._fname}' greater than specified value - will ignore incomplete frame at end"
+                )
+
             numframe = struct.unpack(intread, self.input_file.read(4))[0]
             nsteplast = struct.unpack(intread, self.input_file.read(4))[0]
 
@@ -414,6 +423,7 @@ class HISTORYFile(ioFile):
             self._number_of_moltypes = nmoldef
             self._number_of_bonds = numbonds
             self._trajectory_key = keytrj
+            self._boundary_key = 2 # sets to value for DL_POLY's orthorhombic system (only option in DL_MESO_DPD!)
 
         # Read in names of particle (species) and molecule types
 
@@ -467,11 +477,13 @@ class HISTORYFile(ioFile):
         # Read title record
 
             header = self.input_file.readline()[0:72]
+            self._lnum += 1
 
         # Read record with trajectory key, periodic boundary key,
         # numbers of atoms, trajectory frames and records (lines) in file
 
             line = self.input_file.readline()
+            self._lnum += 1
             data = list(map(int, line.split()))
 
             if len(data) != 5:
@@ -482,17 +494,17 @@ class HISTORYFile(ioFile):
                 sys.exit(1)
 
             self._trajectory_key = data[0]
-            #incom = data[1]
+            self._boundary_key = data[1]
             self._number_of_atoms = data[2]
             #numframe = data[3]
-            #numlines = data[4]
+            self._file_size = data[4] # number of records/lines in HISTORY file
 
 
     # end of _read_header()
 
     def _read_frames(self) -> None:
         """Read all trajectory frames."""
-        file_size = os.path.getsize(self._fname)
+        file_size = self._file_size
         frame_size = self._calculate_frame_size()
         header_size = self._calculate_header_size()
 
@@ -610,13 +622,13 @@ class HISTORYFile(ioFile):
                     self._atom_charges[iatm] = charge
             # Read in line with atom coordinates and assign
                 line = self.input_file.readline()
-
-
-        for i in range(3):
-            data, _, _ = self._fort_read_bin(
-                self.input_file, f"{self._number_of_atoms}f"
-            )
-            coords[i] = data
+                atmcoord = list(map(map(float, line.split())))
+                coords[0:3, iatm] = atmcoord[0:3]
+            # If needed, read past atom velocities and forces
+                if self._trajectory_key>0:
+                    line = self.input_file.readline()
+                if self._trajectory_key>1:
+                    line = self.input_file.readline()
 
         return coords.T  # Return in shape (num_atoms, 3)
 
@@ -633,9 +645,10 @@ class HISTORYFile(ioFile):
     def _calculate_frame_size(self) -> int:
         """Calculate the size of each frame in bytes (binary) or number of lines (text)."""
         if self.is_binary:
-            frame_size = 
+            frame_size = (6 + 3 * self._number_of_atoms * (self._trajectory_key + 1)) * HISTORYConstants.BYTES_PER_FLOAT
+            + HISTORYConstants.BYTES_PER_INT * (1 + self._number_of_atoms)
         else:
-            frame_size = 
+            frame_size = (2 + self._trajectory_key) * self._number_of_atoms
         return (
             frame_size
         )
@@ -644,7 +657,6 @@ class HISTORYFile(ioFile):
 
     def _calculate_header_size(self) -> int:
         """Calculate the total header size in bytes or lines."""
-
         if self._is_binary:
             header_size = HISTORYConstants.INITIAL_HEADER_SIZE 
             + self._number_of_species * (8 + 3 * HISTORYConstants.BYTES_PER_FLOAT + HISTORYConstants.BYTES_PER_INT) 
@@ -657,91 +669,6 @@ class HISTORYFile(ioFile):
             header_size
         )  
     # end of _calculate_header_size()
-
-#    def _fort_read_bin(
-#        self, input_file: BinaryIO, format_string: str
-#    ) -> Tuple[Union[tuple, np.ndarray], int, int]:
-#        """
-#        Read binary data from a Fortran-style record.
-#
-#        Parameters
-#        ----------
-#        input_file : BinaryIO
-#            Binary file object
-#        format_string : str
-#            Format string for unpacking
-#
-#        Returns
-#        -------
-#        tuple
-#            Contains:
-#            - Unpacked data (as tuple or numpy array)
-#            - Record length
-#            - Status code (0 for success)
-#
-#        Raises
-#        ------
-#        ValueError
-#            If record lengths don't match
-#        """
-#        endian_prefix = DCDConstants.BIG_ENDIAN_PREFIX if self.is_big_endian else DCDConstants.LITTLE_ENDIAN_PREFIX
-#        integer_format = f"{endian_prefix}i"
-#
-#        record_length = struct.unpack(integer_format, input_file.read(DCDConstants.RECORD_MARKER_SIZE))[0]
-#
-#        if (record_length - struct.calcsize(format_string.replace(",", " "))) > 0:
-#            num_remarks = np.fromfile(
-#                input_file, dtype=np.dtype(integer_format), count=1
-#            )[0]
-#            remark_format = np.dtype(f"{endian_prefix}80B")
-#
-#            data = [num_remarks] + [
-#                list(np.fromfile(input_file, dtype=remark_format, count=1)[0])
-#                for _ in range(num_remarks)
-#            ]
-#            data = tuple(data)
-#        else:
-#            if "," in format_string:
-#                formats = format_string.split(",")
-#                data = []
-#                for fmt in formats:
-#                    fmt = fmt.strip()
-#                    count = 1
-#                    if fmt[0].isdigit():
-#                        # Handle cases like "4B" or "6d"
-#                        for i, c in enumerate(fmt):
-#                            if not c.isdigit():
-#                                count = int(fmt[:i])
-#                                fmt = fmt[i:]
-#                                break
-#                    dtype = np.dtype(f"{endian_prefix}{fmt}")
-#                    chunk = np.fromfile(input_file, dtype=dtype, count=count)
-#                    data.append(chunk)
-#                data = tuple(d[0] if len(d) == 1 else d for d in data)
-#            else:
-#                count = 1
-#                if format_string[0].isdigit():
-#                    for i, c in enumerate(format_string):
-#                        if not c.isdigit():
-#                            count = int(format_string[:i])
-#                            format_string = format_string[i:]
-#                            break
-#                dtype = np.dtype(f"{endian_prefix}{format_string}")
-#                data = np.fromfile(input_file, dtype=dtype, count=count)
-#                if len(data) == 1:
-#                    data = data[0]
-#
-#        end_record = struct.unpack(integer_format, input_file.read(DCDConstants.RECORD_MARKER_SIZE))[0]
-#
-#        if end_record != record_length:
-#            raise ValueError(
-#                f"Record length mismatch: {record_length} != {end_record}"
-#                f" (format: '{format_string}')"
-#            )
-#
-#        return data, record_length, 0
-#
-    # end of _fort_read_bin()
 
 # end of class HISTORYFile
 

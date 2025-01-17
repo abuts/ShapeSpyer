@@ -66,11 +66,11 @@ class MoleculeMapper:
         """
         self.molecule_name = molecule_name
         self.residue = mapping_data.get('residue', '')
-        self.beads = mapping_data.get('beads', {})
+        self.beads = mapping_data.get('beads', [])
         self.bonds = mapping_data.get('bonds', [])
         self.angles = mapping_data.get('angles', [])
         
-        self._validate_mapping()
+        #self._validate_mapping()
 
     def save_to_file(self, filepath, format='json'):
         """

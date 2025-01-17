@@ -135,7 +135,7 @@ class MartiniMappingConverter:
         - Angle definitions from [angles] section
         Updates the instance's beads, bonds, and angles attributes
         """
-        print(f"\nitp_topology = {itp_topology}\n")
+        print(f"\nitp_topology.beads = {itp_topology.beads}\n")
         # Update bead information
         for bead_name, bead_data in itp_topology.beads.items():
             if bead_name in self._topology.beads:

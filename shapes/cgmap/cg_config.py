@@ -12,7 +12,7 @@ The module contains class CoarseGrainer
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
 
 ##################################################
-#                                                # 
+#                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
@@ -35,6 +35,7 @@ from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
 from shapes.cgmap.molecule_mapper import MoleculeMapper
 from shapes.cgmap.convert_mapping import MartiniMappingConverter
+from shapes.ioports.iotop import ITPTopology
 
 
 class CoarseGrainer:
@@ -65,9 +66,13 @@ class CoarseGrainer:
             Atomic mass of the atom. Defaults to 12.0 if the atom is not found.
         """
         is_element, element = Chemistry.isElement(atom_name)
-        return Chemistry.etable[element]['mau'] if is_element and element in Chemistry.etable else 12.0
+        return (
+            Chemistry.etable[element]["mau"]
+            if is_element and element in Chemistry.etable
+            else 12.0
+        )
 
-    def calculate_bead_mass(self, atoms: list) -> float:
+    def calculate_bead_mass(self, atoms: list, weights: list) -> float:
         """
         Calculate the total mass of a bead based on its constituent atoms.
 
@@ -81,7 +86,10 @@ class CoarseGrainer:
         float
             Total mass of the bead.
         """
-        return sum(self.get_atom_mass(atom) for atom in atoms)
+
+        return sum(
+            self.get_atom_mass(atom) * weight for atom, weight in zip(atoms, weights)
+        )
 
     def coarse_grain_molecule(self, molecule: Molecule, residue_name: str) -> Molecule:
         """
@@ -109,32 +117,49 @@ class CoarseGrainer:
         beads = self.mapper.get_beads_for_residue(residue_name)
 
         for i, bead in enumerate(beads):
-            bead_name = bead['name']
-            bead_mols.append(Molecule(i, aname=bead_name))
+            bead_name = bead["name"]
+            bead_atoms = bead["atoms"]
+            bead_weights = bead["weights"]
+            print(f"\nProcessing bead {bead_name} (#{i}):")
+            print("----------------------------------------")
+            print("Atom contributions:")
+            print("Atom Name | Weight | Position | Mass | Weighted Position")
+
+            bead_mol = Molecule(i, aname=bead_name)
+            bead_mols.append(bead_mol)
 
             for atom in molecule:
-                if atom.name in bead['atoms']:
+                if atom.name in bead_atoms:
+                    atom_index = bead_atoms.index(atom.name)
+                    weight = bead_weights[atom_index]
                     bead_mols[-1].addItem(atom)
-                    print(f"Added {atom} to CG bead {bead_name} # {i}")
+                    print(
+                        f"Added {atom} to CG bead {bead_name} # {i} with weight {weight}"
+                    )
 
-            bead_mass = sum(self.get_atom_mass(atom_name) for atom_name in bead['atoms'])
-
+            bead_mass = self.calculate_bead_mass(bead_atoms, bead_weights)
             cg_atom = Atom(
                 bead_name,
-                bead['type'],
+                bead["type"],
                 bead_mass,
-                bead.get('charge', 0.0),
+                bead.get("charge", 0.0),
                 i,
-                bead_mols[-1].getRvec(isupdate=True)
+                bead_mols[-1].getRvec(isupdate=True),
             )
             cg_mol.addItem(cg_atom)
             print(f"\nAdded CG bead {cg_atom} with calculated mass {bead_mass}")
 
         cg_mol.getRvecs(isupdate=True)
         print(f"\nCreated CG {cg_mol}\n")
+        print(f"\nFinal CG molecule summary:")
+        print(f"Total beads: {len(cg_mol.items)}")
+        print(f"Molecular mass: {sum(atom.mass for atom in cg_mol.items)}")
+        print(f"Center of geometry: {cg_mol.getRcog()}")
         return cg_mol
 
-    def write_system_to_pdb(self, filename: str, molset: MoleculeSet, box: list, lscale=1.0) -> None:
+    def write_system_to_pdb(
+        self, filename: str, molset: MoleculeSet, box: list, lscale=1.0
+    ) -> None:
         """
         Write the coarse-grained system to a PDB file.
 
@@ -149,7 +174,7 @@ class CoarseGrainer:
         lscale : float, optional
             Scaling factor for box dimensions (default is 1.0).
         """
-        pdb = pdbFile(filename, fmode='w')
+        pdb = pdbFile(filename, fmode="w")
         remarks = f"Coarse Grained {molset.name} System"
         molsets = [molset]
 
@@ -162,7 +187,9 @@ class CoarseGrainer:
 
         pdb.close()
 
-    def write_system_to_gro(self, filename: str, molset: MoleculeSet, box: list, lscale=1.0) -> None:
+    def write_system_to_gro(
+        self, filename: str, molset: MoleculeSet, box: list, lscale=0.1
+    ) -> None:
         """
         Write the coarse-grained system to a GRO file.
 
@@ -177,7 +204,7 @@ class CoarseGrainer:
         lscale : float, optional
             Scaling factor for box dimensions (default is 1.0).
         """
-        gro = groFile(filename, fmode='w')
+        gro = groFile(filename, fmode="w")
         remarks = f"Coarse Grained {molset.name} System"
         molsets = [molset]
 
@@ -216,19 +243,30 @@ def process_system(finp: str, fout: str, mapping_file: str) -> MoleculeSet:
     box = []
 
     # Determine if input and output files are GRO or PDB
-    inp_gro = (finp[-4:] == '.gro')
-    out_gro = (fout[-4:] == '.gro')
+    inp_gro = finp[-4:] == ".gro"
+    out_gro = fout[-4:] == ".gro"
 
+    # TODO - CHECK LSCALE
     # Read the atomistic configuration
     lscale_out = 1.0
+
+    # TODO get resnames from mapping files
+
+    cg = CoarseGrainer(mapping_file)
+    cg_molset = MoleculeSet(0, name="CG_System", type="coarse-grained")
+    residues_in_mapping = list(cg.mapper.get_all_residues())
     if inp_gro:
         gro = groFile(finp)
-        success = gro.readInMols(remarks, molecules, box, resnames=("ALL",), resids=("ALL",))
+        success = gro.readInMols(
+            remarks, molecules, box, resnames=residues_in_mapping, resids=("ALL",)
+        )
         if not out_gro:
             lscale_out = 10.0
     else:
         pdb = pdbFile(finp)
-        success = pdb.readInMols(remarks, molecules, box, resnames=("ALL",), resids=("ALL",))
+        success = pdb.readInMols(
+            remarks, molecules, box, resnames=residues_in_mapping, resids=("ALL",)
+        )
         if out_gro:
             lscale_out = 0.1
 
@@ -241,7 +279,9 @@ def process_system(finp: str, fout: str, mapping_file: str) -> MoleculeSet:
 
     # Ensure the box has three dimensions
     if not box or len(box) < 3:
-        print("Warning: No valid box dimensions found in the input file. Using default box dimensions (10.0, 10.0, 10.0)")
+        print(
+            "Warning: No valid box dimensions found in the input file. Using default box dimensions (10.0, 10.0, 10.0)"
+        )
         box = [10.0, 10.0, 10.0]  # Default box dimensions
 
     if box:
@@ -250,9 +290,6 @@ def process_system(finp: str, fout: str, mapping_file: str) -> MoleculeSet:
     else:
         print("No box size found in the input file")
         return None, None
-
-    cg = CoarseGrainer(mapping_file)
-    cg_molset = MoleculeSet(0, name="CG_System", type="coarse-grained")
 
     total_mols = sum(len(molset.items) for molset in molecules)
     processed_mols = 0
@@ -264,18 +301,26 @@ def process_system(finp: str, fout: str, mapping_file: str) -> MoleculeSet:
                 cg_mol = cg.coarse_grain_molecule(molecule, residue_name)
                 cg_molset.addItem(cg_mol)
                 processed_mols += 1
-                print(f"\rProcessing {residue_name} molecules: {processed_mols}/{total_mols}", end="")
+                print(
+                    f"\rProcessing {residue_name} molecules: {processed_mols}/{total_mols}",
+                    end="",
+                )
 
     # Write the coarse-grained configuration
     if out_gro:
-        cg.write_system_to_gro(fout, cg_molset, box[:3], lscale=lscale_out)
+        for mol in cg_molset:
+            mol.moveBy(-Vec3(*box) * 0.5)
+
+        cg.write_system_to_gro(fout, cg_molset, box, lscale=lscale_out)
     else:
         cg.write_system_to_pdb(fout, cg_molset, box, lscale=lscale_out)
 
     return cg_molset
 
 
-def convert_martini_mapping(map_file_path: str, itp_file_path: str, output_path: str) -> str:
+def convert_martini_mapping(
+    map_file_path: str, itp_file_path: str, output_path: str
+) -> str:
     """
     Convert Martini mapping files to JSON format and return the path to the JSON file.
 
@@ -294,17 +339,16 @@ def convert_martini_mapping(map_file_path: str, itp_file_path: str, output_path:
         Path to the generated JSON mapping file.
     """
     converter = MartiniMappingConverter()
-    
-    with open(map_file_path, 'r') as f:
+
+    with open(map_file_path, "r") as f:
         converter.parse_map_file(f.read())
-    
-    with open(itp_file_path, 'r') as f:
-        converter.parse_itp_file(f.read())
-    
+    itp_topology = ITPTopology(itp_file_path, "r")
+    converter.update_from_itp(itp_topology)
+
     output_data = converter.to_json()
-    with open(output_path, 'w') as f:
+    with open(output_path, "w") as f:
         json.dump(output_data, f, indent=2)
-    
+
     return output_path
 
 
@@ -312,16 +356,25 @@ def main():
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    parser = argparse.ArgumentParser(description="Coarse-grain a molecular system using either a JSON mapping file or .map/.itp files.")
-    parser.add_argument("input_file", help="Path to the input structure file (e.g., .gro or .pdb)")
-    parser.add_argument("output_file", help="Path to the output coarse-grained file (e.g., .gro or .pdb)")
+    parser = argparse.ArgumentParser(
+        description="Coarse-grain a molecular system using either a JSON mapping file or .map/.itp files."
+    )
+    parser.add_argument(
+        "input_file", help="Path to the input structure file (e.g., .gro or .pdb)"
+    )
+    parser.add_argument(
+        "output_file",
+        help="Path to the output coarse-grained file (e.g., .gro or .pdb)",
+    )
     parser.add_argument("--json", help="Path to the JSON mapping file")
     parser.add_argument("--map", help="Path to the .map file (requires --itp)")
     parser.add_argument("--itp", help="Path to the .itp file (requires --map)")
     args = parser.parse_args()
 
     if not args.json and not (args.map and args.itp):
-        print("Error: You must provide either a JSON mapping file or both .map and .itp files.")
+        print(
+            "Error: You must provide either a JSON mapping file or both .map and .itp files."
+        )
         sys.exit(1)
 
     if args.json and (args.map or args.itp):

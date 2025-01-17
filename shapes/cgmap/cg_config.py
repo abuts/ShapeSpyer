@@ -300,7 +300,8 @@ def convert_martini_mapping(map_file_path: str, itp_file_path: str, output_path:
     
     with open(itp_file_path, 'r') as f:
         converter.parse_itp_file(f.read())
-    
+        #converter.update_from_itp(f.read())
+
     output_data = converter.to_json()
     with open(output_path, 'w') as f:
         json.dump(output_data, f, indent=2)

@@ -35,14 +35,12 @@ from shapes.ioports.iofiles import ioFile
 #TODO - Move into separate classes? 
 
 
-
 @dataclass
 class TopologyParameters:
     """Data class to store topology parameters."""
     
     # TODO Fix class to handle more info
-    
-    
+
     residue: str = ""
     molecule: str = ""
     nrexcl: int = 3 
@@ -51,7 +49,6 @@ class TopologyParameters:
     angles: List[List] = None
     dihedrals: List[List] = None
     impropers: List[List] = None
-    
 
     def __post_init__(self):
         """Initialise empty containers if None so can write to an empty file."""
@@ -211,8 +208,6 @@ class ITPTopology(Topology):
     
     """
 
-
-       
     def __init__(self, filepath: Union[str, Path, None] = None, mode: str = 'r'):
         """
         Initialise the ITP topology.
@@ -240,7 +235,6 @@ class ITPTopology(Topology):
             # Read file if in read mode
             if mode == "r":
                 self.read()
-
 
     def read(self) -> None:
         """
@@ -289,8 +283,6 @@ class ITPTopology(Topology):
             # Required by iofiles class
             if self.is_open():
                 self.close()
-
-
 
     def _parse_atoms(self, line: str) -> None:
         """
@@ -914,7 +906,7 @@ class PSFTopology(Topology):
         PSF_SECTIONS = ['NATOM', 'NBOND', 'NTHETA', 'NPHI', 'NIMPHI', 'NDON', 'NACC', 'NGRP', 'MOLNT']
         return '!' in line and any(section in line for section in PSF_SECTIONS)
 
-    def _parse_section_header(self, line: str) -> tuple[str, int]:
+    def _parse_section_header(self, line: str) -> tuple: #[str, int]:
         """
         Parse section header to get type and count.
 
@@ -1309,7 +1301,7 @@ class PSFTopology(Topology):
                         f"{bead_data.get('mass', DEFAULT_MASS):>10.4f}\n")
             self._fio.write(atom_line)
 
-    def _sort_dihedrals(self) -> tuple[list, list]:
+    def _sort_dihedrals(self) -> tuple: #[list, list]:
         """
         Sort dihedrals into proper and improper based on their function type.
 

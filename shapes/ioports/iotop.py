@@ -914,7 +914,7 @@ class PSFTopology(Topology):
         PSF_SECTIONS = ['NATOM', 'NBOND', 'NTHETA', 'NPHI', 'NIMPHI', 'NDON', 'NACC', 'NGRP', 'MOLNT']
         return '!' in line and any(section in line for section in PSF_SECTIONS)
 
-    def _parse_section_header(self, line: str) -> tuple[str, int]:
+    def _parse_section_header(self, line: str) -> tuple: #[str, int]:
         """
         Parse section header to get type and count.
 
@@ -1309,7 +1309,7 @@ class PSFTopology(Topology):
                         f"{bead_data.get('mass', DEFAULT_MASS):>10.4f}\n")
             self._fio.write(atom_line)
 
-    def _sort_dihedrals(self) -> tuple[list, list]:
+    def _sort_dihedrals(self) -> tuple: #[list, list]:
         """
         Sort dihedrals into proper and improper based on their function type.
 

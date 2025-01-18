@@ -500,7 +500,9 @@ class groFile(ioFile):
                 nout += len(mol)
 
         print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
-              f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
+              f"from line # {str(self._lnum)} with {nout} atoms in total ...")
+        # print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
+        #       f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
         gbox  = Vec3(*gbox)*lenscale
         hbox  = gbox*0.5

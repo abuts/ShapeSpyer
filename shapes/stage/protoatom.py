@@ -124,6 +124,7 @@ class Atom(object):
         True - if the atom mass has been successfully (re-)set to the corresponding element's mass
         False - otherwise
         """
+        # TODO: similar method for setting atom mass from topology / force-field
         atype = self.name
         if len(atype) > 1:
             atype = atype[0:2].capitalize()

@@ -298,7 +298,7 @@ class AtomSet(Atom):
         """
         **Attempts to assign atom masses** from the periodic table (see module mendeleyev.Chemistry).
         If any atom is not found in the periodic table (by the first one or two letters of its name),
-        the total mass of AtomSet remains the same, as it was prior to the call.
+        all atom masses are reset to 1.0 and the total mass of AtomSet is set to float(self.nitems).
 
         If successful, total mass of AtomSet `self.mass` is updated
         (`self.rvec` and `self.rcog` still need to be updated!).
@@ -308,6 +308,7 @@ class AtomSet(Atom):
         True - if the total mass has been successfully (re-)set by summing up the corresponding elements' masses.
         False - otherwise.
         """
+        # TODO: similar method for setting atom masses from topology / force-field
         success = False
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -320,6 +321,10 @@ class AtomSet(Atom):
                 mass += atom.getMass()
             if success:
                 self.mass = mass
+            else:
+                for atom in self.items:
+                    atom.setMass(1.0)
+                self.mass = float(self.nitems)
         self.isMassElems = success
         return success
 

@@ -72,7 +72,7 @@ class ioFile(object):
 
 
     def open(self, fmode: str = 'r'):
-        if fmode not in ['r','w','a']:
+        if fmode not in ['r','w','a', 'rb', 'wb', 'ab']:
             print(f"{self.__class__.__name__}:: Oops! Unknown mode '{fmode}' "
                   f"while trying to open file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
@@ -81,7 +81,10 @@ class ioFile(object):
                   f"in '{fmode}' mode ...")
             self.close()
         try:
-            self._fio = open(self._fname, fmode, encoding='utf-8')
+            if fmode.endswith('b'):
+                self._fio = open(self._fname, fmode)
+            else:
+                self._fio = open(self._fname, fmode, encoding='utf-8')
         except (IOError, EOFError) as err:
             print(f"{self.__class__.__name__}:: Oops! Could not open file '{self._fname}'"
                   f" in mode '{fmode}' - FULL STOP!!!\n")

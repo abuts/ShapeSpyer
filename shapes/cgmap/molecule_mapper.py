@@ -26,11 +26,12 @@ The module contains class MoleculeMapper
 import yaml
 import json
 from pathlib import Path
+from typing import Dict, List, Set, Tuple, Union
 
 
 class MoleculeMapper:
     @classmethod
-    def from_file(cls, filepath):
+    def from_file(cls, filepath: Union[str, Path]) -> "MoleculeMapper":
         """
         Create a MoleculeMapper instance from either a JSON or YAML file.
 
@@ -48,6 +49,8 @@ class MoleculeMapper:
         ------
         ValueError
             If the file format is not supported or file cannot be parsed
+        FileNotFoundError
+            If the file does not exist
         """
         filepath = Path(filepath)
 
@@ -77,7 +80,7 @@ class MoleculeMapper:
 
         return cls(molecule_name, molecule_data)
 
-    def __init__(self, molecule_name, mapping_data):
+    def __init__(self, molecule_name: str, mapping_data: Dict):
         """
         Initialize molecular mapping from configuration data.
 
@@ -96,7 +99,7 @@ class MoleculeMapper:
         self.angles = mapping_data.get("angles", [])
         self._validate_mapping()
 
-    def is_valid_residue(self, res_name):
+    def is_valid_residue(self, res_name: str) -> bool:
         """
         Check if a residue is supported by this molecular mapping.
 
@@ -112,7 +115,7 @@ class MoleculeMapper:
         """
         return not self.residue or res_name in self.residue
 
-    def save_to_file(self, filepath, format="json"):
+    def save_to_file(self, filepath: Union[str, Path], format: str = "json") -> None:
         """
         Save the molecular mapping to a file in either YAML or JSON format.
 
@@ -139,55 +142,91 @@ class MoleculeMapper:
             else:
                 raise ValueError(f"Unsupported format: {format}. Use 'yaml' or 'json'.")
 
-    def _validate_mapping(self):
+        # end of save_to_file()
+
+    def _validate_mapping(self) -> None:
         """
         Validate molecular mapping configuration for consistency and completeness.
         """
         required_bead_fields = ["atoms", "weights", "type", "charge", "mass"]
 
-        # for bead_name, bead_data in self.beads.items():
         for bead in self.beads:
             bead_name = bead["name"]
-            bead_data = bead
             missing_fields = [
-                field for field in required_bead_fields if field not in bead_data
+                field for field in required_bead_fields if field not in bead
             ]
             if missing_fields:
                 raise ValueError(
                     f"Bead {bead_name} missing required fields: {missing_fields}"
                 )
 
-            if not isinstance(bead_data["atoms"], list):
+            if not isinstance(bead["atoms"], list):
                 raise ValueError(f"Atoms for bead {bead_name} must be a list")
 
-        # TODO: fix self._validate_connectivity()
-        #self._validate_connectivity()
+        self._validate_connectivity()
 
-    def _validate_connectivity(self):
+        # end of _validate_mapping()
+
+    def _validate_connectivity(self) -> None:
         """
         Validate molecular connectivity by ensuring all bond and angle references exist.
+
+        Raises
+        ------
+        ValueError
+            If any bonds or angles reference non-existent beads or have invalid formats
         """
-        all_bead_names = set(self.beads.keys())
+        # Get all bead names
+        all_bead_names = {bead["name"] for bead in self.beads}
 
         # Check bonds
         for bond in self.bonds:
-            if len(bond) != 4:  # [bead1, bead2, length, function]
+            if len(bond) not in (4, 5):
+                raise ValueError(f"Invalid bond format: {bond}. ")
+
+            if bond[0] not in all_bead_names:
+                raise ValueError(f"Bond references non-existent bead: {bond[0]}")
+            if bond[1] not in all_bead_names:
+                raise ValueError(f"Bond references non-existent bead: {bond[1]}")
+
+            if not isinstance(bond[2], (int, float)):
+                raise ValueError(f"Bond length must be a number: {bond[2]}")
+
+            if not isinstance(bond[3], (int, str)):
                 raise ValueError(
-                    f"Invalid bond format: {bond}. Expected [bead1, bead2, length, function]"
+                    f"Bond function must be an integer or string: {bond[3]}"
                 )
-            if bond[0] not in all_bead_names or bond[1] not in all_bead_names:
-                raise ValueError(f"Bond references non-existent bead: {bond}")
+
+            if len(bond) == 5 and not isinstance(bond[4], dict):
+                raise ValueError(f"Bond metadata must be a dictionary: {bond[4]}")
 
         # Check angles
         for angle in self.angles:
-            if len(angle) != 5:  # [bead1, bead2, bead3, angle, function]
-                raise ValueError(
-                    f"Invalid angle format: {angle}. Expected [bead1, bead2, bead3, angle, function]"
-                )
-            if any(bead not in all_bead_names for bead in angle[:3]):
-                raise ValueError(f"Angle references non-existent bead: {angle}")
+            if len(angle) not in (5, 6):
+                raise ValueError(f"Invalid angle format: {angle}. ")
 
-    def get_bead_info(self, bead_name):
+            # Check if referenced beads exist
+            for i in range(3):
+                if angle[i] not in all_bead_names:
+                    raise ValueError(f"Angle references non-existent bead: {angle[i]}")
+
+            # Check if angle value is valid
+            if not isinstance(angle[3], (int, float)):
+                raise ValueError(f"Angle value must be a number: {angle[3]}")
+
+            # Check if function is valid - could be integer or string representation
+            if not isinstance(angle[4], (int, str)):
+                raise ValueError(
+                    f"Angle function must be an integer or string: {angle[4]}"
+                )
+
+            # If metadata is present, validate it's a dictionary
+            if len(angle) == 6 and not isinstance(angle[5], dict):
+                raise ValueError(f"Angle metadata must be a dictionary: {angle[5]}")
+
+        # end of _validate_connectivity()
+
+    def get_bead_info(self, bead_name: str) -> Dict:
         """
         Retrieve detailed information about a specific molecular bead.
 
@@ -201,9 +240,14 @@ class MoleculeMapper:
         dict
             Detailed bead configuration or empty dict if not found
         """
-        return self.beads.get(bead_name, {})
+        for bead in self.beads:
+            if bead["name"] == bead_name:
+                return bead
+        return {}
 
-    def get_bonds_containing_bead(self, bead_name):
+        # end of get_bead_info()
+
+    def get_bonds_containing_bead(self, bead_name: str) -> List:
         """
         Find all molecular bonds involving a specific bead.
 
@@ -219,7 +263,9 @@ class MoleculeMapper:
         """
         return [bond for bond in self.bonds if bead_name in bond[:2]]
 
-    def get_angles_containing_bead(self, bead_name):
+        # end of get_bonds_containing_bead()
+
+    def get_angles_containing_bead(self, bead_name: str) -> List:
         """
         Find all molecular angles involving a specific bead.
 
@@ -235,7 +281,9 @@ class MoleculeMapper:
         """
         return [angle for angle in self.angles if bead_name in angle[:3]]
 
-    def get_connected_beads(self, bead_name):
+        # end of get_angles_containing_bead()
+
+    def get_connected_beads(self, bead_name: str) -> Set[str]:
         """
         Identify all beads directly bonded to a specific bead.
 
@@ -257,7 +305,9 @@ class MoleculeMapper:
                 connected.add(bond[0])
         return connected
 
-    def calculate_mass(self, bead_name):
+        # end of get_connected_beads()
+
+    def calculate_mass(self, bead_name: str) -> float:
         """
         Get the mass of a molecular bead.
 
@@ -274,7 +324,9 @@ class MoleculeMapper:
         bead = self.get_bead_info(bead_name)
         return bead.get("mass", 0.0)
 
-    def get_bead_types(self):
+        # end of calculate_mass()
+
+    def get_bead_types(self) -> Set[str]:
         """
         Retrieve all unique bead types defined in the molecular mapping.
 
@@ -283,13 +335,24 @@ class MoleculeMapper:
         set
             Collection of unique bead type identifiers
         """
-        return set(bead["type"] for bead in self.beads.items())
+        return {bead["type"] for bead in self.beads}
 
-    def get_all_residues(self):
+        # end of get_bead_types()
 
+    def get_all_residues(self) -> List[str]:
+        """
+        Retrieve all unique residues defined in the molecular mapping.
+
+        Returns
+        -------
+        list
+            Collection of unique residue identifiers
+        """
         return list(set(bead.get("residue", "") for bead in self.beads))
 
-    def to_dict(self):
+        # end of get_all_residues()
+
+    def to_dict(self) -> Dict:
         """
         Convert the molecular mapping to a dictionary format.
 
@@ -307,10 +370,27 @@ class MoleculeMapper:
             }
         }
 
-    def get_beads_for_residue(self, residue):
-        return [bead for bead in self.beads if bead["residue"] == residue]
+        # end of to_dict()
 
-    def __str__(self):
+    def get_beads_for_residue(self, residue: str) -> List[Dict]:
+        """
+        Retrieve all beads associated with a specific residue.
+
+        Parameters
+        ----------
+        residue : str
+            Identifier of the residue
+
+        Returns
+        -------
+        list
+            List of beads associated with the specified residue
+        """
+        return [bead for bead in self.beads if bead.get("residue") == residue]
+
+        # end of get_all_residues()
+
+    def __str__(self) -> str:
         """
         Generate a string representation of the molecular mapping.
 
@@ -324,7 +404,9 @@ class MoleculeMapper:
             f"{len(self.bonds)} bonds, and {len(self.angles)} angles"
         )
 
-    def validate_atom_names(self, available_atoms):
+    def validate_atom_names(
+        self, available_atoms: Set[str]
+    ) -> Tuple[bool, List[Tuple[str, str]]]:
         """
         Verify that all referenced atoms exist in the available atom set.
 
@@ -339,8 +421,10 @@ class MoleculeMapper:
             (bool, list) - Validation success status and list of missing atoms
         """
         missing_atoms = []
-        for bead_name, bead_data in self.beads.items():
-            for atom in bead_data["atoms"]:
+        for bead in self.beads:
+            for atom in bead["atoms"]:
                 if atom not in available_atoms:
-                    missing_atoms.append((bead_name, atom))
+                    missing_atoms.append((bead["name"], atom))
         return len(missing_atoms) == 0, missing_atoms
+
+        # end of validate_atom_names()

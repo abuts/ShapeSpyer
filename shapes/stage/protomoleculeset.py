@@ -39,7 +39,6 @@ import sys
 
 from math import sin, cos, atan2, sqrt #, acos,
 from numpy import sum, zeros #, array, dot, cross, random, double
-
 from shapes.basics.globals import TINY, Pi #, InvM1
 from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry

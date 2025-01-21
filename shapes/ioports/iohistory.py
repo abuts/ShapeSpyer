@@ -44,10 +44,10 @@ import textwrap
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
 from dataclasses import dataclass
-from typing import BinaryIO, Tuple, List, Optional, Union
+from typing import Tuple, List, Optional
 import struct
 import numpy as np
-import numpy.typing as npt
+#import numpy.typing as npt
 import warnings
 import os
 
@@ -62,6 +62,7 @@ class CellParameters:
     alpha: float
     beta: float
     gamma: float
+    time: float
 
 
 # end of CellParameters
@@ -109,12 +110,13 @@ class HISTORYFile(ioFile):
         self._number_of_species: int = 0
         self._number_of_moltypes: int = 0
         self._number_of_bonds: int = 0
-        self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
-        self._atom_names: List[] = []
-        self._mol_names: List[] = []
+        #self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
+        self._frames: List[Tuple[CellParameters, np.ndarray]] = []
+        self._atom_names: List = []
+        self._mol_names: List = []
         self._atom_masses: List[float] = []
         self._atom_charges: List[float] = []
-        self._mol_numbers: List[] = []
+        self._mol_numbers: List = []
         self._bonds: List[Tuple[int, int]] = []
         self._is_binary: Optional[bool] = None
         self._is_big_endian: Optional[bool] = None
@@ -130,9 +132,9 @@ class HISTORYFile(ioFile):
             )
             HISTORYFile._warning_shown = True
 
-        # Either check extension or name includes 'HISTORY' - TO DO!
+        # Either check extension or name includes 'HISTORY'
 
-        if "HISTORY" not in self._fname or (self._ext != ".dlp" and self._ext != ".dlm"):
+        if "HISTORY" not in self._fname and (self._ext != ".dlp" and self._ext != ".dlm"):
             print(
                 f"{self.__class__.__name__}:: Wrong extension '{self._ext}' or file name for HISTORY file '{self._fname}' - FULL STOP!!!"
             )
@@ -258,8 +260,8 @@ class HISTORYFile(ioFile):
 
         print(f"\n=== Frame {frame_idx} Details ===")
 
-        # Time for frame in ps or tau: to add here
-        
+        print(f"\nFrame time = {cell_params.time:.3f}")
+
         print("\nUnit Cell Parameters:")
         print(f"a = {cell_params.a:.3f}")
         print(f"b = {cell_params.b:.3f}")
@@ -305,7 +307,8 @@ class HISTORYFile(ioFile):
     # end of number_of_atoms
 
     @property
-    def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
+    #def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
+    def frames(self) -> List[Tuple[CellParameters, np.array]]:
         """Get the trajectory frames data."""
         return self._frames
 
@@ -517,10 +520,26 @@ class HISTORYFile(ioFile):
 
     # end of _read_frames()
 
-    def _read_frame(self) -> Tuple[CellParameters, npt.NDArray]:
+    #def _read_frame(self) -> Tuple[CellParameters, npt.NDArray]:
+    def _read_frame(self) -> Tuple[CellParameters, np.ndarray]:
         """Read a single trajectory frame."""
         cell_params = self._read_cell_parameters()
         coordinates = self._read_coordinates()
+
+        # if no cell dimensions given, work them out from coordinate extents
+        if cell_params.a == 0.0 or cell_params.b == 0.0 or cell_params.c == 0.0:
+            xmax = np.max(coordinates[:, 0])
+            xmin = np.min(coordinates[:, 0])
+            ymax = np.max(coordinates[:, 1])
+            ymin = np.min(coordinates[:, 1])
+            zmax = np.max(coordinates[:, 2])
+            zmin = np.min(coordinates[:, 2])
+            xdim = 2.0*max(abs(xmax), abs(xmin))
+            ydim = 2.0*max(abs(ymax), abs(ymin))
+            zdim = 2.0*max(abs(zmax), abs(zmin))
+            cell_params.a = xdim
+            cell_params.b = ydim
+            cell_params.x = zdim
         return cell_params, coordinates
 
     # end of _read_frame()
@@ -553,32 +572,42 @@ class HISTORYFile(ioFile):
             # integration timestep and time for frame - only need last value
             line = self.input_file.readline()
             words = line.split()
+            self._lnum += 1
             #step = int(words[1])
             #megatm = int(words[2])
             #keytrj = int(words[3])
-            #imcon = int(words[4])
+            imcon = int(words[4])
             #tstep = float(words[5])
             time = float(words[6])
             # Read cell vectors for current frame
-            line = self.input_file.readline()
-            ax, ay, az = list(map(float, line.split()))
-            line = self.input_file.readline()
-            bx, by, bz = list(map(float, line.split()))
-            line = self.input_file.readline()
-            cx, cy, cz = list(map(float, line.split()))
+            # (if no boundaries, get hold of this information 
+            # later from maximum/minimum coordinates)
+            if imcon>0:
+                line = self.input_file.readline()
+                self._lnum += 1
+                ax, ay, az = list(map(float, line.split()))
+                line = self.input_file.readline()
+                self._lnum += 1
+                bx, by, bz = list(map(float, line.split()))
+                line = self.input_file.readline()
+                self._lnum += 1
+                cx, cy, cz = list(map(float, line.split()))
             # Convert cell vectors to length and angle parameters (a, b, c, α, β, γ)
-            a = np.sqrt(ax*ax+ay*ay+az*az)
-            b = np.sqrt(bx*bx+by*by+bz*bz)
-            c = np.sqrt(cx*cx+cy*cy+cz*cz)
-            alpha = np.degrees(np.arccos((bx*cx + by*cy + bz*cz)/(b*c)))
-            beta = np.degrees(np.arccos((ax*cx + ay*cy + az*cz)/(a*c)))
-            gamma = np.degrees(np.arccos((ax*bx + ay*by + az*bz)/(a*b)))
+                a = np.sqrt(ax*ax+ay*ay+az*az)
+                b = np.sqrt(bx*bx+by*by+bz*bz)
+                c = np.sqrt(cx*cx+cy*cy+cz*cz)
+                alpha = np.degrees(np.arccos((bx*cx + by*cy + bz*cz)/(b*c)))
+                beta = np.degrees(np.arccos((ax*cx + ay*cy + az*cz)/(a*c)))
+                gamma = np.degrees(np.arccos((ax*bx + ay*by + az*bz)/(a*b)))
+            else:
+                a = b = c = 0.0
+                alpha = beta = gamma = 90.0
 
-        return CellParameters(a, b, c, alpha, beta, gamma)
-
+        return CellParameters(a, b, c, alpha, beta, gamma, time)
     # end of _read_cell_parameters()
 
-    def _read_coordinates(self) -> npt.NDArray:
+    #def _read_coordinates(self) -> npt.NDArray:
+    def _read_coordinates(self) -> np.ndarray:
         """Read atomic coordinates."""
         coords = np.zeros((3, self._number_of_atoms))
         if self._is_binary:
@@ -596,7 +625,7 @@ class HISTORYFile(ioFile):
             # Read in data for each particle and assign coordinates
             for i in range(self._number_of_atoms):
                 framedata = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = (self._trajectory_key+1)*3)
-                part = gloindex[i]
+                part = gloindex[i]-1
                 coords[0:3, part] = framedata[0:3]
         else:
             # Check if need to read in atom names, masses and charges
@@ -611,8 +640,9 @@ class HISTORYFile(ioFile):
             # put in atom names, masses and charges
             for i in range(self._number_of_atoms):
                 line = self.input_file.readline()
+                self._lnum += 1
                 words = line.split()                
-                iatm = int(words[1])
+                iatm = int(words[1])-1
                 if atomdata:
                     atmnam = words[0]
                     weight = float(words[2])
@@ -622,13 +652,16 @@ class HISTORYFile(ioFile):
                     self._atom_charges[iatm] = charge
             # Read in line with atom coordinates and assign
                 line = self.input_file.readline()
-                atmcoord = list(map(map(float, line.split())))
+                self._lnum += 1
+                atmcoord = list(map(float, line.split()))
                 coords[0:3, iatm] = atmcoord[0:3]
             # If needed, read past atom velocities and forces
                 if self._trajectory_key>0:
                     line = self.input_file.readline()
+                    self._lnum += 1
                 if self._trajectory_key>1:
                     line = self.input_file.readline()
+                    self._lnum += 1
 
         return coords.T  # Return in shape (num_atoms, 3)
 
@@ -645,10 +678,12 @@ class HISTORYFile(ioFile):
     def _calculate_frame_size(self) -> int:
         """Calculate the size of each frame in bytes (binary) or number of lines (text)."""
         if self.is_binary:
-            frame_size = (6 + 3 * self._number_of_atoms * (self._trajectory_key + 1)) * HISTORYConstants.BYTES_PER_FLOAT
-            + HISTORYConstants.BYTES_PER_INT * (1 + self._number_of_atoms)
+            frame_size = (6 + 3 * self._number_of_atoms * (self._trajectory_key + 1)) * HISTORYConstants.BYTES_PER_FLOAT + \
+                         HISTORYConstants.BYTES_PER_INT * (1 + self._number_of_atoms)
         else:
-            frame_size = (2 + self._trajectory_key) * self._number_of_atoms
+            frame_size = 1 + (2 + self._trajectory_key) * self._number_of_atoms
+            if self._boundary_key>0:
+                frame_size += 3
         return (
             frame_size
         )
@@ -658,11 +693,11 @@ class HISTORYFile(ioFile):
     def _calculate_header_size(self) -> int:
         """Calculate the total header size in bytes or lines."""
         if self._is_binary:
-            header_size = HISTORYConstants.INITIAL_HEADER_SIZE 
-            + self._number_of_species * (8 + 3 * HISTORYConstants.BYTES_PER_FLOAT + HISTORYConstants.BYTES_PER_INT) 
-            + self._number_of_moltypes * 8 
-            + self._number_of_atoms * 4 * HISTORYConstants.BYTES_PER_INT 
-            + self._number_of_bonds * 2 * HISTORYConstants.BYTES_PER_INT
+            header_size = HISTORYConstants.INITIAL_HEADER_SIZE + \
+                          self._number_of_species * (8 + 3 * HISTORYConstants.BYTES_PER_FLOAT + HISTORYConstants.BYTES_PER_INT) + \
+                          self._number_of_moltypes * 8 + \
+                          self._number_of_atoms * 4 * HISTORYConstants.BYTES_PER_INT + \
+                          self._number_of_bonds * 2 * HISTORYConstants.BYTES_PER_INT
         else:
             header_size = 2
         return (
@@ -676,33 +711,36 @@ def _format_warning_message() -> str:
     """Format the beta warning message."""
     return textwrap.dedent(
         """
-    ⚠️  BETA SOFTWARE WARNING - DCD READER  ⚠️
-    =========================================
+    ⚠️  BETA SOFTWARE WARNING - HISTORY READER  ⚠️
+    =============================================
 
-    This DCD file reader is currently in BETA testing.
-    BEFORE using in production, please validate your DCD file:
+    This HISTORY file reader is currently in BETA testing.
+    BEFORE using in production, please validate your 
+    (DL_MESO_DPD) HISTORY file:
 
-    1. Copy your DCD file to the root directory:
-       cp your_trajectory.dcd /path/to/shapespyer
+    1. Run either the dlm-visualise-dcd.py script to convert
+       to a DCD trajectory file and PSF topology file:
+       python -m scripts/dlm-visualise-dcd.py --in your_HISTORY
 
-    2. Edit the test script:
-       vim /path/to/shapespyer/bench/io/test_dcd.py
-       
-       Change the line to include the path of the DCD file
-       
-       self.test_file = Path("./___YOUR DCD FILE HERE ___.dcd")
+    2. Open the resulting traject.dcd and traject.psf
+       files in your visualiser (e.g. VMD) to check the
+       trajectory, identify the coordinates of a given
+       particle etc.
 
-    3. Run the validation tests:
-       cd scripts
-       python -m test_dcd.py
+    If you have a DL_POLY_4/5 HISTORY file, open it 
+    directly in your visualiser and check particle 
+    coordinates. In a Python environment or test script:
 
-    The tests will compare results with:
-    - MDAnalysis (https://www.mdanalysis.org)
-    - MDTraj (http://mdtraj.org)
+        import shapes.ioports.iohistory as iohist
+        fhist = iohist.HISTORYFile(your_HISTORY)
+        print(fhist._frames[frame_number][1][particle_number])
+
+    to obtain the coordinates for particle_number
+    in frame_number. 
 
     To disable this warning:
         import warnings
-        warnings.filterwarnings('ignore', category=DCDFileWarning)
+        warnings.filterwarnings('ignore', category=HISTORYFileWarning)
     """
     )
 

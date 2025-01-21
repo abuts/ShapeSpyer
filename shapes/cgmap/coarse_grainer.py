@@ -271,7 +271,7 @@ class CoarseGrainer(object):
 
         if not success:
             print("Failed to read input file")
-            return None, None
+            return None
 
         # Ensure the box is valid
         if not box or len(box) < 3:
@@ -285,7 +285,7 @@ class CoarseGrainer(object):
             print(f"Read-in Box = {box_vec}")
         else:
             print("No box size found in the input file")
-            return None, None
+            return None
 
         n_sets = sum(len(molset.items) for molset in molsets)
         n_done = 0

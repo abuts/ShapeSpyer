@@ -26,7 +26,7 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 
 from abc import ABC, abstractmethod
 import numpy as np
-import numpy.typing as npt
+#import numpy.typing as npt
 from pathlib import Path
 from typing import Dict, Iterator, Union, List, Type, Tuple
 from dataclasses import dataclass
@@ -200,13 +200,13 @@ class Trajectory(ioFile, ABC):
         """
         return self._frames
 
-    def __iter__(self) -> Iterator[Tuple[CellParameters, npt.NDArray]]:
+    def __iter__(self) -> Iterator[Tuple[CellParameters, np.ndarray]]:
         """
         Iterate over frames, yielding tuples of (cell_parameters, coordinates).
 
         Returns
         -------
-        Iterator[Tuple[CellParameters, npt.NDArray]]
+        Iterator[Tuple[CellParameters, np.ndarray]]
             Iterator yielding cell parameters and coordinates for each frame
         """
         for frame in self._frames:
@@ -694,13 +694,13 @@ class DCDTrajectory(Trajectory):
 
         return CellParameters(a, b, c, alpha, beta, gamma)
 
-    def _read_coordinates(self) -> npt.NDArray:
+    def _read_coordinates(self) -> np.ndarray:
         """
         Read coordinates for current frame.
 
         Returns
         -------
-        npt.NDArray
+        np.ndarray
             Nx3 array of atomic coordinates
         """
         endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX

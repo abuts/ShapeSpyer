@@ -25,7 +25,6 @@ def main():
     parser.add_argument("--itp", help="Path to the .itp file (requires --map)")
     args = parser.parse_args()
 
-    #if not args.json and not (args.map and args.itp):
     if not args.json and not args.map:
         sys.exit(f"ERROR: You must provide either .json file "
                  f"or .map file (and optionally .itp file).")
@@ -37,8 +36,6 @@ def main():
     if args.map and not args.itp:
         print("WARNING: Only .map file provided, "
               "so bonds and angles will be omitted.")
-        # print("ERROR: You must provide both .map and .itp files.")
-        # sys.exit(1)
 
     if args.itp and not args.map:
         sys.exit("ERROR: You must provide .map file "

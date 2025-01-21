@@ -27,10 +27,9 @@ The module contains classes Frame(ABC) and DCDFrame
 
 from abc import ABC, abstractmethod
 import numpy as np
-import numpy.typing as npt
+#import numpy_typing as npt
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
-import numpy as np
 
 @dataclass
 class CellParameters:
@@ -140,7 +139,7 @@ class Frame(ABC):
     @classmethod
     def from_coordinates(cls,
                        cell_parameters: CellParameters,
-                       coordinates: npt.NDArray,
+                       coordinates: np.ndarray,
                        frame_type: Optional[str] = None) -> 'Frame':
         """
         Factory method to create frames from coordinates.
@@ -149,7 +148,7 @@ class Frame(ABC):
         ----------
         cell_parameters : CellParameters
             Unit cell parameters
-        coordinates : npt.NDArray
+        coordinates : np.ndarray
             Atomic coordinates (Nx3 array)
         frame_type : Optional[str]
             Frame type to create (e.g., '.dcd'). If None, uses default.
@@ -189,7 +188,7 @@ class Frame(ABC):
         return frame_class(cell_parameters, coordinates)
 
     @abstractmethod
-    def __init__(self, cell_parameters: CellParameters, coordinates: npt.NDArray):
+    def __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray):
         """
         Initialize frame.
 
@@ -197,7 +196,7 @@ class Frame(ABC):
         ----------
         cell_parameters : CellParameters
             Unit cell parameters
-        coordinates : npt.NDArray
+        coordinates : np.ndarray
             Atomic coordinates (Nx3 array)
         """
         pass
@@ -210,7 +209,7 @@ class Frame(ABC):
 
     @property
     @abstractmethod
-    def coordinates(self) -> npt.NDArray:
+    def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
         pass
 
@@ -279,7 +278,7 @@ class Frame(ABC):
 class DCDFrame(Frame):
     """DCD-specific frame implementation."""
 
-    def __init__(self, cell_parameters: CellParameters, coordinates: npt.NDArray):
+    def __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray):
         """
         Initialize DCD frame.
 
@@ -287,7 +286,7 @@ class DCDFrame(Frame):
         ----------
         cell_parameters : CellParameters
             Unit cell parameters
-        coordinates : npt.NDArray
+        coordinates : np.ndarray
             Atomic coordinates (Nx3 array)
 
         Raises
@@ -315,7 +314,7 @@ class DCDFrame(Frame):
         return self._cell_parameters
 
     @property
-    def coordinates(self) -> npt.NDArray:
+    def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
         return self._coordinates.copy()  # Return a copy to prevent modification
 

@@ -1,5 +1,4 @@
 import pytest
-from pathlib import Path
 from shapes.cgmap.molecule_mapper import MoleculeMapper
 
 

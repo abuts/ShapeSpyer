@@ -35,20 +35,13 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-import sys #, re #, yaml
-#import importlib.util
+import sys
 
 from math import sin, cos, atan2, sqrt #, acos,
-
-from jupyter_lsp.specs import julia
 from numpy import sum, zeros #, array, dot, cross, random, double
-from numpy.ma import array
-from samba.netcmd.common import is_printable_attr_val
-
-#from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc, pbc_rect, timing # #, isVec3Like #, pbc_cube
+from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 #from shapes.stage.protoatom import Atom

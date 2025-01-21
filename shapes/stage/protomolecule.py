@@ -47,7 +47,7 @@ from numpy import array, dot, sum #, cross, random, double
 from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc #,  isVec3Like,pbc_rect #, pbc_cube
+from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatomset import AtomSet

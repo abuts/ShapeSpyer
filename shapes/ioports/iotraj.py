@@ -26,10 +26,8 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 
 from abc import ABC, abstractmethod
 import numpy as np
-#import numpy.typing as npt
 from pathlib import Path
 from typing import Dict, Iterator, Union, List, Type, Tuple
-from dataclasses import dataclass
 import struct
 import os
 from shapes.ioports.ioframe import Frame, CellParameters

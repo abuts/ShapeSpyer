@@ -27,7 +27,6 @@ The module contains classes Frame(ABC) and DCDFrame
 
 from abc import ABC, abstractmethod
 import numpy as np
-#import numpy_typing as npt
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
 

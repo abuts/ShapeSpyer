@@ -47,7 +47,6 @@ from dataclasses import dataclass
 from typing import Tuple, List, Optional
 import struct
 import numpy as np
-#import numpy.typing as npt
 import warnings
 import os
 
@@ -63,8 +62,6 @@ class CellParameters:
     beta: float
     gamma: float
     time: float
-
-
 # end of CellParameters
 
 
@@ -77,7 +74,6 @@ class HISTORYConstants:
     EXPECTED_ENDIAN_VALUE: int = 1
     LITTLE_ENDIAN_PREFIX: str = "<"
     BIG_ENDIAN_PREFIX: str = ">"
-    
 # end of HISTORYConstants
 
 
@@ -85,8 +81,6 @@ class HISTORYFileWarning(Warning):
     """Custom warning class for HISTORY file handling."""
 
     pass
-
-
 
 
 class HISTORYFile(ioFile):
@@ -110,7 +104,6 @@ class HISTORYFile(ioFile):
         self._number_of_species: int = 0
         self._number_of_moltypes: int = 0
         self._number_of_bonds: int = 0
-        #self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
         self._frames: List[Tuple[CellParameters, np.ndarray]] = []
         self._atom_names: List = []
         self._mol_names: List = []
@@ -148,7 +141,6 @@ class HISTORYFile(ioFile):
             sys.exit(1)
 
         self.read_trajectory()
-
     # end of __init__()
 
     def get_frame_volume(self, frame_idx: int) -> float:
@@ -187,7 +179,6 @@ class HISTORYFile(ioFile):
         )
 
         return volume
-
     # end of get_frame_volume()
 
     def get_volume_statistics(self) -> dict:
@@ -212,7 +203,6 @@ class HISTORYFile(ioFile):
             "max": np.max(volumes),
             "volumes": volumes,
         }
-
     # end of get_volume_statistics()
 
     def get_coordinate_bounds(self, frame_idx: int) -> dict:
@@ -241,7 +231,6 @@ class HISTORYFile(ioFile):
             "y_min": np.min(coords[:, 1]),
             "z_min": np.min(coords[:, 2]),
         }
-
     # end of get_coordinate_bounds()
 
     def print_frame_details(self, frame_idx: int = 0) -> None:
@@ -281,7 +270,6 @@ class HISTORYFile(ioFile):
         print(f"Minimum x-coordinate: {bounds['x_min']:.3f}")
         print(f"Minimum y-coordinate: {bounds['y_min']:.3f}")
         print(f"Minimum z-coordinate: {bounds['z_min']:.3f}")
-
     # end of print_frame_details()
 
     def print_trajectory_statistics(self) -> None:
@@ -296,22 +284,18 @@ class HISTORYFile(ioFile):
         print(f"Standard deviation: {vol_stats['std']:.2f}")
         print(f"Minimum volume: {vol_stats['min']:.2f}")
         print(f"Maximum volume: {vol_stats['max']:.2f}")
-
     # end of print_trajectory_statistics()
 
     @property
     def number_of_atoms(self) -> int:
         """Get the number of atoms in the system."""
         return self._number_of_atoms
-
     # end of number_of_atoms
 
     @property
-    #def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
     def frames(self) -> List[Tuple[CellParameters, np.array]]:
         """Get the trajectory frames data."""
         return self._frames
-
     # end of frames
 
     @property
@@ -332,7 +316,6 @@ class HISTORYFile(ioFile):
         if self._is_big_endian is None:
             self._is_big_endian = not self._check_endianness()
         return self._is_big_endian
-
     # end of is_big_endian
 
     def read_trajectory(self) -> None:
@@ -363,7 +346,6 @@ class HISTORYFile(ioFile):
             with open(self._fname, "rt") as self.input_file:
                 self._read_header()
                 self._read_frames()
-
     # end of read_trajectory()
 
     def _read_header(self) -> None:
@@ -501,8 +483,6 @@ class HISTORYFile(ioFile):
             self._number_of_atoms = data[2]
             #numframe = data[3]
             self._file_size = data[4] # number of records/lines in HISTORY file
-
-
     # end of _read_header()
 
     def _read_frames(self) -> None:
@@ -517,10 +497,8 @@ class HISTORYFile(ioFile):
         for _ in range(num_frames):
             cell_params, coordinates = self._read_frame()
             self._frames.append((cell_params, coordinates))
-
     # end of _read_frames()
 
-    #def _read_frame(self) -> Tuple[CellParameters, npt.NDArray]:
     def _read_frame(self) -> Tuple[CellParameters, np.ndarray]:
         """Read a single trajectory frame."""
         cell_params = self._read_cell_parameters()
@@ -541,7 +519,6 @@ class HISTORYFile(ioFile):
             cell_params.b = ydim
             cell_params.x = zdim
         return cell_params, coordinates
-
     # end of _read_frame()
 
     def _read_cell_parameters(self) -> CellParameters:
@@ -606,7 +583,6 @@ class HISTORYFile(ioFile):
         return CellParameters(a, b, c, alpha, beta, gamma, time)
     # end of _read_cell_parameters()
 
-    #def _read_coordinates(self) -> npt.NDArray:
     def _read_coordinates(self) -> np.ndarray:
         """Read atomic coordinates."""
         coords = np.zeros((3, self._number_of_atoms))
@@ -664,7 +640,6 @@ class HISTORYFile(ioFile):
                     self._lnum += 1
 
         return coords.T  # Return in shape (num_atoms, 3)
-
     # end of _read_coordinates()
 
     def _check_endianness(self) -> bool:
@@ -672,7 +647,6 @@ class HISTORYFile(ioFile):
         with open(self._fname, "rb") as f:
             value = struct.unpack("<i", f.read(4))[0]
         return value == HISTORYConstants.EXPECTED_ENDIAN_VALUE
-
     # end of _check_endianness()
 
     def _calculate_frame_size(self) -> int:
@@ -687,7 +661,6 @@ class HISTORYFile(ioFile):
         return (
             frame_size
         )
-
     # end of _calculate_frame_size()
 
     def _calculate_header_size(self) -> int:
@@ -706,6 +679,7 @@ class HISTORYFile(ioFile):
     # end of _calculate_header_size()
 
 # end of class HISTORYFile
+
 
 def _format_warning_message() -> str:
     """Format the beta warning message."""
@@ -743,5 +717,4 @@ def _format_warning_message() -> str:
         warnings.filterwarnings('ignore', category=HISTORYFileWarning)
     """
     )
-
     # end of _format_warning_message()

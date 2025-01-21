@@ -25,8 +25,6 @@ The module contains class CoarseGrainer
 
 import sys
 import json
-#import argparse
-import re
 
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3

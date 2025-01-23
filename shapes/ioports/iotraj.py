@@ -28,6 +28,7 @@ from abc import ABC, abstractmethod
 import numpy as np
 from pathlib import Path
 from typing import Dict, Iterator, Union, List, Type, Tuple
+from dataclasses import dataclass
 import struct
 import os
 from shapes.ioports.ioframe import Frame, CellParameters
@@ -204,7 +205,7 @@ class Trajectory(ioFile, ABC):
 
         Returns
         -------
-        Iterator[Tuple[CellParameters, np.ndarray]]
+        Iterator[Tuple[CellParameters, np.NDArray]]
             Iterator yielding cell parameters and coordinates for each frame
         """
         for frame in self._frames:
@@ -698,7 +699,7 @@ class DCDTrajectory(Trajectory):
 
         Returns
         -------
-        np.ndarray
+        NDArray
             Nx3 array of atomic coordinates
         """
         endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX

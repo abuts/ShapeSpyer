@@ -22,8 +22,6 @@ The module contains class CoarseGrainer
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
-from numba import njit
-
 import sys
 import json
 from typing import List, Optional, Dict, Any, Tuple

@@ -41,6 +41,7 @@ from shapes.ioports.iotraj import DCDTrajectory, Trajectory
 import numpy as np
 from shapes.ioports.ioframe import DCDFrame, Frame, CellParameters
 
+
 class CoarseGrainer:
     """
     A class to perform coarse-graining of molecular systems.
@@ -54,34 +55,49 @@ class CoarseGrainer:
     """
 
     def __init__(self, fpath_map: str, fpath_itp: Optional[str] = None) -> None:
-        # Determine the mapping file to use
         if len(fpath_map) < 5:
             sys.exit(
                 f"CoarseGrainer:: ERROR: "
                 f"Too short file name: '{fpath_map}' - FULL STOP!"
             )
-        if fpath_map[-4:] == ".map":
-            if fpath_itp and isinstance(fpath_itp, str):
-                if fpath_itp[-4:] == ".itp":
-                    # Convert .map and .itp files to JSON
-                    fpath_map = self.cgmap_to_json(fpath_map, fpath_itp)
-                    print(f"CoarseGrainer:: Generated JSON mapping file: '{fpath_map}'")
-                else:
-                    sys.exit(
-                        f"CoarseGrainer:: ERROR: "
-                        f"Unsupported .itp file extension: '{fpath_itp}' - FULL STOP!"
-                    )
-            else:
-                fpath_map = self.cgmap_to_json(fpath_map)
-                # sys.exit(f"CoarseGrainer:: ERROR: " \
-                #          f"Name of .itp file is missing (to supplement .map file) - FULL STOP!")
-        if fpath_map[-4:] != "json":
+
+        if fpath_map.endswith(".map"):
+            if not fpath_itp:
+                sys.exit(
+                    f"CoarseGrainer:: ERROR: "
+                    f"ITP file required when using MAP file - FULL STOP!"
+                )
+            if not fpath_itp.endswith(".itp"):
+                sys.exit(
+                    f"CoarseGrainer:: ERROR: "
+                    f"Unsupported ITP file extension: '{fpath_itp}' - FULL STOP!"
+                )
+
+            # Read and parse .map file content
+            with open(fpath_map, "r") as f:
+                map_content = f.read()
+
+            converter = MartiniMappingConverter()
+            converter.parse_map_file(map_content)
+
+            itp_topology = ITPTopology.from_file(fpath_itp)
+            converter.update_from_itp(itp_topology)
+
+            json_data = converter.to_json()
+            self.mapper = MoleculeMapper(json_data)
+
+        elif (
+            fpath_map.endswith(".json")
+            or fpath_map.endswith(".yaml")
+            or fpath_map.endswith(".yml")
+        ):
+            self.mapper = MoleculeMapper.from_file(fpath_map)
+
+        else:
             sys.exit(
                 f"CoarseGrainer:: ERROR: "
-                f"Unsupported .json file extension: '{fpath_map}' - FULL STOP!"
+                f"Unsupported mapping file format: '{fpath_map}' - FULL STOP!"
             )
-
-        self.mapper = MoleculeMapper.from_file(fpath_map)
 
     def coarse_grain_trajectory(
         self, topology_file: str, trajectory_file: str, output_file: str
@@ -121,10 +137,14 @@ class CoarseGrainer:
                 cg_molsys = self._create_cg_system(molsets, box)
                 frames.append(self._create_frame(cg_molsys, cell_params))
 
-        return output_path
+        return output_file
+
     # end of cgmap_to_json()
 
     def coarse_grain_structure(self, structure_file: str, output_file: str) -> None:
+
+        input_is_gro = structure_file.lower().endswith(".gro")
+        output_is_gro = output_file.lower().endswith(".gro")
         if structure_file.endswith(".gro"):
             reader = groFile(structure_file)
         elif structure_file.endswith(".pdb"):
@@ -146,9 +166,20 @@ class CoarseGrainer:
         )
         if not success:
             raise RuntimeError(f"Failed to read structure file: {structure_file}")
+        # Recenter the system if input is .gro
+        if input_is_gro:
+            box_half = box * 0.5
+            for molset in molsets:
+                for mol in molset:
+                    mol.moveBy(-box_half)
+
+        if input_is_gro:
+            lscale_out = 10.0 if not output_is_gro else 1.0
+        else:
+            lscale_out = 0.1 if output_is_gro else 1.0
 
         cg_molsys = self._create_cg_system(molsets, box)
-        self._write_output(cg_molsys, box, output_file)
+        self._write_output(cg_molsys, box, output_file, lscale_out)
 
     def _create_cg_system(
         self, molsets: List[MoleculeSet], box: Vec3
@@ -197,7 +228,7 @@ class CoarseGrainer:
         return Frame.from_coordinates(cell_params, cg_coords_array, frame_type=".dcd")
 
     def _write_output(
-        self, cg_molsys: MolecularSystem, box: Vec3, output_file: str
+        self, cg_molsys: MolecularSystem, box: Vec3, output_file: str, lscale_out: float
     ) -> None:
         if output_file.endswith(".gro"):
             writer = groFile(output_file, fmode="w")
@@ -207,7 +238,9 @@ class CoarseGrainer:
             raise ValueError("Unsupported output file format. Use .gro or .pdb files.")
 
         remarks = f"Coarse Grained {cg_molsys.name} System"
-        success = writer.writeOutMols(remarks, box, cg_molsys.items)
+        success = writer.writeOutMols(
+            remarks, box, cg_molsys.items, lenscale=lscale_out
+        )
         if not success:
             raise RuntimeError(f"Failed to write output file: {output_file}")
         writer.close()

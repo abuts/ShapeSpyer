@@ -75,13 +75,13 @@ class MoleculeMapper:
             Configuration data containing bead definitions, bond connections,
             and angle constraints for molecular mapping
         """
-        self.residues = mapping_data  # Store all residues
+        print(mapping_data)
+        self.residues = mapping_data
         self._validate_mapping()
 
     def _validate_mapping(self) -> None:
         """Validate molecular mapping configuration for consistency and completeness."""
         required_bead_fields = ["atoms", "weights", "type", "charge", "mass"]
-
         for res_name, res_data in self.residues.items():
             for bead in res_data.get("beads", []):
                 bead_name = bead["name"]
@@ -95,57 +95,9 @@ class MoleculeMapper:
 
                 if not isinstance(bead["atoms"], list):
                     raise ValueError(f"Atoms for bead {bead_name} must be a list")
-
-            self._validate_connectivity(res_name)
-
-    def _validate_connectivity(self, res_name: str) -> None:
-        """
-        Validate molecular connectivity for a specific residue.
-
-        Parameters
-        ----------
-        res_name : str
-            Name of the residue to validate
-        """
-        residue = self.residues[res_name]
-        all_bead_names = {bead["name"] for bead in residue.get("beads", [])}
-
-        # Check bonds
-        for bond in residue.get("bonds", []):
-            if len(bond) not in (4, 5):
-                raise ValueError(f"Invalid bond format in {res_name}: {bond}")
-
-            if bond[0] not in all_bead_names:
-                raise ValueError(f"Bond references non-existent bead in {res_name}: {bond[0]}")
-            if bond[1] not in all_bead_names:
-                raise ValueError(f"Bond references non-existent bead in {res_name}: {bond[1]}")
-
-            if not isinstance(bond[2], (int, float)):
-                raise ValueError(f"Bond length must be a number in {res_name}: {bond[2]}")
-
-            if not isinstance(bond[3], (int, str)):
-                raise ValueError(f"Bond function must be an integer or string in {res_name}: {bond[3]}")
-
-            if len(bond) == 5 and not isinstance(bond[4], dict):
-                raise ValueError(f"Bond metadata must be a dictionary in {res_name}: {bond[4]}")
-
-        # Check angles
-        for angle in residue.get("angles", []):
-            if len(angle) not in (5, 6):
-                raise ValueError(f"Invalid angle format in {res_name}: {angle}")
-
-            for i in range(3):
-                if angle[i] not in all_bead_names:
-                    raise ValueError(f"Angle references non-existent bead in {res_name}: {angle[i]}")
-
-            if not isinstance(angle[3], (int, float)):
-                raise ValueError(f"Angle value must be a number in {res_name}: {angle[3]}")
-
-            if not isinstance(angle[4], (int, str)):
-                raise ValueError(f"Angle function must be an integer or string in {res_name}: {angle[4]}")
-
-            if len(angle) == 6 and not isinstance(angle[5], dict):
-                raise ValueError(f"Angle metadata must be a dictionary in {res_name}: {angle[5]}")
+            for bond in res_data.get("bonds", []):
+                if "id1" not in bond or "id2" not in bond:
+                    raise ValueError(f"Bond {bond.get('name')} missing id1/id2 in residue {res_name}")
 
     def get_bead_info(self, res_name: str, bead_name: str) -> Dict:
         """
@@ -163,10 +115,15 @@ class MoleculeMapper:
         dict
             Detailed bead configuration or empty dict if not found
         """
-        if res_name not in self.residues:
-            return {}
 
-        for bead in self.residues[res_name].get("beads", []):
+
+        if res_name not in self.residues:
+                return {}
+
+        res_data = self.residues[res_name]
+        beads = res_data.get("beads", [])
+
+        for bead in beads:
             if bead["name"] == bead_name:
                 return bead
         return {}
@@ -187,10 +144,33 @@ class MoleculeMapper:
         list
             All bond definitions containing the specified bead
         """
+
         if res_name not in self.residues:
-            return []
-        return [bond for bond in self.residues[res_name].get("bonds", [])
-                if bead_name in bond[:2]]
+                return []
+
+        res_data = self.residues[res_name]
+        beads = res_data.get("beads", [])
+        bonds = res_data.get("bonds", [])
+
+        bead_index = None
+        for i, bead in enumerate(beads):
+            if bead["name"] == bead_name:
+                bead_index = i
+                break
+
+        if bead_index is None:
+            return []  
+
+        relevant_bonds = []
+        for bond in bonds:
+            if bead_index in [bond["id1"], bond["id2"]]:
+                bond_data = bond.copy()
+                bond_data["bead1"] = beads[bond["id1"]]["name"]
+                bond_data["bead2"] = beads[bond["id2"]]["name"]
+                relevant_bonds.append(bond_data)
+
+        return relevant_bonds
+
     def is_valid_residue(self, residue_name: str) -> bool:
         """
         Check if a residue is valid in the mapping.
@@ -206,23 +186,25 @@ class MoleculeMapper:
             True if residue exists in mapping, False otherwise
         """
         return residue_name in self.residues
+
     def get_beads_for_residue(self, residue_name: str) -> List[Dict]:
-            """
-            Retrieve all beads associated with a specific residue.
+        """
+        Retrieve all beads associated with a specific residue.
 
-            Parameters
-            ----------
-            residue_name : str
-                Name of the residue
+        Parameters
+        ----------
+        residue_name : str
+            Name of the residue
 
-            Returns
-            -------
-            list
-                List of bead dictionaries for the specified residue
-            """
-            if residue_name not in self.residues:
-                return []
-            return self.residues[residue_name].get("beads", [])
+        Returns
+        -------
+        list
+            List of bead dictionaries for the specified residue
+        """
+        if residue_name not in self.residues:
+            return []
+        return self.residues[residue_name].get("beads", [])
+
     def get_angles_containing_bead(self, res_name: str, bead_name: str) -> List:
         """
         Find all molecular angles involving a specific bead.
@@ -241,10 +223,13 @@ class MoleculeMapper:
         """
         if res_name not in self.residues:
             return []
-        return [angle for angle in self.residues[res_name].get("angles", [])
-                if bead_name in angle[:3]]
+        return [
+            angle
+            for angle in self.residues[res_name].get("angles", [])
+            if bead_name in angle[:3]
+        ]
 
-    def get_connected_beads(self, res_name: str, bead_name: str) -> Set[str]:
+    def get_connected_beads(self, res_name: str, bead_name: str) -> List[str]:
         """
         Identify all beads directly bonded to a specific bead.
 
@@ -261,14 +246,31 @@ class MoleculeMapper:
             Collection of bead identifiers directly connected to the specified bead
         """
         if res_name not in self.residues:
-            return set()
+            return []
 
-        connected = set()
-        for bond in self.residues[res_name].get("bonds", []):
-            if bond[0] == bead_name:
-                connected.add(bond[1])
-            elif bond[1] == bead_name:
-                connected.add(bond[0])
+        res_data = self.residues[res_name]
+
+        beads = res_data.get("beads", [])
+
+        connected = []
+
+
+        bead_index = None
+
+        for i, b in enumerate(beads):
+            if b["name"] == bead_name:
+                bead_index = i
+                break
+        if bead_index == None:
+            return connected
+
+        for bond in res_data.get("bonds", []):
+            id1, id2 = bond["id1"], bond["id2"]
+
+            if bead_index == id1:
+                connected.append(beads[id2]["name"])
+            elif bead_index == id2:
+                connected.append(beads[id1]["name"])
         return connected
 
     def get_all_residues(self) -> List[str]:

@@ -52,11 +52,11 @@ class MartiniMappingConverter:
     def __init__(self):
         """Initialize the MartiniMappingConverter instance."""
         self._topology = ITPTopology()
-        self.beads = []  # List of bead dictionaries
-        self.bonds = []  # List of bond definitions
-        self.angles = []  # List of angle definitions
-        self.residue_name = ""  # Name of the residue
-        self.molecule = ""  # Name of the molecule
+        self.beads = []  
+        self.bonds = [] 
+        self.angles = []
+        self.residue_name = ""  
+        self.molecule = ""  
 
     def parse_map_file(self, map_content: str) -> None:
         """
@@ -65,7 +65,7 @@ class MartiniMappingConverter:
         Parameters
         ----------
         map_content : str
-            Content of the .map file as string
+            Content of the .map file as string, not the file path!
 
         Notes
         -----
@@ -126,11 +126,6 @@ class MartiniMappingConverter:
                 }
             )
 
-        # Debugging: Print bead map for verification
-        # print(f"\nparse_map_file(): Beads from mapping file:")
-        # for item in bead_map.items():
-        #     print(item)
-
         # end of parse_map_file()
 
     def update_from_itp(self, itp_topology: ITPTopology) -> None:
@@ -158,8 +153,6 @@ class MartiniMappingConverter:
             if bead_name in itp_topology.beads:
                 bead_data = itp_topology.beads[bead_name]
 
-                # Debugging: Print bead data to verify it contains charge and mass
-                # print(f"Updating bead {bead_name} with data: {bead_data}")
 
                 # Update bead properties only if the keys exist in bead_data
                 if "type" in bead_data:
@@ -170,9 +163,10 @@ class MartiniMappingConverter:
                     bead["mass"] = bead_data["mass"]
             else:
                 print(f"Warning: Bead {bead_name} not found in .itp file")
-
+        
         # Update bonds and angles
         self.bonds = itp_topology.bonds.copy()
+        
         self.angles = itp_topology.angles.copy()
 
         # end of update_from_itp()

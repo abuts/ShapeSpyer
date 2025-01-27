@@ -17,7 +17,7 @@ The module contains classes Topology(iofile, ABC), ITPTopology(Topology) and PSF
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#                                                #
+#                                                 #
 #  Contrib: Dr Saul Beck (c) 2024                #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
@@ -45,7 +45,7 @@ class TopologyParameters:
     molecule: str = ""
     nrexcl: int = 3 
     beads: Dict[str, Dict] = None
-    bonds: List[List] = None
+    bonds: List[Dict] = None
     angles: List[List] = None
     dihedrals: List[List] = None
     impropers: List[List] = None
@@ -95,9 +95,14 @@ class Topology(ioFile, ABC):
         return self._parameters.beads
 
     @property
-    def bonds(self) -> List[List]:
+    def bonds(self) -> Dict[str, Dict]:
         """Get bonds list."""
-        return self._parameters.bonds
+        return self._parameters.bonds 
+
+    @bonds.setter
+    def bonds(self, value):
+        """Set the bonds dictionary."""
+        self._parameters.bonds = value
 
     @property
     def angles(self) -> List[List]:
@@ -351,30 +356,32 @@ class ITPTopology(Topology):
         BOND_IDX_FORCE = 4
         MIN_BOND_FIELDS = 4
 
+
         parts = line.split()
         if len(parts) >= MIN_BOND_FIELDS:
             # Convert 1-based index to 0-based
             idx1, idx2 = int(parts[BOND_IDX_FIRST])-1, int(parts[BOND_IDX_SECOND])-1
             bfunc = parts[BOND_IDX_FUNC]
-            length = float(parts[BOND_IDX_LENGTH])
-            force = float(parts[BOND_IDX_FORCE]) if len(parts) > BOND_IDX_FORCE else 0.0
+            mean = float(parts[BOND_IDX_LENGTH])
+            fconst = float(parts[BOND_IDX_FORCE]) if len(parts) > BOND_IDX_FORCE else 0.0
             
             bead_names = list(self.beads.keys())
             if idx1 < len(bead_names) and idx2 < len(bead_names):
                 name1, name2 = bead_names[idx1], bead_names[idx2]
                 type1, type2 = self.beads[name1]["type"], self.beads[name2]["type"]
                 
-                self.bonds.append([
-                    name1,
-                    name2,
-                    length,
-                    bfunc,
-                    {
-                        "name": f"{name1}-{name2}",
-                        "type": f"{type1}-{type2}",
-                        "force": force
-                    }
-                ])
+                self._parameters.bonds.append({
+                "name": f"{name1}-{name2}", 
+                "type": f"{type1}-{type2}", 
+                "id1": idx1,                 
+                "id2": idx2,                 
+                "function": [bfunc, mean, fconst]  
+            })
+
+
+
+
+
 
     def _parse_angles(self, line: str) -> None:
         """
@@ -690,8 +697,6 @@ class ITPTopology(Topology):
         self._fio.write("\n")
 
     def _write_dihedrals_section(self) -> None:
-        
-        
         """
         Write the dihedrals section.
         

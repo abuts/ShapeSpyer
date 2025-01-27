@@ -344,3 +344,4 @@ class MoleculeMapper:
                 if atom not in available_atoms:
                     missing_atoms.append((bead_name, atom))
         return len(missing_atoms) == 0, missing_atoms
+

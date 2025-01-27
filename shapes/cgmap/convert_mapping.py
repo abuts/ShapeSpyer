@@ -1,11 +1,11 @@
 """
-.. module:: convert_mapping
+.. module:: MoleculeMapper
    :platform: Linux - tested, Windows (WSL Ubuntu) - NOT TESTED
-   :synopsis: Class for converting a .map and .itp file to a JSON mapping file.
+   :synopsis: Class for coarse-graining 
 
 .. moduleauthor:: Saul Beck <saul.beck[@]stfc.ac.uk>
 
-The module contains class MartiniMappingConverter 
+The module contains class MoleculeMapper 
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -23,156 +23,325 @@ The module contains class MartiniMappingConverter
 #                                                #
 ##################################################
 
-from shapes.ioports.iotop import ITPTopology
+import yaml
+import json
+from pathlib import Path
 
 
-class MartiniMappingConverter:
-    """
-    Converter for Martini mapping files to JSON format.
-
-    Handles parsing and conversion of .map and .itp files containing molecular mapping
-    information obtainable from the Martini Force Field Initiative website
-    https://cgmartini.nl/
-
-    Attributes
-    ----------
-    beads : Dictionary
-        Dictionary of bead dictionaries, each containing bead information
-    bonds : list
-        List of bond definitions between beads
-    angles : list
-        List of angle definitions between beads
-    residue_name : str
-        Name of the residue being mapped
-    """
-
-    def __init__(self):
-        self._topology = ITPTopology()
-        self.beads = {}
-        self.beads = []
-        self.bonds = []
-        self.angles = []
-        self.residue_name = ""
-        self.molecule = ""
-
-    def parse_map_file(self, map_content: str):
+class MoleculeMapper:
+    @classmethod
+    def from_file(cls, filepath):
         """
-        Parse .map file content to extract mapping information.
+        Create a MoleculeMapper instance from either a JSON or YAML file.
 
         Parameters
         ----------
-        map_content : str
-            Content of the .map file as string
+        filepath : str or Path
+            Path to the mapping file (either .json or .yaml/.yml)
 
-        Notes
-        -----
-        Processes the file content to extract:
-        - Residue name from [molecule] section
-        - Atom to bead mappings from [atoms] section
+        Returns
+        -------
+        MoleculeMapper
+            Initialised molecule mapper instance
+
+        Raises
+        ------
+        ValueError
+            If the file format is not supported or file cannot be parsed
         """
-        current_section = ""
-        atom_to_beads = {}
+        filepath = Path(filepath)
 
-        for line in map_content.split("\n"):
-            line = line.strip()
-            if not line or line.startswith(";"):
-                continue
+        if not filepath.exists():
+            raise FileNotFoundError(f"Mapping file not found: {filepath}")
 
-            if line.startswith("["):
-                current_section = line.strip("[]").strip()
-                continue
+        with open(filepath, "r") as f:
+            if filepath.suffix.lower() in [".yaml", ".yml"]:
+                try:
+                    mapping_data = yaml.safe_load(f)
+                except yaml.YAMLError as e:
+                    raise ValueError(f"Error parsing YAML file: {e}")
+            elif filepath.suffix.lower() == ".json":
+                try:
+                    mapping_data = json.load(f)
+                except json.JSONDecodeError as e:
+                    raise ValueError(f"Error parsing JSON file: {e}")
+            else:
+                raise ValueError(f"Unsupported file format: {filepath.suffix}")
 
-            if current_section == "molecule":
-                self.residue_name = line.strip()
-                self.molecule = line.strip()
-            elif current_section == "atoms":
-                parts = line.split()
-                if len(parts) >= 3:
-                    atom_name = parts[1]
-                    bead_assignments = parts[2:]
-                    atom_to_beads[atom_name] = bead_assignments
+        # Extract first key-value pair as molecule name and data
+        if len(mapping_data) != 1:
+            raise ValueError("Mapping file must contain exactly one molecule")
 
-        bead_map = {}  # (atom, weight)
-        for atom_name, bead_assignments in atom_to_beads.items():
-            bead_counts = {}
-            for bead_name in bead_assignments:
-                bead_counts[bead_name] = bead_counts.get(bead_name, 0) + 1
+        molecule_name = next(iter(mapping_data))
+        molecule_data = mapping_data[molecule_name]
 
-            total_counts = sum(bead_counts.values())
+        return cls(molecule_name, molecule_data)
 
-            for bead_name, count in bead_counts.items():
-                weight = count / total_counts
-                if bead_name not in bead_map:
-                    bead_map[bead_name] = []
-                bead_map[bead_name].append((atom_name, weight))
-
-        for bead_name, atom_weights in bead_map.items():
-            atoms, weights = zip(*atom_weights) if atom_weights else ([], [])
-            self.beads.append(
-                {
-                    "name": bead_name,
-                    "residue": self.residue_name,
-                    "atoms": atoms,
-                    "weights": weights,
-                    "type": "",
-                    "charge": 0.0,
-                    "mass": 0.0,
-                }
-            )
-
-        print(f"\nparse_map_file(): Beads from mapping file:")
-        for item in bead_map.items():
-            print(item)
-    # end of parse_map_file()
-
-    def update_from_itp(self, itp_topology: ITPTopology) -> None:
+    def __init__(self, molecule_name, mapping_data):
         """
-        Parse .itp file content to extract additional information.
+        Initialize molecular mapping from configuration data.
 
         Parameters
         ----------
-        itp_content : str
-            Content of the .itp file as string
-
-        Notes
-        -----
-        Processes the file content to extract:
-        - Bead types and charges from [atoms] section
-        - Bond definitions from [bonds] section
-        - Angle definitions from [angles] section
-        Updates the instance's beads, bonds, and angles attributes
+        molecule_name : str
+            Name of the molecule
+        mapping_data : dict
+            Configuration data containing bead definitions, bond connections,
+            and angle constraints for molecular mapping
         """
-        # Update bead information
-        for bead_name, bead_data in itp_topology.beads.items():
-            if bead_name in self._topology.beads:
-                self._topology.beads[bead_name].update(
-                    {
-                        "type": bead_data.get("type", ""),
-                        "charge": bead_data.get("charge", 0.0),
-                        "mass": bead_data.get("mass", 0.0),
-                    }
+        self.molecule_name = molecule_name
+        self.residue = mapping_data.get("residue", "")
+        self.beads = mapping_data.get("beads", [])
+        self.bonds = mapping_data.get("bonds", [])
+        self.angles = mapping_data.get("angles", [])
+        self._validate_mapping()
+
+    def is_valid_residue(self, res_name):
+        """
+        Check if a residue is supported by this molecular mapping.
+
+        Parameters
+        ----------
+        res_name : str
+            Name of the residue to validate
+
+        Returns
+        -------
+        bool
+            True if residue is supported in the mapping, False otherwise
+        """
+        return not self.residue or res_name in self.residue
+
+    def save_to_file(self, filepath, format="json"):
+        """
+        Save the molecular mapping to a file in either YAML or JSON format.
+
+        Parameters
+        ----------
+        filepath : str or Path
+            Path where the mapping file should be saved
+        format : str, optional
+            Format to save the file in ('yaml' or 'json'), defaults to 'json'
+
+        Raises
+        ------
+        ValueError
+            If the specified format is not supported
+        """
+        filepath = Path(filepath)
+        data = self.to_dict()
+
+        with open(filepath, "w") as f:
+            if format.lower() == "yaml":
+                yaml.dump(data, f, default_flow_style=False, sort_keys=False)
+            elif format.lower() == "json":
+                json.dump(data, f, indent=2)
+            else:
+                raise ValueError(f"Unsupported format: {format}. Use 'yaml' or 'json'.")
+
+    def _validate_mapping(self):
+        """
+        Validate molecular mapping configuration for consistency and completeness.
+        """
+        required_bead_fields = ["atoms", "weights", "type", "charge", "mass"]
+
+        # for bead_name, bead_data in self.beads.items():
+        for bead in self.beads:
+            bead_name = bead["name"]
+            bead_data = bead
+            missing_fields = [
+                field for field in required_bead_fields if field not in bead_data
+            ]
+            if missing_fields:
+                raise ValueError(
+                    f"Bead {bead_name} missing required fields: {missing_fields}"
                 )
 
-        self.bonds = itp_topology.bonds.copy()
-        self.angles = itp_topology.angles.copy()
-    # end of update_from_itp()
+            if not isinstance(bead_data["atoms"], list):
+                raise ValueError(f"Atoms for bead {bead_name} must be a list")
 
-    def to_json(self) -> dict:
+        # TODO: fix self._validate_connectivity()
+        #self._validate_connectivity()
+
+    def _validate_connectivity(self):
         """
-        Convert the parsed data to JSON format.
+        Validate molecular connectivity by ensuring all bond and angle references exist.
+        """
+        all_bead_names = set(self.beads.keys())
+
+        # Check bonds
+        for bond in self.bonds:
+            if len(bond) != 4:  # [bead1, bead2, length, function]
+                raise ValueError(
+                    f"Invalid bond format: {bond}. Expected [bead1, bead2, length, function]"
+                )
+            if bond[0] not in all_bead_names or bond[1] not in all_bead_names:
+                raise ValueError(f"Bond references non-existent bead: {bond}")
+
+        # Check angles
+        for angle in self.angles:
+            if len(angle) != 5:  # [bead1, bead2, bead3, angle, function]
+                raise ValueError(
+                    f"Invalid angle format: {angle}. Expected [bead1, bead2, bead3, angle, function]"
+                )
+            if any(bead not in all_bead_names for bead in angle[:3]):
+                raise ValueError(f"Angle references non-existent bead: {angle}")
+
+    def get_bead_info(self, bead_name):
+        """
+        Retrieve detailed information about a specific molecular bead.
+
+        Parameters
+        ----------
+        bead_name : str
+            Identifier of the bead
 
         Returns
         -------
         dict
-            Dictionary containing structured mapping data with molecule name at the top level,
-            followed by beads, bonds, and angles
+            Detailed bead configuration or empty dict if not found
+        """
+        return self.beads.get(bead_name, {})
+
+    def get_bonds_containing_bead(self, bead_name):
+        """
+        Find all molecular bonds involving a specific bead.
+
+        Parameters
+        ----------
+        bead_name : str
+            Identifier of the bead
+
+        Returns
+        -------
+        list
+            All bond definitions containing the specified bead
+        """
+        return [bond for bond in self.bonds if bead_name in bond[:2]]
+
+    def get_angles_containing_bead(self, bead_name):
+        """
+        Find all molecular angles involving a specific bead.
+
+        Parameters
+        ----------
+        bead_name : str
+            Identifier of the bead
+
+        Returns
+        -------
+        list
+            All angle definitions containing the specified bead
+        """
+        return [angle for angle in self.angles if bead_name in angle[:3]]
+
+    def get_connected_beads(self, bead_name):
+        """
+        Identify all beads directly bonded to a specific bead.
+
+        Parameters
+        ----------
+        bead_name : str
+            Identifier of the bead
+
+        Returns
+        -------
+        set
+            Collection of bead identifiers directly connected to the specified bead
+        """
+        connected = set()
+        for bond in self.bonds:
+            if bond[0] == bead_name:
+                connected.add(bond[1])
+            elif bond[1] == bead_name:
+                connected.add(bond[0])
+        return connected
+
+    def calculate_mass(self, bead_name):
+        """
+        Get the mass of a molecular bead.
+
+        Parameters
+        ----------
+        bead_name : str
+            Identifier of the bead
+
+        Returns
+        -------
+        float
+            Mass of the bead (0.0 if not specified)
+        """
+        bead = self.get_bead_info(bead_name)
+        return bead.get("mass", 0.0)
+
+    def get_bead_types(self):
+        """
+        Retrieve all unique bead types defined in the molecular mapping.
+
+        Returns
+        -------
+        set
+            Collection of unique bead type identifiers
+        """
+        return set(bead["type"] for bead in self.beads.items())
+
+    def get_all_residues(self):
+
+        return list(set(bead.get("residue", "") for bead in self.beads))
+
+    def to_dict(self):
+        """
+        Convert the molecular mapping to a dictionary format.
+
+        Returns
+        -------
+        dict
+            Complete mapping configuration as a dictionary
         """
         return {
-            self.molecule: {
-                "residue": self.residue_name,
+            self.molecule_name: {
+                "residue": self.residue,
                 "beads": self.beads,
                 "bonds": self.bonds,
                 "angles": self.angles,
             }
         }
-    # end of to_json()
+
+    def get_beads_for_residue(self, residue):
+        return [bead for bead in self.beads if bead["residue"] == residue]
+
+    def __str__(self):
+        """
+        Generate a string representation of the molecular mapping.
+
+        Returns
+        -------
+        str
+            Summary of the mapping configuration
+        """
+        return (
+            f"MoleculeMapper for {self.molecule_name} with {len(self.beads)} beads, "
+            f"{len(self.bonds)} bonds, and {len(self.angles)} angles"
+        )
+
+    def validate_atom_names(self, available_atoms):
+        """
+        Verify that all referenced atoms exist in the available atom set.
+
+        Parameters
+        ----------
+        available_atoms : set
+            Set of valid atom identifiers
+
+        Returns
+        -------
+        tuple
+            (bool, list) - Validation success status and list of missing atoms
+        """
+        missing_atoms = []
+        for bead_name, bead_data in self.beads.items():
+            for atom in bead_data["atoms"]:
+                if atom not in available_atoms:
+                    missing_atoms.append((bead_name, atom))
+        return len(missing_atoms) == 0, missing_atoms
+

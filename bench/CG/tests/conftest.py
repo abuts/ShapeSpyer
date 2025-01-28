@@ -46,33 +46,41 @@ SDS	     3
 def sample_json_content():
     return {
         "RES1": {
-            "residue": "RES1",
             "beads": [
                 {
                     "name": "B1",
-                    "residue": "RES1",
-                    "atoms": ["A1", "A2"],
-                    "weights": [0.6666666666666666, 0.3333333333333333],
                     "type": "C1",
-                    "charge": 0.5,
-                    "mass": 72.0,
+                    "atoms": ["C1", "C2"],
+                    "weights": [0.5, 0.5],
+                    "charge": 0.0,
+                    "mass": 12.0
                 },
                 {
                     "name": "B2",
-                    "residue": "RES1",
-                    "atoms": ["A1", "A3"],
-                    "weights": [0.5, 0.5],
                     "type": "C2",
-                    "charge": -0.5,
-                    "mass": 72.0,
-                },
+                    "atoms": ["C3", "C4"],
+                    "weights": [0.5, 0.5],
+                    "charge": 0.0,
+                    "mass": 12.0
+                }
             ],
-            "bonds": [["B1", "B2", 1, "1"]],
-            "angles": [["B1", "B2", "B1", 2, "2"]],
+            "bonds": [
+                {
+                    "idx1": 0,  
+                    "idx2": 1,  
+                    "name": "B1-B2"
+                }
+            ],
+            "angles": [
+                {
+                    "idx1": 0,  
+                    "idx2": 1,  
+                    "idx3": 0,
+                    "type": "2"
+                }
+            ]
         }
     }
-
-
 @pytest.fixture
 def sample_map_file(tmp_path, sample_map_content):
     file_path = tmp_path / "sample.map"

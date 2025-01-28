@@ -380,8 +380,8 @@ class ITPTopology(Topology):
                     {
                         "name": f"{name1}-{name2}",
                         "type": f"{type1}-{type2}",
-                        "id1": idx1,
-                        "id2": idx2,
+                        "idx1": idx1,
+                        "idx2": idx2,
                         "function": [bfunc, mean, fconst],
                     }
                 )
@@ -657,8 +657,8 @@ class ITPTopology(Topology):
         self._fio.write(COMMENT)
         try:
             for bond in self.bonds:
-                idx1 = bond["id1"] + 1
-                idx2 = bond["id2"] + 1
+                idx1 = bond["idx1"] + 1
+                idx2 = bond["idx2"] + 1
                 func, length, force = bond["function"]
 
                 # Format bond line
@@ -1120,8 +1120,8 @@ class PSFTopology(Topology):
                         {
                             "name": f"{name1}-{name2}",
                             "type": f"{type1}-{type2}",
-                            "id1": idx1,
-                            "id2": idx2,
+                            "idx1": idx1,
+                            "idx2": idx2,
                             "function": [],  # Default values
                         }
                     )
@@ -1397,7 +1397,7 @@ class PSFTopology(Topology):
 
         for item in items:
             try:
-                indices = [item["id1"] + 1, item["id2"] + 1]
+                indices = [item["idx1"] + 1, item["idx2"] + 1]
                 # Write line when buffer is full
                 line_buffer.extend(indices)
                 if len(line_buffer) >= items_per_line * 2:

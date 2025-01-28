@@ -52,11 +52,11 @@ class MartiniMappingConverter:
     def __init__(self):
         """Initialize the MartiniMappingConverter instance."""
         self._topology = ITPTopology()
-        self.beads = []  
-        self.bonds = [] 
+        self.beads = []
+        self.bonds = []
         self.angles = []
-        self.residue_name = ""  
-        self.molecule = ""  
+        self.residue_name = ""
+        self.molecule = ""
 
     def parse_map_file(self, map_content: str) -> None:
         """
@@ -153,8 +153,6 @@ class MartiniMappingConverter:
             if bead_name in itp_topology.beads:
                 bead_data = itp_topology.beads[bead_name]
 
-
-                # Update bead properties only if the keys exist in bead_data
                 if "type" in bead_data:
                     bead["type"] = bead_data["type"]
                 if "charge" in bead_data:
@@ -163,10 +161,10 @@ class MartiniMappingConverter:
                     bead["mass"] = bead_data["mass"]
             else:
                 print(f"Warning: Bead {bead_name} not found in .itp file")
-        
+
         # Update bonds and angles
         self.bonds = itp_topology.bonds.copy()
-        
+
         self.angles = itp_topology.angles.copy()
 
         # end of update_from_itp()

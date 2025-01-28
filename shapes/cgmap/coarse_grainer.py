@@ -188,7 +188,7 @@ class CoarseGrainer:
 
         else:
             raise ValueError("Unsupported trajectory format. Use .dcd files.")
-    
+
     # end of coarse_grain_trajectory()
     def coarse_grain_structure(self, structure_file: str, output_file: str) -> None:
         """
@@ -246,6 +246,7 @@ class CoarseGrainer:
 
         cg_molsys = self._create_cg_system(molsets, box)
         self._write_output(cg_molsys, box, output_file, lscale_out)
+
     # end of coarse_grain_structure()
     def _create_cg_system(
         self, molsets: List[MoleculeSet], box: Vec3

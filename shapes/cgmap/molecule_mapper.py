@@ -97,7 +97,9 @@ class MoleculeMapper:
                     raise ValueError(f"Atoms for bead {bead_name} must be a list")
             for bond in res_data.get("bonds", []):
                 if "id1" not in bond or "id2" not in bond:
-                    raise ValueError(f"Bond {bond.get('name')} missing id1/id2 in residue {res_name}")
+                    raise ValueError(
+                        f"Bond {bond.get('name')} missing id1/id2 in residue {res_name}"
+                    )
 
     def get_bead_info(self, res_name: str, bead_name: str) -> Dict:
         """
@@ -116,9 +118,8 @@ class MoleculeMapper:
             Detailed bead configuration or empty dict if not found
         """
 
-
         if res_name not in self.residues:
-                return {}
+            return {}
 
         res_data = self.residues[res_name]
         beads = res_data.get("beads", [])
@@ -146,7 +147,7 @@ class MoleculeMapper:
         """
 
         if res_name not in self.residues:
-                return []
+            return []
 
         res_data = self.residues[res_name]
         beads = res_data.get("beads", [])
@@ -159,7 +160,7 @@ class MoleculeMapper:
                 break
 
         if bead_index is None:
-            return []  
+            return []
 
         relevant_bonds = []
         for bond in bonds:
@@ -253,7 +254,6 @@ class MoleculeMapper:
         beads = res_data.get("beads", [])
 
         connected = []
-
 
         bead_index = None
 

@@ -65,6 +65,7 @@ __version__ = "0.1.7 (Beta)"
 #from shapes.basics.help import *
 #from shapes.basics.globals import *
 from shapes.basics.input import *
+from shapes.basics.options import Shape
 from shapes.basics.functions import pbc
 
 from shapes.ioports.ioxyz import *
@@ -125,9 +126,6 @@ def main(argv):
 
     exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
 
-    # SUPPORTED SHAPES
-    shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer','dens']  #, 'band', 'mix'
-
     # AB: default surface XYZ file
     fwav = 'config_wav.xyz'
 
@@ -145,6 +143,7 @@ def main(argv):
 
     #print(f"\n{sname}::main(): Initialising input parser ...")
     inpPars = InputParser()  # AB: initialising with defaults
+    
 
     print(f"\n{sname}::main(): Parsing input parameters (from CLI or YAML) ...")
     inpPars.parseCLI(argv)
@@ -175,40 +174,30 @@ def main(argv):
     if len(inpPars.getMolNames()) >= 1:
         inpPars.setMolResnm(inpPars.getMolNames()[0])
 
-    if inpPars.getShapeType() not in shapes:
+    try:
+        shape = Shape(inpPars.getShapeType())
+    except ValueError:
         print(f"{sname}::main(): Unrecognised option for shape: {inpPars.getShapeType()}\n")
         print(f"{sname}::main(): Try: " + sname + " --help\n")
         sys.exit(1)
 
+    
+
     if inpPars.getShapeLayers()[0] > 1:
-        if inpPars.getShapeType()[:3] == 'bal':
-            inpPars.setShapeType('ves')
+        if shape.is_ball:
+            shape.name = 'ves' # TODO check if pinned ball SHOULD reset to ves
             print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()[0]} > 1 "
                   f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
-        if not inpPars.getShapeType()=='ves':
+        if not (shape.is_vesicle and not shape.is_pinned):
             inpPars.setShapeLayers(1)
-    elif inpPars.getShapeType()=='ves':
+    elif shape.is_vesicle and not shape.is_pinned:
         inpPars.setShapeLayers(2)
 
-    ishape = 1  # ring
-    if inpPars.getShapeType() == 'rod':  ishape = 2
-    if inpPars.getShapeType() == 'ball': ishape = 3
-    if inpPars.getShapeType() == 'balp': ishape =-3
-    if inpPars.getShapeType() == 'mix':  ishape = 4
-    if inpPars.getShapeType() == 'ves':  ishape = 5
-    if inpPars.getShapeType() == 'vesp': ishape =-5
-    if inpPars.getShapeType() == 'lat':  ishape = 6
-    if inpPars.getShapeType() == 'lat2': ishape =-6
-    if inpPars.getShapeType() == 'lat3': ishape = 7
-    if inpPars.getShapeType() == 'waves': ishape = -2
-    if inpPars.getShapeType() == 'smiles': ishape = -1
-    if inpPars.getShapeType() == 'bilayer': ishape = 8
-
-    if abs(ishape) > 5 or ishape in {4, -1}:
+    if not shape.can_have_fracs:
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
 
-    if abs(ishape) in {3,5}:
+    if shape.is_spherical:
         if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
             inpPars.setShapeNmols(0)
         if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
@@ -238,9 +227,8 @@ def main(argv):
                  f"- FULL STOP!!!\n")
             sys.exit(1)
 
-    if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
-        inpPars.setFlagPin(ishape < 0)
-        ishape = abs(ishape)
+    if shape.is_partially_spherical:
+        inpPars.setFlagPin(shape.is_pinned)
         if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
             # min radius of the interior surface
             inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
@@ -278,7 +266,7 @@ def main(argv):
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
     if iext == ssml:
-        if ishape == -1:
+        if shape.is_smiles:
             inpPars.setFlagSmiles(True)
         else:
             print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() +
@@ -473,19 +461,19 @@ def main(argv):
         #     else:
         #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lr' + str(inpPars.getShapeLring()))
         # elif ishape in {-1,-2}:
-        if ishape in {-1, -2}:
+        if shape.is_smiles or shape.is_waves:
             pass
             #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
-        elif ishape == 8:
+        elif shape.is_bilayer:
             inpPars.setOutBase(inpPars.getOutBase() + '_ns' + str(inpPars.getNside()) + '_zsep' + str(inpPars.getZsep()))
-        elif abs(ishape) > 5: # and (ishape != 8):
+        elif shape.is_lattice:
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
         elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
             if inpPars.getShapeLring() > 1:
                 inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
             if inpPars.getShapeLayers()[0] > 2:
                 inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
-            elif ishape != 5 and inpPars.getShapeLayers()[0] > 1:
+            elif not shape.is_vesicle and inpPars.getShapeLayers()[0] > 1:
                 inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
         else:
             rm = round(inpPars.getShapeRadius() * 10., 2)
@@ -857,7 +845,7 @@ def main(argv):
 ##### - Figuring out bonding connections within molecule(s) - DONE
 
 ##### - Density calculation - START
-                if inpPars.getShapeType() == 'dens':
+                if shape.is_dens:
                     #and isinstance(inpPars.getDensNames(), list) \
                     #and len(inpPars.getDensNames()) > 0:
 
@@ -1066,7 +1054,7 @@ def main(argv):
                           f"< {len(mols_in)} (number of species read in) - resetting ...")
                     inpPars.delMolMext()
                     isreset_mext = True
-                if (ishape != 4 and abs(ishape) < 6) or (ishape == 8): 
+                if shape.is_backboned: 
 
                     # AB: figure out the (back-)bone vectors for all species where needed
                     for m in range(len(mols_in)):
@@ -1133,7 +1121,7 @@ def main(argv):
                 # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
                 # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
-                if ishape == -2:  # surface placement
+                if shape.is_waves:  # surface placement
                 # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into shapes.designs/protoshapes.py as a class)
                 # TODO: coordinate with reworking of shapes.ioports/ioxyz.py into similar form as other input files
 
@@ -1301,7 +1289,7 @@ def main(argv):
                 #     bmax = max(gbox[:3])
                 #     for j in range(min(3,len(gbox))): gbox[j] = bmax
 
-                elif ishape == 5:  # spherical vesicle - NEW
+                elif shape.is_vesicle:  # spherical vesicle - NEW
 
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
@@ -1388,7 +1376,7 @@ def main(argv):
                 #     for j in range(min(3,len(gbox))): gbox[j] = bmax
                 #     #for j in range(len(gbox)): gbox[j] = bmax
 
-                elif ishape == 3:  # ball = spherical micelle - NEW
+                elif shape.is_ball:  # ball = spherical micelle - NEW
 
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
@@ -1458,7 +1446,7 @@ def main(argv):
                     for j in range(min(3,len(gbox))): gbox[j] = bmax
                     #for j in range(len(gbox)): gbox[j] = bmax
 
-                elif ishape == 2:  # rod/cylinder with caps
+                elif shape.is_rod:  # rod/cylinder with caps
 
                     # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(),
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
@@ -1479,25 +1467,25 @@ def main(argv):
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                elif ishape == 8:
+                elif shape.is_bilayer:
                     Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=inpPars.getNside()).make(zsep=inpPars.getZsep(), dmin=DMIN)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                elif abs(ishape) > 5: #and (ishape != 8):  # lattice(s)
+                elif shape.is_lattice: #and (ishape != 8):  # lattice(s)
 
                     Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
                             ovec=Vec3()).make(gbox=gbox,
                             mols_inp=mols_in, mols_out=mols_out,
                             alpha=inpPars.getAlpha(), theta=inpPars.getTheta(),
-                            hbuf=inpPars.getSolvBuff(), ishape=ishape)
+                            hbuf=inpPars.getSolvBuff(), ishape=shape.ishape)
 
                     for mols in mols_out:
                         print(mols, len(mols))
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-                else:  # ring/stack/spiral (depending on input)
+                else: #elif shape.is_ring_or_mix_or_smile  # ring/stack/spiral (depending on input)
                     Ring(rint=rmin, dmin=DMIN, ovec=Vec3(),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),
@@ -1514,7 +1502,7 @@ def main(argv):
 ##### - Shape generation - DONE
 
 ##### - Structure placement - START
-            if abs(ishape) < 6 or ishape == 8: # not for the lattice cases (???)
+            if not shape.is_lattice: # not for the lattice cases (???)
                 cbox = np.array([0.0, 0.0, 0.0])
                 rlen = 1.0
 
@@ -1580,7 +1568,7 @@ def main(argv):
                 # AB: allow for BUFF=0.0 (exactly)
                 sbuf = BUFF  # abs(inpPars.getSolvBuff())
                 if sbuf > 0.00001:
-                    if ishape == 8:
+                    if shape.is_bilayer:
                         cbox[2] += sbuf*rlen
                     else:
                         cbox += np.array([sbuf, sbuf, sbuf])*rlen

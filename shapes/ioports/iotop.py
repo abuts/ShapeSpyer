@@ -1,7 +1,7 @@
 """
 .. module:: iotop
-   :platform: Linux - NOT TESTED, Windows (WSL Ubuntu) - NOT TESTED 
-   :synopsis: Topology handling 
+   :platform: Linux - NOT TESTED, Windows (WSL Ubuntu) - NOT TESTED
+   :synopsis: Topology handling
 
 .. moduleauthor:: Saul Beck <saul.beck[@]stfc.ac.uk>
 
@@ -41,22 +41,23 @@ class TopologyParameters:
 
     # TODO Fix class to handle more info
 
-    residue: str = ""
     molecule: str = ""
     nrexcl: int = 3
-    beads: Dict[str, Dict] = None
+    beads: List[Dict] = None
     bonds: List[Dict] = None
-    angles: List[List] = None
-    dihedrals: List[List] = None
-    impropers: List[List] = None
+    angles: List[Dict] = None
+    dihedrals: List[Dict] = None
+    impropers: List[Dict] = None
+    remarks: List[str] = None
 
     def __post_init__(self):
         """Initialise empty containers if None so can write to an empty file."""
-        self.beads = self.beads or {}
+        self.beads = self.beads or []
         self.bonds = self.bonds or []
         self.angles = self.angles or []
         self.dihedrals = self.dihedrals or []
         self.impropers = self.impropers or []
+        self.remarks = self.remarks or []
 
 
 class Topology(ioFile, ABC):
@@ -90,12 +91,12 @@ class Topology(ioFile, ABC):
             self.close()
 
     @property
-    def beads(self) -> Dict[str, Dict]:
+    def beads(self) -> List[Dict]:
         """Get beads dictionary."""
         return self._parameters.beads
 
     @property
-    def bonds(self) -> Dict[str, Dict]:
+    def bonds(self) -> List[Dict]:
         """Get bonds list."""
         return self._parameters.bonds
 
@@ -105,29 +106,44 @@ class Topology(ioFile, ABC):
         self._parameters.bonds = value
 
     @property
-    def angles(self) -> List[List]:
+    def angles(self) -> List[Dict]:
         """Get angles list."""
         return self._parameters.angles
 
     @property
-    def dihedrals(self) -> List[List]:
+    def dihedrals(self) -> List[Dict]:
         """Get dihedrals list."""
         return self._parameters.dihedrals
 
     @property
-    def impropers(self) -> List[List]:
+    def impropers(self) -> List[Dict]:
         """Get impropers list."""
         return self._parameters.impropers
 
     @property
-    def residue_name(self) -> str:
-        """Get residue name."""
-        return self._parameters.residue
+    def residues(self) -> List[Dict]:
+        """Get the residues dictionary."""
+        unique_residues = {}
+        for bead in self._parameters.beads:
+            res_info = bead.get("residue", {})
+            res_name = res_info.get("name", "")
+            res_id = res_info.get("indx", 0)
+            key = (res_name, res_id)
+            if key not in unique_residues:
+                unique_residues[key] = {"name": res_name, "id": res_id}
+        return list(unique_residues.values())
 
-    @residue_name.setter
-    def residue_name(self, value: str):
-        """Set residue name."""
-        self._parameters.residue = value
+    @property
+    def residue_names(self) -> List[str]:
+        """Return a list of unique residue names in order of appearance."""
+        seen = set()
+        names = []
+        for bead in self._parameters.beads:
+            res_name = bead.get("residue", {}).get("name", "")
+            if res_name not in seen:
+                seen.add(res_name)
+                names.append(res_name)
+        return names
 
     @classmethod
     def register_topology_type(cls, extension: str):
@@ -175,7 +191,7 @@ class Topology(ioFile, ABC):
         ValueError
             If the file type is not supported
         """
-        filepath = Path(filepath)
+        filepath = Path(filepath).resolve()
         extension = filepath.suffix.lower()
 
         topology_class = cls._topology_types.get(extension)
@@ -319,26 +335,24 @@ class ITPTopology(Topology):
             bead_name = parts[BEAD_IDX_NAME]
             bead_type = parts[BEAD_IDX_TYPE]
             charge = float(parts[BEAD_IDX_CHARGE])
+            mass = float(parts[BEAD_IDX_MASS]) if len(parts) > 7 else DEFAULT_MASS
+            res_indx = int(parts[BEAD_IDX_RESID])
+            res_name = parts[BEAD_IDX_RESNAME]
+            bead_group = parts[BEAD_IDX_GROUP]
 
-            # Store information about the atom # TODO Fix base class to handle more info
-            self.beads[bead_name] = {
-                "type": bead_type,
-                "charge": charge,
-                "mass": (
-                    float(parts[BEAD_IDX_MASS])
-                    if len(parts) > BEAD_IDX_MASS
-                    else DEFAULT_MASS
-                ),
-                "residue": {
-                    "indx": int(parts[BEAD_IDX_RESID]),
-                    "name": parts[BEAD_IDX_RESNAME],
-                },
-                "group": (int(parts[BEAD_IDX_GROUP]),),
-            }
-
-            # Update residue information if not set
-            if not self._parameters.residue:
-                self._parameters.residue = parts[BEAD_IDX_RESNAME]
+            self._parameters.beads.append(
+                {
+                    "name": bead_name,
+                    "type": bead_type,
+                    "charge": charge,
+                    "mass": mass,
+                    "residue": {
+                        "name": res_name,
+                        "indx": res_indx,
+                    },
+                    "group": bead_group,
+                }
+            )
 
     def _parse_bonds(self, line: str) -> None:
         """
@@ -371,10 +385,16 @@ class ITPTopology(Topology):
                 float(parts[BOND_IDX_FORCE]) if len(parts) > BOND_IDX_FORCE else 0.0
             )
 
-            bead_names = list(self.beads.keys())
-            if idx1 < len(bead_names) and idx2 < len(bead_names):
-                name1, name2 = bead_names[idx1], bead_names[idx2]
-                type1, type2 = self.beads[name1]["type"], self.beads[name2]["type"]
+            if idx1 < len(self._parameters.beads) and idx2 < len(
+                self._parameters.beads
+            ):
+
+                bead1 = self._parameters.beads[idx1]
+                bead2 = self._parameters.beads[idx2]
+                name1 = bead1["name"]
+                name2 = bead2["name"]
+                type1 = bead1["type"]
+                type2 = bead2["type"]
 
                 self._parameters.bonds.append(
                     {
@@ -419,23 +439,26 @@ class ITPTopology(Topology):
             force = (
                 float(parts[ANGLE_IDX_FORCE]) if len(parts) > ANGLE_IDX_FORCE else 0.0
             )
+            if all(idx < len(self._parameters.beads) for idx in [idx1, idx2, idx3]):
+                bead1 = self._parameters.beads[idx1]
+                bead2 = self._parameters.beads[idx2]
+                bead3 = self._parameters.beads[idx3]
+                name1 = bead1["name"]
+                name2 = bead2["name"]
+                name3 = bead3["name"]
+                type1 = bead1["type"]
+                type2 = bead2["type"]
+                type3 = bead3["type"]
 
-            bead_names = list(self.beads.keys())
-            if all(idx < len(bead_names) for idx in [idx1, idx2, idx3]):
-                names = [bead_names[idx] for idx in [idx1, idx2, idx3]]
-                types = [self.beads[name]["type"] for name in names]
-
-                self.angles.append(
-                    [
-                        *names,
-                        angle,
-                        afunc,
-                        {
-                            "name": "-".join(names),
-                            "type": "-".join(types),
-                            "force": force,
-                        },
-                    ]
+                self._parameters.angles.append(
+                    {
+                        "name": f"{name1}-{name2}-{name3}",
+                        "type": f"{type1}-{type2}-{type3}",
+                        "idx1": idx1,
+                        "idx2": idx2,
+                        "idx3": idx3,
+                        "function": [afunc, angle, force],
+                    }
                 )
 
     def _parse_dihedrals(self, line: str) -> None:
@@ -462,6 +485,7 @@ class ITPTopology(Topology):
         parts = line.split()
         if len(parts) >= MIN_DIH_FIELDS:
             # Convert 1-based indices to 0-based
+
             indices = [int(idx) - 1 for idx in parts[:NUM_DIH_ATOMS]]
             dfunc = parts[DIH_IDX_FUNC]
             angle = float(parts[DIH_IDX_ANGLE])
@@ -472,22 +496,19 @@ class ITPTopology(Topology):
                 float(parts[DIH_IDX_FORCE2]) if len(parts) > DIH_IDX_FORCE2 else 0.0
             )
 
-            bead_names = list(self.beads.keys())
-            if all(idx < len(bead_names) for idx in indices):
-                names = [bead_names[idx] for idx in indices]
-                types = [self.beads[name]["type"] for name in names]
-
-                self.dihedrals.append(
-                    [
-                        *names,
-                        dfunc,
-                        {
-                            "name": "-".join(names),
-                            "type": "-".join(types),
-                            "params": [angle, force1, force2],
-                        },
-                    ]
-                )
+            names = [self._parameters.beads[idx]["name"] for idx in indices]
+            types = [self._parameters.beads[idx]["type"] for idx in indices]
+            self._parameters.dihedrals.append(
+                {
+                    "name": "-".join(names),
+                    "type": "-".join(types),
+                    "idx1": indices[0],
+                    "idx2": indices[1],
+                    "idx3": indices[2],
+                    "idx4": indices[3],
+                    "function": [dfunc, angle, force1, force2],
+                }
+            )
 
     def _parse_impropers(self, line: str) -> None:
         """Parse improper dihedral entries from the [impropers] section."""
@@ -502,8 +523,8 @@ class ITPTopology(Topology):
             indices = [int(idx) - 1 for idx in parts[:NUM_DIH_ATOMS]]
             ifunc = parts[DIH_IDX_FUNC]
             params = [float(p) for p in parts[DIH_IDX_FUNC + 1 :]]
+            bead_names = [bead["name"] for bead in self._parameters.beads]
 
-            bead_names = list(self.beads.keys())
             if all(idx < len(bead_names) for idx in indices):
                 self.impropers.append(
                     [*[bead_names[idx] for idx in indices], ifunc, params]
@@ -596,7 +617,7 @@ class ITPTopology(Topology):
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
 
-        mol_name = self._parameters.molecule or self.residue_name or "MOL"
+        mol_name = self._parameters.molecule or "MOL"
         self._fio.write(f"{mol_name:<16} {self._parameters.nrexcl}\n\n")
 
     def _write_atoms_section(self) -> None:
@@ -620,17 +641,18 @@ class ITPTopology(Topology):
 
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
-
-        for i, (bead_name, bead_data) in enumerate(self.beads.items(), 1):
-            residue = self.residue_name or self._parameters.molecule or "RES"
+        for i, bead_data in enumerate(self._parameters.beads, 1):
+            residue_info = bead_data.get("residue", {})
+            residue_name = residue_info.get("name", "RES`")
+            residie_indx = residue_info.get("indx", 1)
 
             # Format atom line with consistent spacing
             atom_line = (
                 f"{i:>{COL_WIDTH}d} "
                 f"{bead_data['type']:<8} "
-                f"{DEFAULT_RESIDUE_ID:>4d} "
-                f"{residue:<4} "
-                f"{bead_name:<6} "
+                f"{residie_indx:>4d} "
+                f"{residue_name:<4} "
+                f"{bead_data['name']:<6} "
                 f"{i:>6d} "
                 f"{bead_data['charge']:>10.3f} "
                 f"{bead_data.get('mass', DEFAULT_MASS):>10.3f}\n"
@@ -688,21 +710,22 @@ class ITPTopology(Topology):
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
 
-        try:
+        for angle_data in self._parameters.angles:
 
-            bead_names = list(self.beads.keys())
-            for angle in self.angles:
-                bead1_name, bead2_name, bead3_name, angle_value, func = angle[:5]
+            idx1 = angle_data["idx1"] + 1  # Convert back to 1-based indexing
+            idx2 = angle_data["idx2"] + 1
+            idx3 = angle_data["idx3"] + 1
 
-            # Format angle line
-            self._fio.write(
+            func = angle_data["function"][0]  # '180'
+            angle_value = angle_data["function"][
+                1
+            ]  # 500.0            # Format angle line
+            angle_line = (
                 f"{idx1:>{COL_WIDTH}d} {idx2:>{COL_WIDTH}d} "
                 f"{idx3:>{COL_WIDTH}d} {func:>{COL_WIDTH}} "
                 f"{angle_value:>8.2f}\n"
             )
-
-        except ValueError as e:
-            raise ValueError(f"Angle references undefined bead: {e}")
+            self._fio.write(angle_line)
 
         self._fio.write("\n")
 
@@ -721,36 +744,19 @@ class ITPTopology(Topology):
 
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
+        bead_names = [bead["name"] for bead in self._parameters.beads]
 
-        bead_names = list(self.beads.keys())
-        for dihedral in self.dihedrals:
-            try:
-                # Extract basic info
-                atom_names = dihedral[:4]
-                func = dihedral[4]
-                params = dihedral[5] if len(dihedral) > 5 else []
+        for dihedral in self._parameters.dihedrals:
+            idx1 = dihedral["idx1"] + 1
+            idx2 = dihedral["idx2"] + 1
+            idx3 = dihedral["idx3"] + 1
+            idx4 = dihedral["idx4"] + 1
+            func, angle, force1, force2 = dihedral["function"]
 
-                # Convert to 1-based indices
-                indices = [bead_names.index(name) + 1 for name in atom_names]
-
-                # Format dihedral line
-                index_str = " ".join(f"{idx:>{COL_WIDTH}d}" for idx in indices)
-
-                # Check if digit and format correctly - Fixes bug
-                param_str = " ".join(
-                    (
-                        f"{float(p):>8.2f}"
-                        if p.replace(".", "", 1).isdigit()
-                        else f"{p:>8}"
-                    )
-                    for p in params
-                )
-
-                self._fio.write(f"{index_str} {func:>{COL_WIDTH}} {param_str}\n")
-
-            except ValueError as e:
-                # TODO - THROWS AN ERROR!!
-                raise ValueError(f"Dihedral references undefined bead: {e}")
+            self._fio.write(
+                f"{idx1:>{COL_WIDTH}d} {idx2:>{COL_WIDTH}d} {idx3:>{COL_WIDTH}d} {idx4:>{COL_WIDTH}d} "
+                f"{func:>{COL_WIDTH}} {angle:>8.2f} {force1:>8.2f} {force2:>8.2f}\n"  # Correct formatting
+            )
 
         self._fio.write("\n")
 
@@ -798,6 +804,7 @@ class PSFTopology(Topology):
             # Read file if in read mode
             if mode == "r":
                 self.read()
+        self.segment = None
 
     def read(self) -> None:
         """
@@ -830,8 +837,6 @@ class PSFTopology(Topology):
 
             # Reset parameters
             self._parameters.remarks = []
-            self._parameters.patches = []
-            self._parameters.segments = {}
 
             for line in self._fio:
                 line = line.strip()
@@ -845,7 +850,6 @@ class PSFTopology(Topology):
 
                 # Handle PSF header
                 if line.startswith("PSF"):
-                    self._parameters.psf_type = line.strip()
                     continue
 
                 # Process NTITLE section
@@ -870,7 +874,6 @@ class PSFTopology(Topology):
                         if bead_name:
                             bead_names.append(bead_name)
                             atoms_seen += 1
-
                     elif current_section == "NBOND":
                         try:
                             self._process_bond_line(line, bead_names)
@@ -977,18 +980,16 @@ class PSFTopology(Topology):
         if not line.startswith("REMARKS"):
             return
 
-        remark = line[7:].strip()  # Remove 'REMARKS' prefix
+        remark = line.strip()
         self._parameters.remarks.append(remark)
 
         # Extract segment information
         if "segment" in remark.lower():
-            self._extract_segment_info(remark)
+            extracted_segment = self._extract_segment_info(remark)
+            if extracted_segment:
+                self.segment = extracted_segment
 
-        # Extract patch information
-        elif "patch" in remark.lower():
-            self._extract_patch_info(remark)
-
-    def _extract_segment_info(self, remark: str) -> None:
+    def _extract_segment_info(self, remark: str) -> str:
         """
         Extract segment information from remarks.
 
@@ -998,39 +999,10 @@ class PSFTopology(Topology):
             Remark line containing segment information
         """
         try:
-            seg_info = remark.split("{")[1].split("}")[0].strip()
             seg_name = remark.split()[1]
-
-            # Extract molecule name if not set
-            if not self._parameters.molecule:
-                self._parameters.molecule = seg_name
-
-            # Store segment info
-            self._parameters.segments[seg_name] = seg_info
+            return seg_name
         except IndexError:
-            pass
-
-    def _extract_patch_info(self, remark: str) -> None:
-        """
-        Extract patch information from remarks.
-
-        Parameters
-        ----------
-        remark : str
-            Remark line containing patch information
-        """
-        self._parameters.patches.append(remark)
-
-        # Try to extract residue info
-        if ":" in remark:
-            try:
-                res_info = remark.split(":")[1].strip()
-                if not self._parameters.residue:
-                    self._parameters.residue = res_info.split()[
-                        0
-                    ]  # Take first token as residue
-            except IndexError:
-                pass
+            return ""
 
     def _process_atom_line(self, line: str) -> str:
         """
@@ -1041,7 +1013,7 @@ class PSFTopology(Topology):
         line : str
             Line containing atom information
 
-        Returns
+        Returnse
         -------
         str
             Atom/bead name if successfully processed, empty string otherwise
@@ -1074,16 +1046,21 @@ class PSFTopology(Topology):
         charge = float(parts[CHARGE_IDX])
         mass = float(parts[MASS_IDX])
 
-        self.beads[atom_name] = {"type": atom_type, "charge": charge, "mass": mass}
-
+        self._parameters.beads.append(
+            {
+                "name": atom_name,
+                "type": atom_type,
+                "charge": charge,
+                "mass": mass,
+                "segment": segment_id,
+                "residue": {
+                    "name": residue_name,
+                    "indx": residue_id,
+                },
+            }
+        )
         if not self._parameters.molecule:
             self._parameters.molecule = segment_id
-
-        if not self._parameters.residue:
-            self._parameters.residue = residue_name
-
-        if segment_id not in self._parameters.segments:
-            self._parameters.segments[segment_id] = {}
 
         return atom_name
 
@@ -1114,17 +1091,21 @@ class PSFTopology(Topology):
                 idx1, idx2 = indices[i] - 1, indices[i + 1] - 1  # Convert to 0-based
                 if idx1 < len(bead_names) and idx2 < len(bead_names):
                     name1, name2 = bead_names[idx1], bead_names[idx2]
-                    type1 = self.beads[name1]["type"]
-                    type2 = self.beads[name2]["type"]
-                    self._parameters.bonds.append(
-                        {
-                            "name": f"{name1}-{name2}",
-                            "type": f"{type1}-{type2}",
-                            "idx1": idx1,
-                            "idx2": idx2,
-                            "function": [],  # Default values
-                        }
-                    )
+                    bead1 = self._parameters.beads[idx1]
+                    bead2 = self._parameters.beads[idx2]
+                    if bead1 and bead2:
+                        type1 = bead1["type"]
+                        type2 = bead2["type"]
+
+                        self._parameters.bonds.append(
+                            {
+                                "name": f"{name1}-{name2}",
+                                "type": f"{type1}-{type2}",
+                                "idx1": idx1,
+                                "idx2": idx2,
+                                "function": [],  # Default values
+                            }
+                        )
 
     def _process_angle_line(self, line: str, bead_names: list) -> None:
         """
@@ -1154,16 +1135,35 @@ class PSFTopology(Topology):
                     indices[i + 1] - 1,
                     indices[i + 2] - 1,
                 )
+
                 if all(idx < len(bead_names) for idx in [idx1, idx2, idx3]):
-                    self.angles.append(
-                        [
-                            bead_names[idx1],
-                            bead_names[idx2],
-                            bead_names[idx3],
-                            DEFAULT_ANGLE_VALUE,
-                            DEFAULT_ANGLE_FUNC,
-                        ]
+                    name1, name2, name3 = (
+                        bead_names[idx1],
+                        bead_names[idx2],
+                        bead_names[idx3],
                     )
+
+                    # Find the bead information from the beads list
+
+                    bead1 = self._parameters.beads[idx1]
+                    bead2 = self._parameters.beads[idx2]
+                    bead3 = self._parameters.beads[idx3]
+
+                    if bead1 and bead2 and bead3:
+                        type1 = bead1["type"]
+                        type2 = bead2["type"]
+                        type3 = bead3["type"]
+
+                        self._parameters.angles.append(
+                            {
+                                "name": f"{name1}-{name2}-{name3}",
+                                "type": f"{type1}-{type2}-{type3}",
+                                "idx1": idx1,
+                                "idx2": idx2,
+                                "idx3": idx3,
+                                "function": [],
+                            }
+                        )
 
     def _process_dihedral_line(self, line: str, bead_names: list) -> None:
         """
@@ -1180,9 +1180,6 @@ class PSFTopology(Topology):
         -----
         Format: Quartets of indices representing dihedral-forming atoms
         """
-        # Default parameters for dihedrals
-        DEFAULT_DIHEDRAL_FUNC = "1"
-        DEFAULT_DIHEDRAL_PARAMS = [0.0]
 
         indices = [int(idx) for idx in line.split()]
 
@@ -1190,16 +1187,60 @@ class PSFTopology(Topology):
             if i + 3 < len(indices):
                 idx1, idx2, idx3, idx4 = [indices[j] - 1 for j in range(i, i + 4)]
                 if all(idx < len(bead_names) for idx in [idx1, idx2, idx3, idx4]):
-                    self.dihedrals.append(
-                        [
-                            bead_names[idx1],
-                            bead_names[idx2],
-                            bead_names[idx3],
-                            bead_names[idx4],
-                            DEFAULT_DIHEDRAL_FUNC,
-                            DEFAULT_DIHEDRAL_PARAMS,
-                        ]
+                    name1, name2, name3, name4 = [
+                        bead_names[idx] for idx in [idx1, idx2, idx3, idx4]
+                    ]
+
+                    bead1 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name1
+                        ),
+                        None,
                     )
+                    bead2 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name2
+                        ),
+                        None,
+                    )
+                    bead3 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name3
+                        ),
+                        None,
+                    )
+                    bead4 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name4
+                        ),
+                        None,
+                    )
+
+                    if bead1 and bead2 and bead3 and bead4:
+                        type1 = bead1["type"]
+                        type2 = bead2["type"]
+                        type3 = bead3["type"]
+                        type4 = bead4["type"]
+
+                        self._parameters.dihedrals.append(
+                            {
+                                "name": f"{name1}-{name2}-{name3}-{name4}",
+                                "type": f"{type1}-{type2}-{type3}-{type4}",
+                                "idx1": idx1,
+                                "idx2": idx2,
+                                "idx3": idx3,
+                                "idx4": idx4,
+                                "function": [],
+                            }
+                        )
 
     def _process_improper_line(self, line: str, bead_names: list) -> None:
         """
@@ -1226,16 +1267,60 @@ class PSFTopology(Topology):
             if i + 3 < len(indices):
                 idx1, idx2, idx3, idx4 = [indices[j] - 1 for j in range(i, i + 4)]
                 if all(idx < len(bead_names) for idx in [idx1, idx2, idx3, idx4]):
-                    self.impropers.append(
-                        [
-                            bead_names[idx1],
-                            bead_names[idx2],
-                            bead_names[idx3],
-                            bead_names[idx4],
-                            DEFAULT_IMPROPER_FUNC,
-                            DEFAULT_IMPROPER_PARAMS,
-                        ]
+                    name1, name2, name3, name4 = [
+                        bead_names[idx] for idx in [idx1, idx2, idx3, idx4]
+                    ]
+
+                    bead1 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name1
+                        ),
+                        None,
                     )
+                    bead2 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name2
+                        ),
+                        None,
+                    )
+                    bead3 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name3
+                        ),
+                        None,
+                    )
+                    bead4 = next(
+                        (
+                            bead
+                            for bead in self._parameters.beads
+                            if bead["name"] == name4
+                        ),
+                        None,
+                    )
+
+                    if bead1 and bead2 and bead3 and bead4:
+                        type1 = bead1["type"]
+                        type2 = bead2["type"]
+                        type3 = bead3["type"]
+                        type4 = bead4["type"]
+
+                        self._parameters.impropers.append(
+                            {
+                                "name": f"{name1}-{name2}-{name3}-{name4}",
+                                "type": f"{type1}-{type2}-{type3}-{type4}",
+                                "idx1": idx1,
+                                "idx2": idx2,
+                                "idx3": idx3,
+                                "idx4": idx4,
+                                "function": [],
+                            }
+                        )
 
     def write(self) -> None:
         """
@@ -1251,7 +1336,7 @@ class PSFTopology(Topology):
         ValueError
             If required data is missing or invalid
         """
-        if not self._fio or self._mode != "w":
+        if not self._fio:
             try:
                 if self._fname:
                     self.open("w")
@@ -1272,19 +1357,20 @@ class PSFTopology(Topology):
             # PSF format constants
             PSF_HEADER = "PSF\n\n"
             REMARKS_HEADER = "       1 !NTITLE\n"
-            REMARKS_LINE = " REMARKS Generated by PSFTopology class - Shapespyer\n\n"
+            REMARKS_LINE = "REMARKS Generated by PSFTopology class - Shapespyer\n\n"
             COL_WIDTH = 8  # Standard column width for PSF format
-
+            self._parameters.remarks.append(REMARKS_LINE)
             # Write header and remarks
             self._fio.write(PSF_HEADER)
             self._fio.write(REMARKS_HEADER)
-            self._fio.write(REMARKS_LINE)
+            for remark in self._parameters.remarks:
+                self._fio.write(" " + remark + "\n")
+            # Write atoms sectio
+            bead_names = [bead["name"] for bead in self._parameters.beads]
 
-            # Write atoms section
-            bead_names = list(self.beads.keys())
             num_atoms = len(self.beads)
             self._fio.write(f"{num_atoms:>{COL_WIDTH}} !NATOM\n")
-            self._write_atoms_section(bead_names)
+            self._write_atoms_section()
 
             # Write bonds section
             self._fio.write(f"\n{len(self.bonds):>{COL_WIDTH}} !NBOND: bonds\n")
@@ -1297,21 +1383,16 @@ class PSFTopology(Topology):
                 self._write_grouped_items(self.angles, 3)  # 3 angle triplets per line
 
             # Sort dihedrals by type
-            proper_dihedrals, improper_dihedrals = self._sort_dihedrals()
 
-            # Write proper dihedrals
-            self._fio.write(
-                f"\n{len(proper_dihedrals):>{COL_WIDTH}} !NPHI: dihedrals\n"
-            )
-            if proper_dihedrals:
-                self._write_grouped_dihedrals(proper_dihedrals)
+            self._fio.write(f"\n{len(self.dihedrals):>{COL_WIDTH}} !NPHI: dihedrals\n")
+            if self.dihedrals:
+                self._write_grouped_dihedrals(self.dihedrals)
 
-            # Write improper dihedrals
             self._fio.write(
-                f"\n{len(improper_dihedrals):>{COL_WIDTH}} !NIMPHI: impropers\n"
+                f"\n{len(self.dihedrals):>{COL_WIDTH}} !NIMPHI: impropers\n"
             )
-            if improper_dihedrals:
-                self._write_grouped_dihedrals(improper_dihedrals)
+            if self.impropers:
+                self._write_grouped_dihedrals(self.impropers)
 
             # Write empty required sections
             for section in ["NDON: donors", "NACC: acceptors", "NNB"]:
@@ -1321,7 +1402,7 @@ class PSFTopology(Topology):
             if self.is_open():
                 self.close()
 
-    def _write_atoms_section(self, bead_names: list) -> None:
+    def _write_atoms_section(self) -> None:
         """
         Write the atoms section of the PSF file.
 
@@ -1335,89 +1416,79 @@ class PSFTopology(Topology):
         Format: ID SEGID RESID RESNAME ATOMNAME ATOMTYPE CHARGE MASS
         """
         # Format constants
+
         DEFAULT_SEGMENT = "MAIN"
+        if self.segment == None:
+            DEFAULT_SEGMENT = self.segment
+        COL_WIDTH = 8
         DEFAULT_RESIDUE_ID = 1
         DEFAULT_MASS = 1.0
 
-        for i, (bead_name, bead_data) in enumerate(self.beads.items(), 1):
-            atom_line = (
-                f"{i:>8} {DEFAULT_SEGMENT} {DEFAULT_RESIDUE_ID:>4} "
-                f"{self._parameters.residue:<4} {bead_name:<4} "
-                f"{bead_data['type']:<4} {bead_data['charge']:>10.6f} "
-                f"{bead_data.get('mass', DEFAULT_MASS):>10.4f}\n"
+        for i, bead in enumerate(self._parameters.beads, 1):
+            segment = bead.get(
+                "segment", self.segment if self.segment is not None else "MAIN"
             )
+            residue_info = bead.get("residue", {})
+            res_indx = residue_info.get("indx", 1)
+            res_name = residue_info.get("name", "RES")
+            atom_type = bead.get("type", "")
+
+            atom_line = (
+                f"{i:>{COL_WIDTH}} "
+                f"{segment:4} "
+                f"{res_indx:>4} "
+                f"{res_name:4} "
+                f"{bead['name']:4} "
+                f"{atom_type:4} "
+                f"{bead['charge']:10.6f} "
+                f"{bead.get('mass', DEFAULT_MASS):10.4f}\n"
+            )
+
             self._fio.write(atom_line)
 
-    def _sort_dihedrals(self) -> tuple:  # [list, list]:
-        """
-        Sort dihedrals into proper and improper based on their function type.
+    def _write_grouped_items(self, items: List[dict], items_per_line: int) -> None:
+        """Write grouped items (bonds or angles) to PSF file."""
 
-        Returns
-        -------
-        tuple[list, list]
-            Lists of proper and improper dihedrals respectively
-        """
-        IMPROPER_FUNC_TYPE = "2"
-        proper_dihedrals = []
-        improper_dihedrals = []
-
-        for dihedral in self.dihedrals:
-            func_type = dihedral[
-                4
-            ]  # Based on [atom1, atom2, atom3, atom4, func, params]
-            if str(func_type) == IMPROPER_FUNC_TYPE:
-                improper_dihedrals.append(dihedral)
-            else:
-                proper_dihedrals.append(dihedral)
-
-        # Add defined impropers
-        improper_dihedrals.extend(self.impropers)
-
-        return proper_dihedrals, improper_dihedrals
-
-    def _write_grouped_items(self, items: List[List], items_per_line: int) -> None:
-        """
-        Write grouped items (bonds or angles) to PSF file.
-
-        Parameters
-        ----------
-        items : List[List]
-            List of items (bonds or angles) to write
-        items_per_line : int
-            Number of items to write per line (4 for bonds, 3 for angles)
-
-        Raises
-        ------
-        ValueError
-            If bead name is invalid
-        """
-        bead_names = list(self.beads.keys())
         line_buffer = []
         COL_WIDTH = 8
 
         for item in items:
-            try:
-                indices = [item["idx1"] + 1, item["idx2"] + 1]
-                # Write line when buffer is full
-                line_buffer.extend(indices)
-                if len(line_buffer) >= items_per_line * 2:
-                    self._fio.write(
-                        "".join(
-                            f"{idx:>{COL_WIDTH}}"
-                            for idx in line_buffer[: items_per_line * 2]
+            indices = []
+            for key in item:
+                if key.startswith("idx"):
+                    try:
+                        index = int(item[key])
+                        indices.append(index + 1)
+                    except ValueError:
+                        print(
+                            f"Warning: Invalid index value '{item[key]}' for key '{key}' in item: {item}"
                         )
-                    )
-                    self._fio.write("\n")
-                    line_buffer = line_buffer[items_per_line * 2 :]
-            except ValueError as e:
-                raise ValueError(f"Invalid bead name in {item}: {e}")
+                        continue
 
-        # Write any remaining items
+            if not indices:
+                print(f"Warning: No valid indices found for: {item}")
+                continue
+
+            line_buffer.extend(indices)
+
+            num_indices = len(indices)
+
+            if len(line_buffer) >= items_per_line * num_indices:
+                self._fio.write(
+                    "".join(
+                        f"{idx:>{COL_WIDTH}}"
+                        for idx in line_buffer[: items_per_line * num_indices]
+                    )
+                )
+                self._fio.write("\n")
+                line_buffer = line_buffer[items_per_line * num_indices :]
+
+        # Write remaining items
         if line_buffer:
             self._fio.write("".join(f"{idx:>{COL_WIDTH}}" for idx in line_buffer))
             self._fio.write("\n")
 
-    def _write_grouped_dihedrals(self, dihedrals: List[List]) -> None:
+    def _write_grouped_dihedrals(self, dihedrals: List[Dict]) -> None:
         """
         Write dihedral angles (proper or improper) to PSF file.
 
@@ -1437,34 +1508,43 @@ class PSFTopology(Topology):
         """
         # Format constants
         COL_WIDTH = 8
-        ATOMS_PER_LINE = 2  # Two dihedrals per line
-        ATOMS_PER_DIHEDRAL = 4
+        DIHEDRALS_PER_LINE = 2  # Two dihedrals per line
+        INDICES_PER_DIHEDRAL = 4
 
-        bead_names = list(self.beads.keys())
         line_buffer = []
 
         for dihedral in dihedrals:
-            atom_names = dihedral[:4]
-
             try:
-                # Convert bead names to 1-based indices
-                indices = [bead_names.index(name) + 1 for name in atom_names]
+                indices = [
+                    dihedral["idx1"] + 1,
+                    dihedral["idx2"] + 1,
+                    dihedral["idx3"] + 1,
+                    dihedral["idx4"] + 1,
+                ]  # 1-based indices
+
+                if any(
+                    idx <= 0 or idx > len(self._parameters.beads) for idx in indices
+                ):
+                    raise ValueError(f"Index out of range in dihedral: {dihedral}")
+
                 line_buffer.extend(indices)
 
-                # Write line when we have 2 complete dihedrals (8 indices)
-                if len(line_buffer) >= ATOMS_PER_LINE * ATOMS_PER_DIHEDRAL:
+                if len(line_buffer) >= DIHEDRALS_PER_LINE * INDICES_PER_DIHEDRAL:
                     self._fio.write(
                         "".join(
                             f"{idx:>{COL_WIDTH}}"
                             for idx in line_buffer[
-                                : ATOMS_PER_LINE * ATOMS_PER_DIHEDRAL
+                                : DIHEDRALS_PER_LINE * INDICES_PER_DIHEDRAL
                             ]
                         )
                     )
                     self._fio.write("\n")
-                    line_buffer = line_buffer[ATOMS_PER_LINE * ATOMS_PER_DIHEDRAL :]
-            except ValueError as e:
-                raise ValueError(f"Invalid bead name in dihedral {atom_names}: {e}")
+                    line_buffer = line_buffer[
+                        DIHEDRALS_PER_LINE * INDICES_PER_DIHEDRAL :
+                    ]
+
+            except (ValueError, KeyError) as e:
+                raise ValueError(f"Invalid dihedral data: {dihedral}. Error: {e}")
 
         # Write any remaining dihedrals
         if line_buffer:

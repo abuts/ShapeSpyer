@@ -1,7 +1,11 @@
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from enum import Enum, auto
-from typing import Any
+
+from typing import Any, Union
+
+from shapes.basics.defaults import ShapeName, Defaults, Fill
+from shapes.basics.input import InputParser
+from shapes.basics.globals import TINY
 
 
 class Listener(ABC):
@@ -11,7 +15,7 @@ class Listener(ABC):
     """
 
     @abstractmethod
-    def update(self, name: str, error: Exception) -> None:
+    def update(self, name: str, error: Exception | None = None) -> None:
         """Method to be called, if attribute validation in
         :class:`shapes.basics.options.ValidatedAttrs` fails. Only called if
         :class:`shapes.basics.options.ValidatedAttrs` has new attribute in an
@@ -66,9 +70,11 @@ class ValidatedAttrs:
 
     def __validate_dependent_attrs(self, prime: str) -> None:
         """Revalidate current values of dependent properties and register
-        failed validations
+        failed validations. Using it outside __setattr__ may cause infinite
+        recursion.
 
-        :param prime: property, on which other properties may be dependent
+        :param prime: a property or a method, on which other properties 
+        may be dependent
         :type prime: str
         """
         for dependent in self._dependency_map.get(prime, set()):
@@ -102,6 +108,10 @@ class ValidatedAttrs:
         for listener in self._validation_listeners:
             listener.update(name, error)
 
+    def _notify_updated_attributes(self, name: str) -> None:
+        for listener in self._validation_listeners:
+            listener.update(name)
+
     def add_listener(self, listener: Listener) -> None:
         """Adds a class derived from :class:`shapes.basics.options.Listener`
         to the set of listeners, which get an update in case of a failed
@@ -121,25 +131,6 @@ class ValidatedAttrs:
         :rtype: dict[str, ValueError]
         """
         return self._invalid_attributes.copy()
-
-
-class ShapeName(Enum):
-    """For internal use in :class:`shapes.basics.options.Shape` class."""
-
-    ring = auto()
-    rod = auto()
-    ball = auto()
-    balp = auto()
-    ves = auto()
-    vesp = auto()
-    lat = auto()
-    lat2 = auto()
-    lat3 = auto()
-    smiles = auto()
-    waves = auto()
-    bilayer = auto()
-    dens = auto()
-    mix = auto()
 
 
 class Shape:
@@ -172,7 +163,7 @@ class Shape:
         :param value: value to set the shape name
         :type value: ShapeName | str
         :raises ValueError: if provided string cannot be mapped to a valid
-        :class:`shapes.basics.options.ShapeName`
+        ShapeName
         """
         if isinstance(value, str):
             try:
@@ -285,3 +276,187 @@ class Shape:
         }
 
         return ishape_map[self.name]
+
+
+
+
+
+class ShapeOptions(ValidatedAttrs):
+    def __init__(self) -> None:
+        super().__init__()
+        self.shape = Shape()
+        self.dmin = Defaults.Other.MIN_DIST
+        self.cavr = Defaults.Shape.CAVR
+        self.fill = Defaults.Shape.FILL
+        self.nmols = Defaults.Shape.NMOLS
+        self.lring = Defaults.Shape.LRING
+
+        self._register_dependency("shape", "dmin")
+        self._register_dependency("dmin", "cavr")
+
+
+    def set_from_input(self, input_parser: InputParser):
+        self.alpha = input_parser.getAlpha()
+        self.theta = input_parser.getTheta()
+        self.dmin = input_parser.getMinDist()
+        self.cavr = input_parser.getShapeRadius()
+        self.fill = input_parser.getShapeFill()
+        self.nmols = input_parser.getShapeNmols()
+        self.lring = input_parser.getShapeLring()
+
+    @property
+    def shape(self) -> Shape:
+        return self.__shape
+    
+    @shape.setter
+    def shape(self, value: Shape) -> None:
+        self.__shape = value
+        self._check_empty_structure()
+
+    @property
+    def alpha(self) -> float:
+        return self.__alpha
+
+    @alpha.setter
+    def alpha(self, value: float):
+        self.__alpha = value
+
+        if -TINY < value < TINY:
+            self.__alpha = Defaults.Angle.alpha
+            self._notify_updated_attributes("alpha")
+
+    @property
+    def theta(self) -> float:
+        return self.__theta
+
+    @theta.setter
+    def theta(self, value: float):
+        self.__theta = value
+
+        if -TINY < value < TINY:
+            self.__theta = Defaults.Angle.theta
+            self._notify_updated_attributes("theta")
+
+    @property
+    def dmin(self) -> float:
+        return self.__dmin
+    
+    @dmin.setter
+    def dmin(self, value: float) -> None:    
+        if self.shape.is_waves:
+            self.__dmin = 0.7
+            self._notify_updated_attributes("dmin")
+        else:
+            self.__dmin = value
+
+    @property
+    def cavr(self) -> float:
+        return self.__cavr
+    
+    @cavr.setter
+    def cavr(self, value: float) -> None:
+        if value < self.dmin:
+            self.__cavr = self.dmin
+            print(f"Input cavity radius {self.cavr} < dmin {self.dmin} nm - reset to dmin!\n")
+            self._notify_updated_attributes("cavr")
+        else:
+            self.__cavr = value     
+        self._check_empty_structure() 
+
+    @property
+    def fill(self) -> Fill:
+        return self.__fill
+    
+    @fill.setter
+    def fill(self, value: Union[str, Fill]) -> None:
+        if isinstance(value, str):
+            value = Fill[value]
+        self.__fill = value
+        self._check_empty_structure()
+
+    @property
+    def nmols(self) -> int:
+        return self.__nmols
+    
+    @nmols.setter
+    def nmols(self, value: int) -> None:
+        self.__nmols = value
+        self._check_empty_structure()
+
+    @property
+    def lring(self) -> int:
+        return self.__lring
+    
+    @lring.setter
+    def lring(self, value: int) -> None:
+        self.__lring = value
+        self._check_empty_structure()
+
+    def _check_empty_structure(self) -> None:
+        message = None
+        if (self.shape.is_spherical 
+            and self.fill is Fill.FIBO 
+            and self.nmols < 1 
+            and self.cavr < (self.dmin + TINY)
+        ):
+            message = (
+                f"Requested number of molecules "
+                    f"'--nmols={self.nmols}' < 1 "
+                    f"for '--shape={self.shape}' with '--fill={self.fill}' "
+                    f"and '--cavr={self.cavr}' (empty structure)"
+                    f"- FULL STOP!!!\n"
+            )
+            print(message)
+            raise ValueError(message)
+        if (self.shape.is_spherical
+              and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
+              and self.lring < 1
+              and self.cavr < (self.dmin + TINY)
+        ):
+            message = (
+                f"Requested number of molecules on equatorial ring "
+                 f"'--lring={self.lring}' < 1 "
+                 f"for '--shape={self.shape}' with '--fill={self.fill}' "
+                 f"and '--cavr={self.cavr}' (empty structure)"
+                 f"- FULL STOP!!!\n"
+            )
+            print(message)
+            raise ValueError(message)
+        if (self.shape.is_spherical
+              and self.nmols + self.lring < 1
+              and self.cavr < self.dmin + TINY
+        ):
+            message = (
+                f"Requested number of molecules "
+                 f"'--nmols={self.nmols}' and '--lring={self.lring}' < 1 "
+                 f"for '--shape={self.shape}' "
+                 f"and '--cavr={self.cavr}' (empty structure)"
+                 f"- FULL STOP!!!\n"
+            )
+            print(message)
+            raise ValueError(message)
+        
+# def generate_shape(options: ShapeOptions, mols_in, mols_out):
+#     # TODO extract to shapegenerator?
+#     if options.shape.is_ring_or_mix_or_smiles:
+#         Ring(
+#             rint=options.cavr, 
+#             dmin=options.dmin, 
+#             ovec=Vec3(), 
+#             mols_inp=mols_in, 
+#             mols_out=mols_out
+#         ).makeNew(
+#             alpha=options.alpha,
+#             theta=options.theta,
+#             nmols=inpPars.getShapeLring(),
+#             frcs=inpFracs,
+#             is_flatxz=inpPars.getFlagFxz(),
+#             is_invert=inpPars.getFlagRev(),
+#         )
+
+#     print(
+#         f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n"
+#     )  ###
+#     print(
+#         f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n"
+#     )

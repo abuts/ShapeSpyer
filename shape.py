@@ -65,7 +65,7 @@ __version__ = "0.1.7 (Beta)"
 #from shapes.basics.help import *
 #from shapes.basics.globals import *
 from shapes.basics.input import *
-from shapes.basics.options import Shape
+from shapes.basics.options import Shape, ShapeOptions
 from shapes.basics.functions import pbc
 
 from shapes.ioports.ioxyz import *
@@ -104,6 +104,10 @@ if nargs < 1:
     print(f"{sname}:: At least one option is expected!\n")
     print(f"{sname}:: Try '{sname} --help'\n")
     sys.exit(1)
+
+
+#generate_shape
+
 
 ### MAIN ###
 
@@ -144,7 +148,6 @@ def main(argv):
     #print(f"\n{sname}::main(): Initialising input parser ...")
     inpPars = InputParser()  # AB: initialising with defaults
     
-
     print(f"\n{sname}::main(): Parsing input parameters (from CLI or YAML) ...")
     inpPars.parseCLI(argv)
     print(f"\n{sname}::main(): Parsing input parameters - DONE\n")
@@ -152,18 +155,24 @@ def main(argv):
 ##### - COMMAND-LINE / YAML INPUT / HELP - END
 
 ##### - ARGUMENTS ANALYSIS - START
+    try:
+        shape = Shape(inpPars.getShapeType())
+    except ValueError:
+        print(f"{sname}::main(): Unrecognised option for shape: {inpPars.getShapeType()}\n")
+        print(f"{sname}::main(): Try: " + sname + " --help\n")
+        sys.exit(1)
+
+    options = ShapeOptions()
+    options.shape = shape
+    options.set_from_input(inpPars)
 
     # AB: retain the sign only in inpPars.getSolvBuff()
     BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!
-    DMIN = inpPars.getMinDist() # nm - rescale for Angstroems!
 
-    if inpPars.getShapeRadius() < DMIN:
-        print(f"{sname}::main(): Input cavity radius < " + str(DMIN) + " nm - reset!\n")
-        inpPars.setShapeRadius(DMIN)
 
     print(f"{sname}::main(): Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
-          f"BUFF = {BUFF}, DMIN = {DMIN}, RMIN = {inpPars.getShapeRadius()},\n")
+          f"BUFF = {BUFF}, options.dmin = {options.dmin}, RMIN = {options.cavr},\n")
 
     if len(inpPars.getMolIDs()) > 0:
         inpPars.setMolID(inpPars.getMolIDs()[0])
@@ -172,16 +181,7 @@ def main(argv):
         inpPars.setMolIDs(inpPars.getMolID())
 
     if len(inpPars.getMolNames()) >= 1:
-        inpPars.setMolResnm(inpPars.getMolNames()[0])
-
-    try:
-        shape = Shape(inpPars.getShapeType())
-    except ValueError:
-        print(f"{sname}::main(): Unrecognised option for shape: {inpPars.getShapeType()}\n")
-        print(f"{sname}::main(): Try: " + sname + " --help\n")
-        sys.exit(1)
-
-    
+        inpPars.setMolResnm(inpPars.getMolNames()[0])   
 
     if inpPars.getShapeLayers()[0] > 1:
         if shape.is_ball:
@@ -202,37 +202,14 @@ def main(argv):
             inpPars.setShapeNmols(0)
         if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
             inpPars.setShapeLring(0)
-        if inpPars.getShapeFill()=='fibo' and inpPars.getShapeNmols() < 1\
-          and inpPars.getShapeRadius() < DMIN+TINY:
-            print(f"\n{sname}::main(): Requested number of molecules "
-                 f"'--nmols={inpPars.getShapeNmols()}' < 1 "
-                 f"for '--shape={inpPars.getShapeType()}' with '--fill={inpPars.getShapeFill()}' "
-                 f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
-                 f"- FULL STOP!!!\n")
-            sys.exit(1)
-        elif inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeLring() < 1\
-          and inpPars.getShapeRadius() < DMIN+TINY:
-            print(f"\n{sname}::main(): Requested number of molecules on equatorial ring "
-                 f"'--lring={inpPars.getShapeLring()}' < 1 "
-                 f"for '--shape={inpPars.getShapeType()}' with '--fill={inpPars.getShapeFill()}' "
-                 f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
-                 f"- FULL STOP!!!\n")
-            sys.exit(1)
-        if inpPars.getShapeNmols() + inpPars.getShapeLring() < 1 \
-          and inpPars.getShapeRadius() < DMIN+TINY:
-            print(f"\n{sname}::main(): Requested number of molecules "
-                 f"'--nmols={inpPars.getShapeNmols()}' and '--lring={inpPars.getShapeLring()}' < 1 "
-                 f"for '--shape={inpPars.getShapeType()}' "
-                 f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
-                 f"- FULL STOP!!!\n")
-            sys.exit(1)
+
 
     if shape.is_partially_spherical:
         inpPars.setFlagPin(shape.is_pinned)
         if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
             # min radius of the interior surface
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
-            lring = int(TINY + inpPars.getShapeRadius() * TwoPi / DMIN)
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), options.dmin * abs(inpPars.getShapeLring()) / TwoPi))
+            lring = int(TINY + inpPars.getShapeRadius() * TwoPi / options.dmin)
             if lring != inpPars.getShapeLring():
                 print(f"\n{sname}::main(): WARNING! resetting molecule number for the largest ring (equator) "
                       f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
@@ -240,8 +217,8 @@ def main(argv):
         elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
             nmols = inpPars.getShapeNmols()
             # min radius of the interior surface
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
-            nmols = int(TINY + 3.04 * Pi * inpPars.getShapeRadius()**2 / DMIN**2)
+            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(options.dmin**2 * float(nmols) / (3.04 * Pi))))
+            nmols = int(TINY + 3.04 * Pi * inpPars.getShapeRadius()**2 / options.dmin**2)
             if nmols != inpPars.getShapeLring():
                 print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
                       f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
@@ -532,9 +509,9 @@ def main(argv):
             soff = soff[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_off')
 
-        #if inpPars.getMinDist() != 0.5:  # non-default DMIN
-        if abs(DMIN - 0.5) > TINY:  # non-default DMIN
-            dm = DMIN
+        #if inpPars.getMinDist() != 0.5:  # non-default options.dmin
+        if abs(options.dmin - 0.5) > TINY:  # non-default options.dmin
+            dm = options.dmin
             if dm < 1.0:
                 dm *= 10.0
             sdm = "{:<5}".format(dm).strip().rstrip('0')
@@ -579,10 +556,10 @@ def main(argv):
     ### - Output file naming - DONE
 
     rmin = inpPars.getShapeRadius()  # min radius of the interior surface
-    #rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)
+    #rmin = max(inpPars.getShapeRadius(), options.dmin * inpPars.getShapeLring() / TwoPi)
     print(f"{sname}::main(): Using Nmol = " + str(max(inpPars.getShapeLring(),inpPars.getShapeNmols())))  # \n")
     print(f"{sname}::main(): Using Nlay = " + str(inpPars.getShapeLayers()[0]))  # \n")
-    print(f"{sname}::main(): Using Dmin = " + str(DMIN) + " for min separation between heavy atoms")  # \n")
+    print(f"{sname}::main(): Using Dmin = " + str(options.dmin) + " for min separation between heavy atoms")  # \n")
     print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
     print(f"{sname}::main(): Using Rbuf = " + str(inpPars.getSolvBuff()) + " for solvation buffer\n")
 
@@ -773,7 +750,7 @@ def main(argv):
                 fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
 
                 #if ishape != 8:  # AB: any better solution?
-                #    DMIN *= 10.0
+                #    options.dmin *= 10.0
                 #    rmin *= 10.0
                 
                 #     for mols in mols_in:
@@ -1116,8 +1093,8 @@ def main(argv):
 ##### - Backbone directors - DONE
 
 ##### - Shape generation - START
-                # rmin = max(inpPars.getShapeRadius(), DMIN * inpPars.getShapeLring() / TwoPi)  # min radius of the interior surface
-                # print(f"{sname}::main(): Using Dmin = '" + str(DMIN) + "' for min C-atom separation")  # \n")
+                # rmin = max(inpPars.getShapeRadius(), options.dmin * inpPars.getShapeLring() / TwoPi)  # min radius of the interior surface
+                # print(f"{sname}::main(): Using Dmin = '" + str(options.dmin) + "' for min C-atom separation")  # \n")
                 # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
                 # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
 
@@ -1144,8 +1121,7 @@ def main(argv):
                     # DMIN4 = 0.25 # nm
                     
                     # MS: all distances now in nm (including coordinates read in from xyz file)
-                    inpPars.setMinDist(0.7)  # nm (7 angstroms)
-                    DMIN2 = inpPars.getMinDist() * inpPars.getMinDist()
+                    
                     DMIN4 = 0.25 # nm
                     atms_inc = []
                     axyz_inc = []
@@ -1170,7 +1146,7 @@ def main(argv):
                             dxyz2 = (axyz_inp[ia][0]-axyz_inc[ib][0])**2 + \
                                     (axyz_inp[ia][1]-axyz_inc[ib][1])**2 + \
                                     (axyz_inp[ia][2]-axyz_inc[ib][2])**2
-                            if is_inc and dxyz2 < DMIN2:
+                            if is_inc and dxyz2 < (options.dmin ** 2):
                                 is_inc = False
                                 break
                         if is_inc:
@@ -1274,7 +1250,7 @@ def main(argv):
 
                 # elif ishape == 5:  # spherical vesicle - ORIGINAL
                 #
-                #     Ball(isvesicle=True, rint=rmin, dmin=DMIN, ovec=Vec3(),
+                #     Ball(isvesicle=True, rint=rmin, dmin=options.dmin, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=inpPars.getShapeLring(),
                 #                                               frcl=inpFracs,
@@ -1295,7 +1271,7 @@ def main(argv):
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
                         ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
-                                     rint=rmin0, dmin=DMIN, ovec=Vec3(),
+                                     rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
                                         frcl=inpFracs,
@@ -1307,7 +1283,7 @@ def main(argv):
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
                         ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
-                                     rint=rmin0, dmin=DMIN, ovec=Vec3(),
+                                     rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),
                                        frcl=inpFracs,
@@ -1360,7 +1336,7 @@ def main(argv):
 
                 # elif ishape == 3:  # ball = spherical micelle - ORIGINAL
                 #
-                #     Ball(rint=rmin, dmin=DMIN, ovec=Vec3(),
+                #     Ball(rint=rmin, dmin=options.dmin, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=inpPars.getShapeLring(),
                 #                                               frcl=inpFracs,
@@ -1381,7 +1357,7 @@ def main(argv):
                     sfx = 'nmr'
                     if inpPars.getShapeFill()[:5] == 'rings':
                         rmin0 = rmin
-                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(),
+                        ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=inpPars.getShapeLring(),
                                         frcl=inpFracs,
@@ -1392,7 +1368,7 @@ def main(argv):
 
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
-                        ballO = Ball(rint=rmin0, dmin=DMIN, ovec=Vec3(),
+                        ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=inpPars.getShapeNmols(),
                                        frcl=inpFracs,
@@ -1448,9 +1424,9 @@ def main(argv):
 
                 elif shape.is_rod:  # rod/cylinder with caps
 
-                    # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(),
+                    # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=options.dmin, ovec=Vec3(),
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
-                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=DMIN, ovec=Vec3(),
+                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=options.dmin, ovec=Vec3(),
                         mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                              nlring=inpPars.getShapeLring(),
                                                              frcs=inpFracs,
@@ -1468,7 +1444,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif shape.is_bilayer:
-                    Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=inpPars.getNside()).make(zsep=inpPars.getZsep(), dmin=DMIN)
+                    Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=inpPars.getNside()).make(zsep=inpPars.getZsep(), dmin=options.dmin)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
@@ -1486,7 +1462,7 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else: #elif shape.is_ring_or_mix_or_smile  # ring/stack/spiral (depending on input)
-                    Ring(rint=rmin, dmin=DMIN, ovec=Vec3(),
+                    Ring(rint=rmin, dmin=options.dmin, ovec=Vec3(),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                               alpha=inpPars.getAlpha(),
                                                               theta=inpPars.getTheta(),

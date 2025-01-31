@@ -1,6 +1,7 @@
 import pytest
 
-from shapes.basics.options import ValidatedAttrs, Shape, ShapeName
+from shapes.basics.options import ValidatedAttrs, Shape, ShapeOptions
+from shapes.basics.defaults import Fill
 
 
 @pytest.fixture
@@ -281,6 +282,205 @@ class TestShape:
                 assert not shape.is_ring_or_mix_or_smiles
             else: # 1500
                 assert shape.is_ring_or_mix_or_smiles
+
+@pytest.fixture
+def listener(mocker):
+    lstr = mocker.Mock()
+    return lstr
+
+@pytest.fixture
+def options(listener):
+    opts = ShapeOptions()
+    opts.add_listener(listener)
+    return opts
+
+class TestShapeOptions:
+    """Testing to validate the refactoring with code imported directly from 
+    shape.py. Rows are numbered based on 
+    commit #f2776c9b148dcb0c513932e268a996304288c313
+    """
+    @pytest.mark.parametrize("alpha,expected", [(12, 12), (1.0e-13, 0), (-1.0e-13, 0)])
+    def test_alpha_setter(self, alpha, expected, options, listener):
+        # 511 - 516
+        # TODO check if condition is correct => only within if: len(oext) < 4
+
+        options.alpha = alpha
+
+        if options.alpha > 1.0e-12:  # non-default LEFT
+            assert options.alpha == expected
+            listener.update.assert_not_called()
+        elif options.alpha < -1.0e-12:  # non-default RIGHT
+            assert options.alpha == expected
+            listener.update.assert_not_called()
+        else:
+            assert options.alpha == expected
+            listener.update.assert_called_once()
+
+
+    @pytest.mark.parametrize("theta,expected", [(12, 12), (1.0e-13, 0), (-1.0e-13, 0)])
+    def test_theta_setter(self, theta, expected, options, listener):
+        # 517 - 522
+        # TODO check if condition is correct => only within if: len(oext) < 4
+
+        options.theta = theta
+
+        if options.theta > 1.0e-12:  # non-default LEFT
+            assert options.theta == expected
+            listener.update.assert_not_called()
+        elif options.theta < -1.0e-12:  # non-default RIGHT
+            assert options.theta == expected
+            listener.update.assert_not_called()
+        else:
+            assert options.theta == expected
+            listener.update.assert_called_once()
+
+
+    def test_dmin_waves(self, mocker, options, listener):
+        # 1159
+        # if ishape == -2:
+        #     inpPars.setMinDist(0.7)
+        # TODO what's the point of resetting the value after all other values
+        # were checked against the 'user input' dmin?
+        
+        options.shape = mocker.MagicMock(is_waves=False)
+        options.dmin = 0.2
+        assert options.dmin == 0.2
+        listener.update.assert_not_called()
+
+        options.shape = mocker.MagicMock(is_waves=True)
+        assert options.dmin == 0.7
+        listener.update.assert_called_once()
+
+
+    def test_cavr_reset(self, options, listener):
+        # 161-163
+        # if inpPars.getShapeRadius() < DMIN:
+        #     inpPars.setShapeRadius(DMIN)
+        options.dmin = 0.3
+        options.cavr = 0.4
+        assert options.cavr == 0.4
+        listener.update.assert_not_called()
+
+        options.dmin = 0.5
+        assert options.cavr == 0.5
+        listener.update.assert_called_once()
+
+
+    def test_check_empty_structure_fibo(self, mocker, options, listener):
+        # 211 + 216-223
+        # if abs(ishape) in {3,5}:
+        #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeNmols() < 1\
+        #     and inpPars.getShapeRadius() < DMIN+TINY:
+        #         print(f"\n{sname}::main(): Requested number of molecules "
+        #             f"'--nmols={inpPars.getShapeNmols()}' < 1 "
+        #             f"for '--shape={inpPars.getShapeType()}' with '--fill={inpPars.getShapeFill()}' "
+        #             f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+        #             f"- FULL STOP!!!\n")
+        #         sys.exit(1)
+        options.shape = mocker.MagicMock(is_spherical=True)
+        options.nmols = 0
+
+        options.cavr = options.dmin
+
+        with pytest.raises(ValueError):
+            options.fill = Fill.FIBO
+
+        options.cavr = options.dmin + 0.1
+        options.fill = Fill.FIBO
+
+        with pytest.raises(ValueError):
+            options.cavr = 0.2
+
+        options.nmols = 2
+        options.cavr = options.dmin
+
+        with pytest.raises(ValueError):
+            options.nmols = 0
+
+        options.shape = mocker.MagicMock(is_spherical=False)
+        options.nmols = 0
+
+        with pytest.raises(ValueError):
+            options.shape = mocker.MagicMock(is_spherical=True)
+
+        listener.assert_not_called()
+
+    def test_check_empty_structure_rings(self, mocker, options, listener):
+        # 211 + 224-231
+        # if abs(ishape) in {3,5}:
+        # elif inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeLring() < 1\
+        #   and inpPars.getShapeRadius() < DMIN+TINY:
+        #     print(f"\n{sname}::main(): Requested number of molecules on equatorial ring "
+        #          f"'--lring={inpPars.getShapeLring()}' < 1 "
+        #          f"for '--shape={inpPars.getShapeType()}' with '--fill={inpPars.getShapeFill()}' "
+        #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+        #          f"- FULL STOP!!!\n")
+        #     sys.exit(1)
+        options.fill = Fill.MESH
+
+        options.shape = mocker.MagicMock(is_spherical=True)
+        options.lring = 0
+        options.cavr = options.dmin
+
+        with pytest.raises(ValueError):
+            options.fill = Fill.RINGS
+
+        with pytest.raises(ValueError):
+            options.fill = Fill.RINGS0
+
+        options.cavr = options.dmin + 1
+        options.fill = Fill.RINGS
+
+        with pytest.raises(ValueError):
+            options.cavr = 0.2
+
+        options.lring = 2
+        options.cavr = options.dmin
+
+        with pytest.raises(ValueError):
+            options.lring = 0
+
+        options.shape = mocker.MagicMock(is_spherical=False)
+        options.lring = 0
+
+        with pytest.raises(ValueError):
+            options.shape = mocker.MagicMock(is_spherical=True)
+
+        listener.assert_not_called()
+
+    def test_check_empty_structure_lring_nmols(self, mocker, options, listener):
+        # 211 + 232 - 239
+        # if abs(ishape) in {3,5}:
+        # if inpPars.getShapeNmols() + inpPars.getShapeLring() < 1 \
+        #   and inpPars.getShapeRadius() < DMIN+TINY:
+        #     print(f"\n{sname}::main(): Requested number of molecules "
+        #          f"'--nmols={inpPars.getShapeNmols()}' and '--lring={inpPars.getShapeLring()}' < 1 "
+        #          f"for '--shape={inpPars.getShapeType()}' "
+        #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
+        #          f"- FULL STOP!!!\n")
+        #     sys.exit(1)
+        options.lring = 1
+        options.nmols = 0
+        options.shape = mocker.MagicMock(is_spherical=True)
+        options.cavr = options.dmin
+
+        with pytest.raises(ValueError):
+            options.lring = 0
+
+        options.cavr = options.dmin + 1
+        options.lring = 0
+
+        with pytest.raises(ValueError):
+            options.cavr = 0.2
+
+        options.shape = mocker.MagicMock(is_spherical=False)
+        options.cavr = options.dmin
+
+        with pytest.raises(ValueError):
+            options.shape = mocker.MagicMock(is_spherical=True)
+
+        listener.assert_not_called()
+
 
 
 if __name__ == "__main__":

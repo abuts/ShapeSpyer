@@ -609,13 +609,20 @@ class DCDTrajectory(Trajectory):
 
         # Read title content
         titles = []
-        for _ in range(num_titles):
+        for i in range(num_titles):
             title_data = self._file.read(self.TITLE_LINE_LENGTH)
             title = struct.unpack(
                 f"{endian_prefix}{self.TITLE_LINE_LENGTH}s", title_data
             )[0]
-            titles.append(title.decode("utf-8", errors="ignore").strip())
 
+            stitle = title.strip().decode("utf-8", errors="ignore")
+            loc = len(stitle)
+            if "plugin" in stitle:
+                loc = stitle.find("plugin") + 7
+                titles.append(stitle[:loc])
+            elif len(titles)>0 and "plugin" not in titles[0]:
+                titles.append(stitle)
+                #titles.append(title.strip().decode("utf-8"))
         # Skip end marker
         _ = self._file.read(4)
 

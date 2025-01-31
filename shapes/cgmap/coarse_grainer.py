@@ -133,7 +133,7 @@ class CoarseGrainer:
 
         remarks: List[str] = []
         molsets: List[MoleculeSet] = []
-        box: Vec3 = Vec3(0, 0, 0)
+        box = [] 
         success = reader.readInMols(
             remarks,
             molsets,
@@ -145,7 +145,7 @@ class CoarseGrainer:
         molsys = MolecularSystem(molsets=molsets)
 
         if input_is_gro:
-            box_half = box * 0.5
+            box_half = Vec3(*box) * 0.5
             for molset in molsets:
                 for mol in molset:
                     mol.moveBy(-box_half)
@@ -223,7 +223,7 @@ class CoarseGrainer:
 
         remarks: List[str] = []
         molsets: List[MoleculeSet] = []
-        box: Vec3 = Vec3(0, 0, 0)
+        box = []
         success = reader.readInMols(
             remarks,
             molsets,
@@ -234,7 +234,7 @@ class CoarseGrainer:
         if not success:
             raise RuntimeError(f"Failed to read structure file: {structure_file}")
         if input_is_gro:
-            box_half = box * 0.5
+            box_half =  Vec3(*box[:3]) * 0.5
             for molset in molsets:
                 for mol in molset:
                     mol.moveBy(-box_half)
@@ -244,7 +244,7 @@ class CoarseGrainer:
         else:
             lscale_out = 0.1 if output_is_gro else 1.0
 
-        cg_molsys = self._create_cg_system(molsets, box)
+        cg_molsys = self._create_cg_system(molsets, Vec3(*box[:3]))
         self._write_output(cg_molsys, box, output_file, lscale_out)
 
     # end of coarse_grain_structure()
@@ -319,7 +319,7 @@ class CoarseGrainer:
     # end of _create_frame()
 
     def _write_output(
-        self, cg_molsys: MolecularSystem, box: Vec3, output_file: str, lscale_out: float
+        self, cg_molsys: MolecularSystem, box: List, output_file: str, lscale_out: float
     ) -> None:
         if output_file.endswith(".gro"):
             writer = groFile(output_file, fmode="w")

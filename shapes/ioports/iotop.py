@@ -329,17 +329,27 @@ class ITPTopology(Topology):
         BEAD_IDX_GROUP = 5
         MIN_ATOM_FIELDS = 7
         DEFAULT_MASS = 1.0
-
+        is_default_mass_used = False
         parts = line.split()
         if len(parts) >= MIN_ATOM_FIELDS:
             bead_name = parts[BEAD_IDX_NAME]
             bead_type = parts[BEAD_IDX_TYPE]
             charge = float(parts[BEAD_IDX_CHARGE])
-            mass = float(parts[BEAD_IDX_MASS]) if len(parts) > 7 else DEFAULT_MASS
+            # Some ITP files have mass as a comment at the end of the line; 
+            # some like this ;{mass}
+            # some like this : {mass}
+            try:
+                mass = float(parts[BEAD_IDX_MASS]) if len(parts) > BEAD_IDX_MASS else DEFAULT_MASS
+            except (ValueError, IndexError):
+                try:
+                    mass = float(parts[BEAD_IDX_MASS + 1]) if len(parts) > BEAD_IDX_MASS + 1 else DEFAULT_MASS
+                except (ValueError, IndexError):
+                    is_default_mass_used = True
+                    mass = DEFAULT_MASS            
             res_indx = int(parts[BEAD_IDX_RESID])
             res_name = parts[BEAD_IDX_RESNAME]
             bead_group = parts[BEAD_IDX_GROUP]
-
+        
             self._parameters.beads.append(
                 {
                     "name": bead_name,
@@ -353,6 +363,9 @@ class ITPTopology(Topology):
                     "group": bead_group,
                 }
             )
+
+        if is_default_mass_used:
+            print("No masses were found in the ITP file... Defaulted to a mass of 1.0")
 
     def _parse_bonds(self, line: str) -> None:
         """
@@ -631,9 +644,9 @@ class ITPTopology(Topology):
         # Section formatting
         HEADER = "[ atoms ]\n"
         COMMENT = (
-            ";   nr       type  resnr residue  atom   cgnr     charge       mass\n"
+            ";   id       type  resnr residue  atom   cgnr     charge       mass\n"
         )
-        COL_WIDTH = 8
+        COL_WIDTH = 5
 
         # Default values
         DEFAULT_RESIDUE_ID = 1
@@ -655,7 +668,7 @@ class ITPTopology(Topology):
                 f"{bead_data['name']:<6} "
                 f"{i:>6d} "
                 f"{bead_data['charge']:>10.3f} "
-                f"{bead_data.get('mass', DEFAULT_MASS):>10.3f}\n"
+                f";{bead_data.get('mass', DEFAULT_MASS):>10.3f}\n"
             )
 
             self._fio.write(atom_line)
@@ -672,7 +685,7 @@ class ITPTopology(Topology):
         """
         # Section formatting
         HEADER = "[ bonds ]\n"
-        COMMENT = ";  ai    aj funct    length\n"
+        COMMENT = ";  i  j 	funct 	length 	force.c.\n"
         COL_WIDTH = 5
 
         self._fio.write(HEADER)
@@ -683,11 +696,13 @@ class ITPTopology(Topology):
                 idx2 = bond["idx2"] + 1
                 func, length, force = bond["function"]
 
-                # Format bond line
-                self._fio.write(
+                bond_line = (
                     f"{idx1:>{COL_WIDTH}d} {idx2:>{COL_WIDTH}d} "
-                    f"{func:>{COL_WIDTH}} {length:>8.3f}\n"
+                    f"{func:>{COL_WIDTH}} {length:>{COL_WIDTH}} "
+                    f"{force:>8.2f}\n"
                 )
+
+                self._fio.write(bond_line)
 
         except ValueError as e:
             raise ValueError(f"Bond references undefined bead: {e}")
@@ -697,36 +712,29 @@ class ITPTopology(Topology):
     def _write_angles_section(self) -> None:
         """
         Write the angles section.
-
         Notes
         -----
-        Format: ai aj ak funct angle
+        Format: ai aj ak funct angle force.c
         """
-        # Section formatting
         HEADER = "[ angles ]\n"
-        COMMENT = ";  ai    aj    ak funct    angle\n"
+        COMMENT = ";\ti\tj\tk\tfunct\tangle\tforce.c.\n"
         COL_WIDTH = 5
-
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
-
         for angle_data in self._parameters.angles:
-
-            idx1 = angle_data["idx1"] + 1  # Convert back to 1-based indexing
+            idx1 = angle_data["idx1"] + 1
             idx2 = angle_data["idx2"] + 1
             idx3 = angle_data["idx3"] + 1
+            func = angle_data["function"][0]
+            func, angle, force = angle_data["function"]
 
-            func = angle_data["function"][0]  # '180'
-            angle_value = angle_data["function"][
-                1
-            ]  # 500.0            # Format angle line
             angle_line = (
                 f"{idx1:>{COL_WIDTH}d} {idx2:>{COL_WIDTH}d} "
                 f"{idx3:>{COL_WIDTH}d} {func:>{COL_WIDTH}} "
-                f"{angle_value:>8.2f}\n"
+                f"{float(angle):>8.2f} "
+                f"{float(force):>8.2f}\n"
             )
             self._fio.write(angle_line)
-
         self._fio.write("\n")
 
     def _write_dihedrals_section(self) -> None:
@@ -744,7 +752,6 @@ class ITPTopology(Topology):
 
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
-        bead_names = [bead["name"] for bead in self._parameters.beads]
 
         for dihedral in self._parameters.dihedrals:
             idx1 = dihedral["idx1"] + 1
@@ -755,7 +762,7 @@ class ITPTopology(Topology):
 
             self._fio.write(
                 f"{idx1:>{COL_WIDTH}d} {idx2:>{COL_WIDTH}d} {idx3:>{COL_WIDTH}d} {idx4:>{COL_WIDTH}d} "
-                f"{func:>{COL_WIDTH}} {angle:>8.2f} {force1:>8.2f} {force2:>8.2f}\n"  # Correct formatting
+                f"{func:>{COL_WIDTH}} {angle:>8.2f} {force1:>8.2f} {force2:>8.2f}\n"
             )
 
         self._fio.write("\n")

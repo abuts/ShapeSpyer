@@ -96,9 +96,11 @@ class MoleculeMapper:
                 if not isinstance(bead["atoms"], list):
                     raise ValueError(f"Atoms for bead {bead_name} must be a list")
             for bond in res_data.get("bonds", []):
-                if "idx1" not in bond or "idx2" not in bond:
+                #if "idx1" not in bond or "idx2" not in bond:
+                if "indx" not in bond:
                     raise ValueError(
-                        f"Bond {bond.get('name')} missing idx1/idx2 in residue {res_name}"
+                        f"Bond {bond.get('name')} missing key 'indx' in residue {res_name}"
+                        #f"Bond {bond.get('name')} missing idx1/idx2 in residue {res_name}"
                     )
 
     def get_bead_info(self, res_name: str, bead_name: str) -> Dict:
@@ -164,10 +166,13 @@ class MoleculeMapper:
 
         relevant_bonds = []
         for bond in bonds:
-            if bead_index in [bond["idx1"], bond["idx2"]]:
+            # if bead_index in [bond["idx1"], bond["idx2"]]:
+            if bead_index in [bond["indx"][0], bond["indx"][1]]:
                 bond_data = bond.copy()
-                bond_data["bead1"] = beads[bond["idx1"]]["name"]
-                bond_data["bead2"] = beads[bond["idx2"]]["name"]
+                bond_data["bead1"] = beads[bond["indx"][0]]["name"]
+                bond_data["bead2"] = beads[bond["indx"][1]]["name"]
+                # bond_data["bead1"] = beads[bond["idx1"]]["name"]
+                # bond_data["bead2"] = beads[bond["idx2"]]["name"]
                 relevant_bonds.append(bond_data)
 
         return relevant_bonds
@@ -230,7 +235,8 @@ class MoleculeMapper:
         relevant_angles = []
 
         for angle in angles:
-            if bead_name in [angle.get("idx1"), angle.get("idx2"), angle.get("idx3")]:
+            #if bead_name in [angle.get("idx1"), angle.get("idx2"), angle.get("idx3")]:
+            if bead_name in [angle.get("indx")[0], angle.get("indx")[1], angle.get("indx")[2]]:
                 relevant_angles.append(angle)
 
         return relevant_angles
@@ -270,8 +276,8 @@ class MoleculeMapper:
             return connected
 
         for bond in res_data.get("bonds", []):
-            idx1, idx2 = bond["idx1"], bond["idx2"]
-
+            #idx1, idx2 = bond["idx1"], bond["idx2"]
+            idx1, idx2 = bond["indx"][0], bond["indx"][1]
             if bead_index == idx1:
                 connected.append(beads[idx2]["name"])
             elif bead_index == idx2:

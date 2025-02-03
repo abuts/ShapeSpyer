@@ -25,7 +25,6 @@ def main():
     parser.add_argument("--itp", help="Path to the .itp file (requires --map)")
     args = parser.parse_args()
 
-    #if not args.json and not (args.map and args.itp):
     if not args.json and not args.map:
         sys.exit(f"ERROR: You must provide either .json file "
                  f"or .map file (and optionally .itp file).")
@@ -37,8 +36,6 @@ def main():
     if args.map and not args.itp:
         print("WARNING: Only .map file provided, "
               "so bonds and angles will be omitted.")
-        # print("ERROR: You must provide both .map and .itp files.")
-        # sys.exit(1)
 
     if args.itp and not args.map:
         sys.exit("ERROR: You must provide .map file "
@@ -57,11 +54,15 @@ def main():
     if not cg:
         sys.exit("\nFailed to create CoarseGrainer - FULL STOP!")
 
-    # Process the system using the mapping file
-    if cg_molsys := cg.make_cg_system(args.input_file, args.output_file):
-        print(f"\nSuccessfully processed {len(cg_molsys.items)} molecules")
-    else:
-        print("\nFailed to process molecules - FULL STOP!")
+    cg.coarse_grain_structure(args.input_file, args.output_file)
+
+    # AB: need a method returning the MolecularSystem object!
+
+    # # Process the system using the mapping file
+    # if cg_molsys := cg.make_cg_system(args.input_file, args.output_file):
+    #     print(f"\nSuccessfully processed {len(cg_molsys.items)} molecules")
+    # else:
+    #     print("\nFailed to process molecules - FULL STOP!")
 
 # end of main()
 

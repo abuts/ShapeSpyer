@@ -24,7 +24,7 @@ The module contains class MartiniMappingConverter
 ##################################################
 
 from typing import Dict, List, Tuple
-from shapes.ioports.iotop import ITPTopology
+from shapes.ioports.iotop import Topology
 
 
 class MartiniMappingConverter:
@@ -51,12 +51,11 @@ class MartiniMappingConverter:
 
     def __init__(self):
         """Initialize the MartiniMappingConverter instance."""
-        self._topology = ITPTopology()
-        self.beads = []  # List of bead dictionaries
-        self.bonds = []  # List of bond definitions
-        self.angles = []  # List of angle definitions
-        self.residue_name = ""  # Name of the residue
-        self.molecule = ""  # Name of the molecule
+        self.beads = []
+        self.bonds = []
+        self.angles = []
+        self.residue_name = ""
+        self.molecule = ""
 
     def parse_map_file(self, map_content: str) -> None:
         """
@@ -65,7 +64,7 @@ class MartiniMappingConverter:
         Parameters
         ----------
         map_content : str
-            Content of the .map file as string
+            Content of the .map file as string, not the file path!
 
         Notes
         -----
@@ -133,14 +132,14 @@ class MartiniMappingConverter:
 
         # end of parse_map_file()
 
-    def update_from_itp(self, itp_topology: ITPTopology) -> None:
+    def update_from_itp(self, topology: Topology) -> None:
         """
         Parse .itp file content to extract additional information.
 
         Parameters
         ----------
-        itp_topology : ITPTopology
-            ITPTopology object containing parsed .itp file data
+        topology : Topology
+            Topology object containing parsed .itp file data
 
         Notes
         -----
@@ -150,32 +149,23 @@ class MartiniMappingConverter:
         - Angle definitions from [angles] section
         Updates the instance's beads, bonds, and angles attributes
         """
-        if not itp_topology:
-            raise ValueError("ITPTopology object is required")
+        if not topology:
+            raise ValueError("Topology object is required")
 
+        bead_names_in_top = {bead["name"]: bead for bead in topology.beads}
+        # bead_names_in_top = {bead["name"]: bead for bead in topology.atoms}
         for bead in self.beads:
             bead_name = bead["name"]
-            if bead_name in itp_topology.beads:
-                bead_data = itp_topology.beads[bead_name]
-
-                # Debugging: Print bead data to verify it contains charge and mass
-                # print(f"Updating bead {bead_name} with data: {bead_data}")
-
-                # Update bead properties only if the keys exist in bead_data
-                if "type" in bead_data:
-                    bead["type"] = bead_data["type"]
-                if "charge" in bead_data:
-                    bead["charge"] = bead_data["charge"]
-                if "mass" in bead_data:
-                    bead["mass"] = bead_data["mass"]
+            if bead_name in bead_names_in_top:
+                top_bead = bead_names_in_top[bead_name]
+                bead["type"] = top_bead["type"]
+                bead["charge"] = top_bead["charge"]
+                bead["mass"] = top_bead["mass"]
             else:
-                print(f"Warning: Bead {bead_name} not found in .itp file")
-
-        # Update bonds and angles
-        self.bonds = itp_topology.bonds.copy()
-        self.angles = itp_topology.angles.copy()
-
-        # end of update_from_itp()
+                print(f"Warning: Bead {bead_name} not found in topology file")
+        self.bonds = topology.bonds.copy()
+        self.angles = topology.angles.copy()
+    # end of update_from_itp(
 
     def to_json(self) -> Dict:
         """
@@ -195,5 +185,4 @@ class MartiniMappingConverter:
                 "angles": self.angles,
             }
         }
-
-        # end of to_json()
+    # end of to_json()

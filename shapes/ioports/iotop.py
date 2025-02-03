@@ -358,6 +358,7 @@ class ITPTopology(Topology):
         and impropers. Stores the data in the appropriate class attributes.
         """
 
+        self._parameters = TopologyParameters()
         try:
             if not self.is_open():
                 self.open("r")
@@ -987,6 +988,8 @@ class PSFTopology(Topology):
         ValueError
             If PSF file format is invalid
         """
+
+        self._parameters = TopologyParameters()
         try:
             if not self.is_open():
                 self.open("r")

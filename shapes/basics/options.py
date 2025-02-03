@@ -5,7 +5,7 @@ from typing import Any, Union, Dict
 
 from shapes.basics.defaults import ShapeName, Defaults, Fill
 from shapes.basics.input import InputParser
-from shapes.basics.globals import TINY
+from shapes.basics.globals import TINY, TwoPi
 
 
 class Listener(ABC):
@@ -291,8 +291,10 @@ class ShapeOptions(ValidatedAttrs):
         self.nmols = Defaults.Shape.NMOLS
         self.lring = Defaults.Shape.LRING
 
-        self._register_dependency("shape", "dmin")
-        self._register_dependency("dmin", "cavr")
+        self._register_dependency("shape", "dmin", "lring")
+        self._register_dependency("fill", "lring")
+        self._register_dependency("dmin", "cavr", "lring")
+        self._register_dependency("cavr", "lring")
 
 
     def set_from_input(self, input_parser: InputParser):
@@ -389,7 +391,41 @@ class ShapeOptions(ValidatedAttrs):
     
     @lring.setter
     def lring(self, value: int) -> None:
-        self.__lring = value
+        # TODO why check value > 0? Are negative values ok?
+        if self.shape.is_spherical and self.fill is Fill.FIBO and value > 0:
+            self.__lring = 0
+            self._notify_updated_attributes("lring")
+        
+        else:
+            self.__lring = value
+        # TODO why check value > 1? If it's 1 it should'be reset to 
+        # (in case of tests) 7? it's tested for ==lring anyway later
+        if (
+            self.shape.is_partially_spherical 
+            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0) 
+            and  value > 1
+        ):
+            lring = int(TINY + self.cavr * TwoPi / self.dmin) 
+            if value != lring:
+                print(
+                    "WARNING! resetting molecule number for the largest ring "
+                    f"(equator) {value} -> {lring} - due to Dmin / Rmin "
+                    "constraints!"
+                )
+                self.__lring = lring
+            
+                self._notify_updated_attributes("lring")
+        elif (
+            self.shape.is_partially_spherical 
+            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0) 
+        ):
+            self.__lring = max(abs(value), 1)
+            self._notify_updated_attributes("lring")
+        # TODO check if unnecessary, considering the action is the same
+        elif not self.shape.is_partially_spherical :
+            self.__lring = max(abs(value), 1)
+            self._notify_updated_attributes("lring")
+
         self._check_empty_structure()
 
     def _check_empty_structure(self) -> None:
@@ -448,7 +484,7 @@ class ShapeOptions(ValidatedAttrs):
 #         ).makeNew(
 #             alpha=options.alpha,
 #             theta=options.theta,
-#             nmols=inpPars.getShapeLring(),
+#             nmols=options.lring,
 #             frcs=inpFracs,
 #             is_flatxz=inpPars.getFlagFxz(),
 #             is_invert=inpPars.getFlagRev(),

@@ -200,20 +200,12 @@ def main(argv):
     if shape.is_spherical:
         if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
             inpPars.setShapeNmols(0)
-        if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
-            inpPars.setShapeLring(0)
-
 
     if shape.is_partially_spherical:
         inpPars.setFlagPin(shape.is_pinned)
         if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
             # min radius of the interior surface
             inpPars.setShapeRadius(max(inpPars.getShapeRadius(), options.dmin * abs(inpPars.getShapeLring()) / TwoPi))
-            lring = int(TINY + inpPars.getShapeRadius() * TwoPi / options.dmin)
-            if lring != inpPars.getShapeLring():
-                print(f"\n{sname}::main(): WARNING! resetting molecule number for the largest ring (equator) "
-                      f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
-                inpPars.setShapeLring(lring)
         elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
             nmols = inpPars.getShapeNmols()
             # min radius of the interior surface
@@ -223,12 +215,8 @@ def main(argv):
                 print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
                       f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
                 inpPars.setShapeNmols(nmols)
-        elif inpPars.getShapeFill()[:5] == 'rings':
-            inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
         elif inpPars.getShapeFill() == 'fibo':
             inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
-    else:
-        inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
     iext = inpPars.getInpFile()[-4:]
     if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':

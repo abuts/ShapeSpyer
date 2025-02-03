@@ -4,6 +4,7 @@ import pytest
 
 from shapes.basics.defaults import Fill
 from shapes.basics.options import Shape, ShapeOptions, ValidatedAttrs
+from shapes.basics.globals import TwoPi, TINY
 
 
 @pytest.fixture
@@ -361,6 +362,7 @@ class TestShapeOptions:
         assert options.cavr == 0.5
         listener.update.assert_called_once()
 
+
     def test_check_empty_structure_fibo(self, mocker, options, listener):
         # 211 + 216-223
         # if abs(ishape) in {3,5}:
@@ -475,6 +477,75 @@ class TestShapeOptions:
             options.shape = mocker.MagicMock(is_spherical=True)
 
         listener.assert_not_called()
+
+    def test_lring_validation(self, mocker, options, listener):
+        # 214 - 215
+        # if abs(ishape) in {3,5}:
+        #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
+        #         inpPars.setShapeLring(0)
+        options.cavr = options.dmin + 0.3
+        options.shape = mocker.MagicMock(is_spherical=True)
+        options.fill = Fill.FIBO
+
+        options.lring = 1
+        assert options.lring == 0
+        listener.update.assert_called()
+
+        # 241, 244-251
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+        #     if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
+        #         # min radius of the interior surface
+        #         lring = int(TINY + inpPars.getShapeRadius() * TwoPi / DMIN)
+        #         if lring != inpPars.getShapeLring():
+        #             print(f"\n{sname}::main(): WARNING! resetting molecule number for the largest ring (equator) "
+        #                   f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
+        #             inpPars.setShapeLring(lring)
+
+        options.shape = mocker.MagicMock(is_partially_spherical=True)
+        options.fill = Fill.RINGS 
+
+        options.lring = 2
+        assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
+
+        options.fill = Fill.RINGS0
+
+        options.lring = 2
+        assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
+
+    @pytest.mark.parametrize("lring,fill,expected", [
+        (-20, Fill.RINGS, 20), (0, Fill.RINGS, 1), (-20, Fill.RINGS0, 20), (0, Fill.RINGS0, 1)
+    ])
+    def test_lring_validation2(self, mocker, options, listener, lring, fill, expected):
+        # 241, 261-262
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+        # elif inpPars.getShapeFill()[:5] == 'rings': #getshapelring <= 1
+        #     inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
+
+        options.shape = mocker.MagicMock(is_partially_spherical=True)
+        options.fill = fill
+        options.lring = lring
+        assert options.lring == expected
+        listener.update.assert_called()
+        
+    @pytest.mark.parametrize("lring,expected", [
+        (-20, 20), (0, 1), (-20, 20), (0, 1)
+    ])
+    def test_lring_validation3(self, mocker, options, listener, lring, expected):
+        # 241, 265-266
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+        #     pass
+        # else:
+        #     inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
+
+        options.shape = mocker.MagicMock(is_partially_spherical=False)
+        options.lring = lring
+        assert options.lring == expected
+        listener.update.assert_called() 
+
+
+
+
+
 
 
 if __name__ == "__main__":

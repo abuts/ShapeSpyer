@@ -130,7 +130,7 @@ class TestShape:
         # 184 inpPars.getShapeType()[:3] == 'bal'
         # 1391 elif ishape == 3:
         for shape, ishape in ishapes.items():
-            if shape.name.name[:3] == "bal":
+            if shape.name.name[:3] == "BAL":
                 assert shape.is_ball
             else:
                 assert not shape.is_ball
@@ -152,7 +152,7 @@ class TestShape:
         for shape, _ in ishapes.items():
             # TODO potential bug, why vesp is not assessed as well?
             # 188, 190 inpPars.getShapeType()=='ves'
-            if shape.name.name == "ves":
+            if shape.name.name == "VES":
                 assert shape.is_vesicle and not shape.is_pinned
             else:
                 assert not shape.is_vesicle or shape.is_pinned
@@ -232,7 +232,7 @@ class TestShape:
     def test_is_dens(self, ishapes: Dict[Shape, int]):
         for shape, _ in ishapes.items():
             # 860 if inpPars.getShapeType() == 'dens':
-            if shape.name.name == "dens":
+            if shape.name.name == "DENS":
                 assert shape.is_dens
             else:
                 assert not shape.is_dens

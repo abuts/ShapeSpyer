@@ -167,7 +167,7 @@ class Shape:
         """
         if isinstance(value, str):
             try:
-                value = ShapeName[value]
+                value = ShapeName[value.upper()]
             except KeyError:
                 raise ValueError(f"Input value {value} is not a valid Shape")
         self.__name = value

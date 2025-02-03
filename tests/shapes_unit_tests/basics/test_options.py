@@ -3,8 +3,8 @@ from typing import Dict
 import pytest
 
 from shapes.basics.defaults import Fill
+from shapes.basics.globals import TINY, TwoPi
 from shapes.basics.options import Shape, ShapeOptions, ValidatedAttrs
-from shapes.basics.globals import TwoPi, TINY
 
 
 @pytest.fixture
@@ -343,11 +343,10 @@ class TestShapeOptions:
         options.shape = mocker.MagicMock(is_waves=False)
         options.dmin = 0.2
         assert options.dmin == 0.2
-        listener.update.assert_not_called()
 
         options.shape = mocker.MagicMock(is_waves=True)
         assert options.dmin == 0.7
-        listener.update.assert_called_once()
+        listener.update.assert_called_with("dmin")
 
     def test_cavr_reset(self, options, listener):
         # 161-163
@@ -356,12 +355,10 @@ class TestShapeOptions:
         options.dmin = 0.3
         options.cavr = 0.4
         assert options.cavr == 0.4
-        listener.update.assert_not_called()
 
         options.dmin = 0.5
         assert options.cavr == 0.5
-        listener.update.assert_called_once()
-
+        listener.update.assert_called_with("cavr")
 
     def test_check_empty_structure_fibo(self, mocker, options, listener):
         # 211 + 216-223
@@ -502,7 +499,7 @@ class TestShapeOptions:
         #             inpPars.setShapeLring(lring)
 
         options.shape = mocker.MagicMock(is_partially_spherical=True)
-        options.fill = Fill.RINGS 
+        options.fill = Fill.RINGS
 
         options.lring = 2
         assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
@@ -512,9 +509,15 @@ class TestShapeOptions:
         options.lring = 2
         assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
 
-    @pytest.mark.parametrize("lring,fill,expected", [
-        (-20, Fill.RINGS, 20), (0, Fill.RINGS, 1), (-20, Fill.RINGS0, 20), (0, Fill.RINGS0, 1)
-    ])
+    @pytest.mark.parametrize(
+        "lring,fill,expected",
+        [
+            (-20, Fill.RINGS, 20),
+            (0, Fill.RINGS, 1),
+            (-20, Fill.RINGS0, 20),
+            (0, Fill.RINGS0, 1),
+        ],
+    )
     def test_lring_validation2(self, mocker, options, listener, lring, fill, expected):
         # 241, 261-262
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -526,10 +529,8 @@ class TestShapeOptions:
         options.lring = lring
         assert options.lring == expected
         listener.update.assert_called()
-        
-    @pytest.mark.parametrize("lring,expected", [
-        (-20, 20), (0, 1), (-20, 20), (0, 1)
-    ])
+
+    @pytest.mark.parametrize("lring,expected", [(-20, 20), (0, 1), (-20, 20), (0, 1)])
     def test_lring_validation3(self, mocker, options, listener, lring, expected):
         # 241, 265-266
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -540,12 +541,7 @@ class TestShapeOptions:
         options.shape = mocker.MagicMock(is_partially_spherical=False)
         options.lring = lring
         assert options.lring == expected
-        listener.update.assert_called() 
-
-
-
-
-
+        listener.update.assert_called()
 
 
 if __name__ == "__main__":

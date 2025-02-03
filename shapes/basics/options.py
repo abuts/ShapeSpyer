@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from collections import defaultdict
 
-from typing import Any, Union
+from typing import Any, Union, Dict
 
 from shapes.basics.defaults import ShapeName, Defaults, Fill
 from shapes.basics.input import InputParser
@@ -15,7 +15,7 @@ class Listener(ABC):
     """
 
     @abstractmethod
-    def update(self, name: str, error: Exception | None = None) -> None:
+    def update(self, name: str, error: Union[Exception, None] = None) -> None:
         """Method to be called, if attribute validation in
         :class:`shapes.basics.options.ValidatedAttrs` fails. Only called if
         :class:`shapes.basics.options.ValidatedAttrs` has new attribute in an
@@ -123,7 +123,7 @@ class ValidatedAttrs:
         self._validation_listeners.add(listener)
 
     @property
-    def invalid_attributes(self) -> dict[str, ValueError]:
+    def invalid_attributes(self) -> Dict[str, ValueError]:
         """A map of properties which are currently in an invalid state and
         their respective ``ValueError`` exception from property setter
 
@@ -139,13 +139,13 @@ class Shape:
     """
 
     # TODO expand with `band` ShapeName
-    def __init__(self, name: str | ShapeName | None = None) -> None:
+    def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
         """_summary_
 
         :param name: _description_, defaults to None
         :type name: str | ShapeName | None, optional
         """
-        self.name = name if name is not None else ShapeName.ring
+        self.name = name if name is not None else ShapeName.RING
 
     @property
     def name(self) -> ShapeName:
@@ -157,7 +157,7 @@ class Shape:
         return self.__name
 
     @name.setter
-    def name(self, value: ShapeName | str) -> None:
+    def name(self, value: Union[ShapeName, str]) -> None:
         """Setter for a shape name
 
         :param value: value to set the shape name
@@ -177,21 +177,21 @@ class Shape:
 
     @property
     def is_ball(self) -> bool:
-        return self.name is ShapeName.ball or self.name is ShapeName.balp
+        return self.name is ShapeName.BALL or self.name is ShapeName.BALP
 
     @property
     def is_vesicle(self) -> bool:
-        return self.name is ShapeName.ves or self.name is ShapeName.vesp
+        return self.name is ShapeName.VES or self.name is ShapeName.VESP
 
     @property
     def can_have_fracs(self) -> bool:
         return self.name not in (
-            ShapeName.smiles,
-            ShapeName.mix,
-            ShapeName.lat,
-            ShapeName.lat2,
-            ShapeName.lat3,
-            ShapeName.bilayer,
+            ShapeName.SMILES,
+            ShapeName.MIX,
+            ShapeName.LAT,
+            ShapeName.LAT2,
+            ShapeName.LAT3,
+            ShapeName.BILAYER,
         )
 
     @property
@@ -202,77 +202,77 @@ class Shape:
     def is_partially_spherical(self) -> bool:
         return (
             self.is_spherical
-            or self.name is ShapeName.ring
-            or self.name is ShapeName.rod
+            or self.name is ShapeName.RING
+            or self.name is ShapeName.ROD
         )
 
     @property
     def is_smiles(self) -> bool:
-        return self.name is ShapeName.smiles
+        return self.name is ShapeName.SMILES
 
     @property
     def is_bilayer(self) -> bool:
-        return self.name is ShapeName.bilayer
+        return self.name is ShapeName.BILAYER
 
     @property
     def is_pinned(self) -> bool:
         return self.name in (
-            ShapeName.balp,
-            ShapeName.vesp,
-            ShapeName.lat2,
-            ShapeName.waves,
-            ShapeName.smiles,
+            ShapeName.BALP,
+            ShapeName.VESP,
+            ShapeName.LAT2,
+            ShapeName.WAVES,
+            ShapeName.SMILES,
         )
 
     @property
     def is_lattice(self) -> bool:
         return (
-            self.name is ShapeName.lat
-            or self.name is ShapeName.lat2
-            or self.name is ShapeName.lat3
+            self.name is ShapeName.LAT
+            or self.name is ShapeName.LAT2
+            or self.name is ShapeName.LAT3
         )
 
     @property
     def is_dens(self) -> bool:
-        return self.name is ShapeName.dens
+        return self.name is ShapeName.DENS
 
     @property
     def is_backboned(self) -> bool:
-        return not (self.name is ShapeName.mix or self.is_lattice)
+        return not (self.name is ShapeName.MIX or self.is_lattice)
 
     @property
     def is_waves(self) -> bool:
-        return self.name is ShapeName.waves
+        return self.name is ShapeName.WAVES
 
     @property
     def is_rod(self) -> bool:
-        return self.name is ShapeName.rod
+        return self.name is ShapeName.ROD
 
     @property
     def is_ring_or_mix_or_smiles(self) -> bool:
         return (
-            self.name is ShapeName.ring
-            or self.name is ShapeName.mix
-            or self.name is ShapeName.smiles
+            self.name is ShapeName.RING
+            or self.name is ShapeName.MIX
+            or self.name is ShapeName.SMILES
         )
 
     @property
     def ishape(self) -> int:
         """deprecated"""
         ishape_map = {
-            ShapeName.rod: 2,
-            ShapeName.ball: 3,
-            ShapeName.balp: -3,
-            ShapeName.ring: 1,
-            ShapeName.mix: 4,
-            ShapeName.ves: 5,
-            ShapeName.vesp: -5,
-            ShapeName.lat: 6,
-            ShapeName.lat2: -6,
-            ShapeName.lat3: 7,
-            ShapeName.waves: -2,
-            ShapeName.smiles: -1,
-            ShapeName.bilayer: 8,
+            ShapeName.ROD: 2,
+            ShapeName.BALL: 3,
+            ShapeName.BALP: -3,
+            ShapeName.RING: 1,
+            ShapeName.MIX: 4,
+            ShapeName.VES: 5,
+            ShapeName.VESP: -5,
+            ShapeName.LAT: 6,
+            ShapeName.LAT2: -6,
+            ShapeName.LAT3: 7,
+            ShapeName.WAVES: -2,
+            ShapeName.SMILES: -1,
+            ShapeName.BILAYER: 8,
         }
 
         return ishape_map[self.name]
@@ -322,7 +322,7 @@ class ShapeOptions(ValidatedAttrs):
         self.__alpha = value
 
         if -TINY < value < TINY:
-            self.__alpha = Defaults.Angle.alpha
+            self.__alpha = Defaults.Angle.ALPHA
             self._notify_updated_attributes("alpha")
 
     @property
@@ -334,7 +334,7 @@ class ShapeOptions(ValidatedAttrs):
         self.__theta = value
 
         if -TINY < value < TINY:
-            self.__theta = Defaults.Angle.theta
+            self.__theta = Defaults.Angle.THETA
             self._notify_updated_attributes("theta")
 
     @property

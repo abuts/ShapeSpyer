@@ -22,7 +22,7 @@ setup(name = 'Shapespyer',
         "Development Status :: 7 - Beta"
         "Intended Audience :: Science/Research"
         "License :: OSI Approved :: BSD License",
-        "Programming Language :: Python :: 3.9+",
+        "Programming Language :: Python :: 3.8+",
         "Topic :: Scientific/Software/Engineering/Workflow/Simulation"
       ],
       include_package_data = True,

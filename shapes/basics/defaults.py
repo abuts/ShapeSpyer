@@ -3,20 +3,20 @@ from enum import Enum, auto
 class ShapeName(Enum):
     """For internal use in :class:`shapes.basics.options.Shape` class."""
 
-    ring = auto()
-    rod = auto()
-    ball = auto()
-    balp = auto()
-    ves = auto()
-    vesp = auto()
-    lat = auto()
-    lat2 = auto()
-    lat3 = auto()
-    smiles = auto()
-    waves = auto()
-    bilayer = auto()
-    dens = auto()
-    mix = auto()
+    RING = auto()
+    ROD = auto()
+    BALL = auto()
+    BALP = auto()
+    VES = auto()
+    VESP = auto()
+    LAT = auto()
+    LAT2 = auto()
+    LAT3 = auto()
+    SMILES = auto()
+    WAVES = auto()
+    BILAYER = auto()
+    DENS = auto()
+    MIX = auto()
 
 
 class Fill(Enum):
@@ -64,7 +64,7 @@ class Defaults:
         MOLIDS = []
         NPICK = []
     class Shape:
-        TYPE = ShapeName.ring
+        TYPE = ShapeName.RING
         CAVR = 0.25
         LRING = 0
         TURNS = 0

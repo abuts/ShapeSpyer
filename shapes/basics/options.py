@@ -286,11 +286,14 @@ class ShapeOptions(ValidatedAttrs):
         self.__fill = Defaults.Shape.FILL
         self.__nmols = Defaults.Shape.NMOLS
         self.__lring = Defaults.Shape.LRING
+        self.__rev = Defaults.Flags.REV
+        self.__fxz = Defaults.Flags.FXZ
 
-        self._register_dependency("shape", "dmin", "lring")
-        self._register_dependency("fill", "lring")
-        self._register_dependency("dmin", "cavr", "lring")
+        self._register_dependency("shape", "dmin", "lring", "cavr")
+        self._register_dependency("fill", "lring", "cavr")
+        self._register_dependency("dmin", "lring", "cavr")
         self._register_dependency("cavr", "lring")
+        self._register_dependency("lring", "cavr")
 
     def set_from_input(self, input_parser: InputParser):
         self.alpha = input_parser.getAlpha()
@@ -300,6 +303,8 @@ class ShapeOptions(ValidatedAttrs):
         self.fill = input_parser.getShapeFill()
         self.nmols = input_parser.getShapeNmols()
         self.lring = input_parser.getShapeLring()
+        self.fxz = input_parser.getFlagFxz()
+        self.rev = input_parser.getFlagRev()
 
     @property
     def shape(self) -> Shape:
@@ -352,14 +357,25 @@ class ShapeOptions(ValidatedAttrs):
 
     @cavr.setter
     def cavr(self, value: float) -> None:
+        notify = False
         if value < self.dmin:
             value = self.dmin
             print(
                 f"Input cavity radius {self.cavr} < dmin {self.dmin} nm - reset to dmin!\n"
             )
-            self._notify_updated_attributes("cavr")
+            notify = True
+        if (
+            self.shape.is_partially_spherical 
+            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
+            and self.lring > 1
+        ):
+            old_value = value
+            value = max(value, self.dmin * abs(self.lring) / TwoPi)
+            notify = value != old_value
 
         self._check_empty_structure(cavr=value)
+        if notify:
+            self._notify_updated_attributes("cavr")
         self.__cavr = value
 
     @property
@@ -436,9 +452,11 @@ class ShapeOptions(ValidatedAttrs):
         cavr = kwargs.get("cavr", self.cavr)
         lring = kwargs.get("lring", self.lring)
 
+        if not shape.is_spherical:
+            return
+
         if (
-            shape.is_spherical
-            and fill is Fill.FIBO
+            fill is Fill.FIBO
             and nmols < 1
             and cavr < (self.dmin + TINY)
         ):
@@ -452,8 +470,7 @@ class ShapeOptions(ValidatedAttrs):
             print(message)
             raise ValueError(message)
         if (
-            shape.is_spherical
-            and (fill is Fill.RINGS or fill is Fill.RINGS0)
+            (fill is Fill.RINGS or fill is Fill.RINGS0)
             and lring < 1
             and cavr < (self.dmin + TINY)
         ):
@@ -466,7 +483,7 @@ class ShapeOptions(ValidatedAttrs):
             )
             print(message)
             raise ValueError(message)
-        if shape.is_spherical and nmols + lring < 1 and cavr < self.dmin + TINY:
+        if nmols + lring < 1 and cavr < self.dmin + TINY:
             message = (
                 f"Requested number of molecules "
                 f"'--nmols={nmols}' and '--lring={lring}' < 1 "
@@ -477,6 +494,21 @@ class ShapeOptions(ValidatedAttrs):
             print(message)
             raise ValueError(message)
 
+    @property
+    def rev(self) -> bool:
+        return self.__rev
+    
+    @rev.setter
+    def rev(self, value: bool) -> None:
+        self.__rev = value
+
+    @property
+    def fxz(self) -> bool:
+        return self.__fxz
+    
+    @fxz.setter
+    def fxz(self, value: bool) -> None:
+        self.__fxz = value   
 
 # def generate_shape(options: ShapeOptions, mols_in, mols_out):
 #     # TODO extract to shapegenerator?
@@ -492,8 +524,8 @@ class ShapeOptions(ValidatedAttrs):
 #             theta=options.theta,
 #             nmols=options.lring,
 #             frcs=inpFracs,
-#             is_flatxz=inpPars.getFlagFxz(),
-#             is_invert=inpPars.getFlagRev(),
+#             is_flatxz=options.fxz,
+#             is_invert=options.rev,
 #         )
 
 #     print(

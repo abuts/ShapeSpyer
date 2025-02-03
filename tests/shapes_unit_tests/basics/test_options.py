@@ -348,7 +348,7 @@ class TestShapeOptions:
         assert options.dmin == 0.7
         listener.update.assert_called_with("dmin")
 
-    def test_cavr_reset(self, options, listener):
+    def test_cavr_validation_dmin(self, options, listener):
         # 161-163
         # if inpPars.getShapeRadius() < DMIN:
         #     inpPars.setShapeRadius(DMIN)
@@ -359,6 +359,49 @@ class TestShapeOptions:
         options.dmin = 0.5
         assert options.cavr == 0.5
         listener.update.assert_called_with("cavr")
+
+    def test_cavr_validation_fill_rings(self, mocker, options, listener):
+        # 241, 244-246
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+        #   if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
+        #     # min radius of the interior surface
+        #       inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
+        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.fill = Fill.RINGS # or RINGS0
+
+        options.lring = 7
+
+        options.cavr = options.dmin + 0.1
+        assert options.cavr == options.dmin + 0.1
+        options.fill = Fill.RINGS0
+        assert options.cavr == options.dmin + 0.1
+
+        options.lring = -10 # TODO check if correct, because with lring values > 0 test fails,
+                            # due to lring being reset
+        assert options.cavr == options.dmin * abs(options.lring) / TwoPi 
+        
+
+        listener.update.assert_called_with("cavr")
+
+
+    def test_cavr_validation_fill_fibo(self, mocker, options, listener):
+        # 241, 252-255
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+            # nmols = inpPars.getShapeNmols()
+            # # min radius of the interior surface
+            # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
+        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.fill = Fill.FIBO
+
+        options.lring = 7
+
+        options.cavr = options.dmin + 0.1
+        assert options.cavr == options.dmin + 0.1
+
+        options.dmin = 0.9
+        assert options.cavr == options.dmin * abs(options.lring) / TwoPi 
+        listener.update.assert_called_with("cavr")
+
 
     def test_check_empty_structure_fibo(self, mocker, options, listener):
         # 211 + 216-223

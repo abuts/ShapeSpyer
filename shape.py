@@ -172,7 +172,7 @@ def main(argv):
 
     print(f"{sname}::main(): Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
-          f"BUFF = {BUFF}, options.dmin = {options.dmin}, RMIN = {options.cavr},\n")
+          f"BUFF = {BUFF}, DMIN = {options.dmin}, RMIN = {options.cavr},\n")
 
     if len(inpPars.getMolIDs()) > 0:
         inpPars.setMolID(inpPars.getMolIDs()[0])
@@ -203,10 +203,7 @@ def main(argv):
 
     if shape.is_partially_spherical:
         inpPars.setFlagPin(shape.is_pinned)
-        if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
-            # min radius of the interior surface
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), options.dmin * abs(inpPars.getShapeLring()) / TwoPi))
-        elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
+        if inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
             nmols = inpPars.getShapeNmols()
             # min radius of the interior surface
             inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(options.dmin**2 * float(nmols) / (3.04 * Pi))))

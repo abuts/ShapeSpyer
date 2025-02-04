@@ -1,9 +1,10 @@
 from typing import Dict
 
+import numpy as np
 import pytest
 
 from shapes.basics.defaults import Fill
-from shapes.basics.globals import TINY, TwoPi
+from shapes.basics.globals import TINY, Pi, TwoPi
 from shapes.basics.options import Shape, ShapeOptions, ValidatedAttrs
 
 
@@ -367,7 +368,7 @@ class TestShapeOptions:
         #     # min radius of the interior surface
         #       inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
         options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
-        options.fill = Fill.RINGS # or RINGS0
+        options.fill = Fill.RINGS  # or RINGS0
 
         options.lring = 7
 
@@ -376,32 +377,67 @@ class TestShapeOptions:
         options.fill = Fill.RINGS0
         assert options.cavr == options.dmin + 0.1
 
-        options.lring = -10 # TODO check if correct, because with lring values > 0 test fails,
-                            # due to lring being reset
-        assert options.cavr == options.dmin * abs(options.lring) / TwoPi 
-        
+        options.lring = (
+            -10
+        )  # TODO check if correct, because with lring values > 0 test fails,
+        # due to lring being reset
+        assert options.cavr == options.dmin * abs(options.lring) / TwoPi
 
         listener.update.assert_called_with("cavr")
-
 
     def test_cavr_validation_fill_fibo(self, mocker, options, listener):
         # 241, 252-255
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
-            # nmols = inpPars.getShapeNmols()
-            # # min radius of the interior surface
-            # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
+        # nmols = inpPars.getShapeNmols()
+        # # min radius of the interior surface
+        # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
+        options.nmols = 2
         options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
         options.fill = Fill.FIBO
-
-        options.lring = 7
 
         options.cavr = options.dmin + 0.1
         assert options.cavr == options.dmin + 0.1
 
-        options.dmin = 0.9
-        assert options.cavr == options.dmin * abs(options.lring) / TwoPi 
+        options.nmols = 30
+        assert options.cavr == np.sqrt(options.dmin**2 * options.nmols / (3.04 * Pi))
         listener.update.assert_called_with("cavr")
 
+    @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
+    def test_nmol_validation(self, mocker, options, listener, fill):
+        # 211 - 213
+        # if abs(ishape) in {3,5}:
+        #     if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
+        #         inpPars.setShapeNmols(0)
+        options.shape = mocker.MagicMock(is_spherical=True, is_waves=False)
+        options.fill = fill
+        options.nmols = 2
+        assert options.nmols == 0
+        listener.update.assert_called_with("nmols")
+
+    @pytest.mark.parametrize("nmols, expected", [(4, 38), (0, 1), (-20, 20)])
+    def test_nmol_validation_fill_fibo(
+        self, mocker, options, listener, nmols, expected
+    ):
+        # 241, 252-260, 263, 264
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+        #     elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
+        #         nmols = inpPars.getShapeNmols()
+        #         # min radius of the interior surface
+        #         inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
+        #         nmols = int(TINY + 3.04 * Pi * inpPars.getShapeRadius()**2 / DMIN**2)
+        #         if nmols != inpPars.getShapeLring():
+        #             print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
+        #                 f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
+        #             inpPars.setShapeNmols(nmols)
+        #     elif inpPars.getShapeFill() == 'fibo':
+        #         inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
+        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.cavr = 1
+        options.fill = Fill.FIBO
+
+        options.nmols = nmols
+        assert options.nmols == expected
+        listener.update.assert_called_with("nmols")
 
     def test_check_empty_structure_fibo(self, mocker, options, listener):
         # 211 + 216-223

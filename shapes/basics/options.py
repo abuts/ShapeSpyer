@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 from collections import defaultdict
 from typing import Any, Dict, Union
 
+import numpy as np
+
 from shapes.basics.defaults import Defaults, Fill, ShapeName
 from shapes.basics.globals import TINY, TwoPi
 from shapes.basics.input import InputParser
@@ -289,11 +291,12 @@ class ShapeOptions(ValidatedAttrs):
         self.__rev = Defaults.Flags.REV
         self.__fxz = Defaults.Flags.FXZ
 
-        self._register_dependency("shape", "dmin", "lring", "cavr")
-        self._register_dependency("fill", "lring", "cavr")
-        self._register_dependency("dmin", "lring", "cavr")
-        self._register_dependency("cavr", "lring")
-        self._register_dependency("lring", "cavr")
+        self._register_dependency("shape", "dmin", "cavr", "lring", "nmols")
+        self._register_dependency("fill", "cavr", "lring", "nmols")  # order matters!
+        self._register_dependency("dmin", "cavr", "lring", "nmols")  # order matters!
+        self._register_dependency("cavr", "lring", "nmols")
+        self._register_dependency("lring", "cavr", "nmols")
+        self._register_dependency("nmols", "cavr")
 
     def set_from_input(self, input_parser: InputParser):
         self.alpha = input_parser.getAlpha()
@@ -365,14 +368,21 @@ class ShapeOptions(ValidatedAttrs):
             )
             notify = True
         if (
-            self.shape.is_partially_spherical 
+            self.shape.is_partially_spherical
             and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
             and self.lring > 1
         ):
             old_value = value
             value = max(value, self.dmin * abs(self.lring) / TwoPi)
             notify = value != old_value
-
+        elif (
+            self.shape.is_partially_spherical
+            and self.fill is Fill.FIBO
+            and self.nmols > 1
+        ):
+            old_value = value
+            value = max(value, np.sqrt(self.dmin**2 * self.nmols / (3.04 * np.pi)))
+            notify = value != old_value
         self._check_empty_structure(cavr=value)
         if notify:
             self._notify_updated_attributes("cavr")
@@ -395,6 +405,35 @@ class ShapeOptions(ValidatedAttrs):
 
     @nmols.setter
     def nmols(self, value: int) -> None:
+        update = False
+        if (
+            self.shape.is_spherical
+            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
+            and value > 0
+        ):
+            value = 0
+            update = True
+
+        if (
+            self.shape.is_partially_spherical
+            and self.fill is Fill.FIBO
+            and value > 1
+            and value != self.lring  # lring is 0 anyway with these
+        ):
+            old_value = value
+            value = int(TINY + 3.04 * np.pi * self.cavr**2 / self.dmin**2)
+            update = True
+            print(
+                f"WARNING! resetting molecule number for the structure "
+                f"{old_value} -> {value} - due to Dmin / Rmin constraints!"
+            )
+        elif self.shape.is_partially_spherical and self.fill is Fill.FIBO:
+            update = True
+            value = max(abs(value), 1)
+
+        if update:
+            self._notify_updated_attributes("nmols")
+
         self._check_empty_structure(nmols=value)
         self.__nmols = value
 
@@ -455,11 +494,7 @@ class ShapeOptions(ValidatedAttrs):
         if not shape.is_spherical:
             return
 
-        if (
-            fill is Fill.FIBO
-            and nmols < 1
-            and cavr < (self.dmin + TINY)
-        ):
+        if fill is Fill.FIBO and nmols < 1 and cavr < (self.dmin + TINY):
             message = (
                 f"Requested number of molecules "
                 f"'--nmols={nmols}' < 1 "
@@ -497,7 +532,7 @@ class ShapeOptions(ValidatedAttrs):
     @property
     def rev(self) -> bool:
         return self.__rev
-    
+
     @rev.setter
     def rev(self, value: bool) -> None:
         self.__rev = value
@@ -505,10 +540,11 @@ class ShapeOptions(ValidatedAttrs):
     @property
     def fxz(self) -> bool:
         return self.__fxz
-    
+
     @fxz.setter
     def fxz(self, value: bool) -> None:
-        self.__fxz = value   
+        self.__fxz = value
+
 
 # def generate_shape(options: ShapeOptions, mols_in, mols_out):
 #     # TODO extract to shapegenerator?

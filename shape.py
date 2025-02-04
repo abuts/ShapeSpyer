@@ -197,23 +197,8 @@ def main(argv):
         inpPars.setFlagRandom(False)
         inpPars.delMolFracs()
 
-    if shape.is_spherical:
-        if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
-            inpPars.setShapeNmols(0)
-
     if shape.is_partially_spherical:
         inpPars.setFlagPin(shape.is_pinned)
-        if inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
-            nmols = inpPars.getShapeNmols()
-            # min radius of the interior surface
-            inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(options.dmin**2 * float(nmols) / (3.04 * Pi))))
-            nmols = int(TINY + 3.04 * Pi * inpPars.getShapeRadius()**2 / options.dmin**2)
-            if nmols != inpPars.getShapeLring():
-                print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
-                      f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
-                inpPars.setShapeNmols(nmols)
-        elif inpPars.getShapeFill() == 'fibo':
-            inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
 
     iext = inpPars.getInpFile()[-4:]
     if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
@@ -430,15 +415,15 @@ def main(argv):
             inpPars.setOutBase(inpPars.getOutBase() + '_ns' + str(inpPars.getNside()) + '_zsep' + str(inpPars.getZsep()))
         elif shape.is_lattice:
             inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-        elif inpPars.getShapeLring()+inpPars.getShapeNmols() > 1:
-            if inpPars.getShapeLring() > 1:
-                inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(inpPars.getShapeLring()))
+        elif options.lring + options.nmols > 1:
+            if options.lring > 1:
+                inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(options.lring))
             if inpPars.getShapeLayers()[0] > 2:
                 inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
             elif not shape.is_vesicle and inpPars.getShapeLayers()[0] > 1:
                 inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
         else:
-            rm = round(inpPars.getShapeRadius() * 10., 2)
+            rm = round(options.cavr * 10., 2)
             srm = "{:<5}".format(rm).strip().rstrip('0')
             if srm[-1:] == '.': srm = srm[:-1]
             inpPars.setOutBase(inpPars.getOutBase() + '_cr' + srm + 'A')
@@ -458,23 +443,19 @@ def main(argv):
         # elif inpPars.getShapeNstep() < 0:
         #     inpPars.setOutBase(inpPars.getOutBase() + '_nstd' + str(abs(inpPars.getShapeNstep())))
 
-        if inpPars.getAlpha() > TINY:  # non-default LEFT
-            inpPars.setOutBase(inpPars.getOutBase() + '_azml' + str(inpPars.getAlpha()))
-        elif inpPars.getAlpha() < -TINY:  # non-default RIGHT
-            inpPars.setOutBase(inpPars.getOutBase() + '_azmr' + str(abs(inpPars.getAlpha())))
-        else:
-            inpPars.setAlpha(0.0)
+        if options.alpha > TINY:  # non-default LEFT
+            inpPars.setOutBase(inpPars.getOutBase() + '_azml' + str(options.alpha))
+        elif options.alpha < -TINY:  # non-default RIGHT
+            inpPars.setOutBase(inpPars.getOutBase() + '_azmr' + str(abs(options.alpha)))
 
-        if inpPars.getTheta() > TINY:  # non-default UP
-            inpPars.setOutBase(inpPars.getOutBase() + '_altu' + str(inpPars.getTheta()))
-        elif inpPars.getTheta() < -TINY:  # non-default DOWN
-            inpPars.setOutBase(inpPars.getOutBase() + '_altd' + str(abs(inpPars.getTheta())))
-        else:
-            inpPars.setTheta(0.0)
+        if options.theta > TINY:  # non-default UP
+            inpPars.setOutBase(inpPars.getOutBase() + '_altu' + str(options.theta))
+        elif options.theta < -TINY:  # non-default DOWN
+            inpPars.setOutBase(inpPars.getOutBase() + '_altd' + str(abs(options.theta)))
 
-        if inpPars.getFlagFxz():
+        if options.fxz:
             inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
-        if inpPars.getFlagRev():
+        if options.rev:
             inpPars.setOutBase(inpPars.getOutBase() + '_rev')
         if inpPars.getFlagPin():
             inpPars.setOutBase(inpPars.getOutBase() + '_pin')
@@ -540,9 +521,9 @@ def main(argv):
 
     ### - Output file naming - DONE
 
-    rmin = inpPars.getShapeRadius()  # min radius of the interior surface
+    rmin = options.cavr  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), options.dmin * inpPars.getShapeLring() / TwoPi)
-    print(f"{sname}::main(): Using Nmol = " + str(max(inpPars.getShapeLring(),inpPars.getShapeNmols())))  # \n")
+    print(f"{sname}::main(): Using Nmol = " + str(max(options.lring, options.nmols)))  # \n")
     print(f"{sname}::main(): Using Nlay = " + str(inpPars.getShapeLayers()[0]))  # \n")
     print(f"{sname}::main(): Using Dmin = " + str(options.dmin) + " for min separation between heavy atoms")  # \n")
     print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
@@ -1059,7 +1040,7 @@ def main(argv):
                         else:
                             mend = inpPars.getMolMint()[m]
 
-                        isBackOrder = inpPars.getFlagRev()
+                        isBackOrder = options.rev
                         if mend < mbeg:
                             isBackOrder = not isBackOrder
                             mend = inpPars.getMolMext()[m]
@@ -1163,8 +1144,8 @@ def main(argv):
                                         m += 1
 
                                 mols_in[m][0].alignBoneToVec(tvec,
-                                                             is_flatxz=inpPars.getFlagFxz(),
-                                                             is_invert=inpPars.getFlagRev(),
+                                                             is_flatxz=options.fxz,
+                                                             is_invert=options.rev,
                                                              be_verbose=True)
                                 inpPars.delMolMint()
                                 inpPars.delMolMext()  # Next two lines append to list:
@@ -1258,11 +1239,11 @@ def main(argv):
                         ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
                                      rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeRings(nlring=inpPars.getShapeLring(),
+                        ballO.makeRings(nlring=options.lring,
                                         frcl=inpFracs,
                                         fill=inpPars.getShapeFill(),
-                                        is_flatxz=inpPars.getFlagFxz(),
-                                        is_invert=inpPars.getFlagRev(),
+                                        is_flatxz=options.fxz,
+                                        is_invert=options.rev,
                                         is_pinned=inpPars.getFlagPin())
 
                     elif inpPars.getShapeFill() == 'fibo':
@@ -1270,10 +1251,10 @@ def main(argv):
                         ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
                                      rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeFibo(nmols=inpPars.getShapeNmols(),
+                        ballO.makeFibo(nmols=options.nmols,
                                        frcl=inpFracs,
-                                       is_flatxz=inpPars.getFlagFxz(),
-                                       is_invert=inpPars.getFlagRev(),
+                                       is_flatxz=options.fxz,
+                                       is_invert=options.rev,
                                        is_pinned=inpPars.getFlagPin())
                         sfx = 'nmf'
                     else:
@@ -1288,7 +1269,7 @@ def main(argv):
                           f"in the output file name ...")
 
                     rmin = ballO.getRint()
-                    if abs(rmin - rmin0) > TINY and inpPars.getShapeLring() < 2:
+                    if abs(rmin - rmin0) > TINY and options.lring < 2:
                     # AB: in case '--cavr' option was provided and rmin changed
                         subr = '_'+inpPars.getShapeType()+'_cr'
                         if subr in dfout:
@@ -1344,21 +1325,21 @@ def main(argv):
                         rmin0 = rmin
                         ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeRings(nlring=inpPars.getShapeLring(),
+                        ballO.makeRings(nlring=options.lring,
                                         frcl=inpFracs,
                                         fill=inpPars.getShapeFill(),
-                                        is_flatxz=inpPars.getFlagFxz(),
-                                        is_invert=inpPars.getFlagRev(),
+                                        is_flatxz=options.fxz,
+                                        is_invert=options.rev,
                                         is_pinned=inpPars.getFlagPin())
 
                     elif inpPars.getShapeFill() == 'fibo':
                         rmin0 = rmin
                         ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeFibo(nmols=inpPars.getShapeNmols(),
+                        ballO.makeFibo(nmols=options.nmols,
                                        frcl=inpFracs,
-                                       is_flatxz=inpPars.getFlagFxz(),
-                                       is_invert=inpPars.getFlagRev(),
+                                       is_flatxz=options.fxz,
+                                       is_invert=options.rev,
                                        is_pinned=inpPars.getFlagPin())
                         sfx = 'nmf'
                     else:
@@ -1373,7 +1354,7 @@ def main(argv):
                           f"in the output file name ...")
 
                     rmin = ballO.getRint()
-                    if abs(rmin - rmin0) > TINY and inpPars.getShapeLring() < 2:
+                    if abs(rmin - rmin0) > TINY and options.lring < 2:
                     # AB: in case '--cavr' option was provided and rmin changed
                         subr = '_'+inpPars.getShapeType()+'_cr'
                         #print(f"\n{sname}::main(): Replacing '{rmin0}' -> '{rmin}' "
@@ -1413,10 +1394,10 @@ def main(argv):
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
                     Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=options.dmin, ovec=Vec3(),
                         mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                             nlring=inpPars.getShapeLring(),
+                                                             nlring=options.lring,
                                                              frcs=inpFracs,
-                                                             is_flatxz=inpPars.getFlagFxz(),
-                                                             is_invert=inpPars.getFlagRev())
+                                                             is_flatxz=options.fxz,
+                                                             is_invert=options.rev)
                                                              # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
                     sfx   = 'nmr'
                     sub   = '_'+inpPars.getShapeType() # +'_'
@@ -1438,7 +1419,7 @@ def main(argv):
                     Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
                             ovec=Vec3()).make(gbox=gbox,
                             mols_inp=mols_in, mols_out=mols_out,
-                            alpha=inpPars.getAlpha(), theta=inpPars.getTheta(),
+                            alpha=options.alpha, theta=options.theta,
                             hbuf=inpPars.getSolvBuff(), ishape=shape.ishape)
 
                     for mols in mols_out:
@@ -1449,12 +1430,12 @@ def main(argv):
                 else: #elif shape.is_ring_or_mix_or_smile  # ring/stack/spiral (depending on input)
                     Ring(rint=rmin, dmin=options.dmin, ovec=Vec3(),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                              alpha=inpPars.getAlpha(),
-                                                              theta=inpPars.getTheta(),
-                                                              nmols=inpPars.getShapeLring(),
+                                                              alpha=options.alpha,
+                                                              theta=options.theta,
+                                                              nmols=options.lring,
                                                               frcs=inpFracs,
-                                                              is_flatxz=inpPars.getFlagFxz(),
-                                                              is_invert=inpPars.getFlagRev())
+                                                              is_flatxz=options.fxz,
+                                                              is_invert=options.rev)
                                                               #is_pinned=inpPars.getFlagPin())
                                                               # AB: irrelevant here: is_pinned = is_pinned)
 

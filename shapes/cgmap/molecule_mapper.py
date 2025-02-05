@@ -22,6 +22,8 @@ The module contains class MoleculeMapper
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
+
+
 import yaml
 import json
 from pathlib import Path
@@ -75,7 +77,7 @@ class MoleculeMapper:
             Configuration data containing bead definitions, bond connections,
             and angle constraints for molecular mapping
         """
-        print(mapping_data)
+        #print(mapping_data)
         self.residues = mapping_data
         self._validate_mapping()
 
@@ -123,10 +125,17 @@ class MoleculeMapper:
         if res_name not in self.residues:
             return {}
 
-        res_data = self.residues[res_name]
-        beads = res_data.get("beads", [])
+        # res_data = self.residues[res_name]
+        # beads = res_data.get("beads", [])
+        #
+        # for bead in beads:
+        for bead in self.residues[res_name].get("beads", []):
+            if bead["name"] == bead_name:
+                return bead
+        return {}
 
-        for bead in beads:
+    def get_bonds_containing_bead(self, res_name: str, bead_name: str) -> List:
+        for bead in self.residues[res_name].get("beads", []):
             if bead["name"] == bead_name:
                 return bead
         return {}

@@ -22,6 +22,8 @@ The module contains class CoarseGrainer
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
+
+
 import sys
 import json
 from typing import List, Optional, Dict, Any, Tuple
@@ -42,7 +44,7 @@ from shapes.ioports.ioframe import Frame, CellParameters
 import os
 
 
-class CoarseGrainer:
+class CoarseGrainer(object):
     """
     A class to perform coarse-graining of molecular systems.
 
@@ -93,17 +95,18 @@ class CoarseGrainer:
             sys.exit(
                 f"CoarseGrainer:: ERROR: Unsupported mapping file format: '{fpath_map}' - FULL STOP!"
             )
+    # end of CoarseGrainer.__init__()
 
-    def coarse_grain_trajectory(
-        self, topology_file: str, trajectory_file: str, output_file: str
-    ) -> None:
+    def coarse_grain_trajectory(self, reference_file: str,
+                                      trajectory_file: str,
+                                      output_file: str) -> None:
         """
         Coarse grain a trajectory file.
 
         Parameters
         ----------
-        topology_file : str
-            Path to the topology file (.gro or .pdb format)
+        reference_file : str
+            Path to the reference file (.gro or .pdb format)
         trajectory_file : str
             Path to the trajectory file (.dcd format)
         output_file : str
@@ -115,25 +118,25 @@ class CoarseGrainer:
         - Reads the coordinates
         - Maps atoms to coarse-grained beads based the mapping file
         - Writes coarse-grained structure and trajectory files
-        - Input topology can be .gro or .pdb format (for first frame)
+        - Input reference can be .gro or .pdb format (for first frame)
         - Only .dcd trajectory format is currently supported
         - Accounts for scaleing
         """
 
-        input_is_gro = topology_file.lower().endswith(".gro")
+        input_is_gro = reference_file.lower().endswith(".gro")
         struct_ext = ".gro" if input_is_gro else ".pdb"
         struct_output = os.path.splitext(output_file)[0] + struct_ext
 
-        if topology_file.endswith(".gro"):
-            reader = groFile(topology_file)
-        elif topology_file.endswith(".pdb"):
-            reader = pdbFile(topology_file)
+        if reference_file.endswith(".gro"):
+            reader = groFile(reference_file)
+        elif reference_file.endswith(".pdb"):
+            reader = pdbFile(reference_file)
         else:
-            raise ValueError(f"Unsupported file {topology_file}")
+            raise ValueError(f"Unsupported file {reference_file}")
 
         remarks: List[str] = []
         molsets: List[MoleculeSet] = []
-        box = [] 
+        box = []
         success = reader.readInMols(
             remarks,
             molsets,
@@ -141,6 +144,9 @@ class CoarseGrainer:
             resnames=list(self.mapper.get_all_residues()),
             resids=("ALL",),
         )
+
+        if not success:
+            raise RuntimeError(f"Failed to read reference file: {reference_file}")
 
         molsys = MolecularSystem(molsets=molsets)
 
@@ -152,9 +158,6 @@ class CoarseGrainer:
 
             molsys.getRvecsScaled(10.0)
 
-        if not success:
-            raise RuntimeError(f"Failed to read topology file: {topology_file}")
-
         frames: List[Frame] = []
 
         if trajectory_file.endswith(".dcd"):
@@ -165,7 +168,7 @@ class CoarseGrainer:
                 self._update_coordinates(molsets, coordinates)
 
                 current_box = Vec3(cell_params.a, cell_params.b, cell_params.c)
-                cg_molsys = self._create_cg_system(molsets, current_box)
+                cg_molsys = self.create_cg_system(molsets, current_box)
 
                 if frame_num == 0:
                     output_is_gro = struct_output.endswith(".gro")
@@ -188,11 +191,12 @@ class CoarseGrainer:
 
         else:
             raise ValueError("Unsupported trajectory format. Use .dcd files.")
+    # end of CoarseGrainer.coarse_grain_trajectory()
 
-    # end of coarse_grain_trajectory()
-    def coarse_grain_structure(self, structure_file: str, output_file: str) -> None:
+    def coarse_grain_structure(self, structure_file: str,
+                                     output_file: str) -> None:
         """
-        Coarse grain a a single structure file.
+        Coarse grain a single structure file.
 
         Parameters
         ----------
@@ -244,13 +248,12 @@ class CoarseGrainer:
         else:
             lscale_out = 0.1 if output_is_gro else 1.0
 
-        cg_molsys = self._create_cg_system(molsets, Vec3(*box[:3]))
+        cg_molsys = self.create_cg_system(molsets, Vec3(*box[:3]))
         self._write_output(cg_molsys, box, output_file, lscale_out)
+    # end of CoarseGrainer.coarse_grain_structure()
 
-    # end of coarse_grain_structure()
-    def _create_cg_system(
-        self, molsets: List[MoleculeSet], box: Vec3
-    ) -> MolecularSystem:
+    def create_cg_system(self, molsets: List[MoleculeSet],
+                         box: Vec3) -> MolecularSystem:
         """
         Create a CG molecular system from AA molecule sets.
 
@@ -283,10 +286,10 @@ class CoarseGrainer:
         return MolecularSystem(
             sname="CG_System", stype="output", molsets=cg_molsets, vbox=box
         )
+    # end of CoarseGrainer.create_cg_system(
 
-    def _update_coordinates(
-        self, molsets: List[MoleculeSet], coordinates: np.ndarray
-    ) -> None:
+    def _update_coordinates(self, molsets: List[MoleculeSet],
+                            coordinates: np.ndarray) -> None:
         atom_idx = 0
         for molset in molsets:
             for mol in molset:
@@ -294,12 +297,10 @@ class CoarseGrainer:
                     atom.setRvec(Vec3(*coordinates[atom_idx]))
                     atom_idx += 1
                 mol.getRvecs(isupdate=True)
+    # end of CoarseGrainer._update_coordinates()
 
-    # end of _update_coordinates()
-
-    def _create_frame(
-        self, cg_molsys: MolecularSystem, cell_params: CellParameters
-    ) -> Frame:
+    def _create_frame(self, cg_molsys: MolecularSystem,
+                      cell_params: CellParameters) -> Frame:
         cg_coords: List[List[float]] = []
         for molset in cg_molsys.items:
             for mol in molset:
@@ -315,12 +316,10 @@ class CoarseGrainer:
             )
 
         return Frame.from_coordinates(cell_params, cg_coords_array, frame_type=".dcd")
+    # end of CoarseGrainer._create_frame()
 
-    # end of _create_frame()
-
-    def _write_output(
-        self, cg_molsys: MolecularSystem, box: List, output_file: str, lscale_out: float
-    ) -> None:
+    def _write_output(self, cg_molsys: MolecularSystem,
+                      box: List, output_file: str, lscale_out: float) -> None:
         if output_file.endswith(".gro"):
             writer = groFile(output_file, fmode="w")
         elif output_file.endswith(".pdb"):
@@ -335,12 +334,14 @@ class CoarseGrainer:
         if not success:
             raise RuntimeError(f"Failed to write output file: {output_file}")
         writer.close()
-
     # end of _write_output()
 
-    def _coarse_grain_molecule(self, molecule: Molecule, residue_name: str) -> Molecule:
+    def _coarse_grain_molecule(self, molecule: Molecule,
+                               residue_name: str) -> Molecule:
         molecule.setMassElems()
         molecule.getRvecs(isupdate=True)
+        # print(f"\nCoarse-graining {molecule}\n")
+
         cg_mol = Molecule(mindx=molecule.indx)
         cg_mol.name = residue_name
 
@@ -350,29 +351,193 @@ class CoarseGrainer:
             bead_name = bead["name"]
             bead_atoms = bead["atoms"]
             bead_weights = bead["weights"]
-            bead_type = bead["type"]
             bead_charge = bead["charge"]
+
+            # AB: what if the calculated bead mass will differe from the one set here?
             bead_mass = bead["mass"]
+
+            # print(f"\nProcessing bead {bead_name} # {i+1} :")
+            # print("----------------------------------------")
+            # print(" Atom Index  Name | Type | Elem | Mass | Weight | Position")
+            #print("Atom contributions:")
+            # print("Atom Name | Weight | Position | Mass | Weighted Position")
+
+            bead_type = bead["type"]
+            if len(bead_type) < 1:
+                bead_type = "CG_bead"
+                is_elem, elem = Chemistry.isElement(bead_name)
+                if is_elem:
+                    bead_type = elem+'_CG'
 
             bead_mol = Molecule(i, aname=bead_name, atype=bead_type)
 
+            ia = 0
             for atom in molecule:
                 if atom.name in bead_atoms:
-                    atom_index = bead_atoms.index(atom.name)
-                    weight = bead_weights[atom_index]
+                    ia += 1
+                    # need to get a copy of the original atom as we are going to reweigh it!
                     batom = atom.copy()
+                    batom.isMassElem = atom.isMassElem
+                    belem = "None"
+                    is_elem, elem = Chemistry.isElement(batom.name)
+                    if is_elem:
+                        belem = elem
+                    atom_index = bead_atoms.index(atom.name)
+                    # atom's weight within the bead according to CG map
+                    weight = bead_weights[atom_index]
+                    #
+                    # need to set atom's mass if it has not been set beforehand (above)
+                    # if atom.isMassElem:
+                    #     batom.setMass(atom.getMass()*weight)
+                    #     # print(f"\nSUCCESS: set element mass for atom '{batom.name}' ...")
+                    # else:
+                    #     batom.setMassElem()
+                    #     batom.setMass(batom.getMass() * weight)
+                    #     if not batom.isMassElem:
+                    #         print(f"WARNING: failed to set element mass for atom '{batom.name}' ...")
+                    #
+                    # reweigh bead's atom according to CG mapping
+                    # this only works correctly if atoms' masses have been set beforehand (above)
                     batom.setMass(atom.getMass() * weight)
                     bead_mol.addItem(batom)
+                    # add new reweighed atom to the bead (sub-molecule)
+                    # atom_props = '{:>11}{:>6}{:>7}{:>5}{:>10.5}{:>7.3}'.format(ia, \
+                    #             batom.name, batom.type, belem, \
+                    #             atom.mass, weight) + \
+                    #             ''.join('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*atom.getRvec()))
+                    # print(atom_props)
+                    #print(
+                    #    f"Added {batom} to CG bead {bead_name} # {i} weighed by {weight} "
+                    #    f"(isMassElem = {batom.isMassElem})"
+                    #)
 
+            # Molecule.getRvec(isupdate=True) updates Molecule's mass while updating its COM and COG
             bead_rvec = bead_mol.getRvec(isupdate=True)
             bead_mass = bead_mol.getMass()
+            # bead_mass has been already set correctly above due to reweighing of the atoms
+            # bead_mass = self.calculate_bead_mass(bead_atoms, bead_weights)
             cg_atom = Atom(bead_name, bead_type, bead_mass, bead_charge, i, bead_rvec)
+            # cg_atom = Atom(
+            #     bead_name,
+            #     bead_type, # bead["type"],
+            #     bead_mass,
+            #     bead.get("charge", 0.0),
+            #     i,
+            #     bead_rvec
+            # )
             cg_mol.addItem(cg_atom)
+            # print(f"\nAdded CG {cg_atom}")
+            #print(f"\nAdded CG {cg_atom} with calculated mass {bead_mass}")
 
         cg_mol.getRvecs(isupdate=True)
+        # print(f"\nCreated CG {cg_mol}\n")
         return cg_mol
+    # end of coarse_grain_molecule()
 
-    # end of _coarse_grain_molecule()
+    # def make_cg_system(self, fpath_inp: str, fpath_out: str) -> MolecularSystem:
+    #     """
+    #     Process a molecular system to generate a coarse-grained structure.
+    #
+    #     Parameters
+    #     ----------
+    #     fpath_inp : str
+    #         Path to the input structure file (e.g., .gro or .pdb).
+    #     fpath_out : str
+    #         Path to the output coarse-grained file (e.g., .gro or .pdb).
+    #
+    #     Returns
+    #     -------
+    #     tuple
+    #         A tuple containing the coarse-grained molecule set and box dimensions.
+    #     """
+    #     remarks = []
+    #     molsets = []
+    #     box = []
+    #
+    #     # Determine if input and output files are GRO or PDB
+    #     inp_gro = fpath_inp[-4:] == ".gro"
+    #     out_gro = fpath_out[-4:] == ".gro"
+    #
+    #     # get resnames from the CG mapping file
+    #     residues_in_mapping = list(self.mapper.get_all_residues())
+    #
+    #     # Read the atomistic configuration without scaling coordinates
+    #     lscale_out = 1.0
+    #     if inp_gro:
+    #         gro = groFile(fpath_inp)
+    #         success = gro.readInMols(
+    #             remarks, molsets, box, resnames=residues_in_mapping, resids=("ALL",)
+    #         )
+    #         # recenter the system at the origin
+    #         # need to do this here not to affect pdb output
+    #         for molset in molsets:
+    #             for mol in molset:
+    #                 mol.moveBy(-Vec3(*box) * 0.5)
+    #         if not out_gro:
+    #             lscale_out = 10.0
+    #     else:
+    #         pdb = pdbFile(fpath_inp)
+    #         success = pdb.readInMols(
+    #             remarks, molsets, box, resnames=residues_in_mapping, resids=("ALL",)
+    #         )
+    #         if out_gro:
+    #             lscale_out = 0.1
+    #
+    #     if not success:
+    #         print("Failed to read input file")
+    #         return None, None
+    #
+    #     # Ensure the box is valid
+    #     if not box or len(box) < 3:
+    #         print(
+    #             "Warning: No valid box dimensions found in the input file. Using default box dimensions (10.0, 10.0, 10.0)"
+    #         )
+    #         box = [10.0, 10.0, 10.0]  # Default box dimensions
+    #
+    #     if box:
+    #         box_vec = Vec3(box[0], box[1], box[2])
+    #         print(f"Read-in Box = {box_vec}")
+    #     else:
+    #         print("No box size found in the input file")
+    #         return None, None
+    #
+    #     n_sets = sum(len(molset.items) for molset in molsets)
+    #     n_done = 0
+    #
+    #     cg_names = "CG_"
+    #     cg_molsets = []
+    #     for molset in molsets:
+    #         cg_names += molset.name + '_'
+    #         cg_molset = MoleculeSet(n_done, name="CG_"+molset.name, type="output")
+    #         cg_molsets.append(cg_molset)
+    #         for molecule in molset.items:
+    #             residue_name = molecule.name
+    #             if self.mapper.is_valid_residue(residue_name):
+    #                 cg_mol = self.coarse_grain_molecule(molecule, residue_name)
+    #                 cg_molset.addItem(cg_mol)
+    #                 n_done += 1
+    #                 print(f"\rProcessed {residue_name} molecules: {n_done}/{n_sets}\n") #, end="")
+    #
+    #     cg_molsys = MolecularSystem(sname=cg_names[3:-1], stype='output', molsets=cg_molsets, vbox=box)
+    #
+    #     # Write the coarse-grained configuration
+    #     fout = None
+    #     if out_gro:
+    #         fout = groFile(fpath_out, fmode="w")
+    #     else:
+    #         fout = pdbFile(fpath_out, fmode="w")
+    #
+    #     remarks = f"Coarse Grained {cg_molsys.name} System"
+    #     success = fout.writeOutMols(remarks, box, cg_molsys.items, lenscale=lscale_out)
+    #
+    #     if success:
+    #         print(f"Successfully wrote CG configuration to file: {fpath_out}")
+    #     else:
+    #         print(f"Failed to write CG configuration to file: {fpath_out}")
+    #
+    #     fout.close()
+    #
+    #     return cg_molsys
+    # # end of make_cg_system()
 
-
-# end of CoarseGrainer
+# end of class CoarseGrainer

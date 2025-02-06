@@ -23,10 +23,24 @@ The module contains class CoarseGrainer
 #                                                #
 ##################################################
 
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import sys
 import json
 from typing import List, Optional, Dict, Any, Tuple
+
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -353,7 +367,7 @@ class CoarseGrainer(object):
             bead_weights = bead["weights"]
             bead_charge = bead["charge"]
 
-            # AB: what if the calculated bead mass will differe from the one set here?
+            # AB: what if the calculated bead mass differs from the one set here?
             bead_mass = bead["mass"]
 
             # print(f"\nProcessing bead {bead_name} # {i+1} :")

@@ -33,7 +33,6 @@ __version__ = "0.1.7 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 #import os
 #import sys
@@ -199,9 +198,6 @@ class groFile(ioFile):
                                                     arvec=lenscale*Vec3(float(latm[0]),
                                                                         float(latm[1]),
                                                                         float(latm[2]))))
-                                                    # arvec = [float(latm[0])*lenscale,
-                                                    #         float(latm[1])*lenscale,
-                                                    #         float(latm[2])*lenscale]))
             # if nmols <= nout:
             #     print(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -399,9 +395,6 @@ class groFile(ioFile):
                                                             arvec=lenscale*Vec3(float(latm[0]),
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
-                                                            # arvec=[float(latm[0]) * lenscale,
-                                                            #        float(latm[1]) * lenscale,
-                                                            #        float(latm[2]) * lenscale]))
                     # if nmols <= nout:
                     #     print(f"{self.__class__.__name__}.readInMols(): "
                     #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")

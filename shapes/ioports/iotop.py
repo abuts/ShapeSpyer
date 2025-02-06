@@ -23,6 +23,20 @@ The module contains classes Topology(iofile, ABC), ITPTopology(Topology) and PSF
 #                                                #
 ##################################################
 
+##from __future__ import absolute_import
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+# TODO: unify the coding style:
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: hint on method/function return data type(s), same for the interface arguments
+# TODO: one empty line between functions/methods & groups of interrelated imports
+# TODO: two empty lines between Classes & after all the imports done
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
+# TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Dict, List, Union, Type
@@ -41,7 +55,7 @@ from shapes.ioports.iofiles import ioFile
 class TopologyParameters:
     """Data class to store topology parameters."""
 
-    # TODO Fix class to handle more info
+    # TODO Do we need to handle more info?
 
     molecule: str = ""
     nrexcl: int = 3
@@ -119,7 +133,7 @@ class TopologyParameters:
             repr += f"{indt}]\n"
         else:
             repr += f"{indt}dihedrals = []\n"
-        if len(self.dihedrals) > 0:
+        if len(self.impropers) > 0:
             repr += f"{indt}impropers = [\n"
             for dihed in self.impropers:
                 repr += f"{indt}{indt}{dihed}\n"
@@ -149,7 +163,9 @@ class Topology(ioFile, ABC):
 
     def __init__(self, fpath: Union[str, Path, None] = None, mode: str = "r"):
         """Initialise base topology attributes and iofile attributes"""
+
         self._parameters = TopologyParameters()
+
         if fpath is not None and len(str(fpath)) > 4 :
             super().__init__(str(fpath), mode)
         else:
@@ -385,13 +401,17 @@ class ITPTopology(Topology):
                 if current_section == "atoms":
                     self._parse_atoms(line)
                 elif current_section == "bonds":
-                    self._parse_bonds(line)
+                    self._parse_indices(line, 2, self._parameters.bonds)
+                    # self._parse_bonds(line)
                 elif current_section == "angles":
-                    self._parse_angles(line)
+                    self._parse_indices(line, 3, self._parameters.angles)
+                    # self._parse_angles(line)
                 elif current_section == "dihedrals":
-                    self._parse_dihedrals(line)
+                    self._parse_indices(line, 4, self._parameters.dihedrals)
+                    # self._parse_dihedrals(line)
                 elif current_section == "impropers":
-                    self._parse_impropers(line)
+                    self._parse_indices(line, 4, self._parameters.impropers)
+                    # self._parse_impropers(line)
                 elif current_section == "moleculetype":
                     self._parse_moleculetype(line)
         finally:
@@ -461,216 +481,66 @@ class ITPTopology(Topology):
             print("No masses were found in the ITP file... Defaulted to a mass of 1.0")
     # end of ITPTopology._parse_atoms()
 
-    def _parse_bonds(self, line: str) -> None:
+    def _parse_indices(self, line: str = "", nids: int = 0,
+                           container: List[Dict] = None) -> None:
         """
-        Parse bond entries from the [bonds] section.
+        Parse sets of indices from either of ITP sections:
+        [bonds], [angles], [dihedrals], [impropers].
 
         Parameters
         ----------
         line : str
-            Line containing bond information
+            Input line containing indices and function parameters
+        nids : int
+            Expected number of indices on the input line
+        container : List[Dict]
+            A list of dictionaries
+
+        Raises
+        ------
+        IOError
+            If line contains too few or too many entries, i.e. indices and function parameters
 
         Notes
         -----
-        Format: ai aj funct r k
+        Format: ai aj [ak [al] ] func mean force_const1 [force_const2]
         """
-        # Bond field indices
-        BOND_IDX_FIRST = 0
-        BOND_IDX_SECOND = 1
-        BOND_IDX_FUNC = 2
-        BOND_IDX_LENGTH = 3
-        BOND_IDX_FORCE = 4
-        MIN_BOND_FIELDS = 4
 
         parts = line.split()
-        if len(parts) >= MIN_BOND_FIELDS:
-            # Convert 1-based index to 0-based
-            idx1, idx2 = int(parts[BOND_IDX_FIRST]) - 1, int(parts[BOND_IDX_SECOND]) - 1
-            bfunc = parts[BOND_IDX_FUNC]
-            mean = float(parts[BOND_IDX_LENGTH])
-            fconst = (
-                float(parts[BOND_IDX_FORCE]) if len(parts) > BOND_IDX_FORCE else 0.0
-            )
+        MIN_FIELDS = nids + 1
+        if MIN_FIELDS > len(parts):
+            raise OSError(f"Too few entries on the input line '{line}' "
+                          f"({len(parts)} < {nids+1}\n")
+        MAX_FIELDS = nids + 3
+        if nids > 3:
+            MAX_FIELDS += 1
+        if len(parts) > MAX_FIELDS and parts[MAX_FIELDS][0] != ";":
+                raise OSError(f"Too many entries on the input line '{line}' "
+                              f"({len(parts)} > {MAX_FIELDS} )\n")
 
-            if (idx1 < len(self._parameters.atoms)
-                and idx2 < len(self._parameters.atoms)):
+        # Convert 1-based index to 0-based
+        indices = [int(idx) - 1 for idx in parts[:MIN_FIELDS]]
+        fparams = [int(parts[nids])]
+        if len(parts) > MIN_FIELDS:
+            for p in parts[MIN_FIELDS:]:
+                if p[0] == ";" : break
+                fparams.append(float(p))
 
-                atom1 = self._parameters.atoms[idx1]
-                atom2 = self._parameters.atoms[idx2]
-                name1 = atom1["name"]
-                name2 = atom2["name"]
-                type1 = atom1["type"]
-                type2 = atom2["type"]
-                self._parameters.bonds.append(
-                    {
-                        "name": f"{name1}-{name2}",
-                        "type": f"{type1}-{type2}",
-                        "indx": (idx1, idx2),
-                        "func": [bfunc, mean, fconst],
-                    }
-                )
-                # self._parameters.bonds.append(
-                #     {
-                #         "name": f"{name1}-{name2}",
-                #         "type": f"{type1}-{type2}",
-                #         "idx1": idx1,
-                #         "idx2": idx2,
-                #         "function": [bfunc, mean, fconst],
-                #     }
-                # )
-    # end of ITPTopology._parse_bonds()
+        names = [self._parameters.atoms[idx]["name"] for idx in indices]
+        types = [self._parameters.atoms[idx]["type"] for idx in indices]
 
-    def _parse_angles(self, line: str) -> None:
-        """
-        Parse angle entries from the [angles] section.
-
-        Parameters
-        ----------
-        line : str
-            Line containing angle information
-
-        Notes
-        -----
-        Format: ai aj ak funct theta ktheta
-        """
-        # Angle field indices
-        ANGLE_IDX_FIRST = 0
-        ANGLE_IDX_SECOND = 1
-        ANGLE_IDX_THIRD = 2
-        ANGLE_IDX_FUNC = 3
-        ANGLE_IDX_VALUE = 4
-        ANGLE_IDX_FORCE = 5
-        MIN_ANGLE_FIELDS = 5
-
-        parts = line.split()
-        if len(parts) >= MIN_ANGLE_FIELDS:
-            # Convert 1-based indices to 0-based
-            idx1 = int(parts[ANGLE_IDX_FIRST]) - 1
-            idx2 = int(parts[ANGLE_IDX_SECOND]) - 1
-            idx3 = int(parts[ANGLE_IDX_THIRD]) - 1
-            afunc = parts[ANGLE_IDX_FUNC]
-            amean = float(parts[ANGLE_IDX_VALUE])
-            force = (float(parts[ANGLE_IDX_FORCE])
-                     if len(parts) > ANGLE_IDX_FORCE else 0.0)
-            if all(idx < len(self._parameters.atoms) for idx in [idx1, idx2, idx3]):
-                atom1 = self._parameters.atoms[idx1]
-                atom2 = self._parameters.atoms[idx2]
-                atom3 = self._parameters.atoms[idx3]
-                name1 = atom1["name"]
-                name2 = atom2["name"]
-                name3 = atom3["name"]
-                type1 = atom1["type"]
-                type2 = atom2["type"]
-                type3 = atom3["type"]
-
-                self._parameters.angles.append(
-                    {
-                        "name": f"{name1}-{name2}-{name3}",
-                        "type": f"{type1}-{type2}-{type3}",
-                        "indx": (idx1, idx2, idx3),
-                        "func": [afunc, amean, force],
-                    }
-                )
-                # self._parameters.angles.append(
-                #     {
-                #         "name": f"{name1}-{name2}-{name3}",
-                #         "type": f"{type1}-{type2}-{type3}",
-                #         "idx1": idx1,
-                #         "idx2": idx2,
-                #         "idx3": idx3,
-                #         "function": [afunc, amean, force],
-                #     }
-                # )
-    # end of ITPTopology._parse_angles()
-
-    def _parse_dihedrals(self, line: str) -> None:
-        """
-        Parse dihedral entries from the [dihedrals] section.
-
-        Parameters
-        ----------
-        line : str
-            Line containing dihedral information
-
-        Notes
-        -----
-        Format: ai aj ak al funct phi k mult
-        """
-        # Dihedral field indices
-        DIH_IDX_FUNC = 4
-        DIH_IDX_ANGLE = 5
-        DIH_IDX_FORCE1 = 6
-        DIH_IDX_FORCE2 = 7
-        MIN_DIH_FIELDS = 6
-        NUM_DIH_ATOMS = 4
-
-        parts = line.split()
-        if len(parts) >= MIN_DIH_FIELDS:
-            # Convert 1-based indices to 0-based
-
-            indices = [int(idx) - 1 for idx in parts[:NUM_DIH_ATOMS]]
-            afunc = parts[DIH_IDX_FUNC]
-            amean = float(parts[DIH_IDX_ANGLE])
-            force1 = (float(parts[DIH_IDX_FORCE1])
-                      if len(parts) > DIH_IDX_FORCE1 else 0.0)
-            force2 = (float(parts[DIH_IDX_FORCE2])
-                      if len(parts) > DIH_IDX_FORCE2 else 0.0)
-
-            names = [self._parameters.atoms[idx]["name"] for idx in indices]
-            types = [self._parameters.atoms[idx]["type"] for idx in indices]
-
-            self._parameters.dihedrals.append(
+        if all( -1 < idx < len(names) for idx in indices):
+            container.append(
                 {
                     "name": "-".join(names),
                     "type": "-".join(types),
-                    "indx": tuple(indices[:4]),
-                    "func": [afunc, amean, force1, force2],
+                    "indx": tuple(indices[:nids]),
+                    "func": fparams,
                 }
             )
-            # self._parameters.dihedrals.append(
-            #     {
-            #         "name": "-".join(names),
-            #         "type": "-".join(types),
-            #         "idx1": indices[0],
-            #         "idx2": indices[1],
-            #         "idx3": indices[2],
-            #         "idx4": indices[3],
-            #         "function": [dfunc, angle, force1, force2],
-            #     }
-            # )
-    # end of ITPTopology._parse_dihedrals()
-
-    def _parse_impropers(self, line: str) -> None:
-        """Parse improper dihedral entries from the [impropers] section."""
-
-        DIH_IDX_FUNC = 4
-        MIN_DIH_FIELDS = 6
-        NUM_DIH_ATOMS = 4
-
-        parts = line.split()
-        if len(parts) >= MIN_DIH_FIELDS:
-            # Convert 1-based indices to 0-based
-            indices = [int(idx) - 1 for idx in parts[:NUM_DIH_ATOMS]]
-            #afunc = parts[DIH_IDX_FUNC]
-            params = [float(p) for p in parts[DIH_IDX_FUNC:]]
-            #atom_names = [atom["name"] for atom in self._parameters.atoms]
-
-            names = [self._parameters.atoms[idx]["name"] for idx in indices]
-            types = [self._parameters.atoms[idx]["type"] for idx in indices]
-
-            if all(idx < len(names) for idx in indices):
-                self._parameters.dihedrals.append(
-                    {
-                        "name": "-".join(names),
-                        "type": "-".join(types),
-                        "indx": tuple(indices[:4]),
-                        "func": params,
-                    }
-                )
-                # self.impropers.append(
-                #     [*[atom_names[idx] for idx in indices], ifunc, params]
-                # )
-    # end of ITPTopology._parse_impropers()
+        # else:
+        #     raise IndexError("Indices outside the range {indices}")
+    # end of _parse_indices()
 
     def _parse_moleculetype(self, line: str) -> None:
 
@@ -801,7 +671,7 @@ class ITPTopology(Topology):
                 f"{atom_data['name']:<6} "
                 f"{i:>6d} "
                 f"{atom_data['charge']:>10.3f} "
-                f";{atom_data.get('mass', DEFAULT_MASS):>10.3f}\n"
+                f"{atom_data.get('mass', DEFAULT_MASS):>10.3f}\n"
             )
 
             self._fio.write(atom_line)
@@ -819,7 +689,7 @@ class ITPTopology(Topology):
         # Section formatting
         HEADER = "[ bonds ]\n"
         COMMENT = ";  i  j 	funct 	length 	force.c.\n"
-        COL_WIDTH = 5
+        COL_WIDTH = 8
 
         self._fio.write(HEADER)
         self._fio.write(COMMENT)
@@ -901,13 +771,15 @@ class ITPTopology(Topology):
             func = 1
             if len(dihedral["func"]) == 1:
                 func = dihedral["func"]
-                angle_line += f"{func:>{COL_WIDTH}}\n"
+                angle_line += f"{func:>{COL_WIDTH}d}\n"
             elif len(dihedral["func"]) == 4:
                 func, amean, force1, force2  = dihedral["func"]
-                angle_line += f"{func:>{COL_WIDTH}} {amean:>{COL_WIDTH}} "
-                angle_line += f"{force1:>8.2f} {force2:>8.2f}\n"
+                angle_line += f"{func:>{COL_WIDTH}d} {amean:>{COL_WIDTH}f} "
+                angle_line += f"{force1:>{COL_WIDTH}f} {force2:>{COL_WIDTH}f}\n"
             else:
                 angle_line += f"{func:>{COL_WIDTH}}\n"
+
+            self._fio.write(angle_line)
 
             # func, amean, force1, force2 = dihedral["func"]
             # self._fio.write(
@@ -915,8 +787,6 @@ class ITPTopology(Topology):
             #     f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} "
             #     f"{func:>{COL_WIDTH}} {amean:>8.2f} {force1:>8.2f} {force2:>8.2f}\n"
             # )
-
-            self._fio.write(angle_line)
         self._fio.write("\n")
     # end of ITPTopology._write_dihedrals()
 
@@ -1231,7 +1101,7 @@ class PSFTopology(Topology):
         ATOM_TYPE_IDX = 5  # 29
         CHARGE_IDX = 6  # 34
         MASS_IDX = 7  # 45
-        MIN_ATOM_FIELDS = 8
+        MIN_ATOM_FIELDS = 7
 
         parts = line.split()
         if len(parts) < MIN_ATOM_FIELDS:
@@ -1239,12 +1109,19 @@ class PSFTopology(Topology):
 
         atom_id = int(parts[ATOM_ID_IDX])
         segment_id = parts[SEGMENT_ID_IDX]
-        residue_id = int(parts[RESIDUE_ID_IDX])
-        residue_name = parts[RESIDUE_NAME_IDX]
-        atom_name = parts[ATOM_NAME_IDX]
-        atom_type = parts[ATOM_TYPE_IDX]
-        charge = float(parts[CHARGE_IDX])
-        mass = float(parts[MASS_IDX])
+
+        # AB: allow for empty segment_id (implying that all other fields are shifted)
+        noseg_shift = 0
+        if not segment_id[0].isalpha():
+            segment_id = "    "
+            noseg_shift = -1
+
+        residue_id = int(parts[RESIDUE_ID_IDX + noseg_shift])
+        residue_name = parts[RESIDUE_NAME_IDX + noseg_shift]
+        atom_name = parts[ATOM_NAME_IDX + noseg_shift]
+        atom_type = parts[ATOM_TYPE_IDX + noseg_shift]
+        charge = float(parts[CHARGE_IDX + noseg_shift])
+        mass = float(parts[MASS_IDX + noseg_shift])
 
         self._parameters.atoms.append(
             {
@@ -1259,6 +1136,7 @@ class PSFTopology(Topology):
                 },
             }
         )
+        #print(f"Parsed atom: {self._parameters.atoms[-1]}")
         if not self._parameters.molecule:
             self._parameters.molecule = segment_id
 
@@ -1549,9 +1427,8 @@ class PSFTopology(Topology):
         DEFAULT_MASS = 1.0
 
         for i, atom in enumerate(self._parameters.atoms, 1):
-            segment = atom.get(
-                "segment", self.segment if self.segment is not None else "MAIN"
-            )
+            segment = atom.get("segment", self.segment \
+                               if self.segment is not None else "MAIN")
             residue_info = atom.get("residue", {})
             res_indx = residue_info.get("indx", 1)
             res_name = residue_info.get("name", "RES")

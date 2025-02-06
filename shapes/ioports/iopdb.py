@@ -251,9 +251,6 @@ class pdbFile(ioFile):
                                                             arvec=lenscale*Vec3(float(latm[0]),
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
-                                                            # arvec=[lenscale*float(latm[0]),
-                                                            #       lenscale*float(latm[1]),
-                                                            #       lenscale*float(latm[2])]))
 
                     if nmols <= nout:
                         print(f"{self.__class__.__name__}.readInMols(): "

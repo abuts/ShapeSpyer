@@ -57,22 +57,23 @@ class Defaults:
         IS_BASE = True
     class Molecule:
         RESNM = ResNM.ANY
-        NAMES = []
-        MINT = []
-        MEXT = []
-        FRACS = []
-        MOLIDS = []
-        NPICK = []
+        NAMES = tuple()
+        MINT = tuple()
+        MEXT = tuple()
+        FRACS = tuple()
+        MOLIDS = tuple()
+        NPICK = tuple()
     class Shape:
         TYPE = ShapeName.RING
         CAVR = 0.25
         LRING = 0
         TURNS = 0
         NMOLS = 0
+        LAYERS = (1,1.0,1.0)
         NSTEP = 0
         FILL = Fill.RINGS0
         ORIGIN = ShapeOrigin.COG
-        OFFSET = []
+        OFFSET = tuple()
     class Angle:
         ALPHA = 0.0
         THETA = 0.0

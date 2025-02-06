@@ -65,6 +65,7 @@ __version__ = "0.1.7 (Beta)"
 #from shapes.basics.help import *
 #from shapes.basics.globals import *
 from shapes.basics.input import *
+from shapes.basics.defaults import Fill
 from shapes.basics.options import Shape, ShapeOptions
 from shapes.basics.functions import pbc
 
@@ -169,7 +170,6 @@ def main(argv):
     # AB: retain the sign only in inpPars.getSolvBuff()
     BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!
 
-
     print(f"{sname}::main(): Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
           f"BUFF = {BUFF}, DMIN = {options.dmin}, RMIN = {options.cavr},\n")
@@ -183,22 +183,15 @@ def main(argv):
     if len(inpPars.getMolNames()) >= 1:
         inpPars.setMolResnm(inpPars.getMolNames()[0])   
 
-    if inpPars.getShapeLayers()[0] > 1:
+    if options.layers[0] > 1:
         if shape.is_ball:
             shape.name = 'ves' # TODO check if pinned ball SHOULD reset to ves
-            print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()[0]} > 1 "
+            print(f"\n{sname}::main(): Requested number of layers {options.layers[0]} > 1 "
                   f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
         if not (shape.is_vesicle and not shape.is_pinned):
             inpPars.setShapeLayers(1)
     elif shape.is_vesicle and not shape.is_pinned:
         inpPars.setShapeLayers(2)
-
-    if not shape.can_have_fracs:
-        inpPars.setFlagRandom(False)
-        inpPars.delMolFracs()
-
-    if shape.is_partially_spherical:
-        inpPars.setFlagPin(shape.is_pinned)
 
     iext = inpPars.getInpFile()[-4:]
     if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
@@ -234,19 +227,20 @@ def main(argv):
               f"setting it to {mpick}")
         inpPars.setMolNpick(mpick)
 
-
     sfrc  = ''
     fmax  = 0
     # AB: get a copy of the input for fractions as it's going to be adjusted below!
+    if not shape.can_have_fracs:
+        inpPars.delMolFracs()
     inpFracs = []
     for frcs in inpPars.getMolFracs():
         inpFracs.append(frcs.copy())
     msurf = len(inpFracs)
     print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
-    if msurf > inpPars.getShapeLayers()[0]:  # 2:
+    if msurf > options.layers[0]:  # 2:
         # print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
         #       f"are not supported yet - FULL STOP!!!")
-        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {inpPars.getShapeLayers()[0]} "
+        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {options.layers[0]} "
               f"number of (mono-)layers - FULL STOP!!!")
         sys.exit(1)
     elif msurf > 0:
@@ -284,7 +278,7 @@ def main(argv):
 
     mpick = inpPars.getMolNpick()-1
 
-    if inpPars.getFlagRandom():
+    if options.random:
         mpick = -mpick
 
     setname = ''
@@ -418,10 +412,10 @@ def main(argv):
         elif options.lring + options.nmols > 1:
             if options.lring > 1:
                 inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(options.lring))
-            if inpPars.getShapeLayers()[0] > 2:
-                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
-            elif not shape.is_vesicle and inpPars.getShapeLayers()[0] > 1:
-                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(inpPars.getShapeLayers()[0]))
+            if options.layers[0] > 2:
+                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(options.layers[0]))
+            elif not shape.is_vesicle and options.layers[0] > 1:
+                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(options.layers[0]))
         else:
             rm = round(options.cavr * 10., 2)
             srm = "{:<5}".format(rm).strip().rstrip('0')
@@ -457,7 +451,7 @@ def main(argv):
             inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
         if options.rev:
             inpPars.setOutBase(inpPars.getOutBase() + '_rev')
-        if inpPars.getFlagPin():
+        if options.pin:
             inpPars.setOutBase(inpPars.getOutBase() + '_pin')
 
         if inpPars.getFlagAlignZ():  # aligning along OZ
@@ -524,7 +518,7 @@ def main(argv):
     rmin = options.cavr  # min radius of the interior surface
     #rmin = max(inpPars.getShapeRadius(), options.dmin * inpPars.getShapeLring() / TwoPi)
     print(f"{sname}::main(): Using Nmol = " + str(max(options.lring, options.nmols)))  # \n")
-    print(f"{sname}::main(): Using Nlay = " + str(inpPars.getShapeLayers()[0]))  # \n")
+    print(f"{sname}::main(): Using Nlay = " + str(options.layers[0]))  # \n")
     print(f"{sname}::main(): Using Dmin = " + str(options.dmin) + " for min separation between heavy atoms")  # \n")
     print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
     print(f"{sname}::main(): Using Rbuf = " + str(inpPars.getSolvBuff()) + " for solvation buffer\n")
@@ -1234,33 +1228,30 @@ def main(argv):
                 elif shape.is_vesicle:  # spherical vesicle - NEW
 
                     sfx = 'nmr'
-                    if inpPars.getShapeFill()[:5] == 'rings':
+                    if options.fill is Fill.RINGS or options.fill is Fill.RINGS0:
                         rmin0 = rmin
-                        ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
+                        ballO = Ball(isvesicle=True, layers=options.layers,
                                      rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=options.lring,
                                         frcl=inpFracs,
-                                        fill=inpPars.getShapeFill(),
+                                        fill=options.fill.name.lower(),
                                         is_flatxz=options.fxz,
                                         is_invert=options.rev,
-                                        is_pinned=inpPars.getFlagPin())
+                                        is_pinned=options.pin)
 
-                    elif inpPars.getShapeFill() == 'fibo':
+                    elif options.fill is Fill.FIBO:
                         rmin0 = rmin
-                        ballO = Ball(isvesicle=True, layers=inpPars.getShapeLayers(),
+                        ballO = Ball(isvesicle=True, layers=options.layers,
                                      rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=options.nmols,
                                        frcl=inpFracs,
                                        is_flatxz=options.fxz,
                                        is_invert=options.rev,
-                                       is_pinned=inpPars.getFlagPin())
+                                       is_pinned=options.pin)
                         sfx = 'nmf'
-                    else:
-                        print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
-                              f"- FULL STOP!!!")
-                        sys.exit(1)
+
 
                     sub = '_' + inpPars.getShapeType() # + '_'
                     sfx += str(sum([len(ms) for ms in mols_out]))
@@ -1321,18 +1312,18 @@ def main(argv):
                 elif shape.is_ball:  # ball = spherical micelle - NEW
 
                     sfx = 'nmr'
-                    if inpPars.getShapeFill()[:5] == 'rings':
+                    if options.fill is Fill.RINGS or options.fill is Fill.RINGS0:
                         rmin0 = rmin
                         ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=options.lring,
                                         frcl=inpFracs,
-                                        fill=inpPars.getShapeFill(),
+                                        fill=options.fill.name.lower(),
                                         is_flatxz=options.fxz,
                                         is_invert=options.rev,
-                                        is_pinned=inpPars.getFlagPin())
+                                        is_pinned=options.pin)
 
-                    elif inpPars.getShapeFill() == 'fibo':
+                    elif options.fill is Fill.FIBO:
                         rmin0 = rmin
                         ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
@@ -1340,12 +1331,8 @@ def main(argv):
                                        frcl=inpFracs,
                                        is_flatxz=options.fxz,
                                        is_invert=options.rev,
-                                       is_pinned=inpPars.getFlagPin())
+                                       is_pinned=options.pin)
                         sfx = 'nmf'
-                    else:
-                        print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
-                              f"- FULL STOP!!!")
-                        sys.exit(1)
 
                     sub = '_' + inpPars.getShapeType() # + '_'
                     sfx += str(sum([len(ms) for ms in mols_out]))

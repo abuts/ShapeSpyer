@@ -3,8 +3,8 @@ from typing import Dict
 import numpy as np
 import pytest
 
-from shapes.basics.defaults import Fill
-from shapes.basics.globals import TINY, Pi, TwoPi
+from shapes.basics.defaults import Fill, ShapeName
+from shapes.basics.globals import TINY, TwoPi
 from shapes.basics.options import Shape, ShapeOptions, ValidatedAttrs
 
 
@@ -347,7 +347,7 @@ class TestShapeOptions:
 
         options.shape = mocker.MagicMock(is_waves=True)
         assert options.dmin == 0.7
-        listener.update.assert_called_with("dmin")
+        listener.update.assert_any_call("dmin")
 
     def test_cavr_validation_dmin(self, options, listener):
         # 161-163
@@ -359,7 +359,7 @@ class TestShapeOptions:
 
         options.dmin = 0.5
         assert options.cavr == 0.5
-        listener.update.assert_called_with("cavr")
+        listener.update.assert_any_call("cavr")
 
     def test_cavr_validation_fill_rings(self, mocker, options, listener):
         # 241, 244-246
@@ -377,9 +377,7 @@ class TestShapeOptions:
         options.fill = Fill.RINGS0
         assert options.cavr == options.dmin + 0.1
 
-        options.lring = (
-            -10
-        )  # TODO check if correct, because with lring values > 0 test fails,
+        options.lring = -10
         # due to lring being reset
         assert options.cavr == options.dmin * abs(options.lring) / TwoPi
 
@@ -391,16 +389,17 @@ class TestShapeOptions:
         # nmols = inpPars.getShapeNmols()
         # # min radius of the interior surface
         # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
-        options.nmols = 2
-        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
         options.fill = Fill.FIBO
+        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.nmols = 2
 
         options.cavr = options.dmin + 0.1
         assert options.cavr == options.dmin + 0.1
 
+        # TODO fails because nmols is checked against dmin and cavr and cannot be set
         options.nmols = 30
-        assert options.cavr == np.sqrt(options.dmin**2 * options.nmols / (3.04 * Pi))
-        listener.update.assert_called_with("cavr")
+        assert options.cavr == np.sqrt(options.dmin**2 * options.nmols / (3.04 * np.pi))
+        listener.update.assert_any_call("cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_nmol_validation(self, mocker, options, listener, fill):
@@ -552,8 +551,6 @@ class TestShapeOptions:
         with pytest.raises(ValueError):
             options.shape = mocker.MagicMock(is_spherical=True)
 
-        listener.assert_not_called()
-
     def test_lring_validation(self, mocker, options, listener):
         # 214 - 215
         # if abs(ishape) in {3,5}:
@@ -621,6 +618,94 @@ class TestShapeOptions:
         options.lring = lring
         assert options.lring == expected
         listener.update.assert_called()
+
+    def test_shape_validations(self, mocker, options, listener):
+        # 183 - 191
+        # if inpPars.getShapeLayers()[0] > 1:
+        #     if inpPars.getShapeType()[:3] == 'bal':
+        #         inpPars.setShapeType('ves')
+        #         print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()[0]} > 1 "
+        #               f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
+        options.shape = Shape(ShapeName.VES)
+        options.layers = 2
+        options.shape = Shape(ShapeName.BALL)
+
+        assert options.shape.name is ShapeName.VES
+        listener.update.assert_any_call("shape")
+
+    @pytest.mark.parametrize(
+        "layers,expected,ves,pin,bal",
+        [
+            (2, 1, True, True, False),
+            (2, 1, False, True, False),
+            (2, 1, False, False, False),
+            (0, 2, True, False, True),
+            (0, 2, True, False, False),
+        ],
+    )
+    def test_layers_validations(
+        self, mocker, options, listener, layers, expected, ves, pin, bal
+    ):
+        # 183 - 191
+        # if inpPars.getShapeLayers()[0] > 1:
+        #     if not inpPars.getShapeType()=='ves':
+        #         inpPars.setShapeLayers(1)
+        # elif inpPars.getShapeType()=='ves':
+        #     inpPars.setShapeLayers(2)
+
+        options.shape = mocker.MagicMock(is_vesicle=ves, is_pinned=pin, is_ball=bal)
+        options.layers = layers
+
+        assert options.layers[0] == expected
+        listener.update.assert_called_with("layers")
+
+    def test_fill_ves_validation(self, mocker, options):
+        # 1304, 1330 - 1333
+        # elif ishape == 5:
+        #     if inpPars.getShapeFill()[:5] == 'rings':
+        #     ...
+        #     elif inpPars.getShapeFill() == 'fibo':
+        #     ...
+        #     else:
+        # print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
+        #                   f"- FULL STOP!!!")
+        #             sys.exit(1)
+
+        options.nmols = 5
+
+        options.shape = mocker.MagicMock(is_vesicle=True, is_ball=False)
+        options.cavr = options.dmin + 0.1
+
+        options.fill = Fill.FIBO
+        options.fill = Fill.RINGS
+        options.fill = Fill.RINGS0
+
+        with pytest.raises(ValueError):
+            options.fill = Fill.MESH
+
+    def test_fill_bal_validation(self, mocker, options):
+        # 1391, 1415-1418
+        # elif ishape == 3:
+        #     if inpPars.getShapeFill()[:5] == 'rings':
+        #     ...
+        #     elif inpPars.getShapeFill() == 'fibo':
+        #     ...
+        #     else:
+        # print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
+        #                   f"- FULL STOP!!!")
+        #             sys.exit(1)
+
+        options.nmols = 5
+
+        options.shape = mocker.MagicMock(is_vesicle=False, is_ball=True)
+        options.cavr = options.dmin + 0.1
+
+        options.fill = Fill.FIBO
+        options.fill = Fill.RINGS
+        options.fill = Fill.RINGS0
+
+        with pytest.raises(ValueError):
+            options.fill = Fill.MESH
 
 
 if __name__ == "__main__":

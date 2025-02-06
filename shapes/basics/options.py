@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from typing import Any, Dict, Union
+from typing import Any, Dict, List, Tuple, Union
 
 import numpy as np
 
@@ -290,8 +290,12 @@ class ShapeOptions(ValidatedAttrs):
         self.__lring = Defaults.Shape.LRING
         self.__rev = Defaults.Flags.REV
         self.__fxz = Defaults.Flags.FXZ
+        self.__random = Defaults.Flags.RANDOM
+        self.__layers: Tuple[Union[int, float], ...] = Defaults.Shape.LAYERS
 
-        self._register_dependency("shape", "dmin", "cavr", "lring", "nmols")
+        self._register_dependency(
+            "shape", "dmin", "cavr", "lring", "nmols", "random", "layers", "fill"
+        )
         self._register_dependency("fill", "cavr", "lring", "nmols")  # order matters!
         self._register_dependency("dmin", "cavr", "lring", "nmols")  # order matters!
         self._register_dependency("cavr", "lring", "nmols")
@@ -308,6 +312,8 @@ class ShapeOptions(ValidatedAttrs):
         self.lring = input_parser.getShapeLring()
         self.fxz = input_parser.getFlagFxz()
         self.rev = input_parser.getFlagRev()
+        self.random = input_parser.getFlagRandom()
+        self.layers = input_parser.getShapeLayers()
 
     @property
     def shape(self) -> Shape:
@@ -316,6 +322,13 @@ class ShapeOptions(ValidatedAttrs):
     @shape.setter
     def shape(self, value: Shape) -> None:
         self._check_empty_structure(shape=value)
+        if self.layers[0] == 2 and value.is_ball:
+            value.name = ShapeName.VES
+            print(
+                f"Requested number of layers {self.layers[0]} > 1 "
+                "for 'ball' shape -> reset to 'ves' (vesicle) shape!.."
+            )
+            self._notify_updated_attributes("shape")
         self.__shape = value
 
     @property
@@ -397,6 +410,14 @@ class ShapeOptions(ValidatedAttrs):
         if isinstance(value, str):
             value = Fill[value]
         self._check_empty_structure(fill=value)
+        if (self.shape.is_vesicle or self.shape.is_ball) and value not in (
+            Fill.RINGS,
+            Fill.RINGS0,
+            Fill.FIBO,
+        ):
+            message = f"Unsupported option '--fill={value}' "
+            print(message)
+            raise ValueError(message)
         self.__fill = value
 
     @property
@@ -545,28 +566,46 @@ class ShapeOptions(ValidatedAttrs):
     def fxz(self, value: bool) -> None:
         self.__fxz = value
 
+    @property
+    def pin(self) -> bool:
+        return self.shape.is_partially_spherical and self.shape.is_pinned
 
-# def generate_shape(options: ShapeOptions, mols_in, mols_out):
-#     # TODO extract to shapegenerator?
-#     if options.shape.is_ring_or_mix_or_smiles:
-#         Ring(
-#             rint=options.cavr,
-#             dmin=options.dmin,
-#             ovec=Vec3(),
-#             mols_inp=mols_in,
-#             mols_out=mols_out
-#         ).makeNew(
-#             alpha=options.alpha,
-#             theta=options.theta,
-#             nmols=options.lring,
-#             frcs=inpFracs,
-#             is_flatxz=options.fxz,
-#             is_invert=options.rev,
-#         )
+    @property
+    def random(self) -> bool:
+        return self.__random
 
-#     print(
-#         f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n"
-#     )  ###
-#     print(
-#         f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n"
-#     )
+    @random.setter
+    def random(self, value: bool) -> None:
+        if not self.shape.can_have_fracs:
+            self.__random = False
+            self._notify_updated_attributes("random")
+        else:
+            self.__random = value
+
+    @property
+    def layers(self) -> Tuple[Union[int, float], ...]:
+        return self.__layers
+
+    @layers.setter
+    def layers(self, value: Union[int, List, Tuple]) -> None:
+        new_vals: List[Union[int, float]] = list(Defaults.Shape.LAYERS)
+        if isinstance(value, int):
+            if value < 0:
+                raise ValueError("Layers property cannot have negative input")
+            new_vals[0] = value
+        elif isinstance(value, list) or isinstance(value, tuple):
+            for idx, val in enumerate(value):
+                if val < 0:
+                    raise ValueError("Layers property cannot have negative input")
+                new_vals[idx] = val
+                if idx == 2:
+                    break
+
+        if new_vals[0] > 1 and not (self.shape.is_vesicle and not self.shape.is_pinned):
+            new_vals[0] = 1
+            self._notify_updated_attributes("layers")
+        elif new_vals[0] <= 1 and self.shape.is_vesicle and not self.shape.is_pinned:
+            new_vals[0] = 2
+            self._notify_updated_attributes("layers")
+
+        self.__layers = tuple(new_vals)

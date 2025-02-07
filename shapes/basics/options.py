@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Tuple, Union
 import numpy as np
 
 from shapes.basics.defaults import Defaults, Fill, ShapeName
-from shapes.basics.globals import TINY, TwoPi
+from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
 
 
@@ -139,7 +139,6 @@ class Shape:
     a :class:`shapes.basics.options.ShapeName` class.
     """
 
-    # TODO expand with `band` ShapeName
     def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
         """_summary_
 
@@ -286,21 +285,14 @@ class ShapeOptions(ValidatedAttrs):
         self.__dmin = Defaults.Other.MIN_DIST
         self.__cavr = Defaults.Shape.CAVR
         self.__fill = Defaults.Shape.FILL
-        self.__nmols = Defaults.Shape.NMOLS
-        self.__lring = Defaults.Shape.LRING
         self.__rev = Defaults.Flags.REV
         self.__fxz = Defaults.Flags.FXZ
         self.__random = Defaults.Flags.RANDOM
         self.__layers: Tuple[Union[int, float], ...] = Defaults.Shape.LAYERS
 
-        self._register_dependency(
-            "shape", "dmin", "cavr", "lring", "nmols", "random", "layers", "fill"
-        )
-        self._register_dependency("fill", "cavr", "lring", "nmols")  # order matters!
-        self._register_dependency("dmin", "cavr", "lring", "nmols")  # order matters!
-        self._register_dependency("cavr", "lring", "nmols")
-        self._register_dependency("lring", "cavr", "nmols")
-        self._register_dependency("nmols", "cavr")
+        self._register_dependency("shape", "dmin", "cavr", "random", "layers", "fill")
+        self._register_dependency("fill", "cavr")
+        self._register_dependency("dmin", "cavr")
 
     def set_from_input(self, input_parser: InputParser):
         self.alpha = input_parser.getAlpha()
@@ -308,8 +300,6 @@ class ShapeOptions(ValidatedAttrs):
         self.dmin = input_parser.getMinDist()
         self.cavr = input_parser.getShapeRadius()
         self.fill = input_parser.getShapeFill()
-        self.nmols = input_parser.getShapeNmols()
-        self.lring = input_parser.getShapeLring()
         self.fxz = input_parser.getFlagFxz()
         self.rev = input_parser.getFlagRev()
         self.random = input_parser.getFlagRandom()
@@ -321,7 +311,6 @@ class ShapeOptions(ValidatedAttrs):
 
     @shape.setter
     def shape(self, value: Shape) -> None:
-        self._check_empty_structure(shape=value)
         if self.layers[0] == 2 and value.is_ball:
             value.name = ShapeName.VES
             print(
@@ -339,10 +328,6 @@ class ShapeOptions(ValidatedAttrs):
     def alpha(self, value: float):
         self.__alpha = value
 
-        if -TINY < value < TINY:
-            self.__alpha = Defaults.Angle.ALPHA
-            self._notify_updated_attributes("alpha")
-
     @property
     def theta(self) -> float:
         return self.__theta
@@ -350,10 +335,6 @@ class ShapeOptions(ValidatedAttrs):
     @theta.setter
     def theta(self, value: float):
         self.__theta = value
-
-        if -TINY < value < TINY:
-            self.__theta = Defaults.Angle.THETA
-            self._notify_updated_attributes("theta")
 
     @property
     def dmin(self) -> float:
@@ -373,33 +354,17 @@ class ShapeOptions(ValidatedAttrs):
 
     @cavr.setter
     def cavr(self, value: float) -> None:
-        notify = False
         if value < self.dmin:
             value = self.dmin
             print(
                 f"Input cavity radius {self.cavr} < dmin {self.dmin} nm - reset to dmin!\n"
             )
-            notify = True
-        if (
-            self.shape.is_partially_spherical
-            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
-            and self.lring > 1
-        ):
-            old_value = value
-            value = max(value, self.dmin * abs(self.lring) / TwoPi)
-            notify = value != old_value
-        elif (
-            self.shape.is_partially_spherical
-            and self.fill is Fill.FIBO
-            and self.nmols > 1
-        ):
-            old_value = value
-            value = max(value, np.sqrt(self.dmin**2 * self.nmols / (3.04 * np.pi)))
-            notify = value != old_value
-        self._check_empty_structure(cavr=value)
-        if notify:
+
+        if self.__cavr != value:
+            self.__cavr = value
             self._notify_updated_attributes("cavr")
-        self.__cavr = value
+            self._notify_updated_attributes("lring")
+            self._notify_updated_attributes("nmols")
 
     @property
     def fill(self) -> Fill:
@@ -408,8 +373,7 @@ class ShapeOptions(ValidatedAttrs):
     @fill.setter
     def fill(self, value: Union[str, Fill]) -> None:
         if isinstance(value, str):
-            value = Fill[value]
-        self._check_empty_structure(fill=value)
+            value = Fill[value.upper()]
         if (self.shape.is_vesicle or self.shape.is_ball) and value not in (
             Fill.RINGS,
             Fill.RINGS0,
@@ -418,137 +382,64 @@ class ShapeOptions(ValidatedAttrs):
             message = f"Unsupported option '--fill={value}' "
             print(message)
             raise ValueError(message)
-        self.__fill = value
+        if value != self.__fill:
+            self.__fill = value
+            self._notify_updated_attributes("lring")
+            self._notify_updated_attributes("nmols")
 
     @property
     def nmols(self) -> int:
-        return self.__nmols
+        if self.fill is not Fill.FIBO:
+            return 0
+        return int(TINY + 3.04 * np.pi * self.cavr**2 / self.dmin**2)
 
     @nmols.setter
     def nmols(self, value: int) -> None:
-        update = False
-        if (
-            self.shape.is_spherical
-            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
-            and value > 0
-        ):
-            value = 0
-            update = True
-
-        if (
-            self.shape.is_partially_spherical
-            and self.fill is Fill.FIBO
-            and value > 1
-            and value != self.lring  # lring is 0 anyway with these
-        ):
-            old_value = value
-            value = int(TINY + 3.04 * np.pi * self.cavr**2 / self.dmin**2)
-            update = True
-            print(
-                f"WARNING! resetting molecule number for the structure "
-                f"{old_value} -> {value} - due to Dmin / Rmin constraints!"
+        if value < 9:
+            raise ValueError(
+                "Nmols cannot be less than 9 due to Dmin / Cavr constraints!"
             )
-        elif self.shape.is_partially_spherical and self.fill is Fill.FIBO:
-            update = True
-            value = max(abs(value), 1)
 
-        if update:
-            self._notify_updated_attributes("nmols")
+        if self.fill is not Fill.FIBO:
+            raise ValueError("Nmols cannot be set for Fill values other than FIBO")
 
-        self._check_empty_structure(nmols=value)
-        self.__nmols = value
+        if not self.shape.is_partially_spherical:
+            raise ValueError(
+                "Nmols can only be set for a spherical or a partially spherical shape"
+            )
+
+        new_cavr = np.sqrt(self.dmin**2 * value / (3.04 * np.pi))
+        if self.cavr != new_cavr:
+            self.cavr = new_cavr
+            self._notify_updated_attributes("cavr")
 
     @property
     def lring(self) -> int:
-        return self.__lring
+        if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
+            return 0
+        return int(TINY + self.cavr * 2 * np.pi / self.dmin)
 
     @lring.setter
     def lring(self, value: int) -> None:
-        notify = False
-
-        # TODO why check value > 0? Are negative values ok?
-        if self.shape.is_spherical and self.fill is Fill.FIBO and value > 0:
-            value = 0
-            notify = True
-
-        # TODO why check value > 1? If it's 1 it should'be reset to
-        # (in case of tests) 7? it's tested for ==lring anyway later
-        if (
-            self.shape.is_partially_spherical
-            and (self.fill is Fill.RINGS or self.fill is Fill.RINGS0)
-            and value > 1
-        ):
-            lring = int(TINY + self.cavr * TwoPi / self.dmin)
-            if value != lring:
-                print(
-                    "WARNING! resetting molecule number for the largest ring "
-                    f"(equator) {value} -> {lring} - due to Dmin / Rmin "
-                    "constraints!"
-                )
-                value = lring
-
-                notify = True
-        elif self.shape.is_partially_spherical and (
-            self.fill is Fill.RINGS or self.fill is Fill.RINGS0
-        ):
-            value = max(abs(value), 1)
-            notify = True
-        # TODO check if unnecessary, considering the action is the same
-        elif not self.shape.is_partially_spherical:
-            value = max(abs(value), 1)
-            notify = True
-
-        self._check_empty_structure(lring=value)
-        self.__lring = value
-        if notify:
-            self._notify_updated_attributes("lring")
-
-    def _check_empty_structure(self, **kwargs) -> None:
-        message = None
-
-        shape = kwargs.get("shape", self.shape)
-        fill = kwargs.get("fill", self.fill)
-        nmols = kwargs.get("nmols", self.nmols)
-        cavr = kwargs.get("cavr", self.cavr)
-        lring = kwargs.get("lring", self.lring)
-
-        if not shape.is_spherical:
-            return
-
-        if fill is Fill.FIBO and nmols < 1 and cavr < (self.dmin + TINY):
-            message = (
-                f"Requested number of molecules "
-                f"'--nmols={nmols}' < 1 "
-                f"for '--shape={shape}' with '--fill={fill}' "
-                f"and '--cavr={cavr}' (empty structure)"
-                f"- FULL STOP!!!\n"
+        if value < 6:
+            raise ValueError(
+                "Lring cannot be less than 6 due to Dmin / Cavr constraints!"
             )
-            print(message)
-            raise ValueError(message)
-        if (
-            (fill is Fill.RINGS or fill is Fill.RINGS0)
-            and lring < 1
-            and cavr < (self.dmin + TINY)
-        ):
-            message = (
-                f"Requested number of molecules on equatorial ring "
-                f"'--lring={lring}' < 1 "
-                f"for '--shape={shape}' with '--fill={fill}' "
-                f"and '--cavr={cavr}' (empty structure)"
-                f"- FULL STOP!!!\n"
+
+        if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
+            raise ValueError(
+                "Lring cannot be set for Fill values other than Rings or Rings0"
             )
-            print(message)
-            raise ValueError(message)
-        if nmols + lring < 1 and cavr < self.dmin + TINY:
-            message = (
-                f"Requested number of molecules "
-                f"'--nmols={nmols}' and '--lring={lring}' < 1 "
-                f"for '--shape={shape}' "
-                f"and '--cavr={cavr}' (empty structure)"
-                f"- FULL STOP!!!\n"
+
+        if not self.shape.is_partially_spherical:
+            raise ValueError(
+                "Lring can only be set for a spherical or a partially spherical shape"
             )
-            print(message)
-            raise ValueError(message)
+
+        new_cavr = self.dmin * value / (2 * np.pi)
+        if self.cavr != new_cavr:
+            self.cavr = new_cavr
+            self._notify_updated_attributes("cavr")
 
     @property
     def rev(self) -> bool:

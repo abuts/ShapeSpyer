@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from shapes.basics.defaults import Fill, ShapeName
-from shapes.basics.globals import TINY, TwoPi
+from shapes.basics.globals import TINY, Pi, TwoPi
 from shapes.basics.options import Shape, ShapeOptions, ValidatedAttrs
 
 
@@ -361,24 +361,23 @@ class TestShapeOptions:
         assert options.cavr == 0.5
         listener.update.assert_any_call("cavr")
 
-    def test_cavr_validation_fill_rings(self, mocker, options, listener):
+    @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
+    def test_cavr_validation_fill_rings(self, mocker, options, listener, fill):
         # 241, 244-246
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #   if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
         #     # min radius of the interior surface
         #       inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
         options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
-        options.fill = Fill.RINGS  # or RINGS0
-
-        options.lring = 7
+        options.fill = fill
+        options.lring = 20
 
         options.cavr = options.dmin + 0.1
-        assert options.cavr == options.dmin + 0.1
-        options.fill = Fill.RINGS0
+
         assert options.cavr == options.dmin + 0.1
 
-        options.lring = -10
-        # due to lring being reset
+        options.lring = 10
+
         assert options.cavr == options.dmin * abs(options.lring) / TwoPi
 
         listener.update.assert_called_with("cavr")
@@ -391,7 +390,7 @@ class TestShapeOptions:
         # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
         options.fill = Fill.FIBO
         options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
-        options.nmols = 2
+        options.nmols = 20
 
         options.cavr = options.dmin + 0.1
         assert options.cavr == options.dmin + 0.1
@@ -408,15 +407,16 @@ class TestShapeOptions:
         #     if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
         #         inpPars.setShapeNmols(0)
         options.shape = mocker.MagicMock(is_spherical=True, is_waves=False)
-        options.fill = fill
-        options.nmols = 2
-        assert options.nmols == 0
-        listener.update.assert_called_with("nmols")
+        options.fill = Fill.FIBO
 
-    @pytest.mark.parametrize("nmols, expected", [(4, 38), (0, 1), (-20, 20)])
-    def test_nmol_validation_fill_fibo(
-        self, mocker, options, listener, nmols, expected
-    ):
+        assert options.nmols != 0
+
+        options.fill = fill
+
+        assert options.nmols == 0
+        listener.update.assert_any_call("nmols")
+
+    def test_nmol_validation_fill_fibo(self, mocker, options):
         # 241, 252-260, 263, 264
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
@@ -428,17 +428,34 @@ class TestShapeOptions:
         #             print(f"\n{sname}::main(): WARNING! resetting molecule number for the structure "
         #                 f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
         #             inpPars.setShapeNmols(nmols)
+
+        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.fill = Fill.FIBO
+
+        options.nmols = 23
+        assert options.nmols == int(
+            TINY + 3.04 * Pi * options.cavr**2 / options.dmin**2
+        )
+
+    @pytest.mark.parametrize("illegal_nmols", [5, 1, 0, -15])
+    def test_nmol_validation_le_rmin_dmin_constraint(
+        self, options, mocker, illegal_nmols
+    ):
+        # changed the original logic:
+        # 241, 263, 264
+        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
+        #     elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
+        #         ...
         #     elif inpPars.getShapeFill() == 'fibo':
         #         inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
         options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
-        options.cavr = 1
         options.fill = Fill.FIBO
 
-        options.nmols = nmols
-        assert options.nmols == expected
-        listener.update.assert_called_with("nmols")
+        with pytest.raises(ValueError):
+            options.nmols = illegal_nmols
 
-    def test_check_empty_structure_fibo(self, mocker, options, listener):
+    @pytest.mark.parametrize("cavr", [0.00001, 0.015, 0.3, 1, 15, 1500])
+    def test_check_empty_structure_fibo(self, mocker, options, cavr):
         # 211 + 216-223
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeNmols() < 1\
@@ -450,34 +467,30 @@ class TestShapeOptions:
         #             f"- FULL STOP!!!\n")
         #         sys.exit(1)
         options.shape = mocker.MagicMock(is_spherical=True)
-        options.nmols = 0
-
-        options.cavr = options.dmin
-
-        with pytest.raises(ValueError):
-            options.fill = Fill.FIBO
-
-        options.cavr = options.dmin + 0.1
         options.fill = Fill.FIBO
+        options.dmin = cavr
 
-        with pytest.raises(ValueError):
-            options.cavr = 0.2
+        options.cavr = cavr
+        assert options.nmols > 1
 
-        options.nmols = 2
-        options.cavr = options.dmin
-
-        with pytest.raises(ValueError):
-            options.nmols = 0
-
-        options.shape = mocker.MagicMock(is_spherical=False)
-        options.nmols = 0
-
-        with pytest.raises(ValueError):
-            options.shape = mocker.MagicMock(is_spherical=True)
-
-        listener.assert_not_called()
-
-    def test_check_empty_structure_rings(self, mocker, options, listener):
+    @pytest.mark.parametrize(
+        "cavr, fill",
+        [
+            (0.00001, Fill.RINGS),
+            (0.015, Fill.RINGS),
+            (0.3, Fill.RINGS),
+            (1, Fill.RINGS),
+            (15, Fill.RINGS),
+            (1500, Fill.RINGS),
+            (0.00001, Fill.RINGS0),
+            (0.015, Fill.RINGS0),
+            (0.3, Fill.RINGS0),
+            (1, Fill.RINGS0),
+            (15, Fill.RINGS0),
+            (1500, Fill.RINGS0),
+        ],
+    )
+    def test_check_empty_structure_rings(self, mocker, options, cavr, fill):
         # 211 + 224-231
         # if abs(ishape) in {3,5}:
         # elif inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeLring() < 1\
@@ -488,39 +501,31 @@ class TestShapeOptions:
         #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
-        options.fill = Fill.MESH
-
+        options.fill = fill
         options.shape = mocker.MagicMock(is_spherical=True)
-        options.lring = 0
-        options.cavr = options.dmin
+        options.dmin = cavr
 
-        with pytest.raises(ValueError):
-            options.fill = Fill.RINGS
+        options.cavr = cavr
+        assert options.lring > 1
 
-        with pytest.raises(ValueError):
-            options.fill = Fill.RINGS0
-
-        options.cavr = options.dmin + 1
-        options.fill = Fill.RINGS
-
-        with pytest.raises(ValueError):
-            options.cavr = 0.2
-
-        options.lring = 2
-        options.cavr = options.dmin
-
-        with pytest.raises(ValueError):
-            options.lring = 0
-
-        options.shape = mocker.MagicMock(is_spherical=False)
-        options.lring = 0
-
-        with pytest.raises(ValueError):
-            options.shape = mocker.MagicMock(is_spherical=True)
-
-        listener.assert_not_called()
-
-    def test_check_empty_structure_lring_nmols(self, mocker, options, listener):
+    @pytest.mark.parametrize(
+        "cavr, fill",
+        [
+            (0.00001, Fill.RINGS),
+            (0.3, Fill.RINGS),
+            (1, Fill.RINGS),
+            (150, Fill.RINGS),
+            (0.00001, Fill.RINGS0),
+            (0.3, Fill.RINGS0),
+            (1, Fill.RINGS0),
+            (150, Fill.RINGS0),
+            (0.00001, Fill.FIBO),
+            (0.3, Fill.FIBO),
+            (1, Fill.FIBO),
+            (150, Fill.FIBO),
+        ],
+    )
+    def test_check_empty_structure_lring_nmols(self, mocker, options, cavr, fill):
         # 211 + 232 - 239
         # if abs(ishape) in {3,5}:
         # if inpPars.getShapeNmols() + inpPars.getShapeLring() < 1 \
@@ -531,39 +536,31 @@ class TestShapeOptions:
         #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
-        options.lring = 1
-        options.nmols = 0
+
         options.shape = mocker.MagicMock(is_spherical=True)
-        options.cavr = options.dmin
+        options.fill = fill
+        options.dmin = cavr
 
-        with pytest.raises(ValueError):
-            options.lring = 0
+        options.cavr = cavr
+        assert options.nmols + options.lring >= 1
 
-        options.cavr = options.dmin + 1
-        options.lring = 0
-
-        with pytest.raises(ValueError):
-            options.cavr = 0.2
-
-        options.shape = mocker.MagicMock(is_spherical=False)
-        options.cavr = options.dmin
-
-        with pytest.raises(ValueError):
-            options.shape = mocker.MagicMock(is_spherical=True)
-
-    def test_lring_validation(self, mocker, options, listener):
+    def test_lring_validation_fibo(self, mocker, options, listener):
         # 214 - 215
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
         #         inpPars.setShapeLring(0)
         options.cavr = options.dmin + 0.3
         options.shape = mocker.MagicMock(is_spherical=True)
+        options.fill = Fill.RINGS
+
+        assert options.lring != 0
+
         options.fill = Fill.FIBO
-
-        options.lring = 1
         assert options.lring == 0
-        listener.update.assert_called()
+        listener.update.assert_any_call("nmols")
 
+    @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
+    def test_lring_validation_rings(self, mocker, options, fill):
         # 241, 244-251
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
@@ -575,48 +572,38 @@ class TestShapeOptions:
         #             inpPars.setShapeLring(lring)
 
         options.shape = mocker.MagicMock(is_partially_spherical=True)
-        options.fill = Fill.RINGS
+        options.fill = fill
 
-        options.lring = 2
-        assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
+        options.lring = 25
 
-        options.fill = Fill.RINGS0
-
-        options.lring = 2
         assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
 
     @pytest.mark.parametrize(
-        "lring,fill,expected",
+        "illegal_lring,fill",
         [
-            (-20, Fill.RINGS, 20),
-            (0, Fill.RINGS, 1),
-            (-20, Fill.RINGS0, 20),
-            (0, Fill.RINGS0, 1),
+            (-20, Fill.RINGS),
+            (0, Fill.RINGS),
+            (-20, Fill.RINGS0),
+            (0, Fill.RINGS0),
+            (1, Fill.RINGS0),
+            (1, Fill.RINGS0),
         ],
     )
-    def test_lring_validation2(self, mocker, options, listener, lring, fill, expected):
+    def test_lring_validation_le_rmin_dmin_constraint(
+        self, mocker, options, listener, illegal_lring, fill
+    ):
+        # REDONE THIS LOGIC. Now you can't setup lring that violates rmin/dmin contraint!
         # 241, 261-262
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         # elif inpPars.getShapeFill()[:5] == 'rings': #getshapelring <= 1
         #     inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
-
-        options.shape = mocker.MagicMock(is_partially_spherical=True)
-        options.fill = fill
-        options.lring = lring
-        assert options.lring == expected
-        listener.update.assert_called()
-
-    @pytest.mark.parametrize("lring,expected", [(-20, 20), (0, 1), (-20, 20), (0, 1)])
-    def test_lring_validation3(self, mocker, options, listener, lring, expected):
-        # 241, 265-266
-        # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
-        #     pass
         # else:
         #     inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
-        options.shape = mocker.MagicMock(is_partially_spherical=False)
-        options.lring = lring
-        assert options.lring == expected
+        options.shape = mocker.MagicMock(is_partially_spherical=True)
+        options.fill = fill
+        with pytest.raises(ValueError):
+            options.lring = illegal_lring
         listener.update.assert_called()
 
     def test_shape_validations(self, mocker, options, listener):
@@ -659,45 +646,28 @@ class TestShapeOptions:
         assert options.layers[0] == expected
         listener.update.assert_called_with("layers")
 
-    def test_fill_ves_validation(self, mocker, options):
-        # 1304, 1330 - 1333
+    @pytest.mark.parametrize("is_vesicle, is_ball", [(True, False), (False, True)])
+    def test_fill_ves_validation(self, mocker, options, is_vesicle, is_ball):
+        # 1304, 1330 - 1333, 1391, 1415-1418
         # elif ishape == 5:
         #     if inpPars.getShapeFill()[:5] == 'rings':
         #     ...
         #     elif inpPars.getShapeFill() == 'fibo':
         #     ...
         #     else:
-        # print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
-        #                   f"- FULL STOP!!!")
-        #             sys.exit(1)
-
-        options.nmols = 5
-
-        options.shape = mocker.MagicMock(is_vesicle=True, is_ball=False)
-        options.cavr = options.dmin + 0.1
-
-        options.fill = Fill.FIBO
-        options.fill = Fill.RINGS
-        options.fill = Fill.RINGS0
-
-        with pytest.raises(ValueError):
-            options.fill = Fill.MESH
-
-    def test_fill_bal_validation(self, mocker, options):
-        # 1391, 1415-1418
+        #          print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
+        #                f"- FULL STOP!!!")
+        #          sys.exit(1)
         # elif ishape == 3:
         #     if inpPars.getShapeFill()[:5] == 'rings':
         #     ...
         #     elif inpPars.getShapeFill() == 'fibo':
         #     ...
         #     else:
-        # print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
-        #                   f"- FULL STOP!!!")
-        #             sys.exit(1)
-
-        options.nmols = 5
-
-        options.shape = mocker.MagicMock(is_vesicle=False, is_ball=True)
+        #         print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
+        #               f"- FULL STOP!!!")
+        #         sys.exit(1)
+        options.shape = mocker.MagicMock(is_vesicle=is_vesicle, is_ball=is_ball)
         options.cavr = options.dmin + 0.1
 
         options.fill = Fill.FIBO

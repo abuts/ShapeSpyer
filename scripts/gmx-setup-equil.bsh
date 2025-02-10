@@ -385,6 +385,12 @@ if [ $NSALT -gt 0 ]; then
     echo
     exit
   fi
+else
+
+  # add solvent only!
+  gmx-add-ions-solv.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+  CNAME="$CNAME-w${WNAME}"
+
 fi
 
 NATMS="$(sed -n '2{p;q}' ${CNAME}.gro)"

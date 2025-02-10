@@ -304,6 +304,19 @@ class ShapeOptions(ValidatedAttrs):
         self.rev = input_parser.getFlagRev()
         self.random = input_parser.getFlagRandom()
         self.layers = input_parser.getShapeLayers()
+        try:
+            self.lring = input_parser.getShapeLring()
+        except ValueError as ve:
+            print("Couldn't set Lring value from input parser due to "
+                  f"selected input values. ",
+                  ve)
+        try:
+            self.nmols = input_parser.getShapeNmols()
+        except ValueError as ve:
+            print("Couldn't set Nmols value from input parser due to "
+                  f"selected input values. ",
+                  ve)
+
 
     @property
     def shape(self) -> Shape:

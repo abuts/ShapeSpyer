@@ -281,6 +281,9 @@ class Shape:
 
 
 class ShapeOptions(ValidatedAttrs):
+    MINIMUM_NMOLS = 10
+    MINIMUM_LRING = 3
+
     def __init__(self) -> None:
         super().__init__()
         self.__shape = Shape()
@@ -361,17 +364,30 @@ class ShapeOptions(ValidatedAttrs):
 
     @cavr.setter
     def cavr(self, value: float) -> None:
-        if value < self.dmin:
+        update = False
+        if self.fill is Fill.FIBO and value < self.dmin:
             value = self.dmin
             print(
-                f"Input cavity radius {self.cavr} < dmin {self.dmin} nm - reset to dmin!\n"
+                f"Input cavity radius {self.cavr} < dmin {self.dmin} nm for FIBO Fill - reset to dmin!\n"
             )
+            update = True
+        elif (
+            self.fill is Fill.RINGS or self.fill is Fill.RINGS0
+        ) and value < 0.5 * self.dmin:
+            value = 0.5 * self.dmin
+            print(
+                f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm for RINGS / RINGS0 Fill - reset to 0.5dmin!\n"
+            )
+            update = True
 
         if self.__cavr != value:
             self.__cavr = value
+        if update:
             self._notify_updated_attributes("cavr")
-            self._notify_updated_attributes("lring")
-            self._notify_updated_attributes("nmols")
+            if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
+                self._notify_updated_attributes("lring")
+            if self.fill is Fill.FIBO:
+                self._notify_updated_attributes("nmols")
 
     @property
     def fill(self) -> Fill:
@@ -402,9 +418,9 @@ class ShapeOptions(ValidatedAttrs):
 
     @nmols.setter
     def nmols(self, value: int) -> None:
-        if value < 9:
+        if value < self.MINIMUM_NMOLS:
             raise ValueError(
-                "Nmols cannot be less than 9 due to Dmin / Cavr constraints!"
+                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin / Cavr constraints!"
             )
 
         if self.fill is not Fill.FIBO:
@@ -430,9 +446,9 @@ class ShapeOptions(ValidatedAttrs):
 
     @lring.setter
     def lring(self, value: int) -> None:
-        if value < 6:
+        if value < self.MINIMUM_LRING:
             raise ValueError(
-                "Lring cannot be less than 6 due to Dmin / Cavr constraints!"
+                f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin / Cavr constraints!"
             )
 
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:

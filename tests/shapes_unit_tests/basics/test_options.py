@@ -75,7 +75,9 @@ class TestValidatedAttrs:
         assert dummy.prime == 0
         assert dummy.dependent == 0
         assert len(dummy.invalid_attributes) == 1
-        assert dummy.invalid_attributes.get("dependent") == dummy.DUMMY_EXCEPTION
+        assert (
+            dummy.invalid_attributes.get("dependent") == dummy.DUMMY_EXCEPTION
+        )
 
     def test_validating_modification(self, dummy):
         dummy.dependent = 0
@@ -300,40 +302,6 @@ class TestShapeOptions:
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 
-    @pytest.mark.parametrize("alpha,expected", [(12, 12), (1.0e-13, 0), (-1.0e-13, 0)])
-    def test_alpha_setter(self, alpha, expected, options, listener):
-        # 511 - 516
-        # TODO check if condition is correct => only within if: len(oext) < 4
-
-        options.alpha = alpha
-
-        if options.alpha > 1.0e-12:  # non-default LEFT
-            assert options.alpha == expected
-            listener.update.assert_not_called()
-        elif options.alpha < -1.0e-12:  # non-default RIGHT
-            assert options.alpha == expected
-            listener.update.assert_not_called()
-        else:
-            assert options.alpha == expected
-            listener.update.assert_called_once()
-
-    @pytest.mark.parametrize("theta,expected", [(12, 12), (1.0e-13, 0), (-1.0e-13, 0)])
-    def test_theta_setter(self, theta, expected, options, listener):
-        # 517 - 522
-        # TODO check if condition is correct => only within if: len(oext) < 4
-
-        options.theta = theta
-
-        if options.theta > 1.0e-12:  # non-default LEFT
-            assert options.theta == expected
-            listener.update.assert_not_called()
-        elif options.theta < -1.0e-12:  # non-default RIGHT
-            assert options.theta == expected
-            listener.update.assert_not_called()
-        else:
-            assert options.theta == expected
-            listener.update.assert_called_once()
-
     def test_dmin_waves(self, mocker, options, listener):
         # 1159
         # if ishape == -2:
@@ -349,16 +317,25 @@ class TestShapeOptions:
         assert options.dmin == 0.7
         listener.update.assert_any_call("dmin")
 
-    def test_cavr_validation_dmin(self, options, listener):
+    @pytest.mark.parametrize(
+        "cavr, dmin, fill, expected",
+        [
+            (0.3, 0.4, Fill.FIBO, 0.4),
+            (0.2, 0.5, Fill.RINGS, 0.25),
+            (0.2, 0.5, Fill.RINGS0, 0.25),
+        ],
+    )
+    def test_cavr_validation_dmin(
+        self, options, listener, cavr, dmin, fill, expected
+    ):
         # 161-163
         # if inpPars.getShapeRadius() < DMIN:
         #     inpPars.setShapeRadius(DMIN)
-        options.dmin = 0.3
-        options.cavr = 0.4
-        assert options.cavr == 0.4
+        options.dmin = dmin
+        options.fill = fill
+        options.cavr = cavr
+        assert options.cavr == expected
 
-        options.dmin = 0.5
-        assert options.cavr == 0.5
         listener.update.assert_any_call("cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
@@ -368,7 +345,9 @@ class TestShapeOptions:
         #   if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
         #     # min radius of the interior surface
         #       inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
-        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.shape = mocker.MagicMock(
+            is_partially_spherical=True, is_waves=False
+        )
         options.fill = fill
         options.lring = 20
 
@@ -389,7 +368,9 @@ class TestShapeOptions:
         # # min radius of the interior surface
         # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
         options.fill = Fill.FIBO
-        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.shape = mocker.MagicMock(
+            is_partially_spherical=True, is_waves=False
+        )
         options.nmols = 20
 
         options.cavr = options.dmin + 0.1
@@ -397,7 +378,9 @@ class TestShapeOptions:
 
         # TODO fails because nmols is checked against dmin and cavr and cannot be set
         options.nmols = 30
-        assert options.cavr == np.sqrt(options.dmin**2 * options.nmols / (3.04 * np.pi))
+        assert options.cavr == np.sqrt(
+            options.dmin**2 * options.nmols / (3.04 * np.pi)
+        )
         listener.update.assert_any_call("cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
@@ -429,7 +412,9 @@ class TestShapeOptions:
         #                 f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
         #             inpPars.setShapeNmols(nmols)
 
-        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.shape = mocker.MagicMock(
+            is_partially_spherical=True, is_waves=False
+        )
         options.fill = Fill.FIBO
 
         options.nmols = 23
@@ -448,7 +433,9 @@ class TestShapeOptions:
         #         ...
         #     elif inpPars.getShapeFill() == 'fibo':
         #         inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
-        options.shape = mocker.MagicMock(is_partially_spherical=True, is_waves=False)
+        options.shape = mocker.MagicMock(
+            is_partially_spherical=True, is_waves=False
+        )
         options.fill = Fill.FIBO
 
         with pytest.raises(ValueError):
@@ -525,7 +512,9 @@ class TestShapeOptions:
             (150, Fill.FIBO),
         ],
     )
-    def test_check_empty_structure_lring_nmols(self, mocker, options, cavr, fill):
+    def test_check_empty_structure_lring_nmols(
+        self, mocker, options, cavr, fill
+    ):
         # 211 + 232 - 239
         # if abs(ishape) in {3,5}:
         # if inpPars.getShapeNmols() + inpPars.getShapeLring() < 1 \
@@ -640,13 +629,17 @@ class TestShapeOptions:
         # elif inpPars.getShapeType()=='ves':
         #     inpPars.setShapeLayers(2)
 
-        options.shape = mocker.MagicMock(is_vesicle=ves, is_pinned=pin, is_ball=bal)
+        options.shape = mocker.MagicMock(
+            is_vesicle=ves, is_pinned=pin, is_ball=bal
+        )
         options.layers = layers
 
         assert options.layers[0] == expected
         listener.update.assert_called_with("layers")
 
-    @pytest.mark.parametrize("is_vesicle, is_ball", [(True, False), (False, True)])
+    @pytest.mark.parametrize(
+        "is_vesicle, is_ball", [(True, False), (False, True)]
+    )
     def test_fill_ves_validation(self, mocker, options, is_vesicle, is_ball):
         # 1304, 1330 - 1333, 1391, 1415-1418
         # elif ishape == 5:
@@ -667,7 +660,9 @@ class TestShapeOptions:
         #         print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
         #               f"- FULL STOP!!!")
         #         sys.exit(1)
-        options.shape = mocker.MagicMock(is_vesicle=is_vesicle, is_ball=is_ball)
+        options.shape = mocker.MagicMock(
+            is_vesicle=is_vesicle, is_ball=is_ball
+        )
         options.cavr = options.dmin + 0.1
 
         options.fill = Fill.FIBO

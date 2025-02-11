@@ -96,7 +96,9 @@ class ValidatedAttrs:
         self._dependency_map[prime].update(dependents)
         self.__validate_dependent_attrs(prime)
 
-    def _register_invalid_attributes(self, name: str, error: ValueError) -> None:
+    def _register_invalid_attributes(
+        self, name: str, error: ValueError
+    ) -> None:
         """Register properties that have failed validation upon their prime
         modification
 
@@ -285,12 +287,17 @@ class ShapeOptions(ValidatedAttrs):
         self.__dmin = Defaults.Other.MIN_DIST
         self.__cavr = Defaults.Shape.CAVR
         self.__fill = Defaults.Shape.FILL
-        self.__rev = Defaults.Flags.REV
-        self.__fxz = Defaults.Flags.FXZ
         self.__random = Defaults.Flags.RANDOM
         self.__layers: Tuple[Union[int, float], ...] = Defaults.Shape.LAYERS
 
-        self._register_dependency("shape", "dmin", "cavr", "random", "layers", "fill")
+        self.alpha: float = Defaults.Angle.ALPHA
+        self.theta: float = Defaults.Angle.THETA
+        self.rev: bool = Defaults.Flags.REV
+        self.fxz: bool = Defaults.Flags.FXZ
+
+        self._register_dependency(
+            "shape", "dmin", "cavr", "random", "layers", "fill"
+        )
         self._register_dependency("fill", "cavr")
         self._register_dependency("dmin", "cavr")
 
@@ -307,16 +314,19 @@ class ShapeOptions(ValidatedAttrs):
         try:
             self.lring = input_parser.getShapeLring()
         except ValueError as ve:
-            print("Couldn't set Lring value from input parser due to "
-                  f"selected input values. ",
-                  ve)
+            print(
+                "Couldn't set Lring value from input parser due to "
+                "selected input values. ",
+                ve,
+            )
         try:
             self.nmols = input_parser.getShapeNmols()
         except ValueError as ve:
-            print("Couldn't set Nmols value from input parser due to "
-                  f"selected input values. ",
-                  ve)
-
+            print(
+                "Couldn't set Nmols value from input parser due to "
+                "selected input values. ",
+                ve,
+            )
 
     @property
     def shape(self) -> Shape:
@@ -332,22 +342,6 @@ class ShapeOptions(ValidatedAttrs):
             )
             self._notify_updated_attributes("shape")
         self.__shape = value
-
-    @property
-    def alpha(self) -> float:
-        return self.__alpha
-
-    @alpha.setter
-    def alpha(self, value: float):
-        self.__alpha = value
-
-    @property
-    def theta(self) -> float:
-        return self.__theta
-
-    @theta.setter
-    def theta(self, value: float):
-        self.__theta = value
 
     @property
     def dmin(self) -> float:
@@ -414,7 +408,9 @@ class ShapeOptions(ValidatedAttrs):
             )
 
         if self.fill is not Fill.FIBO:
-            raise ValueError("Nmols cannot be set for Fill values other than FIBO")
+            raise ValueError(
+                "Nmols cannot be set for Fill values other than FIBO"
+            )
 
         if not self.shape.is_partially_spherical:
             raise ValueError(
@@ -455,22 +451,6 @@ class ShapeOptions(ValidatedAttrs):
             self._notify_updated_attributes("cavr")
 
     @property
-    def rev(self) -> bool:
-        return self.__rev
-
-    @rev.setter
-    def rev(self, value: bool) -> None:
-        self.__rev = value
-
-    @property
-    def fxz(self) -> bool:
-        return self.__fxz
-
-    @fxz.setter
-    def fxz(self, value: bool) -> None:
-        self.__fxz = value
-
-    @property
     def pin(self) -> bool:
         return self.shape.is_partially_spherical and self.shape.is_pinned
 
@@ -500,15 +480,23 @@ class ShapeOptions(ValidatedAttrs):
         elif isinstance(value, list) or isinstance(value, tuple):
             for idx, val in enumerate(value):
                 if val < 0:
-                    raise ValueError("Layers property cannot have negative input")
+                    raise ValueError(
+                        "Layers property cannot have negative input"
+                    )
                 new_vals[idx] = val
                 if idx == 2:
                     break
 
-        if new_vals[0] > 1 and not (self.shape.is_vesicle and not self.shape.is_pinned):
+        if new_vals[0] > 1 and not (
+            self.shape.is_vesicle and not self.shape.is_pinned
+        ):
             new_vals[0] = 1
             self._notify_updated_attributes("layers")
-        elif new_vals[0] <= 1 and self.shape.is_vesicle and not self.shape.is_pinned:
+        elif (
+            new_vals[0] <= 1
+            and self.shape.is_vesicle
+            and not self.shape.is_pinned
+        ):
             new_vals[0] = 2
             self._notify_updated_attributes("layers")
 

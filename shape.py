@@ -165,7 +165,10 @@ def main(argv):
 
     options = ShapeOptions()
     options.shape = shape
-    options.set_from_input(inpPars)
+    try:
+        options.set_from_input(inpPars)
+    except ValueError as ve:
+        print("While reading input parameters there was an error: ", ve)
 
     # AB: retain the sign only in inpPars.getSolvBuff()
     BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!

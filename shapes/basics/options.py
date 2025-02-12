@@ -1,12 +1,17 @@
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from typing import Any, Dict, List, Tuple, Union
+import logging
 
 import numpy as np
 
 from shapes.basics.defaults import Defaults, Fill, ShapeName
 from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
+
+
+logger = logging.getLogger(__name__)
+
 
 
 class Listener(ABC):
@@ -317,19 +322,15 @@ class ShapeOptions(ValidatedAttrs):
         try:
             self.lring = input_parser.getShapeLring()
         except ValueError as ve:
-            print(
-                "Couldn't set Lring value from input parser due to "
-                "selected input values. ",
-                ve,
-            )
+            logger.error("Couldn't set Lring value from input parser due to "
+                "selected input values. ")
+            logger.exception(ve)
         try:
             self.nmols = input_parser.getShapeNmols()
         except ValueError as ve:
-            print(
-                "Couldn't set Nmols value from input parser due to "
-                "selected input values. ",
-                ve,
-            )
+            logger.error("Couldn't set Nmols value from input parser due to "
+                "selected input values. ",)
+            logger.exception(ve)
 
     @property
     def shape(self) -> Shape:
@@ -339,7 +340,7 @@ class ShapeOptions(ValidatedAttrs):
     def shape(self, value: Shape) -> None:
         if self.layers[0] == 2 and value.is_ball:
             value.name = ShapeName.VES
-            print(
+            logger.info(
                 f"Requested number of layers {self.layers[0]} > 1 "
                 "for 'ball' shape -> reset to 'ves' (vesicle) shape!.."
             )
@@ -367,7 +368,7 @@ class ShapeOptions(ValidatedAttrs):
         update = False
         if self.fill is Fill.FIBO and value < self.dmin:
             value = self.dmin
-            print(
+            logger.info(
                 f"Input cavity radius {self.cavr} < dmin {self.dmin} nm for FIBO Fill - reset to dmin!\n"
             )
             update = True
@@ -375,7 +376,7 @@ class ShapeOptions(ValidatedAttrs):
             self.fill is Fill.RINGS or self.fill is Fill.RINGS0
         ) and value < 0.5 * self.dmin:
             value = 0.5 * self.dmin
-            print(
+            logger.info(
                 f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm for RINGS / RINGS0 Fill - reset to 0.5dmin!\n"
             )
             update = True
@@ -402,9 +403,7 @@ class ShapeOptions(ValidatedAttrs):
             Fill.RINGS0,
             Fill.FIBO,
         ):
-            message = f"Unsupported option '--fill={value}' "
-            print(message)
-            raise ValueError(message)
+            raise ValueError(f"Unsupported option '--fill={value}' ")
         if value != self.__fill:
             self.__fill = value
             self._notify_updated_attributes("lring")

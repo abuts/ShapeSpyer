@@ -61,6 +61,8 @@ __version__ = "0.1.7 (Beta)"
 # import shapes.basics.globals as org
 # from shapes.basics.globals import *
 
+import logging
+
 # all the above is imported by way of the below
 #from shapes.basics.help import *
 #from shapes.basics.globals import *
@@ -97,6 +99,8 @@ print("##################################################\n")
 #sname = "shape.py"
 #sname = sys.argv[0]
 sname = os.path.basename(sys.argv[0])
+
+logger = logging.getLogger(__name__)
 
 nargs = len(sys.argv) - 1
 
@@ -158,9 +162,10 @@ def main(argv):
 ##### - ARGUMENTS ANALYSIS - START
     try:
         shape = Shape(inpPars.getShapeType())
-    except ValueError:
-        print(f"{sname}::main(): Unrecognised option for shape: {inpPars.getShapeType()}\n")
-        print(f"{sname}::main(): Try: " + sname + " --help\n")
+    except ValueError as ve:
+        logger.error(f"Unrecognised option for shape: {inpPars.getShapeType()}")
+        logger.info(f"Try: {sname} --help")
+        logger.exception(ve)
         sys.exit(1)
 
     options = ShapeOptions()
@@ -168,7 +173,8 @@ def main(argv):
     try:
         options.set_from_input(inpPars)
     except ValueError as ve:
-        print("While reading input parameters there was an error: ", ve)
+        logger.error("While reading input parameters there was an error: ")
+        logger.exception(ve)
 
     # AB: retain the sign only in inpPars.getSolvBuff()
     BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!
@@ -1635,6 +1641,11 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s.%(funcName)s:%(lineno)s > %(message)s",
+    datefmt="%Y-%m-%dT%H:%M:%S",
+    )
     main(sys.argv)
 
 sys.exit(0)

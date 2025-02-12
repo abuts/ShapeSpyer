@@ -67,9 +67,7 @@ class ioFile(object):
         self._is_amode = False
         if try_open:
             self.open(fmode)
-
     #end of __init__()
-
 
     def open(self, fmode: str = 'r'):
         if fmode not in ['r','w','a', 'rb', 'wb', 'ab']:
@@ -95,7 +93,6 @@ class ioFile(object):
             sys.exit(3)
         self._is_open = True
         self._fmode = fmode
-        #self._name, self._ext = os.path.splitext(os.path.basename(fname))
         if self._fmode == 'r':
             self._is_rmode = True
         elif self._fmode == 'w':
@@ -106,12 +103,10 @@ class ioFile(object):
             print(f"{self.__class__.__name__}:: Oops! Unknown mode '{self._fmode}' "
                   f"for file '{self._fname}' upon opening - FULL STOP!!!")
             sys.exit(1)
-
     #end of open()
 
-
-    def read(self):
-        return self._fio.read()
+    # def read(self, *args, **keys):
+    #     return self._fio.read( *args, **keys)
 
     def is_open(self):
         return self._is_open

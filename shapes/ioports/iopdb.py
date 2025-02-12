@@ -114,6 +114,8 @@ class pdbFile(ioFile):
                 nrems += 1
                 self._lnum += 1
                 lbox = line[6:].split()
+                # AB: make sure the box is an empty list
+                # box = []
                 # MS: convert box size (unit cube) from Angstroems to nm,
                 # MS: but keep angles in degrees
                 for lb in range(min(6,len(lbox))):
@@ -246,9 +248,9 @@ class pdbFile(ioFile):
 
                     # MS: convert atom coordinates from angstroms to nm for assignment
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                           arvec=[lenscale*float(latm[0]),
-                                                                  lenscale*float(latm[1]),
-                                                                  lenscale*float(latm[2])]))
+                                                            arvec=lenscale*Vec3(float(latm[0]),
+                                                                                float(latm[1]),
+                                                                                float(latm[2]))))
 
                     if nmols <= nout:
                         print(f"{self.__class__.__name__}.readInMols(): "

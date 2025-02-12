@@ -33,7 +33,6 @@ __version__ = "0.1.7 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
-# AB: This is an insightful comment describing a crucial or difficult to follow piece of code
 
 #import os
 #import sys
@@ -64,7 +63,8 @@ class groFile(ioFile):
         Flag to open the file upon creating the file object
     """
 
-    #def __init__(self, fname: str, fmode='r', try_open=False):
+    # AB: do not remove the commented out line below - it's for reference!
+    # def __init__(self, fname: str, fmode='r', try_open=False):
     def __init__(self, *args, **keys):
         super(groFile, self).__init__( *args, **keys)
         if self._ext != '.gro':
@@ -79,28 +79,6 @@ class groFile(ioFile):
                   f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
     # end of __init__()
-
-#    def open(self):
-#        if fmode not in ['r','w','a']:
-#            print(f"{self.__class__.__name__}:: Oops! Unknown mode '{fmode}' "
-#                  f"while trying to open file '{self._fname}' - FULL STOP!!!")
-#            sys.exit(1)
-#        if self._is_open:
-#            print(f"{self.__class__.__name__}:: Warning: Reopening I/O file '{self._fname}' "
-#                  f"in '{fmode}' mode ...")
-#            self.close()
-#        try:
-#            self._fio = open(self._fname, self._fmode, encoding='utf-8')
-#        except (IOError, EOFError) as err:
-#            print("Oops! Could not open file '" + self._fname + "' in mode '" + self._fmode +
-#                  "' - FULL STOP!!!\n")
-#            sys.exit(2)
-#        except:
-#            print("Oops! Unknown error while opening file '" + self._fname + "' in mode '" + self._fmode +
-#                  "' - FULL STOP!!!\n")
-#            sys.exit(3)
-#        self._is_open = True
-#    # end of open()
 
     @timing
     def readInMolsTot(self, rems=[], mols=[], box=[], lenscale=1.0):
@@ -217,9 +195,9 @@ class groFile(ioFile):
             #aindx = line[15:20].strip()
 
             mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                   arvec = [float(latm[0])*lenscale,
-                                                            float(latm[1])*lenscale,
-                                                            float(latm[2])*lenscale]))
+                                                    arvec=lenscale*Vec3(float(latm[0]),
+                                                                        float(latm[1]),
+                                                                        float(latm[2]))))
             # if nmols <= nout:
             #     print(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -263,16 +241,19 @@ class groFile(ioFile):
                   f"(line {str(self._lnum+1)}) - FULL STOP!!!")
             sys.exit(4)
 
-        natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
+        natms = len([a for mset in mols for mol in mset.items for a in mol.items])
         if matms != natms:
             print(f"\n{self.__class__.__name__}.readInMolsTot(): "
                   f"Total number of atoms: {matms} =/= {natms} number of atoms kept...",
                   flush=True)
 
         if ierr == 0:
+            self._lfrm += 1  # increment the number of frames read in
             print(f"{self.__class__.__name__}.readInMolsTot(): "
                   f"File '{self._fname}' successfully read: "
-                  f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
+                  f"lines = {self._lnum}, "
+                  f"natms = {natms} / {matms}, "
+                  f"frame = {self._lfrm}\n",
                   flush=True)
 
         return (ierr == 0)
@@ -411,9 +392,9 @@ class groFile(ioFile):
                     #aindx = line[15:20].strip()
 
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                            arvec=[float(latm[0]) * lenscale,
-                                                                   float(latm[1]) * lenscale,
-                                                                   float(latm[2]) * lenscale]))
+                                                            arvec=lenscale*Vec3(float(latm[0]),
+                                                                                float(latm[1]),
+                                                                                float(latm[2]))))
                     # if nmols <= nout:
                     #     print(f"{self.__class__.__name__}.readInMols(): "
                     #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -472,10 +453,17 @@ class groFile(ioFile):
             #sys.exit(4)
 
         if ierr == 0:
-            print(f"{self.__class__.__name__}.readInMols(): "
+            self._lfrm += 1  # increment the number of frames read in
+            print(f"{self.__class__.__name__}.readInMolsTot(): "
                   f"File '{self._fname}' successfully read: "
-                  f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
+                  f"lines = {self._lnum}, "
+                  f"natms = {natms} / {matms}, "
+                  f"frame = {self._lfrm}\n",
                   flush=True)
+            # print(f"{self.__class__.__name__}.readInMols(): "
+            #       f"File '{self._fname}' successfully read: "
+            #       f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
+            #       flush=True)
 
         return (ierr == 0)
     # end of readInMols()
@@ -554,8 +542,9 @@ class groFile(ioFile):
 
         if ierr == 0 and is_fin:
             print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
-                  f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
-                  f"& n_atms = {str(natms)} / {str(nout)}\n")
+                  f"successfully written: lines = {nlines}, "
+                  f"nmols = {resid}, "
+                  f"natms = {natms} / {nout}\n")
         return (ierr == 0)
     # end of writeOutMols()
 

@@ -54,11 +54,15 @@ def main():
     if not cg:
         sys.exit("\nFailed to create CoarseGrainer - FULL STOP!")
 
-    # Process the system using the mapping file
-    if cg_molsys := cg.make_cg_system(args.input_file, args.output_file):
-        print(f"\nSuccessfully processed {len(cg_molsys.items)} molecules")
-    else:
-        print("\nFailed to process molecules - FULL STOP!")
+    cg.coarse_grain_structure(args.input_file, args.output_file)
+
+    # AB: need a method returning the MolecularSystem object!
+
+    # # Process the system using the mapping file
+    # if cg_molsys := cg.make_cg_system(args.input_file, args.output_file):
+    #     print(f"\nSuccessfully processed {len(cg_molsys.items)} molecules")
+    # else:
+    #     print("\nFailed to process molecules - FULL STOP!")
 
 # end of main()
 

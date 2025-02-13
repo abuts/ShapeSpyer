@@ -1,6 +1,6 @@
 """
 .. module:: iohistory
-   :platform: Linux - NOT TESTED, Windows (WSL Ubuntu) - NOT TESTED
+   :platform: Linux - NOT TESTED, Windows (WSL Ubuntu) - tested
    :synopsis: provides classes for DL_POLY/DL_MESO HISTORY oriented input/output
 
 .. moduleauthor:: Michael Seaton <michael.seaton[@]stfc.ac.uk>
@@ -73,7 +73,8 @@ class HISTORYConstants:
 
     INITIAL_HEADER_SIZE: int = 140
     BYTES_PER_INT: int = 4
-    BYTES_PER_FLOAT: int = 8
+    BYTES_PER_FLOAT: int = 4
+    BYTES_PER_DOUBLE: int = 8
     EXPECTED_ENDIAN_VALUE: int = 1
     LITTLE_ENDIAN_PREFIX: str = "<"
     BIG_ENDIAN_PREFIX: str = ">"
@@ -115,11 +116,14 @@ class HISTORYFile(ioFile):
         self._atom_names: List = []
         self._mol_names: List = []
         self._atom_masses: List[float] = []
+        self._atom_sizes: List[float] = []
         self._atom_charges: List[float] = []
-        self._mol_numbers: List = []
+        self._atom_frozen: List[bool] = []
+        self._mol_numbers: List[int] = []
         self._bonds: List[Tuple[int, int]] = []
         self._is_binary: Optional[bool] = None
         self._is_big_endian: Optional[bool] = None
+        self._is_single_prec: Optional[bool] = None
         self._trajectory_key: int = 0
         self._boundary_key: int = 0
         self._lnum = 0
@@ -308,7 +312,7 @@ class HISTORYFile(ioFile):
 
     @property
     #def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
-    def frames(self) -> List[Tuple[CellParameters, np.array]]:
+    def frames(self) -> List[Tuple[CellParameters, np.ndarray]]:
         """Get the trajectory frames data."""
         return self._frames
 
@@ -355,7 +359,7 @@ class HISTORYFile(ioFile):
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 
-        if self.is_binary:
+        if self._is_binary:
             with open(self._fname, "rb") as self.input_file:
                 self._read_header()
                 self._read_frames()
@@ -369,7 +373,7 @@ class HISTORYFile(ioFile):
     def _read_header(self) -> None:
         """Read and process the HISTORY file header."""
         # DL_MESO_DPD version of HISTORY file (binary)
-        if self.is_binary:
+        if self._is_binary:
 
             if self._is_big_endian:
                 ENDIAN_PREFIX = ">"
@@ -391,7 +395,10 @@ class HISTORYFile(ioFile):
                 )
                 sys.exit(1)
 
-            HISTORYConstants.BYTES_PER_FLOAT = struct.unpack(intread, self.input_file.read(4))[0]
+            bytes_float = struct.unpack(intread, self.input_file.read(4))[0]
+            if self._is_single_prec == None:
+                self._is_single_prec = (bytes_float == HISTORYConstants.BYTES_PER_FLOAT)
+
             self._file_size = struct.unpack(longintread, self.input_file.read(8))[0]
             if (self._file_size > os.path.getsize(self._fname)):
                 print(
@@ -407,7 +414,7 @@ class HISTORYFile(ioFile):
             numframe = struct.unpack(intread, self.input_file.read(4))[0]
             nsteplast = struct.unpack(intread, self.input_file.read(4))[0]
 
-            if HISTORYConstants.BYTES_PER_FLOAT == 4:
+            if self._is_single_prec:
                 floatread = ENDIAN_PREFIX+"f"
             else:
                 floatread = ENDIAN_PREFIX+"d"
@@ -432,14 +439,18 @@ class HISTORYFile(ioFile):
 
             species_names = []
             masses = []
+            sizes = []
             charges = []
+            frozen = []
             for i in range(numspe):
                 namspe = self.input_file.read(8).decode('ascii').strip()
                 mass, rc, qi = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 3)
                 lfrzn = (struct.unpack(intread, self.input_file.read(4))[0] > 0)
                 species_names.append(namspe)
                 masses.append(mass)
+                sizes.append(rc)
                 charges.append(qi)
+                frozen.append(lfrzn)
 
             mole_names = []
             for i in range(nmoldef):
@@ -460,7 +471,9 @@ class HISTORYFile(ioFile):
                 mole = particle_prop[i][2]-1
                 self._atom_names.append(species_names[spec])
                 self._atom_masses.append(masses[spec])
+                self._atom_sizes.append(sizes[spec])
                 self._atom_charges.append(charges[spec])
+                self._atom_frozen.append(frozen[spec])
                 if mole<0:
                     self._mol_names.append('NONE')
                 else:
@@ -552,7 +565,7 @@ class HISTORYFile(ioFile):
             else:
                 ENDIAN_PREFIX = "<"        
             intread = ENDIAN_PREFIX + "i"
-            if HISTORYConstants.BYTES_PER_FLOAT == 4:
+            if self._is_single_prec:
                 floatread = ENDIAN_PREFIX + "f"
             else:
                 floatread = ENDIAN_PREFIX + "d"
@@ -560,7 +573,7 @@ class HISTORYFile(ioFile):
             # box dimensions and shear displacement (not used)
             time = float(np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 1)[0])
             nbeads = int(np.fromfile(self.input_file, dtype = np.dtype(intread), count = 1)[0])
-            dimx, dimy, dimz, shrdx, shrdy, shrdz = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 6)
+            dimx, dimy, dimz, _, _, _ = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 6)
             # Convert box dimensions into cell parameters (always orthorhombic)
             a = dimx
             b = dimy
@@ -609,24 +622,25 @@ class HISTORYFile(ioFile):
     #def _read_coordinates(self) -> npt.NDArray:
     def _read_coordinates(self) -> np.ndarray:
         """Read atomic coordinates."""
-        coords = np.zeros((3, self._number_of_atoms))
+        coords = np.zeros((3*(self._trajectory_key+1), self._number_of_atoms))
         if self._is_binary:
             if self._is_big_endian:
                 ENDIAN_PREFIX = ">"
             else:
                 ENDIAN_PREFIX = "<"        
             intread = ENDIAN_PREFIX + "i"
-            if HISTORYConstants.BYTES_PER_FLOAT == 4:
+            if self._is_single_prec:
                 floatread = ENDIAN_PREFIX + "f"
             else:
                 floatread = ENDIAN_PREFIX + "d"
             # Read in particle numbers first to determine order
             gloindex = np.fromfile(self.input_file, dtype = np.dtype(intread), count = self._number_of_atoms)
             # Read in data for each particle and assign coordinates
+            # (including velocity and force if available)
             for i in range(self._number_of_atoms):
                 framedata = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = (self._trajectory_key+1)*3)
                 part = gloindex[i]-1
-                coords[0:3, part] = framedata[0:3]
+                coords[0:3*(self._trajectory_key+1), part] = framedata[0:3*(self._trajectory_key+1)]
         else:
             # Check if need to read in atom names, masses and charges
             # (i.e. from first available frame) and prepare lists
@@ -655,15 +669,19 @@ class HISTORYFile(ioFile):
                 self._lnum += 1
                 atmcoord = list(map(float, line.split()))
                 coords[0:3, iatm] = atmcoord[0:3]
-            # If needed, read past atom velocities and forces
+            # If available, read and assigned atom velocities and forces
                 if self._trajectory_key>0:
                     line = self.input_file.readline()
                     self._lnum += 1
+                    atmcoord = list(map(float, line.split()))
+                    coords[3:6, iatm] = atmcoord[0:3]
                 if self._trajectory_key>1:
                     line = self.input_file.readline()
                     self._lnum += 1
+                    atmcoord = list(map(float, line.split()))
+                    coords[6:9, iatm] = atmcoord[0:3]
 
-        return coords.T  # Return in shape (num_atoms, 3)
+        return coords.T  # Return in shape (num_atoms, 3*(self._trajectory_key+1))
 
     # end of _read_coordinates()
 
@@ -677,8 +695,9 @@ class HISTORYFile(ioFile):
 
     def _calculate_frame_size(self) -> int:
         """Calculate the size of each frame in bytes (binary) or number of lines (text)."""
-        if self.is_binary:
-            frame_size = (6 + 3 * self._number_of_atoms * (self._trajectory_key + 1)) * HISTORYConstants.BYTES_PER_FLOAT + \
+        if self._is_binary:
+            float_size = HISTORYConstants.BYTES_PER_FLOAT if self._is_single_prec else HISTORYConstants.BYTES_PER_DOUBLE
+            frame_size = (7 + 3 * self._number_of_atoms * (self._trajectory_key + 1)) * float_size + \
                          HISTORYConstants.BYTES_PER_INT * (1 + self._number_of_atoms)
         else:
             frame_size = 1 + (2 + self._trajectory_key) * self._number_of_atoms
@@ -693,8 +712,9 @@ class HISTORYFile(ioFile):
     def _calculate_header_size(self) -> int:
         """Calculate the total header size in bytes or lines."""
         if self._is_binary:
+            float_size = HISTORYConstants.BYTES_PER_FLOAT if self._is_single_prec else HISTORYConstants.BYTES_PER_DOUBLE
             header_size = HISTORYConstants.INITIAL_HEADER_SIZE + \
-                          self._number_of_species * (8 + 3 * HISTORYConstants.BYTES_PER_FLOAT + HISTORYConstants.BYTES_PER_INT) + \
+                          self._number_of_species * (8 + 3 * float_size + HISTORYConstants.BYTES_PER_INT) + \
                           self._number_of_moltypes * 8 + \
                           self._number_of_atoms * 4 * HISTORYConstants.BYTES_PER_INT + \
                           self._number_of_bonds * 2 * HISTORYConstants.BYTES_PER_INT

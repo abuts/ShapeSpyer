@@ -1643,7 +1643,7 @@ def main(argv):
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(name)s.%(funcName)s:%(lineno)s > %(message)s",
+        format="%(levelname)s! %(name)s.%(funcName)s:%(lineno)s:: %(message)s",
     datefmt="%Y-%m-%dT%H:%M:%S",
     )
     main(sys.argv)

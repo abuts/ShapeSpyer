@@ -13,7 +13,6 @@ from shapes.basics.input import InputParser
 logger = logging.getLogger(__name__)
 
 
-
 class Listener(ABC):
     """Abstract class that. Inherited classes may be registered as a listener
     in the :class:`shapes.basics.options.ValidatedAttrs` to get updates about
@@ -33,19 +32,18 @@ class Listener(ABC):
 class ValidatedAttrs:
     """Inherit from this class to create properties with interdependent
     validations (within respective setters), which raise ValueError in case
-    of failed validation
+    of a failed validation
 
-    :param _dependency_map: maps dependencies between properties with prime
-    property as a key and set of children properties as a value
-    :type _dependency_map: dict[str, set[str]]
-    :param _invalid_attributes: property within ValidatedAttrs
-    which currently are in an illegal state. Maps the property name to a
-    respective ValueError from validation code in a property setter
-    :type _invalid_attributes: dict[str, ValueError]
-    :param _validation_listeners: a set of classes to get updates in case of
-    failed validation, derived from :class:`shapes.basics.options.Listener`
-    :type _validation_listeners: set[:class:`shapes.basics.options.Listener`]
-
+    Attributes
+    ----------
+    _dependency_map: dict[str, set[str]]
+        a map between prime properties and their dependent properties
+    _invalid_attributes: dict[str, ValueError]
+        a map between a name of an attribute that raised an exception during
+        validation and the exception itself
+    _validation_listeners: set[Listener]
+        a list of listeners, which get an ``update`` call for implicit changes
+        or failed validations of attributes
     """
 
     def __init__(self) -> None:
@@ -59,11 +57,14 @@ class ValidatedAttrs:
         ``_invalid_attributes`` and to call validations for dependent
         properties listed in ``_dependency_map``
 
-        :param name: attribute or property name
-        :type name: str
-        :param value: new attribute or property value
-        :type value: Any
+        Parameters
+        ----------
+        name : str
+            attribute or property name
+        value : Any
+            new attribute or property value
         """
+
         if hasattr(self, "_invalid_attributes"):
             self._invalid_attributes.pop(name, None)
         prev_value = getattr(self, name) if hasattr(self, name) else None
@@ -79,10 +80,12 @@ class ValidatedAttrs:
         failed validations. Using it outside __setattr__ may cause infinite
         recursion.
 
-        :param prime: a property or a method, on which other properties
-        may be dependent
-        :type prime: str
+        Parameters
+        ----------
+        prime : str
+            a property or a method, on which other properties may be dependent
         """
+
         for dependent in self._dependency_map.get(prime, set()):
             try:
                 setattr(self, dependent, getattr(self, dependent))
@@ -92,12 +95,15 @@ class ValidatedAttrs:
     def _register_dependency(self, prime: str, *dependents: str) -> None:
         """Register an internal (one-to-many) dependency between properties
 
-        :param prime: a property, on which other properties may be dependent
-        :type prime: str
-        :param dependents: positional parameter for all the properties which
-        depend on the ``prime`` properties
-        :type dependents: str
+        Parameters
+        ----------
+        prime : str
+            a property, on which other properties may be dependent
+        *depebdebts : str
+            positional parameter for all the properties which depend on the
+            ``prime`` properties
         """
+
         self._dependency_map[prime].update(dependents)
         self.__validate_dependent_attrs(prime)
 
@@ -107,10 +113,12 @@ class ValidatedAttrs:
         """Register properties that have failed validation upon their prime
         modification
 
-        :param name: property name
-        :type name: str
-        :param error: a ValueError exception, raised from a property setter
-        :type error: ValueError
+        Parameters
+        ----------
+        name : str
+            property name
+        error : ValueError
+            exception, raised from a property setter
         """
         self._invalid_attributes[name] = error
         for listener in self._validation_listeners:
@@ -125,8 +133,10 @@ class ValidatedAttrs:
         to the set of listeners, which get an update in case of a failed
         property validation
 
-        :param listener: a :class:`shapes.basics.options.Listener` class
-        :type listener: :class:`shapes.basics.options.Listener`
+        Parameters
+        ----------
+        listener : Listener
+            a ``shapes.basics.options.Listener`` instance
         """
         self._validation_listeners.add(listener)
 
@@ -135,43 +145,51 @@ class ValidatedAttrs:
         """A map of properties which are currently in an invalid state and
         their respective ``ValueError`` exception from property setter
 
-        :return: A map of property names and a corresponding exceptions
-        :rtype: dict[str, ValueError]
+        Returns
+        -------
+        Dict[str, ValueError]
+            A map of property names and a corresponding exceptions
         """
         return self._invalid_attributes.copy()
 
 
 class Shape:
     """This class is dedicated for shape logic checks. The shapes are listed in
-    a :class:`shapes.basics.options.ShapeName` class.
+    a ``shapes.basics.options.ShapeName`` class.
     """
 
     def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
-        """_summary_
-
-        :param name: _description_, defaults to None
-        :type name: str | ShapeName | None, optional
-        """
+        """Constructor method"""
         self.name = name if name is not None else ShapeName.RING
 
     @property
     def name(self) -> ShapeName:
         """Getter for a shape name
 
-        :return: One of the allowed shapes
-        :rtype: ShapeName
+        Returns
+        -------
+        ShapeName
+            One of the allowed shapes
         """
+
         return self.__name
 
     @name.setter
     def name(self, value: Union[ShapeName, str]) -> None:
-        """Setter for a shape name
+        """Setter for a shape name which changes the logic check properties of
+        ``Shape``
 
-        :param value: value to set the shape name
-        :type value: ShapeName | str
-        :raises ValueError: if provided string cannot be mapped to a valid
-        ShapeName
+        Parameters
+        ----------
+        value : Union[ShapeName, str]
+            the shape name
+
+        Raises
+        ------
+        ValueError
+            if provided string cannot be mapped to a valid ShapeName
         """
+
         if isinstance(value, str):
             try:
                 value = ShapeName[value.upper()]
@@ -184,14 +202,36 @@ class Shape:
 
     @property
     def is_ball(self) -> bool:
+        """Check if the shape is `ball` or `balp`
+
+        Returns
+        -------
+        bool
+            Is shape `ball` or `balp`
+        """
         return self.name is ShapeName.BALL or self.name is ShapeName.BALP
 
     @property
     def is_vesicle(self) -> bool:
+        """Check if the shape is `ves` or `vesp`
+
+        Returns
+        -------
+        bool
+            Is shape `ves` or `vesp`
+        """
         return self.name is ShapeName.VES or self.name is ShapeName.VESP
 
     @property
     def can_have_fracs(self) -> bool:
+        """Check if the shape may have fracs. Not true for `smiles`, `mix`,
+        `lat`, `lat2`, `lat3`, `bilayer`
+
+        Returns
+        -------
+        bool
+            Is shape not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`
+        """
         return self.name not in (
             ShapeName.SMILES,
             ShapeName.MIX,
@@ -203,10 +243,24 @@ class Shape:
 
     @property
     def is_spherical(self) -> bool:
+        """Check if the shape is `ball`, `balp`, `ves` or `vesp`
+
+        Returns
+        -------
+        bool
+            Is shape `ball`, `balp`, `ves` or `vesp`
+        """
         return self.is_ball or self.is_vesicle
 
     @property
     def is_partially_spherical(self) -> bool:
+        """Check if the shape is `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`
+
+        Returns
+        -------
+        bool
+            Is shape `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`
+        """
         return (
             self.is_spherical
             or self.name is ShapeName.RING
@@ -215,14 +269,36 @@ class Shape:
 
     @property
     def is_smiles(self) -> bool:
+        """Check if the shape is `smiles`
+
+        Returns
+        -------
+        bool
+            Is shape `smiles`
+        """
         return self.name is ShapeName.SMILES
 
     @property
     def is_bilayer(self) -> bool:
+        """Check if the shape is `bilayer`
+
+        Returns
+        -------
+        bool
+            Is shape `bilayer`
+        """
         return self.name is ShapeName.BILAYER
 
     @property
     def is_pinned(self) -> bool:
+        """Check if the shape contains pins like in `balp`, `vesp`, `lat2`,
+        `waves` or `smiles`
+
+        Returns
+        -------
+        bool
+            Is shape `balp`, `vesp`, `lat2`, `waves` or `smiles`
+        """
         return self.name in (
             ShapeName.BALP,
             ShapeName.VESP,
@@ -233,6 +309,13 @@ class Shape:
 
     @property
     def is_lattice(self) -> bool:
+        """Check if the shape is `lat`, `lat2` or `lat3`
+
+        Returns
+        -------
+        bool
+            Is shape `lat`, `lat2` or `lat3`
+        """
         return (
             self.name is ShapeName.LAT
             or self.name is ShapeName.LAT2
@@ -241,22 +324,57 @@ class Shape:
 
     @property
     def is_dens(self) -> bool:
+        """Check if the shape is `dens`
+
+        Returns
+        -------
+        bool
+            Is shape `dens`
+        """
         return self.name is ShapeName.DENS
 
     @property
     def is_backboned(self) -> bool:
+        """Check if the shape is `lat`, `lat2`, `lat3` or `mix`
+
+        Returns
+        -------
+        bool
+            Is shape `lat`, `lat2`, `lat3` or `mix`
+        """
         return not (self.name is ShapeName.MIX or self.is_lattice)
 
     @property
     def is_waves(self) -> bool:
+        """Check if the shape is `waves`
+
+        Returns
+        -------
+        bool
+            Is shape `waves`
+        """
         return self.name is ShapeName.WAVES
 
     @property
     def is_rod(self) -> bool:
+        """Check if the shape is `rod`
+
+        Returns
+        -------
+        bool
+            Is shape `rod`
+        """
         return self.name is ShapeName.ROD
 
     @property
     def is_ring_or_mix_or_smiles(self) -> bool:
+        """Check if the shape is `ring`, `mix` or `smiles`
+
+        Returns
+        -------
+        bool
+            Is shape `ring`, `mix` or `smiles`
+        """
         return (
             self.name is ShapeName.RING
             or self.name is ShapeName.MIX
@@ -265,7 +383,7 @@ class Shape:
 
     @property
     def ishape(self) -> int:
-        """deprecated"""
+        """Deprecated. Used for backwards compatability"""
         ishape_map = {
             ShapeName.ROD: 2,
             ShapeName.BALL: 3,
@@ -286,10 +404,56 @@ class Shape:
 
 
 class ShapeOptions(ValidatedAttrs):
+    """Conatainer for options for shapes generation. Contains dependencies
+    between properties and triggers revalidation when `prime` property is
+    modified. Also notifies Listener instances of implicit changes if they
+    were registered for updates
+
+    Attributes
+    ----------
+    MINIMUM_NMOLS : int
+        the lower bound of the number of molecules for the fibo fill
+    MINIMUM_LRING : int
+        the lower bound of the number of molecules for the rings fill
+    alpha: float
+        initial azimuth angle (in XY plane), for molecules on the 'equator'
+        ring (0,...,360)
+    theta: float
+        initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator'
+        ring (0,...,180)
+    rev: bool
+        reverse 'internal' <-> 'external' atom indexing in each of the picked-up
+        molecules
+    fxz: bool
+        use 'XZ-flattened' initial molecule orientation to minimise its 'spread'
+        along Y axis
+    shape: Shape
+        geometrical shape to create
+    dmin: float
+        minimum distance between 'bone' atoms in the generated structure
+    cavr: float
+        radius of internal cavity in the centre of the generated structure
+    fill: Fill
+        type of molecules' placement for filling in the shape
+    nmols: int
+        number of molecules in the (inner) ball for 'ball' or 'ves' structures
+    lring: int
+        number of molecules in the largest ring within the output structure
+    pin: bool
+        create a 'pinned-through' ball or vesicle, i.e. with holes on its sides
+    random: bool
+        a flag for random population of molecular species in a multicomponent
+        structure (the only option for now)
+    layers: Tuple[Union[int, float]
+        number of (mono-)layers in the output 'ves' structure and scaling
+        factors for dmin and layer radii
+    """
+
     MINIMUM_NMOLS = 10
     MINIMUM_LRING = 3
 
     def __init__(self) -> None:
+        """Constructor method"""
         super().__init__()
         self.__shape = Shape()
         self.__dmin = Defaults.Other.MIN_DIST
@@ -310,6 +474,15 @@ class ShapeOptions(ValidatedAttrs):
         self._register_dependency("dmin", "cavr")
 
     def set_from_input(self, input_parser: InputParser):
+        """Temporary method to take in parameters from ``InputParser``. After
+        serialization is removed from it, ``InputParser`` should set
+        ``ShapeOptions`` properties directly.
+
+        Parameters
+        ----------
+        input_parser : InputParser
+            the InputParser instance
+        """
         self.alpha = input_parser.getAlpha()
         self.theta = input_parser.getTheta()
         self.dmin = input_parser.getMinDist()
@@ -322,22 +495,41 @@ class ShapeOptions(ValidatedAttrs):
         try:
             self.lring = input_parser.getShapeLring()
         except ValueError as ve:
-            logger.error("Couldn't set Lring value from input parser due to "
-                "selected input values. ")
+            logger.error(
+                "Couldn't set Lring value from input parser due to "
+                "selected input values. "
+            )
             logger.exception(ve)
         try:
             self.nmols = input_parser.getShapeNmols()
         except ValueError as ve:
-            logger.error("Couldn't set Nmols value from input parser due to "
-                "selected input values. ",)
+            logger.error(
+                "Couldn't set Nmols value from input parser due to "
+                "selected input values. ",
+            )
             logger.exception(ve)
 
     @property
     def shape(self) -> Shape:
+        """Shape property
+
+        Returns
+        -------
+        Shape
+            Shape instance
+        """
         return self.__shape
 
     @shape.setter
     def shape(self, value: Shape) -> None:
+        """Shape property setter. Ball shape defaults to vesicle if layers is
+        set to 2
+
+        Parameters
+        ----------
+        value : Shape
+            New Shape instance
+        """
         if self.layers[0] == 2 and value.is_ball:
             value.name = ShapeName.VES
             logger.info(
@@ -349,10 +541,25 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def dmin(self) -> float:
+        """Minimum distance between 'bone' atoms in the generated structure
+
+        Returns
+        -------
+        float
+            minimum distance between 'bone' atoms in the generated structure
+        """
         return self.__dmin
 
     @dmin.setter
     def dmin(self, value: float) -> None:
+        """Setter for minimum distance between 'bone' atoms in the generated structure.
+        Resets to 0.7 if shape is waves.
+
+        Parameters
+        ----------
+        value : float
+            minimum distance between 'bone' atoms in the generated structure
+        """
         if self.shape.is_waves:
             self.__dmin = 0.7
             self._notify_updated_attributes("dmin")
@@ -361,10 +568,27 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def cavr(self) -> float:
+        """Radius of internal cavity in the centre of the generated structure
+
+        Returns
+        -------
+        float
+            radius of internal cavity in the centre of the generated structure
+        """
         return self.__cavr
 
     @cavr.setter
     def cavr(self, value: float) -> None:
+        """Setter for the radius of internal cavity in the centre of the generated
+        structure. Can't be less than ``dmin`` for FIBO fill and 0.5``dmin`` for
+        RINGS/RINGS0 fill. ``Lring`` and ``nmols`` properties are calculated
+        based on this value.
+
+        Parameters
+        ----------
+        value : float
+            radius of internal cavity in the centre of the generated structure
+        """
         update = False
         if self.fill is Fill.FIBO and value < self.dmin:
             value = self.dmin
@@ -392,13 +616,33 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def fill(self) -> Fill:
+        """Type of molecules' placement for filling in the ``shape`` {rings*/area/fibo/mesh}
+
+        Returns
+        -------
+        Fill
+            type of molecules' placement for filling in the ``shape`` {rings*/area/fibo/mesh}
+        """
         return self.__fill
 
     @fill.setter
     def fill(self, value: Union[str, Fill]) -> None:
+        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}
+
+        Parameters
+        ----------
+        value : Union[str, Fill]
+            Fill instance or a corresponding name
+
+        Raises
+        ------
+        ValueError
+            Raises exception if the shape is specified to be a vesicle or a ball,
+            but the fill value to set is not fibo or rings*
+        """
         if isinstance(value, str):
             value = Fill[value.upper()]
-        if (self.shape.is_vesicle or self.shape.is_ball) and value not in (
+        if self.shape.is_spherical and value not in (
             Fill.RINGS,
             Fill.RINGS0,
             Fill.FIBO,
@@ -411,12 +655,37 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def nmols(self) -> int:
+        """Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+        Is supposed to be used with ``FIBO`` ``fill``, defaults to 0 otherwise.
+
+        Returns
+        -------
+        int
+            Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+        """
         if self.fill is not Fill.FIBO:
             return 0
         return int(TINY + 3.04 * np.pi * self.cavr**2 / self.dmin**2)
 
     @nmols.setter
     def nmols(self, value: int) -> None:
+        """Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+
+        Parameters
+        ----------
+        value : int
+            Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+
+        Raises
+        ------
+        ValueError
+            Raised if the number specified is less than required by ``dmin``/``cavr``
+            (see formula in the getter and assume ``cavr`` can'be less than ``dmin``)
+        ValueError
+            Raised if ``Fill`` is not correct to use with ``nmols``
+        ValueError
+            Raised if ``Shape`` is not correct to use with ``nmols``
+        """
         if value < self.MINIMUM_NMOLS:
             raise ValueError(
                 f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin / Cavr constraints!"
@@ -439,12 +708,37 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def lring(self) -> int:
+        """Number of molecules in the largest ring within the output structure.
+        Is supposed to be used with ``RINGS``* ``Fill``, resets to 0 otherwise.
+
+        Returns
+        -------
+        int
+            Number of molecules in the largest ring within the output structure.
+        """
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
             return 0
         return int(TINY + self.cavr * 2 * np.pi / self.dmin)
 
     @lring.setter
     def lring(self, value: int) -> None:
+        """Number of molecules in the largest ring within the output structure.
+
+        Parameters
+        ----------
+        value : int
+            Number of molecules in the largest ring within the output structure.
+
+        Raises
+        ------
+        ValueError
+            Raised if the number specified is less than required by ``dmin``/``cavr``
+            (see formula in the getter and assume ``cavr`` can'be less than ``dmin``)
+        ValueError
+            Raised if ``Fill`` is not correct to use with ``lring``
+        ValueError
+            Raised if ``Shape`` is not correct to use with ``lring``
+        """
         if value < self.MINIMUM_LRING:
             raise ValueError(
                 f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin / Cavr constraints!"
@@ -467,14 +761,41 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def pin(self) -> bool:
+        """Flag to create a 'pinned-through' ball or vesicle, i.e. with holes
+        on its sides (ad hoc)
+
+        Returns
+        -------
+        bool
+            Is a shape marked to be a 'pinned-through' ball or vesicle,
+            i.e. with holes on its sides (ad hoc)
+        """
         return self.shape.is_partially_spherical and self.shape.is_pinned
 
     @property
     def random(self) -> bool:
+        """Flag for random population of molecular species in a multicomponent
+        structure (the only option for now)
+
+        Returns
+        -------
+        bool
+            Flag for random population of molecular species in a multicomponent
+            structure (the only option for now)
+        """
         return self.__random
 
     @random.setter
     def random(self, value: bool) -> None:
+        """Flag for random population of molecular species in a multicomponent
+        structure (the only option for now)
+
+        Parameters
+        ----------
+        value : bool
+            Flag for random population of molecular species in a multicomponent
+            structure (the only option for now)
+        """
         if not self.shape.can_have_fracs:
             self.__random = False
             self._notify_updated_attributes("random")
@@ -483,10 +804,37 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def layers(self) -> Tuple[Union[int, float], ...]:
+        """Number of (mono-)layers in the output ``ves`` structure and scaling
+        factors for ``dmin`` and ``layer radii``
+
+        Returns
+        -------
+        Tuple[Union[int, float], ...]
+            number of (mono-)layers in the output 'ves' structure and scaling
+            factors for dmin and layer radii {1*}
+        """
         return self.__layers
 
     @layers.setter
     def layers(self, value: Union[int, List, Tuple]) -> None:
+        """number of (mono-)``layer``s in the output 'ves' structure and scaling
+        factors for dmin and ``layer ``radii {1*}
+
+        Parameters
+        ----------
+        value : Union[int, List, Tuple]
+            int to set only the number of`` layer``s, iterable to set possibly
+            other values in the following order: number of ``layer``s, scaling factor
+            for ``dmin``, scaling factor for ``cavr``
+
+
+        Raises
+        ------
+        ValueError
+            Raised if int input is negative
+        ValueError
+            Raised if iterable input has negative values
+        """
         new_vals: List[Union[int, float]] = list(Defaults.Shape.LAYERS)
         if isinstance(value, int):
             if value < 0:

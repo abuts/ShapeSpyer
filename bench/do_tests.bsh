@@ -268,7 +268,7 @@ for d in $TDIRS; do
       echo "DONE in $d - PASSED..."
     fi
   else
-    echo "LOST in $d - FAILED... log files tests.* not found!"
+    echo "LOST in $d - FAILED... log files tests.ref and test.txt not found!"
   fi
   echo
   cd ../

@@ -19,8 +19,29 @@ removed 'input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
 removed 'CLI_YAML.diff'
+5.44user 9.66system 0:03.42elapsed 441%CPU (0avgtext+0avgdata 43856maxresident)k
+0inputs+5928outputs (0major+20980minor)pagefaults 0swaps
 
-> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+function:parse_pdb took: 0.047418832778930664 sec
+function:parse_rtf took: 0.009293556213378906 sec
+function:write_psf took: 0.718299388885498 sec
+function:main took: 0.7862732410430908 sec
+1.77user 4.94system 0:00.88elapsed 759%CPU (0avgtext+0avgdata 90152maxresident)k
+0inputs+15280outputs (0major+21377minor)pagefaults 0swaps
 
 TEST PASSED
+
+> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+function:write_constraintfile took: 0.058005571365356445 sec
+1.11user 4.88system 0:00.16elapsed 3679%CPU (0avgtext+0avgdata 28920maxresident)k
+0inputs+18304outputs (6major+4433minor)pagefaults 0swaps
+
+TEST 1 PASSED
+
+TEST 2 PASSED
+
+TEST 3 PASSED
+8.34user 19.51system 0:04.50elapsed 618%CPU (0avgtext+0avgdata 90152maxresident)k
+0inputs+39512outputs (6major+48417minor)pagefaults 0swaps

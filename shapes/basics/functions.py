@@ -34,7 +34,7 @@ __version__ = "0.1.6 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 
-from shapes.stage.protovector import Vec3
+# from shapes.stage.protovector import Vec3
 from shapes.basics.globals import *
 from math import copysign
 
@@ -74,7 +74,6 @@ def isVec3Like(vec):
     return (hasattr(vec, '__len__') and len(vec) == 3)
 
 def pbc_all(dvec, box):
-    #if hasattr(dvec, '__len__') and len(dvec) == 3:
     if isVec3Like(dvec):
         if hasattr(box, '__len__'):
             if len(box) == 3:

@@ -62,11 +62,11 @@ __version__ = "0.1.7 (Beta)"
 # from shapes.basics.globals import *
 
 # all the above is imported by way of the below
-#from shapes.basics.help import *
-#from shapes.basics.globals import *
-from shapes.basics.input import *
-from shapes.basics.functions import pbc
+# from shapes.basics.help import *
+# from shapes.basics.globals import *
+# from shapes.basics.functions import pbc
 
+from shapes.basics.input import *
 from shapes.ioports.ioxyz import *
 from shapes.ioports import iogro, iopdb, ioconfig, iofield
 from shapes.stage.protovector import Vec3
@@ -110,9 +110,6 @@ def main(argv):
 
     sname = os.path.basename(argv[0])
 
-    # Molecule.readSF(argv[1])
-    # sys.exit(0)
-
     # DEFAULTS & CONVENTIONS
     dinp = '.'
     dout = '.'
@@ -123,7 +120,7 @@ def main(argv):
     sgro = '.gro'
     ssml = '.sml'
 
-    exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
+    exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, sdpd]  # supported file extensions so far
 
     # SUPPORTED SHAPES
     shapes = ['ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves', 'bilayer','dens']  #, 'band', 'mix'
@@ -1561,17 +1558,22 @@ def main(argv):
                     else:
                         cbox += np.array([sbuf, sbuf, sbuf])*rlen
 
-                    box0 = cbox.copy()
-                    if inpPars.getSolvBuff() < -TINY:
-                        # AB: set box size(s) to max (only if max differs < 1%)
-                        maxb = max(cbox)
-                        maxr = 1.01
-                        if maxb / cbox[0] < maxr:
-                            cbox[0] = maxb
-                        if maxb / cbox[1] < maxr:
-                            cbox[1] = maxb
-                        if maxb / cbox[2] < maxr:
-                            cbox[2] = maxb
+                    if ishape == 8:
+                        lbox = inpPars.getNside()*DMIN*rlen
+                        cbox[0] = lbox
+                        cbox[1] = lbox
+                    else:
+                        box0 = cbox.copy()
+                        if inpPars.getSolvBuff() < -TINY:
+                            # AB: set box size(s) to max (only if max differs < 1%)
+                            maxb = max(cbox)
+                            maxr = 1.01
+                            if maxb / cbox[0] < maxr:
+                                cbox[0] = maxb
+                            if maxb / cbox[1] < maxr:
+                                cbox[1] = maxb
+                            if maxb / cbox[2] < maxr:
+                                cbox[2] = maxb
 
                 hbox = cbox * 0.5
                 obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases

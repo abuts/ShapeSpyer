@@ -41,9 +41,7 @@ from numpy import arange, array, dot, random, arccos #, ndarray  #, cross, doubl
 from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, Pi, TwoPi, Degs2Rad, PiOver2  #, Rad2Degs
-#from shapes.basics.functions import get_mins, get_maxs
 from shapes.stage.protovector import Vec3
-#from shapes.stage.protospecies import Atom, Molecule #, MoleculeSet
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 #from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
@@ -85,7 +83,9 @@ class Ring(object):
     
     def sortMolsInserts(self, mols_order: [] = None, frcs: [] = None):
         if mols_order is None or frcs is None:
-            print(f"{self.__class__.__name__}.sortMolsInserts(): Nothing to do! - skipping ...")
+            print(f"{self.__class__.__name__}.sortMolsInserts(): "
+                  f" WARNING! Undefined molecule placement order and/or fractions "
+                  f"- sorting is skipped...")
             return
         mtot = len(mols_order)
         mspc = len(frcs)
@@ -102,7 +102,7 @@ class Ring(object):
               f"Check estimated and actual molecule numbers: {ntot} =?= {mtot}\n"
               f"frcd0 = {frcd} -> counts = {mols_ins} -> \nfrcdN = {frcdN}\n ")
 
-        if nvar != 0:  # AB: in case mols' numbers sum up to 'different total'
+        if nvar != 0:  # AB: in case mols' numbers sum up to different total
             fdiff = []
             # ndiff = []  # AB: for testing only
             for ms in range(mspc):
@@ -193,15 +193,15 @@ class Ring(object):
         #if isinstance(self.mols_inp, MoleculeSet): mols_inp = self.mols_inp
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
-        if nmols < 1 :
-            if self.nmols < 1 :
+        if nmols < 1:
+            if self.nmols < 1:
                 print(f"{self.__class__.__name__}.make(warn): "
                       f"Max number of molecules in a ring {nmols} too small - reset to 1")
                 self.nmols = 1
             nmols = self.nmols
-        else :
+        else:
             self.nmols = nmols
-        # internal radius of a ring = distance from the origin to the centre of the nearest 'bone' atom
+        # internal radius of a ring, from the origin to the nearest 'bone' atom (normally 'mint')
         rmin = self.rint
         if rint > TINY: rmin = rint
         arad = alpha * Degs2Rad  # initial rotation angle on XY plane     (azimuth)  [radians]
@@ -364,15 +364,15 @@ class Ring(object):
       
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
-        if nmols < 1 :
-            if self.nmols < 1 :
+        if nmols < 1:
+            if self.nmols < 1:
                 print(f"{self.__class__.__name__}.makeNew(warn): "
                       f"Number of molecules in a ring is too small - reset: "
                       f"{self.nmols} -> 1")
                       #f"Max number of molecules in a ring {nmols} too small - reset to 1")
                 self.nmols = 1
             nmols = self.nmols
-        else :
+        else:
             self.nmols = nmols
 
         # internal radius of a ring = distance from the origin to the centre of the nearest 'bone' atom
@@ -511,14 +511,14 @@ class Ball(Ring):
 
     Note
     ----
-    With `fill="rings"` or unspecified, Ball.makeRings() method accepts `nlring` as input,
+    With `fill="rings0"` or unspecified, Ball.makeRings() method accepts `nlring` as input,
     which is the number of molecules fitting on the 'equator' ring. In this case(s)
     the total number of molecules (`self.nmols`) will be reported upon creation of the ball.
 
     By default, when `fill` parameter is not specified (`="rings0"`), molecules are placed
     equidistantly on a number, `int(nlring/2)+1`, of equidistant rings parallel to
     the XY plane, which include 'rings' comprised of a single molecule at each pole.
-    This corresponds to uniform latitude-longitude filling of the ball, with symmetrical
+    This corresponds to uniform latitude/longitude filling of the ball, with symmetrical
     placement and population of the rings, over either even or odd number of latitudes.
     If the number of latitudes is odd, the central one coincides with the equator;
     otherwise the equator remains unoccupied.
@@ -526,19 +526,21 @@ class Ball(Ring):
     Note
     ----
     When `fill="rings"`, the latitudes are chosen differently. In this case the objective
-    is to equate the latitudal and longitudal distances between the molecules. That is,
+    is to equate the latitudinal and longitudinal distances between the molecules. That is,
     when the number of molecules fitting the equator, `nlring = int(2 Pi rmin / dmin)`, is
     even, the method will produce identical molecule distribution as the above.
-    However, when `nlring` is odd, the method will start by populating the South pole with
+    However, when `nlring` is odd, the method will start by populating the 'South pole' with
     one molecule and then placing rings at latitudes separated by exactly `dmin` - the target
-    min distance between molecules. The the last ring placed will then be half the `dmin`
-    distance from the North pole (and the latter remains unoccupied, of course).
+    min distance between molecules. The last ring placed will then be half the `dmin`
+    distance from the 'North pole' (with unoccupied pole, of course).
 
     Note
     ----
     With 'fill=fibo', Ball.makeFibo() method accepts 'nmols' as input which specifies
     the total number of molecules in the generated ball structure. In this case molecules
-    are placed on the inner surface following the Fibonacci 'spiral'.
+    are placed on the inner spherical surface following the Fibonacci 'spiral'.
+    This method of molecule placement aims to maintain average surface density, so
+    the distances between neighbour molecules (i.e. `mint` or `mext` atoms) is not constant.
     """
 
     # def __init__(self, nturns: int = 1, rint: float = 0.0, ovec: Vec3 = None,
@@ -608,11 +610,11 @@ class Ball(Ring):
         # use the initial values of self in case the input is irrelevant
         # and then amend if necessary
         if self.ilayer == 0:
-            if rmin < TINY :
+            if rmin < TINY:
                 rmin = self.lradii[0]
             else:
                 self.lradii[0] = rmin
-            if nlring < 1 :
+            if nlring < 1:
                 nlring = self.lnring[0]
             else:
                 self.lnring[0] = nlring
@@ -754,11 +756,11 @@ class Ball(Ring):
         # use the initial values of self in case the input is irrelevant
         # and then amend if necessary
         if self.ilayer == 0:
-            if rmin < TINY :
+            if rmin < TINY:
                 rmin = self.lradii[0]
             else:
                 self.lradii[0] = rmin
-            if nlring < 1 :
+            if nlring < 1:
                 nlring = self.lnring[0]
             else:
                 self.lnring[0] = nlring
@@ -1175,32 +1177,32 @@ class Rod(Ring):
         if isinstance(self.mols_out, list): mols_out = self.mols_out
 
         # use the initial values of self in case the input is irrelevant
-        if nlring < 10 :
-            if self.lnring < 10 :
+        if nlring < 10:
+            if self.lnring < 10:
                 print(f"{self.__class__.__name__}.make(warn): "
                       f"Max number of molecules per ring in a rod {nlring} too small - reset to 10")
                 self.lnring = 10
             nlring = self.lnring
-        else :
+        else:
             self.lnring = nlring
-        if ntcaps < 1 :  # ntcaps = self.ntcaps
-            if self.ntcaps < 1 :
+        if ntcaps < 1:  # ntcaps = self.ntcaps
+            if self.ntcaps < 1:
                 ntcaps = int(nlring / 2) + 1
                 if float(ntcaps) % 2.0 < TINY: ntcaps += 1  # ensure ntcaps is odd
                 print(f"{self.__class__.__name__}.make(warn): "
                       f"Number of turns per cap in a rod {self.ntcaps} too small - reset to {ntcaps}")
                 self.ntcaps = ntcaps
-            else :
+            else:
                 ntcaps = self.ntcaps
-        else :
+        else:
             self.ntcaps = ntcaps
-        if nturns < 1 :
-            if self.nturns < 1 :
+        if nturns < 1:
+            if self.nturns < 1:
                 print(f"{self.__class__.__name__}.make(warn): "
                       f"Number of rings in a rod {nturns} too small - reset to 1")
                 self.nturns = 1
             nturns = self.nturns
-        else :
+        else:
             self.nturns = nturns
         if rmin < TINY : rmin   = self.rint
 
@@ -1226,7 +1228,7 @@ class Rod(Ring):
         zsorg = zorg0 - rmin
         rminc = 0.0
         mmols = 1
-        for i in range(int((ntcaps - 1) / 2)):  # -1) :
+        for i in range(int((ntcaps - 1) / 2)):  # -1):
             print(f"{self.__class__.__name__}.make(cap1): "
                   f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
@@ -1242,7 +1244,7 @@ class Rod(Ring):
             if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
 
         # create a cylinder in the middle
-        for i in range(nturns):  # -1) :
+        for i in range(nturns):  # -1):
             print(f"{self.__class__.__name__}.make(tube): "
                   f"Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rmin}")
@@ -1260,7 +1262,7 @@ class Rod(Ring):
         rminc = rmin * cos(theta * Degs2Rad)
         mmols = 1
         if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
-        for i in range(int((ntcaps - 1) / 2)):  # -1) :
+        for i in range(int((ntcaps - 1) / 2)):  # -1):
             print(f"{self.__class__.__name__}.make(cap2): "
                   f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
@@ -1284,34 +1286,34 @@ class Rod(Ring):
         if isinstance(self.mols_inp, list): mols_inp = self.mols_inp
         if isinstance(self.mols_out, list): mols_out = self.mols_out
         # use the initial values of self in case the input is irrelevant
-        if nlring < 10 :
-            if self.lnring < 10 :
+        if nlring < 10:
+            if self.lnring < 10:
                 print(f"{self.__class__.__name__}.makeNew(warn): "
                       f"Max number of molecules per ring in a rod {nlring} too small - reset to 10")
                 self.lnring = 10
             nlring = self.lnring
-        else :
+        else:
             self.lnring = nlring
-        if ntcaps < 1 :  # ntcaps = self.ntcaps
-            if self.ntcaps < 1 :
+        if ntcaps < 1:  # ntcaps = self.ntcaps
+            if self.ntcaps < 1:
                 ntcaps = int(nlring / 2) + 1
                 if float(ntcaps) % 2.0 < TINY: ntcaps += 1  # ensure ntcaps is odd
                 print(f"{self.__class__.__name__}.makeNew(warn): "
                       f"Number of turns per cap in a rod {self.ntcaps} too small - reset to {ntcaps}")
                 self.ntcaps = ntcaps
-            else :
+            else:
                 ntcaps = self.ntcaps
-        else :
+        else:
             self.ntcaps = ntcaps
-        if nturns < 1 :
-            if self.nturns < 1 :
+        if nturns < 1:
+            if self.nturns < 1:
                 print(f"{self.__class__.__name__}.makeNew(warn): "
                       f"Number of rings in a rod {nturns} too small - reset to 1")
                 self.nturns = 1
             nturns = self.nturns
-        else :
+        else:
             self.nturns = nturns
-        if rmin < TINY : rmin   = self.rint
+        if rmin < TINY: rmin   = self.rint
 
         # flatten the fractions list if necessary
         if isinstance(frcs,list) and len(frcs) > 0:
@@ -1335,7 +1337,7 @@ class Rod(Ring):
         zsorg = zorg0 - rmin
         rminc = 0.0
         mmols = 1
-        for i in range(int((ntcaps - 1) / 2)):  # -1) :
+        for i in range(int((ntcaps - 1) / 2)):  # -1):
             print(f"{self.__class__.__name__}.makeNew(cap1): "
                   f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")
@@ -1351,7 +1353,7 @@ class Rod(Ring):
             if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
 
         # create a cylinder in the middle
-        for i in range(nturns):  # -1) :
+        for i in range(nturns):  # -1):
             print(f"{self.__class__.__name__}.makeNew(tube): "
                   f"Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rmin}")
@@ -1369,7 +1371,7 @@ class Rod(Ring):
         rminc = rmin * cos(theta * Degs2Rad)
         mmols = 1
         if rminc > TINY: mmols = int(TINY + TwoPi * rminc / self.dmin)
-        for i in range(int((ntcaps - 1) / 2)):  # -1) :
+        for i in range(int((ntcaps - 1) / 2)):  # -1):
             print(f"{self.__class__.__name__}.makeNew(cap2): "
                   f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                   f"theta = {theta}, rmin = {rminc}")

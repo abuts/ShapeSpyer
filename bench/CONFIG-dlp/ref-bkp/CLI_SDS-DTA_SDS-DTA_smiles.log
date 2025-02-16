@@ -33,7 +33,7 @@ shape.py::main(): Number of requested unique molecules (1) =/= number of given m
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'SDS-DTA' =?= 'SDS-DTA' (rnames) ...
+shape.py::main(): names suffix = 'SDS-DTA' =?= 'SDS-DTA' (rnames)  based on unique names '['SDS', 'DTA']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -858,7 +858,7 @@ Smiles.getTopology(): Partial topology for SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC'
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(15, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(16, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('O', 4), ('C', 12), ('S', 1)], 17 in total
+with counts = [('C', 12), ('O', 4), ('S', 1)], 17 in total
 and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 42 ...
@@ -1306,11 +1306,29 @@ shape.py::main(): MolSys sbox = [24.86666667 12.36784008 21.53055458] -> [24.866
 shape.py::main(): MolSys hbox = [12.43333333  6.18392004 10.76527729]
 shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'SDS': box = [24.86666667 12.36784008 21.53055458] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+Applying PBC to molecules in set 'SDS': box = [24.86666667 12.36784008 21.53055458] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[6.91666667, 0.0, -4.30392327]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[6.91666667, 0.0, -4.30392327]
+
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-shape.py::main(): MolSys final Rcob = Vec3[0.0, 0.0, -0.0]
-shape.py::main(): MolSys final Rcom = Vec3[-0.0, 0.0, -0.0]
-shape.py::main(): MolSys final Rcog = Vec3[-0.0, 0.0, -0.0]
+Applying PBC to molecules in set 'SDS': box = [24.86666667 12.36784008 21.53055458] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+Applying PBC to molecules in set 'SDS': box = [24.86666667 12.36784008 21.53055458] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.0, 0.0, 0.0]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
+
+shape.py::main(): MolSys final Rcob = Vec3[0.0, 0.0, 0.0]
+shape.py::main(): MolSys final Rcom = Vec3[-0.0, 0.0, 0.0]
+shape.py::main(): MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' ...

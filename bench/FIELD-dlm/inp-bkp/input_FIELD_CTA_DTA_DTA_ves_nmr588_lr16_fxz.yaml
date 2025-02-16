@@ -50,7 +50,10 @@ output:
   path: .
 shape:
   fill: rings0
-  layers: 2
+  layers:
+  - 2
+  - 1.0
+  - 1.0
   lring: 16
   nmols: 0
   nstep: 0

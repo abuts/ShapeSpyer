@@ -19,6 +19,8 @@ removed 'input_SDS_C12SO4_smiles_az.yaml'
 removed 'YAML_SDS_C12SO4_smiles_az.gro'
 removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'CLI_YAML.diff'
+2.23user 8.97system 0:00.27elapsed 4077%CPU (0avgtext+0avgdata 30828maxresident)k
+24inputs+240outputs (3major+14285minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r SO4C12 --alignz > SDS.log
 Looking for pattern: 'CLI_SDS_SO4C12*.gro' -> CLI_SDS_SO4C12*.gro ...
@@ -40,6 +42,8 @@ removed 'input_SDS_SO4C12_smiles_az.yaml'
 removed 'YAML_SDS_SO4C12_smiles_az.gro'
 removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'CLI_YAML.diff'
+2.16user 8.42system 0:00.27elapsed 3893%CPU (0avgtext+0avgdata 30960maxresident)k
+16inputs+232outputs (0major+14280minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ring -r SDS -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
@@ -61,6 +65,8 @@ removed 'input_SDS-single2_SDS_ring_lr15_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.gro'
 removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+2.38user 9.65system 0:00.36elapsed 3315%CPU (0avgtext+0avgdata 31252maxresident)k
+120inputs+216outputs (4major+14500minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ball -r SDS -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
@@ -82,6 +88,8 @@ removed 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.gro'
 removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+2.66user 9.67system 0:00.66elapsed 1853%CPU (0avgtext+0avgdata 32268maxresident)k
+480inputs+600outputs (3major+15198minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
@@ -103,6 +111,8 @@ removed 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.gro'
 removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
 removed 'CLI_YAML.diff'
+3.69user 9.59system 0:01.61elapsed 823%CPU (0avgtext+0avgdata 35420maxresident)k
+1536inputs+1656outputs (0major+16613minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
@@ -124,6 +134,8 @@ removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.gro'
 removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+5.94user 9.55system 0:03.81elapsed 406%CPU (0avgtext+0avgdata 42600maxresident)k
+3936inputs+4080outputs (1major+21159minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz --rev > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
@@ -145,6 +157,8 @@ removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
 removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.gro'
 removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log'
 removed 'CLI_YAML.diff'
+5.79user 9.62system 0:03.73elapsed 412%CPU (0avgtext+0avgdata 42568maxresident)k
+3936inputs+4072outputs (0major+20663minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -166,6 +180,8 @@ removed 'input_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15.log'
 removed 'CLI_YAML.diff'
+2.42user 9.59system 0:00.34elapsed 3475%CPU (0avgtext+0avgdata 31240maxresident)k
+120inputs+216outputs (18major+14518minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -187,6 +203,8 @@ removed 'input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.log'
 removed 'CLI_YAML.diff'
+2.40user 9.62system 0:00.35elapsed 3408%CPU (0avgtext+0avgdata 31348maxresident)k
+112inputs+216outputs (45major+14550minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -208,6 +226,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log'
 removed 'CLI_YAML.diff'
+2.58user 9.45system 0:00.35elapsed 3371%CPU (0avgtext+0avgdata 31236maxresident)k
+112inputs+224outputs (35major+14449minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -229,6 +249,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log'
 removed 'CLI_YAML.diff'
+2.49user 9.56system 0:00.38elapsed 3164%CPU (0avgtext+0avgdata 31188maxresident)k
+112inputs+216outputs (8major+14526minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -250,6 +272,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log'
 removed 'CLI_YAML.diff'
+2.41user 9.62system 0:00.36elapsed 3316%CPU (0avgtext+0avgdata 31232maxresident)k
+112inputs+216outputs (15major+14589minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -271,6 +295,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log'
 removed 'CLI_YAML.diff'
+2.33user 9.69system 0:00.35elapsed 3399%CPU (0avgtext+0avgdata 31200maxresident)k
+112inputs+224outputs (5major+14495minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -292,6 +318,8 @@ removed 'input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
 removed 'CLI_YAML.diff'
+2.48user 9.55system 0:00.35elapsed 3370%CPU (0avgtext+0avgdata 31252maxresident)k
+112inputs+216outputs (3major+14489minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -313,6 +341,8 @@ removed 'input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+2.86user 9.57system 0:00.75elapsed 1642%CPU (0avgtext+0avgdata 32492maxresident)k
+592inputs+704outputs (15major+15282minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -334,6 +364,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+2.77user 9.69system 0:00.79elapsed 1572%CPU (0avgtext+0avgdata 32544maxresident)k
+592inputs+712outputs (12major+15296minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -355,6 +387,8 @@ removed 'input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
+2.91user 9.56system 0:00.80elapsed 1546%CPU (0avgtext+0avgdata 32592maxresident)k
+592inputs+704outputs (7major+15206minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -376,6 +410,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+2.73user 9.70system 0:00.76elapsed 1620%CPU (0avgtext+0avgdata 32580maxresident)k
+592inputs+704outputs (9major+15214minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -397,6 +433,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
+3.05user 9.40system 0:00.78elapsed 1591%CPU (0avgtext+0avgdata 32576maxresident)k
+592inputs+712outputs (6major+15179minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -418,6 +456,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
+2.88user 9.55system 0:00.76elapsed 1622%CPU (0avgtext+0avgdata 32572maxresident)k
+592inputs+704outputs (4major+15236minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -439,6 +479,8 @@ removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
+6.20user 9.72system 0:04.24elapsed 374%CPU (0avgtext+0avgdata 44808maxresident)k
+4768inputs+4920outputs (17major+22334minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -460,6 +502,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+6.65user 9.64system 0:04.61elapsed 353%CPU (0avgtext+0avgdata 44908maxresident)k
+4768inputs+4896outputs (4major+22550minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -481,6 +525,8 @@ removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+6.66user 9.55system 0:04.53elapsed 357%CPU (0avgtext+0avgdata 44856maxresident)k
+4768inputs+4896outputs (2major+22480minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -502,6 +548,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+6.49user 9.76system 0:04.57elapsed 355%CPU (0avgtext+0avgdata 44900maxresident)k
+4768inputs+4920outputs (0major+22569minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -523,6 +571,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yam
 removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
+3.61user 9.66system 0:01.60elapsed 826%CPU (0avgtext+0avgdata 35300maxresident)k
+1536inputs+1656outputs (4major+16724minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -544,6 +594,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A
 removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
+3.69user 9.58system 0:01.59elapsed 830%CPU (0avgtext+0avgdata 35444maxresident)k
+1536inputs+1664outputs (1major+16889minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -565,6 +617,8 @@ removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yam
 removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
+3.78user 9.53system 0:01.63elapsed 815%CPU (0avgtext+0avgdata 35348maxresident)k
+1536inputs+1656outputs (7major+16642minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
@@ -586,3 +640,7 @@ removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A
 removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
+3.61user 9.68system 0:01.61elapsed 822%CPU (0avgtext+0avgdata 35412maxresident)k
+1536inputs+1656outputs (8major+16832minor)pagefaults 0swaps
+100.03user 267.30system 0:42.44elapsed 865%CPU (0avgtext+0avgdata 44908maxresident)k
+39608inputs+43128outputs (236major+471963minor)pagefaults 0swaps

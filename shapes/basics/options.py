@@ -1,14 +1,23 @@
+import logging
+import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
+from dataclasses import dataclass
 from typing import Any, Dict, List, Tuple, Union
-import logging
 
 import numpy as np
+import yaml
 
-from shapes.basics.defaults import Defaults, Fill, ShapeName
+from shapes.basics.defaults import (
+    VALIDATED_OPTIONS_FILE_NAME,
+    Defaults,
+    Fill,
+    ResNM,
+    ShapeName,
+    ShapeOrigin,
+)
 from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
-
 
 logger = logging.getLogger(__name__)
 
@@ -199,6 +208,9 @@ class Shape:
 
     def __repr__(self) -> str:
         return f"<{self.__class__.__name__}:{self.name}>"
+
+    def __str__(self) -> str:
+        return self.name.name
 
     @property
     def is_ball(self) -> bool:
@@ -415,38 +427,80 @@ class ShapeOptions(ValidatedAttrs):
         the lower bound of the number of molecules for the fibo fill
     MINIMUM_LRING : int
         the lower bound of the number of molecules for the rings fill
-    alpha: float
+    alpha : float
         initial azimuth angle (in XY plane), for molecules on the 'equator'
         ring (0,...,360)
-    theta: float
+    theta : float
         initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator'
         ring (0,...,180)
-    rev: bool
-        reverse 'internal' <-> 'external' atom indexing in each of the picked-up
-        molecules
-    fxz: bool
-        use 'XZ-flattened' initial molecule orientation to minimise its 'spread'
-        along Y axis
-    shape: Shape
+    shape : Shape
         geometrical shape to create
-    dmin: float
+    dmin : float
         minimum distance between 'bone' atoms in the generated structure
-    cavr: float
+    cavr : float
         radius of internal cavity in the centre of the generated structure
-    fill: Fill
+    fill : Fill
         type of molecules' placement for filling in the shape
-    nmols: int
+    nmols : int
         number of molecules in the (inner) ball for 'ball' or 'ves' structures
-    lring: int
+    lring : int
         number of molecules in the largest ring within the output structure
-    pin: bool
+    pin : bool
         create a 'pinned-through' ball or vesicle, i.e. with holes on its sides
-    random: bool
+    random : bool
         a flag for random population of molecular species in a multicomponent
         structure (the only option for now)
-    layers: Tuple[Union[int, float]
+    layers : Tuple[Union[int, float]
         number of (mono-)layers in the output 'ves' structure and scaling
         factors for dmin and layer radii
+    turns : int
+        number of full turns in a 'rod', i.e. stack of rings, or a band spiral
+    nstep : int
+        Number of layer steps per turn in a pitched band (ad hoc, do not use!)
+    origin : ShapeOrigin
+        either COG, COM or COB (center of bounding box) is placed at the origin
+    offset : tuple
+        offset (shift) for the structure's origin
+    nside : int
+        number of molecules on the side of a bilayer
+    zsep : float
+        Z distance between lipid heads
+    slv_buff : float
+        solvation buffer size around the generated structure
+    nlatt : int
+        3D lattice number, i.e. same number of nodes in each dimension on a
+        cubic 3D lattice
+    nlatx : int
+        lattice number in X, i.e. number of nodes in X dimension on a
+        rectangular 3D lattice
+    nlaty : int
+        lattice number in Y, i.e. number of nodes in Y dimension on a
+        rectangular 3D lattice
+    nlatz : int
+        lattice number in Z, i.e. number of nodes in Z dimension on a
+        rectangular 3D lattice
+    ldpd : float
+        DPD length scale of input/output configuration files in nm; only needed
+        for DL_MESO
+    fxz : bool
+        use 'XZ-flattened' initial molecule orientation to minimise its 'spread'
+        along Y axis
+    rev : bool
+        reverse 'internal' <-> 'external' atom indexing in each of the
+        picked-up molecules
+    wav : bool
+        Reserved (to be defined)
+    alignz : bool
+        Align initial molecule configuration along Z axis (only valid with
+        'smiles' input for shape)
+    smiles : bool
+        Flag for using SMILES string from input file (set ON with the option
+        'shape=smiles')
+    inpbox : bool
+        Flag for box dimensions or a cell matrix read from a separate input
+        file 'shape.box'
+    density : str
+        List of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}
     """
 
     MINIMUM_NMOLS = 10
@@ -461,11 +515,28 @@ class ShapeOptions(ValidatedAttrs):
         self.__fill = Defaults.Shape.FILL
         self.__random = Defaults.Flags.RANDOM
         self.__layers: Tuple[Union[int, float], ...] = Defaults.Shape.LAYERS
+        self.__turns: int = Defaults.Shape.TURNS
+        self.__nstep: int = Defaults.Shape.NSTEP
 
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
-        self.rev: bool = Defaults.Flags.REV
+        self.origin: ShapeOrigin = Defaults.Shape.ORIGIN
+        self.offset: tuple = Defaults.Shape.OFFSET
+        self.nside: int = Defaults.Membrane.NSIDE
+        self.slv_buff: float = Defaults.Other.SLV_BUFF
+        self.zsep: float = Defaults.Other.ZSEP
+        self.nlatt: int = Defaults.Other.NLATT
+        self.nlatx: int = Defaults.Other.NLATX
+        self.nlaty: int = Defaults.Other.NLATY
+        self.nlatz: int = Defaults.Other.NLATZ
+        self.ldpd: float = Defaults.Other.LDPD
         self.fxz: bool = Defaults.Flags.FXZ
+        self.rev: bool = Defaults.Flags.REV
+        self.wav: bool = Defaults.Flags.WAV
+        self.alignz: bool = Defaults.Flags.ALLIGNZ
+        self.smiles: bool = Defaults.Flags.SMILES
+        self.inpbox: bool = Defaults.Flags.INPBOX
+        self.density: str = Defaults.Density.NAMES
 
         self._register_dependency(
             "shape", "dmin", "cavr", "random", "layers", "fill"
@@ -864,3 +935,162 @@ class ShapeOptions(ValidatedAttrs):
             self._notify_updated_attributes("layers")
 
         self.__layers = tuple(new_vals)
+
+    @property
+    def turns(self) -> int:
+        return self.__turns
+
+    @turns.setter
+    def turns(self, value: int):
+        if value < 0:
+            raise ValueError("Turns can't be less than 0")
+        self.__turns = value
+
+    @property
+    def nstep(self) -> int:
+        return self.__nstep
+
+
+@dataclass
+class InputOutputOptions:
+    input_path: str
+    input_file_name: str
+    input_file_base_name: str
+    input_file_extension: str
+    input_box: tuple
+    input_flag_is_base: bool
+    output_path: str
+    output_file_name: str
+    output_file_base_name: str
+    output_file_extension: str
+    output_flag_is_base: bool
+
+
+@dataclass
+class MoleculeOptions:
+    resnm: ResNM
+    names: tuple
+    mint: tuple
+    mext: tuple
+    fracs: tuple
+    molids: tuple
+    molid: int
+    npick: int
+
+
+class OptionsSerDes:
+    @staticmethod
+    def _write_file(options: Dict, file_name: str) -> None:
+        if os.path.isfile(file_name):
+            logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
+
+        with open(file_name, "w", encoding="utf-8") as fstream:
+            yaml.dump(options, fstream, default_flow_style=False)
+
+    @staticmethod
+    def _serialize(
+        shape_options: ShapeOptions,
+        io_options: InputOutputOptions,
+        mol_options: MoleculeOptions,
+    ) -> Dict:
+        return {
+            "input": {
+                "path": io_options.input_path,
+                "file": io_options.input_file_name,
+                "base": io_options.input_file_base_name,
+                "ext": io_options.input_file_extension,
+                "box": io_options.input_box,
+                "isbase": io_options.input_flag_is_base,
+            },
+            "output": {
+                "path": io_options.output_path,
+                "file": io_options.output_file_name,
+                "base": io_options.output_file_base_name,
+                "ext": io_options.output_file_extension,
+                "isbase": io_options.output_flag_is_base,
+            },
+            "molecule": {
+                "resnm": mol_options.resnm.name,
+                "names": list(mol_options.names),
+                "mint": list(mol_options.mint),
+                "mext": list(mol_options.mext),
+                "fracs": list(mol_options.fracs),
+                "molids": list(mol_options.molids),
+                "molid": mol_options.molid,
+                "npick": mol_options.npick,
+            },
+            "shape": {
+                "type": str(shape_options.shape),
+                "radius": shape_options.cavr,
+                "lring": shape_options.lring,
+                "turns": shape_options.turns,
+                "nmols": shape_options.nmols,
+                "layers": list(shape_options.layers),
+                "nstep": shape_options.nstep,
+                "fill": shape_options.fill,
+                "origin": shape_options.origin,
+                "offset": list(shape_options.offset),
+            },
+            "angle": {
+                "alpha": shape_options.alpha,
+                "theta": shape_options.theta,
+            },
+            "membrane": {
+                "nside": shape_options.nside,
+                "zsep": shape_options.zsep,
+            },
+            "other": {
+                "minDist": shape_options.dmin,
+                "slvBuff": shape_options.slv_buff,
+                "nlatt": shape_options.nlatt,
+                "nlatx": shape_options.nlatx,
+                "nlaty": shape_options.nlaty,
+                "nlatz": shape_options.nlatz,
+                "ldpd": shape_options.ldpd,
+            },
+            "flags": {
+                "fxz": shape_options.fxz,
+                "rev": shape_options.rev,
+                "pin": shape_options.pin,
+                "wav": shape_options.wav,
+                "alignz": shape_options.alignz,
+                "smiles": shape_options.smiles,
+                "inpbox": shape_options.inpbox,
+                "random": shape_options.random,
+            },
+            "density": {"names": shape_options.density},
+        }
+
+    @classmethod
+    def dump_validated_yaml(
+        cls,
+        shape_options: ShapeOptions,
+        io_options: InputOutputOptions,
+        mol_options: MoleculeOptions,
+        file_name: str = VALIDATED_OPTIONS_FILE_NAME,
+    ) -> None:
+        options = cls._serialize(shape_options, io_options, mol_options)
+        cls._write_file(options, file_name)
+
+    @staticmethod
+    def _read_file(file_name: str) -> Dict:
+        with open(file_name, "r") as fstream:
+            saved_options = yaml.safe_load(fstream)
+        return saved_options
+
+    @staticmethod
+    def _deserealize(
+        options: Dict,
+    ) -> Tuple[ShapeOptions, InputOutputOptions, MoleculeOptions]:
+        shape_options = ShapeOptions(**options)
+        io_options = InputOutputOptions(**options)
+        mol_options = MoleculeOptions(**options)
+
+        return shape_options, io_options, mol_options
+
+    @classmethod
+    def read_validated_yaml(
+        cls, file_name: str = VALIDATED_OPTIONS_FILE_NAME
+    ) -> Tuple[ShapeOptions, InputOutputOptions, MoleculeOptions]:
+        saved_options = cls._read_file(file_name)
+        return cls._deserealize(saved_options)

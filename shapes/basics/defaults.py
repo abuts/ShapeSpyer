@@ -36,11 +36,6 @@ class ShapeOrigin(Enum):
     COM = auto()
     COB = auto()
 
-class DensityNames(Enum):
-    ANY = auto()
-    ALL = auto()
-    NONE = auto()
-
 class Defaults:
     class Input:
         PATH = "."
@@ -79,8 +74,8 @@ class Defaults:
         THETA = 0.0
     class Membrane:
         NSIDE = 10
-        ZSEP = 0
     class Other:
+        ZSEP = 0.0
         MIN_DIST = 0.5
         SLV_BUFF = 1.0
         NLATT = 0
@@ -98,4 +93,6 @@ class Defaults:
         INPBOX = False
         RANDOM = False
     class Density:
-        NAMES = DensityNames.NONE
+        NAMES = "NONE"
+
+VALIDATED_OPTIONS_FILE_NAME = "input-dump.yaml"

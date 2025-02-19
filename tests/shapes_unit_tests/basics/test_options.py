@@ -5,7 +5,15 @@ import pytest
 
 from shapes.basics.defaults import Fill, ShapeName
 from shapes.basics.globals import TINY, Pi, TwoPi
-from shapes.basics.options import Shape, ShapeOptions, ValidatedAttrs, OptionsSerDes, InputOutputOptions, MoleculeOptions
+from shapes.basics.options import (
+    InputOptions,
+    MoleculeOptions,
+    OptionsSerDes,
+    OutputOptions,
+    Shape,
+    ShapeOptions,
+    ValidatedAttrs,
+)
 
 
 @pytest.fixture
@@ -635,7 +643,7 @@ class TestShapeOptions:
         options.layers = layers
 
         assert options.layers[0] == expected
-        listener.update.assert_called_with("layers")
+        listener.update.assert_any_call("layers")
 
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]
@@ -672,104 +680,118 @@ class TestShapeOptions:
         with pytest.raises(ValueError):
             options.fill = Fill.MESH
 
+
 @pytest.fixture
 def input_params_options():
     # default dict of inputs from shapes.basics.input:175-247
-    _options = {# INPUT path/file
-                         # AB: default: the full file name is expected
-                         # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
-                         'input': {'path': '.',  # 'inp'          # default
-                                   'file': 'config_inp.gro',      # default
-                                   'base': None,  # 'config_inp'  # default
-                                   'ext' : None,  # '.gro'        # default
-                                   'box' : None,  # 'config.box'  # default
-                                   'isbase': False                # default (auxilary)
-                                   },
-                         # OUTPUT path/file
-                         # AB: if the full file name is given, use it as is, i.e. don't add any suffices
-                         # AB: if the file name base and extension are given separately, add specs-inspired suffices
-                         # AB: default - the file name base and extension are dealt with separately
-                         'output': {'path': '.',   # 'out'             # default
-                                    'file': None,  # 'config_out.gro'  # default
-                                    'base': 'config_out',  # default => 'config_out_<suffices>.gro'
-                                    'ext' : '.gro',        # default => 'config_out_<suffices>.gro'
-                                    'isbase': True         # default (auxilary)
-                                    },
-                         # MOLECULE(s) to pick up from the input and use for creating the shape
-                         'molecule': {'resnm'  : 'ANY',  # default (auxilary) {'ANY', 'ALL'}
-                                      'names'  : [],  # names of molecules / species to pick up
-                                      'mint'   : [],  # indices of interior atoms (one per molecule)
-                                      'mext'   : [],  # indices of exterior atoms (one per molecule)
-                                      'fracs'  : [],  #None,  # fractions of molecular species in the shape
-                                      'molids' : [],  # indices of molecules / species to pick up
-                                      'molid'  : 1,   # index of the first input molecule to pick up (deprecated?)
-                                      'npick'  : 1    # how many molecules to pick up (deprecated?)
-                                      #'smiles' : []  # AB: consider adding SMILES directly in YAML input
-                                      },
-                         # SHAPE specs
-                         'shape': {'type'  : 'ring',  # default (see _shapes above)
-                                   'radius': 0.25,    # internal radius of the shape / nm
-                                   'lring' : 0,       # number of molecules in the largest (equatorial) ring
-                                   'turns' : 0,       # number of turns (rings) in ball and rod shapes
-                                   'nmols' : 0,       # number of molecules in (inner) ball shape
-                                   'layers': [1,1,1], # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
-                                   'nstep' : 0,
-                                   'fill'  : 'rings0', # type of molecules' placement on the surface ['rings','area','fibo','mesh']
-                                   'origin': 'cog',    # the origin is either COG, COM or COB (center of bounding box)
-                                   'offset': []    # the origin is either COG, COM or COB (center of bounding box)
-                                   },
-                         # PITCH ANGLES for molecules or other subunits within the shape
-                         'angle': {'alpha': 0.0,
-                                   'theta': 0.0
-                                   },
-                         # MEMBRANE parameters
-                         'membrane': {'nside': 10,
-                                      'zsep' : 0
-                                   },
-                         # AUXILARY parameters
-                         'other': {'minDist': 0.5,    # default min distance between bone atoms / nm
-                                   'slvBuff': 1.0,    # default solvation buffer around the shape / nm
-                                   'nlatt'  : 0,
-                                   'nlatx'  : 0,
-                                   'nlaty'  : 0,
-                                   'nlatz'  : 0,
-                                   'ldpd'   : 0.1     # DPD length unit / nm (defaults to 0.1 to assume angstroms in use)
-                                   },
-                         # FLAGS
-                         'flags':{ 'fxz': False,
-                                   'rev': False,
-                                   'pin': False,
-                                   'wav': False,
-                                   'alignz': False,
-                                   'smiles': False,
-                                   'inpbox': False,
-                                   'random': False  # True
-                                   },
-                         #'density': {'names' : []}  # default {'ANY', 'ALL'}
-                         'density': {'names' : 'NONE'}  # default {'ANY', 'ALL'}
-                         }
+    _options = {  # INPUT path/file
+        # AB: default: the full file name is expected
+        # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
+        "input": {
+            "path": ".",  # 'inp'          # default
+            "file": "config_inp.gro",  # default
+            "base": None,  # 'config_inp'  # default
+            "ext": None,  # '.gro'        # default
+            "box": None,  # 'config.box'  # default
+            "isbase": False,  # default (auxilary)
+        },
+        # OUTPUT path/file
+        # AB: if the full file name is given, use it as is, i.e. don't add any suffices
+        # AB: if the file name base and extension are given separately, add specs-inspired suffices
+        # AB: default - the file name base and extension are dealt with separately
+        "output": {
+            "path": ".",  # 'out'             # default
+            "file": None,  # 'config_out.gro'  # default
+            "base": "config_out",  # default => 'config_out_<suffices>.gro'
+            "ext": ".gro",  # default => 'config_out_<suffices>.gro'
+            "isbase": True,  # default (auxilary)
+        },
+        # MOLECULE(s) to pick up from the input and use for creating the shape
+        "molecule": {
+            "resnm": "ANY",  # default (auxilary) {'ANY', 'ALL'}
+            "names": [],  # names of molecules / species to pick up
+            "mint": [],  # indices of interior atoms (one per molecule)
+            "mext": [],  # indices of exterior atoms (one per molecule)
+            "fracs": [],  # None,  # fractions of molecular species in the shape
+            "molids": [],  # indices of molecules / species to pick up
+            "molid": 1,  # index of the first input molecule to pick up (deprecated?)
+            "npick": 1,  # how many molecules to pick up (deprecated?)
+            #'smiles' : []  # AB: consider adding SMILES directly in YAML input
+        },
+        # SHAPE specs
+        "shape": {
+            "type": "ring",  # default (see _shapes above)
+            "radius": 0.25,  # internal radius of the shape / nm
+            "lring": 0,  # number of molecules in the largest (equatorial) ring
+            "turns": 0,  # number of turns (rings) in ball and rod shapes
+            "nmols": 0,  # number of molecules in (inner) ball shape
+            "layers": [
+                1,
+                1,
+                1,
+            ],  # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
+            "nstep": 0,
+            "fill": "rings0",  # type of molecules' placement on the surface ['rings','area','fibo','mesh']
+            "origin": "cog",  # the origin is either COG, COM or COB (center of bounding box)
+            "offset": [],  # the origin is either COG, COM or COB (center of bounding box)
+        },
+        # PITCH ANGLES for molecules or other subunits within the shape
+        "angle": {"alpha": 0.0, "theta": 0.0},
+        # MEMBRANE parameters
+        "membrane": {"nside": 10, "zsep": 0},
+        # AUXILARY parameters
+        "other": {
+            "minDist": 0.5,  # default min distance between bone atoms / nm
+            "slvBuff": 1.0,  # default solvation buffer around the shape / nm
+            "nlatt": 0,
+            "nlatx": 0,
+            "nlaty": 0,
+            "nlatz": 0,
+            "ldpd": 0.1,  # DPD length unit / nm (defaults to 0.1 to assume angstroms in use)
+        },
+        # FLAGS
+        "flags": {
+            "fxz": False,
+            "rev": False,
+            "pin": False,
+            "wav": False,
+            "alignz": False,
+            "smiles": False,
+            "inpbox": False,
+            "random": False,  # True
+        },
+        #'density': {'names' : []}  # default {'ANY', 'ALL'}
+        "density": {"names": "NONE"},  # default {'ANY', 'ALL'}
+    }
     return _options
 
 
 class TestOptionsSerDes:
     def test_serialize(self, input_params_options):
         # default dict of inputs from shapes.basics.input:175-247
-        
-        serialize_output = OptionsSerDes._serialize(ShapeOptions(), InputOutputOptions(), MoleculeOptions())
+
+        serialize_output = OptionsSerDes._serialize(
+            ShapeOptions(), InputOptions(), OutputOptions(), MoleculeOptions()
+        )
+
+        # the requirements for lring and nmols were changed, so we're updating
+        input_params_options["shape"]["lring"] = 3
 
         assert input_params_options == serialize_output
 
     def test_deserialize(self, input_params_options):
         # default dict of inputs from shapes.basics.input:175-247
         default_shape_options = ShapeOptions()
-        default_io_options = InputOutputOptions()
+        default_i_options = InputOptions()
+        default_o_options = OutputOptions()
         default_mol_options = MoleculeOptions()
 
         deserialize_output = OptionsSerDes._deserealize(input_params_options)
 
         assert default_shape_options == deserialize_output[0]
-        assert default_io_options == deserialize_output[1]
-        assert default_mol_options == deserialize_output[2]
+        assert default_i_options == deserialize_output[1]
+        assert default_o_options == deserialize_output[2]
+        assert default_mol_options == deserialize_output[3]
 
 
 if __name__ == "__main__":

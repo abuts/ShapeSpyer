@@ -16,6 +16,7 @@ from shapes.basics.defaults import (
     ShapeName,
     ShapeOrigin,
 )
+from shapes.basics.defaults import SerDesKeys as sdk
 from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
 
@@ -171,6 +172,16 @@ class Shape:
         """Constructor method"""
         self.name = name if name is not None else ShapeName.RING
 
+    def __eq__(self, other) -> bool:
+        """Comparison mehtod override"""
+        if other is None:
+            return False
+        return vars(self) == vars(other)
+
+    def __hash__(self):
+        """Hashing mehtod override"""
+        return hash(vars(self).values())
+
     @property
     def name(self) -> ShapeName:
         """Getter for a shape name
@@ -207,9 +218,11 @@ class Shape:
         self.__name = value
 
     def __repr__(self) -> str:
+        """Representation mehtod override"""
         return f"<{self.__class__.__name__}:{self.name}>"
 
     def __str__(self) -> str:
+        """String mehtod override"""
         return self.name.name
 
     @property
@@ -511,38 +524,54 @@ class ShapeOptions(ValidatedAttrs):
         super().__init__()
         self.__shape = Shape()
         self.__dmin = Defaults.Other.MIN_DIST
-        self.__cavr = Defaults.Shape.CAVR
         self.__fill = Defaults.Shape.FILL
-        self.__random = Defaults.Flags.RANDOM
-        self.__layers: Tuple[Union[int, float], ...] = Defaults.Shape.LAYERS
-        self.__turns: int = Defaults.Shape.TURNS
         self.__nstep: int = Defaults.Shape.NSTEP
+        self.__layers: Tuple = Defaults.Shape.LAYERS
+        self.__cavr = Defaults.Shape.CAVR
+
+        self.turns = Defaults.Shape.TURNS
+        self.origin = Defaults.Shape.ORIGIN
+        self.offset: Tuple = Defaults.Shape.OFFSET
 
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
-        self.origin: ShapeOrigin = Defaults.Shape.ORIGIN
-        self.offset: tuple = Defaults.Shape.OFFSET
+
         self.nside: int = Defaults.Membrane.NSIDE
+        self.zsep: float = Defaults.Membrane.ZSEP
+
         self.slv_buff: float = Defaults.Other.SLV_BUFF
-        self.zsep: float = Defaults.Other.ZSEP
         self.nlatt: int = Defaults.Other.NLATT
         self.nlatx: int = Defaults.Other.NLATX
         self.nlaty: int = Defaults.Other.NLATY
         self.nlatz: int = Defaults.Other.NLATZ
         self.ldpd: float = Defaults.Other.LDPD
+
         self.fxz: bool = Defaults.Flags.FXZ
         self.rev: bool = Defaults.Flags.REV
         self.wav: bool = Defaults.Flags.WAV
-        self.alignz: bool = Defaults.Flags.ALLIGNZ
+        self.alignz: bool = Defaults.Flags.ALIGNZ
         self.smiles: bool = Defaults.Flags.SMILES
         self.inpbox: bool = Defaults.Flags.INPBOX
+        self.random = Defaults.Flags.RANDOM
+
         self.density: str = Defaults.Density.NAMES
 
         self._register_dependency(
             "shape", "dmin", "cavr", "random", "layers", "fill"
         )
+        self._register_dependency("layers", "shape")
         self._register_dependency("fill", "cavr")
         self._register_dependency("dmin", "cavr")
+
+    def __eq__(self, other) -> bool:
+        """Comparison mehtod override"""
+        if other is None:
+            return False
+        return vars(self) == vars(other)
+
+    def __hash__(self):
+        """Hashing mehtod override"""
+        return hash(vars(self).values())
 
     def set_from_input(self, input_parser: InputParser):
         """Temporary method to take in parameters from ``InputParser``. After
@@ -952,145 +981,307 @@ class ShapeOptions(ValidatedAttrs):
 
 
 @dataclass
-class InputOutputOptions:
-    input_path: str
-    input_file_name: str
-    input_file_base_name: str
-    input_file_extension: str
-    input_box: tuple
-    input_flag_is_base: bool
-    output_path: str
-    output_file_name: str
-    output_file_base_name: str
-    output_file_extension: str
-    output_flag_is_base: bool
+class InputOptions:
+    """Class dedicated to storing options for input handling"""
+
+    path: str = Defaults.Input.PATH
+    file: str = Defaults.Input.FILE
+    base: Union[str, None] = Defaults.Input.BASE
+    ext: Union[str, None] = Defaults.Input.EXT
+    box: Union[str, None] = Defaults.Input.BOX
+    is_base: bool = Defaults.Input.IS_BASE
+
+
+@dataclass
+class OutputOptions:
+    """Class dedicated to storing options for output handling"""
+
+    path: str = Defaults.Output.PATH
+    file: Union[str, None] = Defaults.Output.FILE
+    base: str = Defaults.Output.BASE
+    ext: str = Defaults.Output.EXT
+    is_base: bool = Defaults.Output.IS_BASE
 
 
 @dataclass
 class MoleculeOptions:
-    resnm: ResNM
-    names: tuple
-    mint: tuple
-    mext: tuple
-    fracs: tuple
-    molids: tuple
-    molid: int
-    npick: int
+    """Class dedicated to storing options from molecule info parsing"""
+
+    resnm: ResNM = Defaults.Molecule.RESNM
+    names: tuple = Defaults.Molecule.NAMES
+    mint: tuple = Defaults.Molecule.MINT
+    mext: tuple = Defaults.Molecule.MEXT
+    fracs: tuple = Defaults.Molecule.FRACS
+    molids: tuple = Defaults.Molecule.MOLIDS
+    molid: int = Defaults.Molecule.MOLID
+    npick: int = Defaults.Molecule.NPICK
 
 
 class OptionsSerDes:
-    @staticmethod
-    def _write_file(options: Dict, file_name: str) -> None:
-        if os.path.isfile(file_name):
-            logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
-
-        with open(file_name, "w", encoding="utf-8") as fstream:
-            yaml.dump(options, fstream, default_flow_style=False)
+    """Serialize and deserialize options objects"""
 
     @staticmethod
     def _serialize(
         shape_options: ShapeOptions,
-        io_options: InputOutputOptions,
+        input_options: InputOptions,
+        output_options: OutputOptions,
         mol_options: MoleculeOptions,
     ) -> Dict:
+        """Serialize options objects
+
+        Parameters
+        ----------
+        shape_options : ShapeOptions
+            shape options
+        input_options : InputOptions
+            input options
+        output_options : OutputOptions
+            output options
+        mol_options : MoleculeOptions
+            molecule options
+
+        Returns
+        -------
+        Dict
+            Serealized data from options objects
+        """
         return {
-            "input": {
-                "path": io_options.input_path,
-                "file": io_options.input_file_name,
-                "base": io_options.input_file_base_name,
-                "ext": io_options.input_file_extension,
-                "box": io_options.input_box,
-                "isbase": io_options.input_flag_is_base,
+            sdk.INPUT: {
+                sdk.Input.PATH: input_options.path,
+                sdk.Input.FILE: input_options.file,
+                sdk.Input.BASE: input_options.base,
+                sdk.Input.EXT: input_options.ext,
+                sdk.Input.BOX: input_options.box,
+                sdk.Input.IS_BASE: input_options.is_base,
             },
-            "output": {
-                "path": io_options.output_path,
-                "file": io_options.output_file_name,
-                "base": io_options.output_file_base_name,
-                "ext": io_options.output_file_extension,
-                "isbase": io_options.output_flag_is_base,
+            sdk.OUTPUT: {
+                sdk.Output.PATH: output_options.path,
+                sdk.Output.FILE: output_options.file,
+                sdk.Output.BASE: output_options.base,
+                sdk.Output.EXT: output_options.ext,
+                sdk.Output.IS_BASE: output_options.is_base,
             },
-            "molecule": {
-                "resnm": mol_options.resnm.name,
-                "names": list(mol_options.names),
-                "mint": list(mol_options.mint),
-                "mext": list(mol_options.mext),
-                "fracs": list(mol_options.fracs),
-                "molids": list(mol_options.molids),
-                "molid": mol_options.molid,
-                "npick": mol_options.npick,
+            sdk.MOLECULE: {
+                sdk.Molecule.RESNM: mol_options.resnm.name,
+                sdk.Molecule.NAMES: list(mol_options.names),
+                sdk.Molecule.MINT: list(mol_options.mint),
+                sdk.Molecule.MEXT: list(mol_options.mext),
+                sdk.Molecule.FRACS: list(mol_options.fracs),
+                sdk.Molecule.MOLIDS: list(mol_options.molids),
+                sdk.Molecule.MOLID: mol_options.molid,
+                sdk.Molecule.NPICK: mol_options.npick,
             },
-            "shape": {
-                "type": str(shape_options.shape),
-                "radius": shape_options.cavr,
-                "lring": shape_options.lring,
-                "turns": shape_options.turns,
-                "nmols": shape_options.nmols,
-                "layers": list(shape_options.layers),
-                "nstep": shape_options.nstep,
-                "fill": shape_options.fill,
-                "origin": shape_options.origin,
-                "offset": list(shape_options.offset),
+            sdk.SHAPE: {
+                sdk.Shape.TYPE: str(shape_options.shape).lower(),
+                sdk.Shape.CAVR: shape_options.cavr,
+                sdk.Shape.LRING: shape_options.lring,
+                sdk.Shape.TURNS: shape_options.turns,
+                sdk.Shape.NMOLS: shape_options.nmols,
+                sdk.Shape.LAYERS: list(map(int, shape_options.layers)),
+                sdk.Shape.NSTEP: shape_options.nstep,
+                sdk.Shape.FILL: shape_options.fill.name.lower(),
+                sdk.Shape.ORIGIN: shape_options.origin.name.lower(),
+                sdk.Shape.OFFSET: list(shape_options.offset),
             },
-            "angle": {
-                "alpha": shape_options.alpha,
-                "theta": shape_options.theta,
+            sdk.ANGLE: {
+                sdk.Angle.ALPHA: shape_options.alpha,
+                sdk.Angle.THETA: shape_options.theta,
             },
-            "membrane": {
-                "nside": shape_options.nside,
-                "zsep": shape_options.zsep,
+            sdk.MEMBRANE: {
+                sdk.Membrane.NSIDE: shape_options.nside,
+                sdk.Membrane.ZSEP: shape_options.zsep,
             },
-            "other": {
-                "minDist": shape_options.dmin,
-                "slvBuff": shape_options.slv_buff,
-                "nlatt": shape_options.nlatt,
-                "nlatx": shape_options.nlatx,
-                "nlaty": shape_options.nlaty,
-                "nlatz": shape_options.nlatz,
-                "ldpd": shape_options.ldpd,
+            sdk.OTHER: {
+                sdk.Other.MIN_DIST: shape_options.dmin,
+                sdk.Other.SLV_BUFF: shape_options.slv_buff,
+                sdk.Other.NLATT: shape_options.nlatt,
+                sdk.Other.NLATX: shape_options.nlatx,
+                sdk.Other.NLATY: shape_options.nlaty,
+                sdk.Other.NLATZ: shape_options.nlatz,
+                sdk.Other.LDPD: shape_options.ldpd,
             },
-            "flags": {
-                "fxz": shape_options.fxz,
-                "rev": shape_options.rev,
-                "pin": shape_options.pin,
-                "wav": shape_options.wav,
-                "alignz": shape_options.alignz,
-                "smiles": shape_options.smiles,
-                "inpbox": shape_options.inpbox,
-                "random": shape_options.random,
+            sdk.FLAGS: {
+                sdk.Flags.FXZ: shape_options.fxz,
+                sdk.Flags.REV: shape_options.rev,
+                sdk.Flags.PIN: shape_options.pin,
+                sdk.Flags.WAV: shape_options.wav,
+                sdk.Flags.ALIGNZ: shape_options.alignz,
+                sdk.Flags.SMILES: shape_options.smiles,
+                sdk.Flags.INPBOX: shape_options.inpbox,
+                sdk.Flags.RANDOM: shape_options.random,
             },
-            "density": {"names": shape_options.density},
+            sdk.DENSITY: {sdk.Density.NAMES: shape_options.density},
         }
 
     @classmethod
     def dump_validated_yaml(
         cls,
         shape_options: ShapeOptions,
-        io_options: InputOutputOptions,
+        input_options: InputOptions,
+        output_options: OutputOptions,
         mol_options: MoleculeOptions,
         file_name: str = VALIDATED_OPTIONS_FILE_NAME,
     ) -> None:
-        options = cls._serialize(shape_options, io_options, mol_options)
-        cls._write_file(options, file_name)
+        """Serialize and dump into a yaml file options objects data
 
-    @staticmethod
-    def _read_file(file_name: str) -> Dict:
-        with open(file_name, "r") as fstream:
-            saved_options = yaml.safe_load(fstream)
-        return saved_options
+        Parameters
+        ----------
+        shape_options : ShapeOptions
+            shape options
+        input_options : InputOptions
+            input options
+        output_options : OutputOptions
+            output options
+        mol_options : MoleculeOptions
+            molecule options
+        file_name : str, optional
+            yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
+        """
+        options = cls._serialize(
+            shape_options, input_options, output_options, mol_options
+        )
 
-    @staticmethod
-    def _deserealize(
+        if os.path.isfile(file_name):
+            logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
+
+        with open(file_name, "w", encoding="utf-8") as fstream:
+            yaml.dump(options, fstream, default_flow_style=False)
+
+    @classmethod
+    def _deserialize(
+        cls,
         options: Dict,
-    ) -> Tuple[ShapeOptions, InputOutputOptions, MoleculeOptions]:
-        shape_options = ShapeOptions(**options)
-        io_options = InputOutputOptions(**options)
-        mol_options = MoleculeOptions(**options)
+    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+        """Deserialize a dict into different options objects
 
-        return shape_options, io_options, mol_options
+        Parameters
+        ----------
+        options : Dict
+            a dict with data for options that corresponds to the yaml structure
+
+        Returns
+        -------
+        Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]
+            options objects
+        """
+        input = options.get(sdk.INPUT, {})
+        input_options = InputOptions(
+            path=input.get(sdk.Input.PATH),
+            file=input.get(sdk.Input.FILE),
+            base=input.get(sdk.Input.BASE),
+            ext=input.get(sdk.Input.EXT),
+            box=input.get(sdk.Input.BOX),
+            is_base=input.get(sdk.Input.IS_BASE),
+        )
+
+        output = options.get(sdk.OUTPUT, {})
+        output_options = OutputOptions(
+            path=output.get(sdk.Input.PATH),
+            file=output.get(sdk.Input.FILE),
+            base=output.get(sdk.Input.BASE),
+            ext=output.get(sdk.Input.EXT),
+            is_base=output.get(sdk.Input.IS_BASE),
+        )
+
+        molecule = options.get(sdk.MOLECULE, {})
+        resnm = Defaults.Molecule.RESNM
+        if molecule.get(sdk.Molecule.RESNM):
+            resnm = ResNM[molecule.get(sdk.Molecule.RESNM).upper()]
+        mol_options = MoleculeOptions(
+            resnm=resnm,
+            names=tuple(molecule.get(sdk.Molecule.NAMES)),
+            mint=tuple(molecule.get(sdk.Molecule.MINT)),
+            mext=tuple(molecule.get(sdk.Molecule.MEXT)),
+            fracs=tuple(molecule.get(sdk.Molecule.FRACS)),
+            molids=tuple(molecule.get(sdk.Molecule.MOLIDS)),
+            molid=molecule.get(sdk.Molecule.MOLID),
+            npick=molecule.get(sdk.Molecule.NPICK),
+        )
+
+        shape_options = ShapeOptions()
+        shape = options.get(sdk.SHAPE, {})
+        if shape.get(sdk.Shape.TYPE):
+            shape_options.shape = Shape(shape.get(sdk.Shape.TYPE))
+        shape_options.cavr = shape.get(sdk.Shape.CAVR, Defaults.Shape.CAVR)
+        shape_options.turns = shape.get(sdk.Shape.TURNS, Defaults.Shape.TURNS)
+        shape_options.layers = tuple(
+            shape.get(sdk.Shape.LAYERS, Defaults.Shape.LAYERS)
+        )
+        if shape.get(sdk.Shape.FILL):
+            shape_options.fill = Fill[shape.get(sdk.Shape.FILL).upper()]
+        if shape.get(sdk.Shape.ORIGIN):
+            shape_options.origin = ShapeOrigin[
+                shape.get(sdk.Shape.ORIGIN).upper()
+            ]
+        shape_options.offset = tuple(
+            shape.get(sdk.Shape.OFFSET, Defaults.Shape.OFFSET)
+        )
+
+        angle = options.get(sdk.ANGLE, {})
+        shape_options.alpha = angle.get(sdk.Angle.ALPHA, Defaults.Angle.ALPHA)
+        shape_options.theta = angle.get(sdk.Angle.THETA, Defaults.Angle.THETA)
+
+        membrane = options.get(sdk.MEMBRANE, {})
+        shape_options.nside = membrane.get(
+            sdk.Membrane.NSIDE, Defaults.Membrane.NSIDE
+        )
+        shape_options.zsep = membrane.get(
+            sdk.Membrane.ZSEP, Defaults.Membrane.ZSEP
+        )
+
+        other = options.get(sdk.OTHER, {})
+        shape_options.dmin = other.get(
+            sdk.Other.MIN_DIST, Defaults.Other.MIN_DIST
+        )
+        shape_options.slv_buff = other.get(
+            sdk.Other.SLV_BUFF, Defaults.Other.SLV_BUFF
+        )
+        shape_options.nlatt = other.get(sdk.Other.NLATT, Defaults.Other.NLATT)
+        shape_options.nlatx = other.get(sdk.Other.NLATX, Defaults.Other.NLATX)
+        shape_options.nlaty = other.get(sdk.Other.NLATY, Defaults.Other.NLATY)
+        shape_options.nlatz = other.get(sdk.Other.NLATZ, Defaults.Other.NLATZ)
+        shape_options.ldpd = other.get(sdk.Other.LDPD, Defaults.Other.LDPD)
+
+        flags = options.get(sdk.FLAGS, {})
+        shape_options.fxz = flags.get(sdk.Flags.FXZ, Defaults.Flags.FXZ)
+        shape_options.rev = flags.get(sdk.Flags.REV, Defaults.Flags.REV)
+        shape_options.wav = flags.get(sdk.Flags.WAV, Defaults.Flags.WAV)
+        shape_options.alignz = flags.get(
+            sdk.Flags.ALIGNZ, Defaults.Flags.ALIGNZ
+        )
+        shape_options.smiles = flags.get(
+            sdk.Flags.SMILES, Defaults.Flags.SMILES
+        )
+        shape_options.inpbox = flags.get(
+            sdk.Flags.INPBOX, Defaults.Flags.INPBOX
+        )
+        shape_options.random = flags.get(
+            sdk.Flags.RANDOM, Defaults.Flags.RANDOM
+        )
+
+        density = options.get(sdk.DENSITY, {})
+        shape_options.density = density.get(
+            sdk.Density.NAMES, Defaults.Density.NAMES
+        )
+
+        return shape_options, input_options, output_options, mol_options
 
     @classmethod
     def read_validated_yaml(
         cls, file_name: str = VALIDATED_OPTIONS_FILE_NAME
-    ) -> Tuple[ShapeOptions, InputOutputOptions, MoleculeOptions]:
-        saved_options = cls._read_file(file_name)
-        return cls._deserealize(saved_options)
+    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+        """Create options objects from a yaml file data
+
+        Parameters
+        ----------
+        file_name : str, optional
+            yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
+
+        Returns
+        -------
+        Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]
+            options objects
+        """
+        with open(file_name, "r") as fstream:
+            saved_options = yaml.safe_load(fstream)
+        return cls._deserialize(saved_options)

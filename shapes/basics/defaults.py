@@ -57,7 +57,8 @@ class Defaults:
         MEXT = tuple()
         FRACS = tuple()
         MOLIDS = tuple()
-        NPICK = tuple()
+        MOLID = 1
+        NPICK = 1
     class Shape:
         TYPE = ShapeName.RING
         CAVR = 0.25
@@ -74,8 +75,8 @@ class Defaults:
         THETA = 0.0
     class Membrane:
         NSIDE = 10
-    class Other:
         ZSEP = 0.0
+    class Other:
         MIN_DIST = 0.5
         SLV_BUFF = 1.0
         NLATT = 0
@@ -88,7 +89,7 @@ class Defaults:
         REV = False
         PIN = False
         WAV = False
-        ALLIGNZ = False
+        ALIGNZ = False
         SMILES = False
         INPBOX = False
         RANDOM = False
@@ -96,3 +97,80 @@ class Defaults:
         NAMES = "NONE"
 
 VALIDATED_OPTIONS_FILE_NAME = "input-dump.yaml"
+
+class SerDesKeys:
+    INPUT = "input"
+    class Input:
+        PATH = "path"
+        FILE = "file"
+        BASE = "base"
+        EXT = "ext"
+        BOX = "box"
+        IS_BASE = "isbase"
+
+    OUTPUT = "output" 
+    class Output:
+        PATH = "path"
+        FILE = "file"
+        BASE = "base"
+        EXT = "ext"
+        IS_BASE = "isbase"
+
+    MOLECULE = "molecule"
+    class Molecule:
+        RESNM = "resnm"
+        NAMES = "names"
+        MINT = "mint"
+        MEXT = "mext"
+        FRACS = "fracs"
+        MOLIDS = "molids"
+        MOLID = "molid"
+        NPICK = "npick"
+
+    SHAPE = "shape"
+    class Shape:
+        TYPE = "type"
+        CAVR = "radius"
+        LRING = "lring"
+        TURNS = "turns"
+        NMOLS = "nmols"
+        LAYERS = "layers"
+        NSTEP = "nstep"
+        FILL = "fill"
+        ORIGIN = "origin"
+        OFFSET = "offset"
+
+    ANGLE = "angle"
+    class Angle:
+        ALPHA = "alpha"
+        THETA = "theta"
+
+    MEMBRANE = "membrane"
+    class Membrane:
+        NSIDE = "nside"
+        ZSEP = "zsep"
+
+    OTHER = "other"
+    class Other:
+        MIN_DIST = "minDist"
+        SLV_BUFF = "slvBuff"
+        NLATT = "nlatt"
+        NLATX = "nlatx"
+        NLATY = "nlaty"
+        NLATZ = "nlatz"
+        LDPD = "ldpd"
+
+    FLAGS = "flags"
+    class Flags:
+        FXZ = "fxz"
+        REV = "rev"
+        PIN = "pin"
+        WAV = "wav"
+        ALIGNZ = "alignz"
+        SMILES = "smiles"
+        INPBOX = "inpbox"
+        RANDOM = "random"
+
+    DENSITY = "density"
+    class Density:
+        NAMES = "names"

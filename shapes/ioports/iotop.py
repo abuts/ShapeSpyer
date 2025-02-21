@@ -39,8 +39,8 @@ __version__ = "0.1.7 (Beta)"
 
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Dict, List, Union, Tuple, Type #, Optional #, ClassVar
-from dataclasses import dataclass, fields, asdict #, field, Field
+from typing import Any, Dict, List, Union, Tuple, Type #, Optional #, ClassVar
+from dataclasses import dataclass, fields, asdict, InitVar #, field, Field
 from math import fmod
 
 from pyasn1.type.univ import Boolean
@@ -151,8 +151,8 @@ def update_from_dict(cls: dataclass,
 
 @dataclass
 class TopProperty(ABC):
-    name: str # = ""
-    type: str # = ""
+    # name: str # = ""
+    # type: str # = ""
 
     # AB: if needed, block instantiating this *abstract* class:
     # def __new__(cls, *args, **kwargs):
@@ -179,6 +179,23 @@ class TopProperty(ABC):
 
     def update_from_dict(self, prop_dict: Dict = None, optional: List[str] = None):
         pass
+
+    def __getitem__(self, key: str):
+        return getattr(self, key)
+
+    def __setitem__(self, key: str, value: Any = None):
+        setattr(self, key, value)
+
+    def get(self, key: str, default: Any = None):
+        item = getattr(self, key)
+        if item:
+            return item
+        else:
+            return default
+
+    def set(self, key: str, value: Any = None):
+        item = setattr(self, key, value)
+
 # end of class TopProperty(ABC)
 
 
@@ -198,15 +215,32 @@ class TopAtom(TopProperty):
 
     def update_from_dict(self, prop_dict: Dict = None, optional: List[str] = None):
         return update_from_dict(self, prop_dict, optional)
+
+    # def __getitem__(self, key: str): #, default):
+    #     item = getattr(self, key)
+    #     if item:
+    #         return item
+    #     else:
+    #         return None #default
+    #
+    # def get(self, key: str, default: Any = None):
+    #     item = getattr(self, key)
+    #     if item:
+    #         return item
+    #     else:
+    #         return default
+
 # end of dataclass TopAtom
 
 
 @dataclass
-class TopIndxProp(TopProperty):
-    name: str # = ""
-    type: str # = ""
-    indx: Tuple[int, ...] # = (-1,-1,)
-    func: List # = [1]  # [int, float, ...]
+class TopIndices(TopProperty):
+    #nids: InitVar[int] # number of indices
+    indx: Tuple[int, ...] = None
+    func: int = -1  # function index
+    fprm: Tuple[float, ...] = None # fundction pamameters
+    name: str = ""
+    type: str = ""
 
     # @classmethod
     # def is_valid_dict(cls, prop_dict: Dict = None):
@@ -214,25 +248,38 @@ class TopIndxProp(TopProperty):
 
     def update_from_dict(self, prop_dict: Dict = None, optional: List[str] = None):
         return update_from_dict(self, prop_dict, optional)
-# end of dataclass TopIndxProp
+
+    def getNindx(self) -> int:
+        if isinstance(self.indx, tuple):
+            return len(self.indx)
+        else:
+            return 0
+
+    def getNfprm(self) -> int:
+        if isinstance(self.fprm, tuple):
+            return len(self.fprm)
+        else:
+            return 0
+
+# end of dataclass TopIndices
 
 
 @dataclass
-class TopBond(TopIndxProp):
+class TopBond(TopIndices):
     #name: str # = ""
     #type: str # = ""
     indx: Tuple[int, int]
     func: List # = [1]  # [int, float, ...]
 
 @dataclass
-class TopAngle(TopIndxProp):
+class TopAngle(TopIndices):
     #name: str # = ""
     #type: str # = ""
     indx: Tuple[int, int, int]
     func: List # = [1]  # [int, float, ...]
 
 @dataclass
-class TopDihedral(TopIndxProp):
+class TopDihedral(TopIndices):
     #name: str # = ""
     #type: str # = ""
     indx: Tuple[int, int, int, int]
@@ -251,10 +298,10 @@ class TopologyParameters:
     nrexcl: int = 3
     remarks: List[str] = None
     atoms: List[TopAtom] = None
-    bonds: List[TopIndxProp] = None
-    angles: List[TopIndxProp] = None
-    dihedrals: List[TopIndxProp] = None
-    impropers: List[TopIndxProp] = None
+    bonds: List[TopIndices] = None
+    angles: List[TopIndices] = None
+    dihedrals: List[TopIndices] = None
+    impropers: List[TopIndices] = None
 
     # atoms: List[Dict] = None
     # bonds: List[Dict] = None
@@ -387,8 +434,8 @@ class Topology(ioFile, ABC):
         """Get residues list."""
         unique_residues = {}
         for atom in self.parameters.atoms:
-            atom_dict = atom.to_dict()
-            res_info = atom_dict.get("residue", {})
+            #atom_dict = atom.to_dict()
+            res_info = atom.get("residue", {})
             res_name = res_info.get("name", "")
             res_id = res_info.get("indx", 0)
             key = (res_name, res_id)
@@ -402,7 +449,7 @@ class Topology(ioFile, ABC):
         seen = set()
         names = []
         for atom in self.parameters.atoms:
-            res_name = atom.to_dict().get("residue", {}).get("name", "")
+            res_name = atom.get("residue", {}).get("name", "")
             if res_name not in seen:
                 seen.add(res_name)
                 names.append(res_name)
@@ -427,14 +474,14 @@ class Topology(ioFile, ABC):
 
     @property
     #def bonds(self) -> List[Dict]:
-    def bonds(self) -> List[TopIndxProp]:
+    def bonds(self) -> List[TopIndices]:
         """Get bonds list."""
         return self.parameters.bonds
 
     @bonds.setter
     def bonds(self,
-              vbonds: List[TopIndxProp],
-              copy = False) -> List[TopIndxProp]:
+              vbonds: List[TopIndices],
+              copy = False) -> List[TopIndices]:
         """Set bonds list."""
         if self.is_valid_indx_list(vbonds, 2):
             if copy:
@@ -444,14 +491,14 @@ class Topology(ioFile, ABC):
 
     @property
     #def angles(self) -> List[Dict]:
-    def angles(self) -> List[TopIndxProp]:
+    def angles(self) -> List[TopIndices]:
         """Get angles list."""
         return self.parameters.angles
 
     @angles.setter
     def angles(self,
-               vangles: List[TopIndxProp],
-               copy = False) -> List[TopIndxProp]:
+               vangles: List[TopIndices],
+               copy = False) -> List[TopIndices]:
         """Set angles list."""
         if self.is_valid_indx_list(vangles, 3):
             if copy:
@@ -461,14 +508,14 @@ class Topology(ioFile, ABC):
 
     @property
     #def dihedrals(self) -> List[Dict]:
-    def dihedrals(self) -> List[TopIndxProp]:
+    def dihedrals(self) -> List[TopIndices]:
         """Get dihedrals list."""
         return self.parameters.dihedrals
 
     @dihedrals.setter
     def dihedrals(self,
-                  vangles: List[TopIndxProp],
-                  copy: bool = False) -> List[TopIndxProp]:
+                  vangles: List[TopIndices],
+                  copy: bool = False) -> List[TopIndices]:
         """Set dihedrals list."""
         if self.is_valid_indx_list(vangles, 4):
             if copy:
@@ -478,14 +525,14 @@ class Topology(ioFile, ABC):
 
     @property
     #def impropers(self) -> List[Dict]:
-    def impropers(self) -> List[TopIndxProp]:
+    def impropers(self) -> List[TopIndices]:
         """Get impropers list."""
         return self.parameters.impropers
 
     @impropers.setter
     def impropers(self,
-                  vangles: List[TopIndxProp],
-                  copy: bool = False) -> List[TopIndxProp]:
+                  vangles: List[TopIndices],
+                  copy: bool = False) -> List[TopIndices]:
         """Set impropers list."""
         if self.is_valid_indx_list(vangles, 4):
             if copy:
@@ -494,15 +541,15 @@ class Topology(ioFile, ABC):
                 self.parameters.angles = vangles
 
     def is_valid_indx_list(self,
-                           props: List[TopIndxProp],
+                           props: List[TopIndices],
                            nidx: int = 2) -> bool:
         is_valid = ( isinstance(props, list) and len(props) > 0 )
         if is_valid:
             for vprop in props:
                 tprop = vprop #.copy()
                 if isinstance(vprop, dict):
-                    tprop = TopIndxProp(**vprop)
-                if not self.is_valid_TopIndxProp(tprop, nidx):
+                    tprop = TopIndices(**vprop)
+                if not self.is_valid_indx(tprop, nidx):
                     is_valid = False
                     break
         else:
@@ -510,10 +557,10 @@ class Topology(ioFile, ABC):
             raise ValueError(f"Invalid atom indices list: {props}")
         return is_valid
 
-    def is_valid_TopIndxProp(self, topProp: TopIndxProp = None, nidx: int = 2) -> bool:
-        is_valid = isinstance(topProp, TopIndxProp)
+    def is_valid_indx(self, topProp: TopIndices = None, nidx: int = 2) -> bool:
+        is_valid = isinstance(topProp, TopIndices)
         if not is_valid:
-            raise TypeError(f"Not a TopIndxProp: {topProp}")
+            raise TypeError(f"Not a TopIndices: {topProp}")
         if len(topProp.indx) != nidx:
             raise TypeError(f"Invalid number of indices: "
                             f"{len(topProp.indx)} =/= {nidx}")
@@ -871,7 +918,7 @@ class ITPTopology(Topology):
 
     def _parse_indices(self,
                        line: str = "",
-                       container: List[TopIndxProp] = None,
+                       container: List[TopIndices] = None,
                        nids: int = 0
                        ) -> None:
         """
@@ -883,11 +930,11 @@ class ITPTopology(Topology):
         line : str
             Input line containing indices and function parameters
         container : List[Dict]
-            A uniform list of `TopIndxProp` objects corresponding
+            A uniform list of `TopIndices` objects corresponding
             to bonds, angles or dihedrals
         nids : int
             Expected number of indices on the input line to fill in
-            `indx` field in `TopIndxProp` objects
+            `indx` field in `TopIndices` objects
 
         Raises
         ------
@@ -926,11 +973,12 @@ class ITPTopology(Topology):
 
         if all( -1 < idx < len(self.parameters.atoms) for idx in indices):
             container.append(
-                TopIndxProp(
+                TopIndices(
                     name = "-".join(names),
                     type = "-".join(types),
                     indx = tuple(indices[:nids]),
-                    func = fparams
+                    func = fparams[0],
+                    fprm = tuple(fparams[1:])
                 )
             )
             # print(f"Added: {container[-1]} (nids = {nids})")
@@ -1073,6 +1121,14 @@ class ITPTopology(Topology):
         self._fio.write("\n")
     # end of ITPTopology._write_atoms()
 
+    def _fparams_str(self, func: int = -1, fparams: tuple = None) -> None:
+        fline = f"{func:>3} "
+        if fparams and isinstance(fparams, tuple): # Union[Tuple, List]):
+            for p in fparams:
+                fline += "".join('{:>10.4f}'.format(p))
+            fline += "\n"
+        return fline
+
     def _write_bonds(self) -> None:
         """
         Writes [bonds] section to ITP file.
@@ -1096,17 +1152,24 @@ class ITPTopology(Topology):
                     self.atoms[idx2].name not in bond.name:
                     raise ValueError(f"Invalid bond: {bond.name}\n")
 
-                bond_line = f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
+                bond_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
+                             + self._fparams_str(bond.func, bond.fprm))
 
-                func = 1
-                if len(bond.func) == 1:
-                    func = bond.func[0]
-                    bond_line += f"{func:>3}\n"
-                elif len(bond.func) == 3:
-                    func, bmean, force = bond.func
-                    bond_line += f"{func:>3} {bmean:>10.4f} {force:>10.4f}\n"
-                else:
-                    bond_line += f"{func:>3}\n"
+                # func = bond.func
+                # bond_line += f"{func:>3} "
+                # for p in bond.fprm:
+                #     bond_line += "".join('{:>10.4f}'.format(p))
+                # bond_line += "\n"
+
+                # func = 1
+                # if len(bond.func) == 1:
+                #     func = bond.func #[0]
+                #     bond_line += f"{func:>3}\n"
+                # elif len(bond.func) == 3:
+                #     func, bmean, force = bond.func
+                #     bond_line += f"{func:>3} {bmean:>10.4f} {force:>10.4f}\n"
+                # else:
+                #     bond_line += f"{func:>3}\n"
 
                 self._fio.write(bond_line)
             else:
@@ -1154,17 +1217,25 @@ class ITPTopology(Topology):
         for angle in self.parameters.angles:
             idx1, idx2, idx3 =  angle.indx
 
-            angle_line = f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} {idx3+1:>{COL_WIDTH}d} "
+            angle_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} {idx3+1:>{COL_WIDTH}d} "
+                          + self._fparams_str(angle.func, angle.fprm))
 
-            func = 1
-            if len(angle.func) == 1:
-                func = angle.func[0]
-                angle_line += f"{func:>3d}\n"
-            elif len(angle.func) == 3:
-                func, amean, force = angle.func
-                angle_line += f"{func:>3d} {amean:>10.4} {force:>10.4f}\n"
-            else:
-                angle_line += f"{func:>3d}\n"
+            # func = angle.func
+            # if len(angle.fprm) > 0:
+            #     angle_line += (f"{func:>3} " +
+            #                   "".join('{:>10.4f}{:>10.4f}{:>10.4f}'.format(*angle.fprm)))
+            # else:
+            #     angle_line += f"{func:>3}\n"
+
+            # func = 1
+            # if len(angle.func) == 1:
+            #     func = angle.func[0]
+            #     angle_line += f"{func:>3d}\n"
+            # elif len(angle.func) == 3:
+            #     func, amean, force = angle.func
+            #     angle_line += f"{func:>3d} {amean:>10.4} {force:>10.4f}\n"
+            # else:
+            #     angle_line += f"{func:>3d}\n"
 
         # for angle in self.parameters.angles:
         #     idx1, idx2, idx3 = angle["indx"]
@@ -1206,18 +1277,26 @@ class ITPTopology(Topology):
             idx1, idx2, idx3, idx4 = dihedral.indx
 
             angle_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
-                          f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} ")
+                          f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} "
+                          + self._fparams_str(dihedral.func, dihedral.fprm))
 
-            func = 1
-            if len(dihedral.func) == 1:
-                func = dihedral.func[0]
-                angle_line += f"{func:>3d}\n"
-            elif len(dihedral.func) == 4:
-                func, amean, force1, force2  = dihedral.func
-                angle_line += f"{func:>3d} {amean:>10.4f} "
-                angle_line += f"{force1:>10.4f} {force2:>10.4f}\n"
-            else:
-                angle_line += f"{func:>3d}\n"
+            # func = dihedral.func
+            # if len(dihedral.fprm) > 0:
+            #     angle_line += (f"{func:>3} " +
+            #                   "".join('{:>10.4f}{:>10.4f}{:>10.4f}'.format(*dihedral.fprm)))
+            # else:
+            #     angle_line += f"{func:>3}\n"
+
+            # func = 1
+            # if len(dihedral.func) == 1:
+            #     func = dihedral.func[0]
+            #     angle_line += f"{func:>3d}\n"
+            # elif len(dihedral.func) == 4:
+            #     func, amean, force1, force2  = dihedral.func
+            #     angle_line += f"{func:>3d} {amean:>10.4f} "
+            #     angle_line += f"{force1:>10.4f} {force2:>10.4f}\n"
+            # else:
+            #     angle_line += f"{func:>3d}\n"
 
             self._fio.write(angle_line)
 
@@ -1270,18 +1349,27 @@ class ITPTopology(Topology):
             idx1, idx2, idx3, idx4 = improper.indx
 
             angle_line = (f"{idx1+1:>{COL_WIDTH}d} {idx2+1:>{COL_WIDTH}d} "
-                          f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} ")
+                          f"{idx3+1:>{COL_WIDTH}d} {idx4+1:>{COL_WIDTH}d} "
+                          + self._fparams_str(improper.func, improper.fprm))
 
-            func = 1
-            if len(improper.func) == 1:
-                func = improper.func[0]
-                angle_line += f"{func:>3d}\n"
-            elif len(improper.func) == 4:
-                func, amean, force1, force2  = improper.func
-                angle_line += f"{func:>3d} {amean:>10.4f} "
-                angle_line += f"{force1:>10.4f} {force2:>10.4f}\n"
-            else:
-                angle_line += f"{func:>3d}\n"
+            # func = improper.func
+            # if len(improper.fprm) > 0:
+            #     angle_line += (f"{func:>3} " +
+            #                   "".join('{:>10.4f}{:>10.4f}{:>10.4f}'.format(*improper.fprm)))
+            # else:
+            #     angle_line += f"{func:>3}\n"
+
+            # func = 1
+            # if len(improper.func) == 1:
+            #     func = improper.func[0]
+            #     angle_line += f"{func:>3d}\n"
+            # elif len(improper.func) == 4:
+            #     func, amean, force1, force2  = improper.func
+            #     angle_line += f"{func:>3d} {amean:>10.4f} "
+            #     angle_line += f"{force1:>10.4f} {force2:>10.4f}\n"
+            # else:
+            #     angle_line += f"{func:>3d}\n"
+
             # if len(improper["func"]) == 1:
             #     func = improper["func"]
             #     angle_line += f"{func:>3d}\n"
@@ -1418,7 +1506,7 @@ class PSFTopology(Topology):
                 try:
                     # Handle each section
                     if current_section == "NTITLE":
-                        self._parse_ntitle(line, ntitle_count, expected_ntitle)
+                        self._parse_ntitle(line) #, ntitle_count, expected_ntitle)
                         ntitle_count += 1
                         if ntitle_count >= expected_ntitle:
                             current_section = None
@@ -1544,9 +1632,7 @@ class PSFTopology(Topology):
             #return "", 0
     # end of PSFTopology._parse_header()
 
-    def _parse_ntitle(
-        self, line: str, ntitle_count: int, expected_ntitle: int
-    ) -> None:
+    def _parse_ntitle(self, line: str) -> None:
         """
         Process a line from the NTITLE section.
 
@@ -1554,10 +1640,6 @@ class PSFTopology(Topology):
         ----------
         line : str
             Line from NTITLE section
-        ntitle_count : int
-            Current count of processed title lines
-        expected_ntitle : int
-            Expected total number of title lines
         """
         if not line.startswith("REMARKS"):
             return
@@ -1658,11 +1740,11 @@ class PSFTopology(Topology):
                 mass=mass,
                 charge=charge,
                 group=atom_id,
-                segment=segment,
                 residue={
                     "name": res_name,
                     "indx": res_indx
-                }
+                },
+                segment = segment
             )
         )
 
@@ -1709,7 +1791,7 @@ class PSFTopology(Topology):
     #def _parse_indices(self, line: str, container: List[Dict] = None, nids: int = 0) -> None:
     def _parse_indices(self,
                        line: str,
-                       container: List[TopIndxProp] = None,
+                       container: List[TopIndices] = None,
                        nids: int = 0
                        ) -> None:
         """
@@ -1759,11 +1841,12 @@ class PSFTopology(Topology):
                     # types = [self.parameters.atoms[idx]["type"] for idx in indx]
 
                     container.append(
-                        TopIndxProp(
-                            name="-".join(names),
-                            type="-".join(types),
-                            indx=tuple(indx),
-                            func=[-1]
+                        TopIndices(
+                            name = "-".join(names),
+                            type = "-".join(types),
+                            indx = tuple(indx),
+                            func = -1,
+                            fprm = None
                         )
                     )
                     # container.append(
@@ -1851,11 +1934,13 @@ class PSFTopology(Topology):
 
             self._fio.write(f"\n{len(self.dihedrals):>{COL_WIDTH}} !NPHI: dihedrals\n")
             if self.dihedrals:
-                self._write_indices_dihedrals(self.dihedrals)
+                self._write_indices(self.dihedrals, 4)  # 4 indices per line
+                #self._write_indices_dihedrals(self.dihedrals)
 
-            self._fio.write(f"\n{len(self.dihedrals):>{COL_WIDTH}} !NIMPHI: impropers\n")
+            self._fio.write(f"\n{len(self.impropers):>{COL_WIDTH}} !NIMPHI: impropers\n")
             if self.impropers:
-                self._write_indices_dihedrals(self.impropers)
+                self._write_indices(self.impropers, 4)  # 4 indices per line
+                #self._write_indices_dihedrals(self.impropers)
 
             # Write empty required sections
             for section in ["NDON: donors", "NACC: acceptors", "NNB"]:
@@ -1899,8 +1984,8 @@ class PSFTopology(Topology):
             self._fio.write(atom_line)
     # end of PSFTopology._write_atoms()
 
-    def _write_indices(self, items: List[TopIndxProp], items_per_line: int) -> None:
-        """Write grouped items (bonds or angles) to PSF file."""
+    def _write_indices(self, items: List[TopIndices], items_per_line: int) -> None:
+        """Write grouped items (bonds, angles, dihedrals or impropers) to PSF file."""
 
         line_buffer = []
         COL_WIDTH = 8
@@ -1945,7 +2030,7 @@ class PSFTopology(Topology):
             self._fio.write("\n")
     # end of PSFTopology._write_indices()
 
-    def _write_indices_dihedrals(self, dihedrals: List[TopIndxProp]) -> None:
+    def _write_indices_dihedrals(self, dihedrals: List[TopIndices]) -> None:
         """
         Write dihedral angles (proper or improper) to PSF file.
 

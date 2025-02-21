@@ -62,29 +62,34 @@ __version__ = "0.1.7 (Beta)"
 # from shapes.basics.globals import *
 
 import logging
+import os
+import sys
+
+from shapes.basics.defaults import Fill, ResNM, ShapeOrigin
+from shapes.basics.functions import pbc
 
 # all the above is imported by way of the below
 #from shapes.basics.help import *
 #from shapes.basics.globals import *
-from shapes.basics.input import *
-from shapes.basics.defaults import Fill
-from shapes.basics.options import Shape, ShapeOptions
-from shapes.basics.functions import pbc
-
+from shapes.basics.input import InputParser
+from shapes.basics.options import (
+    InputOptions,
+    MoleculeOptions,
+    OptionsSerDes,
+    OutputOptions,
+    ShapeOptions,
+)
+from shapes.designs.protolattice import Lattice
+from shapes.designs.protolayer import Bilayer
+from shapes.designs.protoshape import Ball, Ring, Rod
+from shapes.designs.smiles import Smiles, smlFile
+from shapes.ioports import ioconfig, iofield, iogro, iopdb
 from shapes.ioports.ioxyz import *
-from shapes.ioports import iogro, iopdb, ioconfig, iofield
-from shapes.stage.protovector import Vec3
-
 from shapes.stage.protoatom import Atom
+from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
 from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
-from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
-
-from shapes.designs.protoshape import Ring, Ball, Rod
-from shapes.designs.protolayer import Bilayer
-from shapes.designs.protolattice import Lattice
-from shapes.designs.smiles import smlFile, Smiles
-
+from shapes.stage.protovector import Vec3
 
 print("\n##################################################")
 print("#                                                #")
@@ -150,115 +155,111 @@ def main(argv):
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
-    #print(f"\n{sname}::main(): Initialising input parser ...")
-    inpPars = InputParser()  # AB: initialising with defaults
+    shape_options = ShapeOptions()
+    input_options = InputOptions()
+    output_options = OutputOptions()
+    molecule_options = MoleculeOptions()
+
+    inpPars = InputParser(
+        shape_options, input_options, output_options, molecule_options
+    )
     
-    print(f"\n{sname}::main(): Parsing input parameters (from CLI or YAML) ...")
-    inpPars.parseCLI(argv)
-    print(f"\n{sname}::main(): Parsing input parameters - DONE\n")
+    logger.info("Parsing input parameters (from CLI or YAML) ...")
+    try:
+        inpPars.parseCLI(argv)
+    except Exception as e:
+        logger.exception(e)
+        logger.error("FULL STOP!!!")
+        sys.exit(1)
+    logger.info("Parsing input parameters - DONE")
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - END
 
 ##### - ARGUMENTS ANALYSIS - START
-    try:
-        shape = Shape(inpPars.getShapeType())
-    except ValueError as ve:
-        logger.error(f"Unrecognised option for shape: {inpPars.getShapeType()}")
-        logger.info(f"Try: {sname} --help")
-        logger.exception(ve)
-        sys.exit(1)
-
-    options = ShapeOptions()
-    options.shape = shape
-    try:
-        options.set_from_input(inpPars)
-    except ValueError as ve:
-        logger.error("While reading input parameters there was an error: ")
-        logger.exception(ve)
-
-    # AB: retain the sign only in inpPars.getSolvBuff()
-    BUFF = abs(inpPars.getSolvBuff()) # nm - rescale for Angstroems!
+    # AB: retain the sign only in shape_options.slv_buff
+    BUFF = abs(shape_options.slv_buff) # nm - rescale for Angstroems!
 
     print(f"{sname}::main(): Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
-          f"BUFF = {BUFF}, DMIN = {options.dmin}, RMIN = {options.cavr},\n")
+          f"BUFF = {BUFF}, DMIN = {shape_options.dmin}, RMIN = {shape_options.cavr},\n")
 
-    if len(inpPars.getMolIDs()) > 0:
-        inpPars.setMolID(inpPars.getMolIDs()[0])
+    if len(molecule_options.molids) > 0:
+        molecule_options.molid = molecule_options.molids[0]
     else:
-        inpPars.delMolIDs()
-        inpPars.setMolIDs(inpPars.getMolID())
+        molecule_options.molids = [molecule_options.molid]
 
-    if len(inpPars.getMolNames()) >= 1:
-        inpPars.setMolResnm(inpPars.getMolNames()[0])   
+    if len(molecule_options.names) >= 1:
+        molecule_options.resnm = ResNM[molecule_options.names[0]]
 
-    if options.layers[0] > 1:
+    shape = shape_options.shape
+    if shape_options.layers[0] > 1:
         if shape.is_ball:
             shape.name = 'ves' # TODO check if pinned ball SHOULD reset to ves
-            print(f"\n{sname}::main(): Requested number of layers {options.layers[0]} > 1 "
+            print(f"\n{sname}::main(): Requested number of layers {shape_options.layers[0]} > 1 "
                   f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
         if not (shape.is_vesicle and not shape.is_pinned):
-            inpPars.setShapeLayers(1)
+            shape_options.layers = 1
     elif shape.is_vesicle and not shape.is_pinned:
-        inpPars.setShapeLayers(2)
+        shape_options.layers = 2
 
-    iext = inpPars.getInpFile()[-4:]
-    if inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
+    iext = input_options.file[-4:]
+    if input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
         print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in exts) and inpPars.getInpFile()[:6] != 'CONFIG' and inpPars.getInpFile()[:5] != 'FIELD':
+    if (iext not in exts) and input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
         if iext[1] == '.':
             print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG/FIELD]\n")
         else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + input_options.file + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
         sys.exit(2)
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
     if iext == ssml:
         if shape.is_smiles:
-            inpPars.setFlagSmiles(True)
+            shape_options.smiles = True
         else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + inpPars.getInpFile() +
-                  "' for shape '"+ inpPars.getShapeType() +"' - try '-i smiles.sml -s smiles' ...\n")
+            print(f"{sname}::main(): Unsupported input file-name: '" + input_options.file +
+                  "' for shape '"+ str(shape) +"' - try '-i smiles.sml -s smiles' ...\n")
             sys.exit(2)
+    molecule_options.npick
+    print(f"{sname}::main(): Requested molecule names and ids: { molecule_options.names} -> {molecule_options.resnm.name} & "
+          f"{molecule_options.molids} -> {molecule_options.molid} ({molecule_options.npick})\n")
 
-    print(f"{sname}::main(): Requested molecule names and ids: {inpPars.getMolNames()} -> {inpPars.getMolResnm()} & "
-          f"{inpPars.getMolIDs()} -> {inpPars.getMolID()} ({inpPars.getMolNpick()})\n")
+    print(f"{sname}::main(): Requested molecule 'bone' indices: {molecule_options.mint} ... {molecule_options.mext} & "
+          f"({molecule_options.npick})\n")
 
-    print(f"{sname}::main(): Requested molecule 'bone' indices: {inpPars.getMolMint()} ... {inpPars.getMolMext()} & "
-          f"({inpPars.getMolNpick()})\n")
-
-    if inpPars.getMolNpick() != len(inpPars.getMolNames()) or inpPars.getMolNpick() != len(inpPars.getMolIDs()):
-        mpick = max(len(inpPars.getMolNames()),len(inpPars.getMolIDs()))
-        print(f"{sname}::main(): Number of requested unique molecules ({inpPars.getMolNpick()}) =/= "
-              f"number of given molecule names ({len(inpPars.getMolNames())}) or "
-              f"number of given molecule indices ({len(inpPars.getMolIDs())}) - "
+    if molecule_options.npick != len(molecule_options.names) or molecule_options.npick != len(molecule_options.molids):
+        mpick = max(len(molecule_options.names),len(molecule_options.molids))
+        print(f"{sname}::main(): Number of requested unique molecules ({molecule_options.npick}) =/= "
+              f"number of given molecule names ({len(molecule_options.names)}) or "
+              f"number of given molecule indices ({len(molecule_options.molids)}) - "
               f"setting it to {mpick}")
-        inpPars.setMolNpick(mpick)
+        molecule_options.npick = mpick
 
     sfrc  = ''
     fmax  = 0
     # AB: get a copy of the input for fractions as it's going to be adjusted below!
     if not shape.can_have_fracs:
-        inpPars.delMolFracs()
+        molecule_options.fracs = []
     inpFracs = []
-    for frcs in inpPars.getMolFracs():
+
+    for frcs in molecule_options.fracs:
         inpFracs.append(frcs.copy())
     msurf = len(inpFracs)
-    print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()}")
-    if msurf > options.layers[0]:  # 2:
+    print(f"{sname}::main(): Species' fractions from input = {molecule_options.fracs}")
+    if msurf > shape_options.layers[0]:  # 2:
         # print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
         #       f"are not supported yet - FULL STOP!!!")
-        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {options.layers[0]} "
+        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {shape_options.layers[0]} "
               f"number of (mono-)layers - FULL STOP!!!")
         sys.exit(1)
     elif msurf > 0:
-        fmax = max([ len(frcs) for frcs in inpPars.getMolFracs() ])
-        if fmax > inpPars.getMolNpick():
+        fmax = max([ len(frcs) for frcs in molecule_options.fracs ])
+        if fmax > molecule_options.npick:
             print(f"{sname}::main(): Max number of species' fractions ({fmax}) > "
-                  f"number of species to be picked ({inpPars.getMolNpick()}) - FULL STOP!!!")
+                  f"number of species to be picked ({molecule_options.npick}) - FULL STOP!!!")
             sys.exit(1)
-        fmin = min([ len(frcs) for frcs in inpPars.getMolFracs() ])
+        fmin = min([ len(frcs) for frcs in molecule_options.fracs ])
         if fmin > 0:
             for frcs in inpFracs:
                 fsum = 0
@@ -274,128 +275,129 @@ def main(argv):
             sfrc = sfrc[1:]
             print(f"{sname}::main(): Species' fractions from input = {inpFracs} / "
                   f"{[ sum(frcs) for frcs in inpFracs ]} -> '{sfrc}'")
-            # print(f"{sname}::main(): Species' fractions from input = {inpPars.getMolFracs()} / "
-            #       f"{[ sum(frcs) for frcs in inpPars.getMolFracs() ]} -> '{sfrc}'")
+            # print(f"{sname}::main(): Species' fractions from input = {molecule_options.fracs} / "
+            #       f"{[ sum(frcs) for frcs in molecule_options.fracs ]} -> '{sfrc}'")
         else:
             print(f"{sname}::main(): Min number of species' fractions ({fmin}) < 2 "
-                  f"does not make sense for random placement ({inpPars.getMolNpick()}) - FULL STOP!!!")
+                  f"does not make sense for random placement ({molecule_options.npick}) - FULL STOP!!!")
             sys.exit(1)
     else:
         msurf = 1
         print(f"{sname}::main(): Number of layers to generate msurf = {msurf} "
-              f"{len(inpPars.getMolFracs())} -> {inpPars.getMolFracs()} ...")
+              f"{len(molecule_options.fracs)} -> {molecule_options.fracs} ...")
 
-    mpick = inpPars.getMolNpick()-1
+    mpick = molecule_options.npick-1
 
-    if options.random:
+    if shape_options.random:
         mpick = -mpick
 
     setname = ''
     unique = []
-    for rnm in inpPars.getMolNames():
+    for rnm in molecule_options.names:
         if rnm not in unique:
             setname += rnm+'-'
             unique.append(rnm)
     rnames = setname[:-1]
-    inpPars.setMolResnm(setname[:-1])
-    inpPars.setMolNames(unique)
+    molecule_options.resnm = ResNM[setname[:-1].upper()]
+    molecule_options.names = unique
 
-    print(f"\n{sname}::main(): names suffix = '{inpPars.getMolResnm()}' =?= '{rnames}' (rnames) "
-          f" based on unique names '{inpPars.getMolNames()}' ...")
+    print(f"\n{sname}::main(): names suffix = '{molecule_options.resnm.name}' =?= '{rnames}' (rnames) "
+          f" based on unique names '{molecule_options.names}' ...")
 
     mols_in = []
     print(f"{sname}::main(): Created {mols_in} - empty input list of species")
     mols_out = []
     print(f"{sname}::main(): Created {mols_out} - empty (output) list of species\n")
 
-    if not inpPars.getFlagSmiles():
-        for i in range(inpPars.getMolNpick()):
-            mols_out.append(MolSet(i, 0, sname=inpPars.getMolNames()[i], stype='output'))
+    if not shape_options.smiles:
+        for i in range(molecule_options.npick):
+            mols_out.append(MolSet(i, 0, sname=molecule_options.names[i], stype='output'))
             print(f"{sname}::main(): Added {mols_out[i]} to the output list of species\n")
 
 ### - Output file naming - START
-
+    
     oext = ''
-    print(f"{sname}::main(): Initial user-provided output name = {inpPars.getOutFile()}")
-    if isinstance(inpPars.getOutFile(),str):
-        if len(inpPars.getOutFile()) > 4:
+    print(f"{sname}::main(): Initial user-provided output name = {output_options.file}")
+    if isinstance(output_options.file,str):
+        if len(output_options.file) > 4:
             # MS: if directly calling file CONFIG or starts as such, assume it is DL_POLY or DL_MESO
-            if inpPars.getOutFile()[:6] == 'CONFIG':
-                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => DL_POLY/DL_MESO format")
+            if output_options.file[:6] == 'CONFIG':
+                print(f"{sname}::main(): User-provided output file name '{output_options.file}' => DL_POLY/DL_MESO format")
                 # MS: 'dummy' extension added here to avoid full file name construction below
                 #     but distinguishing between DL_POLY/DL_MESO based on any specified DPD length unit 
-                oext = sdlp if inpPars.getLenDPD()==0.1 else sdlm
-                inpPars.setOutBase(inpPars.getOutFile())
+                oext = sdlp if shape_options.ldpd == 0.1 else sdlm
+                output_options.base = output_options.file
             else:
-                oext = inpPars.getOutFile()[-4:]
-                print(f"{sname}::main(): User-provided output file name '{inpPars.getOutFile()}' => extension '{oext}'\n")
-                inpPars.setOutBase(inpPars.getOutFile()[:-4])
+                oext = output_options.file[-4:]
+                print(f"{sname}::main(): User-provided output file name '{output_options.file}' => extension '{oext}'\n")
+                output_options.base = output_options.file[:-4]
             if (oext not in exts):
                 print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
                 sys.exit(0)
-            inpPars.setOutExt(oext)
+            output_options.ext = oext
     else:
-        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+        if output_options.ext == sdlp or output_options.ext == sdlm:
             print(f"{sname}::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'")
-            fout = 'CONFIG_' + str(inpPars.getOutBase())
+            fout = 'CONFIG_' + str(output_options.base)
+            
         else: 
             print(f"{sname}::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'")
-            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-        inpPars.setOutFile(fout)
+            fout = str(output_options.base + output_options.ext)
+        output_options.file = fout
 
     if len(oext) < 4:  # the extension was provided by user separately => construct the full file name ...
-        if isinstance(inpPars.getOutBase(),str) and len(inpPars.getOutBase()) > 0:
+        if isinstance(output_options.base,str) and len(output_options.base) > 0:
             print(f"{sname}::main(): User-provided output file name base "
-                  f"'{inpPars.getOutBase()}' (given separately)")
-            if isinstance(inpPars.getOutExt(),str) and len(inpPars.getOutExt()) > 0 and inpPars.getOutExt()[0] == '.':
-                if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
+                  f"'{output_options.base}' (given separately)")
+            if isinstance(output_options.ext,str) and len(output_options.ext) > 0 and output_options.ext[0] == '.':
+                if output_options.ext == sdlp or output_options.ext == sdlm:
                     print(f"{sname}::main(): User-provided output file extension "
-                          f"'{inpPars.getOutExt()}' (given separately: will append 'CONFIG_' to beginning of file name)")
+                          f"'{output_options.ext}' (given separately: will append 'CONFIG_' to beginning of file name)")
                 else: 
                     print(f"{sname}::main(): User-provided output file extension "
-                          f"'{inpPars.getOutExt()}' (given separately or by default)")
+                          f"'{output_options.ext}' (given separately or by default)")
             else:
-                print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
+                print(f"{sname}::main(): Unsupported output file extension '{output_options.ext}' - FULL STOP!!!")
                 sys.exit(0)
         else:
-            print(f"{sname}::main(): Unsupported output file extension '{inpPars.getOutExt()}' - FULL STOP!!!")
+            print(f"{sname}::main(): Unsupported output file extension '{output_options.ext}' - FULL STOP!!!")
             sys.exit(0)
 
-        if len(inpPars.getOutExt()) > 0 and (inpPars.getOutExt() not in exts):
+        if len(output_options.ext) > 0 and (output_options.ext not in exts):
             print(
-                f"{sname}::main(): Unsupported output extension: '" + inpPars.getOutExt() + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n")
+                f"{sname}::main(): Unsupported output extension: '" + output_options.ext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n")
             sys.exit(3)
         # else :
         #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
 
         # AB: add unique solute (residue) names as a suffix to the output file name
-        #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm() + '_' + inpPars.getShapeType())
-        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getMolResnm())
+        
+        output_options.base = output_options.base + '_' + molecule_options.resnm.name
 
-        if len(inpPars.getMolMint()) > 0:
+        if len(molecule_options.mint) > 0:
             smint = ''
-            for m in inpPars.getMolMint():
+            for m in molecule_options.mint:
                 smint +=str(m) + '-'
             smint = smint[:-1]
-            inpPars.setOutBase(inpPars.getOutBase() + '_mi' + smint)
-        if len(inpPars.getMolMext()) > 0:
+            output_options.base = output_options.base + '_mi' + smint
+        if len(molecule_options.mext) > 0:
             smext = ''
-            for m in inpPars.getMolMext():
+            for m in molecule_options.mext:
                 smext +=str(m) + '-'
             smext = smext[:-1]
-            inpPars.setOutBase(inpPars.getOutBase() + '_mx' + smext)
+            output_options.base = output_options.base + '_mx' + smext
 
-        if inpPars.getMolFracs():
-            inpPars.setOutBase(inpPars.getOutBase() + '_frc' + sfrc)
-        # if inpPars.getFlagRandom():
-        #     inpPars.setOutBase(inpPars.getOutBase() + '_rnd')
+        if molecule_options.fracs:
+            output_options.base = output_options.base + '_frc' + sfrc
+        if shape_options.random:
+            output_options.base = output_options.base + '_rnd'
 
         # AB: add unique solute (residue) names as a suffix to the output file name
-        inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
+        output_options.base = output_options.base + '_' + str(shape)
 
         # AB: commenting this out because npick should be deprecated as an input parameter
         # AB: npick is now determined from the lengths of input lists, so is still used 'internally'
-        # if inpPars.getMolNpick() > 1:
+        # if molecule_options.npick > 1:
         #     #if npick != len(mint):
         #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
         #     #          f"number of 'bone' internal indices ({len(mint)})")
@@ -405,147 +407,146 @@ def main(argv):
         #     #          f"number of 'bone' external indices ({len(mext)})")
         #     #    sys.exit(1)
         #     if abs(ishape) > 5:
-        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
+        #         output_options.base = output_options.base + '_np' + str(molecule_options.npick) + '_lat' + str(shape_options.nlatx) + 'x' + str(shape_options.nlaty) + 'x' + str(shape_options.nlatz))
         #     elif ishape in {-1,-2}:
-        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()))
+        #         output_options.base = output_options.base + '_np' + str(molecule_options.npick))
         #     else:
-        #         inpPars.setOutBase(inpPars.getOutBase() + '_np' + str(inpPars.getMolNpick()) + '_lr' + str(inpPars.getShapeLring()))
+        #         output_options.base = output_options.base + '_np' + str(molecule_options.npick) + '_lr' + str(shape_options.lring))
         # elif ishape in {-1,-2}:
+        
         if shape.is_smiles or shape.is_waves:
             pass
-            #inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeType())
         elif shape.is_bilayer:
-            inpPars.setOutBase(inpPars.getOutBase() + '_ns' + str(inpPars.getNside()) + '_zsep' + str(inpPars.getZsep()))
+            output_options.base = output_options.base + '_ns' + str(shape_options.nside) + '_zsep' + str(shape_options.zsep)
         elif shape.is_lattice:
-            inpPars.setOutBase(inpPars.getOutBase() + '_lat' + str(inpPars.getNlatx()) + 'x' + str(inpPars.getNlaty()) + 'x' + str(inpPars.getNlatz()))
-        elif options.lring + options.nmols > 1:
-            if options.lring > 1:
-                inpPars.setOutBase(inpPars.getOutBase()+ '_lr' + str(options.lring))
-            if options.layers[0] > 2:
-                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(options.layers[0]))
-            elif not shape.is_vesicle and options.layers[0] > 1:
-                inpPars.setOutBase(inpPars.getOutBase() + '_ml' + str(options.layers[0]))
+            output_options.base = output_options.base + '_lat' + str(shape_options.nlatx) + 'x' + str(shape_options.nlaty) + 'x' + str(shape_options.nlatz)
+        elif shape_options.lring + shape_options.nmols > 1:
+            if shape_options.lring > 1:
+                output_options.base = output_options.base+ '_lr' + str(shape_options.lring)
+            if shape_options.layers[0] > 2:
+                output_options.base = output_options.base + '_ml' + str(shape_options.layers[0])
+            elif not shape.is_vesicle and shape_options.layers[0] > 1:
+                output_options.base = output_options.base + '_ml' + str(shape_options.layers[0])
         else:
-            rm = round(options.cavr * 10., 2)
+            rm = round(shape_options.cavr * 10., 2)
             srm = "{:<5}".format(rm).strip().rstrip('0')
             if srm[-1:] == '.': srm = srm[:-1]
-            inpPars.setOutBase(inpPars.getOutBase() + '_cr' + srm + 'A')
+            output_options.base = output_options.base + '_cr' + srm + 'A'
 
-        if inpPars.getShapeTurns() == -1: inpPars.setShapeTurns(1)
+        if shape_options.turns == -1: 
+            shape_options.turns = 1
 
-        if abs(inpPars.getShapeTurns()) > 1:  # non-default TURNS (for a 'rod')
-            inpPars.setOutBase(inpPars.getOutBase() + '_nt' + str(inpPars.getShapeTurns()))
+        if abs(shape_options.turns) > 1:  # non-default TURNS (for a 'rod')
+            output_options.base = output_options.base + '_nt' + str(shape_options.turns)
         # AB: deprecated - ?
-        # if inpPars.getShapeTurns() > 1:
-        #     inpPars.setOutBase(inpPars.getOutBase() + '_ndte' + str(inpPars.getShapeTurns()))
-        # elif inpPars.getShapeTurns() < -1:
-        #     inpPars.setOutBase(inpPars.getOutBase() + '_ndto' + str(abs(inpPars.getShapeTurns())))
-        #     inpPars.setShapeNstep(0)
-        # if inpPars.getShapeNstep() > 0:
-        #     inpPars.setOutBase(inpPars.getOutBase() + '_nstu' + str(inpPars.getShapeNstep()))
-        # elif inpPars.getShapeNstep() < 0:
-        #     inpPars.setOutBase(inpPars.getOutBase() + '_nstd' + str(abs(inpPars.getShapeNstep())))
+        # if shape_options.turns > 1:
+        #     output_options.base = output_options.base + '_ndte' + str(shape_options.turns)
+        # elif shape_options.turns < -1:
+        #     output_options.base = output_options.base + '_ndto' + str(abs(shape_options.turns))
+        #     shape_options.nstep = 0
+        
+        # if shape_options.nstep > 0:
+        #     output_options.base = output_options.base + '_nstu' + str(shape_options.nstep)
+        # elif shape_options.nstep < 0:
+        #     output_options.base = output_options.base + '_nstd' + str(abs(shape_options.nstep))
 
-        if options.alpha > TINY:  # non-default LEFT
-            inpPars.setOutBase(inpPars.getOutBase() + '_azml' + str(options.alpha))
-        elif options.alpha < -TINY:  # non-default RIGHT
-            inpPars.setOutBase(inpPars.getOutBase() + '_azmr' + str(abs(options.alpha)))
+        if shape_options.alpha > TINY:  # non-default LEFT
+            output_options.base = output_options.base + '_azml' + str(shape_options.alpha)
+        elif shape_options.alpha < -TINY:  # non-default RIGHT
+            output_options.base = output_options.base + '_azmr' + str(abs(shape_options.alpha))
 
-        if options.theta > TINY:  # non-default UP
-            inpPars.setOutBase(inpPars.getOutBase() + '_altu' + str(options.theta))
-        elif options.theta < -TINY:  # non-default DOWN
-            inpPars.setOutBase(inpPars.getOutBase() + '_altd' + str(abs(options.theta)))
+        if shape_options.theta > TINY:  # non-default UP
+            output_options.base = output_options.base + '_altu' + str(shape_options.theta)
+        elif shape_options.theta < -TINY:  # non-default DOWN
+            output_options.base = output_options.base + '_altd' + str(abs(shape_options.theta))
 
-        if options.fxz:
-            inpPars.setOutBase(inpPars.getOutBase() + '_fxz')
-        if options.rev:
-            inpPars.setOutBase(inpPars.getOutBase() + '_rev')
-        if options.pin:
-            inpPars.setOutBase(inpPars.getOutBase() + '_pin')
+        if shape_options.fxz:
+            output_options.base = output_options.base + '_fxz'
+        if shape_options.rev:
+            output_options.base = output_options.base + '_rev'
+        if shape_options.pin:
+            output_options.base = output_options.base + '_pin'
 
-        if inpPars.getFlagAlignZ():  # aligning along OZ
-            inpPars.setOutBase(inpPars.getOutBase() + '_az')
+        if shape_options.alignz:  # aligning along OZ
+            output_options.base = output_options.base + '_az'
 
-        if inpPars.getShapeOrigin() != 'cog':  # non-default origin
-            inpPars.setOutBase(inpPars.getOutBase() + '_' + inpPars.getShapeOrigin())
-
-        if len(inpPars.getShapeOffset()) > 1:
-            print(f"{sname}::main(): Required origin offset = {inpPars.getShapeOffset()}\n")
+        if shape_options.origin is not ShapeOrigin.COG:  # non-default origin
+            output_options.base = output_options.base + '_' + shape_options.origin.name
+        
+        if len(shape_options.offset) > 1:
+            print(f"{sname}::main(): Required origin offset = {shape_options.offset}\n")
             soff = ''
-            for val in inpPars.getShapeOffset():
+            for val in shape_options.offset:
                 sval = "{:<5}".format(val).strip().rstrip('0')
                 soff += sval + '-'
             soff = soff[:-1]
-            inpPars.setOutBase(inpPars.getOutBase() + '_off')
+            output_options.base = output_options.base + '_off'
 
-        #if inpPars.getMinDist() != 0.5:  # non-default options.dmin
-        if abs(options.dmin - 0.5) > TINY:  # non-default options.dmin
-            dm = options.dmin
+        #if shape_options.dmin != 0.5:  # non-default shape_options.dmin
+        if abs(shape_options.dmin - 0.5) > TINY:  # non-default shape_options.dmin
+            dm = shape_options.dmin
             if dm < 1.0:
                 dm *= 10.0
             sdm = "{:<5}".format(dm).strip().rstrip('0')
             if sdm[-1:] == '.': sdm = sdm[:-1]
-            inpPars.setOutBase(inpPars.getOutBase() + '_dm' + sdm + 'A')
+            output_options.base = output_options.base + '_dm' + sdm + 'A'
 
-        #if inpPars.getSolvBuff() != 1.0:  # non-default BUFF
-        #    sb = inpPars.getSolvBuff() * 10.0
+        #if shape_options.slv_buff != 1.0:  # non-default BUFF
+        #    sb = shape_options.slv_buff * 10.0
         if abs(BUFF - 1.0) > TINY:  # non-default BUFF
             sb = BUFF * 10.0
             sbf = "{:<5}".format(sb).strip().rstrip('0')
             if sbf[-1:] == '.': sbf = sbf[:-1]
-            inpPars.setOutBase(inpPars.getOutBase() + '_sb' + sbf + 'A')
+            output_options.base = output_options.base + '_sb' + sbf + 'A'
 
         # MS: add 'CONFIG_' to beginning of output file name if for DL_POLY/DL_MESO (don't use extension in filename)
-        if inpPars.getOutExt() == sdlp or inpPars.getOutExt() == sdlm:
-            if inpPars.getOutBase()[:6] != 'CONFIG':
-                inpPars.setOutBase('CONFIG_'+str(inpPars.getOutBase()))
-            fout = str(inpPars.getOutBase())
+        if output_options.ext == sdlp or output_options.ext == sdlm:
+            if output_options.base[:6] != 'CONFIG':
+                output_options.base = 'CONFIG_'+str(output_options.base)
+            fout = str(output_options.base)
         else:
-            fout = str(inpPars.getOutBase() + inpPars.getOutExt())
-            if len(inpPars.getOutExt()) < 1:
-                inpPars.setOutExt(fout[-4:])
-                if '.' not in inpPars.getOutExt():
-                    inpPars.setOutExt('')
+            fout = str(output_options.base + output_options.ext)
+            if len(output_options.ext) < 1:
+                output_options.ext = fout[-4:]
+                if '.' not in output_options.ext:
+                    output_options.ext = ""
 
-        print(f"\n{sname}::main(): base name = '{inpPars.getOutBase()}' => '{fout}' (fout) ...")
+        print(f"\n{sname}::main(): base name = '{output_options.base}' => '{fout}' (fout) ...")
 
-        if inpPars.getOutFile() != inpPars.getOutBase()+inpPars.getOutExt():
-        # if inpPars.getOutFile() != 'config_out.gro':
-        #     print(f"\n{sname}::main(): user-provided output file name = '{inpPars.getOutFile()}'")
+        if output_options.file != output_options.base+output_options.ext:
+        # if output_options.file != 'config_out.gro':
+        #     print(f"\n{sname}::main(): user-provided output file name = '{output_options.file}'")
         # else:
             # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_' to beginning instead
-            if inpPars.getOutExt() == sdlp or inpPars.getOutExt()==sdlm:
-                inpPars.setOutFile(inpPars.getOutBase())
+            if output_options.ext == sdlp or output_options.ext==sdlm:
+                output_options.file = output_options.base
             else:
-                inpPars.setOutFile(inpPars.getOutBase()+inpPars.getOutExt())
-            print(f"\n{sname}::main(): input-based output file name = '{inpPars.getOutFile()}'")
-
-    #oext = inpPars.getOutExt()
+                output_options.file = output_options.base + output_options.ext
+            print(f"\n{sname}::main(): input-based output file name = '{output_options.file}'")
 
     ### - Output file naming - DONE
 
-    rmin = options.cavr  # min radius of the interior surface
-    #rmin = max(inpPars.getShapeRadius(), options.dmin * inpPars.getShapeLring() / TwoPi)
-    print(f"{sname}::main(): Using Nmol = " + str(max(options.lring, options.nmols)))  # \n")
-    print(f"{sname}::main(): Using Nlay = " + str(options.layers[0]))  # \n")
-    print(f"{sname}::main(): Using Dmin = " + str(options.dmin) + " for min separation between heavy atoms")  # \n")
+    rmin = shape_options.cavr  # min radius of the interior surface
+    #rmin = max(shape_options.cavr, shape_options.dmin * shape_options.lring / TwoPi)
+    print(f"{sname}::main(): Using Nmol = " + str(max(shape_options.lring, shape_options.nmols)))  # \n")
+    print(f"{sname}::main(): Using Nlay = " + str(shape_options.layers[0]))  # \n")
+    print(f"{sname}::main(): Using Dmin = " + str(shape_options.dmin) + " for min separation between heavy atoms")  # \n")
     print(f"{sname}::main(): Using Rmin = " + str(rmin) + " for target internal radius (if applicable)")  # \n")
-    print(f"{sname}::main(): Using Rbuf = " + str(inpPars.getSolvBuff()) + " for solvation buffer\n")
+    print(f"{sname}::main(): Using Rbuf = " + str(shape_options.slv_buff) + " for solvation buffer\n")
 
     # AB: dump the input for reference
-    inpPars.dumpYaml()
+    OptionsSerDes.dump_validated_yaml(
+        shape_options, input_options, output_options, molecule_options
+    )
 
 ##### - ARGUMENTS ANALYSIS - DONE
 
-    ierr  = 0
     matms = 0
     natms = 0
     mmols = 0
 
     gbox = []
     cbox = []
-    cell = []
-    mesh = []
 
     # Remark / comment lines from the input file if any
     rems_inp = []
@@ -558,26 +559,26 @@ def main(argv):
     # Length / distance scaling factor (seems only needed for SMILES: A -> nm)
     #rscale = 1.0
 
-    if os.path.isdir(inpPars.getInpPath()):
+    if os.path.isdir(input_options.path):
 
-        dfinp = str(inpPars.getInpPath() + '/' + inpPars.getInpFile())
-        dfout = str(inpPars.getOutPath() + '/' + inpPars.getOutFile())
+        dfinp = str(input_options.path + '/' + input_options.file)
+        dfout = str(output_options.path + '/' + output_options.file)
 
         if os.path.isfile(dfinp):
 
-            print(f"{sname}::main(): Doing: input '" + inpPars.getInpFile() + "' => output '" + inpPars.getOutFile() + "'\n")
+            print(f"{sname}::main(): Doing: input '" + input_options.file + "' => output '" + output_options.file + "'\n")
 
             # Reading input for molecules
 
-            if inpPars.getInpFile()[-4:] == ssml:
-            #if inpPars.getFlagSmiles():
+            if input_options.file[-4:] == ssml:
+            #if shape_options.smiles:
 
                 fsml = smlFile(dfinp)
                 fsml.readInSmiles(rems_inp, smiles, snames, gbox,
-                                  inpPars.getMolNames(), inpPars.getMolIDs()) #, verbose=True)
+                                  molecule_options.names, molecule_options.molids) #, verbose=True)
                 rems_add = " from SMILES"
 
-                # if inpPars.getOutExt() == sgro:
+                # if output_options.ext == sgro:
                 #    rscale = 0.1  # angstrom -> nm
 
                 dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
@@ -609,7 +610,7 @@ def main(argv):
                                                                                                 sdkinks = dbkinks,
                                                                                                 putHatoms = True,
                                                                                                 withTopology = False, #True,
-                                                                                                alignZ = inpPars.getFlagAlignZ(),
+                                                                                                alignZ = shape_options.alignz,
                                                                                                 verbose = False))
                             print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' \n"
                                   f" {mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])} ...\n")
@@ -635,10 +636,10 @@ def main(argv):
                         print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                               f" name = '{mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])} ...\n")
 
-            elif inpPars.getInpFile()[-4:] == sgro:
+            elif input_options.file[-4:] == sgro:
 
                 fgro = iogro.groFile(dfinp)
-                fgro.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
+                fgro.readInMols(rems_inp, mols_in, gbox, tuple(molecule_options.names), tuple(molecule_options.molids))
 
                 hbox = 0.0
                 hmax = 0.0
@@ -649,8 +650,9 @@ def main(argv):
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
 
                     cbox = np.array(gbox)
-                    inpPars.setFlagBox(True)
-                    if not inpPars.getFlagBox():
+
+                    shape_options.inpbox = True
+                    if not shape_options.inpbox:
                         gbox[0] = 0.0
                         gbox[1] = 0.0
                         gbox[2] = 0.0
@@ -658,7 +660,7 @@ def main(argv):
                     print(f"{sname}::main(): Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox) + "\n")
 
-            elif inpPars.getInpFile()[-4:] == sxyz:
+            elif input_options.file[-4:] == sxyz:
                 #TODO: REFACTOR in new style:
                 #TODO: object lists to replace arrays
                 #TODO: reading template molecules for each species from separate files
@@ -684,20 +686,21 @@ def main(argv):
                 matms = len(atms_inp)
                 natms = matms
 
-            elif inpPars.getInpFile()[:6] == 'CONFIG' or inpPars.getInpFile()[-4:] == sdlp or inpPars.getInpFile()[-4:] == sdlm:
+            elif input_options.file[:6] == 'CONFIG' or input_options.file[-4:] == sdlp or input_options.file[-4:] == sdlm:
                 #MS: currently assumes entire CONFIG file contains a single template molecule
                 #MS: molecule name either taken from user input (if provided) or given default name
                 #TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
                 fconf = ioconfig.CONFIGFile(dfinp)
-                mol_name = tuple(inpPars.getMolNames()) if len(inpPars.getMolNames())>0 else ('MOLECULE')
+                mol_name = tuple(molecule_options.names) if len(molecule_options.names)>0 else ('MOLECULE')
 
                 # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
-                lenscale = inpPars.getLenDPD()
+
+                lenscale = shape_options.ldpd
                 fconf.readInMols(rems_inp, mols_in, gbox, mol_name, lenscale)
 
-            elif inpPars.getInpFile()[:5] == 'FIELD':
+            elif input_options.file[:5] == 'FIELD':
                 #MS: reads DL_MESO FIELD file to find template molecule
                 #MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
                 #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
@@ -706,20 +709,20 @@ def main(argv):
 
                 # rescale positions to nm according to user input
 
-                lenscale = inpPars.getLenDPD()
-                ffld.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), lenscale)
+                lenscale = shape_options.ldpd
+                ffld.readInMols(rems_inp, mols_in, gbox, tuple(molecule_options.names), lenscale)
 
-            elif inpPars.getInpFile()[-4:]==spdb:
+            elif input_options.file[-4:]==spdb:
 
                 fpdb = iopdb.pdbFile(dfinp)
                 
                 # MS: automatically rescales positions and box size from angstroms to nm
                 #     (removes restriction to only use PDB files for bilayers)
                 
-                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(inpPars.getMolNames()), tuple(inpPars.getMolIDs()))
+                fpdb.readInMols(rems_inp, mols_in, gbox, tuple(molecule_options.names), tuple(molecule_options.molids))
 
                 #if ishape != 8:  # AB: any better solution?
-                #    options.dmin *= 10.0
+                #    shape_options.dmin *= 10.0
                 #    rmin *= 10.0
                 
                 #     for mols in mols_in:
@@ -731,32 +734,32 @@ def main(argv):
                 #         gbox[1] *= 0.1
                 #         gbox[2] *= 0.1
                 #         cbox = np.array(gbox)
-                #         inpPars.setFlagBox(True)
-                #         if not inpPars.getFlagBox():
+                #         shape_options.inpbox = True
+                #         if not shape_options.inpbox:
                 #             gbox[0] = 0.0
                 #             gbox[1] = 0.0
                 #             gbox[2] = 0.0
 
             else:
                 print(f"{sname}::main(): Unrecongnised input format: '" +
-                      inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
+                      output_options.file + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(2)
 
-            if not inpPars.getFlagSmiles():
+            if not shape_options.smiles:
 
 ##### - Ordering species - START
                 # AB: making sure the order of species is as specified in the input
                 slen = -1
-                if inpPars.getOutExt() == spdb: slen = 4
+                if output_options.ext == spdb: slen = 4
                 mols_inp = []
-                for i in range(len(inpPars.getMolNames())):
+                for i in range(len(molecule_options.names)):
                     for j in range(len(mols_in)):
                         if slen == 4:
-                            if (inpPars.getMolNames()[i])[:slen] == (mols_in[j][0].getName())[:slen]:
+                            if (molecule_options.names[i])[:slen] == (mols_in[j][0].getName())[:slen]:
                                 mols_inp.append(mols_in[j])
                                 mols_inp[-1].indx = i
                                 break
-                        elif inpPars.getMolNames()[i] == mols_in[j][0].getName():
+                        elif molecule_options.names[i] == mols_in[j][0].getName():
                             mols_inp.append(mols_in[j])
                             mols_inp[-1].indx = i
                             break
@@ -792,13 +795,14 @@ def main(argv):
 
 ##### - Density calculation - START
                 if shape.is_dens:
-                    #and isinstance(inpPars.getDensNames(), list) \
-                    #and len(inpPars.getDensNames()) > 0:
+                    #and isinstance(shape_options.density_names, list) \
+                    #and len(shape_options.density_names) > 0:
+                    
 
-                    print(f"\n{sname}::main(): DensNames = {inpPars.getDensNames()} - "
+                    print(f"\n{sname}::main(): DensNames = {shape_options.density_names} - "
                           f"doing density calcs ...")
 
-                    rgrid = inpPars.getDensRange()
+                    rgrid = shape_options.dens_range
 
                     rlen = 1.0
                     molsys = MolSys(sname='mols_inp', stype='input',
@@ -815,7 +819,7 @@ def main(argv):
                               f"{int(mtot)} atoms -> {molsys.getMass()} "
                               f"(isMassElems = {molsys.isMassElems})")
 
-                    #if inpPars.getInpFile()[-4:] == sgro:
+                    #if input_options.file[-4:] == sgro:
                     #rcom, rcog = molsys.getRvecs(isupdate=True)
                     rcom = molsys.items[0].getRcom(isupdate=True)
                     rcog = molsys.items[0].getRcog(isupdate=True)
@@ -847,7 +851,7 @@ def main(argv):
                     print(f"\n{sname}::main(): MolSys(inp) initial Rcom[:] = {rcom}")
                     print(f"{sname}::main(): MolSys(inp) initial Rcog[:] = {rcog}")
 
-                    if inpPars.getMolNames()[-1] == 'TIP3':
+                    if molecule_options.names[-1] == 'TIP3':
                         rcom_pbc = Vec3()
                         rcog_pbc = Vec3()
                         mass_mset= 0.0
@@ -901,9 +905,9 @@ def main(argv):
                     print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} "
                           f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(cbox)} ")
 
-                    if inpPars.getShapeOrigin() == 'cob':
+                    if shape_options.origin is ShapeOrigin.COB:
                         org = hbox
-                    elif inpPars.getShapeOrigin() == 'com':
+                    elif shape_options.origin == ShapeOrigin.COM:
                         org = rcom_pbc
                     else:
                         org = rcog_pbc
@@ -919,7 +923,7 @@ def main(argv):
                     print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} "
                           f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(cbox)} ")
 
-                    if inpPars.getMolNames()[-1] == 'TIP3':
+                    if molecule_options.names[-1] == 'TIP3':
                         rcom_pbc = Vec3()
                         rcog_pbc = Vec3()
                         mass_mset= 0.0
@@ -947,32 +951,32 @@ def main(argv):
                     rpbc = molsys.getRcogPBC(cbox)
                     print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} - total")
 
-                    inpName = inpPars.getInpFile()[:-4]
+                    inpName = input_options.file[:-4]
                     sframe  = ''
                     if 'frame' in inpName:
                         iframe = inpName.find('frame')
                         sframe = '_'+inpName[iframe:]
                         inpName= inpName[:iframe]
 
-                    fsfx = 'Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_'+inpPars.getShapeOrigin()
-                    if 'msys' in inpPars.getDensNames():
+                    fsfx = 'Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_' + shape_options.origin.name
+                    if 'msys' in shape_options.density_names:
                         inpName += fsfx+'_msys'+sframe
-                        inpPars.getDensNames().remove('msys')
+                        shape_options.density_names.remove('msys')
                         molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
-                                               clist=inpPars.getMolNames(),
-                                               dlist=inpPars.getDensNames(),
+                                               clist=molecule_options.names,
+                                               dlist=shape_options.density_names,
                                                bname=inpName)
-                                               #bname=inpPars.getInpFile()[:-4]+fsfx+'_msys')
-                    if 'mset' in inpPars.getDensNames():
+                                               #bname=input_options.file[:-4]+fsfx+'_msys')
+                    if 'mset' in shape_options.density_names:
                         inpName += fsfx+'_mset_' #+molset.name+sframe
-                        inpPars.getDensNames().remove('mset')
+                        shape_options.density_names.remove('mset')
                         for molset in molsys.items:
                             inpNameSet = inpName + molset.name + sframe
                             molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
-                                                   clist=inpPars.getMolNames(),
-                                                   dlist=inpPars.getDensNames(),
+                                                   clist=molecule_options.names,
+                                                   dlist=shape_options.density_names,
                                                    bname=inpNameSet)
-                                                   #bname=inpPars.getInpFile()[:-4]+fsfx+'_mset_'+molset.name)
+                                                   #bname=input_options.file[:-4]+fsfx+'_mset_'+molset.name)
 
                     # AB: output initial PBC config
                     mols_out = molsys.items
@@ -989,16 +993,16 @@ def main(argv):
 ##### - Backbone directors - START
                 # AB: check for the (back-)bone specs (mint/mext) and reset if needed
                 isreset_mint = False
-                if len(inpPars.getMolMint()) < len(mols_in):
-                    print(f"{sname}::main(): WARNING! number of mint indices {len(inpPars.getMolMint())} "
+                if len(molecule_options.mint) < len(mols_in):
+                    print(f"{sname}::main(): WARNING! number of mint indices {len(molecule_options.mint)} "
                           f"< {len(mols_in)} (number of species read in) - resetting ...")
-                    inpPars.delMolMint()
+                    molecule_options.mint = []
                     isreset_mint = True
                 isreset_mext = False
-                if len(inpPars.getMolMext()) < len(mols_in):
-                    print(f"{sname}::main(): WARNING! number of mext indices {len(inpPars.getMolMext())} "
+                if len(molecule_options.mext) < len(mols_in):
+                    print(f"{sname}::main(): WARNING! number of mext indices {len(molecule_options.mext)} "
                           f"< {len(mols_in)} (number of species read in) - resetting ...")
-                    inpPars.delMolMext()
+                    molecule_options.mext = []
                     isreset_mext = True
                 if shape.is_backboned: 
 
@@ -1015,14 +1019,14 @@ def main(argv):
                             # elif mols_in[m][0].name in {'CTA', 'DTA'}:
                             #     mbeg = 13  # the first C(H2) on CTAB(s)
                             # elif ...
-                            if mols_in[m][0].name in inpPars.getMolNames():
+                            if mols_in[m][0].name in molecule_options.names:
                                 for ia in range(mols_in[m][0].nitems):
                                     if mols_in[m][0][ia].name[0:1] in ['S', 'N', 'C']:
                                         mbeg = ia
                                         break
-                            inpPars.setMolMext(mbeg)
+                            molecule_options.mext.append(mbeg)
                         else:
-                            mbeg = inpPars.getMolMext()[m]
+                            mbeg = molecule_options.mext[m]
                         # MS: if using full atom model of known molecules, can immediately identify last
                         #     'heavy' atom in (back)-bone - otherwise (especially for CG representations)
                         #     need to scan through particles (backwards) to find last one with a 'heavy' atom
@@ -1034,20 +1038,20 @@ def main(argv):
                                 mend = 40  # terminal C(H3) on C(10)TAB
                             elif mols_in[m][0].name == 'DTA' and mlen == 50:
                                 mend = 46  # terminal C(H3) on C(12)TAB=DTAB
-                            elif mols_in[m][0].name in inpPars.getMolNames():
+                            elif mols_in[m][0].name in molecule_options.names:
                                 for ia in range(mols_in[m][0].nitems):
                                     if mols_in[m][0][mend - ia].name[0:1] in ['C', 'N', 'S']:
                                         mend -= ia
                                         break
-                            inpPars.setMolMint(mend)
+                            molecule_options.mint.append(mend)
                         else:
-                            mend = inpPars.getMolMint()[m]
+                            mend = molecule_options.mint[m]
 
-                        isBackOrder = options.rev
+                        isBackOrder = shape_options.rev
                         if mend < mbeg:
                             isBackOrder = not isBackOrder
-                            mend = inpPars.getMolMext()[m]
-                            mbeg = inpPars.getMolMint()[m]
+                            mend = molecule_options.mext[m]
+                            mbeg = molecule_options.mint[m]
 
                         for n in range(len(mols_in[m])):
                             mols_in[m][n].setBoneBeg(mbeg)
@@ -1055,17 +1059,17 @@ def main(argv):
                             mols_in[m][n].setBoneOrder(isBackOrder)
 
                     print(
-                        f"{sname}::main(): Setting molecule 'bone' indices: {inpPars.getMolMint()} ... {inpPars.getMolMext()} ->  "
+                        f"{sname}::main(): Setting molecule 'bone' indices: {molecule_options.mint} ... {molecule_options.mext} ->  "
                         f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
                         f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
-                        f"({inpPars.getMolNpick()} / {mpick})\n")
+                        f"({molecule_options.npick} / {mpick})\n")
 ##### - Backbone directors - DONE
 
 ##### - Shape generation - START
-                # rmin = max(inpPars.getShapeRadius(), options.dmin * inpPars.getShapeLring() / TwoPi)  # min radius of the interior surface
-                # print(f"{sname}::main(): Using Dmin = '" + str(options.dmin) + "' for min C-atom separation")  # \n")
+                # rmin = max(shape_options.cavr, shape_options.dmin * shape_options.lring / TwoPi)  # min radius of the interior surface
+                # print(f"{sname}::main(): Using Dmin = '" + str(shape_options.dmin) + "' for min C-atom separation")  # \n")
                 # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
-                # print(f"{sname}::main(): Using Rbuf = '" + str(inpPars.getSolvBuff()) + "' for solvation buffer \n")
+                # print(f"{sname}::main(): Using Rbuf = '" + str(shape_options.slv_buff) + "' for solvation buffer \n")
 
                 if shape.is_waves:  # surface placement
                 # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into shapes.designs/protoshapes.py as a class)
@@ -1076,7 +1080,7 @@ def main(argv):
                     print(f"{sname}::main(): Created atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + \
                           str(len(axyz_inp)) + " item(s) x 3\n")
 
-                    dfinp = str(inpPars.getInpPath() + '/' + fwav)
+                    dfinp = str(input_options.path + '/' + fwav)
                     read_mol_xyz(dfinp, rems_inp, atms_inp, axyz_inp)
 
                     matms = len(atms_inp)
@@ -1115,7 +1119,7 @@ def main(argv):
                             dxyz2 = (axyz_inp[ia][0]-axyz_inc[ib][0])**2 + \
                                     (axyz_inp[ia][1]-axyz_inc[ib][1])**2 + \
                                     (axyz_inp[ia][2]-axyz_inc[ib][2])**2
-                            if is_inc and dxyz2 < (options.dmin ** 2):
+                            if is_inc and dxyz2 < (shape_options.dmin ** 2):
                                 is_inc = False
                                 break
                         if is_inc:
@@ -1147,13 +1151,13 @@ def main(argv):
                                         m += 1
 
                                 mols_in[m][0].alignBoneToVec(tvec,
-                                                             is_flatxz=options.fxz,
-                                                             is_invert=options.rev,
+                                                             is_flatxz=shape_options.fxz,
+                                                             is_invert=shape_options.rev,
                                                              be_verbose=True)
-                                inpPars.delMolMint()
-                                inpPars.delMolMext()  # Next two lines append to list:
-                                inpPars.setMolMint(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-                                inpPars.setMolMext(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+                                molecule_options.mint = []
+                                molecule_options.mext = [] # Next two lines append to list:
+                                molecule_options.mint.append(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+                                molecule_options.mext.append(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
                                 vec0 = np.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]])  # nm
 
                                 vec0 -= tvec.arr3()*DMIN4/tvec.norm()
@@ -1165,7 +1169,7 @@ def main(argv):
                                 mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_in[m].name, atype='output'))
                                 iatms = len(mols_in[m][0].items)
                                 for i in range(iatms):
-                                    vec2 = mols_in[m][0].items[i].rvec.arr3() - mols_in[m][0].items[inpPars.getMolMext()].rvec.arr3()
+                                    vec2 = mols_in[m][0].items[i].rvec.arr3() - mols_in[m][0].items[molecule_options.mext].rvec.arr3()
                                     vec1 = vec2 + vec0
                                     if xmin > vec1[0] : xmin = vec1[0]
                                     if ymin > vec1[1] : ymin = vec1[1]
@@ -1208,7 +1212,7 @@ def main(argv):
                         fio.write(line + "\n")
                     fio.close()
 
-                    inpPars.setSolvBuff(0.0)
+                    shape_options.slv_buff = 0.0
                     gbox[0] = (xmax-xmin)
                     gbox[1] = (ymax-ymin)
                     gbox[2] = (zmax-zmin)
@@ -1219,13 +1223,13 @@ def main(argv):
 
                 # elif ishape == 5:  # spherical vesicle - ORIGINAL
                 #
-                #     Ball(isvesicle=True, rint=rmin, dmin=options.dmin, ovec=Vec3(),
+                #     Ball(isvesicle=True, rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
-                #                                               nlring=inpPars.getShapeLring(),
+                #                                               nlring=shape_options.lring,
                 #                                               frcl=inpFracs,
-                #                                               is_flatxz=inpPars.getFlagFxz(),
-                #                                               is_invert=inpPars.getFlagRev(),
-                #                                               is_pinned=inpPars.getFlagPin())
+                #                                               is_flatxz=shape_options.fxz,
+                #                                               is_invert=shape_options.rev,
+                #                                               is_pinned=shape_options.pin)
                 #                                               # AB: irrelevant here: alpha=alpha, theta=theta)
                 #
                 #     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
@@ -1237,41 +1241,41 @@ def main(argv):
                 elif shape.is_vesicle:  # spherical vesicle - NEW
 
                     sfx = 'nmr'
-                    if options.fill is Fill.RINGS or options.fill is Fill.RINGS0:
+                    if shape_options.fill is Fill.RINGS or shape_options.fill is Fill.RINGS0:
                         rmin0 = rmin
-                        ballO = Ball(isvesicle=True, layers=options.layers,
-                                     rint=rmin0, dmin=options.dmin, ovec=Vec3(),
+                        ballO = Ball(isvesicle=True, layers=shape_options.layers,
+                                     rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeRings(nlring=options.lring,
+                        ballO.makeRings(nlring=shape_options.lring,
                                         frcl=inpFracs,
-                                        fill=options.fill.name.lower(),
-                                        is_flatxz=options.fxz,
-                                        is_invert=options.rev,
-                                        is_pinned=options.pin)
+                                        fill=shape_options.fill.name.lower(),
+                                        is_flatxz=shape_options.fxz,
+                                        is_invert=shape_options.rev,
+                                        is_pinned=shape_options.pin)
 
-                    elif options.fill is Fill.FIBO:
+                    elif shape_options.fill is Fill.FIBO:
                         rmin0 = rmin
-                        ballO = Ball(isvesicle=True, layers=options.layers,
-                                     rint=rmin0, dmin=options.dmin, ovec=Vec3(),
+                        ballO = Ball(isvesicle=True, layers=shape_options.layers,
+                                     rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeFibo(nmols=options.nmols,
+                        ballO.makeFibo(nmols=shape_options.nmols,
                                        frcl=inpFracs,
-                                       is_flatxz=options.fxz,
-                                       is_invert=options.rev,
-                                       is_pinned=options.pin)
+                                       is_flatxz=shape_options.fxz,
+                                       is_invert=shape_options.rev,
+                                       is_pinned=shape_options.pin)
                         sfx = 'nmf'
 
 
-                    sub = '_' + inpPars.getShapeType() # + '_'
+                    sub = '_' + str(shape) # + '_'
                     sfx += str(sum([len(ms) for ms in mols_out]))
                     dfout = dfout.replace(sub, sub + '_' + sfx) # )
                     print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
                           f"in the output file name ...")
 
                     rmin = ballO.getRint()
-                    if abs(rmin - rmin0) > TINY and options.lring < 2:
+                    if abs(rmin - rmin0) > TINY and shape_options.lring < 2:
                     # AB: in case '--cavr' option was provided and rmin changed
-                        subr = '_'+inpPars.getShapeType()+'_cr'
+                        subr = '_'+str(shape)+'_cr'
                         if subr in dfout:
                             rm = round(rmin * 10., 2)
                             srm = "{:<5}".format(rm).strip().rstrip('0')
@@ -1299,16 +1303,16 @@ def main(argv):
 
                     bmax = max(gbox[:3])
                     for j in range(min(3,len(gbox))): gbox[j] = bmax
-
+                    
                 # elif ishape == 3:  # ball = spherical micelle - ORIGINAL
                 #
-                #     Ball(rint=rmin, dmin=options.dmin, ovec=Vec3(),
+                #     Ball(rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
-                #                                               nlring=inpPars.getShapeLring(),
+                #                                               nlring=shape_options.lring,
                 #                                               frcl=inpFracs,
-                #                                               is_flatxz=inpPars.getFlagFxz(),
-                #                                               is_invert=inpPars.getFlagRev(),
-                #                                               is_pinned=inpPars.getFlagPin())
+                #                                               is_flatxz=shape_options.fxz,
+                #                                               is_invert=shape_options.rev,
+                #                                               is_pinned=shape_options.pin)
                 #                                               # AB: irrelevant here: alpha=alpha, theta=theta)
                 #
                 #     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
@@ -1321,38 +1325,38 @@ def main(argv):
                 elif shape.is_ball:  # ball = spherical micelle - NEW
 
                     sfx = 'nmr'
-                    if options.fill is Fill.RINGS or options.fill is Fill.RINGS0:
+                    if shape_options.fill is Fill.RINGS or shape_options.fill is Fill.RINGS0:
                         rmin0 = rmin
-                        ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
+                        ballO = Ball(rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeRings(nlring=options.lring,
+                        ballO.makeRings(nlring=shape_options.lring,
                                         frcl=inpFracs,
-                                        fill=options.fill.name.lower(),
-                                        is_flatxz=options.fxz,
-                                        is_invert=options.rev,
-                                        is_pinned=options.pin)
+                                        fill=shape_options.fill.name.lower(),
+                                        is_flatxz=shape_options.fxz,
+                                        is_invert=shape_options.rev,
+                                        is_pinned=shape_options.pin)
 
-                    elif options.fill is Fill.FIBO:
+                    elif shape_options.fill is Fill.FIBO:
                         rmin0 = rmin
-                        ballO = Ball(rint=rmin0, dmin=options.dmin, ovec=Vec3(),
+                        ballO = Ball(rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
-                        ballO.makeFibo(nmols=options.nmols,
+                        ballO.makeFibo(nmols=shape_options.nmols,
                                        frcl=inpFracs,
-                                       is_flatxz=options.fxz,
-                                       is_invert=options.rev,
-                                       is_pinned=options.pin)
+                                       is_flatxz=shape_options.fxz,
+                                       is_invert=shape_options.rev,
+                                       is_pinned=shape_options.pin)
                         sfx = 'nmf'
 
-                    sub = '_' + inpPars.getShapeType() # + '_'
+                    sub = '_' + str(shape) # + '_'
                     sfx += str(sum([len(ms) for ms in mols_out]))
                     dfout = dfout.replace(sub, sub + '_' + sfx) #)
                     print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
                           f"in the output file name ...")
 
                     rmin = ballO.getRint()
-                    if abs(rmin - rmin0) > TINY and options.lring < 2:
+                    if abs(rmin - rmin0) > TINY and shape_options.lring < 2:
                     # AB: in case '--cavr' option was provided and rmin changed
-                        subr = '_'+inpPars.getShapeType()+'_cr'
+                        subr = '_'+str(shape)+'_cr'
                         #print(f"\n{sname}::main(): Replacing '{rmin0}' -> '{rmin}' "
                         #      f" in {subr}")
                         if subr in dfout:
@@ -1386,17 +1390,17 @@ def main(argv):
 
                 elif shape.is_rod:  # rod/cylinder with caps
 
-                    # Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=options.dmin, ovec=Vec3(),
+                    # Rod(nturns=shape_options.turns, rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                     #     mols_inp=mols_in, mols_out=mols_out).makeNew(
-                    Rod(nturns=inpPars.getShapeTurns(), rint=rmin, dmin=options.dmin, ovec=Vec3(),
+                    Rod(nturns=shape_options.turns, rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                         mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                             nlring=options.lring,
+                                                             nlring=shape_options.lring,
                                                              frcs=inpFracs,
-                                                             is_flatxz=options.fxz,
-                                                             is_invert=options.rev)
+                                                             is_flatxz=shape_options.fxz,
+                                                             is_invert=shape_options.rev)
                                                              # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
                     sfx   = 'nmr'
-                    sub   = '_'+inpPars.getShapeType() # +'_'
+                    sub   = '_'+str(shape) # +'_'
                     sfx  += str(sum([len(ms) for ms in mols_out]))
                     dfout = dfout.replace(sub, sub + '_' + sfx)  #)
                     print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
@@ -1406,17 +1410,17 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif shape.is_bilayer:
-                    Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=inpPars.getNside()).make(zsep=inpPars.getZsep(), dmin=options.dmin)
+                    Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=shape_options.nside).make(zsep=shape_options.zsep, dmin=shape_options.dmin)
                     print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 elif shape.is_lattice: #and (ishape != 8):  # lattice(s)
 
-                    Lattice(nx=inpPars.getNlatx(), ny=inpPars.getNlaty(), nz=inpPars.getNlatz(),
+                    Lattice(nx=shape_options.nlatx, ny=shape_options.nlaty, nz=shape_options.nlatz,
                             ovec=Vec3()).make(gbox=gbox,
                             mols_inp=mols_in, mols_out=mols_out,
-                            alpha=options.alpha, theta=options.theta,
-                            hbuf=inpPars.getSolvBuff(), ishape=shape.ishape)
+                            alpha=shape_options.alpha, theta=shape_options.theta,
+                            hbuf=shape_options.slv_buff, ishape=shape.ishape)
 
                     for mols in mols_out:
                         print(mols, len(mols))
@@ -1424,15 +1428,15 @@ def main(argv):
                     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
                 else: #elif shape.is_ring_or_mix_or_smile  # ring/stack/spiral (depending on input)
-                    Ring(rint=rmin, dmin=options.dmin, ovec=Vec3(),
+                    Ring(rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                          mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                              alpha=options.alpha,
-                                                              theta=options.theta,
-                                                              nmols=options.lring,
+                                                              alpha=shape_options.alpha,
+                                                              theta=shape_options.theta,
+                                                              nmols=shape_options.lring,
                                                               frcs=inpFracs,
-                                                              is_flatxz=options.fxz,
-                                                              is_invert=options.rev)
-                                                              #is_pinned=inpPars.getFlagPin())
+                                                              is_flatxz=shape_options.fxz,
+                                                              is_invert=shape_options.rev)
+                                                              #is_pinned=shape_options.pin)
                                                               # AB: irrelevant here: is_pinned = is_pinned)
 
                     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
@@ -1459,20 +1463,20 @@ def main(argv):
                           f"(isMassElems = {molsys.isMassElems})")
 
                 # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
-                if inpPars.getFlagSmiles():
+                if shape_options.smiles:
                     # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
                     #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
                     #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
-                    if inpPars.getOutFile()[-4:]==sgro:
+                    if output_options.file[-4:]==sgro:
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
                     else:
-                        lenscale = inpPars.getLenDPD()  # defaults to 0.1 (nm)
+                        lenscale = shape_options.ldpd  # defaults to 0.1 (nm)
                         rlen = 1.0/lenscale
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
-                elif inpPars.getOutFile()[-4:] != sgro:
+                elif output_options.file[-4:] != sgro:
                     # MS: if not using GRO file as output, convert nm to angstroms
                     #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
-                    lenscale = inpPars.getLenDPD()
+                    lenscale = shape_options.ldpd
                     rlen = 1.0/lenscale
                     rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
                 else:
@@ -1504,7 +1508,7 @@ def main(argv):
                 box0 = cbox.copy()
 
                 # AB: allow for BUFF=0.0 (exactly)
-                sbuf = BUFF  # abs(inpPars.getSolvBuff())
+                sbuf = BUFF  # abs(shape_options.slv_buff)
                 if sbuf > 0.00001:
                     if shape.is_bilayer:
                         cbox[2] += sbuf*rlen
@@ -1512,7 +1516,7 @@ def main(argv):
                         cbox += np.array([sbuf, sbuf, sbuf])*rlen
 
                     box0 = cbox.copy()
-                    if inpPars.getSolvBuff() < -TINY:
+                    if shape_options.slv_buff < -TINY:
                         # AB: set box size(s) to max (only if max differs < 1%)
                         maxb = max(cbox)
                         maxr = 1.01
@@ -1527,8 +1531,8 @@ def main(argv):
                 obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
                 if rlen > 1.0 : obox = np.array([0.0]*3)
 
-                if len(inpPars.getShapeOffset()) == 3:
-                    rvoff = inpPars.getShapeOffset()
+                if len(shape_options.offset) == 3:
+                    rvoff = shape_options.offset
                     if abs(rvoff[0])+abs(rvoff[1])+abs(rvoff[2]) < TINY:
                         shift =-Vec3(*obox)
                     else:
@@ -1563,19 +1567,19 @@ def main(argv):
                 # fgrow = iogro.groFile(fout, 'w')
                 # fgrow.writeOutMols(rems, cbox, mols_out)
 
-                if inpPars.getShapeOrigin() == 'cob':
+                if shape_options.origin == 'cob':
                     molsys.moveBy(shift-rcob)
                     print(f"\n{sname}::main(): MolSys placing bounding box "
                           f"at {np.array(shift+obox)} ...")
                     rcom += shift-rcob
                     rcog += shift-rcob
-                elif inpPars.getShapeOrigin() == 'cog':
+                elif shape_options.origin == 'cog':
                     molsys.moveBy(shift-rcog)
                     print(f"\n{sname}::main(): MolSys placing structure COG "
                           f"at {np.array(shift+obox)} ...")
                     rcob += shift-rcog
                     rcom += shift-rcog
-                elif inpPars.getShapeOrigin() == 'com':
+                elif shape_options.origin == 'com':
                     molsys.moveBy(shift-rcom)
                     print(f"\n{sname}::main(): MolSys placing structure COM "
                           f"at {np.array(shift+obox)} ...")
@@ -1603,7 +1607,7 @@ def main(argv):
 ##### - Structure placement - DONE
 
 ##### - Output - START
-            if inpPars.getOutFile()[-4:] == sgro:
+            if output_options.file[-4:] == sgro:
                 # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
 ###
 # AB: Shape generation and structure placement bits have been moved above!
@@ -1613,28 +1617,28 @@ def main(argv):
                 rems = "GRO coords for molecule set " + setname[:-1] + rems_add
                 fgrow = iogro.groFile(dfout,'w')
                 fgrow.writeOutMols(rems, cbox, mols_out)
-                #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{inpPars.getOutFile()}' ...")
+                #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{output_options.file}' ...")
 
-            elif inpPars.getOutFile()[-4:] == sxyz:
-                print(f"{sname}::main(): GRO input '" + inpPars.getInpFile() + "' => XYZ output '" + inpPars.getOutFile() + "'\n")
-            elif inpPars.getOutFile()[-4:] == spdb:
+            elif output_options.file[-4:] == sxyz:
+                print(f"{sname}::main(): GRO input '" + input_options.file + "' => XYZ output '" + output_options.file + "'\n")
+            elif output_options.file[-4:] == spdb:
                 rems = "PDB coords for molecule set " + setname[:-1] + rems_add
                 fpdb = iopdb.pdbFile(dfout,'w')
                 fpdb.writeOutMols(rems, cbox, mols_out)
-            elif inpPars.getOutFile()[:6] == 'CONFIG' or inpPars.getOutFile()[-4:] == sdlp or inpPars.getOutFile()[-4:] == sdlm:
+            elif output_options.file[:6] == 'CONFIG' or output_options.file[-4:] == sdlp or output_options.file[-4:] == sdlm:
                 rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
                 fconfw = ioconfig.CONFIGFile(dfout,'w')
                 fconfw.writeOutMols(rem, cbox, mols_out)
             else:
-                print(f"{sname}::main(): Unrecognised output format: '" + inpPars.getOutFile() + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
+                print(f"{sname}::main(): Unrecognised output format: '" + output_options.file + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(3)
 ##### - Output - DONE
 
         else:
-            print(f"{sname}::main(): input file not found: '{inpPars.getInpFile()}'".format(dfinp))
+            print(f"{sname}::main(): input file not found: '{input_options.file}'".format(dfinp))
             sys.exit(2)
     else:
-        print(f"{sname}::main(): directory not found: '{inpPars.getInpPath()}'".format(inpPars.getInpPath()))
+        print(f"{sname}::main(): directory not found: '{input_options.path}'".format(input_options.path))
         sys.exit(2)
 
 # end of main(argv)
@@ -1644,7 +1648,6 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(levelname)s! %(name)s.%(funcName)s:%(lineno)s:: %(message)s",
-    datefmt="%Y-%m-%dT%H:%M:%S",
     )
     main(sys.argv)
 

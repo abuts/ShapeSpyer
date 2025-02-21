@@ -19,7 +19,6 @@ from shapes.basics.defaults import (
 from shapes.basics.defaults import SerDesKeys as sdk
 from shapes.basics.globals import TINY
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -555,7 +554,6 @@ class ShapeOptions(ValidatedAttrs):
         self.smiles: bool = Defaults.Flags.SMILES
         self.inpbox: bool = Defaults.Flags.INPBOX
         self.random = Defaults.Flags.RANDOM
-        
 
         self._register_dependency(
             "shape", "dmin", "cavr", "random", "layers", "fill"
@@ -643,7 +641,9 @@ class ShapeOptions(ValidatedAttrs):
         return self.__cavr[0]
 
     @cavr.setter
-    def cavr(self, value: Union[float, List[float], Tuple[float,...]]) -> None:
+    def cavr(
+        self, value: Union[float, List[float], Tuple[float, ...]]
+    ) -> None:
         """Setter for the radius of internal cavity in the centre of the generated
         structure. Can't be less than ``dmin`` for FIBO fill and 0.5``dmin`` for
         RINGS/RINGS0 fill. ``Lring`` and ``nmols`` properties are calculated
@@ -673,7 +673,6 @@ class ShapeOptions(ValidatedAttrs):
                 f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm for RINGS / RINGS0 Fill - reset to 0.5dmin!\n"
             )
             update = True
-
 
         if isinstance(value, list) or isinstance(value, tuple):
             self.__cavr = list(value[:3])
@@ -955,12 +954,22 @@ class ShapeOptions(ValidatedAttrs):
     @property
     def density_names(self) -> List[str]:
         return self.__density_names
-    
+
     @density_names.setter
     def density_names(self, value: Union[List[str], str]):
         if isinstance(value, str):
             value = [value]
         self.__density_names = value
+
+    @property
+    def dens_range(self) -> List:
+        if len(self.__cavr) > 2:
+            return self.__cavr[:3]
+        elif len(self.__cavr) == 2:
+            return [self.__cavr[0], 0.0, self.__cavr[1]]
+        else:
+            return [self.__cavr[0], 0.0, 0.1]
+
 
 @dataclass
 class InputOptions:
@@ -1196,8 +1205,9 @@ class OptionsSerDes:
             shape_options.origin = ShapeOrigin[
                 shape.get(sdk.Shape.ORIGIN).upper()
             ]
-        shape_options.offset = shape.get(sdk.Shape.OFFSET, Defaults.Shape.OFFSET)
-
+        shape_options.offset = shape.get(
+            sdk.Shape.OFFSET, Defaults.Shape.OFFSET
+        )
 
         angle = options.get(sdk.ANGLE, {})
         shape_options.alpha = angle.get(sdk.Angle.ALPHA, Defaults.Angle.ALPHA)
@@ -1207,9 +1217,9 @@ class OptionsSerDes:
         shape_options.nside = membrane.get(
             sdk.Membrane.NSIDE, Defaults.Membrane.NSIDE
         )
-        shape_options.zsep = float(membrane.get(
-            sdk.Membrane.ZSEP, Defaults.Membrane.ZSEP
-        ))
+        shape_options.zsep = float(
+            membrane.get(sdk.Membrane.ZSEP, Defaults.Membrane.ZSEP)
+        )
 
         other = options.get(sdk.OTHER, {})
         shape_options.dmin = other.get(
@@ -1242,7 +1252,7 @@ class OptionsSerDes:
         )
 
         density = options.get(sdk.DENSITY, {})
-        
+
         shape_options.density_names = density.get(
             sdk.Density.NAMES, Defaults.Density.NAMES
         )

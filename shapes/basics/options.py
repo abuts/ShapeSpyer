@@ -2,7 +2,7 @@ import logging
 import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple, Union
 
 import numpy as np
@@ -18,7 +18,7 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.defaults import SerDesKeys as sdk
 from shapes.basics.globals import TINY
-from shapes.basics.input import InputParser
+
 
 logger = logging.getLogger(__name__)
 
@@ -463,7 +463,7 @@ class ShapeOptions(ValidatedAttrs):
     random : bool
         a flag for random population of molecular species in a multicomponent
         structure (the only option for now)
-    layers : Tuple[Union[int, float]
+    layers : List
         number of (mono-)layers in the output 'ves' structure and scaling
         factors for dmin and layer radii
     turns : int
@@ -472,7 +472,7 @@ class ShapeOptions(ValidatedAttrs):
         Number of layer steps per turn in a pitched band (ad hoc, do not use!)
     origin : ShapeOrigin
         either COG, COM or COB (center of bounding box) is placed at the origin
-    offset : tuple
+    offset : List
         offset (shift) for the structure's origin
     nside : int
         number of molecules on the side of a bilayer
@@ -526,12 +526,13 @@ class ShapeOptions(ValidatedAttrs):
         self.__dmin = Defaults.Other.MIN_DIST
         self.__fill = Defaults.Shape.FILL
         self.__nstep: int = Defaults.Shape.NSTEP
-        self.__layers: Tuple = Defaults.Shape.LAYERS
+        self.__layers: List = Defaults.Shape.LAYERS
         self.__cavr = Defaults.Shape.CAVR
+        self.__density_names = Defaults.Density.NAMES
 
         self.turns = Defaults.Shape.TURNS
         self.origin = Defaults.Shape.ORIGIN
-        self.offset: Tuple = Defaults.Shape.OFFSET
+        self.offset: List = Defaults.Shape.OFFSET
 
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
@@ -553,8 +554,7 @@ class ShapeOptions(ValidatedAttrs):
         self.smiles: bool = Defaults.Flags.SMILES
         self.inpbox: bool = Defaults.Flags.INPBOX
         self.random = Defaults.Flags.RANDOM
-
-        self.density: str = Defaults.Density.NAMES
+        
 
         self._register_dependency(
             "shape", "dmin", "cavr", "random", "layers", "fill"
@@ -572,42 +572,6 @@ class ShapeOptions(ValidatedAttrs):
     def __hash__(self):
         """Hashing mehtod override"""
         return hash(vars(self).values())
-
-    def set_from_input(self, input_parser: InputParser):
-        """Temporary method to take in parameters from ``InputParser``. After
-        serialization is removed from it, ``InputParser`` should set
-        ``ShapeOptions`` properties directly.
-
-        Parameters
-        ----------
-        input_parser : InputParser
-            the InputParser instance
-        """
-        self.alpha = input_parser.getAlpha()
-        self.theta = input_parser.getTheta()
-        self.dmin = input_parser.getMinDist()
-        self.cavr = input_parser.getShapeRadius()
-        self.fill = input_parser.getShapeFill()
-        self.fxz = input_parser.getFlagFxz()
-        self.rev = input_parser.getFlagRev()
-        self.random = input_parser.getFlagRandom()
-        self.layers = input_parser.getShapeLayers()
-        try:
-            self.lring = input_parser.getShapeLring()
-        except ValueError as ve:
-            logger.error(
-                "Couldn't set Lring value from input parser due to "
-                "selected input values. "
-            )
-            logger.exception(ve)
-        try:
-            self.nmols = input_parser.getShapeNmols()
-        except ValueError as ve:
-            logger.error(
-                "Couldn't set Nmols value from input parser due to "
-                "selected input values. ",
-            )
-            logger.exception(ve)
 
     @property
     def shape(self) -> Shape:
@@ -903,7 +867,7 @@ class ShapeOptions(ValidatedAttrs):
             self.__random = value
 
     @property
-    def layers(self) -> Tuple[Union[int, float], ...]:
+    def layers(self) -> List[Union[int, float]]:
         """Number of (mono-)layers in the output ``ves`` structure and scaling
         factors for ``dmin`` and ``layer radii``
 
@@ -963,7 +927,7 @@ class ShapeOptions(ValidatedAttrs):
             new_vals[0] = 2
             self._notify_updated_attributes("layers")
 
-        self.__layers = tuple(new_vals)
+        self.__layers = list(new_vals)
 
     @property
     def turns(self) -> int:
@@ -979,6 +943,15 @@ class ShapeOptions(ValidatedAttrs):
     def nstep(self) -> int:
         return self.__nstep
 
+    @property
+    def density_names(self) -> List[str]:
+        return self.__density_names
+    
+    @density_names.setter
+    def density_names(self, value: Union[List[str], str]):
+        if isinstance(value, str):
+            value = [value]
+        self.__density_names = value
 
 @dataclass
 class InputOptions:
@@ -1008,11 +981,11 @@ class MoleculeOptions:
     """Class dedicated to storing options from molecule info parsing"""
 
     resnm: ResNM = Defaults.Molecule.RESNM
-    names: tuple = Defaults.Molecule.NAMES
-    mint: tuple = Defaults.Molecule.MINT
-    mext: tuple = Defaults.Molecule.MEXT
-    fracs: tuple = Defaults.Molecule.FRACS
-    molids: tuple = Defaults.Molecule.MOLIDS
+    names: list = field(default_factory=list)
+    mint: list = field(default_factory=list)
+    mext: list = field(default_factory=list)
+    fracs: list = field(default_factory=list)
+    molids: list = field(default_factory=list)
     molid: int = Defaults.Molecule.MOLID
     npick: int = Defaults.Molecule.NPICK
 
@@ -1063,11 +1036,11 @@ class OptionsSerDes:
             },
             sdk.MOLECULE: {
                 sdk.Molecule.RESNM: mol_options.resnm.name,
-                sdk.Molecule.NAMES: list(mol_options.names),
-                sdk.Molecule.MINT: list(mol_options.mint),
-                sdk.Molecule.MEXT: list(mol_options.mext),
-                sdk.Molecule.FRACS: list(mol_options.fracs),
-                sdk.Molecule.MOLIDS: list(mol_options.molids),
+                sdk.Molecule.NAMES: mol_options.names,
+                sdk.Molecule.MINT: mol_options.mint,
+                sdk.Molecule.MEXT: mol_options.mext,
+                sdk.Molecule.FRACS: mol_options.fracs,
+                sdk.Molecule.MOLIDS: mol_options.molids,
                 sdk.Molecule.MOLID: mol_options.molid,
                 sdk.Molecule.NPICK: mol_options.npick,
             },
@@ -1081,7 +1054,7 @@ class OptionsSerDes:
                 sdk.Shape.NSTEP: shape_options.nstep,
                 sdk.Shape.FILL: shape_options.fill.name.lower(),
                 sdk.Shape.ORIGIN: shape_options.origin.name.lower(),
-                sdk.Shape.OFFSET: list(shape_options.offset),
+                sdk.Shape.OFFSET: shape_options.offset,
             },
             sdk.ANGLE: {
                 sdk.Angle.ALPHA: shape_options.alpha,
@@ -1089,7 +1062,7 @@ class OptionsSerDes:
             },
             sdk.MEMBRANE: {
                 sdk.Membrane.NSIDE: shape_options.nside,
-                sdk.Membrane.ZSEP: shape_options.zsep,
+                sdk.Membrane.ZSEP: int(shape_options.zsep),
             },
             sdk.OTHER: {
                 sdk.Other.MIN_DIST: shape_options.dmin,
@@ -1110,7 +1083,7 @@ class OptionsSerDes:
                 sdk.Flags.INPBOX: shape_options.inpbox,
                 sdk.Flags.RANDOM: shape_options.random,
             },
-            sdk.DENSITY: {sdk.Density.NAMES: shape_options.density},
+            sdk.DENSITY: {sdk.Density.NAMES: shape_options.density_names},
         }
 
     @classmethod
@@ -1189,11 +1162,11 @@ class OptionsSerDes:
             resnm = ResNM[molecule.get(sdk.Molecule.RESNM).upper()]
         mol_options = MoleculeOptions(
             resnm=resnm,
-            names=tuple(molecule.get(sdk.Molecule.NAMES)),
-            mint=tuple(molecule.get(sdk.Molecule.MINT)),
-            mext=tuple(molecule.get(sdk.Molecule.MEXT)),
-            fracs=tuple(molecule.get(sdk.Molecule.FRACS)),
-            molids=tuple(molecule.get(sdk.Molecule.MOLIDS)),
+            names=molecule.get(sdk.Molecule.NAMES),
+            mint=molecule.get(sdk.Molecule.MINT),
+            mext=molecule.get(sdk.Molecule.MEXT),
+            fracs=molecule.get(sdk.Molecule.FRACS),
+            molids=molecule.get(sdk.Molecule.MOLIDS),
             molid=molecule.get(sdk.Molecule.MOLID),
             npick=molecule.get(sdk.Molecule.NPICK),
         )
@@ -1204,18 +1177,18 @@ class OptionsSerDes:
             shape_options.shape = Shape(shape.get(sdk.Shape.TYPE))
         shape_options.cavr = shape.get(sdk.Shape.CAVR, Defaults.Shape.CAVR)
         shape_options.turns = shape.get(sdk.Shape.TURNS, Defaults.Shape.TURNS)
-        shape_options.layers = tuple(
-            shape.get(sdk.Shape.LAYERS, Defaults.Shape.LAYERS)
-        )
+        layers = shape.get(sdk.Shape.LAYERS, Defaults.Shape.LAYERS)
+        layers[1] = float(layers[1])
+        layers[2] = float(layers[2])
+        shape_options.layers = layers
         if shape.get(sdk.Shape.FILL):
             shape_options.fill = Fill[shape.get(sdk.Shape.FILL).upper()]
         if shape.get(sdk.Shape.ORIGIN):
             shape_options.origin = ShapeOrigin[
                 shape.get(sdk.Shape.ORIGIN).upper()
             ]
-        shape_options.offset = tuple(
-            shape.get(sdk.Shape.OFFSET, Defaults.Shape.OFFSET)
-        )
+        shape_options.offset = shape.get(sdk.Shape.OFFSET, Defaults.Shape.OFFSET)
+
 
         angle = options.get(sdk.ANGLE, {})
         shape_options.alpha = angle.get(sdk.Angle.ALPHA, Defaults.Angle.ALPHA)
@@ -1225,9 +1198,9 @@ class OptionsSerDes:
         shape_options.nside = membrane.get(
             sdk.Membrane.NSIDE, Defaults.Membrane.NSIDE
         )
-        shape_options.zsep = membrane.get(
+        shape_options.zsep = float(membrane.get(
             sdk.Membrane.ZSEP, Defaults.Membrane.ZSEP
-        )
+        ))
 
         other = options.get(sdk.OTHER, {})
         shape_options.dmin = other.get(
@@ -1260,7 +1233,8 @@ class OptionsSerDes:
         )
 
         density = options.get(sdk.DENSITY, {})
-        shape_options.density = density.get(
+        
+        shape_options.density_names = density.get(
             sdk.Density.NAMES, Defaults.Density.NAMES
         )
 

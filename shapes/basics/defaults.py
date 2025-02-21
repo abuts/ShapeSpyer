@@ -52,11 +52,11 @@ class Defaults:
         IS_BASE = True
     class Molecule:
         RESNM = ResNM.ANY
-        NAMES = tuple()
-        MINT = tuple()
-        MEXT = tuple()
-        FRACS = tuple()
-        MOLIDS = tuple()
+        NAMES = []
+        MINT = []
+        MEXT = []
+        FRACS = []
+        MOLIDS = []
         MOLID = 1
         NPICK = 1
     class Shape:
@@ -65,11 +65,11 @@ class Defaults:
         LRING = 0
         TURNS = 0
         NMOLS = 0
-        LAYERS = (1,1.0,1.0)
+        LAYERS = [1,1.0,1.0]
         NSTEP = 0
         FILL = Fill.RINGS0
         ORIGIN = ShapeOrigin.COG
-        OFFSET = tuple()
+        OFFSET = []
     class Angle:
         ALPHA = 0.0
         THETA = 0.0
@@ -94,7 +94,7 @@ class Defaults:
         INPBOX = False
         RANDOM = False
     class Density:
-        NAMES = "NONE"
+        NAMES = ["NONE"]
 
 VALIDATED_OPTIONS_FILE_NAME = "input-dump.yaml"
 

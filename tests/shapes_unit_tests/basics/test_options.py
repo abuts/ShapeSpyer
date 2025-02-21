@@ -776,6 +776,8 @@ class TestOptionsSerDes:
 
         # the requirements for lring and nmols were changed, so we're updating
         input_params_options["shape"]["lring"] = 3
+        # Since densitynames is used as a list everywere, desided to change that
+        input_params_options["density"]["names"] = ["NONE"]
 
         assert input_params_options == serialize_output
 
@@ -786,7 +788,7 @@ class TestOptionsSerDes:
         default_o_options = OutputOptions()
         default_mol_options = MoleculeOptions()
 
-        deserialize_output = OptionsSerDes._deserealize(input_params_options)
+        deserialize_output = OptionsSerDes._deserialize(input_params_options)
 
         assert default_shape_options == deserialize_output[0]
         assert default_i_options == deserialize_output[1]

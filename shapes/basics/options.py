@@ -170,6 +170,7 @@ class Shape:
 
     def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
         """Constructor method"""
+
         self.name = name if name is not None else ShapeName.RING
 
     def __eq__(self, other) -> bool:
@@ -527,7 +528,7 @@ class ShapeOptions(ValidatedAttrs):
         self.__fill = Defaults.Shape.FILL
         self.__nstep: int = Defaults.Shape.NSTEP
         self.__layers: List = Defaults.Shape.LAYERS
-        self.__cavr = Defaults.Shape.CAVR
+        self.__cavr: List[float] = [Defaults.Shape.CAVR]
         self.__density_names = Defaults.Density.NAMES
 
         self.turns = Defaults.Shape.TURNS
@@ -639,10 +640,10 @@ class ShapeOptions(ValidatedAttrs):
         float
             radius of internal cavity in the centre of the generated structure
         """
-        return self.__cavr
+        return self.__cavr[0]
 
     @cavr.setter
-    def cavr(self, value: float) -> None:
+    def cavr(self, value: Union[float, List[float], Tuple[float,...]]) -> None:
         """Setter for the radius of internal cavity in the centre of the generated
         structure. Can't be less than ``dmin`` for FIBO fill and 0.5``dmin`` for
         RINGS/RINGS0 fill. ``Lring`` and ``nmols`` properties are calculated
@@ -654,23 +655,31 @@ class ShapeOptions(ValidatedAttrs):
             radius of internal cavity in the centre of the generated structure
         """
         update = False
-        if self.fill is Fill.FIBO and value < self.dmin:
-            value = self.dmin
+        if isinstance(value, list) or isinstance(value, tuple):
+            first_value = value[0]
+        else:
+            first_value = value
+        if self.fill is Fill.FIBO and first_value < self.dmin:
+            first_value = self.dmin
             logger.info(
                 f"Input cavity radius {self.cavr} < dmin {self.dmin} nm for FIBO Fill - reset to dmin!\n"
             )
             update = True
         elif (
             self.fill is Fill.RINGS or self.fill is Fill.RINGS0
-        ) and value < 0.5 * self.dmin:
-            value = 0.5 * self.dmin
+        ) and first_value < 0.5 * self.dmin:
+            first_value = 0.5 * self.dmin
             logger.info(
                 f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm for RINGS / RINGS0 Fill - reset to 0.5dmin!\n"
             )
             update = True
 
-        if self.__cavr != value:
-            self.__cavr = value
+
+        if isinstance(value, list) or isinstance(value, tuple):
+            self.__cavr = list(value[:3])
+        if self.__cavr[0] != first_value:
+            self.__cavr[0] = first_value
+
         if update:
             self._notify_updated_attributes("cavr")
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:

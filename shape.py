@@ -65,7 +65,7 @@ import logging
 import os
 import sys
 
-from shapes.basics.defaults import Fill, ShapeOrigin
+from shapes.basics.defaults import Fill, ShapeOrigin, INPUT_EXTENTIONS, OUTPUT_EXTENTIONS, SXYZ, SPDB, SDLP, SDLM, SGRO, SSML, FWAV
 from shapes.basics.functions import pbc
 
 # all the above is imported by way of the below
@@ -122,31 +122,6 @@ def main(argv):
     # Molecule.readSF(argv[1])
     # sys.exit(0)
 
-    # DEFAULTS & CONVENTIONS
-    dinp = '.'
-    dout = '.'
-    sxyz = '.xyz'
-    spdb = '.pdb'
-    sdlp = '.dlp'
-    sdlm = '.dlm'
-    sgro = '.gro'
-    ssml = '.sml'
-
-    exts = [sgro, sxyz, ssml, spdb, sdlp, sdlm] #, spdb, sdpd]  # supported file extensions so far
-
-    # AB: default surface XYZ file
-    fwav = 'config_wav.xyz'
-
-    # AB: default GROMACS INPUT / OUTPUT
-    # finp = 'config_inp.gro'
-    # fout = 'config_out.gro'
-    # fsml = 'smiles.sml'
-
-    # AB: default DL_POLY INPUT / OUTPUT
-    # fcfg = 'CONFIG'
-    # fhst = 'HISTORY'
-    # ftrj = 'TRAJOUT'
-
 ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
     inpPars = InputParser()
@@ -192,7 +167,7 @@ def main(argv):
     iext = input_options.file[-4:]
     if input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
         print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in exts) and input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
+    if (iext not in INPUT_EXTENTIONS) and input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
         if iext[1] == '.':
             print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG/FIELD]\n")
         else:
@@ -201,7 +176,7 @@ def main(argv):
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
-    if iext == ssml:
+    if iext == SSML:
         if shape.is_smiles:
             shape_options.smiles = True
         else:
@@ -312,18 +287,18 @@ def main(argv):
                 print(f"{sname}::main(): User-provided output file name '{output_options.file}' => DL_POLY/DL_MESO format")
                 # MS: 'dummy' extension added here to avoid full file name construction below
                 #     but distinguishing between DL_POLY/DL_MESO based on any specified DPD length unit 
-                oext = sdlp if shape_options.ldpd == 0.1 else sdlm
+                oext = SDLP if shape_options.ldpd == 0.1 else SDLM
                 output_options.base = output_options.file
             else:
                 oext = output_options.file[-4:]
                 print(f"{sname}::main(): User-provided output file name '{output_options.file}' => extension '{oext}'\n")
                 output_options.base = output_options.file[:-4]
-            if (oext not in exts):
+            if (oext not in OUTPUT_EXTENTIONS):
                 print(f"{sname}::main(): Unsupported output file extension '{oext}' - FULL STOP!!!")
                 sys.exit(0)
             output_options.ext = oext
     else:
-        if output_options.ext == sdlp or output_options.ext == sdlm:
+        if output_options.ext == SDLP or output_options.ext == SDLM:
             print(f"{sname}::main(): User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'")
             fout = 'CONFIG_' + str(output_options.base)
             
@@ -337,7 +312,7 @@ def main(argv):
             print(f"{sname}::main(): User-provided output file name base "
                   f"'{output_options.base}' (given separately)")
             if isinstance(output_options.ext,str) and len(output_options.ext) > 0 and output_options.ext[0] == '.':
-                if output_options.ext == sdlp or output_options.ext == sdlm:
+                if output_options.ext == SDLP or output_options.ext == SDLM:
                     print(f"{sname}::main(): User-provided output file extension "
                           f"'{output_options.ext}' (given separately: will append 'CONFIG_' to beginning of file name)")
                 else: 
@@ -350,7 +325,7 @@ def main(argv):
             print(f"{sname}::main(): Unsupported output file extension '{output_options.ext}' - FULL STOP!!!")
             sys.exit(0)
 
-        if len(output_options.ext) > 0 and (output_options.ext not in exts):
+        if len(output_options.ext) > 0 and (output_options.ext not in OUTPUT_EXTENTIONS):
             print(
                 f"{sname}::main(): Unsupported output extension: '" + output_options.ext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n")
             sys.exit(3)
@@ -487,7 +462,7 @@ def main(argv):
             output_options.base = output_options.base + '_sb' + sbf + 'A'
 
         # MS: add 'CONFIG_' to beginning of output file name if for DL_POLY/DL_MESO (don't use extension in filename)
-        if output_options.ext == sdlp or output_options.ext == sdlm:
+        if output_options.ext == SDLP or output_options.ext == SDLM:
             if output_options.base[:6] != 'CONFIG':
                 output_options.base = 'CONFIG_'+str(output_options.base)
             fout = str(output_options.base)
@@ -505,7 +480,7 @@ def main(argv):
         #     print(f"\n{sname}::main(): user-provided output file name = '{output_options.file}'")
         # else:
             # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_' to beginning instead
-            if output_options.ext == sdlp or output_options.ext==sdlm:
+            if output_options.ext == SDLP or output_options.ext == SDLM:
                 output_options.file = output_options.base
             else:
                 output_options.file = output_options.base + output_options.ext
@@ -557,7 +532,7 @@ def main(argv):
 
             # Reading input for molecules
 
-            if input_options.file[-4:] == ssml:
+            if input_options.file[-4:] == SSML:
             #if shape_options.smiles:
 
                 fsml = smlFile(dfinp)
@@ -565,7 +540,7 @@ def main(argv):
                                   molecule_options.names, molecule_options.molids) #, verbose=True)
                 rems_add = " from SMILES"
 
-                # if output_options.ext == sgro:
+                # if output_options.ext == SGRO:
                 #    rscale = 0.1  # angstrom -> nm
 
                 dbkinks = []  # list of elements that can produce 'kinks' due to double bounds
@@ -623,7 +598,7 @@ def main(argv):
                         print(f"\n{sname}::main(): Added new molecule {i} based on SMILES '{smile}' - \n"
                               f" name = '{mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(mols_out[i][-1])} ...\n")
 
-            elif input_options.file[-4:] == sgro:
+            elif input_options.file[-4:] == SGRO:
 
                 fgro = iogro.groFile(dfinp)
                 fgro.readInMols(rems_inp, mols_in, gbox, tuple(molecule_options.names), tuple(molecule_options.molids))
@@ -647,7 +622,7 @@ def main(argv):
                     print(f"{sname}::main(): Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
                           "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox) + "\n")
 
-            elif input_options.file[-4:] == sxyz:
+            elif input_options.file[-4:] == SXYZ:
                 #TODO: REFACTOR in new style:
                 #TODO: object lists to replace arrays
                 #TODO: reading template molecules for each species from separate files
@@ -673,7 +648,7 @@ def main(argv):
                 matms = len(atms_inp)
                 natms = matms
 
-            elif input_options.file[:6] == 'CONFIG' or input_options.file[-4:] == sdlp or input_options.file[-4:] == sdlm:
+            elif input_options.file[:6] == 'CONFIG' or input_options.file[-4:] == SDLP or input_options.file[-4:] == SDLM:
                 #MS: currently assumes entire CONFIG file contains a single template molecule
                 #MS: molecule name either taken from user input (if provided) or given default name
                 #TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
@@ -699,7 +674,7 @@ def main(argv):
                 lenscale = shape_options.ldpd
                 ffld.readInMols(rems_inp, mols_in, gbox, tuple(molecule_options.names), lenscale)
 
-            elif input_options.file[-4:]==spdb:
+            elif input_options.file[-4:] == SPDB:
 
                 fpdb = iopdb.pdbFile(dfinp)
                 
@@ -737,7 +712,7 @@ def main(argv):
 ##### - Ordering species - START
                 # AB: making sure the order of species is as specified in the input
                 slen = -1
-                if output_options.ext == spdb: slen = 4
+                if output_options.ext == SPDB: slen = 4
                 mols_inp = []
                 for i in range(len(molecule_options.names)):
                     for j in range(len(mols_in)):
@@ -806,7 +781,7 @@ def main(argv):
                               f"{int(mtot)} atoms -> {molsys.getMass()} "
                               f"(isMassElems = {molsys.isMassElems})")
 
-                    #if input_options.file[-4:] == sgro:
+                    #if input_options.file[-4:] == SGRO:
                     #rcom, rcog = molsys.getRvecs(isupdate=True)
                     rcom = molsys.items[0].getRcom(isupdate=True)
                     rcog = molsys.items[0].getRcog(isupdate=True)
@@ -1067,7 +1042,7 @@ def main(argv):
                     print(f"{sname}::main(): Created atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + \
                           str(len(axyz_inp)) + " item(s) x 3\n")
 
-                    dfinp = str(input_options.path + '/' + fwav)
+                    dfinp = str(input_options.path + '/' + FWAV)
                     read_mol_xyz(dfinp, rems_inp, atms_inp, axyz_inp)
 
                     matms = len(atms_inp)
@@ -1454,13 +1429,13 @@ def main(argv):
                     # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
                     #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
                     #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
-                    if output_options.file[-4:]==sgro:
+                    if output_options.file[-4:]==SGRO:
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
                     else:
                         lenscale = shape_options.ldpd  # defaults to 0.1 (nm)
                         rlen = 1.0/lenscale
                         rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
-                elif output_options.file[-4:] != sgro:
+                elif output_options.file[-4:] != SGRO:
                     # MS: if not using GRO file as output, convert nm to angstroms
                     #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
                     lenscale = shape_options.ldpd
@@ -1594,7 +1569,7 @@ def main(argv):
 ##### - Structure placement - DONE
 
 ##### - Output - START
-            if output_options.file[-4:] == sgro:
+            if output_options.file[-4:] == SGRO:
                 # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
 ###
 # AB: Shape generation and structure placement bits have been moved above!
@@ -1606,13 +1581,13 @@ def main(argv):
                 fgrow.writeOutMols(rems, cbox, mols_out)
                 #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{output_options.file}' ...")
 
-            elif output_options.file[-4:] == sxyz:
+            elif output_options.file[-4:] == SXYZ:
                 print(f"{sname}::main(): GRO input '" + input_options.file + "' => XYZ output '" + output_options.file + "'\n")
-            elif output_options.file[-4:] == spdb:
+            elif output_options.file[-4:] == SPDB:
                 rems = "PDB coords for molecule set " + setname[:-1] + rems_add
                 fpdb = iopdb.pdbFile(dfout,'w')
                 fpdb.writeOutMols(rems, cbox, mols_out)
-            elif output_options.file[:6] == 'CONFIG' or output_options.file[-4:] == sdlp or output_options.file[-4:] == sdlm:
+            elif output_options.file[:6] == 'CONFIG' or output_options.file[-4:] == SDLP or output_options.file[-4:] == SDLM:
                 rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
                 fconfw = ioconfig.CONFIGFile(dfout,'w')
                 fconfw.writeOutMols(rem, cbox, mols_out)

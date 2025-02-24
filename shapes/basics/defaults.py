@@ -18,7 +18,6 @@ class ShapeName(Enum):
     DENS = auto()
     MIX = auto()
 
-
 class Fill(Enum):
     """Describes the options for available patterns for filling the shape
     """
@@ -170,3 +169,27 @@ class SerDesKeys:
     DENSITY = "density"
     class Density:
         NAMES = "names"
+
+
+SXYZ = '.xyz'
+SPDB = '.pdb'
+SDLP = '.dlp'
+SDLM = '.dlm'
+SGRO = '.gro'
+SSML = '.sml'
+
+INPUT_EXTENTIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO, SSML] #, spdb, sdpd]  # supported file extensions so far
+OUTPUT_EXTENTIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO]
+
+# AB: default surface XYZ file
+FWAV = 'config_wav.xyz'
+
+# AB: default GROMACS INPUT / OUTPUT
+# finp = 'config_inp.gro'
+# fout = 'config_out.gro'
+# fsml = 'smiles.sml'
+
+# AB: default DL_POLY INPUT / OUTPUT
+# fcfg = 'CONFIG'
+# fhst = 'HISTORY'
+# ftrj = 'TRAJOUT'

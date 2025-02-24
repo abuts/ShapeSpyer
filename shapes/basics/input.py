@@ -50,6 +50,7 @@ from shapes.basics.defaults import (
     Fill,
     ShapeName,
     ShapeOrigin,
+    OUTPUT_EXTENTIONS,
 )
 from shapes.basics.help import beauty, help
 from shapes.basics.options import (
@@ -68,67 +69,6 @@ class InputParser(object):
     """
     Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
     """
-
-    # DEFAULTS & CONVENTIONS
-    _dinp = "."
-    _dout = "."
-    _sxyz = ".xyz"
-    _spdb = ".pdb"
-    _sgro = ".gro"
-    _sdlp = ".dlp"
-    _sdlm = ".dlm"
-    _ssml = ".sml"
-
-    _iexts = {
-        _sgro,
-        _sxyz,
-        _ssml,
-        _spdb,
-        _sdlp,
-        _sdlm,
-    }  # , _sdpd]  # supported file extensions so far
-    _oexts = {
-        _sgro,
-        _sxyz,
-        _spdb,
-        _sdlp,
-        _sdlm,
-    }  # , _sdpd]  # supported file extensions so far
-    _shapes = [
-        "ring",
-        "rod",
-        "ball",
-        "ves",
-        "balp",
-        "vesp",
-        "lat",
-        "lat2",
-        "lat3",
-        "smiles",
-        "waves",
-        "bilayer",
-        "dens",
-    ]  # , 'band', 'mix'
-    _sfill = ["rings0", "rings", "fibo", "mesh"]
-    _origin = {
-        "cog",
-        "com",
-        "cob",
-    }
-
-    # AB: default surface XYZ file
-    _fwav = "config_wav.xyz"
-
-    # AB: default GROMACS INPUT / OUTPUT
-    # _finp = 'config_inp.gro'
-    # _fout = 'config_out.gro'
-    # _fsml = 'smiles.sml'
-
-    # AB: default DL_POLY INPUT / OUTPUT
-    # _fcfg = 'CONFIG'
-    # _fhst = 'HISTORY'
-    # _ftrj = 'TRAJOUT'
-
     def set_fracs_from_str(self, value: str, mopts: MoleculeOptions) -> None:
         fracs = []
         flist = value.strip()
@@ -401,7 +341,7 @@ class InputParser(object):
                     # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
                     output_options.file = fout
                     output_options.is_base = False
-                elif len(fout) > 4 and fout[-4:] in self._oexts:
+                elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
                     # AB: user provided the full file name
                     output_options.file = fout
                     output_options.is_base = False
@@ -506,25 +446,15 @@ class InputParser(object):
 
             if args.origin:
                 value = args.origin.strip()
-                if isinstance(value, str):
-                    value = value.lower()
 
-                    if value not in self._origin:
-                        print(
-                            f"\n{self.__class__.__name__}.setShapeOrigin('{value}'): "
-                            f"WARNING! Unknown input value for '--origin' (algo for the structure origin) "
-                            f"- using default: '{Defaults.Shape.ORIGIN}' ..."
-                        )
-                        # value = self._origin[0]
-                    else:
-                        shape_options.origin = ShapeOrigin[value.upper()]
-                else:
+                try: 
+                    shape_options.origin = ShapeOrigin[value.upper()]
+                except KeyError:
                     print(
                         f"\n{self.__class__.__name__}.setShapeOrigin('{value}'): "
-                        f"ERROR! Incorrect input for '--origin' (algo for the structure origin)"
-                        f"- not a string - FULL STOP!!!"
+                        f"WARNING! Unknown input value for '--origin' (algo for the structure origin) "
+                        f"- using default: '{Defaults.Shape.ORIGIN}' ..."
                     )
-                    sys.exit(1)
 
             if args.offset:
                 value = args.offset
@@ -631,7 +561,7 @@ class InputParser(object):
         # ARGUMENTS & HELP - END
 
         if output_options.is_base:
-            if output_options.ext not in self._oexts:
+            if output_options.ext not in OUTPUT_EXTENTIONS:
                 print(
                     f"{self.__class__.__name__}.parseCLI(): ERROR! Unsupported output file extension: '{output_options.ext}' "
                     f"- FULL STOP!!!\n"
@@ -650,7 +580,7 @@ class InputParser(object):
         elif (
             isinstance(output_options.base, str)
             and len(output_options.base) > 0
-            and output_options.ext in self._oexts
+            and output_options.ext in OUTPUT_EXTENTIONS
         ):
             output_options.is_base = True
         else:
@@ -666,7 +596,7 @@ class InputParser(object):
             and len(output_options.base) > 4
         ):
             if (
-                output_options.base[-4:] in self._oexts
+                output_options.base[-4:] in OUTPUT_EXTENTIONS
                 and output_options.is_base
             ):
                 print(
@@ -678,9 +608,9 @@ class InputParser(object):
 
         if (
             shape_options.shape is ShapeName.BALL
-            and shape_options.fill.name.lower() != self._sfill[0]
+            and shape_options.fill.name is not Fill.RINGS0
         ):
-            if shape_options.fill.name.lower() == self._sfill[1]:
+            if shape_options.fill.name is not Fill.RINGS:
                 print(
                     f"{self.__class__.__name__}.parseCLI(): WARNNING! "
                     f"Will generate 'ball' with {shape_options.lring} molecules projected on 'equator' ring - "

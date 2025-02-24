@@ -27,10 +27,6 @@ class Fill(Enum):
     FIBO = auto()
     MESH = auto()
 
-class ResNM(Enum):
-    ANY = auto()
-    ALL = auto()
-
 class ShapeOrigin(Enum):
     COG = auto()
     COM = auto()
@@ -51,7 +47,7 @@ class Defaults:
         EXT = ".gro"
         IS_BASE = True
     class Molecule:
-        RESNM = ResNM.ANY
+        RESNM = "ANY"
         NAMES = []
         MINT = []
         MEXT = []

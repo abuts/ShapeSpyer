@@ -12,7 +12,6 @@ from shapes.basics.defaults import (
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
-    ResNM,
     ShapeName,
     ShapeOrigin,
 )
@@ -998,7 +997,7 @@ class OutputOptions:
 class MoleculeOptions:
     """Class dedicated to storing options from molecule info parsing"""
 
-    resnm: ResNM = Defaults.Molecule.RESNM
+    resnm: str = Defaults.Molecule.RESNM
     names: list = field(default_factory=list)
     mint: list = field(default_factory=list)
     mext: list = field(default_factory=list)
@@ -1053,7 +1052,7 @@ class OptionsSerDes:
                 sdk.Output.IS_BASE: output_options.is_base,
             },
             sdk.MOLECULE: {
-                sdk.Molecule.RESNM: mol_options.resnm.name,
+                sdk.Molecule.RESNM: mol_options.resnm,
                 sdk.Molecule.NAMES: mol_options.names,
                 sdk.Molecule.MINT: mol_options.mint,
                 sdk.Molecule.MEXT: mol_options.mext,
@@ -1175,16 +1174,13 @@ class OptionsSerDes:
         )
 
         molecule = options.get(sdk.MOLECULE, {})
-        resnm = Defaults.Molecule.RESNM
-        if molecule.get(sdk.Molecule.RESNM):
-            resnm = ResNM[molecule.get(sdk.Molecule.RESNM).upper()]
         mol_options = MoleculeOptions(
-            resnm=resnm,
+            resnm=molecule.get(sdk.Molecule.RESNM),
             names=molecule.get(sdk.Molecule.NAMES),
             mint=molecule.get(sdk.Molecule.MINT),
             mext=molecule.get(sdk.Molecule.MEXT),
             fracs=molecule.get(sdk.Molecule.FRACS),
-            molids=molecule.get(sdk.Molecule.MOLIDS),
+            molids=list(molecule.get(sdk.Molecule.MOLIDS)),
             molid=molecule.get(sdk.Molecule.MOLID),
             npick=molecule.get(sdk.Molecule.NPICK),
         )

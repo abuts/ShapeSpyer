@@ -65,20 +65,14 @@ import logging
 import os
 import sys
 
-from shapes.basics.defaults import Fill, ResNM, ShapeOrigin
+from shapes.basics.defaults import Fill, ShapeOrigin
 from shapes.basics.functions import pbc
 
 # all the above is imported by way of the below
 #from shapes.basics.help import *
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
-from shapes.basics.options import (
-    InputOptions,
-    MoleculeOptions,
-    OptionsSerDes,
-    OutputOptions,
-    ShapeOptions,
-)
+from shapes.basics.options import OptionsSerDes
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -155,18 +149,11 @@ def main(argv):
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
-    shape_options = ShapeOptions()
-    input_options = InputOptions()
-    output_options = OutputOptions()
-    molecule_options = MoleculeOptions()
-
-    inpPars = InputParser(
-        shape_options, input_options, output_options, molecule_options
-    )
+    inpPars = InputParser()
     
     logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
-        inpPars.parseCLI(argv)
+        shape_options, input_options, output_options, molecule_options = inpPars.parseCLI(argv)
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
@@ -189,7 +176,7 @@ def main(argv):
         molecule_options.molids = [molecule_options.molid]
 
     if len(molecule_options.names) >= 1:
-        molecule_options.resnm = ResNM[molecule_options.names[0]]
+        molecule_options.resnm = molecule_options.names[0]
 
     shape = shape_options.shape
     if shape_options.layers[0] > 1:
@@ -222,7 +209,7 @@ def main(argv):
                   "' for shape '"+ str(shape) +"' - try '-i smiles.sml -s smiles' ...\n")
             sys.exit(2)
     molecule_options.npick
-    print(f"{sname}::main(): Requested molecule names and ids: { molecule_options.names} -> {molecule_options.resnm.name} & "
+    print(f"{sname}::main(): Requested molecule names and ids: { molecule_options.names} -> {molecule_options.resnm} & "
           f"{molecule_options.molids} -> {molecule_options.molid} ({molecule_options.npick})\n")
 
     print(f"{sname}::main(): Requested molecule 'bone' indices: {molecule_options.mint} ... {molecule_options.mext} & "
@@ -298,10 +285,10 @@ def main(argv):
             setname += rnm+'-'
             unique.append(rnm)
     rnames = setname[:-1]
-    molecule_options.resnm = ResNM[setname[:-1].upper()]
+    molecule_options.resnm = setname[:-1]
     molecule_options.names = unique
 
-    print(f"\n{sname}::main(): names suffix = '{molecule_options.resnm.name}' =?= '{rnames}' (rnames) "
+    print(f"\n{sname}::main(): names suffix = '{molecule_options.resnm}' =?= '{rnames}' (rnames) "
           f" based on unique names '{molecule_options.names}' ...")
 
     mols_in = []
@@ -372,7 +359,7 @@ def main(argv):
 
         # AB: add unique solute (residue) names as a suffix to the output file name
         
-        output_options.base = output_options.base + '_' + molecule_options.resnm.name
+        output_options.base = output_options.base + '_' + molecule_options.resnm
 
         if len(molecule_options.mint) > 0:
             smint = ''

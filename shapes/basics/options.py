@@ -975,6 +975,9 @@ class ShapeOptions(ValidatedAttrs):
             value.append(0.0)
         self.__offset: List[float] = value[:3]
 
+    @property
+    def abs_slv_buff(self) -> float:
+        return abs(self.slv_buff)
 
 @dataclass
 class InputOptions:

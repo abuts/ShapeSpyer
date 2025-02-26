@@ -142,11 +142,12 @@ def main(argv: List[str]):
 
 ##### - ARGUMENTS ANALYSIS - START
     # AB: retain the sign only in shape_options.slv_buff
-    BUFF = abs(shape_options.slv_buff) # nm - rescale for Angstroems!
+    # shape_options.abs_slv_buff = abs(shape_options.slv_buff) # nm - rescale for Angstroems!
 
     print(f"{sname}::main(): Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
-          f"BUFF = {BUFF}, DMIN = {shape_options.dmin}, RMIN = {shape_options.cavr},\n")
+          f"BUFF = {shape_options.abs_slv_buff}, DMIN = {shape_options.dmin}, "
+          f"RMIN = {shape_options.cavr},\n")
 
     if len(molecule_options.molids) > 0:
         molecule_options.molid = molecule_options.molids[0]
@@ -456,10 +457,10 @@ def main(argv: List[str]):
             if sdm[-1:] == '.': sdm = sdm[:-1]
             output_options.base = output_options.base + '_dm' + sdm + 'A'
 
-        #if shape_options.slv_buff != 1.0:  # non-default BUFF
+        #if shape_options.slv_buff != 1.0:  # non-default shape_options.abs_slv_buff
         #    sb = shape_options.slv_buff * 10.0
-        if abs(BUFF - 1.0) > TINY:  # non-default BUFF
-            sb = BUFF * 10.0
+        if abs(shape_options.abs_slv_buff - 1.0) > TINY:  # non-default shape_options.abs_slv_buff
+            sb = shape_options.abs_slv_buff * 10.0
             sbf = "{:<5}".format(sb).strip().rstrip('0')
             if sbf[-1:] == '.': sbf = sbf[:-1]
             output_options.base = output_options.base + '_sb' + sbf + 'A'
@@ -1472,8 +1473,8 @@ def main(argv: List[str]):
                 cbox = bbox.copy()
                 box0 = cbox.copy()
 
-                # AB: allow for BUFF=0.0 (exactly)
-                sbuf = BUFF  # abs(shape_options.slv_buff)
+                # AB: allow for shape_options.abs_slv_buff=0.0 (exactly)
+                sbuf = shape_options.abs_slv_buff  # abs(shape_options.slv_buff)
                 if sbuf > 0.00001:
                     if shape.is_bilayer:
                         cbox[2] += sbuf*rlen

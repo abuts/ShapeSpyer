@@ -41,7 +41,6 @@ import argparse
 import logging
 import os
 import re
-import sys
 from typing import List, Tuple
 
 from shapes.basics.defaults import (
@@ -105,7 +104,7 @@ class InputParser(object):
         return top_list
 
     @staticmethod
-    def _make_parser(argv: List[str]) -> argparse.Namespace:
+    def _make_parser(argv: List[str]) -> argparse.ArgumentParser:
         sname = os.path.basename(argv[0])
 
         hlp = help()
@@ -171,7 +170,7 @@ class InputParser(object):
         # parser.add_argument("--tstep", type=int, default=1,
         #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
 
-        return parser.parse_args(argv)
+        return parser
 
     def parseCLI(
         self, argv: List[str]
@@ -183,7 +182,8 @@ class InputParser(object):
         :param argv: a list of the user-specified command-line arguments (ref ``shape.py --help``)
         :return: None
         """
-        args: argparse.Namespace = self._make_parser(argv)
+        parser = self._make_parser(argv)
+        args = parser.parse_args(argv)
 
         if args.verbose:
             logger.setLevel(logging.DEBUG)
@@ -297,10 +297,9 @@ class InputParser(object):
             try:
                 shape_options.origin = ShapeOrigin[value.upper()]
             except KeyError:
-                print(
-                    f"\n{self.__class__.__name__}.setShapeOrigin('{value}'): "
-                    f"WARNING! Unknown input value for '--origin' (algo for the structure origin) "
-                    f"- using default: '{Defaults.Shape.ORIGIN}' ..."
+                logger.warning(
+                    f"Unknown input value ('{value}') for '--origin' (algo for "
+                    f"the structure origin) - using default: '{Defaults.Shape.ORIGIN}' ..."
                 )
 
         if args.offset:
@@ -366,74 +365,26 @@ class InputParser(object):
 
         # ARGUMENTS & HELP - END
 
-        if output_options.is_base:
-            if output_options.ext not in OUTPUT_EXTENTIONS:
-                print(
-                    f"{self.__class__.__name__}.parseCLI(): ERROR! Unsupported output file extension: '{output_options.ext}' "
-                    f"- FULL STOP!!!\n"
-                )
-                sys.exit(1)
-        elif output_options.file and output_options.file[:6] == "CONFIG":
-            # MS: no need to do anything to set output_options.base or set output_options.ext for CONFIG files,
-            #     but need to make sure nothing is actually done and no error is thrown!
-            pass
-        elif (
-            isinstance(output_options.file, str)
-            and len(output_options.file) > 4
-        ):
-            output_options.base = output_options.file[:-4]
-            output_options.ext = output_options.file[-4:].lower()
-        elif (
-            isinstance(output_options.base, str)
-            and len(output_options.base) > 0
-            and output_options.ext in OUTPUT_EXTENTIONS
-        ):
-            output_options.is_base = True
-        else:
-            print(
-                f"{self.__class__.__name__}.parseCLI(): ERROR! Inconsistent input for "
-                f"output file name base and/or extension: '{output_options.file}' =?= "
-                f"'{output_options.base}' + '{output_options.ext}' - FULL STOP!!!\n"
-            )
-            sys.exit(1)
-
-        if (
-            isinstance(output_options.base, str)
-            and len(output_options.base) > 4
-        ):
-            if (
-                output_options.base[-4:] in OUTPUT_EXTENTIONS
-                and output_options.is_base
-            ):
-                print(
-                    f"{self.__class__.__name__}.parseCLI(): ERROR! Inconsistent input for "
-                    f"output file name base and extension: '{output_options.base}' +"
-                    f"'{output_options.ext}' - FULL STOP!!!\n"
-                )
-                sys.exit(1)
-
         if (
             shape_options.shape is ShapeName.BALL
-            and shape_options.fill.name is not Fill.RINGS0
+            and shape_options.fill is not Fill.RINGS0
         ):
-            if shape_options.fill.name is not Fill.RINGS:
-                print(
-                    f"{self.__class__.__name__}.parseCLI(): WARNNING! "
-                    f"Will generate 'ball' with {shape_options.lring} molecules projected on 'equator' ring - "
+            if shape_options.fill is Fill.RINGS:
+                logger.debug(
+                    f"Will generate 'ball' with {shape_options.lring} "
+                    "molecules projected on 'equator' ring - "
                     f"option '--fill=rings' (second variant) ..."
                 )
-            # f"- experimental feature!..")
             else:
-                print(
-                    f"{self.__class__.__name__}.parseCLI(): WARNNING! "
-                    f"Will generate 'ball' of {shape_options.nmols} molecules covering its surface uniformly - "
-                    f"option '--fill=fibo' (Fibonacci spiral) ..."
+                logger.debug(
+                    f"Will generate 'ball' of {shape_options.nmols} molecules "
+                    "covering its surface uniformly - option '--fill=fibo' "
+                    "(Fibonacci spiral) ..."
                 )
-                # f"- experimental feature!..")
             if shape_options.cavr < 0.5:
-                print(
-                    f"{self.__class__.__name__}.parseCLI(): WARNNING! "
+                logger.debug(
                     f"Generating a 'ball' of radius Rmin = {shape_options.cavr} "
                     f" < 0.5 nm ..."
                 )
+
         return shape_options, input_options, output_options, molecule_options

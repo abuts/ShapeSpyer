@@ -115,7 +115,7 @@ if nargs < 1:
 
 ### MAIN ###
 
-def main(argv):
+def main(argv: List[str]):
 
     sname = os.path.basename(argv[0])
 
@@ -128,12 +128,20 @@ def main(argv):
     
     logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
-        shape_options, input_options, output_options, molecule_options = inpPars.parseCLI(argv)
+        opts = inpPars.parseCLI(argv)
+        shape_options = opts[0]
+        input_options = opts[1]
+        output_options= opts[2]
+        output_options.validate()
+        molecule_options = opts[3]
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
         sys.exit(1)
     logger.info("Parsing input parameters - DONE")
+
+
+
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - END
 

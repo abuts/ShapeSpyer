@@ -10,6 +10,7 @@ import numpy as np
 import yaml
 
 from shapes.basics.defaults import (
+    OUTPUT_EXTENTIONS,
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
@@ -649,10 +650,12 @@ class ShapeOptions(ValidatedAttrs):
             first_value = value[0]
         else:
             first_value = value
+
         if self.fill is Fill.FIBO and first_value < self.dmin:
             first_value = self.dmin
             logger.info(
-                f"Input cavity radius {self.cavr} < dmin {self.dmin} nm for FIBO Fill - reset to dmin!\n"
+                f"Input cavity radius {self.cavr} < dmin {self.dmin} nm for "
+                "FIBO Fill - reset to dmin!"
             )
             update = True
         elif (
@@ -660,7 +663,8 @@ class ShapeOptions(ValidatedAttrs):
         ) and first_value < 0.5 * self.dmin:
             first_value = 0.5 * self.dmin
             logger.info(
-                f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm for RINGS / RINGS0 Fill - reset to 0.5dmin!\n"
+                f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm "
+                "for RINGS / RINGS0 Fill - reset to 0.5dmin!"
             )
             update = True
 
@@ -965,13 +969,12 @@ class ShapeOptions(ValidatedAttrs):
     @property
     def offset(self) -> List[float]:
         return self.__offset
-    
+
     @offset.setter
     def offset(self, value: List[float]) -> None:
         while len(value) < 3:
             value.append(0.0)
         self.__offset: List[float] = value[:3]
-
 
 
 @dataclass
@@ -985,15 +988,53 @@ class InputOptions:
     box: Union[str, None] = Defaults.Input.BOX
     is_base: bool = Defaults.Input.IS_BASE
 
-@dataclass
+
 class OutputOptions:
     """Class dedicated to storing options for output handling"""
 
-    path: str = Defaults.Output.PATH
-    file: Union[str, None] = Defaults.Output.FILE
-    base: str = Defaults.Output.BASE
-    ext: str = Defaults.Output.EXT
-    is_base: bool = Defaults.Output.IS_BASE
+    def __init__(self) -> None:
+        """Constructor method
+        """
+        self.path: str = Defaults.Output.PATH
+        self.file: Union[str, None] = Defaults.Output.FILE
+        self.base: str = Defaults.Output.BASE
+        self.ext: str = Defaults.Output.EXT
+        self.is_base: bool = Defaults.Output.IS_BASE
+
+    def validate(self) -> None:
+        """Check the correctness of the values stored in the `OutputOptions`
+
+        Raises
+        ------
+        ValueError
+            if file != base + ext
+        ValueError
+            flag is_base is wrong for the current values of base and file
+        """
+        if self.ext not in OUTPUT_EXTENTIONS:
+            raise ValueError(
+                f"Unsupported output file extension: '{self.ext}'"
+            )
+
+        elif self.file and len(self.file) > 4:
+            self.base = self.file[:-4]
+            self.ext = self.file[-4:].lower()
+
+        elif len(self.base) > 0:
+            self.is_base = True
+
+        else:
+            raise ValueError(
+                f"Inconsistent input for output file name base and/or "
+                f"extension: '{self.file}' =?= '{self.base}' + '{self.ext}'"
+            )
+
+        if len(self.base) > 4:
+            if self.base[-4:] in OUTPUT_EXTENTIONS and self.is_base:
+                raise ValueError(
+                    f"Inconsistent input for output file name base"
+                    f" and extension: '{self.base}' + '{self.ext}'"
+                )
 
 
 class MoleculeOptions:
@@ -1014,7 +1055,7 @@ class MoleculeOptions:
                 "MoleculeOptions.molids is empty, no molid to return"
             )
         return self.molids[0]
-    
+
     @molid.setter
     def molid(self, value: int) -> None:
         if self.molids:
@@ -1029,7 +1070,7 @@ class MoleculeOptions:
                 "MoleculeOptions.names is empty, no resnm to return"
             )
         return self.names[0]
-    
+
     @resnm.setter
     def resnm(self, value: str):
         if self.names:
@@ -1196,23 +1237,34 @@ class OptionsSerDes:
         )
 
         output = options.get(sdk.OUTPUT, {})
-        output_options = OutputOptions(
-            path=output.get(sdk.Input.PATH),
-            file=output.get(sdk.Input.FILE),
-            base=output.get(sdk.Input.BASE),
-            ext=output.get(sdk.Input.EXT),
-            is_base=output.get(sdk.Input.IS_BASE),
-        )
+        output_options = OutputOptions()
+        output_options.path = output.get(sdk.Input.PATH)
+        output_options.file = output.get(sdk.Input.FILE)
+        output_options.base = output.get(sdk.Input.BASE)
+        output_options.ext = output.get(sdk.Input.EXT)
+        output_options.is_base = output.get(sdk.Input.IS_BASE)
 
         molecule: Dict[str, Any] = options.get(sdk.MOLECULE, {})
         mol_options = MoleculeOptions()
-        mol_options.names = molecule.get(sdk.Molecule.NAMES, [Defaults.Molecule.RESNM])
-        mol_options.mint = molecule.get(sdk.Molecule.MINT, Defaults.Molecule.MINT)
-        mol_options.mext = molecule.get(sdk.Molecule.MEXT, Defaults.Molecule.MEXT)
-        mol_options.fracs = molecule.get(sdk.Molecule.FRACS, Defaults.Molecule.FRACS)
-        mol_options.molids = molecule.get(sdk.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
-        mol_options.npick = molecule.get(sdk.Molecule.NPICK, Defaults.Molecule.NPICK)
-        
+        mol_options.names = molecule.get(
+            sdk.Molecule.NAMES, [Defaults.Molecule.RESNM]
+        )
+        mol_options.mint = molecule.get(
+            sdk.Molecule.MINT, Defaults.Molecule.MINT
+        )
+        mol_options.mext = molecule.get(
+            sdk.Molecule.MEXT, Defaults.Molecule.MEXT
+        )
+        mol_options.fracs = molecule.get(
+            sdk.Molecule.FRACS, Defaults.Molecule.FRACS
+        )
+        mol_options.molids = molecule.get(
+            sdk.Molecule.MOLIDS, [Defaults.Molecule.MOLID]
+        )
+        mol_options.npick = molecule.get(
+            sdk.Molecule.NPICK, Defaults.Molecule.NPICK
+        )
+
         shape_options = ShapeOptions()
         shape = options.get(sdk.SHAPE, {})
         if shape.get(sdk.Shape.TYPE):

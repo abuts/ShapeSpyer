@@ -149,14 +149,6 @@ def main(argv: List[str]):
           f"BUFF = {shape_options.abs_slv_buff}, DMIN = {shape_options.dmin}, "
           f"RMIN = {shape_options.cavr},\n")
 
-    if len(molecule_options.molids) > 0:
-        molecule_options.molid = molecule_options.molids[0]
-    else:
-        molecule_options.molids = [molecule_options.molid]
-
-    if len(molecule_options.names) >= 1:
-        molecule_options.resnm = molecule_options.names[0]
-
     shape = shape_options.shape
     if shape_options.layers[0] > 1:
         if shape.is_ball:

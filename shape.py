@@ -128,9 +128,11 @@ def main(argv: List[str]):
         opts = inpPars.parseCLI(argv)
         shape_options = opts[0]
         input_options = opts[1]
+        input_options.validate(shape_options)
         output_options= opts[2]
         output_options.validate()
         molecule_options = opts[3]
+        molecule_options.validate(shape_options)
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
@@ -144,123 +146,28 @@ def main(argv: List[str]):
     # AB: retain the sign only in shape_options.slv_buff
     # shape_options.abs_slv_buff = abs(shape_options.slv_buff) # nm - rescale for Angstroems!
 
-    logger.debug(f"Check globals & defaults:\n"
+    logger.info(f"Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
           f"BUFF = {shape_options.abs_slv_buff}, DMIN = {shape_options.dmin}, "
           f"RMIN = {shape_options.cavr},\n")
 
-    iext = input_options.file[-4:]
-    if input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
-        print(f"{sname}::main(): Input file extension: '" + iext + "'\n")
-    if (iext not in INPUT_EXTENTIONS) and input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
-        if iext[1] == '.':
-            print(f"{sname}::main(): Unsupported input extension: '" + iext + "' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG/FIELD]\n")
-        else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + input_options.file + "' [no extension => DL_POLY/DL_MESO 'CONFIG', DL_MESO 'FIELD']\n")
-        sys.exit(2)
-    # else :
-    #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
+    logger.info(
+        f"Requested molecule names and ids: { molecule_options.names} -> "
+        f"{molecule_options.resnm} & {molecule_options.molids} -> "
+        f"{molecule_options.molid} ({molecule_options.npick})\n"
+    )
+
+    logger.info(
+        f"Requested molecule 'bone' indices: {molecule_options.mint} ... "
+        f"{molecule_options.mext} & ({molecule_options.npick})\n"
+    )
 
     shape = shape_options.shape
-    if iext == SSML:
-        if shape.is_smiles:
-            shape_options.smiles = True
-        else:
-            print(f"{sname}::main(): Unsupported input file-name: '" + input_options.file +
-                  "' for shape '"+ str(shape) +"' - try '-i smiles.sml -s smiles' ...\n")
-            sys.exit(2)
-    molecule_options.npick
-    print(f"{sname}::main(): Requested molecule names and ids: { molecule_options.names} -> {molecule_options.resnm} & "
-          f"{molecule_options.molids} -> {molecule_options.molid} ({molecule_options.npick})\n")
 
-    print(f"{sname}::main(): Requested molecule 'bone' indices: {molecule_options.mint} ... {molecule_options.mext} & "
-          f"({molecule_options.npick})\n")
-
-    if molecule_options.npick != len(molecule_options.names) or molecule_options.npick != len(molecule_options.molids):
-        mpick = max(len(molecule_options.names),len(molecule_options.molids))
-        print(f"{sname}::main(): Number of requested unique molecules ({molecule_options.npick}) =/= "
-              f"number of given molecule names ({len(molecule_options.names)}) or "
-              f"number of given molecule indices ({len(molecule_options.molids)}) - "
-              f"setting it to {mpick}")
-        molecule_options.npick = mpick
-
-    sfrc  = ''
-    fmax  = 0
-    # AB: get a copy of the input for fractions as it's going to be adjusted below!
-    if not shape.can_have_fracs:
-        molecule_options.fracs = []
-    inpFracs = []
-
-    for frcs in molecule_options.fracs:
-        inpFracs.append(frcs.copy())
-    msurf = len(inpFracs)
-    print(f"{sname}::main(): Species' fractions from input = {molecule_options.fracs}")
-    if msurf > shape_options.layers[0]:  # 2:
-        # print(f"\n{sname}::main(): Surfaces with {msurf} layers (leaflets) > 2 "
-        #       f"are not supported yet - FULL STOP!!!")
-        print(f"\n{sname}::main(): Number of fraction sets {msurf} > {shape_options.layers[0]} "
-              f"number of (mono-)layers - FULL STOP!!!")
-        sys.exit(1)
-    elif msurf > 0:
-        fmax = max([ len(frcs) for frcs in molecule_options.fracs ])
-        if fmax > molecule_options.npick:
-            print(f"{sname}::main(): Max number of species' fractions ({fmax}) > "
-                  f"number of species to be picked ({molecule_options.npick}) - FULL STOP!!!")
-            sys.exit(1)
-        fmin = min([ len(frcs) for frcs in molecule_options.fracs ])
-        if fmin > 0:
-            for frcs in inpFracs:
-                fsum = 0
-                for frc in frcs:
-                    fsum += frc
-                sfrc1 = '-'
-                for i in range(0, len(frcs)):
-                    frcs[i] /= fsum
-                    sfrc += sfrc1+str(int(frcs[i]*100.0))
-                    sfrc1 = 'x'
-                for i in range(1, len(frcs)):
-                    frcs[i] = frcs[i-1] + frcs[i]
-            sfrc = sfrc[1:]
-            print(f"{sname}::main(): Species' fractions from input = {inpFracs} / "
-                  f"{[ sum(frcs) for frcs in inpFracs ]} -> '{sfrc}'")
-            # print(f"{sname}::main(): Species' fractions from input = {molecule_options.fracs} / "
-            #       f"{[ sum(frcs) for frcs in molecule_options.fracs ]} -> '{sfrc}'")
-        else:
-            print(f"{sname}::main(): Min number of species' fractions ({fmin}) < 2 "
-                  f"does not make sense for random placement ({molecule_options.npick}) - FULL STOP!!!")
-            sys.exit(1)
-    else:
-        msurf = 1
-        print(f"{sname}::main(): Number of layers to generate msurf = {msurf} "
-              f"{len(molecule_options.fracs)} -> {molecule_options.fracs} ...")
-
-    mpick = molecule_options.npick-1
-
+    mpick = molecule_options.npick-1 # TODO remove, it's not used anywhere
     if shape_options.random:
         mpick = -mpick
 
-    setname = ''
-    unique = []
-    for rnm in molecule_options.names:
-        if rnm not in unique:
-            setname += rnm+'-'
-            unique.append(rnm)
-    rnames = setname[:-1]
-    molecule_options.resnm = setname[:-1]
-    molecule_options.names = unique
-
-    print(f"\n{sname}::main(): names suffix = '{molecule_options.resnm}' =?= '{rnames}' (rnames) "
-          f" based on unique names '{molecule_options.names}' ...")
-
-    mols_in = []
-    print(f"{sname}::main(): Created {mols_in} - empty input list of species")
-    mols_out = []
-    print(f"{sname}::main(): Created {mols_out} - empty (output) list of species\n")
-
-    if not shape_options.smiles:
-        for i in range(molecule_options.npick):
-            mols_out.append(MolSet(i, 0, sname=molecule_options.names[i], stype='output'))
-            print(f"{sname}::main(): Added {mols_out[i]} to the output list of species\n")
 
 ### - Output file naming - START
     
@@ -336,7 +243,7 @@ def main(argv: List[str]):
             output_options.base = output_options.base + '_mx' + smext
 
         if molecule_options.fracs:
-            output_options.base = output_options.base + '_frc' + sfrc
+            output_options.base = output_options.base + '_frc' + molecule_options.sfrc
         if shape_options.random:
             output_options.base = output_options.base + '_rnd'
 
@@ -489,6 +396,17 @@ def main(argv: List[str]):
 
 ##### - ARGUMENTS ANALYSIS - DONE
 
+    mols_in = []
+    print(f"{sname}::main(): Created {mols_in} - empty input list of species")
+
+    mols_out = []
+    print(f"{sname}::main(): Created {mols_out} - empty (output) list of species\n")
+
+    if not input_options.smiles:
+        for i in range(molecule_options.npick):
+            mols_out.append(MolSet(i, 0, sname=molecule_options.names[i], stype='output'))
+            print(f"{sname}::main(): Added {mols_out[i]} to the output list of species\n")
+
     matms = 0
     natms = 0
     mmols = 0
@@ -519,7 +437,7 @@ def main(argv: List[str]):
             # Reading input for molecules
 
             if input_options.file[-4:] == SSML:
-            #if shape_options.smiles:
+            #if input_options.smiles:
 
                 fsml = smlFile(dfinp)
                 fsml.readInSmiles(rems_inp, smiles, snames, gbox,
@@ -693,7 +611,7 @@ def main(argv: List[str]):
                       output_options.file + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
                 sys.exit(2)
 
-            if not shape_options.smiles:
+            if not input_options.smiles:
 
 ##### - Ordering species - START
                 # AB: making sure the order of species is as specified in the input
@@ -928,7 +846,7 @@ def main(argv: List[str]):
 
                     # AB: output initial PBC config
                     mols_out = molsys.items
-                    rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                    rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
                     fout = dfout
                     fout = fout.replace('.gro', '_PBCmols.gro')
                     fgrow = iogro.groFile(fout, 'w')
@@ -1057,7 +975,7 @@ def main(argv: List[str]):
                     ymax = -HUGE
                     zmax = -HUGE
 
-                    print(f"\n{sname}::main(): Number of layers to generate msurf = {msurf} ...")
+                    print(f"\n{sname}::main(): Number of layers to generate msurf = {molecule_options.msurf} ...")
 
                     natms = 0
                     latms = 0
@@ -1074,9 +992,9 @@ def main(argv: List[str]):
                             latms += 1
                             atms_inc.append(atms_inp[ia])
                             axyz_inc.append(axyz_inp[ia])
-                            for isf in range(msurf):
+                            for isf in range(molecule_options.msurf):
                                 mplace = 1
-                                if len(inpFracs) > 0: mplace = len(inpFracs[isf])
+                                if len(molecule_options.norm_fracs) > 0: mplace = len(molecule_options.norm_fracs[isf])
                                 if latms == 1:
                                     print(f"\n{sname}::main(): ... generating layer {isf} with mplace = {mplace} ...")
                                 iam = ia
@@ -1095,7 +1013,7 @@ def main(argv: List[str]):
                                 m = 0
                                 if mplace > 1:
                                     frnd = random.random()
-                                    while frnd > inpFracs[0][m]:
+                                    while frnd > molecule_options.norm_fracs[0][m]:
                                         m += 1
 
                                 mols_in[m][0].alignBoneToVec(tvec,
@@ -1174,7 +1092,7 @@ def main(argv: List[str]):
                 #     Ball(isvesicle=True, rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=shape_options.lring,
-                #                                               frcl=inpFracs,
+                #                                               frcl=molecule_options.norm_fracs,
                 #                                               is_flatxz=shape_options.fxz,
                 #                                               is_invert=shape_options.rev,
                 #                                               is_pinned=shape_options.pin)
@@ -1195,7 +1113,7 @@ def main(argv: List[str]):
                                      rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=shape_options.lring,
-                                        frcl=inpFracs,
+                                        frcl=molecule_options.norm_fracs,
                                         fill=shape_options.fill.name.lower(),
                                         is_flatxz=shape_options.fxz,
                                         is_invert=shape_options.rev,
@@ -1207,7 +1125,7 @@ def main(argv: List[str]):
                                      rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=shape_options.nmols,
-                                       frcl=inpFracs,
+                                       frcl=molecule_options.norm_fracs,
                                        is_flatxz=shape_options.fxz,
                                        is_invert=shape_options.rev,
                                        is_pinned=shape_options.pin)
@@ -1257,7 +1175,7 @@ def main(argv: List[str]):
                 #     Ball(rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                 #          mols_inp=mols_in, mols_out=mols_out).make(
                 #                                               nlring=shape_options.lring,
-                #                                               frcl=inpFracs,
+                #                                               frcl=molecule_options.norm_fracs,
                 #                                               is_flatxz=shape_options.fxz,
                 #                                               is_invert=shape_options.rev,
                 #                                               is_pinned=shape_options.pin)
@@ -1278,7 +1196,7 @@ def main(argv: List[str]):
                         ballO = Ball(rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeRings(nlring=shape_options.lring,
-                                        frcl=inpFracs,
+                                        frcl=molecule_options.norm_fracs,
                                         fill=shape_options.fill.name.lower(),
                                         is_flatxz=shape_options.fxz,
                                         is_invert=shape_options.rev,
@@ -1289,7 +1207,7 @@ def main(argv: List[str]):
                         ballO = Ball(rint=rmin0, dmin=shape_options.dmin, ovec=Vec3(),
                                      mols_inp=mols_in, mols_out=mols_out)
                         ballO.makeFibo(nmols=shape_options.nmols,
-                                       frcl=inpFracs,
+                                       frcl=molecule_options.norm_fracs,
                                        is_flatxz=shape_options.fxz,
                                        is_invert=shape_options.rev,
                                        is_pinned=shape_options.pin)
@@ -1343,7 +1261,7 @@ def main(argv: List[str]):
                     Rod(nturns=shape_options.turns, rint=rmin, dmin=shape_options.dmin, ovec=Vec3(),
                         mols_inp=mols_in, mols_out=mols_out).makeNew(
                                                              nlring=shape_options.lring,
-                                                             frcs=inpFracs,
+                                                             frcs=molecule_options.norm_fracs,
                                                              is_flatxz=shape_options.fxz,
                                                              is_invert=shape_options.rev)
                                                              # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
@@ -1381,7 +1299,7 @@ def main(argv: List[str]):
                                                               alpha=shape_options.alpha,
                                                               theta=shape_options.theta,
                                                               nmols=shape_options.lring,
-                                                              frcs=inpFracs,
+                                                              frcs=molecule_options.norm_fracs,
                                                               is_flatxz=shape_options.fxz,
                                                               is_invert=shape_options.rev)
                                                               #is_pinned=shape_options.pin)
@@ -1411,7 +1329,7 @@ def main(argv: List[str]):
                           f"(isMassElems = {molsys.isMassElems})")
 
                 # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
-                if shape_options.smiles:
+                if input_options.smiles:
                     # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
                     #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
                     #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
@@ -1497,7 +1415,7 @@ def main(argv: List[str]):
                       f"{sname}::main(): MolSys orig = {obox} + {list(shift)}")
 
                 # AB: output initial config
-                # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
                 # fout = dfout
                 # fout = fout.replace('.gro', '_ini.gro')
                 # fgrow = iogro.groFile(fout,'w')
@@ -1509,7 +1427,7 @@ def main(argv: List[str]):
                 print(f"{sname}::main(): MolSys *PBC* Rcog = {rcog_pbc}")
 
                 # AB: output initial PBC config
-                # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
                 # fout = dfout
                 # fout = fout.replace('.gro', '_pbc0.gro')
                 # fgrow = iogro.groFile(fout, 'w')
@@ -1537,7 +1455,7 @@ def main(argv: List[str]):
                 rcom, rcog = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
 
                 # AB: output final PBC config
-                # rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
                 # fout = dfout
                 # fout = fout.replace('.gro', '_pbc1.gro')
                 # fgrow = iogro.groFile(fout, 'w')
@@ -1562,7 +1480,7 @@ def main(argv: List[str]):
 ###
                 # AB: output the final structure
                 # rems = rems_inp[0]
-                rems = "GRO coords for molecule set " + setname[:-1] + rems_add
+                rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
                 fgrow = iogro.groFile(dfout,'w')
                 fgrow.writeOutMols(rems, cbox, mols_out)
                 #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{output_options.file}' ...")
@@ -1570,11 +1488,11 @@ def main(argv: List[str]):
             elif output_options.file[-4:] == SXYZ:
                 print(f"{sname}::main(): GRO input '" + input_options.file + "' => XYZ output '" + output_options.file + "'\n")
             elif output_options.file[-4:] == SPDB:
-                rems = "PDB coords for molecule set " + setname[:-1] + rems_add
+                rems = "PDB coords for molecule set " + molecule_options.setname[:-1] + rems_add
                 fpdb = iopdb.pdbFile(dfout,'w')
                 fpdb.writeOutMols(rems, cbox, mols_out)
             elif output_options.file[:6] == 'CONFIG' or output_options.file[-4:] == SDLP or output_options.file[-4:] == SDLM:
-                rem = "CONFIG coords for molecule set " + setname[:-1] + rems_add
+                rem = "CONFIG coords for molecule set " + molecule_options.setname[:-1] + rems_add
                 fconfw = ioconfig.CONFIGFile(dfout,'w')
                 fconfw.writeOutMols(rem, cbox, mols_out)
             else:

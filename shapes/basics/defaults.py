@@ -185,6 +185,7 @@ OUTPUT_EXTENTIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO]
 # AB: default surface XYZ file
 FWAV = 'config_wav.xyz'
 CONFIG_BASE = "CONFIG"
+FIELD_BASE = "FIELD"
 
 # AB: default GROMACS INPUT / OUTPUT
 # finp = 'config_inp.gro'

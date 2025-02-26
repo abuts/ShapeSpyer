@@ -11,9 +11,13 @@ import yaml
 
 from shapes.basics.defaults import (
     OUTPUT_EXTENTIONS,
+    INPUT_EXTENTIONS,
+    FIELD_BASE,
+    CONFIG_BASE,
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
+    SSML,
     ShapeName,
     ShapeOrigin,
 )
@@ -551,7 +555,6 @@ class ShapeOptions(ValidatedAttrs):
         self.rev: bool = Defaults.Flags.REV
         self.wav: bool = Defaults.Flags.WAV
         self.alignz: bool = Defaults.Flags.ALIGNZ
-        self.smiles: bool = Defaults.Flags.SMILES
         self.inpbox: bool = Defaults.Flags.INPBOX
         self.random = Defaults.Flags.RANDOM
 
@@ -979,6 +982,7 @@ class ShapeOptions(ValidatedAttrs):
     def abs_slv_buff(self) -> float:
         return abs(self.slv_buff)
 
+
 @dataclass
 class InputOptions:
     """Class dedicated to storing options for input handling"""
@@ -989,6 +993,40 @@ class InputOptions:
     ext: Union[str, None] = Defaults.Input.EXT
     box: Union[str, None] = Defaults.Input.BOX
     is_base: bool = Defaults.Input.IS_BASE
+    smiles: bool = Defaults.Flags.SMILES
+
+    def validate(self, shape_options: ShapeOptions):
+        iext = self.file[-4:]
+        if self.file[:6] != CONFIG_BASE and self.file[:5] != FIELD_BASE:
+            logger.debug(f"Input file extension: '{iext}'")
+        if (
+            (iext not in INPUT_EXTENTIONS)
+            and self.file[:6] != CONFIG_BASE
+            and self.file[:5] != FIELD_BASE
+        ):
+            if iext[1] == ".":
+                message = (
+                    f"Unsupported input extension: '{iext}' [.xyz/.pdb/.gro; "
+                    "optional .dlp/.dlm for DL_POLY/DL_MESO {CONFIG_BASE}/{FIELD_BASE}]"
+                )
+            else:
+                message = (
+                    f"Unsupported input file-name: '{self.file}' [no extension"
+                    " => DL_POLY/DL_MESO '{CONFIG_BASE}', DL_MESO '{FIELD_BASE}']"
+                )
+            raise ValueError(message)
+        # else :
+        #   print(f"Using input file: '"+finp+"'\n")
+
+        if iext == SSML:
+            if shape_options.shape.is_smiles:
+                self.smiles = True
+            else:
+                raise ValueError(
+                    f"Unsupported input file-name: '{self.file}' for shape "
+                    f"'{shape_options.shape}' - try '-i smiles.sml -s smiles' ...\n"
+                )
+        
 
 
 class OutputOptions:
@@ -1048,6 +1086,10 @@ class MoleculeOptions:
         self.fracs: List[List[float]] = []
         self.molids: List[int] = [Defaults.Molecule.MOLID]
         self.npick: int = Defaults.Molecule.NPICK
+        self.sfrc = None
+        self.norm_fracs = None
+        self.msurf = None
+        self.setname = None
 
     @property
     def molid(self) -> int:
@@ -1078,6 +1120,84 @@ class MoleculeOptions:
             self.names[0] = value
         else:
             self.names.append(value)
+
+    def validate(self, shape_options: ShapeOptions):
+        if self.npick != len(self.names) or self.npick != len(self.molids):
+            mpick = max(len(self.names),len(self.molids))
+            logger.info(f"Number of requested unique molecules ({self.npick}) =/= "
+                f"number of given molecule names ({len(self.names)}) or "
+                f"number of given molecule indices ({len(self.molids)}) - "
+                f"setting it to {mpick}")
+            self.npick = mpick
+
+        if not shape_options.shape.can_have_fracs:
+            self.fracs = []
+
+        sfrc  = ''
+        fmax  = 0
+        # AB: get a copy of the input for fractions as it's going to be adjusted below!
+        inpFracs: List[List[float]] = []
+
+        for frcs in self.fracs:
+            inpFracs.append(frcs.copy())
+        msurf = len(inpFracs)
+        logger.info(f"Species' fractions from input = {self.fracs}")
+        if msurf > shape_options.layers[0]:
+            raise ValueError(
+                f"Number of fraction sets {msurf} > {shape_options.layers[0]} "
+                f"number of (mono-)layers"
+            )
+            
+        elif msurf > 0:
+            fmax = max([len(frcs) for frcs in self.fracs])
+            if fmax > self.npick:
+                raise ValueError(f"Max number of species' fractions ({fmax}) > "
+                    f"number of species to be picked ({self.npick})")
+
+            fmin = min([ len(frcs) for frcs in self.fracs ])
+            if fmin > 0:
+                for frcs in inpFracs:
+                    fsum = 0
+                    for frc in frcs:
+                        fsum += frc
+                    sfrc1 = '-'
+                    for i in range(0, len(frcs)):
+                        frcs[i] /= fsum
+                        sfrc += sfrc1+str(int(frcs[i]*100.0))
+                        sfrc1 = 'x'
+                    for i in range(1, len(frcs)):
+                        frcs[i] = frcs[i-1] + frcs[i]
+                sfrc = sfrc[1:]
+                logger.info(f"Species' fractions from input = {inpFracs} / "
+                    f"{[sum(frcs) for frcs in inpFracs]} -> '{sfrc}'")
+            else:
+                raise ValueError(
+                    f"Min number of species' fractions ({fmin}) < 2 "
+                    f"does not make sense for random placement ({self.npick})"
+                )
+
+        else:
+            msurf = 1
+            print(f"Number of layers to generate msurf = {msurf} "
+                f"{len(self.fracs)} -> {self.fracs} ...")
+
+        setname = ''
+        unique = []
+        for rnm in self.names:
+            if rnm not in unique:
+                setname += rnm+'-'
+                unique.append(rnm)
+        rnames = setname[:-1]
+        self.resnm = setname[:-1]
+        self.names = unique
+
+        print(f"names suffix = '{self.resnm}' =?= '{rnames}' (rnames) "
+            f" based on unique names '{self.names}' ...")
+
+        self.msurf = msurf
+        self.sfrc = sfrc
+        self.norm_fracs = inpFracs
+        self.setname = setname
 
 
 class OptionsSerDes:
@@ -1175,7 +1295,7 @@ class OptionsSerDes:
                 sdk.Flags.PIN: shape_options.pin,
                 sdk.Flags.WAV: shape_options.wav,
                 sdk.Flags.ALIGNZ: shape_options.alignz,
-                sdk.Flags.SMILES: shape_options.smiles,
+                sdk.Flags.SMILES: input_options.smiles,
                 sdk.Flags.INPBOX: shape_options.inpbox,
                 sdk.Flags.RANDOM: shape_options.random,
             },
@@ -1334,7 +1454,7 @@ class OptionsSerDes:
         shape_options.alignz = flags.get(
             sdk.Flags.ALIGNZ, Defaults.Flags.ALIGNZ
         )
-        shape_options.smiles = flags.get(
+        input_options.smiles = flags.get(
             sdk.Flags.SMILES, Defaults.Flags.SMILES
         )
         shape_options.inpbox = flags.get(

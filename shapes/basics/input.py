@@ -107,6 +107,9 @@ class InputParser(object):
     def _make_parser(argv: List[str]) -> argparse.ArgumentParser:
         sname = os.path.basename(argv[0])
 
+        if len(argv) - 1 < 1:
+            raise ValueError("At least one option is expected!\n")
+
         hlp = help()
         tb = beauty()
 

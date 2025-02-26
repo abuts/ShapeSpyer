@@ -64,8 +64,21 @@ __version__ = "0.1.7 (Beta)"
 import logging
 import os
 import sys
+from typing import List
 
-from shapes.basics.defaults import Fill, ShapeOrigin, INPUT_EXTENTIONS, OUTPUT_EXTENTIONS, SXYZ, SPDB, SDLP, SDLM, SGRO, SSML, FWAV
+from shapes.basics.defaults import (
+    FWAV,
+    INPUT_EXTENTIONS,
+    OUTPUT_EXTENTIONS,
+    SDLM,
+    SDLP,
+    SGRO,
+    SPDB,
+    SSML,
+    SXYZ,
+    Fill,
+    ShapeOrigin,
+)
 from shapes.basics.functions import pbc
 
 # all the above is imported by way of the below
@@ -95,23 +108,7 @@ print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
 
-#sname = "shape.py"
-#sname = sys.argv[0]
-sname = os.path.basename(sys.argv[0])
-
 logger = logging.getLogger(__name__)
-
-nargs = len(sys.argv) - 1
-
-if nargs < 1:
-    #print(f"Too few options / arguments!\n")
-    print(f"{sname}:: At least one option is expected!\n")
-    print(f"{sname}:: Try '{sname} --help'\n")
-    sys.exit(1)
-
-
-#generate_shape
-
 
 ### MAIN ###
 
@@ -137,11 +134,9 @@ def main(argv: List[str]):
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
+        logger.error(f"Try '{sname} --help'\n")
         sys.exit(1)
     logger.info("Parsing input parameters - DONE")
-
-
-
 
 ##### - COMMAND-LINE / YAML INPUT / HELP - END
 

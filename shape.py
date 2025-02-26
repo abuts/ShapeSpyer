@@ -144,21 +144,10 @@ def main(argv: List[str]):
     # AB: retain the sign only in shape_options.slv_buff
     # shape_options.abs_slv_buff = abs(shape_options.slv_buff) # nm - rescale for Angstroems!
 
-    print(f"{sname}::main(): Check globals & defaults:\n"
+    logger.debug(f"Check globals & defaults:\n"
           f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
           f"BUFF = {shape_options.abs_slv_buff}, DMIN = {shape_options.dmin}, "
           f"RMIN = {shape_options.cavr},\n")
-
-    shape = shape_options.shape
-    if shape_options.layers[0] > 1:
-        if shape.is_ball:
-            shape.name = 'ves' # TODO check if pinned ball SHOULD reset to ves
-            print(f"\n{sname}::main(): Requested number of layers {shape_options.layers[0]} > 1 "
-                  f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
-        if not (shape.is_vesicle and not shape.is_pinned):
-            shape_options.layers = 1
-    elif shape.is_vesicle and not shape.is_pinned:
-        shape_options.layers = 2
 
     iext = input_options.file[-4:]
     if input_options.file[:6] != 'CONFIG' and input_options.file[:5] != 'FIELD':
@@ -172,6 +161,7 @@ def main(argv: List[str]):
     # else :
     #   print(f"{sname}::main(): Using input file: '"+finp+"'\n")
 
+    shape = shape_options.shape
     if iext == SSML:
         if shape.is_smiles:
             shape_options.smiles = True

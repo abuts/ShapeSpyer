@@ -338,28 +338,20 @@ class InputParser(object):
             molecule_options.mint = self.list_of_abs_ints(args.mext)
 
         if args.nl:
-            shape_options.nlatt = abs(args.nl.strip())
-            shape_options.nlatx = shape_options.nlatt
-            shape_options.nlaty = shape_options.nlatt
-            shape_options.nlatz = shape_options.nlatt
+            nlatt = abs(args.nl.strip())
+            shape_options.nlatx = nlatt
+            shape_options.nlaty = nlatt
+            shape_options.nlatz = nlatt
+            logger.warning(f"Nlatt ('{args.nl}') overrides options nx, ny, nz")
 
-        if args.nx:
-            if shape_options.nlatt > 1:
-                shape_options.nlatx = shape_options.nlatt
-            else:
-                shape_options.nlatx = abs(args.nx.strip())
+        if args.nx and not args.nl:
+            shape_options.nlatx = abs(args.nx.strip())
 
-        if args.ny:
-            if shape_options.nlatt > 1:
-                shape_options.nlaty = shape_options.nlatt
-            else:
-                shape_options.nlaty = abs(args.ny.strip())
+        if args.ny and not args.nl:
+            shape_options.nlaty = abs(args.ny.strip())
 
-        if args.nz:
-            if shape_options.nlatt > 1:
-                shape_options.nlatz = shape_options.nlatt
-            else:
-                shape_options.nlatz = abs(args.nz.strip())
+        if args.nz and not args.nl:
+            shape_options.nlatz = abs(args.nz.strip())
 
         logger.debug(f"(parse_args):\n{args}\n")
 

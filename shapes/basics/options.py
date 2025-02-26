@@ -542,7 +542,6 @@ class ShapeOptions(ValidatedAttrs):
         self.zsep: float = Defaults.Membrane.ZSEP
 
         self.slv_buff: float = Defaults.Other.SLV_BUFF
-        self.nlatt: int = Defaults.Other.NLATT
         self.nlatx: int = Defaults.Other.NLATX
         self.nlaty: int = Defaults.Other.NLATY
         self.nlatz: int = Defaults.Other.NLATZ
@@ -993,8 +992,7 @@ class OutputOptions:
     """Class dedicated to storing options for output handling"""
 
     def __init__(self) -> None:
-        """Constructor method
-        """
+        """Constructor method"""
         self.path: str = Defaults.Output.PATH
         self.file: Union[str, None] = Defaults.Output.FILE
         self.base: str = Defaults.Output.BASE
@@ -1156,7 +1154,13 @@ class OptionsSerDes:
             sdk.OTHER: {
                 sdk.Other.MIN_DIST: shape_options.dmin,
                 sdk.Other.SLV_BUFF: shape_options.slv_buff,
-                sdk.Other.NLATT: shape_options.nlatt,
+                sdk.Other.NLATT: shape_options.nlatx
+                if (
+                    shape_options.nlatx
+                    == shape_options.nlaty
+                    == shape_options.nlatz
+                )
+                else Defaults.Other.NLATT,
                 sdk.Other.NLATX: shape_options.nlatx,
                 sdk.Other.NLATY: shape_options.nlaty,
                 sdk.Other.NLATZ: shape_options.nlatz,
@@ -1304,10 +1308,20 @@ class OptionsSerDes:
         shape_options.slv_buff = other.get(
             sdk.Other.SLV_BUFF, Defaults.Other.SLV_BUFF
         )
-        shape_options.nlatt = other.get(sdk.Other.NLATT, Defaults.Other.NLATT)
-        shape_options.nlatx = other.get(sdk.Other.NLATX, Defaults.Other.NLATX)
-        shape_options.nlaty = other.get(sdk.Other.NLATY, Defaults.Other.NLATY)
-        shape_options.nlatz = other.get(sdk.Other.NLATZ, Defaults.Other.NLATZ)
+        if (nl := other.get(sdk.Other.NLATT, Defaults.Other.NLATT)) > 0:
+            shape_options.nlatx = nl
+            shape_options.nlaty = nl
+            shape_options.nlatz = nl
+        else:
+            shape_options.nlatx = other.get(
+                sdk.Other.NLATX, Defaults.Other.NLATX
+            )
+            shape_options.nlaty = other.get(
+                sdk.Other.NLATY, Defaults.Other.NLATY
+            )
+            shape_options.nlatz = other.get(
+                sdk.Other.NLATZ, Defaults.Other.NLATZ
+            )
         shape_options.ldpd = other.get(sdk.Other.LDPD, Defaults.Other.LDPD)
 
         flags = options.get(sdk.FLAGS, {})

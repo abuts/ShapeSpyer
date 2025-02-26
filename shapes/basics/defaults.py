@@ -1,4 +1,5 @@
 from enum import Enum, auto
+from typing import List, Union
 
 class ShapeName(Enum):
     """For internal use in :class:`shapes.basics.options.Shape` class."""
@@ -47,11 +48,11 @@ class Defaults:
         IS_BASE = True
     class Molecule:
         RESNM = "ANY"
-        NAMES = []
-        MINT = []
-        MEXT = []
-        FRACS = []
-        MOLIDS = []
+        NAMES: List[str] = []
+        MINT: List[int] = []
+        MEXT: List[int] = []
+        FRACS: List[List[float]] = []
+        MOLIDS: List[int] = []
         MOLID = 1
         NPICK = 1
     class Shape:
@@ -60,11 +61,11 @@ class Defaults:
         LRING = 0
         TURNS = 0
         NMOLS = 0
-        LAYERS = [1,1.0,1.0]
+        LAYERS: List[Union[int, float]] = [1, 1.0, 1.0]
         NSTEP = 0
         FILL = Fill.RINGS0
         ORIGIN = ShapeOrigin.COG
-        OFFSET = []
+        OFFSET: List[float] = []
     class Angle:
         ALPHA = 0.0
         THETA = 0.0
@@ -183,6 +184,7 @@ OUTPUT_EXTENTIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO]
 
 # AB: default surface XYZ file
 FWAV = 'config_wav.xyz'
+CONFIG_BASE = "CONFIG"
 
 # AB: default GROMACS INPUT / OUTPUT
 # finp = 'config_inp.gro'

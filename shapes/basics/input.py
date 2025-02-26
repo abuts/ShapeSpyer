@@ -23,7 +23,6 @@ The module contains class InputParser(object)
 #                                                #
 ##################################################
 
-##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
@@ -36,21 +35,22 @@ __version__ = "0.1.7 (Beta)"
 # TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
+# AB: TODO - reading the box/cell specs from a separate file?
 
-# system modules for parsing arguments & options
 import argparse
 import logging
 import os
 import re
 import sys
-from typing import Tuple
+from typing import List, Tuple
 
 from shapes.basics.defaults import (
+    CONFIG_BASE,
+    OUTPUT_EXTENTIONS,
     Defaults,
     Fill,
     ShapeName,
     ShapeOrigin,
-    OUTPUT_EXTENTIONS,
 )
 from shapes.basics.help import beauty, help
 from shapes.basics.options import (
@@ -69,31 +69,112 @@ class InputParser(object):
     """
     Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
     """
-    def set_fracs_from_str(self, value: str, mopts: MoleculeOptions) -> None:
-        fracs = []
-        flist = value.strip()
-        logger.debug(f"flist = '{flist}'")
-        if flist.count("[") > 2 and flist.count("]") > 2:
-            flist = flist.strip()[1:-1].strip()
-            flist = re.split(
-                r"\s*\]\s*,\s*\[\s*|\s*\]\s*:\s*\[\s*|\s*\]\s*\[\s*", flist
-            )
-            flist = [re.sub(r"\[|\]", "", frc).strip() for frc in flist]
-        elif flist.count("[") == 1 and flist.count("]") == 1:
-            flist = re.sub(r"\s*\[\s*|\s*\]\s*", "", flist).strip().split(":")
-        else:
-            flist = flist.strip().split(":")
-        for frcl in flist:
-            fracs.append([])
-            frcs = frcl.strip().replace("[", "").replace("]", "").split(",")
-            for frc in frcs:
-                fracs[-1].append(float(frc))
 
-        mopts.fracs = fracs
-        logger.info(f"Species' fractions = {mopts.fracs}")
+    @staticmethod
+    def list_of_strings(arg: str) -> List[str]:
+        split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
+        return [var.strip() for var in split]
+
+    @classmethod
+    def list_of_ints(cls, arg: str) -> List[int]:
+        return [int(x) for x in cls.list_of_strings(arg)]
+
+    @classmethod
+    def list_of_abs_ints(cls, arg: str) -> List[int]:
+        return [abs(int(x)) for x in cls.list_of_strings(arg)]
+
+    @classmethod
+    def list_of_floats(cls, arg: str) -> List[float]:
+        return [float(x) for x in cls.list_of_strings(arg)]
+
+    @classmethod
+    def list_of_list_of_floats(cls, arg: str) -> List[List[float]]:
+        arg = arg.strip()
+        if ":" in arg:
+            flist = arg.split(":")
+        elif "][" in arg:
+            flist = arg.split("][")
+        else:
+            flist = [arg]
+
+        top_list: List[List[float]] = []
+
+        for inner_list in flist:
+            top_list.append(cls.list_of_floats(inner_list))
+
+        return top_list
+
+    @staticmethod
+    def _make_parser(argv: List[str]) -> argparse.Namespace:
+        sname = os.path.basename(argv[0])
+
+        hlp = help()
+        tb = beauty()
+
+        if argv[1] in ("-h", "--help"):
+            hlp.header()
+
+        parser = argparse.ArgumentParser(
+            prog=sname,
+            usage=tb.BOLD
+            + sname
+            + " -i <INP> -o <OUT> -s <SHAPE> [options]"
+            + tb.END,
+            description=None,
+            epilog="End of help (nothing done)",
+        )
+
+        parser.add_argument("sname")
+        parser.add_argument("-y", "--yaml", help=hlp.YAML)
+        parser.add_argument(
+            "-v", "--verbose", action="store_true", help=hlp.VERBOSE
+        )
+        parser.add_argument("-d", "--dio", metavar="IODIR", help=hlp.DIRIO)
+        parser.add_argument("-b", "--box", metavar="IBOX", help=hlp.BOXINP)
+        parser.add_argument("-i", "--inp", metavar="IFILE", help=hlp.FINAME)
+        parser.add_argument("-o", "--out", metavar="ONAME", help=hlp.FONAME)
+        parser.add_argument("-x", "--xout", metavar="OEXT", help=hlp.FOEXT)
+        parser.add_argument("-s", "--shape", help=hlp.SHAPE)
+        parser.add_argument("-f", "--fill", help=hlp.FILL)
+        parser.add_argument("-l", "--lring", help=hlp.LRING)
+        parser.add_argument("-t", "--turns", help=hlp.TURNS)
+        parser.add_argument("-n", "--nmols", help=hlp.NMOLS)
+        parser.add_argument("--layers", help=hlp.LAYERS)
+        parser.add_argument("--nside", help=hlp.NSIDE)
+        parser.add_argument("--zsep", help=hlp.ZSEP)
+        parser.add_argument("-m", "--molids", help=hlp.MOLIDS)
+        parser.add_argument("-r", "--rnames", help=hlp.RNAMES)
+        parser.add_argument("--dnames", help=hlp.DNAMES)
+        parser.add_argument("-c", "--cavr", help=hlp.CAVR)
+        parser.add_argument("--dmin", help=hlp.DMIN)
+        parser.add_argument("--ldpd", help=hlp.LDPD)
+        parser.add_argument("--origin", help=hlp.ORIGIN)
+        parser.add_argument("--offset", help=hlp.OFFSET)
+        parser.add_argument("--alpha", help=hlp.ALPHA)
+        parser.add_argument("--theta", help=hlp.THETA)
+        parser.add_argument("--sbuff", help=hlp.SBUFF)
+        parser.add_argument("--fxz", action="store_true", help=hlp.FLATTEN)
+        parser.add_argument("--rev", action="store_true", help=hlp.REVERSE)
+        parser.add_argument("--alignz", action="store_true", help=hlp.ALIGNZ)
+        parser.add_argument("--frc", help=hlp.FRC)
+        parser.add_argument("--mint", help=hlp.MINT)
+        parser.add_argument("--mext", help=hlp.MEXT)
+        parser.add_argument("--nl", help=hlp.NL)
+        parser.add_argument("--nx", help=hlp.NX)
+        parser.add_argument("--ny", help=hlp.NY)
+        parser.add_argument("--nz", help=hlp.NZ)
+
+        # parser.add_argument("--shift", type=str, default="",
+        #                     help=hlp.OFFSET) #"initial azimuth for each molecule in degrees {0.0*}")
+
+        # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
+        # parser.add_argument("--tstep", type=int, default=1,
+        #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
+
+        return parser.parse_args(argv)
 
     def parseCLI(
-        self, argv
+        self, argv: List[str]
     ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
         """
         Takes a set of command-line arguments, and updates the options dictionary
@@ -102,461 +183,186 @@ class InputParser(object):
         :param argv: a list of the user-specified command-line arguments (ref ``shape.py --help``)
         :return: None
         """
+        args: argparse.Namespace = self._make_parser(argv)
+
+        if args.verbose:
+            logger.setLevel(logging.DEBUG)
+            logger.info("Verbose mode is ON")
+        else:
+            logger.info("Verbose mode is OFF")
+
+        if args.yaml:
+            return OptionsSerDes.read_validated_yaml(args.yaml.strip())
+
         shape_options = ShapeOptions()
         input_options = InputOptions()
         output_options = OutputOptions()
         molecule_options = MoleculeOptions()
 
-        sname = os.path.basename(argv[0])
+        if args.dio:
+            if args.dio.count(",") > 1:
+                logger.warning(
+                    "More than two IO directory names given - only two are"
+                    " taken, the rest is ignored!"
+                )
 
-        hlp = help()
-        tb = beauty()
+            dio = self.list_of_strings(args.dio)[:2]
+            if not dio:
+                raise ValueError("No valid values in IO directory names")
 
-        if argv[1] in ("-y", "--yaml"):
-            # MD: Check for flag, and if the third argument is 'yaml' (i.e. follows by file name), read it
-            if (".yaml") or (".yml") in argv[2]:
-                return OptionsSerDes.read_validated_yaml(argv[2])
+            input_options.path = dio[0]
+            output_options.path = dio[-1]
 
-        else:
-            if argv[1] in ("-h", "--help"):
-                hlp.header()
-            parser = argparse.ArgumentParser(
-                prog=sname,
-                usage=tb.BOLD
-                + sname
-                + " -i <INP> -o <OUT> -s <SHAPE> [options]"
-                + tb.END,
-                description=None,
-                epilog="End of help (nothing done)",
+            logger.debug(
+                f"Got inp_path = '{input_options.path}'; out_path = '{output_options.path}'"
             )
-            # verbosity
-            parser.add_argument(
-                "-v",
-                "--verbose",
-                action="store_true",
-                required=False,
-                help=hlp.VERBOSE,
-            )  # "verbosity switch [OFF]") # a switch
 
-            parser.add_argument(
-                "-d",
-                "--dio",
-                default=".",
-                required=False,
-                metavar="IODIR",
-                help=hlp.DIRIO,
-            )  # "directory(ies) for input/output files {'.'*}")
-            parser.add_argument(
-                "-b",
-                "--box",
-                default=None,
-                required=False,
-                metavar="IBOX",
-                help=hlp.BOXINP,
-            )  # "input file specifying box dimensions (3 values) or cell matrix (9 values) "
-            # "{shape.box*/<name>.box}")
-            parser.add_argument(
-                "-i",
-                "--inp",
-                default="config_inp.gro",
-                required=True,
-                metavar="IFILE",
-                help=hlp.FINAME,
-            )  ##"input configuration file containing molecule(s) coordinates "
-            # "{config_inp.gro*/<name>.gro/<name>.xyz}")
-            parser.add_argument(
-                "-o",
-                "--out",
-                default="config_out",
-                required=True,
-                metavar="ONAME",
-                help=hlp.FONAME,
-            )  # "'base_name' of the output configuration file without extension {config_out*}")
-            parser.add_argument(
-                "-x",
-                "--xout",
-                default=".gro",
-                required=False,
-                metavar="OEXT",
-                help=hlp.FOEXT,
-            )  # "output file extension {.gro*/.xyz/.pdb?}")
-            # parameters
-            parser.add_argument(
-                "-r",
-                "--rnames",
-                default="ANY",
-                required=False,
-                help=hlp.RNAMES,
-            )  # "list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-            parser.add_argument(
-                "-m", "--molids", default="1", help=hlp.MOLIDS
-            )  # "list of molecule indices to pick up from input {1*/2,5/etc}")
-            # parser.add_argument("-p", "--npick", type=int, default=1,
-            #                     help=hlp.NPICK) #"number of molecules (residues) to pick up from input")
-            # shapes = ['ring', 'rod', 'band', 'ball', 'ves', 'balp', 'vesp', 'mix', 'lat', 'lat2', 'lat3']
-            parser.add_argument(
-                "-s", "--shape", default="ring", required=True, help=hlp.SHAPE
-            )  # "shape of the output structure to create {ring*/rod/band/ball/ves/balp/vesp/mix/lat/lat2/lat3}")
-            parser.add_argument(
-                "-f", "--fill", default="rings0", required=False, help=hlp.FILL
-            )  # "type of filling in the shape {rings*/area/fibo/mesh}")
-            parser.add_argument(
-                "-c", "--cavr", type=str, default="0.25", help=hlp.CAVR
-            )  # "radius of internal cavity {0.5*}")
-            parser.add_argument(
-                "-n", "--nmols", type=int, default=0, help=hlp.NMOLS
-            )  # "number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument(
-                "-l", "--lring", type=int, default=0, help=hlp.LRING
-            )  # "number of molecules in the largest ring within the output structure (>9)")
-            parser.add_argument(
-                "-t", "--turns", type=int, default=0, help=hlp.TURNS
-            )  # "number of full 'turns' in a 'rod', i.e. stack of rings {1*}")
-            parser.add_argument(
-                "--dnames", default="NONE", required=False, help=hlp.DNAMES
-            )  # "list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}")
-            parser.add_argument(
-                "--layers", type=str, default="1", help=hlp.LAYERS
-            )  # "number of (mono-)layers in the vesicle structure (>0)")
-            parser.add_argument(
-                "--nside", type=int, default=10, help=hlp.NSIDE
-            )  # "number of molecules in the side of the bilayer")
-            parser.add_argument(
-                "--zsep", type=float, default=0, help=hlp.ZSEP
-            )  # "xy distance between molecule in a layer")
-            parser.add_argument(
-                "--origin", type=str, default="cog", help=hlp.ORIGIN
-            )  # "initial azimuth for each molecule in degrees {0.0*}")
-            parser.add_argument(
-                "--offset", type=str, default="", help=hlp.OFFSET
-            )  # "initial azimuth for each molecule in degrees {0.0*}")
-            # parser.add_argument("--shift", type=str, default="",
-            #                     help=hlp.OFFSET) #"initial azimuth for each molecule in degrees {0.0*}")
+        if args.box:
+            shape_options.inpbox = True
+            input_options.box = args.box.strip()
 
-            # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
-            # parser.add_argument("--tstep", type=int, default=1,
-            #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
+        if args.inp:
+            input_options.file = args.inp.strip()
 
-            parser.add_argument(
-                "--alpha", type=float, default=0.0, help=hlp.ALPHA
-            )  # "initial azimuth for each molecule in degrees {0.0*}")
-            parser.add_argument(
-                "--theta", type=float, default=0.0, help=hlp.THETA
-            )  # "initial altitude for each molecule in degrees {0.0*}")
-            parser.add_argument(
-                "--sbuff", type=float, default=1.0, help=hlp.SBUFF
-            )  #
-            parser.add_argument(
-                "--dmin", type=float, default=0.5, help=hlp.DMIN
-            )  #
-            parser.add_argument(
-                "--ldpd",
-                type=float,
-                required=False,
-                default=0.1,
-                help=hlp.LDPD,
-            )  # "DPD length scale in nm used in input/output files {0.1}"
-            parser.add_argument(
-                "--mint",
-                default="",
-                required=False,  # type=list,
-                help=hlp.MINT,
-            )  #
-            parser.add_argument(
-                "--mext",
-                default="",
-                required=False,  # type=list,
-                help=hlp.MEXT,
-            )  #
-            parser.add_argument(
-                "--frc",
-                default=[],
-                required=False,  # type=list,
-                help=hlp.FRC,
-            )
-            parser.add_argument("--nl", type=int, default=0, help=hlp.NL)  #
-            parser.add_argument("--nx", type=int, default=0, help=hlp.NX)  #
-            parser.add_argument("--ny", type=int, default=0, help=hlp.NY)  #
-            parser.add_argument("--nz", type=int, default=0, help=hlp.NZ)  #
-
-            # switches
-            parser.add_argument(
-                "--rev", action="store_true", required=False, help=hlp.REVERSE
-            )  # "use reverse atom indexing, i.e. opposite to the input indexing [OFF]") # a switch!
-            parser.add_argument(
-                "--pin", action="store_true", required=False, help=hlp.PINNED
-            )  # "create a 'pinned-through' vesicle, i.e. with holes on its six sides [OFF]") # a switch!
-            parser.add_argument(
-                "--fxz", action="store_true", required=False, help=hlp.FLATTEN
-            )  # "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis "
-            # "before its further reorientation and adding to a 'ring' formation around Z axis [OFF]") # a switch!
-            parser.add_argument(
-                "--alignz",
-                action="store_true",
-                required=False,
-                help=hlp.ALIGNZ,
-            )  # "align molecule configuration from SMILES along Z axis"
-
-            args = parser.parse_args()
-            # print(f"\n{self.__class__.__name__}.parseCLI(parse_args):\n{args}\n")
-
-            if args.dio:
-                # dio = args.dio.split(',')
-                dio = re.sub(r"[\[\]\(\)]", "", args.dio).split(",")
-                if len(dio) > 1:
-                    if len(dio) > 2:
-                        print(
-                            f"\n{self.__class__.__name__}.parseCLI(): More than two IO directory names given - only two are taken, the rest is ignored!\n"
-                        )
-                    input_options.path = str(dio[0].rstrip())
-                    output_options.path = str(dio[1].rstrip())
-                    print(
-                        f"\n{self.__class__.__name__}.parseCLI(): Got inp_path = '{input_options.path}' and out_path = '{output_options.path}'"
-                    )
-                else:
-                    input_options.path = str(args.dio.rstrip())
-                    output_options.path = input_options.path
-                    print(
-                        f"\n{self.__class__.__name__}.parseCLI(): Got inp_path = '{input_options.path}' == out_path = '{output_options.path}'"
-                    )
-
-            if args.box:
-                shape_options.inpbox = True
-                input_options.box = args.box.rstrip()
-                # AB: TODO - reading the box/cell specs from a separate file?
-
-            if args.inp:
-                input_options.file = args.inp
-
-            if args.ldpd:
-                shape_options.ldpd = float(args.ldpd)
-
-            if args.out:
-                # raise ValueError(
-                #     f"Incorrect input ('{value}') for '-o/--out' "
-                #     "(output file name) - not a string"
-                # )
-                fout = args.out.rstrip()
-                if fout[:6] == "CONFIG":
-                    # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
-                    output_options.file = fout
-                    output_options.is_base = False
-                elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
-                    # AB: user provided the full file name
-                    output_options.file = fout
-                    output_options.is_base = False
-                else:
-                    # AB: user provided the file name base (make sure the '-x/--xout' is not used)
-                    output_options.base = fout  # OutBase + OutExt = OutFile
-                    output_options.is_base = True
-
-            if args.xout:
-                output_options.ext = args.xout.rstrip().lower()
-                output_options.is_base = True
-            else:
+        if args.out:
+            fout = args.out.strip()
+            if fout[:6] == CONFIG_BASE:
+                # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
+                output_options.file = fout
                 output_options.is_base = False
-
-            if args.shape:
-                shape_options.shape = Shape(args.shape.rstrip())
-
-            if args.fill:
-                try:
-                    shape_options.fill = Fill[args.fill.rstrip().upper()]
-                except KeyError:
-                    logger.warning(
-                        "Unknown input value for '-f/--fill' "
-                        "(shape filling algo) - using default"
-                    )
-
-            if args.lring:
-                shape_options.lring = int(args.lring)
-
-            if args.turns:
-                shape_options.turns = args.turns
-
-            if args.nmols:
-                shape_options.nmols = int(args.nmols)
-
-            if args.layers:
-                value = args.layers
-                if isinstance(value, int):
-                    shape_options.layers = [value, 1.0, 1.0]
-                elif isinstance(value, list):
-                    value = [float(val) for val in value]
-                    if len(value) < 2:
-                        shape_options.layers = [int(value[0]), 1.0, 1.0]
-                    elif len(value) == 2:
-                        shape_options.layers = [int(value[0]), value[1], 1.0]
-                    else:
-                        shape_options.layers = [
-                            int(value[0]),
-                            value[1],
-                            value[2],
-                        ]
-                elif isinstance(value, str):
-                    strl = (
-                        value.strip()
-                        .replace("[", "")
-                        .replace("]", "")
-                        .split(",")
-                    )
-                    spec = []
-                    for lstr in strl:
-                        spec.append(float(lstr))
-                    shape_options.layers = spec
-                else:
-                    print(
-                        f"\n{self.__class__.__name__}.setShapeLayers('{value}'): "
-                        f"ERROR! Incorrect input for '--layers' (the vesicle layers specs)"
-                        f"- not a string, list or integer - FULL STOP!!!"
-                    )
-                    sys.exit(1)
-
-            if args.nside:
-                shape_options.nside = abs(int(args.nside))
-
-            if args.zsep:
-                shape_options.zsep = abs(float(args.zsep))
-
-            if args.molids:
-                molecule_options.molids = []
-                idsl = re.sub(r"[\[\]\(\)]", "", args.molids).split(",")
-
-                molecule_options.molid = abs(int(idsl[0]))
-                molecule_options.molids = [abs(int(x)) for x in idsl]
-
-            if args.rnames:
-                names = re.sub(r"[\[\]\(\)]", "", args.rnames).split(",")
-                molecule_options.names = [nm.rstrip() for nm in names]
-                molecule_options.resnm = names[0].rstrip()
-
-            if args.dnames:
-                value = args.dnames.strip()
-                names = re.sub(r"[\[\]\(\)]", "", value).split(",")
-                for nm in names:
-                    shape_options.density_names.append((str(nm.rstrip())))
-
-            if args.cavr:
-                value = args.cavr.strip()
-                strl = re.sub(r"[\[\]\(\)]", "", value).split(",")
-                shape_options.cavr = [float(lstr) for lstr in strl]
-
-            if args.dmin:
-                shape_options.dmin = float(args.dmin)
-
-            if args.origin:
-                value = args.origin.strip()
-
-                try: 
-                    shape_options.origin = ShapeOrigin[value.upper()]
-                except KeyError:
-                    print(
-                        f"\n{self.__class__.__name__}.setShapeOrigin('{value}'): "
-                        f"WARNING! Unknown input value for '--origin' (algo for the structure origin) "
-                        f"- using default: '{Defaults.Shape.ORIGIN}' ..."
-                    )
-
-            if args.offset:
-                value = args.offset
-                if isinstance(value, list):
-                    value = [float(val) for val in value]
-                    if len(value) < 4:
-                        while len(value) < 3:
-                            value.append(0.0)
-                        shape_options.offset = value
-                    else:
-                        shape_options.offset = value[:3]
-                elif isinstance(value, str):
-                    strl = (
-                        value.strip()
-                        .replace("[", "")
-                        .replace("]", "")
-                        .split(",")
-                    )
-                    shift = []
-                    for lstr in strl:
-                        shift.append(float(lstr))
-                    shape_options.offset = shift
-                else:
-                    print(
-                        f"\n{self.__class__.__name__}.setShapeOffset('{value}'): "
-                        f"ERROR! Incorrect input for '--offset' (the structure origin's offset)"
-                        f"- not a string - FULL STOP!!!"
-                    )
-                    sys.exit(1)
-                print(
-                    f"{self.__class__.__name__}.parseCLI(argp): "
-                    f"Read-in offset = {args.offset} ({type(args.offset)})"
-                )
-
-            if args.alpha:
-                shape_options.alpha = float(args.alpha)
-
-            if args.theta:
-                shape_options.theta = float(args.theta)
-
-            if args.sbuff:
-                shape_options.slv_buff = float(args.sbuff)
-
-            if args.fxz:
-                shape_options.fxz = True
-
-            if args.alignz:
-                shape_options.alignz = True
-
-            if args.pin:
-                raise NotImplementedError(
-                    "Pin flag is currently determined "
-                    "automatically from the shape type"
-                )
-
-            if args.rev:
-                shape_options.rev = True
-
-            if args.frc:
-                shape_options.random = True
-                self.set_fracs_from_str(args.frc, molecule_options)
-
-            if args.mint:
-                nums = re.sub(r"[\[\]\(\)]", "", args.mint).split(",")
-                molecule_options.mint = list(map(lambda x: abs(int(x)), nums))
-
-            if args.mext:
-                nums = re.sub(r"[\[\]\(\)]", "", args.mext).split(",")
-                molecule_options.mint = list(map(lambda x: abs(int(x)), nums))
-
-            if args.nl:
-                shape_options.nlatt = abs(args.nl)
-                shape_options.nlatx = shape_options.nlatt
-                shape_options.nlaty = shape_options.nlatt
-                shape_options.nlatz = shape_options.nlatt
-
-            if args.nx:
-                if shape_options.nlatt > 1:
-                    shape_options.nlatx = shape_options.nlatt
-                else:
-                    shape_options.nlatx = abs(args.nx)
-
-            if args.ny:
-                if shape_options.nlatt > 1:
-                    shape_options.nlaty = shape_options.nlatt
-                else:
-                    shape_options.nlaty = abs(args.ny)
-
-            if args.nz:
-                if shape_options.nlatt > 1:
-                    shape_options.nlatz = shape_options.nlatt
-                else:
-                    shape_options.nlatz = abs(args.nz)
-
-            if args.verbose:
-                print(
-                    f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is ON"
-                )
+            elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
+                # AB: user provided the full file name
+                output_options.file = fout
+                output_options.is_base = False
             else:
-                print(
-                    f"\n{self.__class__.__name__}.parseCLI(): Verbose mode is OFF"
+                # AB: user provided the file name base (make sure the '-x/--xout' is not used)
+                output_options.base = fout  # OutBase + OutExt = OutFile
+                output_options.is_base = True
+
+        if args.xout:
+            output_options.ext = args.xout.strip().lower()
+            output_options.is_base = True
+
+        if args.shape:
+            shape_options.shape = Shape(args.shape.rstrip())
+
+        if args.fill:
+            try:
+                shape_options.fill = Fill[args.fill.rstrip().upper()]
+            except KeyError:
+                logger.warning(
+                    "Unknown input value for '-f/--fill' "
+                    "(shape filling algo) - using default"
                 )
+
+        if args.lring:
+            shape_options.lring = int(args.lring.strip())
+
+        if args.turns:
+            shape_options.turns = int(args.turns.strip())
+
+        if args.nmols:
+            shape_options.nmols = int(args.nmols.strip())
+
+        if args.layers:
+            shape_options.layers = self.list_of_floats(args.layers)
+
+        if args.nside:
+            shape_options.nside = abs(int(args.nside))
+
+        if args.zsep:
+            shape_options.zsep = abs(float(args.zsep))
+
+        if args.molids:
+            molecule_options.molids = self.list_of_abs_ints(args.molids)
+
+        if args.rnames:
+            molecule_options.names = self.list_of_strings(args.rnames)
+
+        if args.dnames:
+            shape_options.density_names = self.list_of_strings(args.dnames)
+
+        if args.cavr:
+            shape_options.cavr = self.list_of_floats(args.cavr)
+
+        if args.dmin:
+            shape_options.dmin = float(args.dmin)
+
+        if args.ldpd:
+            shape_options.ldpd = float(args.ldpd)
+
+        if args.origin:
+            value = args.origin.strip()
+
+            try:
+                shape_options.origin = ShapeOrigin[value.upper()]
+            except KeyError:
+                print(
+                    f"\n{self.__class__.__name__}.setShapeOrigin('{value}'): "
+                    f"WARNING! Unknown input value for '--origin' (algo for the structure origin) "
+                    f"- using default: '{Defaults.Shape.ORIGIN}' ..."
+                )
+
+        if args.offset:
+            shape_options.offset = self.list_of_floats(args.offset)
+            logger.debug(
+                f"Read-in offset = {args.offset} ({shape_options.offset})"
+            )
+
+        if args.alpha:
+            shape_options.alpha = float(args.alpha.strip())
+
+        if args.theta:
+            shape_options.theta = float(args.theta.strip())
+
+        if args.sbuff:
+            shape_options.slv_buff = float(args.sbuff.strip())
+
+        if args.fxz:
+            shape_options.fxz = args.fxz
+
+        if args.alignz:
+            shape_options.alignz = args.alignz
+
+        if args.rev:
+            shape_options.rev = args.rev
+
+        if args.frc:
+            shape_options.random = True
+            molecule_options.fracs = self.list_of_list_of_floats(args.frc)
+            logger.info(f"Species' fractions = {molecule_options.fracs}")
+
+        if args.mint:
+            molecule_options.mint = self.list_of_abs_ints(args.mint)
+
+        if args.mext:
+            molecule_options.mint = self.list_of_abs_ints(args.mext)
+
+        if args.nl:
+            shape_options.nlatt = abs(args.nl.strip())
+            shape_options.nlatx = shape_options.nlatt
+            shape_options.nlaty = shape_options.nlatt
+            shape_options.nlatz = shape_options.nlatt
+
+        if args.nx:
+            if shape_options.nlatt > 1:
+                shape_options.nlatx = shape_options.nlatt
+            else:
+                shape_options.nlatx = abs(args.nx.strip())
+
+        if args.ny:
+            if shape_options.nlatt > 1:
+                shape_options.nlaty = shape_options.nlatt
+            else:
+                shape_options.nlaty = abs(args.ny.strip())
+
+        if args.nz:
+            if shape_options.nlatt > 1:
+                shape_options.nlatz = shape_options.nlatt
+            else:
+                shape_options.nlatz = abs(args.nz.strip())
+
+        logger.debug(f"(parse_args):\n{args}\n")
 
         # ARGUMENTS & HELP - END
 
@@ -631,8 +437,3 @@ class InputParser(object):
                     f" < 0.5 nm ..."
                 )
         return shape_options, input_options, output_options, molecule_options
-
-    # end of parseCLI
-
-
-# end of InputParser

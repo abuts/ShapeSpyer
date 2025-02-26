@@ -2,8 +2,9 @@ import logging
 import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Tuple, Union
+from collections.abc import Collection
+from dataclasses import dataclass
+from typing import Any, Dict, List, Tuple, Union, cast
 
 import numpy as np
 import yaml
@@ -171,11 +172,11 @@ class Shape:
 
         self.name = name if name is not None else ShapeName.RING
 
-    def __eq__(self, other) -> bool:
+    def __eq__(self, other: Any) -> bool:
         """Comparison mehtod override"""
         if other is None:
             return False
-        return vars(self) == vars(other)
+        return cast(bool, vars(self) == vars(other))
 
     def __hash__(self):
         """Hashing mehtod override"""
@@ -525,13 +526,13 @@ class ShapeOptions(ValidatedAttrs):
         self.__dmin = Defaults.Other.MIN_DIST
         self.__fill = Defaults.Shape.FILL
         self.__nstep: int = Defaults.Shape.NSTEP
-        self.__layers: List = Defaults.Shape.LAYERS
+        self.__layers: List[Union[int, float]] = Defaults.Shape.LAYERS
         self.__cavr: List[float] = [Defaults.Shape.CAVR]
         self.__density_names = Defaults.Density.NAMES
 
         self.turns = Defaults.Shape.TURNS
         self.origin = Defaults.Shape.ORIGIN
-        self.offset: List = Defaults.Shape.OFFSET
+        self.offset = Defaults.Shape.OFFSET
 
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
@@ -560,16 +561,6 @@ class ShapeOptions(ValidatedAttrs):
         self._register_dependency("layers", "shape")
         self._register_dependency("fill", "cavr")
         self._register_dependency("dmin", "cavr")
-
-    def __eq__(self, other) -> bool:
-        """Comparison mehtod override"""
-        if other is None:
-            return False
-        return vars(self) == vars(other)
-
-    def __hash__(self):
-        """Hashing mehtod override"""
-        return hash(vars(self).values())
 
     @property
     def shape(self) -> Shape:
@@ -887,7 +878,7 @@ class ShapeOptions(ValidatedAttrs):
         return self.__layers
 
     @layers.setter
-    def layers(self, value: Union[int, List, Tuple]) -> None:
+    def layers(self, value: Union[int, Collection[Union[int, float]]]) -> None:
         """number of (mono-)``layer``s in the output 'ves' structure and scaling
         factors for dmin and ``layer ``radii {1*}
 
@@ -911,7 +902,7 @@ class ShapeOptions(ValidatedAttrs):
             if value < 0:
                 raise ValueError("Layers property cannot have negative input")
             new_vals[0] = value
-        elif isinstance(value, list) or isinstance(value, tuple):
+        else:
             for idx, val in enumerate(value):
                 if val < 0:
                     raise ValueError(
@@ -933,6 +924,8 @@ class ShapeOptions(ValidatedAttrs):
         ):
             new_vals[0] = 2
             self._notify_updated_attributes("layers")
+
+        new_vals[0] = int(new_vals[0])
 
         self.__layers = list(new_vals)
 
@@ -961,13 +954,24 @@ class ShapeOptions(ValidatedAttrs):
         self.__density_names = value
 
     @property
-    def dens_range(self) -> List:
+    def dens_range(self) -> List[float]:
         if len(self.__cavr) > 2:
             return self.__cavr[:3]
         elif len(self.__cavr) == 2:
             return [self.__cavr[0], 0.0, self.__cavr[1]]
         else:
             return [self.__cavr[0], 0.0, 0.1]
+
+    @property
+    def offset(self) -> List[float]:
+        return self.__offset
+    
+    @offset.setter
+    def offset(self, value: List[float]) -> None:
+        while len(value) < 3:
+            value.append(0.0)
+        self.__offset: List[float] = value[:3]
+
 
 
 @dataclass
@@ -981,7 +985,6 @@ class InputOptions:
     box: Union[str, None] = Defaults.Input.BOX
     is_base: bool = Defaults.Input.IS_BASE
 
-
 @dataclass
 class OutputOptions:
     """Class dedicated to storing options for output handling"""
@@ -993,18 +996,46 @@ class OutputOptions:
     is_base: bool = Defaults.Output.IS_BASE
 
 
-@dataclass
 class MoleculeOptions:
     """Class dedicated to storing options from molecule info parsing"""
 
-    resnm: str = Defaults.Molecule.RESNM
-    names: list = field(default_factory=list)
-    mint: list = field(default_factory=list)
-    mext: list = field(default_factory=list)
-    fracs: list = field(default_factory=list)
-    molids: list = field(default_factory=list)
-    molid: int = Defaults.Molecule.MOLID
-    npick: int = Defaults.Molecule.NPICK
+    def __init__(self) -> None:
+        self.names: List[str] = [Defaults.Molecule.RESNM]
+        self.mint: List[int] = []
+        self.mext: List[int] = []
+        self.fracs: List[List[float]] = []
+        self.molids: List[int] = [Defaults.Molecule.MOLID]
+        self.npick: int = Defaults.Molecule.NPICK
+
+    @property
+    def molid(self) -> int:
+        if not self.molids:
+            raise RuntimeError(
+                "MoleculeOptions.molids is empty, no molid to return"
+            )
+        return self.molids[0]
+    
+    @molid.setter
+    def molid(self, value: int) -> None:
+        if self.molids:
+            self.molids[0] = value
+        else:
+            self.molids.append(value)
+
+    @property
+    def resnm(self) -> str:
+        if not self.names:
+            raise RuntimeError(
+                "MoleculeOptions.names is empty, no resnm to return"
+            )
+        return self.names[0]
+    
+    @resnm.setter
+    def resnm(self, value: str):
+        if self.names:
+            self.names[0] = value
+        else:
+            self.names.append(value)
 
 
 class OptionsSerDes:
@@ -1016,7 +1047,7 @@ class OptionsSerDes:
         input_options: InputOptions,
         output_options: OutputOptions,
         mol_options: MoleculeOptions,
-    ) -> Dict:
+    ) -> Dict[str, Any]:
         """Serialize options objects
 
         Parameters
@@ -1140,7 +1171,7 @@ class OptionsSerDes:
     @classmethod
     def _deserialize(
         cls,
-        options: Dict,
+        options: Dict[str, Any],
     ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
         """Deserialize a dict into different options objects
 
@@ -1173,18 +1204,15 @@ class OptionsSerDes:
             is_base=output.get(sdk.Input.IS_BASE),
         )
 
-        molecule = options.get(sdk.MOLECULE, {})
-        mol_options = MoleculeOptions(
-            resnm=molecule.get(sdk.Molecule.RESNM),
-            names=molecule.get(sdk.Molecule.NAMES),
-            mint=molecule.get(sdk.Molecule.MINT),
-            mext=molecule.get(sdk.Molecule.MEXT),
-            fracs=molecule.get(sdk.Molecule.FRACS),
-            molids=list(molecule.get(sdk.Molecule.MOLIDS)),
-            molid=molecule.get(sdk.Molecule.MOLID),
-            npick=molecule.get(sdk.Molecule.NPICK),
-        )
-
+        molecule: Dict[str, Any] = options.get(sdk.MOLECULE, {})
+        mol_options = MoleculeOptions()
+        mol_options.names = molecule.get(sdk.Molecule.NAMES, [Defaults.Molecule.RESNM])
+        mol_options.mint = molecule.get(sdk.Molecule.MINT, Defaults.Molecule.MINT)
+        mol_options.mext = molecule.get(sdk.Molecule.MEXT, Defaults.Molecule.MEXT)
+        mol_options.fracs = molecule.get(sdk.Molecule.FRACS, Defaults.Molecule.FRACS)
+        mol_options.molids = molecule.get(sdk.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
+        mol_options.npick = molecule.get(sdk.Molecule.NPICK, Defaults.Molecule.NPICK)
+        
         shape_options = ShapeOptions()
         shape = options.get(sdk.SHAPE, {})
         if shape.get(sdk.Shape.TYPE):

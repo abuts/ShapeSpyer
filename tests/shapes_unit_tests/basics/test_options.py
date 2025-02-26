@@ -778,11 +778,19 @@ class TestOptionsSerDes:
         input_params_options["shape"]["lring"] = 3
         # Since densitynames is used as a list everywere, desided to change that
         input_params_options["density"]["names"] = ["NONE"]
+        # Ammended the logic for these options according to their validations
+        input_params_options["molecule"]["names"] = [input_params_options["molecule"]["resnm"]]
+        input_params_options["molecule"]["molids"] = [input_params_options["molecule"]["molid"]]
+        input_params_options["shape"]["offset"] = [0.0, 0.0, 0.0]
 
         assert input_params_options == serialize_output
 
     def test_deserialize(self, input_params_options):
         # default dict of inputs from shapes.basics.input:175-247
+        # Ammended the logic for these options according to their validations
+        input_params_options["molecule"]["names"] = [input_params_options["molecule"]["resnm"]]
+        input_params_options["molecule"]["molids"] = [input_params_options["molecule"]["molid"]]
+
         default_shape_options = ShapeOptions()
         default_i_options = InputOptions()
         default_o_options = OutputOptions()
@@ -790,10 +798,11 @@ class TestOptionsSerDes:
 
         deserialize_output = OptionsSerDes._deserialize(input_params_options)
 
-        assert default_shape_options == deserialize_output[0]
-        assert default_i_options == deserialize_output[1]
-        assert default_o_options == deserialize_output[2]
-        assert default_mol_options == deserialize_output[3]
+        assert vars(default_shape_options) == vars(deserialize_output[0])
+        assert vars(default_i_options) == vars(deserialize_output[1])
+        assert vars(default_o_options) == vars(deserialize_output[2])
+        assert vars(default_mol_options) == vars(deserialize_output[3])
+
 
 
 if __name__ == "__main__":

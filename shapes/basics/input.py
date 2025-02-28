@@ -96,10 +96,9 @@ class InputParser(object):
         else:
             flist = [arg]
 
-        top_list: List[List[float]] = []
-
-        for inner_list in flist:
-            top_list.append(cls.list_of_floats(inner_list))
+        top_list: List[List[float]] = [
+            cls.list_of_floats(inner) for inner in flist
+        ]
 
         return top_list
 

@@ -41,7 +41,7 @@ import yaml
 import json
 from pathlib import Path
 from typing import Dict, List, Set, Tuple, Union
-
+# from dataclasses import fields #, dataclass, asdict
 
 class MoleculeMapper:
     @classmethod
@@ -112,7 +112,8 @@ class MoleculeMapper:
                     raise ValueError(f"Atoms for bead {bead_name} must be a list")
 
             for bond in res_data.get("bonds", []):
-                #if "idx1" not in bond or "idx2" not in bond:
+                # if "idx1" not in bond or "idx2" not in bond:
+                # if "indx" not in bond.to_dict():
                 if "indx" not in bond:
                     raise ValueError(
                         f"Bond {bond.get('name')} missing key 'indx' in residue {res_name}"
@@ -358,6 +359,30 @@ class MoleculeMapper:
             for res_data in self.residues.values():
                 types.update(bead["type"] for bead in res_data.get("beads", []))
             return types
+
+    def get_bead_names(self, res_name: str = None) -> Tuple[str]:
+        """
+        Get all unique bead types, optionally filtered by residue.
+
+        Parameters
+        ----------
+        res_name : str, optional
+            Name of residue to filter by
+
+        Returns
+        -------
+        set
+            Set of unique bead names
+        """
+        if res_name:
+            if res_name not in self.residues:
+                return tuple()
+            return tuple({bead["name"] for bead in self.residues[res_name].get("beads", [])})
+        else:
+            names = []
+            for res_data in self.residues.values():
+                names.extend(bead["name"] for bead in res_data.get("beads", []))
+            return tuple(names)
 
     def save_to_file(self, fpath: Union[str, Path], format: str = "json") -> None:
         """

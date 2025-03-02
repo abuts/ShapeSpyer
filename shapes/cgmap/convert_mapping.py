@@ -143,8 +143,7 @@ class MartiniMappingConverter:
         # print(f"\nparse_map_file(): Beads from mapping file:")
         # for item in bead_map.items():
         #     print(item)
-
-        # end of parse_map_file()
+    # end of parse_map_file()
 
     def update_from_itp(self, topology: Topology) -> None:
         """
@@ -177,9 +176,17 @@ class MartiniMappingConverter:
                 bead["mass"] = top_bead["mass"]
             else:
                 print(f"Warning: Bead {bead_name} not found in topology file")
-        self.bonds = topology.bonds.copy()
-        self.angles = topology.angles.copy()
-    # end of update_from_itp(
+        # self.bonds = topology.bonds.copy()
+        # self.angles = topology.angles.copy()
+
+        # AB: convert TopIndices -> Dict
+        self.bonds = []
+        for bond in topology.bonds:
+            self.bonds.append(bond.to_dict())
+        self.angles = []
+        for angle in topology.angles:
+            self.angles.append(angle.to_dict())
+    # end of update_from_itp()
 
     def to_json(self) -> Dict:
         """

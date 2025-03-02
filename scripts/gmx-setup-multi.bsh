@@ -445,7 +445,7 @@ done
 
 if [ ${MIONS} -eq 0 ]; then
   # add solvent only!
-  gmx-add-ions-solvN.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+  gmx-add-ions-solv.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
   CNAME="$CNAME-w${WNAME}"
 fi
 
@@ -464,7 +464,7 @@ echo "Number of ions added = $MIONS"
 
 #if [ $MIONS -eq 0 ]; then 
 #  # add solvent only!
-#  gmx-add-ions-solvN.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+#  gmx-add-ions-solv.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
 #fi
 
 let "NWATM = $NATMS - $MNATOMS - $MIONS"

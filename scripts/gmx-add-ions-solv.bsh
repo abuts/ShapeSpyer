@@ -119,6 +119,7 @@ if [ "${NIONS}" -gt 0 ] && [ -f "${FIONS}" ] ; then
     echo
     echo "Adding solvent from template 'spc216.gro' : '${TNAME}.gro' -> '${TNAME}-ions${NIONS}-wspce.gro'"
 
+    #gmx solvate -cp ${TNAME}-ions${NIONS}.gro -cs spc216.gro -o ${TNAME}-ions${NIONS}-wspce.gro -scale 2.0
     gmx solvate -cp ${TNAME}-ions${NIONS}.gro -cs spc216.gro -o ${TNAME}-ions${NIONS}-wspce.gro
 
     mv -v ${TNAME}-ions${NIONS}-wspce.gro ${TNAME}-ions${NIONS}-wTIP3.gro
@@ -133,6 +134,25 @@ if [ "${NIONS}" -gt 0 ] && [ -f "${FIONS}" ] ; then
     #sed -i"-bak2" 's/HW/ H/g'     ${TNAME}-ions${NIONS}-wTIP3.gro
 
   fi
+
+elif [[ ${SOLV} == "solv" || ${SOLV} == "Solv" || ${SOLV} == "SOLV" || ${SOLV} == "solvate" || ${SOLV} == "Solvate" || ${SOLV} == "SOLVATE" ]]; then
+
+    echo
+    echo "Adding solvent from template 'spc216.gro' : '${TNAME}.gro' -> '${TNAME}-wspce.gro'"
+
+    #gmx solvate -cp ${TNAME}.gro -cs spc216.gro -o ${TNAME}-wspce.gro -scale 2.0
+    gmx solvate -cp ${TNAME}.gro -cs spc216.gro -o ${TNAME}-wspce.gro
+
+    mv -v ${TNAME}-wspce.gro ${TNAME}-wTIP3.gro
+
+    # it's faster to combine multiple sed commands in one
+    sed -i"-bak" -e 's/SOL /TIP3/g' -e 's/ OW/OH2/g' -e 's/HW/ H/g' ${TNAME}-wTIP3.gro
+
+    mv -v  ${TNAME}-wTIP3.gro-bak ${TNAME}-wspce.gro
+
+    #sed -i"-bak0" 's/SOL /TIP3/g' ${TNAME}-ions${NIONS}-wTIP3.gro
+    #sed -i"-bak1" 's/ OW/OH2/g'   ${TNAME}-ions${NIONS}-wTIP3.gro
+    #sed -i"-bak2" 's/HW/ H/g'     ${TNAME}-ions${NIONS}-wTIP3.gro
 
 else
 

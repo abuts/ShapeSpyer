@@ -2673,21 +2673,20 @@ class Smiles(object):
                             print(f"\n{class_method}: Got back from branch # {indx} - "
                                   f"rooted on atom {mi} -> next {iend} (natoms = {natoms})")
                             branches[indx][0] *= -1
-                            #branches[indx][0] = -1 #-mi
                             #flist = [br[0]-1 for br in branches]
                             flist = [br[0] for br in branches]
                             print(f"\n{class_method}: Updated branches = {branches} ({indx}) -> "
                                   f" {mi+1} in {flist} ?.. {mi+1 in flist}; {ir} < {mbonds - ic} ?..")
-                            if len(flist) < 1 or mi not in flist:
-                            #if len(flist) < 1 or mi+1 not in flist:
+                            #if len(flist) < 1 or mi not in flist:
+                            if len(flist) < 1 or mi+1 not in flist:
                                 mp = iend - mi
                                 if iring < 0 and mp > 2:
                                     isAlter = True
                                 natoms = len(self.molrvecs)
                                 print(f"\n{class_method}: Got back from branch # {indx} - "
                                       f" connecting atoms {mi} -> {mi + mp} (natoms = {natoms})")
-                                #if iend < ie:
-                                if mi < iend:
+                                if iend < ie:
+                                #if mi < iend:
                                     atype, btype, brank, adist = self.getBondFeatures(mi, iend, verbose)
                                     if withKinks: # make a 'kink' around a double bond
                                         pdatm = self.topology[iend][0]
@@ -2711,8 +2710,6 @@ class Smiles(object):
                               f"(hatoms = {hatoms} + nbonds = {nbonds} - ic = {ic}) "
                               f"- bond search done!..")
                         break
-
-
                     #print(f"\n{class_method}: Getting bond # {indx} - "
                     #           f" between ({ibeg}, {iend - 1}), then {iend} -> ")
 

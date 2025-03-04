@@ -230,7 +230,7 @@ class Shape:
 
     def __str__(self) -> str:
         """String mehtod override"""
-        return self.name.name
+        return self.name.name.lower()
 
     @property
     def is_ball(self) -> bool:
@@ -1425,7 +1425,7 @@ class OutputOptions:
                 self.base = self.base + "_az"
 
             if s_opts.origin is not ShapeOrigin.COG:  # non-default origin
-                self.base = self.base + "_" + s_opts.origin.name
+                self.base = self.base + "_" + s_opts.origin.name.lower()
 
             if len(s_opts.offset) > 1:
                 logger.info(f"Required origin offset = {s_opts.offset}\n")

@@ -925,7 +925,7 @@ class Ball(Ring):
             # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
             rmin0 = rmin
             rmin  = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
-            print(f"\n{self.__class__.__name__}.makeFibo(info): "
+            print(f"\n{self.__class__.__name__}.makeRings(info): "
                   f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
                   f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n")
 

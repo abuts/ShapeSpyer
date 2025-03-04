@@ -61,7 +61,7 @@ from shapes.basics.options import (
     ShapeOptions,
 )
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("__main__")
 
 
 class InputParser(object):
@@ -191,6 +191,7 @@ class InputParser(object):
             logger.setLevel(logging.DEBUG)
             logger.info("Verbose mode is ON")
         else:
+            logger.setLevel(logging.WARNING)
             logger.info("Verbose mode is OFF")
 
         if args.yaml:

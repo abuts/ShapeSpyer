@@ -26,7 +26,7 @@ from shapes.basics.defaults import (
 from shapes.basics.defaults import SerDesKeys as sdk
 from shapes.basics.globals import TINY
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("__main__")
 
 
 class Listener(ABC):
@@ -558,7 +558,7 @@ class ShapeOptions(ValidatedAttrs):
         self.wav: bool = Defaults.Flags.WAV
         self.alignz: bool = Defaults.Flags.ALIGNZ
         self.inpbox: bool = Defaults.Flags.INPBOX
-        self.random = Defaults.Flags.RANDOM
+        self.__random = Defaults.Flags.RANDOM
 
         self._register_dependency(
             "shape", "dmin", "cavr", "random", "layers", "fill"
@@ -1166,7 +1166,7 @@ class InputOptions:
                     f"Unsupported input file-name: '{self.file}' for shape "
                     f"'{shape_options.shape}' - try '-i smiles.sml -s smiles' ...\n"
                 )
-            
+
         if not os.path.isdir(self.path):
             raise RuntimeError(f"Directory not found: '{self.path}'")
 
@@ -1223,7 +1223,7 @@ class OutputOptions:
                     f"Inconsistent input for output file name base"
                     f" and extension: '{self.base}' + '{self.ext}'"
                 )
-            
+
         if not os.path.isdir(self.path):
             raise RuntimeError(f"Directory not found: '{self.path}'")
 

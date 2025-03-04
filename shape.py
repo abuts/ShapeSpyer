@@ -1288,8 +1288,9 @@ def main(argv: List[str]):
 
 if __name__ == "__main__":
     logging.basicConfig(
-        level=logging.INFO,
-        format="%(levelname)s! %(name)s.%(funcName)s:%(lineno)s:: %(message)s",
+        level=logging.DEBUG,
+        format="%(levelname)s! %(filename)s.%(funcName)s:%(lineno)s:: %(message)s",
+        stream=sys.stdout
     )
     main(sys.argv)
 

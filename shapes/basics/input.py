@@ -338,7 +338,7 @@ class InputParser(object):
             molecule_options.mint = self.list_of_abs_ints(args.mint)
 
         if args.mext:
-            molecule_options.mint = self.list_of_abs_ints(args.mext)
+            molecule_options.mext = self.list_of_abs_ints(args.mext)
 
         if args.nl:
             nlatt = abs(args.nl.strip())

@@ -1041,6 +1041,10 @@ class MoleculeOptions:
             )
             self.npick = mpick
 
+        if (not shape_options.shape.is_lattice and len(self.names) == 0 
+            and len(self.molids) == 0):
+            raise ValueError("Either molids or rnames have to be specified")
+
         if not shape_options.shape.can_have_fracs:
             self.fracs = []
 

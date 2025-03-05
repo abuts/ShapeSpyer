@@ -1,0 +1,51 @@
+
+; Position restraint settings for equilibration
+define                  = -DPOSRES -DPOSRES_FC_LIP=250.0
+
+; Integrator and timestep
+integrator              = md
+dt                      = 0.02          
+nsteps                  = 100000        ; 2 ns simulation 
+
+; Output control
+nstxtcout               = 10000        
+nstxout                 = 50000          
+nstvout                 = 50000          
+nstfout                 = 50000          
+nstcalcenergy           = 250          
+nstenergy               = 2500         
+nstlog                  = 2500     
+
+; Neighbor list and cutoffs
+cutoff-scheme           = Verlet        
+nstlist                 = 20           
+rlist                   = 1.2          
+coulombtype             = reaction-field  
+rcoulomb                = 1.2           
+vdwtype                 = Cut-off       
+vdw-modifier            = Potential-shift  
+rvdw                    = 1.2           
+
+; Temperature coupling
+tcoupl                  = berendsen     
+tc_grps                 = SYSTEM       
+tau_t                   = 1.0         
+ref_t                   = 310          
+
+; Pressure coupling for lipid bilayer
+;pcoupl                  = berendsen     
+;pcoupltype              = semiisotropic  
+;tau_p                   = 5.0          
+;compressibility         = 3e-4  3e-4    
+;ref_p                   = 1.0  1.0      
+; Constraints
+constraints             = none         
+constraint_algorithm    = Lincs         
+
+; Center of mass motion
+nstcomm                 = 100          
+comm_mode               = linear      
+comm_grps               = SYSTEM     
+
+; Reference coordinate scaling
+refcoord-scaling        = all          

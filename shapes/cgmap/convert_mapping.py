@@ -70,6 +70,7 @@ class MartiniMappingConverter:
         self.angles = []
         self.residue_name = ""
         self.molecule = ""
+        self.martini = ""
 
     def parse_map_file(self, map_content: str) -> None:
         """
@@ -104,6 +105,8 @@ class MartiniMappingConverter:
             if current_section == "molecule":
                 self.residue_name = line.strip()
                 self.molecule = line.strip()
+            elif current_section == "martini":
+                self.martini = tuple(line.strip().split())
             elif current_section == "atoms":
                 parts = line.split()
                 if len(parts) >= 3:
@@ -138,12 +141,25 @@ class MartiniMappingConverter:
                     "mass": 0.0,
                 }
             )
-
+        self.sort_beads_as_martini()
         # Debugging: Print bead map for verification
         # print(f"\nparse_map_file(): Beads from mapping file:")
         # for item in bead_map.items():
         #     print(item)
     # end of parse_map_file()
+
+    def sort_beads_as_martini(self):
+        if self.martini:
+            beads_martini = []
+            for item in self.martini:
+                for bead in self.beads:
+                    if bead['name'] == item:
+                        beads_martini.append(bead)
+                        break
+            self.beads = beads_martini
+        else:
+            raise ValueError("Martini ordered list of beads is empty!")
+    # end of  sort_beads_as_martini()
 
     def update_from_itp(self, topology: Topology) -> None:
         """

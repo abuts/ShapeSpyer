@@ -1,0 +1,10 @@
+#include "./toppar/martini_v2.2.itp"
+#include "./toppar/martini_v2.0_DOPC_02.itp"
+[ system ]
+DOPC CG
+
+; System composition:
+; species   #
+[ molecules ]
+DOPC   200
+W      1443

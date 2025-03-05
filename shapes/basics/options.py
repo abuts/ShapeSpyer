@@ -886,7 +886,7 @@ class ShapeOptions(ValidatedAttrs):
         return self.__layers
 
     @layers.setter
-    def layers(self, value: Union[int, Collection[Union[int, float]]]) -> None:
+    def layers(self, value: Union[int, Collection]) -> None:
         """number of (mono-)``layer``s in the output 'ves' structure and scaling
         factors for dmin and ``layer ``radii {1*}
 
@@ -976,8 +976,9 @@ class ShapeOptions(ValidatedAttrs):
 
     @offset.setter
     def offset(self, value: List[float]) -> None:
-        while len(value) < 3:
-            value.append(0.0)
+        if value:
+            while len(value) < 3:
+                value.append(0.0)
         self.__offset: List[float] = value[:3]
 
     @property

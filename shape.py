@@ -608,7 +608,7 @@ def main(argv: List[str]):
                 sframe = '_'+inpName[iframe:]
                 inpName= inpName[:iframe]
 
-            fsfx = 'Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_' + shape_options.origin.name
+            fsfx = 'Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_' + shape_options.origin.name.lower()
             if 'msys' in shape_options.density_names:
                 inpName += fsfx+'_msys'+sframe
                 shape_options.density_names.remove('msys')
@@ -1217,19 +1217,19 @@ def main(argv: List[str]):
         # fgrow = iogro.groFile(fout, 'w')
         # fgrow.writeOutMols(rems, cbox, mols_out)
 
-        if shape_options.origin == 'cob':
+        if shape_options.origin is ShapeOrigin.COB:
             molsys.moveBy(shift-rcob)
             print(f"\n{sname}::main(): MolSys placing bounding box "
                     f"at {np.array(shift+obox)} ...")
             rcom += shift-rcob
             rcog += shift-rcob
-        elif shape_options.origin == 'cog':
+        elif shape_options.origin is ShapeOrigin.COG:
             molsys.moveBy(shift-rcog)
             print(f"\n{sname}::main(): MolSys placing structure COG "
                     f"at {np.array(shift+obox)} ...")
             rcob += shift-rcog
             rcom += shift-rcog
-        elif shape_options.origin == 'com':
+        elif shape_options.origin is ShapeOrigin.COM:
             molsys.moveBy(shift-rcom)
             print(f"\n{sname}::main(): MolSys placing structure COM "
                     f"at {np.array(shift+obox)} ...")

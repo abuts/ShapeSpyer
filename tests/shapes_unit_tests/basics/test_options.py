@@ -781,7 +781,6 @@ class TestOptionsSerDes:
         # Ammended the logic for these options according to their validations
         input_params_options["molecule"]["names"] = [input_params_options["molecule"]["resnm"]]
         input_params_options["molecule"]["molids"] = [input_params_options["molecule"]["molid"]]
-        input_params_options["shape"]["offset"] = [0.0, 0.0, 0.0]
 
         assert input_params_options == serialize_output
 

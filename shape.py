@@ -84,6 +84,7 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
+from shapes.basics.utils import write_output
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -1256,33 +1257,8 @@ def main(argv: List[str]):
         print(f"{sname}::main(): MolSys final Rcog = {rcog+obox}\n")
 ##### - Structure placement - DONE
 
-##### - Output - START
-    if output_options.file[-4:] == SGRO:
-        # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
-###
-# AB: Shape generation and structure placement bits have been moved above!
-###
-        # AB: output the final structure
-        # rems = rems_inp[0]
-        rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
-        fgrow = iogro.groFile(dfout,'w')
-        fgrow.writeOutMols(rems, cbox, mols_out)
-        #print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{output_options.file}' ...")
+    write_output(input_options, output_options, molecule_options, rems_add, dfout, cbox, mols_out)
 
-    elif output_options.file[-4:] == SXYZ:
-        print(f"{sname}::main(): GRO input '" + input_options.file + "' => XYZ output '" + output_options.file + "'\n")
-    elif output_options.file[-4:] == SPDB:
-        rems = "PDB coords for molecule set " + molecule_options.setname[:-1] + rems_add
-        fpdb = iopdb.pdbFile(dfout,'w')
-        fpdb.writeOutMols(rems, cbox, mols_out)
-    elif output_options.file[:6] == 'CONFIG' or output_options.file[-4:] == SDLP or output_options.file[-4:] == SDLM:
-        rem = "CONFIG coords for molecule set " + molecule_options.setname[:-1] + rems_add
-        fconfw = ioconfig.CONFIGFile(dfout,'w')
-        fconfw.writeOutMols(rem, cbox, mols_out)
-    else:
-        logger.info(f"Unrecognised output format: '{output_options.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n")
-        sys.exit(3)
-##### - Output - DONE
 # end of main(argv)
 
 

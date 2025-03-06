@@ -84,7 +84,7 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import write_output
+from shapes.basics.utils import write_output, move_structure
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -1218,43 +1218,7 @@ def main(argv: List[str]):
         # fgrow = iogro.groFile(fout, 'w')
         # fgrow.writeOutMols(rems, cbox, mols_out)
 
-        if shape_options.origin is ShapeOrigin.COB:
-            molsys.moveBy(shift-rcob)
-            print(f"\n{sname}::main(): MolSys placing bounding box "
-                    f"at {np.array(shift+obox)} ...")
-            rcom += shift-rcob
-            rcog += shift-rcob
-        elif shape_options.origin is ShapeOrigin.COG:
-            molsys.moveBy(shift-rcog)
-            print(f"\n{sname}::main(): MolSys placing structure COG "
-                    f"at {np.array(shift+obox)} ...")
-            rcob += shift-rcog
-            rcom += shift-rcog
-        elif shape_options.origin is ShapeOrigin.COM:
-            molsys.moveBy(shift-rcom)
-            print(f"\n{sname}::main(): MolSys placing structure COM "
-                    f"at {np.array(shift+obox)} ...")
-            rcob += shift-rcom
-            rcog += shift-rcom
-
-        rcom, rcog = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-
-        # AB: output final PBC config
-        # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
-        # fout = dfout
-        # fout = fout.replace('.gro', '_pbc1.gro')
-        # fgrow = iogro.groFile(fout, 'w')
-        # fgrow.writeOutMols(rems, cbox, mols_out)
-
-        # AB: just a test
-        rpbc = molsys.getRcomPBC(cbox)
-        print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rpbc}")
-        rpbc = molsys.getRcogPBC(cbox)
-        print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc}")
-
-        print(f"\n{sname}::main(): MolSys final Rcob = {rcob+obox}")
-        print(f"{sname}::main(): MolSys final Rcom = {rcom+obox}")
-        print(f"{sname}::main(): MolSys final Rcog = {rcog+obox}\n")
+        move_structure(shape_options, molsys, shift, rcob, rcom, rcog, obox, cbox)
 ##### - Structure placement - DONE
 
     write_output(input_options, output_options, molecule_options, rems_add, dfout, cbox, mols_out)

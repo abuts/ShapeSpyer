@@ -84,7 +84,7 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import write_output, move_structure
+from shapes.basics.utils import write_output, move_structure, get_rcom_rcog
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -1096,7 +1096,7 @@ def main(argv: List[str]):
 
 ##### - Structure placement - START
     if not shape.is_lattice: # not for the lattice cases (???)
-        cbox = np.array([0.0, 0.0, 0.0])
+        
         rlen = 1.0
 
         molsys = MolSys(sname='mols_out', stype='output',
@@ -1105,99 +1105,17 @@ def main(argv: List[str]):
         mtot = molsys.getMass()
         isElemMass = molsys.setMassElems()
         if not isElemMass:
-            print(f"\n{sname}::main(): MolSys failed to reset mass (a.u.) of all "
+            logger.warning(f"\nMolSys failed to reset mass (a.u.) of all "
                     f"{int(mtot)} atoms -> {molsys.getMass()} "
                     f"(isMassElems = {molsys.isMassElems})")
         else:
-            print(f"\n{sname}::main(): MolSys resetting mass (a.u.) of all "
+            logger.info(f"MolSys resetting mass (a.u.) of all "
                     f"{int(mtot)} atoms -> {molsys.getMass()} "
                     f"(isMassElems = {molsys.isMassElems})")
 
-        # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
-        if input_options.smiles:
-            # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
-            #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
-            #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
-            if output_options.file[-4:]==SGRO:
-                rcom, rcog = molsys.getRvecsScaled(rscale=0.1, isupdate=True)
-            else:
-                lenscale = shape_options.ldpd  # defaults to 0.1 (nm)
-                rlen = 1.0/lenscale
-                rcom, rcog = molsys.getRvecsScaled(rscale=0.1*rlen, isupdate=True)
-        elif output_options.file[-4:] != SGRO:
-            # MS: if not using GRO file as output, convert nm to angstroms
-            #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
-            lenscale = shape_options.ldpd
-            rlen = 1.0/lenscale
-            rcom, rcog = molsys.getRvecsScaled(rscale=rlen, isupdate=True)
-        else:
-            # MS: if using GRO file as output, retain nm as lengthscale
-            #     but still calculate Rcom and Rcog for entire system
-            # rcom = molsys.items[0].getRcom(isupdate=True)
-            # rcog = molsys.items[0].getRcog(isupdate=True)
-            # print(f"\n{sname}::main(): MolSys initial Rcom[0] = {rcom}")
-            # print(f"{sname}::main(): MolSys initial Rcog[0] = {rcog}")
-            # if len(molsys) > 1:
-            #     rcom = molsys.items[1].getRcom(isupdate=True)
-            #     rcog = molsys.items[1].getRcog(isupdate=True)
-            #     print(f"\n{sname}::main(): MolSys initial Rcom[1] = {rcom}")
-            #     print(f"{sname}::main(): MolSys initial Rcog[1] = {rcog}")
-            rcom, rcog = molsys.getRvecs(isupdate=True)
+        rcom, rcog, rlen = get_rcom_rcog(molsys, rlen, shape_options, input_options, output_options)
 
-        # MS: all distances and box sizes from this point onwards using and reporting
-        # in correct units for output file
-        print(f"\n{sname}::main(): MolSys initial Rcom = {rcom}")
-        print(f"{sname}::main(): MolSys initial Rcog = {rcog}")
-
-        # AB: center the system at the origin and apply solvation buffer
-        bmin, bmax = molsys.getDims()
-        bbox = np.array(bmax) - np.array(bmin)
-        borg = (np.array(bmax) + np.array(bmin))*0.5
-        rcob = Vec3(*borg)
-
-        cbox = bbox.copy()
-        box0 = cbox.copy()
-
-        # AB: allow for shape_options.abs_slv_buff=0.0 (exactly)
-        sbuf = shape_options.abs_slv_buff  # abs(shape_options.slv_buff)
-        if sbuf > 0.00001:
-            if shape.is_bilayer:
-                cbox[2] += sbuf*rlen
-            else:
-                cbox += np.array([sbuf, sbuf, sbuf])*rlen
-
-            box0 = cbox.copy()
-            if shape_options.slv_buff < -TINY:
-                # AB: set box size(s) to max (only if max differs < 1%)
-                maxb = max(cbox)
-                maxr = 1.01
-                if maxb / cbox[0] < maxr:
-                    cbox[0] = maxb
-                if maxb / cbox[1] < maxr:
-                    cbox[1] = maxb
-                if maxb / cbox[2] < maxr:
-                    cbox[2] = maxb
-
-        hbox = cbox * 0.5
-        obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
-        if rlen > 1.0 : obox = np.array([0.0]*3)
-
-        if len(shape_options.offset) == 3:
-            rvoff = shape_options.offset
-            if abs(rvoff[0])+abs(rvoff[1])+abs(rvoff[2]) < TINY:
-                shift =-Vec3(*obox)
-            else:
-                shift = Vec3(*rvoff)
-            # print(f"\n{sname}::main(): MolSys will move structure "
-            #       f"by offset {np.array(shift)} ...")
-        else:
-            shift = Vec3()
-
-        print(f"\n{sname}::main(): MolSys rcob = {list(rcob)}\n"
-                f"{sname}::main(): MolSys bbox = {bbox}\n"
-                f"{sname}::main(): MolSys sbox = {box0} -> {cbox}\n"
-                f"{sname}::main(): MolSys hbox = {hbox}\n"
-                f"{sname}::main(): MolSys orig = {obox} + {list(shift)}")
+        cbox = move_structure(shape_options, rlen, molsys, rcom, rcog)
 
         # AB: output initial config
         # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
@@ -1206,11 +1124,6 @@ def main(argv: List[str]):
         # fgrow = iogro.groFile(fout,'w')
         # fgrow.writeOutMols(rems, cbox, mols_out)
 
-        # AB: just a test
-        rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-        print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rcom_pbc}")
-        print(f"{sname}::main(): MolSys *PBC* Rcog = {rcog_pbc}")
-
         # AB: output initial PBC config
         # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
         # fout = dfout
@@ -1218,7 +1131,6 @@ def main(argv: List[str]):
         # fgrow = iogro.groFile(fout, 'w')
         # fgrow.writeOutMols(rems, cbox, mols_out)
 
-        move_structure(shape_options, molsys, shift, rcob, rcom, rcog, obox, cbox)
 ##### - Structure placement - DONE
 
     write_output(input_options, output_options, molecule_options, rems_add, dfout, cbox, mols_out)

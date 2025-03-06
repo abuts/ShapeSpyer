@@ -84,7 +84,7 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import write_output, move_structure, get_rcom_rcog
+from shapes.basics.utils import StructurePlacer, write_output
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -1095,28 +1095,8 @@ def main(argv: List[str]):
 ##### - Shape generation - DONE
 
 ##### - Structure placement - START
-    if not shape.is_lattice: # not for the lattice cases (???)
-        
-        rlen = 1.0
 
-        molsys = MolSys(sname='mols_out', stype='output',
-                        molsets=mols_out, vbox=gbox)
-
-        mtot = molsys.getMass()
-        isElemMass = molsys.setMassElems()
-        if not isElemMass:
-            logger.warning(f"\nMolSys failed to reset mass (a.u.) of all "
-                    f"{int(mtot)} atoms -> {molsys.getMass()} "
-                    f"(isMassElems = {molsys.isMassElems})")
-        else:
-            logger.info(f"MolSys resetting mass (a.u.) of all "
-                    f"{int(mtot)} atoms -> {molsys.getMass()} "
-                    f"(isMassElems = {molsys.isMassElems})")
-
-        rcom, rcog, rlen = get_rcom_rcog(molsys, rlen, shape_options, input_options, output_options)
-
-        cbox = move_structure(shape_options, rlen, molsys, rcom, rcog)
-
+    if not shape.is_lattice:
         # AB: output initial config
         # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
         # fout = dfout
@@ -1130,6 +1110,18 @@ def main(argv: List[str]):
         # fout = fout.replace('.gro', '_pbc0.gro')
         # fgrow = iogro.groFile(fout, 'w')
         # fgrow.writeOutMols(rems, cbox, mols_out)
+        
+        placer = StructurePlacer(mols_out, gbox, shape_options, input_options, output_options)
+        placer.place()
+        cbox =  placer.cbox
+
+        # AB: output final PBC config
+        # rems = "GRO coords for molecule set " + molecule_options.setname[:-1] + rems_add
+        # fout = dfout
+        # fout = fout.replace('.gro', '_pbc1.gro')
+        # fgrow = iogro.groFile(fout, 'w')
+        # fgrow.writeOutMols(rems, cbox, mols_out)
+
 
 ##### - Structure placement - DONE
 

@@ -15,6 +15,124 @@ from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
 
+def order_species(options: Options, mols_in: List[MoleculeSet]):
+##### - Ordering species - START
+    # AB: making sure the order of species is as specified in the input
+    slen = -1
+    if options.output.ext == SPDB: 
+        slen = 4
+
+    mols_inp = []
+    for i in range(len(options.molecule.names)):
+        for j in range(len(mols_in)):
+            if slen == 4:
+                if (options.molecule.names[i])[:slen] == (mols_in[j][0].getName())[:slen]:
+                    mols_inp.append(mols_in[j])
+                    mols_inp[-1].indx = i
+                    break
+            elif options.molecule.names[i] == mols_in[j][0].getName():
+                mols_inp.append(mols_in[j])
+                mols_inp[-1].indx = i
+                break
+    if len(mols_in) != len(mols_inp):
+        raise RuntimeError(
+            "\n Numbers of read-in and expected distinct molecules (species) differ"
+        )
+
+    logger.debug(f"Read-in {mols_in}")
+
+    mols_in = mols_inp
+##### - Ordering species - DONE
+
+    logger.debug(f"Ordered {mols_inp}")
+
+    if len(mols_in) > 0:
+        logger.info(
+            f"Read-in M_mols = {len(mols_in)}, "
+            f"Mol_Names = {[mol.name for mol in mols_in[:]]}, "
+            f"N_mols = {[len(molset) for molset in mols_in]}, "
+            f"N_atms = {[len(molset[0]) for molset in mols_in]}, "
+            f"M_atms = {sum(len(mols) for molset in mols_in for mols in molset)}\n"
+        )
+
+
+def backbone_director(options: Options, mols_in: List[MoleculeSet]):
+    # AB: check for the (back-)bone specs (mint/mext) and reset if needed
+    isreset_mint = False
+    if len(options.molecule.mint) < len(mols_in):
+        logger.warning(f"The number of mint indices {len(options.molecule.mint)} "
+                f"< {len(mols_in)} (number of species read in) - resetting ...")
+        options.molecule.mint = []
+        isreset_mint = True
+    isreset_mext = False
+    if len(options.molecule.mext) < len(mols_in):
+        logger.warning(f"The number of mext indices {len(options.molecule.mext)} "
+                f"< {len(mols_in)} (number of species read in) - resetting ...")
+        options.molecule.mext = []
+        isreset_mext = True
+    if options.shape.shape.is_backboned: 
+        # AB: figure out the (back-)bone vectors for all species where needed
+        for m in range(len(mols_in)):
+            # AB: assuming atom indexing starts from 'head-group'
+            # AB: take the first (usually 'heavy') atom as (back-)bone 'head'
+            mbeg = 0
+            mend = mols_in[m][0].nitems - 1
+            if isreset_mext:
+                # AB: alternative 'defaults'
+                # if mols_in[m][0].name == 'SDS':
+                #     mbeg = 5  # the first C(H2) on SDS
+                # elif mols_in[m][0].name in {'CTA', 'DTA'}:
+                #     mbeg = 13  # the first C(H2) on CTAB(s)
+                # elif ...
+                if mols_in[m][0].name in options.molecule.names:
+                    for ia in range(mols_in[m][0].nitems):
+                        if mols_in[m][0][ia].name[0:1] in ['S', 'N', 'C']:
+                            mbeg = ia
+                            break
+                options.molecule.mext.append(mbeg)
+            else:
+                mbeg = options.molecule.mext[m]
+            # MS: if using full atom model of known molecules, can immediately identify last
+            #     'heavy' atom in (back)-bone - otherwise (especially for CG representations)
+            #     need to scan through particles (backwards) to find last one with a 'heavy' atom
+            if isreset_mint:
+                mlen = len(mols_in[m][0])
+                if mols_in[m][0].name == 'SDS' and mlen == 42:
+                    mend = 38 # terminal C(H3) on SDS
+                elif mols_in[m][0].name == 'CTA' and mlen == 44:
+                    mend = 40  # terminal C(H3) on C(10)TAB
+                elif mols_in[m][0].name == 'DTA' and mlen == 50:
+                    mend = 46  # terminal C(H3) on C(12)TAB=DTAB
+                elif mols_in[m][0].name in options.molecule.names:
+                    for ia in range(mols_in[m][0].nitems):
+                        if mols_in[m][0][mend - ia].name[0:1] in ['C', 'N', 'S']:
+                            mend -= ia
+                            break
+                options.molecule.mint.append(mend)
+            else:
+                mend = options.molecule.mint[m]
+
+            isBackOrder = options.shape.rev
+            if mend < mbeg:
+                isBackOrder = not isBackOrder
+                mend = options.molecule.mext[m]
+                mbeg = options.molecule.mint[m]
+
+            for n in range(len(mols_in[m])):
+                mols_in[m][n].setBoneBeg(mbeg)
+                mols_in[m][n].setBoneEnd(mend)
+                mols_in[m][n].setBoneOrder(isBackOrder)
+
+
+        mpick = options.molecule.npick - 1
+        if options.shape.random:
+            mpick = -mpick
+        logger.info(
+            f"Setting molecule 'bone' indices: {options.molecule.mint} ... {options.molecule.mext} ->  "
+            f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
+            f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
+            f"({options.molecule.npick} / {mpick})\n")
+
 class ShapeGenerator:
     def generate(self, options: Options, mols_in: List[MoleculeSet], mols_out: List[MoleculeSet], rmin: float, ovec: Union[Vec3, None] = None) -> None:
         """Changes the state of mols_out
@@ -37,6 +155,8 @@ class ShapeGenerator:
 
             logger.info(f"\nTotal number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
             logger.info(f"Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+        else:
+            logger.warning(f"The shape {options.shape.shape} is unknown to the generator")
 
 
 

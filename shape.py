@@ -84,10 +84,16 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import StructurePlacer, WriterHandler, ShapeGenerator
+from shapes.basics.utils import (
+    ShapeGenerator,
+    StructurePlacer,
+    WriterHandler,
+    backbone_director,
+    order_species,
+)
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
-from shapes.designs.protoshape import Ball, Ring, Rod
+from shapes.designs.protoshape import Ball, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
 from shapes.ioports.ioxyz import *
@@ -156,10 +162,6 @@ def main(argv: List[str]):
     )
 
     shape = options.shape.shape
-
-    mpick = options.molecule.npick-1 # TODO remove, it's not used anywhere
-    if options.shape.random:
-        mpick = -mpick
 
     options.output.construct_output_name(options.shape, options.molecule)
 
@@ -389,42 +391,7 @@ def main(argv: List[str]):
         sys.exit(2)
 
     if not options.input.smiles:
-
-##### - Ordering species - START
-        # AB: making sure the order of species is as specified in the input
-        slen = -1
-        if options.output.ext == SPDB: slen = 4
-        mols_inp = []
-        for i in range(len(options.molecule.names)):
-            for j in range(len(mols_in)):
-                if slen == 4:
-                    if (options.molecule.names[i])[:slen] == (mols_in[j][0].getName())[:slen]:
-                        mols_inp.append(mols_in[j])
-                        mols_inp[-1].indx = i
-                        break
-                elif options.molecule.names[i] == mols_in[j][0].getName():
-                    mols_inp.append(mols_in[j])
-                    mols_inp[-1].indx = i
-                    break
-        if len(mols_in) != len(mols_inp):
-            print(f"\n{sname}::main(): Numbers of read-in and expected "
-                    f"distinct molecules (species) differ - FULL STOP!!! ")
-            sys.exit(1)
-
-        print(f"{sname}::main(): Read-in {mols_in}")
-
-        mols_in = mols_inp
-##### - Ordering species - DONE
-
-        print(f"{sname}::main(): Ordered {mols_inp}")
-
-        mmols = len(mols_in)
-        if mmols > 0:
-            print(f"{sname}::main(): Read-in M_mols = " + str(mmols) +
-                    ", Mol_Names = " + str([mol.name for mol in mols_in[:]]) +
-                    ", N_mols = " + str([len(molset) for molset in mols_in]) +
-                    ", N_atms = " + str([len(molset[0]) for molset in mols_in]) +
-                    ", M_atms = " + str(sum(len(mols) for molset in mols_in for mols in molset)) + "\n")
+        order_species(options, mols_in)
         
 ##### - Figuring out bonding connections within molecule(s) - experimental!
         # print(f"\n{sname}::main(): *** Topology guessing based on .gro file (experimental) - START ***")
@@ -634,78 +601,7 @@ def main(argv: List[str]):
 ##### - Density calculation - DONE
 
 ##### - Backbone directors - START
-        # AB: check for the (back-)bone specs (mint/mext) and reset if needed
-        isreset_mint = False
-        if len(options.molecule.mint) < len(mols_in):
-            print(f"{sname}::main(): WARNING! number of mint indices {len(options.molecule.mint)} "
-                    f"< {len(mols_in)} (number of species read in) - resetting ...")
-            options.molecule.mint = []
-            isreset_mint = True
-        isreset_mext = False
-        if len(options.molecule.mext) < len(mols_in):
-            print(f"{sname}::main(): WARNING! number of mext indices {len(options.molecule.mext)} "
-                    f"< {len(mols_in)} (number of species read in) - resetting ...")
-            options.molecule.mext = []
-            isreset_mext = True
-        if shape.is_backboned: 
-
-            # AB: figure out the (back-)bone vectors for all species where needed
-            for m in range(len(mols_in)):
-                # AB: assuming atom indexing starts from 'head-group'
-                # AB: take the first (usually 'heavy') atom as (back-)bone 'head'
-                mbeg = 0
-                mend = mols_in[m][0].nitems - 1
-                if isreset_mext:
-                    # AB: alternative 'defaults'
-                    # if mols_in[m][0].name == 'SDS':
-                    #     mbeg = 5  # the first C(H2) on SDS
-                    # elif mols_in[m][0].name in {'CTA', 'DTA'}:
-                    #     mbeg = 13  # the first C(H2) on CTAB(s)
-                    # elif ...
-                    if mols_in[m][0].name in options.molecule.names:
-                        for ia in range(mols_in[m][0].nitems):
-                            if mols_in[m][0][ia].name[0:1] in ['S', 'N', 'C']:
-                                mbeg = ia
-                                break
-                    options.molecule.mext.append(mbeg)
-                else:
-                    mbeg = options.molecule.mext[m]
-                # MS: if using full atom model of known molecules, can immediately identify last
-                #     'heavy' atom in (back)-bone - otherwise (especially for CG representations)
-                #     need to scan through particles (backwards) to find last one with a 'heavy' atom
-                if isreset_mint:
-                    mlen = len(mols_in[m][0])
-                    if mols_in[m][0].name == 'SDS' and mlen == 42:
-                        mend = 38 # terminal C(H3) on SDS
-                    elif mols_in[m][0].name == 'CTA' and mlen == 44:
-                        mend = 40  # terminal C(H3) on C(10)TAB
-                    elif mols_in[m][0].name == 'DTA' and mlen == 50:
-                        mend = 46  # terminal C(H3) on C(12)TAB=DTAB
-                    elif mols_in[m][0].name in options.molecule.names:
-                        for ia in range(mols_in[m][0].nitems):
-                            if mols_in[m][0][mend - ia].name[0:1] in ['C', 'N', 'S']:
-                                mend -= ia
-                                break
-                    options.molecule.mint.append(mend)
-                else:
-                    mend = options.molecule.mint[m]
-
-                isBackOrder = options.shape.rev
-                if mend < mbeg:
-                    isBackOrder = not isBackOrder
-                    mend = options.molecule.mext[m]
-                    mbeg = options.molecule.mint[m]
-
-                for n in range(len(mols_in[m])):
-                    mols_in[m][n].setBoneBeg(mbeg)
-                    mols_in[m][n].setBoneEnd(mend)
-                    mols_in[m][n].setBoneOrder(isBackOrder)
-
-            print(
-                f"{sname}::main(): Setting molecule 'bone' indices: {options.molecule.mint} ... {options.molecule.mext} ->  "
-                f"{str([mol.getBoneInt() for mols in mols_in for mol in mols])} ... "
-                f"{str([mol.getBoneExt() for mols in mols_in for mol in mols])} & "
-                f"({options.molecule.npick} / {mpick})\n")
+        backbone_director(options, mols_in)
 ##### - Backbone directors - DONE
 
 ##### - Shape generation - START
@@ -1048,6 +944,7 @@ def main(argv: List[str]):
             sub   = '_'+str(shape) # +'_'
             sfx  += str(sum([len(ms) for ms in mols_out]))
             dfout = dfout.replace(sub, sub + '_' + sfx)  #)
+
             print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
                     f"in the output file name ...")
 

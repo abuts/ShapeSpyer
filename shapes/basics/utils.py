@@ -7,11 +7,11 @@ from numpy.typing import NDArray
 from shapes.basics.defaults import SDLM, SDLP, SGRO, SPDB, SXYZ, ShapeOrigin
 from shapes.basics.globals import TINY
 from shapes.basics.options import Options
+from shapes.designs.protoshape import Ring
 from shapes.ioports import ioconfig, iogro, iopdb
 from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
-from shapes.designs.protoshape import Ball, Ring, Rod
 
 logger = logging.getLogger("__main__")
 
@@ -216,40 +216,41 @@ class StructurePlacer:
 
 
 class WriterHandler:
-    def __init__(
-        self,
-        options: Options,
-        dfout: str,
-        rems_add: str = "",
-    ) -> None:
-        if options.output.file[-4:] == SGRO:
+    def __init__(self, options: Options, dfout: str, rems_add: str = "") -> None:
+        self.options = options
+        self.dfout = dfout
+        self.rems_add = rems_add
+        
+    def _set_writer(self):
+        if self.options.output.file[-4:] == SGRO:
             pre_rem = "GRO"
-            self.writer = iogro.groFile(dfout, "w")
-        elif options.output.file[-4:] == SXYZ:
+            self.writer = iogro.groFile(self.dfout, "w")
+        elif self.options.output.file[-4:] == SXYZ:
             logger.info(
-                f"GRO input '{options.input.file}' => XYZ output '{options.output.file}'\n"
+                f"GRO input '{self.options.input.file}' => XYZ output '{self.options.output.file}'\n"
             )
             raise NotImplementedError(f"{SXYZ} file is not written")
-        elif options.output.file[-4:] == SPDB:
+        elif self.options.output.file[-4:] == SPDB:
             pre_rem = "PDB"
-            self.writer = iopdb.pdbFile(dfout, "w")
+            self.writer = iopdb.pdbFile(self.dfout, "w")
         elif (
-            options.output.file[:6] == "CONFIG"
-            or options.output.file[-4:] == SDLP
-            or options.output.file[-4:] == SDLM
+            self.options.output.file[:6] == "CONFIG"
+            or self.options.output.file[-4:] == SDLP
+            or self.options.output.file[-4:] == SDLM
         ):
             pre_rem = "CONFIG"
-            self.writer = ioconfig.CONFIGFile(dfout, "w")
+            self.writer = ioconfig.CONFIGFile(self.dfout, "w")
         else:
             raise RuntimeError(
-                f"Unrecognised output format: '{options.output.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
+                f"Unrecognised output format: '{self.options.output.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
             )
 
-        self.rem = f"{pre_rem} coords for molecule set {options.molecule.setname[:-1]}{rems_add}"
+        self.rem = f"{pre_rem} coords for molecule set {self.options.molecule.setname[:-1]}{self.rems_add}"
 
     def write_output(  # TODO add to 632-641
         self,
         cbox: NDArray,
         mols_out: List[MoleculeSet],
     ) -> None:
+        self._set_writer()
         self.writer.writeOutMols(self.rem, cbox, mols_out)

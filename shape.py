@@ -84,7 +84,7 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import StructurePlacer, write_output
+from shapes.basics.utils import StructurePlacer, WriterHandler
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -1125,7 +1125,8 @@ def main(argv: List[str]):
 
 ##### - Structure placement - DONE
 
-    write_output(input_options, output_options, molecule_options, rems_add, dfout, cbox, mols_out)
+    wh = WriterHandler(input_options, output_options, molecule_options, rems_add, dfout)
+    wh.write_output(cbox, mols_out)
 
 # end of main(argv)
 

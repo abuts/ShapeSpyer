@@ -199,46 +199,43 @@ class StructurePlacer:
         self.cbox = cbox
 
 
-def write_output(  # TODO add to 632-641
-    input_options: InputOptions,  # TODO init
-    output_options: OutputOptions,  # TODO init
-    molecule_options: MoleculeOptions,  # TODO init
-    rems_add: str,  # TODO init depends on input file SSML
-    dfout: str,  # TODO init
-    cbox: NDArray,
-    mols_out: List[MoleculeSet],
-) -> None:
-    if output_options.file[-4:] == SGRO:
-        # print(f"{sname}::main(): GRO input '"+finp+"' => GRO output '"+fout+"'\n")
-        ###
-        # AB: Shape generation and structure placement bits have been moved above!
-        ###
-        # AB: output the final structure
-        # rems = rems_inp[0]
-        rems = f"GRO coords for molecule set {molecule_options.setname[:-1]}{rems_add}"
-        fgrow = iogro.groFile(dfout, "w")
-        fgrow.writeOutMols(rems, cbox, mols_out)
-        # print(f"\n{sname}::main(): Written output file '{dfout}' =?= '{output_options.file}' ...")
+class WriterHandler:
+    def __init__(
+        self,
+        input_options: InputOptions,
+        output_options: OutputOptions,
+        molecule_options: MoleculeOptions,
+        dfout: str,
+        rems_add: str = "",
+    ) -> None:
+        if output_options.file[-4:] == SGRO:
+            pre_rem = "GRO"
+            self.writer = iogro.groFile(dfout, "w")
+        elif output_options.file[-4:] == SXYZ:
+            logger.info(
+                f"GRO input '{input_options.file}' => XYZ output '{output_options.file}'\n"
+            )
+            raise NotImplementedError(f"{SXYZ} file is not written")
+        elif output_options.file[-4:] == SPDB:
+            pre_rem = "PDB"
+            self.writer = iopdb.pdbFile(dfout, "w")
+        elif (
+            output_options.file[:6] == "CONFIG"
+            or output_options.file[-4:] == SDLP
+            or output_options.file[-4:] == SDLM
+        ):
+            pre_rem = "CONFIG"
+            self.writer = ioconfig.CONFIGFile(dfout, "w")
+        else:
+            raise RuntimeError(
+                f"Unrecognised output format: '{output_options.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
+            )
 
-    elif output_options.file[-4:] == SXYZ:
-        logger.info(
-            f"GRO input '{input_options.file}' => XYZ output '{output_options.file}'\n"
-        )
-        raise NotImplementedError(f"{SXYZ} file is not written")
-    elif output_options.file[-4:] == SPDB:
-        rems = f"PDB coords for molecule set {molecule_options.setname[:-1]}{rems_add}"
+        self.rem = f"{pre_rem} coords for molecule set {molecule_options.setname[:-1]}{rems_add}"
 
-        fpdb = iopdb.pdbFile(dfout, "w")
-        fpdb.writeOutMols(rems, cbox, mols_out)
-    elif (
-        output_options.file[:6] == "CONFIG"
-        or output_options.file[-4:] == SDLP
-        or output_options.file[-4:] == SDLM
-    ):
-        rem = f"CONFIG coords for molecule set {molecule_options.setname[:-1]}{rems_add}"
-        fconfw = ioconfig.CONFIGFile(dfout, "w")
-        fconfw.writeOutMols(rem, cbox, mols_out)
-    else:
-        raise RuntimeError(
-            f"Unrecognised output format: '{output_options.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
-        )
+    def write_output(  # TODO add to 632-641
+        self,
+        cbox: NDArray,
+        mols_out: List[MoleculeSet],
+    ) -> None:
+        self.writer.writeOutMols(self.rem, cbox, mols_out)

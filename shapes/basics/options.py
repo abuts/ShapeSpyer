@@ -399,19 +399,15 @@ class Shape:
         return self.name is ShapeName.ROD
 
     @property
-    def is_ring_or_mix_or_smiles(self) -> bool:
-        """Check if the shape is `ring`, `mix` or `smiles`
+    def is_ring(self) -> bool:
+        """Check if the shape is `ring`
 
         Returns
         -------
         bool
-            Is shape `ring`, `mix` or `smiles`
+            Is shape `ring`
         """
-        return (
-            self.name is ShapeName.RING
-            or self.name is ShapeName.MIX
-            or self.name is ShapeName.SMILES
-        )
+        return self.name is ShapeName.RING
 
     @property
     def ishape(self) -> int:

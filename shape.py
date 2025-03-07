@@ -84,7 +84,7 @@ from shapes.basics.functions import pbc
 #from shapes.basics.globals import *
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import StructurePlacer, WriterHandler
+from shapes.basics.utils import StructurePlacer, WriterHandler, ShapeGenerator
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -714,6 +714,8 @@ def main(argv: List[str]):
         # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
         # print(f"{sname}::main(): Using Rbuf = '" + str(options.shape.slv_buff) + "' for solvation buffer \n")
 
+        shape_gen = ShapeGenerator()
+
         if shape.is_waves:  # surface placement
         # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into shapes.designs/protoshapes.py as a class)
         # TODO: coordinate with reworking of shapes.ioports/ioxyz.py into similar form as other input files
@@ -1070,20 +1072,9 @@ def main(argv: List[str]):
             print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
             print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 
-        else: #elif shape.is_ring_or_mix_or_smile  # ring/stack/spiral (depending on input)
-            Ring(rint=rmin, dmin=options.shape.dmin, ovec=Vec3(),
-                    mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                        alpha=options.shape.alpha,
-                                                        theta=options.shape.theta,
-                                                        nmols=options.shape.lring,
-                                                        frcs=options.molecule.norm_fracs,
-                                                        is_flatxz=options.shape.fxz,
-                                                        is_invert=options.shape.rev)
-                                                        #is_pinned=options.shape.pin)
-                                                        # AB: irrelevant here: is_pinned = is_pinned)
+        
+        shape_gen.generate(options, mols_in, mols_out, rmin)
 
-            print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
-            print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
 ##### - Shape generation - DONE
 
 ##### - Structure placement - START

@@ -1,5 +1,5 @@
 import logging
-from typing import List
+from typing import List, Union
 
 import numpy as np
 from numpy.typing import NDArray
@@ -11,8 +11,33 @@ from shapes.ioports import ioconfig, iogro, iopdb
 from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
+from shapes.designs.protoshape import Ball, Ring, Rod
 
 logger = logging.getLogger("__main__")
+
+class ShapeGenerator:
+    def generate(self, options: Options, mols_in: List[MoleculeSet], mols_out: List[MoleculeSet], rmin: float, ovec: Union[Vec3, None] = None) -> None:
+        """Changes the state of mols_out
+        """
+        if ovec is None:
+            ovec = Vec3()
+
+        if options.shape.shape.is_ring:
+            ring = Ring(rint=rmin, dmin=options.shape.dmin, ovec=ovec,
+                    mols_inp=mols_in, mols_out=mols_out)
+            
+            ring.makeNew(
+                alpha=options.shape.alpha,
+                theta=options.shape.theta,
+                nmols=options.shape.lring,
+                frcs=options.molecule.norm_fracs,
+                is_flatxz=options.shape.fxz,
+                is_invert=options.shape.rev
+            )
+
+            logger.info(f"\nTotal number of molecules = {sum(len(mols) for mols in mols_out)}\n") ###
+            logger.info(f"Molecule distribution = {[len(mols) for mols in mols_out]}\n")
+
 
 
 class StructurePlacer:

@@ -86,7 +86,8 @@ else
   fi
 
   echo
-  echo "Working on tests in ${TDIRS}"
+  echo "Working on tests in:"
+  echo "${TDIRS}"
   echo
 
   if [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
@@ -194,6 +195,8 @@ else
       ${OTIME}./tests.bsh ${BENCH} > tests.txt 2>&1
       if [ -d fails ]; then
         echo "In $d : some of new tests FAILED - check subdirectory 'fails'..."
+        cd ../
+       exit 1
       else
         mv -v tests.txt tests.ref
         echo "In $d : ALL new tests PASSED..."
@@ -260,7 +263,9 @@ for d in $TDIRS; do
       echo "$(diff tests.ref tests.txt)" >> ../tests_diff.log
       echo "..." >> ../tests_diff.log
       if [ -d ./fails ]; then
-        echo "Found 'fails' in $d - FAILED..."
+        echo "In $d : found subdir 'fails' - FAILED..."
+        cd ../
+        exit 1
       else
         echo "DONE in $d - PASSED... but log files differ!"
       fi
@@ -269,9 +274,12 @@ for d in $TDIRS; do
     fi
   else
     echo "LOST in $d - FAILED... log files tests.ref and test.txt not found!"
+    cd ../
+    exit 1
   fi
   echo
   cd ../
 done
 
+echo "ALL DONE - now do: rm */*txt tests_diff.log"
 exit 0

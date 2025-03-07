@@ -55,6 +55,7 @@ from shapes.basics.help import beauty, help
 from shapes.basics.options import (
     InputOptions,
     MoleculeOptions,
+    Options,
     OptionsSerDes,
     OutputOptions,
     Shape,
@@ -174,9 +175,7 @@ class InputParser(object):
 
         return parser
 
-    def parseCLI(
-        self, argv: List[str]
-    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+    def parseCLI(self, argv: List[str]) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
         with the parameters accordingly (see ``self._options``).
@@ -197,10 +196,7 @@ class InputParser(object):
         if args.yaml:
             return OptionsSerDes.read_validated_yaml(args.yaml.strip())
 
-        shape_options = ShapeOptions()
-        input_options = InputOptions()
-        output_options = OutputOptions()
-        molecule_options = MoleculeOptions()
+        options = Options()
 
         if args.dio:
             if args.dio.count(",") > 1:
@@ -213,45 +209,45 @@ class InputParser(object):
             if not dio:
                 raise ValueError("No valid values in IO directory names")
 
-            input_options.path = dio[0]
-            output_options.path = dio[-1]
+            options.input.path = dio[0]
+            options.output.path = dio[-1]
 
             logger.debug(
-                f"Got inp_path = '{input_options.path}'; out_path = '{output_options.path}'"
+                f"Got inp_path = '{options.input.path}'; out_path = '{options.output.path}'"
             )
 
         if args.box:
-            shape_options.inpbox = True
-            input_options.box = args.box.strip()
+            options.shape.inpbox = True
+            options.input.box = args.box.strip()
 
         if args.inp:
-            input_options.file = args.inp.strip()
+            options.input.file = args.inp.strip()
 
         if args.out:
             fout = args.out.strip()
             if fout[:6] == CONFIG_BASE:
                 # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
-                output_options.file = fout
-                output_options.is_base = False
+                options.output.file = fout
+                options.output.is_base = False
             elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
                 # AB: user provided the full file name
-                output_options.file = fout
-                output_options.is_base = False
+                options.output.file = fout
+                options.output.is_base = False
             else:
                 # AB: user provided the file name base (make sure the '-x/--xout' is not used)
-                output_options.base = fout  # OutBase + OutExt = OutFile
-                output_options.is_base = True
+                options.output.base = fout  # OutBase + OutExt = OutFile
+                options.output.is_base = True
 
         if args.xout:
-            output_options.ext = args.xout.strip().lower()
-            output_options.is_base = True
+            options.output.ext = args.xout.strip().lower()
+            options.output.is_base = True
 
         if args.shape:
-            shape_options.shape = Shape(args.shape.rstrip())
+            options.shape.shape = Shape(args.shape.rstrip())
 
         if args.fill:
             try:
-                shape_options.fill = Fill[args.fill.rstrip().upper()]
+                options.shape.fill = Fill[args.fill.rstrip().upper()]
             except KeyError:
                 logger.warning(
                     "Unknown input value for '-f/--fill' "
@@ -259,46 +255,46 @@ class InputParser(object):
                 )
 
         if args.lring:
-            shape_options.lring = int(args.lring.strip())
+            options.shape.lring = int(args.lring.strip())
 
         if args.turns:
-            shape_options.turns = int(args.turns.strip())
+            options.shape.turns = int(args.turns.strip())
 
         if args.nmols:
-            shape_options.nmols = int(args.nmols.strip())
+            options.shape.nmols = int(args.nmols.strip())
 
         if args.layers:
-            shape_options.layers = self.list_of_floats(args.layers)
+            options.shape.layers = self.list_of_floats(args.layers)
 
         if args.nside:
-            shape_options.nside = abs(int(args.nside))
+            options.shape.nside = abs(int(args.nside))
 
         if args.zsep:
-            shape_options.zsep = abs(float(args.zsep))
+            options.shape.zsep = abs(float(args.zsep))
 
         if args.molids:
-            molecule_options.molids = self.list_of_abs_ints(args.molids)
+            options.molecule.molids = self.list_of_abs_ints(args.molids)
 
         if args.rnames:
-            molecule_options.names = self.list_of_strings(args.rnames)
+            options.molecule.names = self.list_of_strings(args.rnames)
 
         if args.dnames:
-            shape_options.density_names = self.list_of_strings(args.dnames)
+            options.shape.density_names = self.list_of_strings(args.dnames)
 
         if args.cavr:
-            shape_options.cavr = self.list_of_floats(args.cavr)
+            options.shape.cavr = self.list_of_floats(args.cavr)
 
         if args.dmin:
-            shape_options.dmin = float(args.dmin)
+            options.shape.dmin = float(args.dmin)
 
         if args.ldpd:
-            shape_options.ldpd = float(args.ldpd)
+            options.shape.ldpd = float(args.ldpd)
 
         if args.origin:
             value = args.origin.strip()
 
             try:
-                shape_options.origin = ShapeOrigin[value.upper()]
+                options.shape.origin = ShapeOrigin[value.upper()]
             except KeyError:
                 logger.warning(
                     f"Unknown input value ('{value}') for '--origin' (algo for "
@@ -306,80 +302,80 @@ class InputParser(object):
                 )
 
         if args.offset:
-            shape_options.offset = self.list_of_floats(args.offset)
+            options.shape.offset = self.list_of_floats(args.offset)
             logger.debug(
-                f"Read-in offset = {args.offset} ({shape_options.offset})"
+                f"Read-in offset = {args.offset} ({options.shape.offset})"
             )
 
         if args.alpha:
-            shape_options.alpha = float(args.alpha.strip())
+            options.shape.alpha = float(args.alpha.strip())
 
         if args.theta:
-            shape_options.theta = float(args.theta.strip())
+            options.shape.theta = float(args.theta.strip())
 
         if args.sbuff:
-            shape_options.slv_buff = float(args.sbuff.strip())
+            options.shape.slv_buff = float(args.sbuff.strip())
 
         if args.fxz:
-            shape_options.fxz = args.fxz
+            options.shape.fxz = args.fxz
 
         if args.alignz:
-            shape_options.alignz = args.alignz
+            options.shape.alignz = args.alignz
 
         if args.rev:
-            shape_options.rev = args.rev
+            options.shape.rev = args.rev
 
         if args.frc:
-            shape_options.random = True
-            molecule_options.fracs = self.list_of_list_of_floats(args.frc)
-            logger.info(f"Species' fractions = {molecule_options.fracs}")
+            options.shape.random = True
+            options.molecule.fracs = self.list_of_list_of_floats(args.frc)
+            logger.info(f"Species' fractions = {options.molecule.fracs}")
 
         if args.mint:
-            molecule_options.mint = self.list_of_abs_ints(args.mint)
+            options.molecule.mint = self.list_of_abs_ints(args.mint)
 
         if args.mext:
-            molecule_options.mext = self.list_of_abs_ints(args.mext)
+            options.molecule.mext = self.list_of_abs_ints(args.mext)
 
         if args.nl:
             nlatt = abs(args.nl.strip())
-            shape_options.nlatx = nlatt
-            shape_options.nlaty = nlatt
-            shape_options.nlatz = nlatt
+            options.shape.nlatx = nlatt
+            options.shape.nlaty = nlatt
+            options.shape.nlatz = nlatt
             logger.warning(f"Nlatt ('{args.nl}') overrides options nx, ny, nz")
 
         if args.nx and not args.nl:
-            shape_options.nlatx = abs(args.nx.strip())
+            options.shape.nlatx = abs(args.nx.strip())
 
         if args.ny and not args.nl:
-            shape_options.nlaty = abs(args.ny.strip())
+            options.shape.nlaty = abs(args.ny.strip())
 
         if args.nz and not args.nl:
-            shape_options.nlatz = abs(args.nz.strip())
+            options.shape.nlatz = abs(args.nz.strip())
 
         logger.debug(f"(parse_args):\n{args}\n")
 
         # ARGUMENTS & HELP - END
 
         if (
-            shape_options.shape is ShapeName.BALL
-            and shape_options.fill is not Fill.RINGS0
+            options.shape.shape is ShapeName.BALL
+            and options.shape.fill is not Fill.RINGS0
         ):
-            if shape_options.fill is Fill.RINGS:
+            if options.shape.fill is Fill.RINGS:
                 logger.debug(
-                    f"Will generate 'ball' with {shape_options.lring} "
+                    f"Will generate 'ball' with {options.shape.lring} "
                     "molecules projected on 'equator' ring - "
                     f"option '--fill=rings' (second variant) ..."
                 )
             else:
                 logger.debug(
-                    f"Will generate 'ball' of {shape_options.nmols} molecules "
+                    f"Will generate 'ball' of {options.shape.nmols} molecules "
                     "covering its surface uniformly - option '--fill=fibo' "
                     "(Fibonacci spiral) ..."
                 )
-            if shape_options.cavr < 0.5:
+            if options.shape.cavr < 0.5:
                 logger.debug(
-                    f"Generating a 'ball' of radius Rmin = {shape_options.cavr} "
+                    f"Generating a 'ball' of radius Rmin = {options.shape.cavr} "
                     f" < 0.5 nm ..."
                 )
 
-        return shape_options, input_options, output_options, molecule_options
+        return options

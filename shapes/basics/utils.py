@@ -6,12 +6,7 @@ from numpy.typing import NDArray
 
 from shapes.basics.defaults import SDLM, SDLP, SGRO, SPDB, SXYZ, ShapeOrigin
 from shapes.basics.globals import TINY
-from shapes.basics.options import (
-    InputOptions,
-    MoleculeOptions,
-    OutputOptions,
-    ShapeOptions,
-)
+from shapes.basics.options import Options
 from shapes.ioports import ioconfig, iogro, iopdb
 from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.stage.protomoleculeset import MoleculeSet
@@ -25,17 +20,13 @@ class StructurePlacer:
         self,
         mols_out,
         gbox,
-        shape_options: ShapeOptions,
-        input_options: InputOptions,
-        output_options: OutputOptions,
+        options: Options,
         rlen: float = 1.0,
         sname: str = "mols_out",
         stype: str = "output",
     ):
         self.rlen = rlen
-        self.shape_options = shape_options
-        self.input_options = input_options
-        self.output_options = output_options
+        self.options = options
 
         molsys = MolecularSystem(
             sname=sname, stype=stype, molsets=mols_out, vbox=gbox
@@ -60,24 +51,24 @@ class StructurePlacer:
 
     def place(self) -> None:
         # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
-        if self.input_options.smiles:
+        if self.options.input.smiles:
             # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
             #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
             #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
-            if self.output_options.file[-4:] == SGRO:
+            if self.options.output.file[-4:] == SGRO:
                 rcom, rcog = self.molsys.getRvecsScaled(
                     rscale=0.1, isupdate=True
                 )
             else:
-                lenscale = self.shape_options.ldpd  # defaults to 0.1 (nm)
+                lenscale = self.options.shape.ldpd  # defaults to 0.1 (nm)
                 self.rlen = 1.0 / lenscale
                 rcom, rcog = self.molsys.getRvecsScaled(
                     rscale=0.1 * self.rlen, isupdate=True
                 )
-        elif self.output_options.file[-4:] != SGRO:
+        elif self.options.output.file[-4:] != SGRO:
             # MS: if not using GRO file as output, convert nm to angstroms
             #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
-            lenscale = self.shape_options.ldpd
+            lenscale = self.options.shape.ldpd
             self.rlen = 1.0 / lenscale
             rcom, rcog = self.molsys.getRvecsScaled(
                 rscale=self.rlen, isupdate=True
@@ -114,14 +105,14 @@ class StructurePlacer:
         rcob = Vec3(*borg)
 
         # AB: allow for shape_options.abs_slv_buff=0.0 (exactly)
-        sbuf = self.shape_options.abs_slv_buff  # abs(shape_options.slv_buff)
+        sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
-            if self.shape_options.shape.is_bilayer:
+            if self.options.shape.shape.is_bilayer:
                 cbox[2] += sbuf * self.rlen
             else:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
 
-            if self.shape_options.slv_buff < -TINY:
+            if self.options.shape.slv_buff < -TINY:
                 # AB: set box size(s) to max (only if max differs < 1%)
                 maxb = max(cbox)
                 maxr = 1.01
@@ -138,8 +129,8 @@ class StructurePlacer:
         if self.rlen > 1.0:
             obox = np.array([0.0] * 3)
 
-        if len(self.shape_options.offset) == 3:
-            rvoff = self.shape_options.offset
+        if len(self.options.shape.offset) == 3:
+            rvoff = self.options.shape.offset
             if abs(rvoff[0]) + abs(rvoff[1]) + abs(rvoff[2]) < TINY:
                 shift = -Vec3(*obox)
             else:
@@ -162,21 +153,21 @@ class StructurePlacer:
         logger.info(f"\nMolSys *PBC* Rcom = {rcom_pbc}")
         logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
 
-        if self.shape_options.origin is ShapeOrigin.COB:
+        if self.options.shape.origin is ShapeOrigin.COB:
             self.molsys.moveBy(shift - rcob)
             logger.info(
                 f"MolSys placing bounding box at {np.array(shift+obox)} ..."
             )
             rcom += shift - rcob
             rcog += shift - rcob
-        elif self.shape_options.origin is ShapeOrigin.COG:
+        elif self.options.shape.origin is ShapeOrigin.COG:
             self.molsys.moveBy(shift - rcog)
             logger.info(
                 f"MolSys placing structure COG at {np.array(shift+obox)} ..."
             )
             rcob += shift - rcog
             rcom += shift - rcog
-        elif self.shape_options.origin is ShapeOrigin.COM:
+        elif self.options.shape.origin is ShapeOrigin.COM:
             self.molsys.moveBy(shift - rcom)
             logger.info(
                 f"MolSys placing structure COM at {np.array(shift+obox)} ..."
@@ -202,36 +193,34 @@ class StructurePlacer:
 class WriterHandler:
     def __init__(
         self,
-        input_options: InputOptions,
-        output_options: OutputOptions,
-        molecule_options: MoleculeOptions,
+        options: Options,
         dfout: str,
         rems_add: str = "",
     ) -> None:
-        if output_options.file[-4:] == SGRO:
+        if options.output.file[-4:] == SGRO:
             pre_rem = "GRO"
             self.writer = iogro.groFile(dfout, "w")
-        elif output_options.file[-4:] == SXYZ:
+        elif options.output.file[-4:] == SXYZ:
             logger.info(
-                f"GRO input '{input_options.file}' => XYZ output '{output_options.file}'\n"
+                f"GRO input '{options.input.file}' => XYZ output '{options.output.file}'\n"
             )
             raise NotImplementedError(f"{SXYZ} file is not written")
-        elif output_options.file[-4:] == SPDB:
+        elif options.output.file[-4:] == SPDB:
             pre_rem = "PDB"
             self.writer = iopdb.pdbFile(dfout, "w")
         elif (
-            output_options.file[:6] == "CONFIG"
-            or output_options.file[-4:] == SDLP
-            or output_options.file[-4:] == SDLM
+            options.output.file[:6] == "CONFIG"
+            or options.output.file[-4:] == SDLP
+            or options.output.file[-4:] == SDLM
         ):
             pre_rem = "CONFIG"
             self.writer = ioconfig.CONFIGFile(dfout, "w")
         else:
             raise RuntimeError(
-                f"Unrecognised output format: '{output_options.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
+                f"Unrecognised output format: '{options.output.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
             )
 
-        self.rem = f"{pre_rem} coords for molecule set {molecule_options.setname[:-1]}{rems_add}"
+        self.rem = f"{pre_rem} coords for molecule set {options.molecule.setname[:-1]}{rems_add}"
 
     def write_output(  # TODO add to 632-641
         self,

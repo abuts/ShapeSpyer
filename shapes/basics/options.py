@@ -1042,8 +1042,11 @@ class MoleculeOptions:
             )
             self.npick = mpick
 
-        if (not shape_options.shape.is_lattice and len(self.names) == 0 
-            and len(self.molids) == 0):
+        if (
+            not shape_options.shape.is_lattice
+            and len(self.names) == 0
+            and len(self.molids) == 0
+        ):
             raise ValueError("Either molids or rnames have to be specified")
 
         if not shape_options.shape.can_have_fracs:
@@ -1488,6 +1491,27 @@ class OutputOptions:
                 logger.info(f"input-based output file name = '{self.file}'")
 
 
+class Options:
+    """A container for other *Options classes"""
+
+    def __init__(
+        self,
+        shape: Union[None, ShapeOptions] = None,
+        mol: Union[None, MoleculeOptions] = None,
+        inp: Union[None, InputOptions] = None,
+        out: Union[None, OutputOptions] = None,
+    ) -> None:
+        self.shape = ShapeOptions() if shape is None else shape
+        self.molecule = MoleculeOptions() if mol is None else mol
+        self.input = InputOptions() if inp is None else inp
+        self.output = OutputOptions() if out is None else out
+
+    def validate(self):
+        self.input.validate(self.shape)
+        self.output.validate()
+        self.molecule.validate(self.shape)
+
+
 class OptionsSerDes:
     """Serialize and deserialize options objects"""
 
@@ -1593,10 +1617,7 @@ class OptionsSerDes:
     @classmethod
     def dump_validated_yaml(
         cls,
-        shape_options: ShapeOptions,
-        input_options: InputOptions,
-        output_options: OutputOptions,
-        mol_options: MoleculeOptions,
+        opts: Options,
         file_name: str = VALIDATED_OPTIONS_FILE_NAME,
     ) -> None:
         """Serialize and dump into a yaml file options objects data
@@ -1615,7 +1636,7 @@ class OptionsSerDes:
             yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
         """
         options = cls._serialize(
-            shape_options, input_options, output_options, mol_options
+            opts.shape, opts.input, opts.output, opts.molecule
         )
 
         if os.path.isfile(file_name):
@@ -1628,7 +1649,7 @@ class OptionsSerDes:
     def _deserialize(
         cls,
         options: Dict[str, Any],
-    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+    ) -> Options:
         """Deserialize a dict into different options objects
 
         Parameters
@@ -1638,8 +1659,8 @@ class OptionsSerDes:
 
         Returns
         -------
-        Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]
-            options objects
+        Options
+            a container for options objects
         """
         input = options.get(sdk.INPUT, {})
         input_options = InputOptions(
@@ -1758,12 +1779,14 @@ class OptionsSerDes:
             sdk.Density.NAMES, Defaults.Density.NAMES
         )
 
-        return shape_options, input_options, output_options, mol_options
+        return Options(
+            shape_options, mol_options, input_options, output_options
+        )
 
     @classmethod
     def read_validated_yaml(
         cls, file_name: str = VALIDATED_OPTIONS_FILE_NAME
-    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+    ) -> Options:
         """Create options objects from a yaml file data
 
         Parameters
@@ -1773,8 +1796,8 @@ class OptionsSerDes:
 
         Returns
         -------
-        Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]
-            options objects
+        Options
+            A container for options objects
         """
         with open(file_name, "r") as fstream:
             saved_options = yaml.safe_load(fstream)

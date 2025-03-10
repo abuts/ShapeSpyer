@@ -91,15 +91,13 @@ from shapes.basics.utils import (
     backbone_director,
     order_species,
 )
-from shapes.designs.protolattice import Lattice
-from shapes.designs.protolayer import Bilayer
-from shapes.designs.protoshape import Ball, Rod
+
+
+
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
 from shapes.ioports.ioxyz import *
-from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
-from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
 from shapes.stage.protovector import Vec3
 
@@ -390,6 +388,8 @@ def main(argv: List[str]):
                 options.output.file + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
         sys.exit(2)
 
+    writer = WriterHandler(options, dfout, rems_inp, rems_add)
+
     if not options.input.smiles:
         order_species(options, mols_in)
         
@@ -610,157 +610,7 @@ def main(argv: List[str]):
         # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
         # print(f"{sname}::main(): Using Rbuf = '" + str(options.shape.slv_buff) + "' for solvation buffer \n")
 
-        shape_gen = ShapeGenerator()
-
-        if shape.is_waves:  # surface placement
-        # TODO: rework to use any input file (not just .xyz) for atom coordinates (and put into shapes.designs/protoshapes.py as a class)
-        # TODO: coordinate with reworking of shapes.ioports/ioxyz.py into similar form as other input files
-
-            atms_inp = []
-            axyz_inp = []
-            print(f"{sname}::main(): Created atms_inp of " + str(len(atms_inp)) + " item(s) & axyz_inp of " + \
-                    str(len(axyz_inp)) + " item(s) x 3\n")
-
-            dfinp = str(options.input.path + '/' + FWAV)
-            read_mol_xyz(dfinp, rems_inp, atms_inp, axyz_inp)
-
-            matms = len(atms_inp)
-            natms = len(axyz_inp)
-
-            print(f"{sname}::main(): Total number of mesh atoms  = {matms} read-in from '{dfinp}'")
-            print(f"{sname}::main(): Total number of mesh points = {natms} read-in from '{dfinp}'")
-
-            # dimin = 7.0  # angstrom
-            # DMIN2 = dimin*dimin
-            # DMIN4 = 0.25 # nm
-            
-            # MS: all distances now in nm (including coordinates read in from xyz file)
-            
-            DMIN4 = 0.25 # nm
-            atms_inc = []
-            axyz_inc = []
-            mmols = len(mols_in)
-            print(f"\n{sname}::main(): Total # mols = {mmols}  with # atoms = {len(mols_in[m][0].items)} "
-                    f"read-in from input")
-
-            xmin = HUGE
-            ymin = HUGE
-            zmin = HUGE
-            xmax = -HUGE
-            ymax = -HUGE
-            zmax = -HUGE
-
-            print(f"\n{sname}::main(): Number of layers to generate msurf = {options.molecule.msurf} ...")
-
-            natms = 0
-            latms = 0
-            for ia in range(0,matms,3):
-                is_inc = True
-                for ib in range(len(axyz_inc)):
-                    dxyz2 = (axyz_inp[ia][0]-axyz_inc[ib][0])**2 + \
-                            (axyz_inp[ia][1]-axyz_inc[ib][1])**2 + \
-                            (axyz_inp[ia][2]-axyz_inc[ib][2])**2
-                    if is_inc and dxyz2 < (options.shape.dmin ** 2):
-                        is_inc = False
-                        break
-                if is_inc:
-                    latms += 1
-                    atms_inc.append(atms_inp[ia])
-                    axyz_inc.append(axyz_inp[ia])
-                    for isf in range(options.molecule.msurf):
-                        mplace = 1
-                        if len(options.molecule.norm_fracs) > 0: mplace = len(options.molecule.norm_fracs[isf])
-                        if latms == 1:
-                            print(f"\n{sname}::main(): ... generating layer {isf} with mplace = {mplace} ...")
-                        iam = ia
-                        iap = ia + isf + 1
-                        if isf > 0:
-                            iam  = iap
-                            iap -= 1
-                            atms_inc.append(atms_inp[iam])
-                            axyz_inc.append(axyz_inp[iam])
-                        else:
-                            atms_inc.append(atms_inp[iap])
-                            axyz_inc.append(axyz_inp[iap])
-                        tvec = Vec3(axyz_inp[iap][0]-axyz_inp[iam][0],
-                                    axyz_inp[iap][1]-axyz_inp[iam][1],
-                                    axyz_inp[iap][2]-axyz_inp[iam][2])
-                        m = 0
-                        if mplace > 1:
-                            frnd = random.random()
-                            while frnd > options.molecule.norm_fracs[0][m]:
-                                m += 1
-
-                        mols_in[m][0].alignBoneToVec(tvec,
-                                                        is_flatxz=options.shape.fxz,
-                                                        is_invert=options.shape.rev,
-                                                        be_verbose=True)
-                        options.molecule.mint = []
-                        options.molecule.mext = [] # Next two lines append to list:
-                        options.molecule.mint.append(mols_in[m][0].bone_int)  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
-                        options.molecule.mext.append(mols_in[m][0].bone_ext)  # index of backbone exterior atom - 0 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
-                        vec0 = np.array([axyz_inp[iap][0],axyz_inp[iap][1],axyz_inp[iap][2]])  # nm
-
-                        vec0 -= tvec.arr3()*DMIN4/tvec.norm()
-                        latms2 = latms/2
-                        if (latms2 - int(latms2)) > 0.0:
-                            vec0 -= tvec.arr3()*DMIN4*0.5/tvec.norm()
-
-                        mlast = len(mols_out[m].items)
-                        mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_in[m].name, atype='output'))
-                        iatms = len(mols_in[m][0].items)
-                        for i in range(iatms):
-                            vec2 = mols_in[m][0].items[i].rvec.arr3() - mols_in[m][0].items[options.molecule.mext].rvec.arr3()
-                            vec1 = vec2 + vec0
-                            if xmin > vec1[0] : xmin = vec1[0]
-                            if ymin > vec1[1] : ymin = vec1[1]
-                            if zmin > vec1[2] : zmin = vec1[2]
-                            if xmax < vec1[0] : xmax = vec1[0]
-                            if ymax < vec1[1] : ymax = vec1[1]
-                            if zmax < vec1[2] : zmax = vec1[2]
-                            # add new molecule to the output
-                            mols_out[m].items[mlast].addItem(
-                                Atom(aname=mols_in[m][0].items[i].name, atype=mols_in[m][0].items[i].type,
-                                        aindx=natms, arvec=list(vec1)))
-                            #print(f"{sname}:: Added {mols_out[m].items[mlast].items[-1]}")
-                            natms += 1
-
-            matms = len(atms_inc)
-
-            print(f"\n{sname}::main(): Total number of mesh points = {len(axyz_inc)} included from '{dfinp}'\n")
-            print(f"\n{sname}::main(): Total number of mesh atoms  = {len(atms_inc)} included from '{dfinp}'\n")
-            print(f"\n{sname}::main(): Total number of mols atoms  = {natms} generated for '{dfinp}'\n")
-
-            fname = 'config-waves_n'+str(natms)+'.xyz'
-            fmode = 'w'
-            fcode = 'utf-8'
-            try:
-                fio = open(fname, fmode, encoding=fcode)
-            except (IOError, EOFError) as err:
-                print(f"{sname}:: Oops! Could not open file '{fname}'"
-                        f" in mode '{fmode}' - FULL STOP!!!\n")
-                sys.exit(2)
-            except:
-                print(f"{sname}:: Oops! Unknown error while opening file '{fname}' "
-                        f"in mode '{fmode}' - FULL STOP!!!\n")
-                sys.exit(3)
-            ntot = matms
-            fio.write(str(ntot) + "\n")
-            fio.write(f"XYZ coordinates for atoms on a surface'\n")
-            for m in range(ntot):
-                aname = atms_inc[m]
-                line = '{:>4}'.format(aname) + ''.join('{:>14.5f}{:>15.5f}{:>15.5f}'.format(*axyz_inc[m]))
-                fio.write(line + "\n")
-            fio.close()
-
-            options.shape.slv_buff = 0.0
-            gbox[0] = (xmax-xmin)
-            gbox[1] = (ymax-ymin)
-            gbox[2] = (zmax-zmin)
-
-            cbox = np.array(gbox)
-
-            #sys.exit(0)
+        shape_gen = ShapeGenerator(writer, gbox, options)
 
         # elif ishape == 5:  # spherical vesicle - ORIGINAL
         #
@@ -778,72 +628,6 @@ def main(argv: List[str]):
         #
         #     bmax = max(gbox[:3])
         #     for j in range(min(3,len(gbox))): gbox[j] = bmax
-
-        elif shape.is_vesicle:  # spherical vesicle - NEW
-
-            sfx = 'nmr'
-            if options.shape.fill is Fill.RINGS or options.shape.fill is Fill.RINGS0:
-                rmin0 = rmin
-                ballO = Ball(isvesicle=True, layers=options.shape.layers,
-                                rint=rmin0, dmin=options.shape.dmin, ovec=Vec3(),
-                                mols_inp=mols_in, mols_out=mols_out)
-                ballO.makeRings(nlring=options.shape.lring,
-                                frcl=options.molecule.norm_fracs,
-                                fill=options.shape.fill.name.lower(),
-                                is_flatxz=options.shape.fxz,
-                                is_invert=options.shape.rev,
-                                is_pinned=options.shape.pin)
-
-            elif options.shape.fill is Fill.FIBO:
-                rmin0 = rmin
-                ballO = Ball(isvesicle=True, layers=options.shape.layers,
-                                rint=rmin0, dmin=options.shape.dmin, ovec=Vec3(),
-                                mols_inp=mols_in, mols_out=mols_out)
-                ballO.makeFibo(nmols=options.shape.nmols,
-                                frcl=options.molecule.norm_fracs,
-                                is_flatxz=options.shape.fxz,
-                                is_invert=options.shape.rev,
-                                is_pinned=options.shape.pin)
-                sfx = 'nmf'
-
-
-            sub = '_' + str(shape) # + '_'
-            sfx += str(sum([len(ms) for ms in mols_out]))
-            dfout = dfout.replace(sub, sub + '_' + sfx) # )
-            print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
-                    f"in the output file name ...")
-
-            rmin = ballO.getRint()
-            if abs(rmin - rmin0) > TINY and options.shape.lring < 2:
-            # AB: in case '--cavr' option was provided and rmin changed
-                subr = '_'+str(shape)+'_cr'
-                if subr in dfout:
-                    rm = round(rmin * 10., 2)
-                    srm = "{:<5}".format(rm).strip().rstrip('0')
-                    if srm[-1:] == '.': srm = srm[:-1]
-                    sfr = '_cr' + srm + 'A'
-                    idx0 = dfout.index(subr)
-                    idx1 = dfout[idx0+1:].index('_')+idx0+1
-                    idx2 = dfout[idx1+1:].find('A')+idx1+2
-                    if idx2 > len(dfout):
-                        idx2 = -1
-                    elif idx2 < 0:
-                        idx2 = dfout[idx1+1:].rfind('.')+idx1+1
-                    subr = dfout[idx1:idx2]
-                    subn = '_cr'+srm+'A'
-                    print(f"\n{sname}::main(): Replacing '{subr}' -> '{subn}' "
-                            f"in the output file name ...")
-                    dfout = dfout.replace(subr, subn)
-
-            nmball = sum([len(ms) for ms in mols_out])
-            if ballO.getNmols() != nmball:
-                print(f"\n{sname}::main(): Inconsistent Nmols = {ballO.getNmols()} != {nmball} !..")
-
-            print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
-            print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}")
-
-            bmax = max(gbox[:3])
-            for j in range(min(3,len(gbox))): gbox[j] = bmax
             
         # elif ishape == 3:  # ball = spherical micelle - ORIGINAL
         #
@@ -863,114 +647,11 @@ def main(argv: List[str]):
         #     for j in range(min(3,len(gbox))): gbox[j] = bmax
         #     #for j in range(len(gbox)): gbox[j] = bmax
 
-        elif shape.is_ball:  # ball = spherical micelle - NEW
-
-            sfx = 'nmr'
-            if options.shape.fill is Fill.RINGS or options.shape.fill is Fill.RINGS0:
-                rmin0 = rmin
-                ballO = Ball(rint=rmin0, dmin=options.shape.dmin, ovec=Vec3(),
-                                mols_inp=mols_in, mols_out=mols_out)
-                ballO.makeRings(nlring=options.shape.lring,
-                                frcl=options.molecule.norm_fracs,
-                                fill=options.shape.fill.name.lower(),
-                                is_flatxz=options.shape.fxz,
-                                is_invert=options.shape.rev,
-                                is_pinned=options.shape.pin)
-
-            elif options.shape.fill is Fill.FIBO:
-                rmin0 = rmin
-                ballO = Ball(rint=rmin0, dmin=options.shape.dmin, ovec=Vec3(),
-                                mols_inp=mols_in, mols_out=mols_out)
-                ballO.makeFibo(nmols=options.shape.nmols,
-                                frcl=options.molecule.norm_fracs,
-                                is_flatxz=options.shape.fxz,
-                                is_invert=options.shape.rev,
-                                is_pinned=options.shape.pin)
-                sfx = 'nmf'
-
-            sub = '_' + str(shape) # + '_'
-            sfx += str(sum([len(ms) for ms in mols_out]))
-            dfout = dfout.replace(sub, sub + '_' + sfx) #)
-            print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
-                    f"in the output file name ...")
-
-            rmin = ballO.getRint()
-            if abs(rmin - rmin0) > TINY and options.shape.lring < 2:
-            # AB: in case '--cavr' option was provided and rmin changed
-                subr = '_'+str(shape)+'_cr'
-                #print(f"\n{sname}::main(): Replacing '{rmin0}' -> '{rmin}' "
-                #      f" in {subr}")
-                if subr in dfout:
-                    rm = round(rmin * 10., 2)
-                    srm = "{:<5}".format(rm).strip().rstrip('0')
-                    if srm[-1:] == '.': srm = srm[:-1]
-                    sfr = '_cr' + srm + 'A'
-                    idx0 = dfout.index(subr)
-                    idx1 = dfout[idx0+1:].index('_')+idx0+1
-                    idx2 = dfout[idx1+1:].find('A')+idx1+2
-                    if idx2 > len(dfout):
-                        idx2 = -1
-                    elif idx2 < 0:
-                        idx2 = dfout[idx1+1:].rfind('.')+idx1+1
-                    subr = dfout[idx1:idx2]
-                    subn = '_cr'+srm+'A'
-                    print(f"\n{sname}::main(): Replacing '{subr}' -> '{subn}' "
-                            f"in the output file name ...")
-                    dfout = dfout.replace(subr, subn)
-
-            nmball = sum([len(ms) for ms in mols_out])
-            if ballO.getNmols() != nmball:
-                print(f"\n{sname}::main(): Inconsistent Nmols = {ballO.getNmols()} != {nmball} !..")
-
-            print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
-            print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
-
-            bmax = max(gbox[:3])
-            for j in range(min(3,len(gbox))): gbox[j] = bmax
-            #for j in range(len(gbox)): gbox[j] = bmax
-
-        elif shape.is_rod:  # rod/cylinder with caps
-
-            # Rod(nturns=options.shape.turns, rint=rmin, dmin=options.shape.dmin, ovec=Vec3(),
-            #     mols_inp=mols_in, mols_out=mols_out).makeNew(
-            Rod(nturns=options.shape.turns, rint=rmin, dmin=options.shape.dmin, ovec=Vec3(),
-                mols_inp=mols_in, mols_out=mols_out).makeNew(
-                                                        nlring=options.shape.lring,
-                                                        frcs=options.molecule.norm_fracs,
-                                                        is_flatxz=options.shape.fxz,
-                                                        is_invert=options.shape.rev)
-                                                        # AB: irrelevant here: alpha, theta, is_pinned = is_pinned)
-            sfx   = 'nmr'
-            sub   = '_'+str(shape) # +'_'
-            sfx  += str(sum([len(ms) for ms in mols_out]))
-            dfout = dfout.replace(sub, sub + '_' + sfx)  #)
-
-            print(f"\n{sname}::main(): Replacing '{sub}' -> '{sub + '_' + sfx}' "
-                    f"in the output file name ...")
-
-            print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
-            print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
-
-        elif shape.is_bilayer:
-            Bilayer(mols_inp=mols_in, mols_out=mols_out,nside=options.shape.nside).make(zsep=options.shape.zsep, dmin=options.shape.dmin)
-            print(f"\n{sname}::main(): Total number of molecules OUT = {sum(len(mols) for mols in mols_out)}")
-            print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
-
-        elif shape.is_lattice: #and (ishape != 8):  # lattice(s)
-
-            Lattice(nx=options.shape.nlatx, ny=options.shape.nlaty, nz=options.shape.nlatz,
-                    ovec=Vec3()).make(gbox=gbox,
-                    mols_inp=mols_in, mols_out=mols_out,
-                    alpha=options.shape.alpha, theta=options.shape.theta,
-                    hbuf=options.shape.slv_buff, ishape=shape.ishape)
-
-            for mols in mols_out:
-                print(mols, len(mols))
-            print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
-            print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
-
-        
-        shape_gen.generate(options, mols_in, mols_out, rmin)
+        shape_gen.generate(mols_in, mols_out, rmin, rems_inp)
+        # in waves case it generates a new cbox
+        # but it's possibly overriden further by the StructurePlacer
+        if shape_gen.cbox is not None:
+            cbox = shape_gen.cbox
 
 ##### - Shape generation - DONE
 
@@ -991,9 +672,9 @@ def main(argv: List[str]):
         # fgrow = iogro.groFile(fout, 'w')
         # fgrow.writeOutMols(rems, cbox, mols_out)
         
-        placer = StructurePlacer(mols_out, gbox, options)
+        placer = StructurePlacer(mols_out, shape_gen.gbox, options)
         placer.place()
-        cbox =  placer.cbox
+        cbox = placer.cbox
 
         # AB: output final PBC config
         # rems = "GRO coords for molecule set " + options.molecule.setname[:-1] + rems_add
@@ -1005,8 +686,7 @@ def main(argv: List[str]):
 
 ##### - Structure placement - DONE
 
-    wh = WriterHandler(options, dfout, rems_add)
-    wh.write_output(cbox, mols_out)
+    writer.write_output(cbox, mols_out)
 
 # end of main(argv)
 

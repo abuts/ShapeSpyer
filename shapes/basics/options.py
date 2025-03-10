@@ -26,7 +26,7 @@ from shapes.basics.defaults import (
 from shapes.basics.defaults import SerDesKeys as sdk
 from shapes.basics.globals import TINY
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("__main__")
 
 
 class Listener(ABC):
@@ -230,7 +230,7 @@ class Shape:
 
     def __str__(self) -> str:
         """String mehtod override"""
-        return self.name.name
+        return self.name.name.lower()
 
     @property
     def is_ball(self) -> bool:
@@ -399,19 +399,15 @@ class Shape:
         return self.name is ShapeName.ROD
 
     @property
-    def is_ring_or_mix_or_smiles(self) -> bool:
-        """Check if the shape is `ring`, `mix` or `smiles`
+    def is_ring(self) -> bool:
+        """Check if the shape is `ring`
 
         Returns
         -------
         bool
-            Is shape `ring`, `mix` or `smiles`
+            Is shape `ring`
         """
-        return (
-            self.name is ShapeName.RING
-            or self.name is ShapeName.MIX
-            or self.name is ShapeName.SMILES
-        )
+        return self.name is ShapeName.RING
 
     @property
     def ishape(self) -> int:
@@ -558,7 +554,7 @@ class ShapeOptions(ValidatedAttrs):
         self.wav: bool = Defaults.Flags.WAV
         self.alignz: bool = Defaults.Flags.ALIGNZ
         self.inpbox: bool = Defaults.Flags.INPBOX
-        self.random = Defaults.Flags.RANDOM
+        self.__random = Defaults.Flags.RANDOM
 
         self._register_dependency(
             "shape", "dmin", "cavr", "random", "layers", "fill"
@@ -886,7 +882,7 @@ class ShapeOptions(ValidatedAttrs):
         return self.__layers
 
     @layers.setter
-    def layers(self, value: Union[int, Collection[Union[int, float]]]) -> None:
+    def layers(self, value: Union[int, Collection]) -> None:
         """number of (mono-)``layer``s in the output 'ves' structure and scaling
         factors for dmin and ``layer ``radii {1*}
 
@@ -976,8 +972,9 @@ class ShapeOptions(ValidatedAttrs):
 
     @offset.setter
     def offset(self, value: List[float]) -> None:
-        while len(value) < 3:
-            value.append(0.0)
+        if value:
+            while len(value) < 3:
+                value.append(0.0)
         self.__offset: List[float] = value[:3]
 
     @property
@@ -1040,6 +1037,13 @@ class MoleculeOptions:
                 f"setting it to {mpick}"
             )
             self.npick = mpick
+
+        if (
+            not shape_options.shape.is_lattice
+            and len(self.names) == 0
+            and len(self.molids) == 0
+        ):
+            raise ValueError("Either molids or rnames have to be specified")
 
         if not shape_options.shape.can_have_fracs:
             self.fracs = []
@@ -1425,7 +1429,7 @@ class OutputOptions:
                 self.base = self.base + "_az"
 
             if s_opts.origin is not ShapeOrigin.COG:  # non-default origin
-                self.base = self.base + "_" + s_opts.origin.name
+                self.base = self.base + "_" + s_opts.origin.name.lower()
 
             if len(s_opts.offset) > 1:
                 logger.info(f"Required origin offset = {s_opts.offset}\n")
@@ -1481,6 +1485,27 @@ class OutputOptions:
                 else:
                     self.file = self.base + self.ext
                 logger.info(f"input-based output file name = '{self.file}'")
+
+
+class Options:
+    """A container for other *Options classes"""
+
+    def __init__(
+        self,
+        shape: Union[None, ShapeOptions] = None,
+        mol: Union[None, MoleculeOptions] = None,
+        inp: Union[None, InputOptions] = None,
+        out: Union[None, OutputOptions] = None,
+    ) -> None:
+        self.shape = ShapeOptions() if shape is None else shape
+        self.molecule = MoleculeOptions() if mol is None else mol
+        self.input = InputOptions() if inp is None else inp
+        self.output = OutputOptions() if out is None else out
+
+    def validate(self):
+        self.input.validate(self.shape)
+        self.output.validate()
+        self.molecule.validate(self.shape)
 
 
 class OptionsSerDes:
@@ -1588,10 +1613,7 @@ class OptionsSerDes:
     @classmethod
     def dump_validated_yaml(
         cls,
-        shape_options: ShapeOptions,
-        input_options: InputOptions,
-        output_options: OutputOptions,
-        mol_options: MoleculeOptions,
+        opts: Options,
         file_name: str = VALIDATED_OPTIONS_FILE_NAME,
     ) -> None:
         """Serialize and dump into a yaml file options objects data
@@ -1610,7 +1632,7 @@ class OptionsSerDes:
             yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
         """
         options = cls._serialize(
-            shape_options, input_options, output_options, mol_options
+            opts.shape, opts.input, opts.output, opts.molecule
         )
 
         if os.path.isfile(file_name):
@@ -1623,7 +1645,7 @@ class OptionsSerDes:
     def _deserialize(
         cls,
         options: Dict[str, Any],
-    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+    ) -> Options:
         """Deserialize a dict into different options objects
 
         Parameters
@@ -1633,8 +1655,8 @@ class OptionsSerDes:
 
         Returns
         -------
-        Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]
-            options objects
+        Options
+            a container for options objects
         """
         input = options.get(sdk.INPUT, {})
         input_options = InputOptions(
@@ -1753,12 +1775,14 @@ class OptionsSerDes:
             sdk.Density.NAMES, Defaults.Density.NAMES
         )
 
-        return shape_options, input_options, output_options, mol_options
+        return Options(
+            shape_options, mol_options, input_options, output_options
+        )
 
     @classmethod
     def read_validated_yaml(
         cls, file_name: str = VALIDATED_OPTIONS_FILE_NAME
-    ) -> Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]:
+    ) -> Options:
         """Create options objects from a yaml file data
 
         Parameters
@@ -1768,8 +1792,8 @@ class OptionsSerDes:
 
         Returns
         -------
-        Tuple[ShapeOptions, InputOptions, OutputOptions, MoleculeOptions]
-            options objects
+        Options
+            A container for options objects
         """
         with open(file_name, "r") as fstream:
             saved_options = yaml.safe_load(fstream)

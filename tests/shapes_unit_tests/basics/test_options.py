@@ -276,19 +276,19 @@ class TestShape:
         for shape, ishape in ishapes.items():
             # 1500 else:  # ring/stack/spiral (depending on input)
             if ishape == -2:  # 1136
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 5 or ishape == -5:  # 1304 + 242 change
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 3 or ishape == -3:  # 1391 + 242 change
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 2:  # 1461
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 8:  # 1482
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif abs(ishape) > 5:  # 1487
-                assert not shape.is_ring_or_mix_or_smiles
-            else:  # 1500
-                assert shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
+            elif ishape == 1:  # 1500
+                assert shape.is_ring
 
 
 @pytest.fixture
@@ -797,10 +797,10 @@ class TestOptionsSerDes:
 
         deserialize_output = OptionsSerDes._deserialize(input_params_options)
 
-        assert vars(default_shape_options) == vars(deserialize_output[0])
-        assert vars(default_i_options) == vars(deserialize_output[1])
-        assert vars(default_o_options) == vars(deserialize_output[2])
-        assert vars(default_mol_options) == vars(deserialize_output[3])
+        assert vars(default_shape_options) == vars(deserialize_output.shape)
+        assert vars(default_i_options) == vars(deserialize_output.input)
+        assert vars(default_o_options) == vars(deserialize_output.output)
+        assert vars(default_mol_options) == vars(deserialize_output.molecule)
 
 
 

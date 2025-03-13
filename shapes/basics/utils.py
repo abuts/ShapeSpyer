@@ -1,9 +1,9 @@
 import logging
 import random
 from typing import List, Union
+from dataclasses import dataclass
 
 import numpy as np
-from numpy.typing import NDArray
 
 from shapes.basics.defaults import (
     FWAV,
@@ -24,6 +24,7 @@ from shapes.ioports import ioconfig, iogro, iopdb
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.stage.protomolecule import Molecule
+from shapes.stage.protoatom import Atom
 from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
@@ -159,6 +160,11 @@ def backbone_director(options: Options, mols_in: List[MoleculeSet]):
             f"({options.molecule.npick} / {mpick})\n"
         )
 
+@dataclass
+class Box:
+    cbox: List[float]
+    gbox: List[float]
+
 
 class WriterHandler:
     def __init__(
@@ -197,17 +203,17 @@ class WriterHandler:
 
     def write_output(  # TODO add to 632-641
         self,
-        cbox: NDArray,
+        box: Box,
         mols_out: List[MoleculeSet],
     ) -> None:
         self._set_writer()
-        self.writer.writeOutMols(self.rem, cbox, mols_out)
+        self.writer.writeOutMols(self.rem, box.cbox, mols_out)
 
 
 class ShapeGenerator:
-    def __init__(self, wh: WriterHandler, gbox, options: Options):
+    def __init__(self, wh: WriterHandler, box: Box, options: Options):
         self.writer_handler = wh
-        self.gbox = gbox
+        self.box = box
         self.options = options
         self.cbox = None
 
@@ -413,11 +419,11 @@ class ShapeGenerator:
         fio.close()
 
         self.options.shape.slv_buff = 0.0
-        self.gbox[0] = xmax - xmin
-        self.gbox[1] = ymax - ymin
-        self.gbox[2] = zmax - zmin
+        self.box.gbox[0] = xmax - xmin
+        self.box.gbox[1] = ymax - ymin
+        self.box.gbox[2] = zmax - zmin
 
-        self.cbox = np.array(self.gbox)
+        self.box.cbox = np.array(self.box.gbox)
 
     def _gen_vesicle(
         self,
@@ -495,7 +501,6 @@ class ShapeGenerator:
                 srm = "{:<5}".format(rm).strip().rstrip("0")
                 if srm[-1:] == ".":
                     srm = srm[:-1]
-                sfr = "_cr" + srm + "A"
                 idx0 = self.writer_handler.dfout.index(subr)
                 idx1 = (
                     self.writer_handler.dfout[idx0 + 1 :].index("_") + idx0 + 1
@@ -534,9 +539,9 @@ class ShapeGenerator:
             f"Molecule distribution = {[len(mols) for mols in mols_out]}"
         )
 
-        bmax = max(self.gbox[:3])
-        for j in range(min(3, len(self.gbox))):
-            self.gbox[j] = bmax
+        bmax = max(self.box.gbox[:3])
+        for j in range(min(3, len(self.box.gbox))):
+            self.box.gbox[j] = bmax
 
     def _gen_ball(
         self,
@@ -591,7 +596,7 @@ class ShapeGenerator:
         rmin = ballO.getRint()
         if abs(rmin - rmin0) > TINY and self.options.shape.lring < 2:
             # AB: in case '--cavr' option was provided and rmin changed
-            subr = "_" + str(shape) + "_cr"
+            subr = "_" + str(self.options.shape.shape) + "_cr"
             if subr in self.writer_handler.dfout:
                 rm = round(rmin * 10.0, 2)
                 srm = "{:<5}".format(rm).strip().rstrip("0")
@@ -636,9 +641,9 @@ class ShapeGenerator:
             f"Molecule distribution = {[len(mols) for mols in mols_out]}\n"
         )
 
-        bmax = max(self.gbox[:3])
-        for j in range(min(3, len(self.gbox))):
-            self.gbox[j] = bmax
+        bmax = max(self.box.gbox[:3])
+        for j in range(min(3, len(self.box.gbox))):
+            self.box.gbox[j] = bmax
 
     def _gen_rod(
         self,
@@ -780,7 +785,7 @@ class StructurePlacer:
     def __init__(
         self,
         mols_out: List[MoleculeSet],
-        gbox,
+        box: Box,
         options: Options,
         rlen: float = 1.0,
         sname: str = "mols_out",
@@ -788,9 +793,10 @@ class StructurePlacer:
     ):
         self.rlen = rlen
         self.options = options
+        self.box = box
 
         molsys = MolecularSystem(
-            sname=sname, stype=stype, molsets=mols_out, vbox=gbox
+            sname=sname, stype=stype, molsets=mols_out, vbox=self.box.gbox
         )
 
         mtot = molsys.getMass()
@@ -854,6 +860,7 @@ class StructurePlacer:
         logger.info(f"MolSys initial Rcog = {rcog}")
 
         self._move_structure(rcom, rcog)
+        
 
     def _move_structure(self, rcom, rcog) -> None:
         # AB: center the system at the origin and apply solvation buffer
@@ -948,4 +955,4 @@ class StructurePlacer:
         logger.debug(f"MolSys final Rcom = {rcom+obox}")
         logger.debug(f"MolSys final Rcog = {rcog+obox}\n")
 
-        self.cbox = cbox
+        self.box.cbox = cbox

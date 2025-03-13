@@ -67,14 +67,12 @@ import sys
 from typing import List
 
 from shapes.basics.defaults import (
-    FWAV,
     SDLM,
     SDLP,
     SGRO,
     SPDB,
     SSML,
     SXYZ,
-    Fill,
     ShapeOrigin,
 )
 from shapes.basics.functions import pbc
@@ -85,14 +83,13 @@ from shapes.basics.functions import pbc
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
 from shapes.basics.utils import (
+    Box,
     ShapeGenerator,
     StructurePlacer,
     WriterHandler,
     backbone_director,
     order_species,
 )
-
-
 
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
@@ -191,11 +188,8 @@ def main(argv: List[str]):
             print(f"{sname}::main(): Added {mols_out[i]} to the output list of species\n")
 
     matms = 0
-    natms = 0
-    mmols = 0
 
-    gbox = []
-    cbox = []
+    box = Box([], [])
 
     # Remark / comment lines from the input file if any
     rems_inp = []
@@ -217,7 +211,7 @@ def main(argv: List[str]):
     #if options.input.smiles:
 
         fsml = smlFile(dfinp)
-        fsml.readInSmiles(rems_inp, smiles, snames, gbox,
+        fsml.readInSmiles(rems_inp, smiles, snames, box.gbox,
                             options.molecule.names, options.molecule.molids) #, verbose=True)
         rems_add = " from SMILES"
 
@@ -282,25 +276,23 @@ def main(argv: List[str]):
     elif options.input.file[-4:] == SGRO:
 
         fgro = iogro.groFile(dfinp)
-        fgro.readInMols(rems_inp, mols_in, gbox, tuple(options.molecule.names), tuple(options.molecule.molids))
+        fgro.readInMols(rems_inp, mols_in, box.gbox, tuple(options.molecule.names), tuple(options.molecule.molids))
 
         hbox = 0.0
-        hmax = 0.0
-        if len(gbox) > 0:
-            hbox = np.array(gbox) * 0.5
-            hmax = np.amax(hbox)
-            print(f"{sname}::main(): Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
+        if len(box.gbox) > 0:
+            hbox = np.array(box.gbox) * 0.5
+            print(f"{sname}::main(): Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*box.gbox) + \
                     "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
 
-            cbox = np.array(gbox)
+            box.cbox = np.array(box.gbox)
 
             options.shape.inpbox = True
             if not options.shape.inpbox:
-                gbox[0] = 0.0
-                gbox[1] = 0.0
-                gbox[2] = 0.0
+                box.gbox[0] = 0.0
+                box.gbox[1] = 0.0
+                box.gbox[2] = 0.0
 
-            print(f"{sname}::main(): Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*gbox) + \
+            print(f"{sname}::main(): Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*box.gbox) + \
                     "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox) + "\n")
 
     elif options.input.file[-4:] == SXYZ:
@@ -341,7 +333,7 @@ def main(argv: List[str]):
 
 
         lenscale = options.shape.ldpd
-        fconf.readInMols(rems_inp, mols_in, gbox, mol_name, lenscale)
+        fconf.readInMols(rems_inp, mols_in, box.gbox, mol_name, lenscale)
 
     elif options.input.file[:5] == 'FIELD':
         #MS: reads DL_MESO FIELD file to find template molecule
@@ -353,7 +345,7 @@ def main(argv: List[str]):
         # rescale positions to nm according to user input
 
         lenscale = options.shape.ldpd
-        ffld.readInMols(rems_inp, mols_in, gbox, tuple(options.molecule.names), lenscale)
+        ffld.readInMols(rems_inp, mols_in, box.gbox, tuple(options.molecule.names), lenscale)
 
     elif options.input.file[-4:] == SPDB:
 
@@ -362,7 +354,7 @@ def main(argv: List[str]):
         # MS: automatically rescales positions and box size from angstroms to nm
         #     (removes restriction to only use PDB files for bilayers)
         
-        fpdb.readInMols(rems_inp, mols_in, gbox, tuple(options.molecule.names), tuple(options.molecule.molids))
+        fpdb.readInMols(rems_inp, mols_in, box.gbox, tuple(options.molecule.names), tuple(options.molecule.molids))
 
         #if ishape != 8:  # AB: any better solution?
         #    options.shape.dmin *= 10.0
@@ -372,19 +364,19 @@ def main(argv: List[str]):
         #         for mol in mols:
         #             for atm in mol.items:
         #                 atm.setRvec(atm.getRvec()*0.1)
-        #     if isinstance(gbox, list) and len(gbox) > 2:
-        #         gbox[0] *= 0.1
-        #         gbox[1] *= 0.1
-        #         gbox[2] *= 0.1
-        #         cbox = np.array(gbox)
+        #     if isinstance(box.gbox, list) and len(box.gbox) > 2:
+        #         box.gbox[0] *= 0.1
+        #         box.gbox[1] *= 0.1
+        #         box.gbox[2] *= 0.1
+        #         box.cbox = np.array(box.gbox)
         #         options.shape.inpbox = True
         #         if not options.shape.inpbox:
-        #             gbox[0] = 0.0
-        #             gbox[1] = 0.0
-        #             gbox[2] = 0.0
+        #             box.gbox[0] = 0.0
+        #             box.gbox[1] = 0.0
+        #             box.gbox[2] = 0.0
 
     else:
-        print(f"{sname}::main(): Unrecongnised input format: '" +
+        print(f"Unrecongnised input format: '" +
                 options.output.file + "' [no extension => DL_POLY/DL_MESO CONFIG]\n")
         sys.exit(2)
 
@@ -416,7 +408,7 @@ def main(argv: List[str]):
 
             rlen = 1.0
             molsys = MolSys(sname='mols_inp', stype='input',
-                            molsets=mols_in, vbox=list(gbox[:3]))
+                            molsets=mols_in, vbox=list(box.gbox[:3]))
 
             mtot = molsys.getMass()
             isElemMass = molsys.setMassElems()
@@ -446,9 +438,9 @@ def main(argv: List[str]):
             borg = (np.array(bmax) + np.array(bmin))*0.5
             rcob = Vec3(*borg)
 
-            # cbox = bbox.copy()
-            # box0 = cbox.copy()
-            hbox = Vec3(*gbox)*0.5
+            # box.cbox = bbox.copy()
+            # box0 = box.cbox.copy()
+            hbox = Vec3(*box.gbox)*0.5
 
             molsys.moveBy(-hbox)
 
@@ -470,18 +462,18 @@ def main(argv: List[str]):
                     # rcom_mset = Vec3()
                     # rcog_mset = Vec3()
                     # for mol in molset:
-                    #     rcom_mol, rcog_mol = mol.getRvecs(isupdate=True, box=cbox)
+                    #     rcom_mol, rcog_mol = mol.getRvecs(isupdate=True, box=box.cbox)
                     #     rcom_mset += rcom_mol * mol.getMass()
                     #     rcog_mset += rcog_mol
                     # rcom_mset /= molset.getMass()
                     # rcog_mset /= float(len(molset.items))
 
-                    rcom0, rcog0 = molset.items[0].getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                    rcom0, rcog0 = molset.items[0].getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
                     rcom_mset = rcom0.copy() * molset.items[0].getMass()
                     rcog_mset = rcog0.copy()
                     for mol in molset[1:]:
-                        rcom, rcog = mol.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
-                        rvec = rcom0 + pbc(rcom - rcom0, cbox)
+                        rcom, rcog = mol.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
+                        rvec = rcom0 + pbc(rcom - rcom0, box.cbox)
                         rcom0 = rcom.copy()
                         mol.moveBy(rvec - rcom)
                         rcom_mset += rcom * mol.getMass()
@@ -489,7 +481,7 @@ def main(argv: List[str]):
                     rcom_mset /= molset.getMass()
                     rcog_mset /= float(len(molset.items))
 
-                    #rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                    #rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
                     print(f"\n{sname}::main(): MolSet *PBC* Rcom[{im}] = {rcom_mset} "
                             f"for {molset.name} of {molset.getMass()} m.a.u.- initial")
                     print(f"{sname}::main(): MolSet *PBC* Rcog[{im}] = {rcog_mset} "
@@ -503,17 +495,17 @@ def main(argv: List[str]):
                 print(f"\n{sname}::main(): MolSet *PBC* Rcom[:] = {rcom_pbc} - initial")
                 print(f"{sname}::main(): MolSet *PBC* Rcog[:] = {rcog_pbc} - initial")
             else:
-                rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=cbox)#, isMolPBC=True)
+                rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=box.cbox)#, isMolPBC=True)
                 print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rcom_pbc} - initial")
                 print(f"{sname}::main(): MolSys *PBC* Rcog = {rcog_pbc} - initial")
 
             # AB: just a test
-            rpbc = molsys.getRcomPBC(cbox)
+            rpbc = molsys.getRcomPBC(box.cbox)
             print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rpbc} "
-                    f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(cbox)} ")
-            rpbc = molsys.getRcogPBC(cbox)
+                    f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(box.cbox)} ")
+            rpbc = molsys.getRcogPBC(box.cbox)
             print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} "
-                    f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(cbox)} ")
+                    f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(box.cbox)} ")
 
             if options.shape.origin is ShapeOrigin.COB:
                 org = hbox
@@ -526,19 +518,19 @@ def main(argv: List[str]):
             org = Vec3()
 
             # AB: just a test
-            rpbc = molsys.getRcomPBC(cbox)
+            rpbc = molsys.getRcomPBC(box.cbox)
             print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rpbc} "
-                    f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(cbox)} ")
-            rpbc = molsys.getRcogPBC(cbox)
+                    f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(box.cbox)} ")
+            rpbc = molsys.getRcogPBC(box.cbox)
             print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} "
-                    f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(cbox)} ")
+                    f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(box.cbox)} ")
 
             if options.molecule.names[-1] == 'TIP3':
                 rcom_pbc = Vec3()
                 rcog_pbc = Vec3()
                 mass_mset= 0.0
                 for im, molset in enumerate(molsys.items[1:]):
-                    rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                    rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
                     print(f"\n{sname}::main(): MolSet *PBC* Rcom[{im}] = {rcom_mset} "
                             f"for {molset.name} of {molset.getMass()} m.a.u.- final")
                     print(f"{sname}::main(): MolSet *PBC* Rcog[{im}] = {rcog_mset} "
@@ -551,14 +543,14 @@ def main(argv: List[str]):
                 print(f"\n{sname}::main(): MolSet *PBC* R'com[:] = {rcom_pbc} - final")
                 print(f"{sname}::main(): MolSet *PBC* R'cog[:] = {rcog_pbc} - final")
             else:
-                rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=cbox, isMolPBC=True)
+                rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
                 print(f"\n{sname}::main(): MolSys *PBC* R'com = {rcom_pbc} - final")
                 print(f"{sname}::main(): MolSys *PBC* R'cog = {rcog_pbc} - final")
 
             # AB: just a test
-            rpbc = molsys.getRcomPBC(cbox)
+            rpbc = molsys.getRcomPBC(box.cbox)
             print(f"\n{sname}::main(): MolSys *PBC* Rcom = {rpbc} - total")
-            rpbc = molsys.getRcogPBC(cbox)
+            rpbc = molsys.getRcogPBC(box.cbox)
             print(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} - total")
 
             inpName = options.input.file[:-4]
@@ -594,7 +586,7 @@ def main(argv: List[str]):
             fout = dfout
             fout = fout.replace('.gro', '_PBCmols.gro')
             fgrow = iogro.groFile(fout, 'w')
-            fgrow.writeOutMols(rems, cbox, mols_out)
+            fgrow.writeOutMols(rems, box.cbox, mols_out)
 
             # AB: Exit for now
             sys.exit(0)
@@ -610,7 +602,7 @@ def main(argv: List[str]):
         # print(f"{sname}::main(): Using Rmin = '" + str(rmin) + "' for internal radius")  # \n")
         # print(f"{sname}::main(): Using Rbuf = '" + str(options.shape.slv_buff) + "' for solvation buffer \n")
 
-        shape_gen = ShapeGenerator(writer, gbox, options)
+        shape_gen = ShapeGenerator(writer, box, options)
 
         # elif ishape == 5:  # spherical vesicle - ORIGINAL
         #
@@ -626,8 +618,8 @@ def main(argv: List[str]):
         #     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
         #     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
         #
-        #     bmax = max(gbox[:3])
-        #     for j in range(min(3,len(gbox))): gbox[j] = bmax
+        #     bmax = max(box.gbox[:3])
+        #     for j in range(min(3,len(box.gbox))): box.gbox[j] = bmax
             
         # elif ishape == 3:  # ball = spherical micelle - ORIGINAL
         #
@@ -643,15 +635,13 @@ def main(argv: List[str]):
         #     print(f"\n{sname}::main(): Total number of molecules = {sum(len(mols) for mols in mols_out)}")
         #     print(f"{sname}::main(): Molecule distribution = {[len(mols) for mols in mols_out]}\n")
         #
-        #     bmax = max(gbox[:3])
-        #     for j in range(min(3,len(gbox))): gbox[j] = bmax
-        #     #for j in range(len(gbox)): gbox[j] = bmax
+        #     bmax = max(box.gbox[:3])
+        #     for j in range(min(3,len(box.gbox))): box.gbox[j] = bmax
+        #     #for j in range(len(box.gbox)): box.gbox[j] = bmax
 
         shape_gen.generate(mols_in, mols_out, rmin, rems_inp)
-        # in waves case it generates a new cbox
+        # in waves case it generates a new box.cbox
         # but it's possibly overriden further by the StructurePlacer
-        if shape_gen.cbox is not None:
-            cbox = shape_gen.cbox
 
 ##### - Shape generation - DONE
 
@@ -663,30 +653,30 @@ def main(argv: List[str]):
         # fout = dfout
         # fout = fout.replace('.gro', '_ini.gro')
         # fgrow = iogro.groFile(fout,'w')
-        # fgrow.writeOutMols(rems, cbox, mols_out)
+        # fgrow.writeOutMols(rems, box.cbox, mols_out)
 
         # AB: output initial PBC config
         # rems = "GRO coords for molecule set " + options.molecule.setname[:-1] + rems_add
         # fout = dfout
         # fout = fout.replace('.gro', '_pbc0.gro')
         # fgrow = iogro.groFile(fout, 'w')
-        # fgrow.writeOutMols(rems, cbox, mols_out)
+        # fgrow.writeOutMols(rems, box.cbox, mols_out)
         
-        placer = StructurePlacer(mols_out, shape_gen.gbox, options)
+        placer = StructurePlacer(mols_out, box, options)
         placer.place()
-        cbox = placer.cbox
+        
 
         # AB: output final PBC config
         # rems = "GRO coords for molecule set " + options.molecule.setname[:-1] + rems_add
         # fout = dfout
         # fout = fout.replace('.gro', '_pbc1.gro')
         # fgrow = iogro.groFile(fout, 'w')
-        # fgrow.writeOutMols(rems, cbox, mols_out)
+        # fgrow.writeOutMols(rems, box.cbox, mols_out)
 
 
 ##### - Structure placement - DONE
 
-    writer.write_output(cbox, mols_out)
+    writer.write_output(box, mols_out)
 
 # end of main(argv)
 

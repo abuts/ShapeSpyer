@@ -996,6 +996,8 @@ class MoleculeOptions:
         self.norm_fracs = None
         self.msurf = None
         self.setname = None
+        self.dbkinks: List[str] = [] # list of elements that can produce 'kinks' due to double bounds
+        #dbkinks = ['C'] #  ['C','O','P'] # ['C','O','P']
 
     @property
     def molid(self) -> int:
@@ -1134,6 +1136,7 @@ class InputOptions:
     box: Union[str, None] = Defaults.Input.BOX
     is_base: bool = Defaults.Input.IS_BASE
     smiles: bool = Defaults.Flags.SMILES
+    rems_inp: List = []
 
     @property
     def full_path(self):

@@ -122,12 +122,14 @@ def main(argv: List[str]):
     gen = Generator(options)
     gen.read_input()
 
-    if options.input.smiles:
+    if options.shape.shape.is_smiles:
         gen.generate_smiles()
     elif options.shape.shape.is_dens:
         gen.generate_densities()
     else:
         gen.generate_shape()
+
+    gen.dump_file()
 
 # end of main(argv)
 

@@ -3,7 +3,7 @@ import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from collections.abc import Collection
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple, Union, cast
 
 import numpy as np
@@ -1136,7 +1136,7 @@ class InputOptions:
     box: Union[str, None] = Defaults.Input.BOX
     is_base: bool = Defaults.Input.IS_BASE
     smiles: bool = Defaults.Flags.SMILES
-    rems_inp: List = []
+    rems_inp: List = field(default_factory=list)
 
     @property
     def full_path(self):

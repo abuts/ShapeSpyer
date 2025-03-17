@@ -47,7 +47,7 @@ from typing import List
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
-from shapes.basics.utils import Generator
+from shapes.basics.utils import Generator, LogListener
 
 print("\n##################################################")
 print("#                                                #")
@@ -130,7 +130,6 @@ def main(argv: List[str]):
 
     gen = Generator(options)
     
-
     if options.shape.type.is_smiles:
         gen.generate_smiles()
     elif options.shape.type.is_dens:
@@ -141,8 +140,6 @@ def main(argv: List[str]):
         gen.generate_shape()
 
     gen.dump_file()
-
-
 # end of main(argv)
 
 

@@ -1,7 +1,7 @@
 import logging
 import random
 from dataclasses import dataclass
-from typing import List, Union
+from typing import List, Union, Tuple
 
 import numpy as np
 
@@ -19,7 +19,7 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.functions import pbc
 from shapes.basics.globals import HUGE, TINY
-from shapes.basics.options import Options
+from shapes.basics.options import Options, Listener, ValidatedAttrs
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -33,6 +33,25 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
+
+
+class LogListener(Listener):
+    """Dumps update messages to logger 
+    """
+    def __init__(self, options: ValidatedAttrs):
+        self.options: ValidatedAttrs = options
+
+    def update(self, name: str, error: Union[Exception, None] = None) -> None:
+        """Log message if an attribute validation in
+        :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
+        """
+        if error is None:
+            logger.debug(
+                f"Attribute {name} was auto-updated to {getattr(self.options, name)}"
+                " due to the changes in one of the prime attributes"
+            )
+        else:
+            logger.error(f"While validating {name} an error has occured: {error}")
 
 
 @dataclass
@@ -956,7 +975,7 @@ class Generator:
         )
 
         sfx = "nmr"
-        sub = "_" + str(shape)  # +'_'
+        sub = "_" + str(self.options.shape.type)  # +'_'
         sfx += str(sum([len(ms) for ms in mols_out]))
         self.writer_handler.dfout = self.writer_handler.dfout.replace(
             sub, sub + "_" + sfx

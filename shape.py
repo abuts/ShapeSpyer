@@ -129,13 +129,15 @@ def main(argv: List[str]):
     ##### - ARGUMENTS ANALYSIS - DONE
 
     gen = Generator(options)
-    gen.read_input()
+    
 
     if options.shape.type.is_smiles:
         gen.generate_smiles()
     elif options.shape.type.is_dens:
+        gen.read_input()
         gen.generate_densities()
     else:
+        gen.read_input()
         gen.generate_shape()
 
     gen.dump_file()

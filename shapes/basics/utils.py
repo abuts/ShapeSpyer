@@ -245,7 +245,7 @@ class ReaderHandler:
             self._read_spdb()
         else:
             logger.error(
-                f"Unrecongnised input format: '{self.options.output.file}"
+                f"Unrecongnised input format: '{self.options.input.file}"
                 f"' [no extension => DL_POLY/DL_MESO CONFIG]\n"
             )
             raise RuntimeError
@@ -441,15 +441,17 @@ class Generator:
         logger.info(
             f"Created {self.mols_out} - empty (output) list of species\n"
         )
-        for i in range(options.molecule.npick):
-            self.mols_out.append(
-                MoleculeSet(
-                    i, 0, sname=options.molecule.names[i], stype="output"
+
+        if not options.shape.type.is_smiles:
+            for i in range(options.molecule.npick):
+                self.mols_out.append(
+                    MoleculeSet(
+                        i, 0, sname=options.molecule.names[i], stype="output"
+                    )
                 )
-            )
-            logger.info(
-                f"Added {self.mols_out[i]} to the output list of species\n"
-            )
+                logger.info(
+                    f"Added {self.mols_out[i]} to the output list of species\n"
+                )
 
     def __guess_bonds(self) -> None:
         raise NotImplementedError
@@ -1287,7 +1289,7 @@ class Generator:
             logger.error("Wrong input to generate shape")
             return
 
-        order_species(self.options, self.mols_in)
+        self.order_species()
 
         self._generate_from_molset()
 
@@ -1296,7 +1298,7 @@ class Generator:
             logger.error("Wrong input to generate densities")
             return
 
-        order_species(self.options, self.mols_in)
+        self.order_species()
 
         # and isinstance(options.shape.density_names, list) \
         # and len(options.shape.density_names) > 0:

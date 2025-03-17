@@ -565,7 +565,7 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def type(self) -> ShapeType:
-        """Shape type property
+        """Shape type property.
 
         Returns
         -------

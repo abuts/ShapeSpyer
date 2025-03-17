@@ -41,61 +41,66 @@ import yaml
 import json
 from pathlib import Path
 from typing import Dict, List, Set, Tuple, Union
-# from dataclasses import fields #, dataclass, asdict
+
 
 class MoleculeMapper:
+
     @classmethod
-    def from_file(cls, filepath: Union[str, Path]) -> "MoleculeMapper":
+    def from_file(cls, fpath: Union[str, Path]) -> "MoleculeMapper":
         """
         Create a MoleculeMapper instance from either a JSON or YAML file.
 
         Parameters
         ----------
-        filepath : str or Path
-            Path to the mapping file (either .json or .yaml/.yml)
+        fpath : str or Path
+            Path to the AA-CG mapping file in either .json or .yaml/.yml format.
 
         Returns
         -------
         MoleculeMapper
-            Initialised molecule mapper instance
+            Initialised molecule mapper instance.
         """
-        filepath = Path(filepath)
+        fpath = Path(fpath)
 
-        if not filepath.exists():
-            raise FileNotFoundError(f"Mapping file not found: {filepath}")
+        if not fpath.exists():
+            raise FileNotFoundError(f"Mapping file not found: {fpath}")
 
-        with open(filepath, "r") as f:
-            if filepath.suffix.lower() in [".yaml", ".yml"]:
+        with open(fpath, "r") as f:
+            if fpath.suffix.lower() in [".yaml", ".yml"]:
                 try:
-                    mapping_data = yaml.safe_load(f)
+                    cgmap_data = yaml.safe_load(f)
                 except yaml.YAMLError as e:
                     raise ValueError(f"Error parsing YAML file: {e}")
-            elif filepath.suffix.lower() == ".json":
+            elif fpath.suffix.lower() == ".json":
                 try:
-                    mapping_data = json.load(f)
+                    cgmap_data = json.load(f)
                 except json.JSONDecodeError as e:
                     raise ValueError(f"Error parsing JSON file: {e}")
             else:
-                raise ValueError(f"Unsupported file format: {filepath.suffix}")
+                raise ValueError(f"Unsupported file format: {fpath.suffix}")
 
-        return cls(mapping_data)
+        return cls(cgmap_data)
 
-    def __init__(self, mapping_data: Dict):
+    def __init__(self, cgmap_data: Dict):
         """
-        Initialize molecular mapping from configuration data.
+        Initialize `MoleculeMapper` for AA-CG mapping from configuration data.
 
         Parameters
         ----------
-        mapping_data : dict
-            Configuration data containing bead definitions, bond connections,
-            and angle constraints for molecular mapping
+        cgmap_data : dict
+            AA-CG map data defining beads based on atomic groups,
+            CG bonded pairs, angle triplets and the relevant
+            restraining parameters for the CG-mapped molecule.
         """
-        #print(mapping_data)
-        self.residues = mapping_data
-        self._validate_mapping()
 
-    def _validate_mapping(self) -> None:
-        """Validate molecular mapping configuration for consistency and completeness."""
+        # Only for debugging:
+        #print(cgmap_data)
+
+        self.residues = cgmap_data
+        self._validate_cgmap()
+
+    def _validate_cgmap(self) -> None:
+        """Validate molecule CG mapping for consistency and completeness."""
         required_bead_fields = ["atoms", "weights", "type", "charge", "mass"]
         for res_name, res_data in self.residues.items():
             for bead in res_data.get("beads", []):
@@ -110,24 +115,20 @@ class MoleculeMapper:
 
                 if not isinstance(bead["atoms"], list):
                     raise ValueError(f"Atoms for bead {bead_name} must be a list")
-
             for bond in res_data.get("bonds", []):
-                # if "idx1" not in bond or "idx2" not in bond:
-                # if "indx" not in bond.to_dict():
                 if "indx" not in bond:
                     raise ValueError(
                         f"Bond {bond.get('name')} missing key 'indx' in residue {res_name}"
-                        #f"Bond {bond.get('name')} missing idx1/idx2 in residue {res_name}"
                     )
 
-    def _validate_atom_names(self, available_atoms):
+    def _validate_atom_names(self, mapped_atoms: list) -> tuple:
         """
-        Verify that all referenced atoms exist in the available atom set.
+        Verify that all atoms in the AA-CG map exist in the atom set to be mapped.
 
         Parameters
         ----------
-        available_atoms : set
-            Set of valid atom identifiers
+        mapped_atoms : list
+            List of valid atom identifiers
 
         Returns
         -------
@@ -136,16 +137,15 @@ class MoleculeMapper:
         """
         missing_atoms = []
         for res_name, res_data in self.residues.items():
-            # for bead_name, bead_data in self.bonds.items():
             for bead in res_data.get("beads", []):
                 for atom in bead["atoms"]:
-                    if atom not in available_atoms:
+                    if atom not in mapped_atoms:
                         missing_atoms.append((bead["name"], atom))
         return len(missing_atoms) == 0, missing_atoms
 
     def get_bead_info(self, res_name: str, bead_name: str) -> Dict:
         """
-        Retrieve detailed information about a specific molecular bead.
+        Retrieve information about a specific CG bead.
 
         Parameters
         ----------
@@ -156,25 +156,19 @@ class MoleculeMapper:
 
         Returns
         -------
-        dict
-            Detailed bead configuration or empty dict if not found
+        Dict
+            CG bead info or empty dict if not found
         """
-
         if res_name not in self.residues:
             return {}
-
-        # res_data = self.residues[res_name]
-        # beads = res_data.get("beads", [])
-        #
-        # for bead in beads:
         for bead in self.residues[res_name].get("beads", []):
             if bead["name"] == bead_name:
                 return bead
         return {}
 
-    def get_bonds_containing_bead(self, res_name: str, bead_name: str) -> List:
+    def get_bonds_for_bead(self, res_name: str, bead_name: str) -> List[Dict]:
         """
-        Find all molecular bonds involving a specific bead.
+        Retrieve all CG bonded pairs involving a given CG bead.
 
         Parameters
         ----------
@@ -185,8 +179,8 @@ class MoleculeMapper:
 
         Returns
         -------
-        list
-            All bond definitions containing the specified bead
+        List[Dict]
+            List of bonds (dictionaries)
         """
 
         if res_name not in self.residues:
@@ -207,54 +201,52 @@ class MoleculeMapper:
 
         relevant_bonds = []
         for bond in bonds:
-            # if bead_index in [bond["idx1"], bond["idx2"]]:
             if bead_index in [bond["indx"][0], bond["indx"][1]]:
                 bond_data = bond.copy()
                 bond_data["bead1"] = beads[bond["indx"][0]]["name"]
                 bond_data["bead2"] = beads[bond["indx"][1]]["name"]
-                # bond_data["bead1"] = beads[bond["idx1"]]["name"]
-                # bond_data["bead2"] = beads[bond["idx2"]]["name"]
                 relevant_bonds.append(bond_data)
 
         return relevant_bonds
+    # end of get_bonds_for_bead()
 
-    def is_valid_residue(self, residue_name: str) -> bool:
+    def is_valid_residue(self, res_name: str) -> bool:
         """
-        Check if a residue is valid in the mapping.
+        Check if a given residue is found in the AA-CG map.
 
         Parameters
         ----------
-        residue_name : str
-            Name of the residue to check
-
-        Returns
-        -------
-        bool
-            True if residue exists in mapping, False otherwise
-        """
-        return residue_name in self.residues
-
-    def get_beads_for_residue(self, residue_name: str) -> List[Dict]:
-        """
-        Retrieve all beads associated with a specific residue.
-
-        Parameters
-        ----------
-        residue_name : str
+        res_name : str
             Name of the residue
 
         Returns
         -------
-        list
-            List of bead dictionaries for the specified residue
+        bool
+            True if residue exists in the AA-CG map, False otherwise
         """
-        if residue_name not in self.residues:
-            return []
-        return self.residues[residue_name].get("beads", [])
+        return res_name in self.residues
 
-    def get_angles_containing_bead(self, res_name: str, bead_name: str) -> List:
+    def get_beads_for_residue(self, res_name: str) -> List[Dict]:
         """
-        Find all molecular angles involving a specific bead.
+        Retrieve all CG beads in the AA-CG map for a given residue.
+
+        Parameters
+        ----------
+        res_name : str
+            Name of the residue
+
+        Returns
+        -------
+        List[Dict]
+            List of beads (dictionaries)
+        """
+        if res_name not in self.residues:
+            return []
+        return self.residues[res_name].get("beads", [])
+
+    def get_angles_for_bead(self, res_name: str, bead_name: str) -> List[Dict]:
+        """
+        Retrieve all CG angle definitions (bead triplets) involving a given CG bead.
 
         Parameters
         ----------
@@ -265,8 +257,8 @@ class MoleculeMapper:
 
         Returns
         -------
-        list
-            All angle definitions containing the specified bead
+        List[Dict]
+            List of angles (dictionaries)
         """
         if res_name not in self.residues:
             return []
@@ -276,15 +268,14 @@ class MoleculeMapper:
         relevant_angles = []
 
         for angle in angles:
-            #if bead_name in [angle.get("idx1"), angle.get("idx2"), angle.get("idx3")]:
             if bead_name in [angle.get("indx")[0], angle.get("indx")[1], angle.get("indx")[2]]:
                 relevant_angles.append(angle)
 
         return relevant_angles
 
-    def get_connected_beads(self, res_name: str, bead_name: str) -> List[str]:
+    def get_bonded_beads(self, res_name: str, bead_name: str) -> List[str]:
         """
-        Identify all beads directly bonded to a specific bead.
+        Retrieve all CG beads directly bonded to a given bead.
 
         Parameters
         ----------
@@ -295,8 +286,8 @@ class MoleculeMapper:
 
         Returns
         -------
-        set
-            Collection of bead identifiers directly connected to the specified bead
+        List[str]
+            List of bead names
         """
         if res_name not in self.residues:
             return []
@@ -317,7 +308,6 @@ class MoleculeMapper:
             return connected
 
         for bond in res_data.get("bonds", []):
-            #idx1, idx2 = bond["idx1"], bond["idx2"]
             idx1, idx2 = bond["indx"][0], bond["indx"][1]
             if bead_index == idx1:
                 connected.append(beads[idx2]["name"])
@@ -327,18 +317,19 @@ class MoleculeMapper:
 
     def get_all_residues(self) -> List[str]:
         """
-        Get all residue names in the mapping.
+        Get all residue names in the CG map.
 
         Returns
         -------
-        list
+        List[str]
             List of all residue names
         """
         return list(self.residues.keys())
 
     def get_bead_types(self, res_name: str = None) -> Set[str]:
         """
-        Get all unique bead types, optionally filtered by residue.
+        Retrieve all unique bead types in the CG map,
+        optionally for a given residue.
 
         Parameters
         ----------
@@ -347,7 +338,7 @@ class MoleculeMapper:
 
         Returns
         -------
-        set
+        Set[str]
             Set of unique bead types
         """
         if res_name:
@@ -362,7 +353,8 @@ class MoleculeMapper:
 
     def get_bead_names(self, res_name: str = None) -> Tuple[str]:
         """
-        Get all unique bead types, optionally filtered by residue.
+        Retrieve all bead names in the CG map,
+        optionally for a given residue.
 
         Parameters
         ----------
@@ -371,8 +363,8 @@ class MoleculeMapper:
 
         Returns
         -------
-        set
-            Set of unique bead names
+        Tuple[str]
+            Tuple of bead names
         """
         if res_name:
             if res_name not in self.residues:
@@ -386,12 +378,12 @@ class MoleculeMapper:
 
     def save_to_file(self, fpath: Union[str, Path], format: str = "json") -> None:
         """
-        Save the molecular mapping to a file.
+        Save the molecule's CG map to a file.
 
         Parameters
         ----------
         fpath : str or Path
-            Path where to save the mapping file
+            Path to the file where to save the CG map data
         format : str, optional
             Format to save in ('yaml' or 'json')
         """
@@ -406,7 +398,7 @@ class MoleculeMapper:
                 raise ValueError(f"Unsupported format: {format}. Use 'yaml' or 'json'.")
 
     def __str__(self) -> str:
-        """Generate a string representation of the mapping."""
+        """Generate a string representation of the CG map."""
         parts = []
         for res_name, res_data in self.residues.items():
             parts.append(

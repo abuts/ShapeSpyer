@@ -1,0 +1,99 @@
+@startuml
+!theme plain
+
+abstract class ioFile {
+  <<abstract>>
+  - _fio: TextIO
+  - _fname: str
+  - _name: str
+  - _ext: str
+  - _fmode: str
+  - _is_open: bool
+  - _is_rmode: bool
+  - _is_wmode: bool
+  - _is_amode: bool
+  + __init__(self, frame: str, mode: str)
+  + __del__(self)
+  + __enter__(self)
+  + __exit__(self, exc_type, exc_value, traceback)
+  + open(self, mode: str): TextIO
+  + close(self): None
+  + is_open(self): bool
+  + is_rmode(self): bool
+  + is_wmode(self): bool
+  + is_amode(self): bool
+  + filename(self): str
+  + name(self): str
+  + extension(self): str
+  + mode(self): str
+}
+
+abstract class Trajectory {
+  <<abstract>>
+  - _frames: List[Frame]
+  + __init__(self, filepath: Union[str, Path, None] = None, mode: str = "r")
+  + __del__(self)
+  + {static} register_trajectory_type(extension: str)
+  + {static} from_file(filepath: Union[str, Path], mode: str = "r")
+  + {abstract} number_of_atoms(self)
+  + {abstract} number_of_frames(self)
+  + {abstract} read(self)
+  + {abstract} write(self, frames: List[Frame])
+  + frames(self)
+  + __iter__(self)
+  + __getitem__(self, index: Union[int, slice])
+  + get_frame(self, index: int)
+  + {abstract} get_volume_statistics(self)
+  + {abstract} print_statistics(self)
+}
+
+class DCDTrajectory {
+  + __init__(self, filepath: Union[str, Path], mode: str = "r")
+  + read(self)
+  + write(self, frames: List[Frame])
+  + close(self)
+  + get_volume_statistics(self)
+  + print_statistics(self)
+}
+
+abstract class Frame {
+  <<abstract>>
+  - _frame_types: dict
+  + {static} register_frame_type(extension: str)
+  + {static} from_coordinates(cell_parameters: CellParameters, coordinates: np.ndarray, frame_type: Optional[str] = None)
+  + {abstract} __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray)
+  + {abstract} cell_parameters(self)
+  + {abstract} coordinates(self)
+  + {abstract} get_volume(self)
+  + {abstract} get_coordinate_bounds(self)
+  + {abstract} print_frame_details(self)
+  + {abstract} to_dict(self)
+  + {static} {abstract} from_dict(data: Dict[str, Any])
+}
+
+class DCDFrame {
+ 
+  + __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray)
+  + __repr__(self)
+}
+
+
+class CellParameters {
+  - a: float
+  - b: float
+  - c: float
+  - alpha: float
+  - beta: float
+  - gamma: float
+  + validate(self)
+  + to_dict(self)
+  + {static} from_dict(data: Dict[str, float])
+}
+
+ioFile <|-- Trajectory
+Trajectory <|-- DCDTrajectory
+Trajectory --o Frame
+
+Frame <|-- DCDFrame
+Frame --o CellParameters
+@enduml

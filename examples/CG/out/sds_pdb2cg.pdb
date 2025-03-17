@@ -1,5 +1,5 @@
 HEADER    Coarse Grained CG_System System
-CRYST1    0.000    0.000    0.000  90.00  90.00  90.00 P 1           1
+CRYST1   66.311   66.311   66.311  90.00  90.00  90.00 
 ATOM      1  SO4  SDS    1      49.032  32.722  16.623
 ATOM      2   C1  SDS    1      45.656  31.185  18.889
 ATOM      3   C2  SDS    1      43.192  29.718  22.006

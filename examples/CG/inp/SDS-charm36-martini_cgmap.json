@@ -133,73 +133,73 @@
     ],
     "bonds": [
       {
-        "name": "SO4-C1",
-        "type": "SO4-C1",
         "indx": [
           0,
           1
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.45,
           1250.0
-        ]
+        ],
+        "name": "SO4-C1",
+        "type": "SO4-C1"
       },
       {
-        "name": "C1-C2",
-        "type": "C1-C2",
         "indx": [
           1,
           2
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.48,
           1250.0
-        ]
+        ],
+        "name": "C1-C2",
+        "type": "C1-C2"
       },
       {
-        "name": "C2-C3",
-        "type": "C2-C3",
         "indx": [
           2,
           3
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.48,
           1250.0
-        ]
+        ],
+        "name": "C2-C3",
+        "type": "C2-C3"
       }
     ],
     "angles": [
       {
-        "name": "SO4-C1-C2",
-        "type": "SO4-C1-C2",
         "indx": [
           0,
           1,
           2
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "SO4-C1-C2",
+        "type": "SO4-C1-C2"
       },
       {
-        "name": "C1-C2-C3",
-        "type": "C1-C2-C3",
         "indx": [
           1,
           2,
           3
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           35.0
-        ]
+        ],
+        "name": "C1-C2-C3",
+        "type": "C1-C2-C3"
       }
     ]
   }

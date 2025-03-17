@@ -37,6 +37,8 @@ __version__ = "0.1.7 (Beta)"
 #import os
 #import sys
 #import time
+from pathlib import Path
+from typing import Union
 
 from shapes.basics.globals import *
 
@@ -56,10 +58,11 @@ class ioFile(object):
         Flag to open the file upon creating the file object
     """
 
-    def __init__(self, fname: str, fmode: str ='r', try_open=False):
+    #def __init__(self, fname: str, fmode: str ='r', try_open=False):
+    def __init__(self, fname: Union[str, Path], fmode: str ='r', try_open=False):
         self._fio = None
-        self._fname = fname
-        self._name, self._ext = os.path.splitext(os.path.basename(fname))
+        self._fname = str(fname)
+        self._name, self._ext = os.path.splitext(os.path.basename(self._fname))
         self._fmode = fmode
         self._is_open  = False
         self._is_rmode = False

@@ -37,10 +37,13 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-import sys
-import json
+import sys, os
+#import json
+from pathlib import Path
+import numpy as np
 from typing import List, Optional, Dict, Any, Tuple
 
+from shapes.basics.globals import TINY
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -50,17 +53,16 @@ from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
 from shapes.cgmap.molecule_mapper import MoleculeMapper
-from shapes.cgmap.convert_mapping import MartiniMappingConverter
+from shapes.cgmap.martini_converter import MartiniMapConverter
+#from shapes.cgmap.convert_mapping import MartiniMappingConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
-import numpy as np
 from shapes.ioports.ioframe import Frame, CellParameters
-import os
 
 
 class CoarseGrainer(object):
     """
-    A class to perform coarse-graining of molecular systems.
+    A class to perform coarse-graining of molecular (sub-) systems.
 
     Parameters
     ----------
@@ -77,14 +79,19 @@ class CoarseGrainer(object):
                 f"Too short file name: '{fpath_map}' - FULL STOP!"
             )
 
+        fpdir = os.path.dirname(fpath_map)
+        fname, fext = os.path.splitext(os.path.basename(fpath_map))
+        fcgmap = os.path.join(fpdir, fname + "_cgmap.json")
+        #print(f"New cgmap name: {fcgmap}")
+
         if fpath_map.endswith(".map") and not fpath_itp:
             with open(fpath_map, "r") as f:
                 map_content = f.read()
-            converter = MartiniMappingConverter()
-            converter.parse_map_file(map_content)
-            json_data = converter.to_json()
-            self.mapper = MoleculeMapper(json_data)
-            self.mapper.save_to_file(str(fpath_map) + "_cg_mapping.json")
+            converter = MartiniMapConverter()
+            converter.parse_map_str(map_content)
+            cgmap_dict = converter.to_dict()
+            self.mapper = MoleculeMapper(cgmap_dict)
+            self.mapper.save_to_file(fcgmap)
 
         elif fpath_map.endswith(".map") and fpath_itp:
             if not fpath_itp.endswith(".itp"):
@@ -94,13 +101,13 @@ class CoarseGrainer(object):
 
             with open(fpath_map, "r") as f:
                 map_content = f.read()
-            converter = MartiniMappingConverter()
-            converter.parse_map_file(map_content)
+            converter = MartiniMapConverter()
+            converter.parse_map_str(map_content)
             itp_topology = ITPTopology.from_file(fpath_itp)
             converter.update_from_itp(itp_topology)
-            json_data = converter.to_json()
-            self.mapper = MoleculeMapper(json_data)
-            self.mapper.save_to_file(str(fpath_map) + "_cg_mapping.json")
+            cgmap_dict = converter.to_dict()
+            self.mapper = MoleculeMapper(cgmap_dict)
+            self.mapper.save_to_file(fcgmap)
 
         elif fpath_map.endswith(".json"):
             self.mapper = MoleculeMapper.from_file(fpath_map)
@@ -111,85 +118,83 @@ class CoarseGrainer(object):
             )
     # end of CoarseGrainer.__init__()
 
-    def coarse_grain_trajectory(self, reference_file: str,
-                                      trajectory_file: str,
-                                      output_file: str) -> None:
+    def coarse_grain_trajectory(self, fpath_ref: str,
+                                      fpath_trj: str,
+                                      fpath_out: str) -> None:
         """
-        Coarse grain a trajectory file.
+        Coarse grain atomistic trajectory.
 
         Parameters
         ----------
-        reference_file : str
-            Path to the reference file (.gro or .pdb format)
-        trajectory_file : str
-            Path to the trajectory file (.dcd format)
-        output_file : str
-            Path where the coarse-grained trajectory will be saved
+        fpath_ref : str
+            File path to the reference file (only .gro or .pdb formats)
+        fpath_trj : str
+            File path to the trajectory file (only .dcd format supported)
+        fpath_out : str
+            File path where the coarse-grained trajectory will be saved
 
         Notes
         -----
         Processes each frame in the trajectory:
-        - Reads the coordinates
-        - Maps atoms to coarse-grained beads based the mapping file
-        - Writes coarse-grained structure and trajectory files
-        - Input reference can be .gro or .pdb format (for first frame)
-        - Only .dcd trajectory format is currently supported
-        - Accounts for scaleing
+        - Reads in the reference configuration (fpath_ref) and frames from the trajectory (fpath_trj)
+        - Maps atoms onto coarse-grained beads based the AA-CG map file (read in beforehand)
+        - Writes coarse-grained configuration and frames to trajectory file (fpath_out)
+        - Accounts for re-scaling: nm <-> Angstrom (.gro <-> .pdb)
         """
 
-        input_is_gro = reference_file.lower().endswith(".gro")
-        struct_ext = ".gro" if input_is_gro else ".pdb"
-        struct_output = os.path.splitext(output_file)[0] + struct_ext
+        ref_is_gro = fpath_ref.lower().endswith(".gro")
+        ref_is_pdb = fpath_ref.lower().endswith(".pdb")
 
-        if reference_file.endswith(".gro"):
-            reader = groFile(reference_file)
-        elif reference_file.endswith(".pdb"):
-            reader = pdbFile(reference_file)
+        if ref_is_gro:
+            reader = groFile(fpath_ref)
+        elif ref_is_pdb:
+            reader = pdbFile(fpath_ref)
         else:
-            raise ValueError(f"Unsupported file {reference_file}")
+            raise ValueError(f"Unsupported file type: {fpath_ref}")
+
+        ref_cg_ext = ".gro" if ref_is_gro else ".pdb"
+        ref_cg_out = os.path.splitext(fpath_out)[0] + ref_cg_ext
 
         remarks: List[str] = []
         molsets: List[MoleculeSet] = []
         box = []
-        success = reader.readInMols(
-            remarks,
-            molsets,
-            box,
-            resnames=list(self.mapper.get_all_residues()),
-            resids=("ALL",),
-        )
-
+        success = reader.readInMols(remarks, molsets, box,
+                                    resnames=list(self.mapper.get_all_residues()),
+                                    resids=("ALL",),
+                                   )
         if not success:
-            raise RuntimeError(f"Failed to read reference file: {reference_file}")
+            raise RuntimeError(f"Failed to read reference configuration: "
+                               f"{fpath_ref}")
 
         molsys = MolecularSystem(molsets=molsets)
 
-        if input_is_gro:
+        if ref_is_gro:
             box_half = Vec3(*box) * 0.5
             for molset in molsets:
                 for mol in molset:
                     mol.moveBy(-box_half)
-
+            # nm -> Angstrom
             molsys.getRvecsScaled(10.0)
 
         frames: List[Frame] = []
 
-        if trajectory_file.endswith(".dcd"):
-            dcd_in = DCDTrajectory(trajectory_file, "r")
+        if fpath_trj.endswith(".dcd"):
+            dcd_in = DCDTrajectory(fpath_trj, "r")
 
             for frame_num, (cell_params, coordinates) in enumerate(dcd_in):
                 print(f"Processing frame {frame_num}")
                 self._update_coordinates(molsets, coordinates)
 
-                current_box = Vec3(cell_params.a, cell_params.b, cell_params.c)
-                cg_molsys = self.create_cg_system(molsets, current_box)
+                #current_box = Vec3(cell_params.a, cell_params.b, cell_params.c)
+                box_out = [cell_params.a, cell_params.b, cell_params.c]
+                cg_molsys = self.create_cg_system(molsets, Vec3(*box_out))
 
                 if frame_num == 0:
-                    output_is_gro = struct_output.endswith(".gro")
+                    output_is_gro = ref_cg_out.endswith(".gro")
                     if output_is_gro:
-                        self._write_output(cg_molsys, current_box, struct_output, 0.1)
+                        self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
                     else:
-                        self._write_output(cg_molsys, current_box, struct_output, 1.0)
+                        self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
                 frame = self._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
@@ -198,7 +203,7 @@ class CoarseGrainer(object):
             if not frames:
                 raise RuntimeError("No frames processed - check input trajectory file")
 
-            dcd_out = DCDTrajectory(output_file, "w")
+            dcd_out = DCDTrajectory(fpath_out, "w")
             print(len(frames))
             dcd_out.write(frames)
             dcd_out.close()
@@ -207,16 +212,16 @@ class CoarseGrainer(object):
             raise ValueError("Unsupported trajectory format. Use .dcd files.")
     # end of CoarseGrainer.coarse_grain_trajectory()
 
-    def coarse_grain_structure(self, structure_file: str,
-                                     output_file: str) -> None:
+    def coarse_grain_structure(self, structure_fname: str,
+                                     fpath_out: str) -> None:
         """
         Coarse grain a single structure file.
 
         Parameters
         ----------
-        structure_file : str
+        structure_fname : str
             Path to input structure (.gro or .pdb format)
-        output_file : str
+        fpath_out : str
             Path where coarse-grained structure will be saved
 
         Notes
@@ -228,12 +233,12 @@ class CoarseGrainer(object):
         - Accounts for scaleing
         """
 
-        input_is_gro = structure_file.lower().endswith(".gro")
-        output_is_gro = output_file.lower().endswith(".gro")
-        if structure_file.endswith(".gro"):
-            reader = groFile(structure_file)
-        elif structure_file.endswith(".pdb"):
-            reader = pdbFile(structure_file)
+        ref_is_gro = structure_fname.lower().endswith(".gro")
+        output_is_gro = fpath_out.lower().endswith(".gro")
+        if structure_fname.endswith(".gro"):
+            reader = groFile(structure_fname)
+        elif structure_fname.endswith(".pdb"):
+            reader = pdbFile(structure_fname)
         else:
             raise ValueError(
                 "Unsupported structure file format. Use .gro or .pdb files."
@@ -250,20 +255,22 @@ class CoarseGrainer(object):
             resids=("ALL",),
         )
         if not success:
-            raise RuntimeError(f"Failed to read structure file: {structure_file}")
-        if input_is_gro:
+            raise RuntimeError(f"Failed to read structure file: {structure_fname}")
+        if ref_is_gro:
             box_half =  Vec3(*box[:3]) * 0.5
             for molset in molsets:
                 for mol in molset:
                     mol.moveBy(-box_half)
+            # nm -> Angstrom
+            #molsys.getRvecsScaled(10.0)
 
-        if input_is_gro:
+        if ref_is_gro:
             lscale_out = 10.0 if not output_is_gro else 1.0
         else:
             lscale_out = 0.1 if output_is_gro else 1.0
 
         cg_molsys = self.create_cg_system(molsets, Vec3(*box[:3]))
-        self._write_output(cg_molsys, box, output_file, lscale_out)
+        self._write_output(cg_molsys, box, fpath_out, lscale_out)
     # end of CoarseGrainer.coarse_grain_structure()
 
     def create_cg_system(self, molsets: List[MoleculeSet],
@@ -333,20 +340,26 @@ class CoarseGrainer(object):
     # end of CoarseGrainer._create_frame()
 
     def _write_output(self, cg_molsys: MolecularSystem,
-                      box: List, output_file: str, lscale_out: float) -> None:
-        if output_file.endswith(".gro"):
-            writer = groFile(output_file, fmode="w")
-        elif output_file.endswith(".pdb"):
-            writer = pdbFile(output_file, fmode="w")
+                      box: List, fpath_out: str, lscale_out: float) -> None:
+        box_out = box.copy()
+        if fpath_out.endswith(".gro"):
+            writer  = groFile(fpath_out, fmode="w")
+            box_out = box[:3].copy()
+            if (len(box) > 5 and
+                any( [ abs(ba - 90.0) > TINY for ba in box[3:6] ] )) :
+                    raise ValueError(f"Unsupported cell type with angles: "
+                                     f"{box[3:6]}")
+        elif fpath_out.endswith(".pdb"):
+            writer = pdbFile(fpath_out, fmode="w")
         else:
             raise ValueError("Unsupported output file format. Use .gro or .pdb files.")
 
         remarks = f"Coarse Grained {cg_molsys.name} System"
         success = writer.writeOutMols(
-            remarks, box, cg_molsys.items, lenscale=lscale_out
+            remarks, box_out, cg_molsys.items, lenscale=lscale_out
         )
         if not success:
-            raise RuntimeError(f"Failed to write output file: {output_file}")
+            raise RuntimeError(f"Failed to write output file: {fpath_out}")
         writer.close()
     # end of _write_output()
 
@@ -361,6 +374,7 @@ class CoarseGrainer(object):
 
         beads = self.mapper.get_beads_for_residue(residue_name)
 
+        n_mass_itp = 0
         for i, bead in enumerate(beads):
             bead_name = bead["name"]
             bead_atoms = bead["atoms"]
@@ -369,6 +383,14 @@ class CoarseGrainer(object):
 
             # AB: what if the calculated bead mass differs from the one set here?
             bead_mass = bead["mass"]
+            is_mass_itp = ( bead_mass > 1.0 )
+            if is_mass_itp:
+                n_mass_itp += 1
+            else:
+                bead_mass = 1.0
+            # AB: if bead["mass"] <= 0.0 (from .itp)
+            # AB: try recalculating bead_mass with atom masses from Chemistry
+            # AB: if that fails, raise Exception!
 
             # print(f"\nProcessing bead {bead_name} # {i+1} :")
             # print("----------------------------------------")
@@ -385,20 +407,27 @@ class CoarseGrainer(object):
 
             bead_mol = Molecule(i, aname=bead_name, atype=bead_type)
 
+            is_bead_elems = True
             ia = 0
             for atom in molecule:
                 if atom.name in bead_atoms:
                     ia += 1
                     # need to get a copy of the original atom as we are going to reweigh it!
                     batom = atom.copy()
-                    batom.isMassElem = atom.isMassElem
-                    belem = "None"
-                    is_elem, elem = Chemistry.isElement(batom.name)
-                    if is_elem:
-                        belem = elem
-                    atom_index = bead_atoms.index(atom.name)
-                    # atom's weight within the bead according to CG map
-                    weight = bead_weights[atom_index]
+                    if not is_mass_itp:
+                        is_bead_elems = (atom.isMassElem and is_bead_elems)
+                        if is_bead_elems:
+                            belem = "None"
+                            is_elem, elem = Chemistry.isElement(batom.name)
+                            if is_elem:
+                                belem = elem
+                            atom_index = bead_atoms.index(atom.name)
+                            # atom's weight within the bead according to CG map
+                            weight = bead_weights[atom_index]
+                            batom.setMass(atom.getMass() * weight)
+                            batom.isMassElem = atom.isMassElem
+                        else:
+                            raise ValueError(f"Bead mass could not be set!")
                     #
                     # need to set atom's mass if it has not been set beforehand (above)
                     # if atom.isMassElem:
@@ -412,8 +441,10 @@ class CoarseGrainer(object):
                     #
                     # reweigh bead's atom according to CG mapping
                     # this only works correctly if atoms' masses have been set beforehand (above)
-                    batom.setMass(atom.getMass() * weight)
+                    #
+                    #batom.setMass(atom.getMass() * weight)
                     bead_mol.addItem(batom)
+                    #
                     # add new reweighed atom to the bead (sub-molecule)
                     # atom_props = '{:>11}{:>6}{:>7}{:>5}{:>10.5}{:>7.3}'.format(ia, \
                     #             batom.name, batom.type, belem, \
@@ -425,23 +456,22 @@ class CoarseGrainer(object):
                     #    f"(isMassElem = {batom.isMassElem})"
                     #)
 
-            # Molecule.getRvec(isupdate=True) updates Molecule's mass while updating its COM and COG
+            # Molecule.getRvec(isupdate=True) updates Molecule's mass
+            # while updating its COM and COG
             bead_rvec = bead_mol.getRvec(isupdate=True)
             bead_mass = bead_mol.getMass()
-            # bead_mass has been already set correctly above due to reweighing of the atoms
-            # bead_mass = self.calculate_bead_mass(bead_atoms, bead_weights)
             cg_atom = Atom(bead_name, bead_type, bead_mass, bead_charge, i, bead_rvec)
-            # cg_atom = Atom(
-            #     bead_name,
-            #     bead_type, # bead["type"],
-            #     bead_mass,
-            #     bead.get("charge", 0.0),
-            #     i,
-            #     bead_rvec
-            # )
             cg_mol.addItem(cg_atom)
             # print(f"\nAdded CG {cg_atom}")
             #print(f"\nAdded CG {cg_atom} with calculated mass {bead_mass}")
+
+        if 0 < n_mass_itp < len(beads):
+            raise Exception(f"Bead masses are inconsistent: "
+                            f"only {n_mass_itp} / {len(beads)} "
+                            f"were set in .itp file)")
+        elif n_mass_itp == 0 :
+            print(f"All bead masses in {cg_mol.name} "
+                  f"were set based on element masses...")
 
         cg_mol.getRvecs(isupdate=True)
         # print(f"\nCreated CG {cg_mol}\n")

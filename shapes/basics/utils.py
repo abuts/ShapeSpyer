@@ -1,11 +1,13 @@
 import logging
 import random
-from typing import List, Union
 from dataclasses import dataclass
+from typing import List, Union
 
 import numpy as np
 
 from shapes.basics.defaults import (
+    CONFIG_BASE,
+    FIELD_BASE,
     FWAV,
     SDLM,
     SDLP,
@@ -14,69 +16,23 @@ from shapes.basics.defaults import (
     SXYZ,
     Fill,
     ShapeOrigin,
-    CONFIG_BASE,
-    FIELD_BASE
 )
-from shapes.basics.globals import HUGE, TINY
 from shapes.basics.functions import pbc
+from shapes.basics.globals import HUGE, TINY
 from shapes.basics.options import Options
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Bilayer
 from shapes.designs.protoshape import Ball, Ring, Rod
-from shapes.ioports import ioconfig, iogro, iopdb, iofield
 from shapes.designs.smiles import Smiles, smlFile
+from shapes.ioports import ioconfig, iofield, iogro, iopdb
 from shapes.ioports.ioxyz import read_mol_xyz
+from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
 from shapes.stage.protomolecule import Molecule
-from shapes.stage.protoatom import Atom
 from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-
-
-def order_species(options: Options, mols_in: List[MoleculeSet]):
-    ##### - Ordering species - START
-    # AB: making sure the order of species is as specified in the input
-    slen = -1
-    if options.output.ext == SPDB:
-        slen = 4
-
-    mols_inp = []
-    for i in range(len(options.molecule.names)):
-        for j in range(len(mols_in)):
-            if slen == 4:
-                if (
-                    (options.molecule.names[i])[:slen]
-                    == (mols_in[j][0].getName())[:slen]
-                ):
-                    mols_inp.append(mols_in[j])
-                    mols_inp[-1].indx = i
-                    break
-            elif options.molecule.names[i] == mols_in[j][0].getName():
-                mols_inp.append(mols_in[j])
-                mols_inp[-1].indx = i
-                break
-    if len(mols_in) != len(mols_inp):
-        raise RuntimeError(
-            "\n Numbers of read-in and expected distinct molecules (species) differ"
-        )
-
-    logger.debug(f"Read-in {mols_in}")
-
-    mols_in = mols_inp
-    ##### - Ordering species - DONE
-
-    logger.debug(f"Ordered {mols_inp}")
-
-    if len(mols_in) > 0:
-        logger.info(
-            f"Read-in M_mols = {len(mols_in)}, "
-            f"Mol_Names = {[mol.name for mol in mols_in[:]]}, "
-            f"N_mols = {[len(molset) for molset in mols_in]}, "
-            f"N_atms = {[len(molset[0]) for molset in mols_in]}, "
-            f"M_atms = {sum(len(mols) for molset in mols_in for mols in molset)}\n"
-        )
 
 
 @dataclass
@@ -86,9 +42,7 @@ class Box:
 
 
 class WriterHandler:
-    def __init__(
-        self, options: Options, rems_add: str = ""
-    ) -> None:
+    def __init__(self, options: Options, rems_add: str = "") -> None:
         self.options = options
         self.dfout = options.output.full_path
         # Remark / comment lines from the input file if any
@@ -123,9 +77,7 @@ class WriterHandler:
         self.rem = f"{pre_rem} coords for molecule set {self.options.molecule.setname[:-1]}{self.rems_add}"
 
     def write_output(  # TODO add to 632-641
-        self,
-        mols_out: List[MoleculeSet],
-        box: Box
+        self, mols_out: List[MoleculeSet], box: Box
     ) -> None:
         self._set_writer()
         if self.writer is not None:
@@ -143,16 +95,25 @@ class ReaderHandler:
         self.mols_in: List[MoleculeSet] = []
         logger.info(f"Created {self.mols_in} - empty input list of species")
 
-
     def _read_sgro(self):
         fgro = iogro.groFile(self.dfinp)
-        fgro.readInMols(self.rems_inp, self.mols_in, self.box.gbox, tuple(self.options.molecule.names), tuple(self.options.molecule.molids))
+        fgro.readInMols(
+            self.rems_inp,
+            self.mols_in,
+            self.box.gbox,
+            tuple(self.options.molecule.names),
+            tuple(self.options.molecule.molids),
+        )
 
         hbox = 0.0
         if len(self.box.gbox) > 0:
             hbox = np.array(self.box.gbox) * 0.5
-            logger.debug("Read-in GRO box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*self.box.gbox) + \
-                    "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox))  # +"\n")
+            logger.debug(
+                "Read-in GRO box: "
+                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*self.box.gbox)
+                + "; "
+                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*hbox)
+            )  # +"\n")
 
             self.box.cbox = np.array(self.box.gbox)
 
@@ -162,13 +123,18 @@ class ReaderHandler:
                 self.box.gbox[1] = 0.0
                 self.box.gbox[2] = 0.0
 
-            logger.debug("Read-in INI box: " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*self.box.gbox) + \
-                    "; " + '({:>8.3f}{:>8.3f}{:>8.3f})'.format(*hbox) + "\n")
+            logger.debug(
+                "Read-in INI box: "
+                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*self.box.gbox)
+                + "; "
+                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*hbox)
+                + "\n"
+            )
 
     def _read_sxyz(self):
-        #TODO: REFACTOR in new style:
-        #TODO: object lists to replace arrays
-        #TODO: reading template molecules for each species from separate files
+        # TODO: REFACTOR in new style:
+        # TODO: object lists to replace arrays
+        # TODO: reading template molecules for each species from separate files
 
         # atms_inp = []
         # atms_inp.append([])
@@ -191,39 +157,61 @@ class ReaderHandler:
         read_mol_xyz(self.dfinp, self.rems_inp, atms_inp, axyz_inp)
 
     def _read_config(self):
-        #MS: currently assumes entire CONFIG file contains a single template molecule
-        #MS: molecule name either taken from user input (if provided) or given default name
-        #TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
+        # MS: currently assumes entire CONFIG file contains a single template molecule
+        # MS: molecule name either taken from user input (if provided) or given default name
+        # TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
         fconf = ioconfig.CONFIGFile(self.dfinp)
-        mol_name = tuple(self.options.molecule.names) if len(self.options.molecule.names) > 0 else ('MOLECULE')
+        mol_name = (
+            tuple(self.options.molecule.names)
+            if len(self.options.molecule.names) > 0
+            else ("MOLECULE")
+        )
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
-        fconf.readInMols(self.rems_inp, self.mols_in, self.box.gbox, mol_name, self.options.shape.ldpd)
+        fconf.readInMols(
+            self.rems_inp,
+            self.mols_in,
+            self.box.gbox,
+            mol_name,
+            self.options.shape.ldpd,
+        )
 
     def _read_field(self):
-        #MS: reads DL_MESO FIELD file to find template molecule
-        #MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
-        #TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
+        # MS: reads DL_MESO FIELD file to find template molecule
+        # MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
+        # TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
 
         ffld = iofield.FIELDFile(self.dfinp)
 
         # rescale positions to nm according to user input
-        ffld.readInMols(self.rems_inp, self.mols_in, self.box.gbox, tuple(self.options.molecule.names), self.options.shape.ldpd)
+        ffld.readInMols(
+            self.rems_inp,
+            self.mols_in,
+            self.box.gbox,
+            tuple(self.options.molecule.names),
+            self.options.shape.ldpd,
+        )
 
     def _read_spdb(self):
         fpdb = iopdb.pdbFile(self.dfinp)
-        
+
         # MS: automatically rescales positions and box size from angstroms to nm
         #     (removes restriction to only use PDB files for bilayers)
-        
-        fpdb.readInMols(self.rems_inp, self.mols_in, self.box.gbox, tuple(self.options.molecule.names), tuple(self.options.molecule.molids))
 
-        #if ishape != 8:  # AB: any better solution?
+        fpdb.readInMols(
+            self.rems_inp,
+            self.mols_in,
+            self.box.gbox,
+            tuple(self.options.molecule.names),
+            tuple(self.options.molecule.molids),
+        )
+
+        # if ishape != 8:  # AB: any better solution?
         #    options.shape.dmin *= 10.0
         #    rmin *= 10.0
-        
+
         #     for mols in mols_in:
         #         for mol in mols:
         #             for atm in mol.items:
@@ -246,8 +234,8 @@ class ReaderHandler:
         elif self.options.input.file[-4:] == SXYZ:
             self._read_sxyz()
         elif (
-            self.options.input.file[:6] == CONFIG_BASE 
-            or self.options.input.file[-4:] == SDLP 
+            self.options.input.file[:6] == CONFIG_BASE
+            or self.options.input.file[-4:] == SDLP
             or self.options.input.file[-4:] == SDLM
         ):
             self._read_config()
@@ -258,9 +246,10 @@ class ReaderHandler:
         else:
             logger.error(
                 f"Unrecongnised input format: '{self.options.output.file}"
-                f"' [no extension => DL_POLY/DL_MESO CONFIG]\n")
+                f"' [no extension => DL_POLY/DL_MESO CONFIG]\n"
+            )
             raise RuntimeError
-        
+
         return self.mols_in
 
 
@@ -343,7 +332,6 @@ class StructurePlacer:
         logger.info(f"MolSys initial Rcog = {rcog}")
 
         self._move_structure(rcom, rcog)
-        
 
     def _move_structure(self, rcom, rcog) -> None:
         # AB: center the system at the origin and apply solvation buffer
@@ -358,7 +346,7 @@ class StructurePlacer:
         # AB: allow for shape_options.abs_slv_buff=0.0 (exactly)
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
-            if self.options.shape.shape.is_bilayer:
+            if self.options.shape.type.is_bilayer:
                 cbox[2] += sbuf * self.rlen
             else:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
@@ -450,22 +438,80 @@ class Generator:
         self.cbox = None
         self.mols_out: List[MoleculeSet] = []
         self.mols_in: List[MoleculeSet] = []
-        logger.info(f"Created {self.mols_out} - empty (output) list of species\n")
+        logger.info(
+            f"Created {self.mols_out} - empty (output) list of species\n"
+        )
         for i in range(options.molecule.npick):
-            self.mols_out.append(MoleculeSet(i, 0, sname=options.molecule.names[i], stype='output'))
-            logger.info(f"Added {self.mols_out[i]} to the output list of species\n")
+            self.mols_out.append(
+                MoleculeSet(
+                    i, 0, sname=options.molecule.names[i], stype="output"
+                )
+            )
+            logger.info(
+                f"Added {self.mols_out[i]} to the output list of species\n"
+            )
 
     def __guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
-        logger.info(f"\n*** Topology guessing based on .gro file (experimental) - START ***")
+        logger.info(
+            "\n*** Topology guessing based on .gro file (experimental) - START ***"
+        )
         #
         self.mols_in[0][0].assignBonds()
         self.mols_in[0][0].guessBondsFromDistances()
         self.mols_in[0][0].guessBondsFromAtomNames()
         #
-        logger.info(f"\n*** Topology guessing based on .gro file (experimental) - END ***\n")
+        logger.info(
+            "\n*** Topology guessing based on .gro file (experimental) - END ***\n"
+        )
         ##### - Figuring out bonding connections within molecule(s) - DONE
+
+    def order_species(self):
+        ##### - Ordering species - START
+        # AB: making sure the order of species is as specified in the input
+        slen = -1
+        if self.options.output.ext == SPDB:
+            slen = 4
+
+        mols_inp = []
+        for i in range(len(self.options.molecule.names)):
+            for j in range(len(self.mols_in)):
+                if slen == 4:
+                    if (
+                        (self.options.molecule.names[i])[:slen]
+                        == (self.mols_in[j][0].getName())[:slen]
+                    ):
+                        mols_inp.append(self.mols_in[j])
+                        mols_inp[-1].indx = i
+                        break
+                elif (
+                    self.options.molecule.names[i]
+                    == self.mols_in[j][0].getName()
+                ):
+                    mols_inp.append(self.mols_in[j])
+                    mols_inp[-1].indx = i
+                    break
+        if len(self.mols_in) != len(mols_inp):
+            raise RuntimeError(
+                "\n Numbers of read-in and expected distinct molecules (species) differ"
+            )
+
+        logger.debug(f"Read-in {self.mols_in}")
+
+        self.mols_in = mols_inp
+        ##### - Ordering species - DONE
+
+        logger.debug(f"Ordered {mols_inp}")
+
+        if len(self.mols_in) > 0:
+            logger.info(
+                f"Read-in M_mols = {len(self.mols_in)}, "
+                f"Mol_Names = {[mol.name for mol in self.mols_in[:]]}, "
+                f"N_mols = {[len(molset) for molset in self.mols_in]}, "
+                f"N_atms = {[len(molset[0]) for molset in self.mols_in]}, "
+                f"M_atms = {sum(len(mols) for molset in self.mols_in for mols in molset)}\n"
+            )
 
     def _gen_waves(
         self, mols_in: List[MoleculeSet], mols_out: List[MoleculeSet]
@@ -718,11 +764,11 @@ class Generator:
 
         else:
             raise RuntimeError(
-                f"Unexpected combination of shape {self.options.shape.shape} "
+                f"Unexpected combination of shape {self.options.shape.type} "
                 f"and fill {self.options.shape.fill}"
             )
 
-        sub = "_" + str(self.options.shape.shape)  # + '_'
+        sub = "_" + str(self.options.shape.type)  # + '_'
         sfx += str(sum([len(ms) for ms in mols_out]))
         self.writer_handler.dfout = self.writer_handler.dfout.replace(
             sub, sub + "_" + sfx
@@ -735,7 +781,7 @@ class Generator:
         rmin = ballO.getRint()
         if abs(rmin - rmin0) > TINY and self.options.shape.lring < 2:
             # AB: in case '--cavr' option was provided and rmin changed
-            subr = "_" + str(self.options.shape.shape) + "_cr"
+            subr = "_" + str(self.options.shape.type) + "_cr"
             if subr in self.writer_handler.dfout:
                 rm = round(rmin * 10.0, 2)
                 srm = "{:<5}".format(rm).strip().rstrip("0")
@@ -823,7 +869,7 @@ class Generator:
             )
             sfx = "nmf"
 
-        sub = "_" + str(self.options.shape.shape)  # + '_'
+        sub = "_" + str(self.options.shape.type)  # + '_'
         sfx += str(sum([len(ms) for ms in mols_out]))
         self.writer_handler.dfout = self.writer_handler.dfout.replace(
             sub, sub + "_" + sfx
@@ -836,7 +882,7 @@ class Generator:
         rmin = ballO.getRint()
         if abs(rmin - rmin0) > TINY and self.options.shape.lring < 2:
             # AB: in case '--cavr' option was provided and rmin changed
-            subr = "_" + str(self.options.shape.shape) + "_cr"
+            subr = "_" + str(self.options.shape.type) + "_cr"
             if subr in self.writer_handler.dfout:
                 rm = round(rmin * 10.0, 2)
                 srm = "{:<5}".format(rm).strip().rstrip("0")
@@ -946,7 +992,7 @@ class Generator:
             alpha=self.options.shape.alpha,
             theta=self.options.shape.theta,
             hbuf=self.options.shape.slv_buff,
-            ishape=self.options.shape.shape.ishape,
+            ishape=self.options.shape.type.ishape,
         )
         for mols in mols_out:
             logger.debug(f"{mols}, {len(mols)}")
@@ -993,7 +1039,7 @@ class Generator:
             )
             options.molecule.mext = []
             isreset_mext = True
-        if options.shape.shape.is_backboned:
+        if options.shape.type.is_backboned:
             # AB: figure out the (back-)bone vectors for all species where needed
             for m in range(len(mols_in)):
                 # AB: assuming atom indexing starts from 'head-group'
@@ -1074,30 +1120,38 @@ class Generator:
         if ovec is None:
             ovec = Vec3()
 
-        if self.options.shape.shape.is_waves:
+        if self.options.shape.type.is_waves:
             self._gen_waves(self.mols_in, self.mols_out)
 
-        elif self.options.shape.shape.is_vesicle:
-            self._gen_vesicle(self.mols_in, self.mols_out, self.options.shape.cavr, ovec)
+        elif self.options.shape.type.is_vesicle:
+            self._gen_vesicle(
+                self.mols_in, self.mols_out, self.options.shape.cavr, ovec
+            )
 
-        elif self.options.shape.shape.is_ball:
-            self._gen_ball(self.mols_in, self.mols_out, self.options.shape.cavr, ovec)
+        elif self.options.shape.type.is_ball:
+            self._gen_ball(
+                self.mols_in, self.mols_out, self.options.shape.cavr, ovec
+            )
 
-        elif self.options.shape.shape.is_rod:
-            self._gen_rod(self.mols_in, self.mols_out, self.options.shape.cavr, ovec)
+        elif self.options.shape.type.is_rod:
+            self._gen_rod(
+                self.mols_in, self.mols_out, self.options.shape.cavr, ovec
+            )
 
-        elif self.options.shape.shape.is_bilayer:
+        elif self.options.shape.type.is_bilayer:
             self._gen_bilayer(self.mols_in, self.mols_out)
 
-        elif self.options.shape.shape.is_lattice:
+        elif self.options.shape.type.is_lattice:
             self._gen_lattice(self.mols_in, self.mols_out, ovec)
 
-        elif self.options.shape.shape.is_ring:
-            self._gen_ring(self.mols_in, self.mols_out, self.options.shape.cavr, ovec)
+        elif self.options.shape.type.is_ring:
+            self._gen_ring(
+                self.mols_in, self.mols_out, self.options.shape.cavr, ovec
+            )
 
         else:
             logger.warning(
-                f"The shape {self.options.shape.shape} is unknown to the generator"
+                f"The shape {self.options.shape.type} is unknown to the generator"
             )
 
         logger.info(
@@ -1108,7 +1162,7 @@ class Generator:
         )
 
         ##### - Structure placement - START
-        if not self.options.shape.shape.is_lattice:      
+        if not self.options.shape.type.is_lattice:
             placer = StructurePlacer(self.mols_out, self.box, self.options)
             placer.place()
         ##### - Structure placement - DONE
@@ -1119,7 +1173,7 @@ class Generator:
         self.mols_in = self.reader_handler.read_input(self.box)
 
     def generate_smiles(self):
-        """ Modifies mols_out"""
+        """Modifies mols_out"""
         if not self.options.input.smiles:
             logger.error("Can't generate smiles with non-smiles input")
         # SMILES style input for molecules to be generated from scratch
@@ -1129,26 +1183,30 @@ class Generator:
 
         fsml = smlFile(self.options.input.full_path)
         fsml.readInSmiles(
-            rems_inp, 
-            smiles, 
-            snames, 
+            rems_inp,
+            smiles,
+            snames,
             self.box.gbox,
-            self.options.molecule.names, 
-            self.options.molecule.molids
-        ) #, verbose=True)
+            self.options.molecule.names,
+            self.options.molecule.molids,
+        )  # , verbose=True)
 
         # if options.output.ext == SGRO:
         #    rscale = 0.1  # angstrom -> nm
 
         if len(self.options.molecule.dbkinks) > 0:
-            logger.info(f"Will generate molecules from scratch with SMILES: {smiles} "
-                    f"with double bond 'kinks' for atoms {self.options.molecule.dbkinks}\n")
+            logger.info(
+                f"Will generate molecules from scratch with SMILES: {smiles} "
+                f"with double bond 'kinks' for atoms {self.options.molecule.dbkinks}\n"
+            )
         else:
-            logger.info(f"Will generate molecules from scratch with SMILES: {smiles} "
-                    f"without double bond 'kinks'\n")
+            logger.info(
+                f"Will generate molecules from scratch with SMILES: {smiles} "
+                f"without double bond 'kinks'\n"
+            )
 
         for i in range(len(smiles)):
-            smile = ''
+            smile = ""
             if isinstance(smiles[i], list):
                 # AB: in case of more than one SMILES string
                 for j in range(len(smiles[i])):
@@ -1157,84 +1215,123 @@ class Generator:
                     smlnm = smiles[i][j][1]
                     chemf = smiles[i][j][2]
 
-                    if j == 0:  # create only one MoleculeSet per chemical formula
-                        self.mols_out.append(MoleculeSet(i, 0, sname=smlnm, stype='output'))
-                        logger.debug(f"Added {self.mols_out[i]} to the output list of species")
+                    if (
+                        j == 0
+                    ):  # create only one MoleculeSet per chemical formula
+                        self.mols_out.append(
+                            MoleculeSet(i, 0, sname=smlnm, stype="output")
+                        )
+                        logger.debug(
+                            f"Added {self.mols_out[i]} to the output list of species"
+                        )
 
-                    logger.debug(f"\nCalling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
-                    self.mols_out[i].addItem(Smiles(smile = smile, name = smlnm).getMolecule(smile = smile,
-                                                                                        aname = smlnm[:5],
-                                                                                        sdkinks = self.options.molecule.dbkinks,
-                                                                                        putHatoms = True,
-                                                                                        withTopology = False, #True,
-                                                                                        alignZ = self.options.shape.alignz,
-                                                                                        verbose = False))
-                    logger.debug(f"\n Added new molecule {i} based on SMILES '{smile}' \n"
-                            f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n")
-                    #self.mols_out[i][-1].refresh() #updateRvecs()
-                    #print(f"\n{sname}::main(): Refreshed molecule {i} based on SMILES '{smile}' \n"
+                    logger.debug(
+                        f"\nCalling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n"
+                    )
+                    self.mols_out[i].addItem(
+                        Smiles(smile=smile, name=smlnm).getMolecule(
+                            smile=smile,
+                            aname=smlnm[:5],
+                            sdkinks=self.options.molecule.dbkinks,
+                            putHatoms=True,
+                            withTopology=False,  # True,
+                            alignZ=self.options.shape.alignz,
+                            verbose=False,
+                        )
+                    )
+                    logger.debug(
+                        f"\n Added new molecule {i} based on SMILES '{smile}' \n"
+                        f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n"
+                    )
+                    # self.mols_out[i][-1].refresh() #updateRvecs()
+                    # print(f"\n{sname}::main(): Refreshed molecule {i} based on SMILES '{smile}' \n"
                     #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n")
-                    #sys.exit(0)
+                    # sys.exit(0)
             else:
                 # AB: in case of only one SMILES string (seems to be deprecated)
                 smile = smiles[i][0]
                 smlnm = smiles[i][1]
                 chemf = smiles[i][2]
 
-                self.mols_out.append(MoleculeSet(0, 0, sname=smlnm, stype='output'))
-                logger.info(f"Added {self.mols_out[i]} to the output list of species")
+                self.mols_out.append(
+                    MoleculeSet(0, 0, sname=smlnm, stype="output")
+                )
+                logger.info(
+                    f"Added {self.mols_out[i]} to the output list of species"
+                )
 
-                logger.debug(f"\n Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n")
-                self.mols_out[i].addItem(Smiles(smile = smile, name = smlnm).getMolecule(smile = smile,
-                                                                                    aname = smlnm[:5],
-                                                                                    sdkinks = self.options.molecule.dbkinks,
-                                                                                    putHatoms = True,
-                                                                                    verbose = False))
-                logger.debug(f"\n Added new molecule {i} based on SMILES '{smile}' - \n"
-                        f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n")
+                logger.debug(
+                    f"\n Calling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n"
+                )
+                self.mols_out[i].addItem(
+                    Smiles(smile=smile, name=smlnm).getMolecule(
+                        smile=smile,
+                        aname=smlnm[:5],
+                        sdkinks=self.options.molecule.dbkinks,
+                        putHatoms=True,
+                        verbose=False,
+                    )
+                )
+                logger.debug(
+                    f"\n Added new molecule {i} based on SMILES '{smile}' - \n"
+                    f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n"
+                )
         placer = StructurePlacer(self.mols_out, self.box, self.options)
         placer.place()
 
     def generate_shape(self):
-        if self.options.shape.shape.is_dens or self.options.shape.shape.is_smiles:
+        if (
+            self.options.shape.type.is_dens
+            or self.options.shape.type.is_smiles
+        ):
             logger.error("Wrong input to generate shape")
             return
-        
+
         order_species(self.options, self.mols_in)
 
         self._generate_from_molset()
 
     def generate_densities(self):
-        if not self.options.shape.shape.is_dens:
+        if not self.options.shape.type.is_dens:
             logger.error("Wrong input to generate densities")
             return
-        
+
         order_species(self.options, self.mols_in)
 
-            #and isinstance(options.shape.density_names, list) \
-            #and len(options.shape.density_names) > 0:
-        
-        logger.debug(f"\nDensNames = {self.options.shape.density_names} - "
-                f"doing density calcs ...")
+        # and isinstance(options.shape.density_names, list) \
+        # and len(options.shape.density_names) > 0:
+
+        logger.debug(
+            f"\nDensNames = {self.options.shape.density_names} - "
+            f"doing density calcs ..."
+        )
 
         rgrid = self.options.shape.dens_range
 
-        molsys = MolecularSystem(sname='mols_inp', stype='input',
-                        molsets=self.mols_in, vbox=list(self.box.gbox[:3]))
+        molsys = MolecularSystem(
+            sname="mols_inp",
+            stype="input",
+            molsets=self.mols_in,
+            vbox=list(self.box.gbox[:3]),
+        )
 
         mtot = molsys.getMass()
         isElemMass = molsys.setMassElems()
         if not isElemMass:
-            logger.info(f"\nMolSys failed to reset mass (a.u.) of all "
-                    f"{int(mtot)} atoms -> {molsys.getMass()} "
-                    f"(isMassElems = {molsys.isMassElems})")
+            logger.info(
+                f"\nMolSys failed to reset mass (a.u.) of all "
+                f"{int(mtot)} atoms -> {molsys.getMass()} "
+                f"(isMassElems = {molsys.isMassElems})"
+            )
         else:
-            logger.info(f"\nMolSys resetting mass (a.u.) of all "
-                    f"{int(mtot)} atoms -> {molsys.getMass()} "
-                    f"(isMassElems = {molsys.isMassElems})")
+            logger.info(
+                f"\nMolSys resetting mass (a.u.) of all "
+                f"{int(mtot)} atoms -> {molsys.getMass()} "
+                f"(isMassElems = {molsys.isMassElems})"
+            )
 
-        #if options.input.file[-4:] == SGRO:
-        #rcom, rcog = molsys.getRvecs(isupdate=True)
+        # if options.input.file[-4:] == SGRO:
+        # rcom, rcog = molsys.getRvecs(isupdate=True)
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
         logger.debug(f"\nMolSys(inp) initial Rcom[0] = {rcom}")
@@ -1252,7 +1349,7 @@ class Generator:
 
         # box.cbox = bbox.copy()
         # box0 = box.cbox.copy()
-        hbox = Vec3(*self.box.gbox)*0.5
+        hbox = Vec3(*self.box.gbox) * 0.5
 
         molsys.moveBy(-hbox)
 
@@ -1265,10 +1362,10 @@ class Generator:
         logger.debug(f"\nMolSys(inp) initial Rcom[:] = {rcom}")
         logger.debug(f"MolSys(inp) initial Rcog[:] = {rcog}")
 
-        if self.options.molecule.names[-1] == 'TIP3':
+        if self.options.molecule.names[-1] == "TIP3":
             rcom_pbc = Vec3()
             rcog_pbc = Vec3()
-            mass_mset= 0.0
+            mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 # AB: testing / debugging
                 # rcom_mset = Vec3()
@@ -1280,11 +1377,15 @@ class Generator:
                 # rcom_mset /= molset.getMass()
                 # rcog_mset /= float(len(molset.items))
 
-                rcom0, rcog0 = molset.items[0].getRvecs(isupdate=True, box=self.box.cbox, isMolPBC=True)
+                rcom0, rcog0 = molset.items[0].getRvecs(
+                    isupdate=True, box=self.box.cbox, isMolPBC=True
+                )
                 rcom_mset = rcom0.copy() * molset.items[0].getMass()
                 rcog_mset = rcog0.copy()
                 for mol in molset[1:]:
-                    rcom, rcog = mol.getRvecs(isupdate=True, box=self.box.cbox, isMolPBC=True)
+                    rcom, rcog = mol.getRvecs(
+                        isupdate=True, box=self.box.cbox, isMolPBC=True
+                    )
                     rvec = rcom0 + pbc(rcom - rcom0, self.box.cbox)
                     rcom0 = rcom.copy()
                     mol.moveBy(rvec - rcom)
@@ -1293,13 +1394,17 @@ class Generator:
                 rcom_mset /= molset.getMass()
                 rcog_mset /= float(len(molset.items))
 
-                #rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
-                logger.debug(f"\nMolSet *PBC* Rcom[{im}] = {rcom_mset} "
-                        f"for {molset.name} of {molset.getMass()} m.a.u.- initial")
-                logger.debug(f"MolSet *PBC* Rcog[{im}] = {rcog_mset} "
-                        f"for {molset.name} of {molset.nitems} atoms  - initial")
+                # rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
+                logger.debug(
+                    f"\nMolSet *PBC* Rcom[{im}] = {rcom_mset} "
+                    f"for {molset.name} of {molset.getMass()} m.a.u.- initial"
+                )
+                logger.debug(
+                    f"MolSet *PBC* Rcog[{im}] = {rcog_mset} "
+                    f"for {molset.name} of {molset.nitems} atoms  - initial"
+                )
 
-                mass_mset+= molset.getMass()
+                mass_mset += molset.getMass()
                 rcom_pbc += rcom_mset * molset.getMass()
                 rcog_pbc += rcog_mset
             rcom_pbc /= mass_mset
@@ -1307,17 +1412,23 @@ class Generator:
             logger.debug(f"\nMolSet *PBC* Rcom[:] = {rcom_pbc} - initial")
             logger.debug(f"MolSet *PBC* Rcog[:] = {rcog_pbc} - initial")
         else:
-            rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=self.box.cbox)#, isMolPBC=True)
+            rcom_pbc, rcog_pbc = molsys.getRvecs(
+                isupdate=True, box=self.box.cbox
+            )  # , isMolPBC=True)
             logger.debug(f"\nMolSys *PBC* Rcom = {rcom_pbc} - initial")
             logger.debug(f"MolSys *PBC* Rcog = {rcog_pbc} - initial")
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.box.cbox)
-        logger.info(f"\nMolSys *PBC* Rcom = {rpbc} "
-                f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} ")
+        logger.info(
+            f"\nMolSys *PBC* Rcom = {rpbc} "
+            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} "
+        )
         rpbc = molsys.getRcogPBC(self.box.cbox)
-        logger.info(f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} "
-                f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} ")
+        logger.info(
+            f"{sname}::main(): MolSys *PBC* Rcog = {rpbc} "
+            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} "
+        )
 
         if self.options.shape.origin is ShapeOrigin.COB:
             org = hbox
@@ -1331,23 +1442,33 @@ class Generator:
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.box.cbox)
-        logger.info(f"\nMolSys *PBC* Rcom = {rpbc} "
-                f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} ")
+        logger.info(
+            f"\nMolSys *PBC* Rcom = {rpbc} "
+            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} "
+        )
         rpbc = molsys.getRcogPBC(self.box.cbox)
-        logger.info(f"MolSys *PBC* Rcog = {rpbc} "
-                f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} ")
+        logger.info(
+            f"MolSys *PBC* Rcog = {rpbc} "
+            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} "
+        )
 
-        if self.options.molecule.names[-1] == 'TIP3':
+        if self.options.molecule.names[-1] == "TIP3":
             rcom_pbc = Vec3()
             rcog_pbc = Vec3()
-            mass_mset= 0.0
+            mass_mset = 0.0
             for im, molset in enumerate(molsys.items[1:]):
-                rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=self.box.cbox, isMolPBC=True)
-                logger.debug(f"\nMolSet *PBC* Rcom[{im}] = {rcom_mset} "
-                        f"for {molset.name} of {molset.getMass()} m.a.u.- final")
-                logger.debug(f"MolSet *PBC* Rcog[{im}] = {rcog_mset} "
-                        f"for {molset.name} of {molset.nitems} atoms - final")
-                mass_mset+= molset.getMass()
+                rcom_mset, rcog_mset = molset.getRvecs(
+                    isupdate=True, box=self.box.cbox, isMolPBC=True
+                )
+                logger.debug(
+                    f"\nMolSet *PBC* Rcom[{im}] = {rcom_mset} "
+                    f"for {molset.name} of {molset.getMass()} m.a.u.- final"
+                )
+                logger.debug(
+                    f"MolSet *PBC* Rcog[{im}] = {rcog_mset} "
+                    f"for {molset.name} of {molset.nitems} atoms - final"
+                )
+                mass_mset += molset.getMass()
                 rcom_pbc += rcom_mset * molset.getMass()
                 rcog_pbc += rcog_mset
             rcom_pbc /= mass_mset
@@ -1355,7 +1476,9 @@ class Generator:
             logger.info(f"\nMolSet *PBC* R'com[:] = {rcom_pbc} - final")
             logger.info(f"MolSet *PBC* R'cog[:] = {rcog_pbc} - final")
         else:
-            rcom_pbc, rcog_pbc = molsys.getRvecs(isupdate=True, box=self.box.cbox, isMolPBC=True)
+            rcom_pbc, rcog_pbc = molsys.getRvecs(
+                isupdate=True, box=self.box.cbox, isMolPBC=True
+            )
             logger.info(f"\nMolSys *PBC* R'com = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog = {rcog_pbc} - final")
 
@@ -1366,34 +1489,53 @@ class Generator:
         print(f"MolSys *PBC* Rcog = {rpbc} - total")
 
         inpName = self.options.input.file[:-4]
-        sframe  = ''
-        if 'frame' in inpName:
-            iframe = inpName.find('frame')
-            sframe = '_'+inpName[iframe:]
-            inpName= inpName[:iframe]
+        sframe = ""
+        if "frame" in inpName:
+            iframe = inpName.find("frame")
+            sframe = "_" + inpName[iframe:]
+            inpName = inpName[:iframe]
 
-        fsfx = 'Rc'+str(rgrid[0])+'-'+str(rgrid[1])+'-'+str(rgrid[2])+'nm_' + self.options.shape.origin.name.lower()
-        if 'msys' in self.options.shape.density_names:
-            inpName += fsfx+'_msys'+sframe
-            self.options.shape.density_names.remove('msys')
-            molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
-                                    clist=self.options.molecule.names,
-                                    dlist=self.options.shape.density_names,
-                                    bname=inpName)
-                                    #bname=options.input.file[:-4]+fsfx+'_msys')
-        if 'mset' in self.options.shape.density_names:
-            inpName += fsfx+'_mset_' #+molset.name+sframe
-            self.options.shape.density_names.remove('mset')
+        fsfx = (
+            "Rc"
+            + str(rgrid[0])
+            + "-"
+            + str(rgrid[1])
+            + "-"
+            + str(rgrid[2])
+            + "nm_"
+            + self.options.shape.origin.name.lower()
+        )
+        if "msys" in self.options.shape.density_names:
+            inpName += fsfx + "_msys" + sframe
+            self.options.shape.density_names.remove("msys")
+            molsys.radialDensities(
+                rorg=org,
+                rmin=rgrid[1],
+                rmax=rgrid[0],
+                dbin=rgrid[2],
+                clist=self.options.molecule.names,
+                dlist=self.options.shape.density_names,
+                bname=inpName,
+            )
+            # bname=options.input.file[:-4]+fsfx+'_msys')
+        if "mset" in self.options.shape.density_names:
+            inpName += fsfx + "_mset_"  # +molset.name+sframe
+            self.options.shape.density_names.remove("mset")
             for molset in molsys.items:
                 inpNameSet = inpName + molset.name + sframe
-                molsys.radialDensities(rorg=org, rmin=rgrid[1], rmax=rgrid[0], dbin=rgrid[2],
-                                        clist=self.options.molecule.names,
-                                        dlist=self.options.shape.density_names,
-                                        bname=inpNameSet)
-                                        #bname=options.input.file[:-4]+fsfx+'_mset_'+molset.name)
+                molsys.radialDensities(
+                    rorg=org,
+                    rmin=rgrid[1],
+                    rmax=rgrid[0],
+                    dbin=rgrid[2],
+                    clist=self.options.molecule.names,
+                    dlist=self.options.shape.density_names,
+                    bname=inpNameSet,
+                )
+                # bname=options.input.file[:-4]+fsfx+'_mset_'+molset.name)
 
         self.mols_out = molsys.items
-        self.writer_handler.dfout.replace('.gro', '_PBCmols.gro')
+        self.writer_handler.dfout.replace(".gro", "_PBCmols.gro")
 
     def dump_file(self):
         self.writer_handler.write_output(self.mols_out, self.box)

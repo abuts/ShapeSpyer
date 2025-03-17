@@ -169,7 +169,7 @@ class ValidatedAttrs:
         return self._invalid_attributes.copy()
 
 
-class Shape:
+class ShapeType:
     """This class is dedicated for shape logic checks. The shapes are listed in
     a ``shapes.basics.options.ShapeName`` class.
     """
@@ -449,7 +449,7 @@ class ShapeOptions(ValidatedAttrs):
     theta : float
         initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator'
         ring (0,...,180)
-    shape : Shape
+    shape : ShapeType
         geometrical shape to create
     dmin : float
         minimum distance between 'bone' atoms in the generated structure
@@ -525,7 +525,7 @@ class ShapeOptions(ValidatedAttrs):
     def __init__(self) -> None:
         """Constructor method"""
         super().__init__()
-        self.__shape = Shape()
+        self.__shape = ShapeType()
         self.__dmin = Defaults.Other.MIN_DIST
         self.__fill = Defaults.Shape.FILL
         self.__nstep: int = Defaults.Shape.NSTEP
@@ -557,32 +557,32 @@ class ShapeOptions(ValidatedAttrs):
         self.__random = Defaults.Flags.RANDOM
 
         self._register_dependency(
-            "shape", "dmin", "cavr", "random", "layers", "fill"
+            "type", "dmin", "cavr", "random", "layers", "fill"
         )
-        self._register_dependency("layers", "shape")
+        self._register_dependency("layers", "type")
         self._register_dependency("fill", "cavr")
         self._register_dependency("dmin", "cavr")
 
     @property
-    def shape(self) -> Shape:
-        """Shape property
+    def type(self) -> ShapeType:
+        """Shape type property
 
         Returns
         -------
-        Shape
-            Shape instance
+        ShapeType
+            ShapeType instance
         """
         return self.__shape
 
-    @shape.setter
-    def shape(self, value: Shape) -> None:
-        """Shape property setter. Ball shape defaults to vesicle if layers is
+    @type.setter
+    def type(self, value: ShapeType) -> None:
+        """Shape type property setter. Ball shape defaults to vesicle if layers is
         set to 2
 
         Parameters
         ----------
-        value : Shape
-            New Shape instance
+        value : ShapeType
+            New ShapeType instance
         """
         if self.layers[0] == 2 and value.is_ball:
             value.name = ShapeName.VES
@@ -590,7 +590,7 @@ class ShapeOptions(ValidatedAttrs):
                 f"Requested number of layers {self.layers[0]} > 1 "
                 "for 'ball' shape -> reset to 'ves' (vesicle) shape!.."
             )
-            self._notify_updated_attributes("shape")
+            self._notify_updated_attributes("type")
         self.__shape = value
 
     @property
@@ -614,7 +614,7 @@ class ShapeOptions(ValidatedAttrs):
         value : float
             minimum distance between 'bone' atoms in the generated structure
         """
-        if self.shape.is_waves:
+        if self.type.is_waves:
             self.__dmin = 0.7
             self._notify_updated_attributes("dmin")
         else:
@@ -682,12 +682,12 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the ``shape`` {rings*/area/fibo/mesh}
+        """Type of molecules' placement for filling in the ``type`` {rings*/area/fibo/mesh}
 
         Returns
         -------
         Fill
-            type of molecules' placement for filling in the ``shape`` {rings*/area/fibo/mesh}
+            type of molecules' placement for filling in the ``type`` {rings*/area/fibo/mesh}
         """
         return self.__fill
 
@@ -708,7 +708,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if isinstance(value, str):
             value = Fill[value.upper()]
-        if self.shape.is_spherical and value not in (
+        if self.type.is_spherical and value not in (
             Fill.RINGS,
             Fill.RINGS0,
             Fill.FIBO,
@@ -762,7 +762,7 @@ class ShapeOptions(ValidatedAttrs):
                 "Nmols cannot be set for Fill values other than FIBO"
             )
 
-        if not self.shape.is_partially_spherical:
+        if not self.type.is_partially_spherical:
             raise ValueError(
                 "Nmols can only be set for a spherical or a partially spherical shape"
             )
@@ -815,7 +815,7 @@ class ShapeOptions(ValidatedAttrs):
                 "Lring cannot be set for Fill values other than Rings or Rings0"
             )
 
-        if not self.shape.is_partially_spherical:
+        if not self.type.is_partially_spherical:
             raise ValueError(
                 "Lring can only be set for a spherical or a partially spherical shape"
             )
@@ -836,7 +836,7 @@ class ShapeOptions(ValidatedAttrs):
             Is a shape marked to be a 'pinned-through' ball or vesicle,
             i.e. with holes on its sides (ad hoc)
         """
-        return self.shape.is_partially_spherical and self.shape.is_pinned
+        return self.type.is_partially_spherical and self.type.is_pinned
 
     @property
     def random(self) -> bool:
@@ -862,7 +862,7 @@ class ShapeOptions(ValidatedAttrs):
             Flag for random population of molecular species in a multicomponent
             structure (the only option for now)
         """
-        if not self.shape.can_have_fracs:
+        if not self.type.can_have_fracs:
             self.__random = False
             self._notify_updated_attributes("random")
         else:
@@ -917,14 +917,14 @@ class ShapeOptions(ValidatedAttrs):
                     break
 
         if new_vals[0] > 1 and not (
-            self.shape.is_vesicle and not self.shape.is_pinned
+            self.type.is_vesicle and not self.type.is_pinned
         ):
             new_vals[0] = 1
             self._notify_updated_attributes("layers")
         elif (
             new_vals[0] <= 1
-            and self.shape.is_vesicle
-            and not self.shape.is_pinned
+            and self.type.is_vesicle
+            and not self.type.is_pinned
         ):
             new_vals[0] = 2
             self._notify_updated_attributes("layers")
@@ -1041,13 +1041,13 @@ class MoleculeOptions:
             self.npick = mpick
 
         if (
-            not shape_options.shape.is_lattice
+            not shape_options.type.is_lattice
             and len(self.names) == 0
             and len(self.molids) == 0
         ):
             raise ValueError("Either molids or rnames have to be specified")
 
-        if not shape_options.shape.can_have_fracs:
+        if not shape_options.type.can_have_fracs:
             self.fracs = []
 
         sfrc = ""
@@ -1166,12 +1166,12 @@ class InputOptions:
         #   print(f"Using input file: '"+finp+"'\n")
 
         if iext == SSML:
-            if shape_options.shape.is_smiles:
+            if shape_options.type.is_smiles:
                 self.smiles = True
             else:
                 raise ValueError(
                     f"Unsupported input file-name: '{self.file}' for shape "
-                    f"'{shape_options.shape}' - try '-i smiles.sml -s smiles' ...\n"
+                    f"'{shape_options.type}' - try '-i smiles.sml -s smiles' ...\n"
                 )
 
         if not os.path.isdir(self.path):
@@ -1339,7 +1339,7 @@ class OutputOptions:
                 self.base = self.base + "_rnd"
 
             # AB: add unique solute (residue) names as a suffix to the output file name
-            self.base += f"_{s_opts.shape}"
+            self.base += f"_{s_opts.type}"
 
             # AB: commenting this out because npick should be deprecated as an input parameter
             # AB: npick is now determined from the lengths of input lists, so is still used 'internally'
@@ -1360,9 +1360,9 @@ class OutputOptions:
             #         self.base = self.base + '_np' + str(m_opts.npick) + '_lr' + str(s_opts.lring))
             # elif ishape in {-1,-2}:
 
-            if s_opts.shape.is_smiles or s_opts.shape.is_waves:
+            if s_opts.type.is_smiles or s_opts.type.is_waves:
                 pass
-            elif s_opts.shape.is_bilayer:
+            elif s_opts.type.is_bilayer:
                 self.base = (
                     self.base
                     + "_ns"
@@ -1370,7 +1370,7 @@ class OutputOptions:
                     + "_zsep"
                     + str(s_opts.zsep)
                 )
-            elif s_opts.shape.is_lattice:
+            elif s_opts.type.is_lattice:
                 self.base = (
                     self.base
                     + "_lat"
@@ -1385,7 +1385,7 @@ class OutputOptions:
                     self.base = self.base + "_lr" + str(s_opts.lring)
                 if s_opts.layers[0] > 2:
                     self.base = self.base + "_ml" + str(s_opts.layers[0])
-                elif not s_opts.shape.is_vesicle and s_opts.layers[0] > 1:
+                elif not s_opts.type.is_vesicle and s_opts.layers[0] > 1:
                     self.base = self.base + "_ml" + str(s_opts.layers[0])
             else:
                 rm = round(s_opts.cavr * 10.0, 2)
@@ -1566,7 +1566,7 @@ class OptionsSerDes:
                 sdk.Molecule.NPICK: mol_options.npick,
             },
             sdk.SHAPE: {
-                sdk.Shape.TYPE: str(shape_options.shape).lower(),
+                sdk.Shape.TYPE: str(shape_options.type).lower(),
                 sdk.Shape.CAVR: shape_options.cavr,
                 sdk.Shape.LRING: shape_options.lring,
                 sdk.Shape.TURNS: shape_options.turns,
@@ -1703,7 +1703,7 @@ class OptionsSerDes:
         shape_options = ShapeOptions()
         shape = options.get(sdk.SHAPE, {})
         if shape.get(sdk.Shape.TYPE):
-            shape_options.shape = Shape(shape.get(sdk.Shape.TYPE))
+            shape_options.type = ShapeType(shape.get(sdk.Shape.TYPE))
         shape_options.cavr = shape.get(sdk.Shape.CAVR, Defaults.Shape.CAVR)
         shape_options.turns = shape.get(sdk.Shape.TURNS, Defaults.Shape.TURNS)
         layers = shape.get(sdk.Shape.LAYERS, Defaults.Shape.LAYERS)

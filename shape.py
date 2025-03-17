@@ -44,14 +44,10 @@ import os
 import sys
 from typing import List
 
-
+from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import OptionsSerDes
 from shapes.basics.utils import Generator
-from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
-
-
-
 
 print("\n##################################################")
 print("#                                                #")
@@ -67,14 +63,15 @@ logger = logging.getLogger(__name__)
 
 ### MAIN ###
 
+
 def main(argv: List[str]):
     # Molecule.readSF(argv[1])
     # sys.exit(0)
 
-##### - COMMAND-LINE / YAML INPUT / HELP - START
+    ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
     inpPars = InputParser()
-    
+
     logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
         options = inpPars.parseCLI(argv)
@@ -85,16 +82,18 @@ def main(argv: List[str]):
         logger.error(f"Try '{os.path.basename(argv[0])} --help'\n")
         sys.exit(1)
     logger.info("Parsing input parameters - DONE")
-##### - COMMAND-LINE / YAML INPUT / HELP - END
+    ##### - COMMAND-LINE / YAML INPUT / HELP - END
 
-##### - ARGUMENTS ANALYSIS - START
+    ##### - ARGUMENTS ANALYSIS - START
     # AB: retain the sign only in options.shape.slv_buff
     # options.shape.abs_slv_buff = abs(options.shape.slv_buff) # nm - rescale for Angstroems!
 
-    logger.info(f"Check globals & defaults:\n"
-          f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
-          f"BUFF = {options.shape.abs_slv_buff}, DMIN = {options.shape.dmin}, "
-          f"RMIN = {options.shape.cavr},\n")
+    logger.info(
+        f"Check globals & defaults:\n"
+        f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
+        f"BUFF = {options.shape.abs_slv_buff}, DMIN = {options.shape.dmin}, "
+        f"RMIN = {options.shape.cavr},\n"
+    )
     logger.info(
         f"Requested molecule names and ids: { options.molecule.names} -> "
         f"{options.molecule.resnm} & {options.molecule.molids} -> "
@@ -104,32 +103,43 @@ def main(argv: List[str]):
         f"Requested molecule 'bone' indices: {options.molecule.mint} ... "
         f"{options.molecule.mext} & ({options.molecule.npick})\n"
     )
-    logger.info(f"Using Nmol = {max(options.shape.lring, options.shape.nmols)}")
+    logger.info(
+        f"Using Nmol = {max(options.shape.lring, options.shape.nmols)}"
+    )
     logger.info(f"Using Nlay = {options.shape.layers[0]}")
-    logger.info(f"Using Dmin = {options.shape.dmin} for min separation between heavy atoms")
-    logger.info(f"Using Rmin = {options.shape.cavr} for target internal radius (if applicable)")
-    logger.info(f"Using Rbuf = {options.shape.slv_buff} for solvation buffer\n")
+    logger.info(
+        f"Using Dmin = {options.shape.dmin} for min separation between heavy atoms"
+    )
+    logger.info(
+        f"Using Rmin = {options.shape.cavr} for target internal radius (if applicable)"
+    )
+    logger.info(
+        f"Using Rbuf = {options.shape.slv_buff} for solvation buffer\n"
+    )
 
     options.output.construct_output_name(options.shape, options.molecule)
 
-    logger.info(f"Doing: input '{options.input.file}' => output '{options.output.file}'\n")
+    logger.info(
+        f"Doing: input '{options.input.file}' => output '{options.output.file}'\n"
+    )
 
     # AB: dump the input for reference
     OptionsSerDes.dump_validated_yaml(options)
 
-##### - ARGUMENTS ANALYSIS - DONE
+    ##### - ARGUMENTS ANALYSIS - DONE
 
     gen = Generator(options)
     gen.read_input()
 
-    if options.shape.shape.is_smiles:
+    if options.shape.type.is_smiles:
         gen.generate_smiles()
-    elif options.shape.shape.is_dens:
+    elif options.shape.type.is_dens:
         gen.generate_densities()
     else:
         gen.generate_shape()
 
     gen.dump_file()
+
 
 # end of main(argv)
 
@@ -138,7 +148,7 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.DEBUG,
         format="%(levelname)s! %(filename)s.%(funcName)s:%(lineno)s:: %(message)s",
-        stream=sys.stdout
+        stream=sys.stdout,
     )
     try:
         main(sys.argv)

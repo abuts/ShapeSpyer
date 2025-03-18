@@ -8,7 +8,7 @@ with open(path.join(this_directory, 'README.md'), encoding='utf-8') as f:
     long_description = f.read()
 
 setup(name = 'Shapespyer',
-      version = '0.1.7.dev',
+      version = '0.2.0.dev',
       author = 'Andrey V. Brukhno',
       author_email = "andrey.brukhno_at_stfc.ac.uk",
       description = 'Python toolkit for generation and equilibration of complex soft matter systems',
@@ -17,7 +17,7 @@ setup(name = 'Shapespyer',
       url = "https://gitlab.com/simnavi/shapespyer",
       license = "BSD-3-Clause License",
       keywords = "soft matter simulation molecular biomolecular structure self-assembly cluster analysis gyration",
-      install_requires = ['numpy', 'matplotlib', 'docopt', 'pyyaml'],
+      install_requires = ['numpy', 'matplotlib', 'docopt', 'pyyaml', 'pytest'],
       classifiers=[
         "Development Status :: 7 - Beta"
         "Intended Audience :: Science/Research"

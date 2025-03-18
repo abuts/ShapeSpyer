@@ -70,6 +70,8 @@ bench:
 pytest:
   stage: test
   script:
+    - pip install pytest
+    - source ./pip-install.bsh $(pwd)
     - echo "Unit tests (pytest) ..."
     - cd tests/CG/
     - pytest -v

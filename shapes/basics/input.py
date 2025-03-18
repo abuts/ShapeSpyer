@@ -41,7 +41,7 @@ import argparse
 import logging
 import os
 import re
-from typing import List, Tuple
+from typing import List, Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -53,13 +53,9 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.help import beauty, help
 from shapes.basics.options import (
-    InputOptions,
-    MoleculeOptions,
     Options,
     OptionsSerDes,
-    OutputOptions,
-    Shape,
-    ShapeOptions,
+    ShapeType,
 )
 
 logger = logging.getLogger("__main__")
@@ -175,12 +171,12 @@ class InputParser(object):
 
         return parser
 
-    def parseCLI(self, argv: List[str]) -> Options:
+    def parseCLI(self, argv: List[str], options: Union[Options, None] = None) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
-        with the parameters accordingly (see ``self._options``).
+        with parameters accordingly (see ``self._options``).
 
-        :param argv: a list of the user-specified command-line arguments (ref ``shape.py --help``)
+        :param argv: a list of user-specified command-line arguments (ref ``shape.py --help``)
         :return: None
         """
         parser = self._make_parser(argv)
@@ -196,7 +192,8 @@ class InputParser(object):
         if args.yaml:
             return OptionsSerDes.read_validated_yaml(args.yaml.strip())
 
-        options = Options()
+        if options is None:
+            options = Options()
 
         if args.dio:
             if args.dio.count(",") > 1:
@@ -243,7 +240,7 @@ class InputParser(object):
             options.output.is_base = True
 
         if args.shape:
-            options.shape.shape = Shape(args.shape.rstrip())
+            options.shape.type = ShapeType(args.shape.rstrip())
 
         if args.fill:
             try:
@@ -357,7 +354,7 @@ class InputParser(object):
         # ARGUMENTS & HELP - END
 
         if (
-            options.shape.shape is ShapeName.BALL
+            options.shape.type.name is ShapeName.BALL
             and options.shape.fill is not Fill.RINGS0
         ):
             if options.shape.fill is Fill.RINGS:

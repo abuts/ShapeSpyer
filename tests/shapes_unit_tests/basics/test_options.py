@@ -1,7 +1,9 @@
-from typing import Dict
+from typing import Dict, cast, Any
 
 import numpy as np
 import pytest
+from pytest_mock import MockerFixture
+from unittest.mock import Mock
 
 from shapes.basics.defaults import Fill, ShapeName
 from shapes.basics.globals import TINY, Pi, TwoPi
@@ -10,46 +12,46 @@ from shapes.basics.options import (
     MoleculeOptions,
     OptionsSerDes,
     OutputOptions,
-    Shape,
+    ShapeType,
     ShapeOptions,
     ValidatedAttrs,
 )
 
+class DummyVA(ValidatedAttrs):
+    DUMMY_EXCEPTION = ValueError("provided value is invalid")
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.__prime: Any = None
+        self.__dependent: Any = None
+        self.unregistered: Any = None
+
+        self._register_dependency("prime", "dependent")
+
+    @property
+    def prime(self):# -> Any:
+        return self.__prime
+
+    @prime.setter
+    def prime(self, value: Any) -> None:
+        self.__prime = value
+
+    @property
+    def dependent(self):# -> Any:
+        return self.__dependent
+
+    @dependent.setter
+    def dependent(self, value: Any) -> None:
+        if self.prime == value:
+            raise self.DUMMY_EXCEPTION
+        self.__dependent = value
 
 @pytest.fixture
-def dummy():
+def dummy() -> DummyVA:
     """Creates an example class, derived from ValidatedAttrs to use it's
     dependent attributes functionality. In this example, the 'dependent' attribute
     is tied to the 'prime' attribute: it checks not to have the same value.
     """
-
-    class DummyVA(ValidatedAttrs):
-        DUMMY_EXCEPTION = ValueError("provided value is invalid")
-
-        def __init__(self):
-            super().__init__()
-            self.__prime = None
-            self.__dependent = None
-
-            self._register_dependency("prime", "dependent")
-
-        @property
-        def prime(self):
-            return self.__prime
-
-        @prime.setter
-        def prime(self, value):
-            self.__prime = value
-
-        @property
-        def dependent(self):
-            return self.__dependent
-
-        @dependent.setter
-        def dependent(self, value):
-            if self.prime == value:
-                raise self.DUMMY_EXCEPTION
-            self.__dependent = value
 
     return DummyVA()
 
@@ -59,12 +61,12 @@ class TestValidatedAttrs:
     dependent on 'prime' and it cannot have the same value.
     """
 
-    def test_valid_modification(self, dummy, mocker):
+    def test_valid_modification(self, dummy: DummyVA, mocker: MockerFixture):
         """ValidatedAttrs modifies __setattr__, the tests check if valid and
         unregistered
         attributes are set correctly.
         """
-        m = mocker.Mock()
+        m = cast(Mock, mocker.Mock())
         dummy.add_listener(m)
         dummy.prime = 0
         dummy.dependent = 1
@@ -76,7 +78,7 @@ class TestValidatedAttrs:
         m.update.assert_not_called()
         assert len(dummy.invalid_attributes) == 0
 
-    def test_invalidating_modification(self, dummy):
+    def test_invalidating_modification(self, dummy: DummyVA):
         dummy.dependent = 0
         dummy.prime = 0
 
@@ -87,7 +89,7 @@ class TestValidatedAttrs:
             dummy.invalid_attributes.get("dependent") == dummy.DUMMY_EXCEPTION
         )
 
-    def test_validating_modification(self, dummy):
+    def test_validating_modification(self, dummy: DummyVA):
         dummy.dependent = 0
         dummy.prime = 0
 
@@ -97,8 +99,8 @@ class TestValidatedAttrs:
 
         assert len(dummy.invalid_attributes) == 0
 
-    def test_registered_notifications(self, dummy, mocker):
-        m = mocker.Mock()
+    def test_registered_notifications(self, dummy: DummyVA, mocker: MockerFixture):
+        m = cast(Mock, mocker.Mock())
 
         dummy.add_listener(m)
 
@@ -113,19 +115,19 @@ class TestValidatedAttrs:
 def ishapes():
     # 193 - 205
     return {
-        Shape("rod"): 2,
-        Shape("ball"): 3,
-        Shape("balp"): -3,
-        Shape("ring"): 1,
-        Shape("mix"): 4,
-        Shape("ves"): 5,
-        Shape("vesp"): -5,
-        Shape("lat"): 6,
-        Shape("lat2"): -6,
-        Shape("lat3"): 7,
-        Shape("waves"): -2,
-        Shape("smiles"): -1,
-        Shape("bilayer"): 8,
+        ShapeType("rod"): 2,
+        ShapeType("ball"): 3,
+        ShapeType("balp"): -3,
+        ShapeType("ring"): 1,
+        ShapeType("mix"): 4,
+        ShapeType("ves"): 5,
+        ShapeType("vesp"): -5,
+        ShapeType("lat"): 6,
+        ShapeType("lat2"): -6,
+        ShapeType("lat3"): 7,
+        ShapeType("waves"): -2,
+        ShapeType("smiles"): -1,
+        ShapeType("bilayer"): 8,
     }
 
 
@@ -137,7 +139,7 @@ class TestShape:
     what initially was 'balp' and 'vesp' are checked as ishapes 3 and 5
     """
 
-    def test_is_ball(self, ishapes: Dict[Shape, int]):
+    def test_is_ball(self, ishapes: Dict[ShapeType, int]):
         # 184 inpPars.getShapeType()[:3] == 'bal'
         # 1391 elif ishape == 3:
         for shape, ishape in ishapes.items():
@@ -150,7 +152,7 @@ class TestShape:
             else:
                 assert not shape.is_ball
 
-    def test_is_vesicle(self, ishapes: Dict[Shape, int]):
+    def test_is_vesicle(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
         # 488 elif ishape != 5
             if ishape != 5 and ishape != -5: # after 242 change
@@ -159,7 +161,7 @@ class TestShape:
             if ishape == 5 or ishape == -5: # after 242 change
                 assert shape.is_vesicle
 
-    def test_is_full_vesicle(self, ishapes: Dict[Shape, int]):
+    def test_is_full_vesicle(self, ishapes: Dict[ShapeType, int]):
         for shape, _ in ishapes.items():
             # TODO potential bug, why vesp is not assessed as well?
             # 188, 190 inpPars.getShapeType()=='ves'
@@ -168,7 +170,7 @@ class TestShape:
             else:
                 assert not shape.is_vesicle or shape.is_pinned
 
-    def test_can_have_fracs(self, ishapes: Dict[Shape, int]):
+    def test_can_have_fracs(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 207 NOT if abs(ishape) > 5 or ishape in {4, -1}:
             if abs(ishape) > 5 or ishape in {4, -1}:
@@ -176,7 +178,7 @@ class TestShape:
             else:
                 assert shape.can_have_fracs
 
-    def test_is_spherical(self, ishapes: Dict[Shape, int]):
+    def test_is_spherical(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 211 if abs(ishape) in {3,5}:
             if abs(ishape) in {3, 5}:
@@ -184,7 +186,7 @@ class TestShape:
             else:
                 assert not shape.is_spherical
 
-    def test_is_partially_spherical(self, ishapes: Dict[Shape, int]):
+    def test_is_partially_spherical(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 241 if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
             if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -192,7 +194,7 @@ class TestShape:
             else:
                 assert not shape.is_partially_spherical
 
-    def test_is_smiles(self, ishapes: Dict[Shape, int]):
+    def test_is_smiles(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 281 if ishape == -1:
             if ishape == -1:
@@ -200,7 +202,7 @@ class TestShape:
             else:
                 assert not shape.is_smiles
 
-    def test_is_bilayer(self, ishapes: Dict[Shape, int]):
+    def test_is_bilayer(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 479 elif ishape == 8:
             # 1482 elif ishape == 8:
@@ -210,7 +212,7 @@ class TestShape:
             else:
                 assert not shape.is_bilayer
 
-    def test_is_pinned(self, ishapes: Dict[Shape, int]):
+    def test_is_pinned(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 242 inpPars.setFlagPin(ishape < 0)
             if ishape < 0:
@@ -218,7 +220,7 @@ class TestShape:
             else:
                 assert not shape.is_pinned
 
-    def test_is_smiles_or_waves(self, ishapes: Dict[Shape, int]):
+    def test_is_smiles_or_waves(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 476 if ishape in {-1, -2}:
             if ishape in {-1, -2}:
@@ -226,7 +228,7 @@ class TestShape:
             else:
                 assert not (shape.is_smiles or shape.is_waves)
 
-    def test_is_lattice(self, ishapes: Dict[Shape, int]):
+    def test_is_lattice(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 481 elif abs(ishape) > 5: # and (ishape != 8):
             # 1487 elif abs(ishape) > 5: #and (ishape != 8):
@@ -240,7 +242,7 @@ class TestShape:
             else:
                 assert shape.is_lattice
 
-    def test_is_dens(self, ishapes: Dict[Shape, int]):
+    def test_is_dens(self, ishapes: Dict[ShapeType, int]):
         for shape, _ in ishapes.items():
             # 860 if inpPars.getShapeType() == 'dens':
             if shape.name.name == "DENS":
@@ -248,7 +250,7 @@ class TestShape:
             else:
                 assert not shape.is_dens
 
-    def test_is_backboned(self, ishapes: Dict[Shape, int]):
+    def test_is_backboned(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1069 if (ishape != 4 and abs(ishape) < 6) or (ishape == 8):
             if (ishape != 4 and abs(ishape) < 6) or (ishape == 8):
@@ -256,7 +258,7 @@ class TestShape:
             else:
                 assert not shape.is_backboned
 
-    def test_is_waves(self, ishapes: Dict[Shape, int]):
+    def test_is_waves(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1136 if ishape == -2:
             if ishape == -2:
@@ -264,7 +266,7 @@ class TestShape:
             else:
                 assert not shape.is_waves
 
-    def test_is_rod(self, ishapes: Dict[Shape, int]):
+    def test_is_rod(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1461 elif ishape == 2:
             if ishape == 2:
@@ -272,33 +274,33 @@ class TestShape:
             else:
                 assert not shape.is_rod
 
-    def test_is_ring_or_mix(self, ishapes: Dict[Shape, int]):
+    def test_is_ring_or_mix(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1500 else:  # ring/stack/spiral (depending on input)
             if ishape == -2:  # 1136
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 5 or ishape == -5:  # 1304 + 242 change
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 3 or ishape == -3:  # 1391 + 242 change
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 2:  # 1461
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif ishape == 8:  # 1482
-                assert not shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
             elif abs(ishape) > 5:  # 1487
-                assert not shape.is_ring_or_mix_or_smiles
-            else:  # 1500
-                assert shape.is_ring_or_mix_or_smiles
+                assert not shape.is_ring
+            elif ishape == 1:  # 1500
+                assert shape.is_ring
 
 
 @pytest.fixture
-def listener(mocker):
-    lstr = mocker.Mock()
+def listener(mocker: MockerFixture) -> Mock:
+    lstr = cast(Mock, mocker.Mock())
     return lstr
 
 
 @pytest.fixture
-def options(listener):
+def options(listener: Mock) -> ShapeOptions:
     opts = ShapeOptions()
     opts.add_listener(listener)
     return opts
@@ -310,18 +312,18 @@ class TestShapeOptions:
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 
-    def test_dmin_waves(self, mocker, options, listener):
+    def test_dmin_waves(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
         # 1159
         # if ishape == -2:
         #     inpPars.setMinDist(0.7)
         # TODO what's the point of resetting the value after all other values
         # were checked against the 'user input' dmin?
 
-        options.shape = mocker.MagicMock(is_waves=False)
+        options.type = mocker.MagicMock(is_waves=False)
         options.dmin = 0.2
         assert options.dmin == 0.2
 
-        options.shape = mocker.MagicMock(is_waves=True)
+        options.type = mocker.MagicMock(is_waves=True)
         assert options.dmin == 0.7
         listener.update.assert_any_call("dmin")
 
@@ -334,7 +336,7 @@ class TestShapeOptions:
         ],
     )
     def test_cavr_validation_dmin(
-        self, options, listener, cavr, dmin, fill, expected
+        self, options: ShapeOptions, listener: Mock, cavr: float, dmin: float, fill: Fill, expected: float
     ):
         # 161-163
         # if inpPars.getShapeRadius() < DMIN:
@@ -347,13 +349,13 @@ class TestShapeOptions:
         listener.update.assert_any_call("cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_cavr_validation_fill_rings(self, mocker, options, listener, fill):
+    def test_cavr_validation_fill_rings(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, fill: Fill):
         # 241, 244-246
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #   if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
         #     # min radius of the interior surface
         #       inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
-        options.shape = mocker.MagicMock(
+        options.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
         options.fill = fill
@@ -369,14 +371,14 @@ class TestShapeOptions:
 
         listener.update.assert_called_with("cavr")
 
-    def test_cavr_validation_fill_fibo(self, mocker, options, listener):
+    def test_cavr_validation_fill_fibo(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
         # 241, 252-255
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         # nmols = inpPars.getShapeNmols()
         # # min radius of the interior surface
         # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
         options.fill = Fill.FIBO
-        options.shape = mocker.MagicMock(
+        options.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
         options.nmols = 20
@@ -392,12 +394,12 @@ class TestShapeOptions:
         listener.update.assert_any_call("cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_nmol_validation(self, mocker, options, listener, fill):
+    def test_nmol_validation(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, fill: Fill):
         # 211 - 213
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
         #         inpPars.setShapeNmols(0)
-        options.shape = mocker.MagicMock(is_spherical=True, is_waves=False)
+        options.type = mocker.MagicMock(is_spherical=True, is_waves=False)
         options.fill = Fill.FIBO
 
         assert options.nmols != 0
@@ -407,7 +409,7 @@ class TestShapeOptions:
         assert options.nmols == 0
         listener.update.assert_any_call("nmols")
 
-    def test_nmol_validation_fill_fibo(self, mocker, options):
+    def test_nmol_validation_fill_fibo(self, mocker: MockerFixture, options: ShapeOptions):
         # 241, 252-260, 263, 264
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
@@ -420,7 +422,7 @@ class TestShapeOptions:
         #                 f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
         #             inpPars.setShapeNmols(nmols)
 
-        options.shape = mocker.MagicMock(
+        options.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
         options.fill = Fill.FIBO
@@ -432,7 +434,7 @@ class TestShapeOptions:
 
     @pytest.mark.parametrize("illegal_nmols", [5, 1, 0, -15])
     def test_nmol_validation_le_rmin_dmin_constraint(
-        self, options, mocker, illegal_nmols
+        self, options: ShapeOptions, mocker: MockerFixture, illegal_nmols: int
     ):
         # changed the original logic:
         # 241, 263, 264
@@ -441,7 +443,7 @@ class TestShapeOptions:
         #         ...
         #     elif inpPars.getShapeFill() == 'fibo':
         #         inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
-        options.shape = mocker.MagicMock(
+        options.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
         options.fill = Fill.FIBO
@@ -450,7 +452,7 @@ class TestShapeOptions:
             options.nmols = illegal_nmols
 
     @pytest.mark.parametrize("cavr", [0.00001, 0.015, 0.3, 1, 15, 1500])
-    def test_check_empty_structure_fibo(self, mocker, options, cavr):
+    def test_check_empty_structure_fibo(self, mocker: MockerFixture, options: ShapeOptions, cavr: float):
         # 211 + 216-223
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeNmols() < 1\
@@ -461,7 +463,7 @@ class TestShapeOptions:
         #             f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
         #             f"- FULL STOP!!!\n")
         #         sys.exit(1)
-        options.shape = mocker.MagicMock(is_spherical=True)
+        options.type = mocker.MagicMock(is_spherical=True)
         options.fill = Fill.FIBO
         options.dmin = cavr
 
@@ -485,7 +487,7 @@ class TestShapeOptions:
             (1500, Fill.RINGS0),
         ],
     )
-    def test_check_empty_structure_rings(self, mocker, options, cavr, fill):
+    def test_check_empty_structure_rings(self, mocker: MockerFixture, options: ShapeOptions, cavr: float, fill: Fill):
         # 211 + 224-231
         # if abs(ishape) in {3,5}:
         # elif inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeLring() < 1\
@@ -497,7 +499,7 @@ class TestShapeOptions:
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
         options.fill = fill
-        options.shape = mocker.MagicMock(is_spherical=True)
+        options.type = mocker.MagicMock(is_spherical=True)
         options.dmin = cavr
 
         options.cavr = cavr
@@ -521,7 +523,7 @@ class TestShapeOptions:
         ],
     )
     def test_check_empty_structure_lring_nmols(
-        self, mocker, options, cavr, fill
+        self, mocker: MockerFixture, options: ShapeOptions, cavr: float, fill: Fill
     ):
         # 211 + 232 - 239
         # if abs(ishape) in {3,5}:
@@ -534,20 +536,20 @@ class TestShapeOptions:
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
 
-        options.shape = mocker.MagicMock(is_spherical=True)
+        options.type = mocker.MagicMock(is_spherical=True)
         options.fill = fill
         options.dmin = cavr
 
         options.cavr = cavr
         assert options.nmols + options.lring >= 1
 
-    def test_lring_validation_fibo(self, mocker, options, listener):
+    def test_lring_validation_fibo(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
         # 214 - 215
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
         #         inpPars.setShapeLring(0)
         options.cavr = options.dmin + 0.3
-        options.shape = mocker.MagicMock(is_spherical=True)
+        options.type = mocker.MagicMock(is_spherical=True)
         options.fill = Fill.RINGS
 
         assert options.lring != 0
@@ -557,7 +559,7 @@ class TestShapeOptions:
         listener.update.assert_any_call("nmols")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_lring_validation_rings(self, mocker, options, fill):
+    def test_lring_validation_rings(self, mocker: MockerFixture, options: ShapeOptions, fill: Fill):
         # 241, 244-251
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
@@ -568,7 +570,7 @@ class TestShapeOptions:
         #                   f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
         #             inpPars.setShapeLring(lring)
 
-        options.shape = mocker.MagicMock(is_partially_spherical=True)
+        options.type = mocker.MagicMock(is_partially_spherical=True)
         options.fill = fill
 
         options.lring = 25
@@ -587,7 +589,7 @@ class TestShapeOptions:
         ],
     )
     def test_lring_validation_le_rmin_dmin_constraint(
-        self, mocker, options, listener, illegal_lring, fill
+        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, illegal_lring: int, fill: Fill
     ):
         # REDONE THIS LOGIC. Now you can't setup lring that violates rmin/dmin contraint!
         # 241, 261-262
@@ -597,25 +599,25 @@ class TestShapeOptions:
         # else:
         #     inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
-        options.shape = mocker.MagicMock(is_partially_spherical=True)
+        options.type = mocker.MagicMock(is_partially_spherical=True)
         options.fill = fill
         with pytest.raises(ValueError):
             options.lring = illegal_lring
         listener.update.assert_called()
 
-    def test_shape_validations(self, mocker, options, listener):
+    def test_shape_validations(self, options: ShapeOptions, listener: Mock):
         # 183 - 191
         # if inpPars.getShapeLayers()[0] > 1:
         #     if inpPars.getShapeType()[:3] == 'bal':
         #         inpPars.setShapeType('ves')
         #         print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()[0]} > 1 "
         #               f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
-        options.shape = Shape(ShapeName.VES)
+        options.type = ShapeType(ShapeName.VES)
         options.layers = 2
-        options.shape = Shape(ShapeName.BALL)
+        options.type = ShapeType(ShapeName.BALL)
 
-        assert options.shape.name is ShapeName.VES
-        listener.update.assert_any_call("shape")
+        assert options.type.name is ShapeName.VES
+        listener.update.assert_any_call("type")
 
     @pytest.mark.parametrize(
         "layers,expected,ves,pin,bal",
@@ -628,7 +630,7 @@ class TestShapeOptions:
         ],
     )
     def test_layers_validations(
-        self, mocker, options, listener, layers, expected, ves, pin, bal
+        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, layers: int, expected: int, ves: bool, pin: bool, bal: bool
     ):
         # 183 - 191
         # if inpPars.getShapeLayers()[0] > 1:
@@ -637,7 +639,7 @@ class TestShapeOptions:
         # elif inpPars.getShapeType()=='ves':
         #     inpPars.setShapeLayers(2)
 
-        options.shape = mocker.MagicMock(
+        options.type = mocker.MagicMock(
             is_vesicle=ves, is_pinned=pin, is_ball=bal
         )
         options.layers = layers
@@ -648,7 +650,7 @@ class TestShapeOptions:
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]
     )
-    def test_fill_ves_validation(self, mocker, options, is_vesicle, is_ball):
+    def test_fill_ves_validation(self, mocker: MockerFixture, options: ShapeOptions, is_vesicle: bool, is_ball: bool):
         # 1304, 1330 - 1333, 1391, 1415-1418
         # elif ishape == 5:
         #     if inpPars.getShapeFill()[:5] == 'rings':
@@ -668,7 +670,7 @@ class TestShapeOptions:
         #         print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
         #               f"- FULL STOP!!!")
         #         sys.exit(1)
-        options.shape = mocker.MagicMock(
+        options.type = mocker.MagicMock(
             is_vesicle=is_vesicle, is_ball=is_ball
         )
         options.cavr = options.dmin + 0.1
@@ -682,9 +684,9 @@ class TestShapeOptions:
 
 
 @pytest.fixture
-def input_params_options():
+def input_params_options() -> Dict[str, Any]:# -> dict[str, Any]:
     # default dict of inputs from shapes.basics.input:175-247
-    _options = {  # INPUT path/file
+    _options: Dict[str, Any] = {  # INPUT path/file
         # AB: default: the full file name is expected
         # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
         "input": {
@@ -767,10 +769,10 @@ def input_params_options():
 
 
 class TestOptionsSerDes:
-    def test_serialize(self, input_params_options):
+    def test_serialize(self, input_params_options: Dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
 
-        serialize_output = OptionsSerDes._serialize(
+        serialize_output: Dict[str, Any] = OptionsSerDes._serialize(
             ShapeOptions(), InputOptions(), OutputOptions(), MoleculeOptions()
         )
 
@@ -784,7 +786,7 @@ class TestOptionsSerDes:
 
         assert input_params_options == serialize_output
 
-    def test_deserialize(self, input_params_options):
+    def test_deserialize(self, input_params_options: Dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
         # Ammended the logic for these options according to their validations
         input_params_options["molecule"]["names"] = [input_params_options["molecule"]["resnm"]]
@@ -797,10 +799,10 @@ class TestOptionsSerDes:
 
         deserialize_output = OptionsSerDes._deserialize(input_params_options)
 
-        assert vars(default_shape_options) == vars(deserialize_output[0])
-        assert vars(default_i_options) == vars(deserialize_output[1])
-        assert vars(default_o_options) == vars(deserialize_output[2])
-        assert vars(default_mol_options) == vars(deserialize_output[3])
+        assert vars(default_shape_options) == vars(deserialize_output.shape)
+        assert vars(default_i_options) == vars(deserialize_output.input)
+        assert vars(default_o_options) == vars(deserialize_output.output)
+        assert vars(default_mol_options) == vars(deserialize_output.molecule)
 
 
 

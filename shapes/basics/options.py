@@ -183,6 +183,8 @@ class ShapeType:
         """Comparison mehtod override"""
         if other is None:
             return False
+        if not isinstance(other, type(self)):
+            return False
         return cast(bool, vars(self) == vars(other))
 
     def __hash__(self):
@@ -575,7 +577,7 @@ class ShapeOptions(ValidatedAttrs):
         return self.__shape
 
     @type.setter
-    def type(self, value: ShapeType) -> None:
+    def type(self, value: Union[ShapeType, str]) -> None:
         """Shape type property setter. Ball shape defaults to vesicle if layers is
         set to 2
 
@@ -584,6 +586,8 @@ class ShapeOptions(ValidatedAttrs):
         value : ShapeType
             New ShapeType instance
         """
+        if isinstance(value, str):
+            value = ShapeType(value)
         if self.layers[0] == 2 and value.is_ball:
             value.name = ShapeName.VES
             logger.info(

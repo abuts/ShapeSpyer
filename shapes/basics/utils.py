@@ -98,6 +98,7 @@ class WriterHandler:
         self._set_writer()
         if self.writer is not None:
             self.writer.writeOutMols(self.rem, box.cbox, mols_out)
+            self.writer.close()
 
 
 class ReaderHandler:

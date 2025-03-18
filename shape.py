@@ -46,7 +46,7 @@ from typing import List
 
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
-from shapes.basics.options import OptionsSerDes
+from shapes.basics.options import OptionsSerDes, Options
 from shapes.basics.utils import Generator, LogListener
 
 print("\n##################################################")
@@ -70,11 +70,14 @@ def main(argv: List[str]):
 
     ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
+    options = Options()
     inpPars = InputParser()
+    listener = LogListener()
+    options.shape.add_listener(listener)
 
     logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
-        options = inpPars.parseCLI(argv)
+        options = inpPars.parseCLI(argv, options)
         options.validate()
     except Exception as e:
         logger.exception(e)

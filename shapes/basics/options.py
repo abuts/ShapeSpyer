@@ -36,11 +36,11 @@ class Listener(ABC):
     """
 
     @abstractmethod
-    def update(self, name: str, error: Union[Exception, None] = None) -> None:
+    def update(self, o: object, name: str, error: Union[Exception, None] = None) -> None:
         """Method to be called, if attribute validation in
-        :class:`shapes.basics.options.ValidatedAttrs` fails. Only called if
-        :class:`shapes.basics.options.ValidatedAttrs` has new attribute in an
-        illegal state
+        :class:`shapes.basics.options.ValidatedAttrs` fails. Called if
+        :class:`shapes.basics.options.ValidatedAttrs` has a new attribute in an
+        illegal state or if an attribute is updated during validation.
         """
         pass
 
@@ -138,11 +138,11 @@ class ValidatedAttrs:
         """
         self._invalid_attributes[name] = error
         for listener in self._validation_listeners:
-            listener.update(name, error)
+            listener.update(self, name, error)
 
     def _notify_updated_attributes(self, name: str) -> None:
         for listener in self._validation_listeners:
-            listener.update(name)
+            listener.update(self, name)
 
     def add_listener(self, listener: Listener) -> None:
         """Adds a class derived from :class:`shapes.basics.options.Listener`
@@ -784,7 +784,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
             return 0
-        return int(TINY + self.cavr * 2 * np.pi / self.dmin)
+        return int(0.5 + TINY + self.cavr * 2 * np.pi / self.dmin)
 
     @lring.setter
     def lring(self, value: int) -> None:

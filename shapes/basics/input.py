@@ -41,7 +41,7 @@ import argparse
 import logging
 import os
 import re
-from typing import List
+from typing import List, Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -171,7 +171,7 @@ class InputParser(object):
 
         return parser
 
-    def parseCLI(self, argv: List[str]) -> Options:
+    def parseCLI(self, argv: List[str], options: Union[Options, None] = None) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
@@ -192,7 +192,8 @@ class InputParser(object):
         if args.yaml:
             return OptionsSerDes.read_validated_yaml(args.yaml.strip())
 
-        options = Options()
+        if options is None:
+            options = Options()
 
         if args.dio:
             if args.dio.count(",") > 1:

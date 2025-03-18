@@ -38,17 +38,14 @@ logger = logging.getLogger("__main__")
 class LogListener(Listener):
     """Dumps update messages to logger 
     """
-    def __init__(self, options: ValidatedAttrs):
-        self.options: ValidatedAttrs = options
-
-    def update(self, name: str, error: Union[Exception, None] = None) -> None:
+    def update(self, o: object, name: str, error: Union[Exception, None] = None) -> None:
         """Log message if an attribute validation in
         :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
         """
         if error is None:
             logger.debug(
-                f"Attribute {name} was auto-updated to {getattr(self.options, name)}"
-                " due to the changes in one of the prime attributes"
+                f"Attribute {name} was auto-updated to {getattr(o, name)}"
+                " due to the changes in one of it's prime attributes"
             )
         else:
             logger.error(f"While validating {name} an error has occured: {error}")

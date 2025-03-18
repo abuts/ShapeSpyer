@@ -108,7 +108,7 @@ class TestValidatedAttrs:
         dummy.prime = 1
 
         assert dummy.prime == 1
-        m.update.assert_called_once_with("dependent", dummy.DUMMY_EXCEPTION)
+        m.update.assert_called_once_with(dummy, "dependent", dummy.DUMMY_EXCEPTION)
 
 
 @pytest.fixture
@@ -325,7 +325,7 @@ class TestShapeOptions:
 
         options.type = mocker.MagicMock(is_waves=True)
         assert options.dmin == 0.7
-        listener.update.assert_any_call("dmin")
+        listener.update.assert_any_call(options, "dmin")
 
     @pytest.mark.parametrize(
         "cavr, dmin, fill, expected",
@@ -346,7 +346,7 @@ class TestShapeOptions:
         options.cavr = cavr
         assert options.cavr == expected
 
-        listener.update.assert_any_call("cavr")
+        listener.update.assert_any_call(options, "cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_cavr_validation_fill_rings(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, fill: Fill):
@@ -369,7 +369,7 @@ class TestShapeOptions:
 
         assert options.cavr == options.dmin * abs(options.lring) / TwoPi
 
-        listener.update.assert_called_with("cavr")
+        listener.update.assert_called_with(options, "cavr")
 
     def test_cavr_validation_fill_fibo(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
         # 241, 252-255
@@ -391,7 +391,7 @@ class TestShapeOptions:
         assert options.cavr == np.sqrt(
             options.dmin**2 * options.nmols / (3.04 * np.pi)
         )
-        listener.update.assert_any_call("cavr")
+        listener.update.assert_any_call(options, "cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_nmol_validation(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, fill: Fill):
@@ -407,7 +407,7 @@ class TestShapeOptions:
         options.fill = fill
 
         assert options.nmols == 0
-        listener.update.assert_any_call("nmols")
+        listener.update.assert_any_call(options, "nmols")
 
     def test_nmol_validation_fill_fibo(self, mocker: MockerFixture, options: ShapeOptions):
         # 241, 252-260, 263, 264
@@ -556,7 +556,7 @@ class TestShapeOptions:
 
         options.fill = Fill.FIBO
         assert options.lring == 0
-        listener.update.assert_any_call("nmols")
+        listener.update.assert_any_call(options, "nmols")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_lring_validation_rings(self, mocker: MockerFixture, options: ShapeOptions, fill: Fill):
@@ -617,7 +617,7 @@ class TestShapeOptions:
         options.type = ShapeType(ShapeName.BALL)
 
         assert options.type.name is ShapeName.VES
-        listener.update.assert_any_call("type")
+        listener.update.assert_any_call(options, "type")
 
     @pytest.mark.parametrize(
         "layers,expected,ves,pin,bal",
@@ -645,7 +645,7 @@ class TestShapeOptions:
         options.layers = layers
 
         assert options.layers[0] == expected
-        listener.update.assert_any_call("layers")
+        listener.update.assert_any_call(options, "layers")
 
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]

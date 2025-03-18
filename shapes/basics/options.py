@@ -1372,7 +1372,7 @@ class OutputOptions:
                     + "_ns"
                     + str(s_opts.nside)
                     + "_zsep"
-                    + str(s_opts.zsep)
+                    + str(int(s_opts.zsep))
                 )
             elif s_opts.type.is_lattice:
                 self.base = (

@@ -19,6 +19,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+2.37user 8.75system 0:00.28elapsed 3919%CPU (0avgtext+0avgdata 30976maxresident)k
+40inputs+128outputs (0major+14333minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -40,6 +42,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+2.37user 9.61system 0:00.32elapsed 3748%CPU (0avgtext+0avgdata 31212maxresident)k
+128inputs+224outputs (8major+14456minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -61,6 +65,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.log'
 removed 'CLI_YAML.diff'
+2.61user 9.58system 0:00.52elapsed 2336%CPU (0avgtext+0avgdata 32016maxresident)k
+400inputs+504outputs (6major+14843minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -82,6 +88,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.log'
 removed 'CLI_YAML.diff'
+2.87user 9.73system 0:00.92elapsed 1357%CPU (0avgtext+0avgdata 34120maxresident)k
+1120inputs+1240outputs (4major+15953minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -103,6 +111,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log'
 removed 'CLI_YAML.diff'
+2.19user 9.14system 0:00.28elapsed 3994%CPU (0avgtext+0avgdata 30848maxresident)k
+32inputs+120outputs (7major+14380minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 16 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -124,6 +134,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+2.46user 9.58system 0:00.36elapsed 3272%CPU (0avgtext+0avgdata 31300maxresident)k
+160inputs+256outputs (3major+14523minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 16 --fxz --rev --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -145,6 +157,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
+3.00user 9.69system 0:01.02elapsed 1234%CPU (0avgtext+0avgdata 34224maxresident)k
+1232inputs+1344outputs (2major+16114minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --ldpd=0.564622 > FIELD_SDS_DPD.log
 Looking for pattern: 'CONFIG_CLI_FIELD_SDS_DPD_SDS*' -> CONFIG_CLI_FIELD_SDS_DPD_SDS* ...
@@ -166,6 +180,8 @@ removed 'dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
 removed 'YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
+2.61user 9.58system 0:00.52elapsed 2315%CPU (0avgtext+0avgdata 32140maxresident)k
+400inputs+504outputs (3major+15062minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -s bilayer -r POPC --nside 10 --origin=cob --ldpd=0.711431 > FIELD_POPC.log
 Looking for pattern: 'CONFIG_CLI_FIELD_POPC_POPC*' -> CONFIG_CLI_FIELD_POPC_POPC* ...
@@ -187,6 +203,8 @@ removed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'CLI_YAML.diff'
+2.68user 9.55system 0:00.56elapsed 2177%CPU (0avgtext+0avgdata 32416maxresident)k
+664inputs+760outputs (10major+15037minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ring -r DTA -l 15 --ldpd=0.564622 > FIELD_CTA_DTA.log
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
@@ -208,6 +226,8 @@ removed 'dumpY_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_ring_lr15.yaml'
 removed 'YAML_FIELD_CTA_DTA_DTA_ring_lr15.log'
 removed 'CLI_YAML.diff'
+2.32user 9.03system 0:00.28elapsed 4028%CPU (0avgtext+0avgdata 30880maxresident)k
+40inputs+120outputs (2major+14303minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ball -r DTA -l 15 --rev --ldpd=0.564622 > FIELD_CTA_DTA.log
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
@@ -229,6 +249,8 @@ removed 'dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.log'
 removed 'CLI_YAML.diff'
+2.39user 9.62system 0:00.34elapsed 3514%CPU (0avgtext+0avgdata 31292maxresident)k
+128inputs+224outputs (26major+14702minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s rod -r DTA -l 16 --fxz  --mint=0 --mext=6 --ldpd=0.564622 > FIELD_CTA_DTA.log
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
@@ -250,6 +272,8 @@ removed 'dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.yaml'
 removed 'YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+2.45user 9.59system 0:00.37elapsed 3213%CPU (0avgtext+0avgdata 31308maxresident)k
+160inputs+264outputs (3major+14535minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r DTA -l 16 --fxz --ldpd=0.564622 > FIELD_CTA_DTA.log
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_DTA*' -> CONFIG_CLI_FIELD_CTA_DTA_DTA* ...
@@ -271,6 +295,8 @@ removed 'dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+3.00user 9.62system 0:00.95elapsed 1326%CPU (0avgtext+0avgdata 34124maxresident)k
+1136inputs+1264outputs (3major+15997minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --ldpd=0.564622 > FIELD_CTA_DTA.log
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_CTA*' -> CONFIG_CLI_FIELD_CTA_DTA_CTA* ...
@@ -292,6 +318,8 @@ removed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.yaml'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.yaml'
 removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.log'
 removed 'CLI_YAML.diff'
+2.89user 9.60system 0:00.82elapsed 1524%CPU (0avgtext+0avgdata 33328maxresident)k
+832inputs+944outputs (13major+15630minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --rev --ldpd=0.564622 > FIELD_CTA_DTA.log
 Looking for pattern: 'CONFIG_CLI_FIELD_CTA_DTA_CTA*' -> CONFIG_CLI_FIELD_CTA_DTA_CTA* ...
@@ -313,3 +341,7 @@ removed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.yaml'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.yaml'
 removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
+3.01user 9.48system 0:00.81elapsed 1525%CPU (0avgtext+0avgdata 33352maxresident)k
+832inputs+952outputs (7major+15664minor)pagefaults 0swaps
+39.32user 142.24system 0:08.45elapsed 2148%CPU (0avgtext+0avgdata 34224maxresident)k
+7304inputs+8856outputs (97major+227399minor)pagefaults 0swaps

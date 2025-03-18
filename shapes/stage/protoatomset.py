@@ -35,16 +35,11 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#import os, sys, re #, yaml
-#import importlib.util
-
 #from math import sqrt, sin, cos #, acos
 #from numpy import array, dot, sum #, cross, random, double
 #from numpy.linalg import norm
 
-#from shapes.basics.globals import TINY, Pi #, InvM1
-#from shapes.basics.mendeleyev import Chemistry
-from shapes.basics.functions import pbc #,  isVec3Like,pbc_rect #, pbc_cube
+from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 
@@ -178,6 +173,7 @@ class AtomSet(Atom):
         self.rcog = rcog
         super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
                                       arvec=rcom, be_verbose=be_verbose)
+        self.rvec = rcom
         self.bone_beg = 0
         self.bone_end = self.nitems-1
         if be_verbose:
@@ -221,7 +217,7 @@ class AtomSet(Atom):
         """
         return AtomSet(self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
 
-    def addItem(self, atom: Atom, do_refresh=True) -> None:
+    def addItem(self, atom: Atom, do_refresh=False) -> None:
         """
         **Appends new Atom object** `atom` to the end of `self.items` list;
         if `do_refresh=True`, then also updates all cumulative attributes:
@@ -297,7 +293,7 @@ class AtomSet(Atom):
         """
         **Attempts to assign atom masses** from the periodic table (see module mendeleyev.Chemistry).
         If any atom is not found in the periodic table (by the first one or two letters of its name),
-        the total mass of AtomSet remains the same, as it was prior to the call.
+        all atom masses are reset to 1.0 and the total mass of AtomSet is set to float(self.nitems).
 
         If successful, total mass of AtomSet `self.mass` is updated
         (`self.rvec` and `self.rcog` still need to be updated!).
@@ -307,6 +303,7 @@ class AtomSet(Atom):
         True - if the total mass has been successfully (re-)set by summing up the corresponding elements' masses.
         False - otherwise.
         """
+        # TODO: similar method for setting atom masses from topology / force-field
         success = False
         self.nitems = len(self.items)
         if self.nitems > 0:
@@ -319,6 +316,10 @@ class AtomSet(Atom):
                 mass += atom.getMass()
             if success:
                 self.mass = mass
+            else:
+                for atom in self.items:
+                    atom.setMass(1.0)
+                self.mass = float(self.nitems)
         self.isMassElems = success
         return success
 
@@ -530,6 +531,7 @@ class AtomSet(Atom):
         """
         **Translates AtomSet** by `dvec` and updates `self.rvec` and `self.rcog` accordingly
         """
+        from shapes.basics.globals import TINY
         if isinstance(dvec, Vec3):
             for atom in self.items:
                 atom.setRvec(atom.getRvec() + dvec)
@@ -540,7 +542,7 @@ class AtomSet(Atom):
             # rvec = Vec3()
             # mass = 0.0
             # for atom in self.items:
-            #     atom.setRvec(atom.getRvec() + dvec)
+            #     #atom.setRvec(atom.getRvec() + dvec)
             #     rcog += atom.getRvec()
             #     rvec += atom.getRvec() * atom.getMass()
             #     mass += atom.getMass()

@@ -35,8 +35,33 @@ renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb' -> './ref/YAML_POPC-singl
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
 removed 'CLI_YAML.diff'
 
-> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+function:parse_pdb() took: 0.041872262954711914 sec
+
+function:parse_rtf() took: 0.010519981384277344 sec
+
+function:write_psf() took: 0.7810072898864746 sec
+
+function:main() took: 0.8432304859161377 sec
+
 
 Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf' not found! - NEW TEST CASE CREATED
 
+renamed './POPC_bilayer.psf' -> 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf'
+
+> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+function:write_constraintfile() took: 0.04869985580444336 sec
+
+
+Output file 'ref/min.conf' not found! - NEW TEST CASE CREATED
+
+renamed './min.conf' -> 'ref/min.conf'
+
+Output file 'ref/equil.conf' not found! - NEW TEST CASE CREATED
+
+renamed './equil.conf' -> 'ref/equil.conf'
+
+Output file 'ref/prod_1.conf' not found! - NEW TEST CASE CREATED
+
+renamed './prod_1.conf' -> 'ref/prod_1.conf'

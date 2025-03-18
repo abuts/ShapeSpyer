@@ -35,16 +35,12 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-import os, sys, re #, yaml
-import importlib.util
-
-from math import sqrt, sin, cos #, acos
+#from math import sqrt, sin, cos #, acos
 from numpy import array, dot, sum #, cross, random, double
 from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc #, isVec3Like, pbc_rect #, pbc_cube
-#from shapes.basics.mendeleyev import Chemistry
+from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
 from shapes.stage.protovector import Vec3
 #from shapes.stage.protoatom import Atom
 #from shapes.stage.protoatomset import AtomSet
@@ -303,6 +299,7 @@ class MolecularSystem(object):
         print(f"{self.__class__.__name__}.getDims(): min_xyz, min_ids = {rvmaxs} @ {idsmax}")
         return rvmins, rvmaxs
 
+    @timing
     def radialDensities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=[],
                         dlist=[], bname = None, is_com=True) -> None:
         if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
@@ -363,7 +360,7 @@ class MolecularSystem(object):
         dbinV = 4.0 * Pi * drange**2 * dbin
         dbinM = dbinV * 602.2
         print(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
-              f"with dbin = {dbin} -> {nbins} bins...\n")
+              f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
         atms = [a for molset in self.items for mol in molset.items for a in mol.items if mol.name in clist]
         anms = [a.getName() for a in atms]
         axyz = [ (a.getRvec()-rorg).arr3() for a in atms]
@@ -462,8 +459,11 @@ class MolecularSystem(object):
         hgtot = []
         for ih, hist in enumerate(hlist):
             if ih > 0:
-                if hist[0][1] == hlist[ih-1][0][1]:
-                    hgtot[-1] += hist[1]
+                if hist[0][1] in gntot:
+                    hgtot[gntot.index(hist[0][1])] += hist[1]
+                    if gntot.count(hist[0][1]) > 1:
+                        print(f"\nWARNING: More than one histogram for group '{hist[0][1]}' "
+                              f"with {gntot.count(hist[0][1])} counts!!!\n")
                 else:
                     gntot.append(hist[0][1])
                     hgtot.append(hist[1])

@@ -1,0 +1,104 @@
+classDiagram
+    ioFile --|> Topology
+    ioFile: - file ___fio__
+    ioFile: - str ___fmode__
+    ioFile: - str ___fname__
+    ioFile: - str ___ext__
+    ioFile: ...
+    ioFile: + __init__()
+    ioFile: + __open__()
+    ioFile: + __close__()
+    ioFile: + bool __is_open__()
+    ioFile: + bool __is_rmode__()
+    ioFile: + bool __is_wmode__()
+    ioFile: + str __get_fmode__()
+    ioFile: + str __get_fname__()
+    ioFile: ...()
+    TopologyParameters o-- TopAtom : contains
+    TopologyParameters o-- TopIndices : contains
+    TopologyParameters --o Topology : contains
+    Topology --|> ITPTopology
+    Topology --|> PSFTopology
+    TopAtom <|-- TopProperty
+    TopIndices <|-- TopProperty
+    class TopologyParameters["@dataclass TopologyParameters"]{
+      + str __molecule__
+      + int __nrexcl__
+      + List[TopAtom] __atoms__
+      + List[TopIndices] __bonds__
+      + List[TopIndices] __angles__
+      + List[TopIndices] __dihedrals__
+      + List[TopIndices] __impropers__
+      + __post_init__()
+      + __repr__()
+    }
+    class Topology["Topology(ioFile, ABC)"]{
+      - dict ___topology_types__
+      + TopologyParameters __parameters__
+      + List[TopAtom] __atoms__()
+      + List[TopIndices] __beads__()
+      + List[TopIndices] __bonds__()
+      + List[TopIndices] __angles__()
+      + List[TopIndices] __dihedrals__()
+      + List[TopIndices] __impropers__()
+      + List[Dict] __residues__()
+      + List[Dict] __residue_names__()
+      + bool __is_valid_atom__()
+      + bool __is_valid_indx_list__()
+      + bool __is_valid_indx_set__()
+      + decorator __register_topology_type__()
+      + __from_file__()
+      + __read__()
+      + __write__()
+    }
+    class ITPTopology["ITPTopology(Topology)"]{
+      + Tuple[int] __PROPERDIHS__
+      + Tuple[int] __IMPROPDIHS__
+      + __init__(fpath, mode)
+      + __read__()
+      + __write__()
+      - ___parse_atoms__()
+      - ___parse_indices__()
+      - ___write_atoms__()
+      - ___write_indices__()
+      - ...()
+    }
+    class PSFTopology["PSFTopology(Topology)"]{
+      + __init__(fpath, mode)
+      + __read__()
+      + __write__()
+      - ___parse_atoms__()
+      - ___parse_indices__()
+      - ___write_atoms__()
+      - ___write_indices__()
+      - ...()
+    }
+    class TopProperty["@dataclass TopProperty(ABC)"]{
+      + str __name__
+      + str __type__
+      + __getitem__()
+      + __setitem__()
+      + __get__()
+      + __set__()
+      + dict __to_dict__()
+      + bool __is_valid_dict__()
+    }
+    class TopAtom["@dataclass TopAtom"]{
+      + str __name__
+      + str __type__
+      + float __mass__
+      + float __charge__
+      + int __group__
+      + dict __residue__
+      + __setattr__()
+    }
+    class TopIndices["@dataclass TopIndices"]{
+      + Tuple[int] __indx__
+      + int __func__
+      + Tuple[float] __fprm__
+      + str __name__
+      + str __type__
+      + __setattr__()
+      - ___check_len__()
+    }
+

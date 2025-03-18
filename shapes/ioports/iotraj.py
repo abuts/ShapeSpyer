@@ -26,35 +26,62 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 
 from abc import ABC, abstractmethod
 import numpy as np
-import numpy.typing as npt
 from pathlib import Path
 from typing import Dict, Iterator, Union, List, Type, Tuple
-from dataclasses import dataclass
+#from dataclasses import dataclass
 import struct
 import os
-from ioports.ioframe import Frame, CellParameters
+
+from shapes.ioports.ioframe import Frame, CellParameters
+from shapes.ioports.iofiles import ioFile
 
 
-class Trajectory(ABC):
+class Trajectory(ioFile, ABC):
     """
-    Abstract base class for molecular trajectories.
+    Abstract base class for molecular trajectories - Using ioFile interface.
 
     This class defines the core interface and functionality that all trajectory implementations
-    must provide. It handles reading, writing, and analysing trajectory data across multiple
+    must provide. It handles reading, writing, and analyzing trajectory data across multiple
     file formats.
     """
 
     _trajectory_types = {}  # Registry for trajectory implementations
-    
-    def __init__(self):
-        """Initialise base trajectory attributes."""
+
+    def __init__(self, fpath: Union[str, Path, None] = None, mode: str = "r"):
+        """
+        Initialize base trajectory attributes and iofile attributes.
+
+        Parameters
+        ----------
+        fpath : Union[str, Path, None], optional
+            Path to the trajectory file. If None, creates an empty trajectory.
+        mode : str, optional
+            File mode ('r' for read, 'w' for write)
+        """
         self._frames: List[Frame] = []  # List to store Frame objects
-        
+        if fpath is not None:
+            super().__init__(str(fpath), mode)
+        else:
+            self._fio = None
+            self._fname = ""
+            self._name = ""
+            self._ext = ""
+            self._fmode = "r"
+            self._is_open = False
+            self._is_rmode = False
+            self._is_wmode = False
+            self._is_amode = False
+
+    def __del__(self):
+        """Clean up by closing file if open."""
+        if hasattr(self, "_fio") and self._fio is not None:
+            self.close()
+
     @abstractmethod
     def _initialize(self, *args, **kwargs) -> None:
         """
-        Initialise trajectory-specific attributes.
-        
+        Initialize trajectory-specific attributes.
+
         Must be implemented by derived classes to handle format-specific initialization.
         """
         pass
@@ -74,19 +101,21 @@ class Trajectory(ABC):
         callable
             Decorator function that registers the trajectory class
         """
-        def decorator(trajectory_class: Type['Trajectory']):
+
+        def decorator(trajectory_class: Type["Trajectory"]):
             cls._trajectory_types[extension.lower()] = trajectory_class
             return trajectory_class
+
         return decorator
 
     @classmethod
-    def from_file(cls, filepath: Union[str, Path], mode: str = 'r') -> 'Trajectory':
+    def from_file(cls, fpath: Union[str, Path], mode: str = "r") -> "Trajectory":
         """
         Factory method to create trajectory from file.
 
         Parameters
         ----------
-        filepath : Union[str, Path]
+        fpath : Union[str, Path]
             Path to the trajectory file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -101,8 +130,8 @@ class Trajectory(ABC):
         ValueError
             If the file type is not supported
         """
-        filepath = Path(filepath)
-        extension = filepath.suffix.lower()
+        fpath = Path(fpath)
+        extension = fpath.suffix.lower()
 
         trajectory_class = cls._trajectory_types.get(extension)
         if trajectory_class is None:
@@ -112,7 +141,7 @@ class Trajectory(ABC):
                 f"Supported types are: {supported}"
             )
 
-        return trajectory_class(filepath, mode)
+        return trajectory_class(fpath, mode)
 
     @property
     @abstractmethod
@@ -162,13 +191,6 @@ class Trajectory(ABC):
         """
         pass
 
-    @abstractmethod
-    def close(self) -> None:
-        """
-        Close the trajectory file and clean up resources.
-        """
-        pass
-
     @property
     def frames(self) -> List[Frame]:
         """
@@ -181,13 +203,13 @@ class Trajectory(ABC):
         """
         return self._frames
 
-    def __iter__(self) -> Iterator[Tuple[CellParameters, npt.NDArray]]:
+    def __iter__(self) -> Iterator[Tuple[CellParameters, np.ndarray]]:
         """
         Iterate over frames, yielding tuples of (cell_parameters, coordinates).
 
         Returns
         -------
-        Iterator[Tuple[CellParameters, npt.NDArray]]
+        Iterator[Tuple[CellParameters, np.NDArray]]
             Iterator yielding cell parameters and coordinates for each frame
         """
         for frame in self._frames:
@@ -246,40 +268,45 @@ class Trajectory(ABC):
         """Print statistical information about the entire trajectory."""
         pass
 
+
 # end of Trajectory class
 
 
-@Trajectory.register_trajectory_type('.dcd')
+@Trajectory.register_trajectory_type(".dcd")
 class DCDTrajectory(Trajectory):
     """
     DCD-specific trajectory implementation.
-    
-    Handles reading and writing of DCD. Implements all methods required 
+
+    Handles reading and writing of DCD. Implements all methods required
     by the Trajectory base class.
     """
 
-    # Constants for DCD file processing
+    # DCD file parsing constants
     INITIAL_HEADER_SIZE: int = 24
-    CORD_VELD_SIZE: int = 4
-    NUM_SIMULATION_PARAMS: int = 9
-    NUM_TIMESTEP_FLOATS: int = 1
-    NUM_RESERVED_INTS: int = 10
-    TITLE_LINE_SIZE: int = 80
-    BYTES_PER_FLOAT: int = 4
-    NUM_COORDINATES: int = 3
-    CELL_RECORD_SIZE: int = 56
-    EXPECTED_ENDIAN_VALUE: int = 84
-    RECORD_MARKER_SIZE = 4
+    RECORD_MARKER_SIZE: int = 4
+    BYTES_PER_COORDINATE: int = 4
+    NUM_COORDINATE_DIMENSIONS: int = 3
+    CELL_PARAMETER_COUNT: int = 6
+    BYTES_PER_CELL_PARAMETER: int = 8
+
+    # Fortran record and endian constants
+    EXPECTED_ENDIAN_MARKER: int = 84
+    COORDINATE_FORMAT_ID: bytes = b"CORD"
     LITTLE_ENDIAN_PREFIX: str = "<"
     BIG_ENDIAN_PREFIX: str = ">"
 
-    def __init__(self, filepath: Union[str, Path], mode: str = 'r'):
+    # Title and header constants
+    TITLE_LINE_LENGTH: int = 80
+    MAX_TITLE_LINES: int = 10
+    CHARMM_VERSION_FLAG: int = 410
+
+    def __init__(self, fpath: Union[str, Path], mode: str = "r"):
         """
-        Initialize DCD trajectory.
+        Initialise the DCD trajectory with `fpath` and file `mode`.
 
         Parameters
         ----------
-        filepath : Union[str, Path]
+        fpath : Union[str, Path]
             Path to the DCD file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -290,33 +317,33 @@ class DCDTrajectory(Trajectory):
             If file extension is not .dcd or mode is invalid
         """
         super().__init__()  # Initialize base class
-        self._initialize(filepath, mode)
-        
-    def _initialize(self, filepath: Union[str, Path], mode: str) -> None:
+        self._initialize(fpath, mode)
+
+    def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
         """
         Initialise DCD-specific attributes.
-        
+
         Parameters
         ----------
-        filepath : Union[str, Path]
+        fpath : Union[str, Path]
             Path to the DCD file
         mode : str
             File mode ('r' for read, 'w' for write)
         """
-        self._filepath = Path(filepath)
-        self._mode = mode
-        self._number_of_atoms: int = 0  # Number of atoms per frame
-        self._file = None  # File handle
+        self._fpath = Path(fpath)
+        self._fmode = mode
+        self._fio = None  # File handle
         self._is_big_endian: bool = None  # Endianness flag
+        self._number_of_atoms: int = 0    # Number of atoms per frame
 
-        if self._filepath.suffix.lower() != '.dcd':
-            raise ValueError(f"Invalid file extension: {self._filepath.suffix}")
+        if self._fpath.suffix.lower() != ".dcd":
+            raise ValueError(f"Unsupported file extension: {self._fpath.suffix}")
 
-        if mode not in ['r', 'w']:
-            raise ValueError(f"Invalid mode: {mode}")
+        if mode not in ["r", "w"]:
+            raise ValueError(f"Unsupported mode: {mode}")
 
         # Read file if in read mode
-        if mode == 'r':
+        if "r" in mode:
             self.read()
 
     @property
@@ -332,11 +359,11 @@ class DCDTrajectory(Trajectory):
     def read(self) -> None:
         """
         Read the entire trajectory.
-        
+
         Opens the DCD file, reads header information and all frames.
         Stores frames internally for later access.
         """
-        with open(self._filepath, 'rb') as self._file:
+        with open(self._fpath, "rb") as self._fio:
             self._read_header()
             self._read_frames()
 
@@ -348,7 +375,7 @@ class DCDTrajectory(Trajectory):
         ----------
         frames : List[Frame]
             List of Frame objects to write
-            
+
         Raises
         ------
         IOError
@@ -356,26 +383,29 @@ class DCDTrajectory(Trajectory):
         ValueError
             If no frames provided or inconsistent atom counts
         """
-        if self._mode != 'w':
+        if self._fmode != "w":
             raise IOError("File not opened in write mode")
-        
+
         if not frames:
             raise ValueError("No frames provided to write")
-            
+
         # Set number of atoms from first frame
         self._number_of_atoms = len(frames[0].coordinates)
-        
+
         # Verify all frames have same number of atoms
         if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
             raise ValueError("All frames must have the same number of atoms")
-        
+
         print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
-        
+
         # Open file and write data
-        with open(self._filepath, 'wb') as fout:
+        with open(self._fpath, "wb") as fout:
             self._write_dcd_header(fout, len(frames))
             for frame in frames:
                 self._write_frame(fout, frame)
+
+    def add_frame(self, frame) -> None:
+        self.frames.append(frame)
 
     def _write_dcd_header(self, fout, num_frames: int) -> None:
         """
@@ -390,33 +420,42 @@ class DCDTrajectory(Trajectory):
         """
         # First record: simulation parameters
         rec1_data = []
-        rec1_data.extend([ord(c) for c in 'CORD'])  # File type identifier
-        rec1_data.extend([
-            num_frames,  # Number of frames in file
-            0,          # Starting timestep
-            1,          # Timestep frequency 
-            num_frames, # Total timesteps
-            0, 0, 0, 0, 0  # Padding
-        ])
+        rec1_data.extend([ord(c) for c in "CORD"])  # File type identifier
+        rec1_data.extend(
+            [
+                num_frames,  # Number of frames in file
+                0,  # Starting timestep
+                1,  # Timestep frequency
+                num_frames,  # Total timesteps
+                0,
+                0,
+                0,
+                0,
+                0,  # Padding
+            ]
+        )
         rec1_data.append(1.0)  # Timestep size
-        rec1_data.extend([2] + [0] * 8 + [410])  # System flags and CHARMM version
+        rec1_data.extend(
+            [2] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG]
+        )  # System flags and CHARMM version
 
         # Write records
-        self._write_fortran_record(fout, [rec1_data], '4B 9i f 10i ')
+        self._write_fortran_record(fout, [rec1_data], "4B 9i f 10i ")
 
-        # Second record: title information  
-        title = "DCD file created by IOTraj".ljust(80)
-        remark = "Generated by DCDTrajectory class".ljust(80)
+        # Second record: title information
+        title = "DCD file created by IOTraj".ljust(self.TITLE_LINE_LENGTH)
+        remark = "Generated by DCDTrajectory class".ljust(self.TITLE_LINE_LENGTH)
         rec2_data = []
         rec2_data.append(2)  # Number of title lines
         rec2_data.extend([ord(c) for c in title])
         rec2_data.extend([ord(c) for c in remark])
-        
-        self._write_fortran_record(fout, [rec2_data], 
-                                 f'i {len(title)}B {len(remark)}B ')
+
+        self._write_fortran_record(
+            fout, [rec2_data], f"i {len(title)}B {len(remark)}B "
+        )
 
         # Write number of atoms
-        self._write_fortran_record(fout, [[self._number_of_atoms]], 'i ')
+        self._write_fortran_record(fout, [[self._number_of_atoms]], "i ")
 
     def _write_frame(self, fout, frame: Frame) -> None:
         """
@@ -432,12 +471,12 @@ class DCDTrajectory(Trajectory):
         # Write unit cell parameters
         cp = frame.cell_parameters
         cell_array = [cp.a, cp.gamma, cp.b, cp.beta, cp.alpha, cp.c]
-        self._write_fortran_record(fout, [cell_array], '6d ')
+        self._write_fortran_record(fout, [cell_array], "6d ")
 
         # Write coordinates by component (x, y, z)
         coords = frame.coordinates
-        ffmt = f'{len(coords)}f '
-        
+        ffmt = f"{len(coords)}f "
+
         for i in range(3):
             coord_component = coords[:, i].tolist()
             self._write_fortran_record(fout, [coord_component], ffmt)
@@ -449,21 +488,21 @@ class DCDTrajectory(Trajectory):
         Parameters
         ----------
         fout : file object
-            Open file handle in binary write mode
+            File handle assumed to be open in binary write `wb` mode
         data : list
-            Data to write
+            Data record to write
         format_string : str
             Format string specifying data types
         """
         # Calculate record length
-        format_string = format_string.replace(',', ' ')
+        format_string = format_string.replace(",", " ")
         record_length = struct.calcsize(format_string)
 
         # Determine endianness prefix
-        prefix = '<' if not self._is_big_endian else '>'
-        
+        prefix = "<" if not self._is_big_endian else ">"
+
         # Write record length marker
-        fout.write(struct.pack(f'{prefix}i', record_length))
+        fout.write(struct.pack(f"{prefix}i", record_length))
 
         # Write data according to format
         if len(data) == 1 and hasattr(data[0], "__len__"):
@@ -474,12 +513,12 @@ class DCDTrajectory(Trajectory):
             fout.write(struct.pack(fmt, *data))
 
         # Write closing record length marker
-        fout.write(struct.pack(f'{prefix}i', record_length))
+        fout.write(struct.pack(f"{prefix}i", record_length))
 
     def close(self) -> None:
         """Close the trajectory file if open."""
-        if self._file and not self._file.closed:
-            self._file.close()
+        if self._fio and not self._fio.closed:
+            self._fio.close()
 
     def get_volume_statistics(self) -> Dict[str, float]:
         """
@@ -492,11 +531,11 @@ class DCDTrajectory(Trajectory):
         """
         volumes = [frame.get_volume() for frame in self._frames]
         return {
-            'mean': float(np.mean(volumes)),
-            'std': float(np.std(volumes)),
-            'min': float(np.min(volumes)),
-            'max': float(np.max(volumes)),
-            'volumes': volumes
+            "mean": float(np.mean(volumes)),
+            "std": float(np.std(volumes)),
+            "min": float(np.min(volumes)),
+            "max": float(np.max(volumes)),
+            "volumes": volumes,
         }
 
     def print_statistics(self) -> None:
@@ -522,9 +561,9 @@ class DCDTrajectory(Trajectory):
             True if file is little-endian, False otherwise
         """
         # Read first 4-byte integer value to check endianness
-        with open(self._filepath, "rb") as f:
+        with open(self._fpath, "rb") as f:
             value = struct.unpack("<i", f.read(4))[0]
-        return value == self.EXPECTED_ENDIAN_VALUE
+        return value == self.EXPECTED_ENDIAN_MARKER
 
     # end of _check_endianness()
 
@@ -545,23 +584,25 @@ class DCDTrajectory(Trajectory):
         ValueError
             If header data is invalid
         """
-        if self._file is None:
+        if self._fio is None:
             raise RuntimeError("File not opened")
 
         # Determine endianness and reset file position
         self._is_big_endian = not self._check_endianness()
-        self._file.seek(0)
+        self._fio.seek(0)
 
         # Set endian prefix for struct operations
-        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        endian_prefix = (
+            self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        )
 
-        # Skip first record (we'll read details later if needed)
-        record_length = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
-        self._file.seek(record_length + 4, os.SEEK_CUR)
+        # Skip first record - Is read later if needed
+        record_length = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        self._fio.seek(record_length + 4, os.SEEK_CUR)
 
         # Read title record
-        record_length = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
-        num_titles = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
+        record_length = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        num_titles = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
 
         # Validate number of titles
         if num_titles < 0:
@@ -569,18 +610,33 @@ class DCDTrajectory(Trajectory):
 
         # Read title content
         titles = []
-        for _ in range(num_titles):
-            title_data = self._file.read(self.TITLE_LINE_SIZE)
-            title = struct.unpack(f"{endian_prefix}{self.TITLE_LINE_SIZE}s", title_data)[0]
-            titles.append(title.decode('utf-8', errors='ignore').strip())
+        for i in range(num_titles):
+            title_data = self._fio.read(self.TITLE_LINE_LENGTH)
+            title = struct.unpack(
+                f"{endian_prefix}{self.TITLE_LINE_LENGTH}s", title_data
+            )[0]
 
+            stitle = title.strip().decode("utf-8", errors="ignore")
+            loc = len(stitle)
+            if "plugin" in stitle:
+                loc = stitle.find("plugin") + 7
+                titles.append(stitle[:loc])
+            elif len(titles)>0 and "plugin" not in titles[0]:
+                titles.append(stitle)
+                #titles.append(title.strip().decode("utf-8"))
         # Skip end marker
-        _ = self._file.read(4)
+        _ = self._fio.read(4)
 
         # Read number of atoms
-        _ = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]  # record marker
-        self._number_of_atoms = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
-        _ = self._file.read(4)  # end marker
+        _ = struct.unpack(
+            f"{endian_prefix}i", self._fio.read(self.RECORD_MARKER_SIZE)
+        )[
+            0
+        ]  # record marker
+        self._number_of_atoms = struct.unpack(
+            f"{endian_prefix}i", self._fio.read(self.RECORD_MARKER_SIZE)
+        )[0]
+        _ = self._fio.read(4)  # end marker
 
         # Validate number of atoms
         if self._number_of_atoms <= 0:
@@ -609,17 +665,19 @@ class DCDTrajectory(Trajectory):
         struct.error
             If binary data cannot be unpacked
         """
-        if self._file is None:
+        if self._fio is None:
             raise RuntimeError("File not opened")
 
         # Set endian prefix for struct operations
-        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        endian_prefix = (
+            self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        )
 
         # Calculate file positions
-        current_pos = self._file.tell()
-        self._file.seek(0, os.SEEK_END)
-        file_size = self._file.tell()
-        self._file.seek(current_pos)
+        current_pos = self._fio.tell()
+        self._fio.seek(0, os.SEEK_END)
+        file_size = self._fio.tell()
+        self._fio.seek(current_pos)
 
         # Calculate frame size and number
         frame_size = self._calculate_frame_size()
@@ -632,13 +690,11 @@ class DCDTrajectory(Trajectory):
                 # Read frame data
                 cell_params = self._read_cell_parameters()
                 coords = self._read_coordinates()
-                
+
                 # Create and store frame object
-                self._frames.append(Frame.from_coordinates(
-                    cell_params,
-                    coords,
-                    frame_type='.dcd'
-                ))
+                self._frames.append(
+                    Frame.from_coordinates(cell_params, coords, frame_type=".dcd")
+                )
             except struct.error as e:
                 print(f"Error reading frame: {e}")
                 break
@@ -652,12 +708,21 @@ class DCDTrajectory(Trajectory):
         CellParameters
             Cell parameters for current frame
         """
-        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        endian_prefix = (
+            self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        )
 
         # Read record markers and data
-        _ = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
-        raw_params = struct.unpack(f"{endian_prefix}6d", self._file.read(6 * 8))
-        _ = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
+        _ = struct.unpack(
+            f"{endian_prefix}i", self._fio.read(self.BYTES_PER_COORDINATE)
+        )[0]
+        raw_params = struct.unpack(
+            f"{endian_prefix}6d",
+            self._fio.read(self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER),
+        )
+        _ = struct.unpack(
+            f"{endian_prefix}i", self._fio.read(self.BYTES_PER_COORDINATE)
+        )[0]
 
         # Unpack parameters
         a, gamma, b, beta, alpha, c = raw_params
@@ -669,29 +734,35 @@ class DCDTrajectory(Trajectory):
 
         return CellParameters(a, b, c, alpha, beta, gamma)
 
-    def _read_coordinates(self) -> npt.NDArray:
+    def _read_coordinates(self) -> np.ndarray:
         """
         Read coordinates for current frame.
 
         Returns
         -------
-        npt.NDArray
+        NDArray
             Nx3 array of atomic coordinates
         """
-        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        endian_prefix = (
+            self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        )
         coords = np.zeros((self._number_of_atoms, 3))
 
         # Read x, y, z components
         for i in range(3):
             # Read record marker
-            _ = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
-            
+            _ = struct.unpack(
+                f"{endian_prefix}i", self._fio.read(self.BYTES_PER_COORDINATE)
+            )[0]
+
             # Read coordinate data
-            coord_data = self._file.read(4 * self._number_of_atoms)
-            coords[:, i] = np.frombuffer(coord_data, dtype=f'{endian_prefix}f')
-            
+            coord_data = self._fio.read(4 * self._number_of_atoms)
+            coords[:, i] = np.frombuffer(coord_data, dtype=f"{endian_prefix}f")
+
             # Read end marker
-            _ = struct.unpack(f"{endian_prefix}i", self._file.read(4))[0]
+            _ = struct.unpack(
+                f"{endian_prefix}i", self._fio.read(self.BYTES_PER_COORDINATE)
+            )[0]
 
         return coords
 
@@ -702,11 +773,25 @@ class DCDTrajectory(Trajectory):
         Returns
         -------
         int
-            Size of frame in bytes
+            Total size of a single frame in bytes, including:
+            - Cell parameters record markers and data
+            - Coordinate records for each dimension
         """
         return (
-            56 +  # Cell parameters (48 bytes + 8 bytes record markers)
-            3 * (self._number_of_atoms * 4 + 8)  # Coordinates (3 dimensions * (4 bytes per float + 8 bytes record markers))
+            # Cell parameters: record markers (2 * 4 bytes) + 6 double values (6 * 8 bytes)
+            self.RECORD_MARKER_SIZE * 2
+            + self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
+            +
+            # Coordinates: for each dimension (x, y, z)
+            3
+            * (
+                # Record markers for each coordinate component (2 * 4 bytes)
+                self.RECORD_MARKER_SIZE * 2
+                +
+                # Coordinate data (number of atoms * bytes per coordinate)
+                self._number_of_atoms * self.BYTES_PER_COORDINATE
+            )
         )
+
 
 # end of DCDTrajectory class

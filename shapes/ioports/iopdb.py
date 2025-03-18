@@ -44,6 +44,7 @@ __version__ = "0.1.7 (Beta)"
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
+from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
@@ -83,7 +84,7 @@ class pdbFile(ioFile):
             sys.exit(1)
     # end of __init__()
 
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=0.1):
+    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=1.0):
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -113,15 +114,15 @@ class pdbFile(ioFile):
                 nrems += 1
                 self._lnum += 1
                 lbox = line[6:].split()
-                # MS: convert box size (unit cube) from angstoems to nm, but keep angles in degrees
+                # AB: make sure the box is an empty list
+                # box = []
+                # MS: convert box size (unit cube) from Angstroems to nm,
+                # MS: but keep angles in degrees
                 for lb in range(min(6,len(lbox))):
-                    box.append(float(lbox[lb])*(lenscale if lb<3 else 1.0))
+                    box.append(float(lbox[lb])*(lenscale if lb < 3 else 1.0))
                 if len(lbox) > 6:
                     lb = line.rfind(str(lbox[5]))
                     box.append(line[lb:])
-                # box.append(float(lbox[0]))
-                # box.append(float(lbox[1]))
-                # box.append(float(lbox[2]))
                 print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (box): '{box}'\n")
                 line = self._fio.readline().rstrip()
                 isread = False
@@ -247,7 +248,9 @@ class pdbFile(ioFile):
 
                     # MS: convert atom coordinates from angstroms to nm for assignment
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
-                                                           arvec=[lenscale*float(latm[0]), lenscale*float(latm[1]), lenscale*float(latm[2])]))
+                                                            arvec=lenscale*Vec3(float(latm[0]),
+                                                                                float(latm[1]),
+                                                                                float(latm[2]))))
 
                     if nmols <= nout:
                         print(f"{self.__class__.__name__}.readInMols(): "
@@ -284,7 +287,7 @@ class pdbFile(ioFile):
         return (ierr == 0)
 #   end of readInMols(...)
 
-    def writeOutMols(self, rems=[], gbox=[],  mols=[]):
+    def writeOutMols(self, rems=[], box=[],  mols=[], lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
 
         if not self._is_open:
@@ -334,17 +337,21 @@ class pdbFile(ioFile):
                         self._fio.write("HEADER    " + rems + "\n")
                         nlines += 1
 
-                    if isinstance(gbox, list) or isinstance(gbox, np.ndarray):
+                    if isinstance(box, Vec3) or isinstance(box, list) or isinstance(box, np.ndarray):
                         self._fio.write('CRYST1')
-                        if len(gbox) == 3:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*gbox)) # + "\n")
+                        for i in range(3):
+                            box[i] *= lenscale
+                        if len(box) == 3:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box)) # + "\n")
                             self._fio.write("  90.00  90.00  90.00 P 1           1\n")
-                        elif len(gbox) >= 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*gbox[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*gbox[3:6]))
-                            if len(gbox) > 6:
-                                lend = str(gbox[7:]).join(' ')
-                                self._fio.write(lend + "\n")
+                        elif len(box) == 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
+                        elif len(box) > 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
+                            lend = str(box[7:]).join(' ')
+                            self._fio.write(lend + "\n")
                         nlines += 1
                     rems = None
                 elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
@@ -357,11 +364,13 @@ class pdbFile(ioFile):
                 for i in range(matms):
                     nlines += 1
                     natms += 1
-                    iprn = natms % 100000
+                    #iprn = natms % 100000
 
-                    rvec = [0.0 if abs(elem)<TINY else elem for elem in mols[m][k][i].rvec] # rounds tiny negative coordinates up to zero: avoids printing -0.0
-                    line = "ATOM  " + '{:>5}{:>5}'.format(iprn,  mols[m][k][i].name) + \
-                    '{:>5} {:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    avec = mols[m][k][i].rvec*lenscale
+                    # round tiny negative coordinates up to zero and avoid printing -0.0
+                    rvec = [0.0 if abs(rv) < TINY else rv for rv in avec]
+                    line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),  mols[m][k][i].name) + \
+                    '{:>5} {:>4}'.format(resnm, (resid % 100000)) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
 

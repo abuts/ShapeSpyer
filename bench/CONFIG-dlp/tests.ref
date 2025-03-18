@@ -19,8 +19,6 @@ removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
 removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'CLI_YAML.diff'
-2.22user 9.56system 0:00.29elapsed 4048%CPU (0avgtext+0avgdata 30808maxresident)k
-24inputs+240outputs (6major+14311minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
 Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...
@@ -42,8 +40,6 @@ removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
 removed 'input_SDS_SO4C12_smiles_az.yaml'
 removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'CLI_YAML.diff'
-2.36user 9.47system 0:00.28elapsed 4137%CPU (0avgtext+0avgdata 30996maxresident)k
-16inputs+232outputs (1major+14322minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ring -r SDS -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
@@ -65,8 +61,6 @@ removed 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
 removed 'input_SDS-single2_SDS_ring_lr15_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.log'
 removed 'CLI_YAML.diff'
-2.46user 9.57system 0:00.36elapsed 3325%CPU (0avgtext+0avgdata 31240maxresident)k
-184inputs+280outputs (10major+14576minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ball -r SDS -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
@@ -88,8 +82,6 @@ removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
 removed 'CLI_YAML.diff'
-2.65user 9.70system 0:00.68elapsed 1809%CPU (0avgtext+0avgdata 32232maxresident)k
-736inputs+856outputs (18major+15370minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
 Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
@@ -111,8 +103,6 @@ removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
 removed 'CLI_YAML.diff'
-3.70user 9.58system 0:01.60elapsed 827%CPU (0avgtext+0avgdata 35344maxresident)k
-2400inputs+2520outputs (7major+16697minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ves -r SDS -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
@@ -134,8 +124,6 @@ removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
 removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
 removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
 removed 'CLI_YAML.diff'
-6.01user 9.60system 0:03.93elapsed 396%CPU (0avgtext+0avgdata 42544maxresident)k
-6160inputs+6304outputs (2major+20955minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ring -r SDS -l 15 > CONFIG_SO4C12_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
@@ -157,8 +145,6 @@ removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml'
 removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log'
 removed 'CLI_YAML.diff'
-2.41user 9.63system 0:00.37elapsed 3247%CPU (0avgtext+0avgdata 31276maxresident)k
-184inputs+296outputs (18major+14782minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ball -r SDS -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
@@ -180,8 +166,6 @@ removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
 removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-2.70user 9.77system 0:00.79elapsed 1561%CPU (0avgtext+0avgdata 32572maxresident)k
-928inputs+1048outputs (15major+16240minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ves -r SDS -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
@@ -203,8 +187,6 @@ removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
 removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
 removed 'CLI_YAML.diff'
-6.67user 9.57system 0:04.56elapsed 355%CPU (0avgtext+0avgdata 44768maxresident)k
-7472inputs+7608outputs (1major+23102minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
@@ -226,8 +208,6 @@ removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
 removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
-3.70user 9.61system 0:01.64elapsed 812%CPU (0avgtext+0avgdata 35396maxresident)k
-2400inputs+2536outputs (2major+16826minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -s bilayer -r POPC --nside 10 --origin=cob > POPC-single.log
 Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' -> CONFIG_CLI_POPC-single_POPC* ...
@@ -249,8 +229,6 @@ removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log'
 removed 'CLI_YAML.diff'
-5.51user 9.58system 0:03.42elapsed 441%CPU (0avgtext+0avgdata 43892maxresident)k
-7416inputs+7552outputs (1major+20977minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r NC15H34  > DTA.log
 Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' -> CONFIG_CLI_DTA_NC15H34* ...
@@ -272,8 +250,6 @@ removed 'dumpY_DTA_NC15H34_smiles.yaml'
 removed 'input_DTA_NC15H34_smiles.yaml'
 removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'CLI_YAML.diff'
-2.21user 8.86system 0:00.27elapsed 4043%CPU (0avgtext+0avgdata 30808maxresident)k
-24inputs+248outputs (0major+14281minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r C15H34N --alignz > DTA.log
 Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' -> CONFIG_CLI_DTA_C15H34N* ...
@@ -295,8 +271,6 @@ removed 'dumpY_DTA_C15H34N_smiles_az.yaml'
 removed 'input_DTA_C15H34N_smiles_az.yaml'
 removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'CLI_YAML.diff'
-2.29user 9.69system 0:00.30elapsed 3891%CPU (0avgtext+0avgdata 30996maxresident)k
-16inputs+248outputs (9major+14255minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -s smiles -r SDS,DTA  > SDS-DTA.log
 Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' -> CONFIG_CLI_SDS-DTA_SDS-DTA* ...
@@ -318,8 +292,6 @@ removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'CLI_YAML.diff'
-2.17user 9.02system 0:00.27elapsed 4099%CPU (0avgtext+0avgdata 30844maxresident)k
-40inputs+400outputs (22major+14298minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ring -r DTA -l 15 > CONFIG_NC15H34_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
@@ -341,8 +313,6 @@ removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml'
 removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log'
 removed 'CLI_YAML.diff'
-2.32user 9.75system 0:00.39elapsed 3033%CPU (0avgtext+0avgdata 31256maxresident)k
-216inputs+320outputs (11major+14562minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ball -r DTA -l 15 --rev > CONFIG_NC15H34_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
@@ -364,8 +334,6 @@ removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
 removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
 removed 'CLI_YAML.diff'
-2.88user 9.52system 0:00.73elapsed 1699%CPU (0avgtext+0avgdata 32568maxresident)k
-880inputs+1008outputs (14major+15336minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
@@ -387,8 +355,6 @@ removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
 removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-2.99user 9.52system 0:00.85elapsed 1471%CPU (0avgtext+0avgdata 33012maxresident)k
-1104inputs+1232outputs (2major+15501minor)pagefaults 0swaps
 
 > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
 Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_NC15H34_smiles_az_DTA* ...
@@ -410,7 +376,3 @@ removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
 removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
 removed 'CLI_YAML.diff'
-7.17user 9.57system 0:05.07elapsed 329%CPU (0avgtext+0avgdata 45912maxresident)k
-8120inputs+8264outputs (1major+22654minor)pagefaults 0swaps
-62.50user 171.66system 0:25.91elapsed 903%CPU (0avgtext+0avgdata 45912maxresident)k
-38320inputs+41192outputs (140major+301225minor)pagefaults 0swaps

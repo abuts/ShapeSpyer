@@ -263,13 +263,36 @@ class MoleculeMapper:
         if res_name not in self.residues:
             return []
 
-        angles = self.residues[res_name].get("angles", [])
+        res_data = self.residues[res_name]
+        beads = res_data.get("beads", [])
+        angles = res_data.get("angles", [])
+
+        bead_index = None
+        for i, bead in enumerate(beads):
+            if bead["name"] == bead_name:
+                bead_index = i
+                break
+
+        if bead_index is None:
+            #print(f"Empty list of bead indices!")
+            return []
 
         relevant_angles = []
-
         for angle in angles:
-            if bead_name in [angle.get("indx")[0], angle.get("indx")[1], angle.get("indx")[2]]:
-                relevant_angles.append(angle)
+            if bead_index in [angle["indx"][0], angle["indx"][1], angle["indx"][2]]:
+                angle_data = angle.copy()
+                angle_data["bead1"] = beads[angle["indx"][0]]["name"]
+                angle_data["bead2"] = beads[angle["indx"][1]]["name"]
+                angle_data["bead3"] = beads[angle["indx"][2]]["name"]
+                relevant_angles.append(angle_data)
+        #
+        # angles = self.residues[res_name].get("angles", [])
+        #
+        # relevant_angles = []
+        #
+        # for angle in angles:
+        #     if bead_name in [angle.get("indx")[0], angle.get("indx")[1], angle.get("indx")[2]]:
+        #         relevant_angles.append(angle)
 
         return relevant_angles
 

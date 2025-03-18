@@ -6,7 +6,6 @@ __pycache__
 venv
 dlmp
 prod
-tests
 extras
 *backup*
 *back

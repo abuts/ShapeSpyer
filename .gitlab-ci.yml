@@ -70,6 +70,8 @@ pytest:
   stage: test
   script:
     - echo "Unit tests (pytest) ..."
+    - cd tests/CG/
+    - pytest -v
 
 # default Static Application Security Tests
 sast:

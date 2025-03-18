@@ -34,7 +34,8 @@ shapes:
   stage: build
   script:
     - apt-get update -qy
-    - apt-get install -y python-dev python-pip
+    #- apt-get install -y python-dev python-pip
+    - apt-get install -y python-pip
     - python --version ; pip --version  # For debugging
     - pip install virtualenv
     - virtualenv venv
@@ -43,7 +44,7 @@ shapes:
     # one way of installing dependencies
     #- pip install -r requirements.txt
     # here we use setup.py
-    - pip install pytest
+    #- pip install pytest
     - source ./pip-install.bsh $(pwd)
     - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
     - export PATH=$PATH:$HOME/shapespyer/scripts

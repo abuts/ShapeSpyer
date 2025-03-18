@@ -119,9 +119,6 @@ def main(argv: List[str]):
     logger.info(
         f"Using Rbuf = {options.shape.slv_buff} for solvation buffer\n"
     )
-
-    options.output.construct_output_name(options.shape, options.molecule)
-
     logger.info(
         f"Doing: input '{options.input.file}' => output '{options.output.file}'\n"
     )
@@ -159,5 +156,4 @@ if __name__ == "__main__":
         sys.exit(2)
 
 sys.exit(0)
-
 ### END OF SCRIPT ###

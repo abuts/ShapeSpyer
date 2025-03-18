@@ -1513,6 +1513,7 @@ class Options:
         self.input.validate(self.shape)
         self.output.validate()
         self.molecule.validate(self.shape)
+        
 
 
 class OptionsSerDes:

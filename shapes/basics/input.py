@@ -251,14 +251,8 @@ class InputParser(object):
                     "(shape filling algo) - using default"
                 )
 
-        if args.lring:
-            options.shape.lring = int(args.lring.strip())
-
         if args.turns:
             options.shape.turns = int(args.turns.strip())
-
-        if args.nmols:
-            options.shape.nmols = int(args.nmols.strip())
 
         if args.layers:
             options.shape.layers = self.list_of_floats(args.layers)
@@ -283,6 +277,12 @@ class InputParser(object):
 
         if args.dmin:
             options.shape.dmin = float(args.dmin)
+
+        if args.lring:
+            options.shape.lring = int(args.lring.strip())
+
+        if args.nmols:
+            options.shape.nmols = int(args.nmols.strip())
 
         if args.ldpd:
             options.shape.ldpd = float(args.ldpd)

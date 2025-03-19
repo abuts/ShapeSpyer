@@ -388,6 +388,7 @@ class groFile(ioFile):
         self._lnum = 0
         self._lfrm = 0
         self._remark = ''
+        print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' closed")
 
     def __del__(self):
         #super(ioFile, self).__del__()

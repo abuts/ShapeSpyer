@@ -1108,25 +1108,23 @@ class MoleculeOptions:
                 f"{len(self.fracs)} -> {self.fracs} ..."
             )
 
-        setname: str = ""
         unique: List[str] = []
         for rnm in self.names:
             if rnm not in unique:
-                setname += rnm + "-"
                 unique.append(rnm)
-        rnames = setname[:-1]
-        self.resnm = setname[:-1]
+        setname = "-".join(unique)
+        self.resnm = unique[0]
         self.names = unique
-
-        print(
-            f"names suffix = '{self.resnm}' =?= '{rnames}' (rnames) "
-            f" based on unique names '{self.names}' ..."
-        )
+        self.setname = setname
 
         self.msurf = msurf
         self.sfrc = sfrc
         self.norm_fracs = inpFracs
-        self.setname = setname
+
+        print(
+            f"res-names suffix = '{self.setname}' "
+            f" based on unique names '{self.names}' ..."
+        )
 
 
 @dataclass
@@ -1321,8 +1319,7 @@ class OutputOptions:
             #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
 
             # AB: add unique solute (residue) names as a suffix to the output file name
-
-            self.base = self.base + "_" + m_opts.resnm
+            self.base = self.base + "_" + m_opts.setname #.resnm
 
             if len(m_opts.mint) > 0:
                 smint = ""
@@ -1342,7 +1339,7 @@ class OutputOptions:
             if s_opts.random:
                 self.base = self.base + "_rnd"
 
-            # AB: add unique solute (residue) names as a suffix to the output file name
+            # AB: add shape type as a suffix to the output file name
             self.base += f"_{s_opts.type}"
 
             # AB: commenting this out because npick should be deprecated as an input parameter

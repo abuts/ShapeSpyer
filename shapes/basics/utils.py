@@ -92,7 +92,7 @@ class WriterHandler:
                 f"Unrecognised output format: '{self.options.output.file}' [no extension => DL_POLY/DL_MESO CONFIG]\n"
             )
 
-        self.rem = f"{pre_rem} coords for molecule set {self.options.molecule.setname[:-1]}{self.rems_add}"
+        self.rem = f"{pre_rem} coords for molecule set {self.options.molecule.setname}{self.rems_add}"
 
     def write_output(  # TODO add to 632-641
         self, mols_out: List[MoleculeSet], box: Box

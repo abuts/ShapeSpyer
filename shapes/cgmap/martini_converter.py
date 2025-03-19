@@ -18,7 +18,7 @@ The module contains class MartiniMapConverter
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: Dr Saul Beck (c) 2024                #
+#  Contrib: MSci Saul Beck (c) 2024              #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################

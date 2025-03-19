@@ -18,19 +18,22 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: Dr Saul Beck (c) 2024                #
+#  Contrib: MSci Saul Beck (c) 2024              #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #          (DCD file IO and relevant tests)      #
 #                                                #
+#           Dr Michael Seaton (c) 2025           #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#          (DLM/DLP HISTORY file IO)             #
+#                                                #
 ##################################################
 
-from abc import ABC, abstractmethod
+import os
+import struct
 import numpy as np
+from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Dict, Iterator, Union, List, Type, Tuple
-#from dataclasses import dataclass
-import struct
-import os
 
 from shapes.ioports.ioframe import Frame, CellParameters
 from shapes.ioports.iofiles import ioFile
@@ -81,7 +84,7 @@ class Trajectory(ioFile, ABC):
     def _initialize(self, *args, **kwargs) -> None:
         """
         Initialize trajectory-specific attributes.
-
+        
         Must be implemented by derived classes to handle format-specific initialization.
         """
         pass
@@ -101,11 +104,9 @@ class Trajectory(ioFile, ABC):
         callable
             Decorator function that registers the trajectory class
         """
-
-        def decorator(trajectory_class: Type["Trajectory"]):
+        def decorator(trajectory_class: Type['Trajectory']):
             cls._trajectory_types[extension.lower()] = trajectory_class
             return trajectory_class
-
         return decorator
 
     @classmethod
@@ -132,6 +133,22 @@ class Trajectory(ioFile, ABC):
         """
         fpath = Path(fpath)
         extension = fpath.suffix.lower()
+
+        # if file is named HISTORY, assert a file extension
+        # by checking if it is in text format (DL_POLY, .dlp)
+        # or binary (DL_MESO_DPD, .dlm): otherwise look for
+        # a file extension
+
+        if 'HISTORY' in fpath.name:
+            try:
+                with open(fpath, "tr") as check_file:
+                    check_file.read()
+                    extension = '.dlp'
+            except:
+                extension = '.dlm'
+        else:
+            fpath = Path(fpath)
+            extension = fpath.suffix.lower()
 
         trajectory_class = cls._trajectory_types.get(extension)
         if trajectory_class is None:
@@ -203,13 +220,14 @@ class Trajectory(ioFile, ABC):
         """
         return self._frames
 
+    #def __iter__(self) -> Iterator[Tuple[CellParameters, npt.NDArray]]:
     def __iter__(self) -> Iterator[Tuple[CellParameters, np.ndarray]]:
         """
         Iterate over frames, yielding tuples of (cell_parameters, coordinates).
 
         Returns
         -------
-        Iterator[Tuple[CellParameters, np.NDArray]]
+        Iterator[Tuple[CellParameters, np.ndarray]]
             Iterator yielding cell parameters and coordinates for each frame
         """
         for frame in self._frames:
@@ -268,7 +286,6 @@ class Trajectory(ioFile, ABC):
         """Print statistical information about the entire trajectory."""
         pass
 
-
 # end of Trajectory class
 
 
@@ -276,22 +293,22 @@ class Trajectory(ioFile, ABC):
 class DCDTrajectory(Trajectory):
     """
     DCD-specific trajectory implementation.
-
-    Handles reading and writing of DCD. Implements all methods required
+    
+    Handles reading and writing of DCD. Implements all methods required 
     by the Trajectory base class.
     """
 
-    # DCD file parsing constants
+    #DCD file parsing constants
     INITIAL_HEADER_SIZE: int = 24
     RECORD_MARKER_SIZE: int = 4
     BYTES_PER_COORDINATE: int = 4
     NUM_COORDINATE_DIMENSIONS: int = 3
     CELL_PARAMETER_COUNT: int = 6
     BYTES_PER_CELL_PARAMETER: int = 8
-
+    
     # Fortran record and endian constants
     EXPECTED_ENDIAN_MARKER: int = 84
-    COORDINATE_FORMAT_ID: bytes = b"CORD"
+    COORDINATE_FORMAT_ID: bytes = b'CORD'
     LITTLE_ENDIAN_PREFIX: str = "<"
     BIG_ENDIAN_PREFIX: str = ">"
 
@@ -302,7 +319,7 @@ class DCDTrajectory(Trajectory):
 
     def __init__(self, fpath: Union[str, Path], mode: str = "r"):
         """
-        Initialise the DCD trajectory with `fpath` and file `mode`.
+        Initialise the DCD trajectory with filepath and file mode.
 
         Parameters
         ----------
@@ -322,7 +339,7 @@ class DCDTrajectory(Trajectory):
     def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
         """
         Initialise DCD-specific attributes.
-
+        
         Parameters
         ----------
         fpath : Union[str, Path]
@@ -359,7 +376,7 @@ class DCDTrajectory(Trajectory):
     def read(self) -> None:
         """
         Read the entire trajectory.
-
+        
         Opens the DCD file, reads header information and all frames.
         Stores frames internally for later access.
         """
@@ -375,7 +392,7 @@ class DCDTrajectory(Trajectory):
         ----------
         frames : List[Frame]
             List of Frame objects to write
-
+            
         Raises
         ------
         IOError
@@ -391,13 +408,13 @@ class DCDTrajectory(Trajectory):
 
         # Set number of atoms from first frame
         self._number_of_atoms = len(frames[0].coordinates)
-
+        
         # Verify all frames have same number of atoms
         if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
             raise ValueError("All frames must have the same number of atoms")
-
+        
         print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
-
+        
         # Open file and write data
         with open(self._fpath, "wb") as fout:
             self._write_dcd_header(fout, len(frames))
@@ -421,23 +438,15 @@ class DCDTrajectory(Trajectory):
         # First record: simulation parameters
         rec1_data = []
         rec1_data.extend([ord(c) for c in "CORD"])  # File type identifier
-        rec1_data.extend(
-            [
-                num_frames,  # Number of frames in file
-                0,  # Starting timestep
-                1,  # Timestep frequency
-                num_frames,  # Total timesteps
-                0,
-                0,
-                0,
-                0,
-                0,  # Padding
-            ]
-        )
+        rec1_data.extend([
+            num_frames,  # Number of frames in file
+            0,           # Starting timestep
+            1,           # Timestep frequency
+            num_frames,  # Total timesteps
+            0, 0, 0, 0, 0,  # Padding
+        ])
         rec1_data.append(1.0)  # Timestep size
-        rec1_data.extend(
-            [2] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG]
-        )  # System flags and CHARMM version
+        rec1_data.extend([2] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG])  # System flags and CHARMM version
 
         # Write records
         self._write_fortran_record(fout, [rec1_data], "4B 9i f 10i ")
@@ -685,21 +694,23 @@ class DCDTrajectory(Trajectory):
         num_frames = remaining_size // frame_size
 
         # Read each frame
-        for _ in range(num_frames):
+        for frame in range(num_frames):
             try:
                 # Read frame data
-                cell_params = self._read_cell_parameters()
+                cell_params = self._read_cell_parameters(frame)
                 coords = self._read_coordinates()
 
                 # Create and store frame object
-                self._frames.append(
-                    Frame.from_coordinates(cell_params, coords, frame_type=".dcd")
-                )
+                self._frames.append(Frame.from_coordinates(
+                    cell_params,
+                    coords,
+                    frame_type=".dcd"
+                ))
             except struct.error as e:
                 print(f"Error reading frame: {e}")
                 break
 
-    def _read_cell_parameters(self) -> CellParameters:
+    def _read_cell_parameters(self, frame) -> CellParameters:
         """
         Read cell parameters from current file position.
 
@@ -732,7 +743,8 @@ class DCDTrajectory(Trajectory):
         beta = 90.0 if beta == 0.0 else beta
         gamma = 90.0 if gamma == 0.0 else gamma
 
-        return CellParameters(a, b, c, alpha, beta, gamma)
+        # Use frame number as frame time
+        return CellParameters(a, b, c, alpha, beta, gamma, float(frame))
 
     def _read_coordinates(self) -> np.ndarray:
         """
@@ -740,7 +752,7 @@ class DCDTrajectory(Trajectory):
 
         Returns
         -------
-        NDArray
+        np.ndarray
             Nx3 array of atomic coordinates
         """
         endian_prefix = (
@@ -783,15 +795,1141 @@ class DCDTrajectory(Trajectory):
             + self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
             +
             # Coordinates: for each dimension (x, y, z)
-            3
-            * (
+            3 * (
                 # Record markers for each coordinate component (2 * 4 bytes)
-                self.RECORD_MARKER_SIZE * 2
-                +
+                self.RECORD_MARKER_SIZE * 2 + 
                 # Coordinate data (number of atoms * bytes per coordinate)
                 self._number_of_atoms * self.BYTES_PER_COORDINATE
             )
         )
 
-
 # end of DCDTrajectory class
+
+@Trajectory.register_trajectory_type('.dlm')
+class DLMHISTORYTrajectory(Trajectory):
+    """
+    DL_MESO_DPD-specific trajectory implementation.
+
+    Handles reading and writing of HISTORY in DL_MESO_DPD (DLM) format.
+    Implements all methods required by the Trajectory base class.
+    """
+    #DLM HISTORY file parsing constants
+    INITIAL_HEADER_SIZE: int = 140
+    BYTES_PER_INT: int = 4
+    BYTES_PER_FLOAT: int = 4
+    BYTES_PER_DOUBLE: int = 8
+
+    # Endian constants
+    EXPECTED_ENDIAN_VALUE: int = 1
+    LITTLE_ENDIAN_PREFIX: str = "<"
+    BIG_ENDIAN_PREFIX: str = ">"
+
+    # Title and species/molecule name constants
+    TITLE_LINE_LENGTH: int = 80
+    SPECIES_NAME_LENGTH: int = 8
+    MOLECULE_NAME_LENGTH: int = 8
+
+    def __init__(self, fpath: Union[str, Path], mode: str = 'r'):
+        """
+        Initialise the DLM HISTORY trajectory with filepath and file mode.
+
+        Parameters
+        ----------
+        fpath : Union[str, Path]
+            Path to the HISTORY file
+        mode : str
+            File mode ('r' for read, 'w' for write)
+
+        Raises
+        ------
+        ValueError
+            If file extension is not .dlm or mode is invalid
+        """
+        super().__init__()  # Initialize base class
+        self._initialize(fpath, mode)
+
+    def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
+        """
+        Initialise DLM HISTORY-specific attributes.
+
+        Parameters
+        ----------
+        fpath : Union[str, Path]
+            Path to the HISTORY file
+        mode : str
+            File mode ('r' for read, 'w' for write)
+        """
+        self._fpath = Path(fpath)
+        self._mode = mode
+        self._number_of_atoms: int = 0  # Number of atoms per frame
+        self._atom_names: List = []
+        self._mol_names: List = []
+        self._atom_masses: List[float] = []
+        self._atom_sizes: List[float] = []
+        self._atom_charges: List[float] = []
+        self._atom_frozen: List[bool] = []
+        self._mol_numbers: List[int] = []
+        self._bonds: List[Tuple[int, int]] = []
+        self._fio = None  # File handle
+        self._name = None # Name of simulation
+        self._is_big_endian: bool = None  # Endianness flag
+        self._is_single_prec: bool = None # Flag for single precision (floats vs. doubles)
+        self._trajectory_key: int = 0 # Trajectory data key (0 = positions, 1 = positions and velocities, 2 = positions, velocities and forces)
+        self._last_step: int = 0 # Timestep number for final frame
+
+        if 'HISTORY' not in self._fpath.name:
+            if self._fpath.suffix.lower() != '.dlm':
+                raise ValueError(f"Invalid file extension: {self._fpath.suffix}")
+
+        if mode not in ['r', 'w']:
+            raise ValueError(f"Invalid mode: {mode}")
+
+        # Read file if in read mode
+        if mode == 'r':
+            self.read()
+
+    @property
+    def number_of_atoms(self) -> int:
+        """Get total number of atoms."""
+        return self._number_of_atoms
+
+    @property
+    def number_of_frames(self) -> int:
+        """Get total number of frames."""
+        return len(self._frames)
+
+    @property
+    def atom_names(self) -> List:
+        """Get names of atoms."""
+        return self._atom_names
+
+    @property
+    def mol_names(self) -> List:
+        """Get names of molecules (residues) associated with atoms."""
+        return self._mol_names
+
+    @property
+    def mol_numbers(self) -> List[int]:
+        """Get molecule numbers for atoms."""
+        return self._mol_numbers
+
+    @property
+    def atom_masses(self) -> List[float]:
+        """Get masses of atoms."""
+        return self._atom_masses
+
+    @property
+    def atom_sizes(self) -> List[float]:
+        """Get sizes (interaction lengths) of atoms."""
+        return self._atom_sizes
+
+    @property
+    def atom_charges(self) -> List[float]:
+        """Get charges (valencies) of atoms."""
+        return self._atom_charges
+
+    @property
+    def atom_frozen(self) -> List[bool]:
+        """Get frozen properties (whether or not frozen in position) for atoms."""
+        return self._atom_frozen
+
+    @property
+    def bonds(self) -> List[Tuple[int, int]]:
+        """Get bonds list as pairs of connected atoms."""
+        return self._bonds
+
+    def read(self) -> None:
+        """
+        Read the entire trajectory.
+
+        Opens the DLM HISTORY file, reads header information and all frames.
+        Stores frames internally for later access.
+        """
+        with open(self._fpath, 'rb') as self._fio:
+            self._read_header()
+            self._read_frames()
+
+    def write(self, frames: List[Frame]) -> None:
+        """
+        Write frames to DLM HISTORY file.
+
+        Parameters
+        ----------
+        frames : List[Frame]
+            List of Frame objects to write
+
+        Raises
+        ------
+        IOError
+            If file not opened in write mode
+        ValueError
+            If no frames provided or inconsistent atom counts
+        """
+        if self._mode != 'w':
+            raise IOError("File not opened in write mode")
+
+        if not frames:
+            raise ValueError("No frames provided to write")
+
+        # Set number of atoms from first frame
+        self._number_of_atoms = len(frames[0].coordinates)
+
+        # Verify all frames have same number of atoms
+        if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
+            raise ValueError("All frames must have the same number of atoms")
+
+        # Set trajectory key based on available contents for each atom
+        self._trajectory_key = frames[0].coordinates.shape[1] % 3 - 1
+
+        # Verify atoms have defined properties (names, molecule names/numbers,
+        # masses, charges, sizes, frozen property)
+
+        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
+
+        # Open file and write data
+        with open(self._fpath, 'wb') as fout:
+            self._write_dlm_header(fout, len(frames))
+            for frame in frames:
+                self._write_frame(fout, frame)
+
+    def add_frame(self, frame) -> None:
+        self.frames.append(frame)
+
+    def _write_dlm_header(self, fout, num_frames: int, last_step: int) -> None:
+        """
+        Write the DLM HISTORY file header.
+
+        Parameters
+        ----------
+        fout : file object
+            Open file handle in binary write mode
+        num_frames : int
+            Number of frames to write
+        """
+
+        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        if self._is_single_prec:
+            real_size = self.BYTES_PER_FLOAT
+            real_write = "f"
+        else:
+            real_size = self.BYTES_PER_DOUBLE
+            real_write = "d"
+
+        # Work out important numbers: size of file, numbers of species, molecule types, bonds,
+        # atom masses, charges, sizes, frozen properties based on species
+
+        species = list(set(self._atom_names))
+        numspe = len(species)
+        molecules = list(set(self._mol_names))
+        nmoldef = len(molecules) - 1
+        masses = np.zeros(numspe)
+        charges = np.zeros(numspe)
+        sizes = np.zeros(numspe)
+        lfrzn = np.zeros(numspe, dtype=int)
+        numbonds = len(self._bonds)
+        last_step = num_frames-1 if self._last_step==0 else self._last_step
+        atoms_unbonded = self._mol_numbers.count(0)
+
+        for spec in range(numspe):
+            specnum = self._atom_names.index(species[spec])
+            masses[spec] = self._atom_masses[specnum]
+            charges[spec] = self._atom_charges[specnum]
+            sizes[spec] = self._atom_sizes[specnum]
+            lfrzn[spec] = 1 if self._atom_frozen[specnum] else 0
+
+        file_size = self.INITIAL_HEADER_SIZE + specnum * (8 + 3 * real_size + self.BYTES_PER_INT) + \
+                    (nmoldef * 8 + self._number_of_atoms * 4 + numbonds * 2) * self.BYTES_PER_INT + \
+                    num_frames * (7 * real_size + self.BYTES_PER_INT) + \
+                    num_frames * self._number_of_atoms * (self.BYTES_PER_INT + 3*(self._trajectory_key+1)*real_size)
+
+        # First record: endianness parameter, real number sizes,
+        # size of HISTORY file, number of available trajectory frames
+        # and timestep number for last frame
+
+        fout.write(struct.pack(f"{endian_prefix}i", self.EXPECTED_ENDIAN_VALUE))
+        fout.write(struct.pack(f"{endian_prefix}i", real_size))
+        fout.write(struct.pack(f"{endian_prefix}q", file_size))
+        fout.write(struct.pack(f"{endian_prefix}i", num_frames))
+        fout.write(struct.pack(f"{endian_prefix}i", last_step))
+
+        # Second record: numbers of species, molecule types, solvent (non-molecule) particles,
+        # all particles, bonds, trajectory key and surface indicators (assumed periodic)
+
+        record_data = [numspe, nmoldef, atoms_unbonded, self._number_of_atoms, numbonds, self._trajectory_key, 0, 0, 0]
+        fout.write(struct.pack(f"{endian_prefix}9i", *record_data))
+
+        # Write simulation name
+
+        fout.write(struct.pack("80s", self._name.encode("ascii")))
+
+        # write data about each atom type (species): name, mass, size, charge, frozen property
+
+        for i in range(numspe):
+            fout.write(struct.pack("8s", species[i].ljust(8," ").encode("ascii")))
+            specdata = [masses[i], sizes[i], charges[i]]
+            fout.write(struct.pack(f"{endian_prefix}3{real_write}", *specdata))
+            fout.write(struct.pack(f"{endian_prefix}i", lfrzn[i]))
+
+        # write data about each molecule type: name
+
+        for i in range(nmoldef):
+            fout.write(struct.pack("8s", molecules[i].ljust(8," ").encode("ascii")))
+
+        # write data about individual particles
+
+        for i in range(self._number_of_atoms):
+            spec = species.index(self._atom_names[i]) + 1
+            mole = molecules.index(self._mol_names[i])
+            atomdata = [i+1, spec, mole, self._mol_numbers[i]]
+            fout.write(struct.pack(f"{endian_prefix}4i", *atomdata))
+
+        # write bond table
+
+        for i in range(numbonds):
+            bonddata = [self._bonds[i][0]+1, self._bonds[i][1]+1]
+            fout.write(struct.pack(f"{endian_prefix}2i", *bonddata))
+
+    def _write_frame(self, fout, frame: Frame) -> None:
+        """
+        Write a single frame to the DLM HISTORY file.
+
+        Parameters
+        ----------
+        fout : file object
+            Open file handle in binary write mode
+        frame : Frame
+            Frame object containing coordinates and cell parameters
+        """
+
+        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        real_write = "f" if self._is_single_prec else "d"
+
+        # Write unit cell parameters
+        cp = frame.cell_parameters
+        fout.write(struct.pack(f"{endian_prefix}{real_write}", cp.time))
+        fout.write(struct.pack(f"{endian_prefix}i", self._number_of_atoms))
+        cell_array = [cp.a, cp.b, cp.c, 0.0, 0.0, 0.0]
+        fout.write(struct.pack(f"{endian_prefix}6{real_write}", *cell_array))
+
+        # Create list of atom indices (starting with 1) and write
+        globindex = list(range(1, self._number_of_atoms+1))
+        fout.write(struct.pack(f"{endian_prefix}{self._number_of_atoms}i", *globindex))
+
+        coords = frame.coordinates
+        # Write coordinates by atom
+        for i in range(self._number_of_atoms):
+            # prepare and write data
+            partdata = coords[i, :]
+            fout.write(struct.pack(f"{endian_prefix}{3*(self._trajectory_key+1)}{real_write}", *partdata))
+
+
+    def close(self) -> None:
+        """Close the trajectory file if open."""
+        if self._fio and not self._fio.closed:
+            self._fio.close()
+
+    def get_volume_statistics(self) -> Dict[str, float]:
+        """
+        Calculate volume statistics across all frames.
+
+        Returns
+        -------
+        Dict[str, float]
+            Dictionary containing volume statistics
+        """
+        volumes = [frame.get_volume() for frame in self._frames]
+        return {
+            'mean': float(np.mean(volumes)),
+            'std': float(np.std(volumes)),
+            'min': float(np.min(volumes)),
+            'max': float(np.max(volumes)),
+            'volumes': volumes
+        }
+
+    def print_statistics(self) -> None:
+        """Print trajectory statistics."""
+        print("\n=== Trajectory Statistics ===")
+        print(f"Number of frames: {self.number_of_frames}")
+        print(f"Number of atoms: {self.number_of_atoms}")
+
+        vol_stats = self.get_volume_statistics()
+        print("\nVolume Statistics:")
+        print(f"Average volume: {vol_stats['mean']:.2f}")
+        print(f"Standard deviation: {vol_stats['std']:.2f}")
+        print(f"Minimum volume: {vol_stats['min']:.2f}")
+        print(f"Maximum volume: {vol_stats['max']:.2f}")
+
+    def _check_endianness(self) -> bool:
+        """
+        Check if the file is in little-endian format.
+
+        Returns
+        -------
+        bool
+            True if file is little-endian, False otherwise
+        """
+        # Read first 4-byte integer value to check endianness
+        with open(self._fpath, "rb") as f:
+            value = struct.unpack("<i", f.read(4))[0]
+        return value == self.EXPECTED_ENDIAN_VALUE
+
+    # end of _check_endianness()
+
+    def _read_header(self) -> None:
+        """
+        Read and process the DLM HISTORY file header.
+
+        Reads file metadata including:
+        - File endianness
+        - Title information
+        - Number of atoms
+        - System parameters
+
+        Raises
+        ------
+        RuntimeError
+            If file not opened
+        ValueError
+            If endianness not correctly determined
+        IOError
+            If file incomplete (smaller than reported in header)
+        """
+        if self._fio is None:
+            raise RuntimeError("File not opened")
+
+        # Determine endianness, find file size and reset file position
+        self._is_big_endian = not self._check_endianness()
+        self._fio.seek(0, os.SEEK_END)
+        file_size_actual = self._fio.tell()
+        self._fio.seek(0)
+
+        # Set endian prefix for struct operations
+        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+
+        # Read endian check number (double-checked), size of floats in bytes,
+        # file size in bytes (checked against actual file size),
+        # number of available frames and timestep number of last frame
+
+        endcheck = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        if (endcheck != self.EXPECTED_ENDIAN_VALUE):
+            raise ValueError ("Unrecognised file endianness")
+
+        bytes_float = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        self._is_single_prec = (bytes_float == self.BYTES_PER_FLOAT)
+
+        file_size = struct.unpack(f"{endian_prefix}q", self._fio.read(8))[0]
+
+        frame_num = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        self._last_step = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+
+        # Report error if recorded file size too big (corrupted file)
+        # or warn user if recorded file size too small (final frame writing interrupted)
+
+        if file_size > file_size_actual:
+            raise IOError("File smaller than expected, imcomplete and likely corrupted")
+        elif file_size < file_size_actual:
+            print("WARNING: Incomplete last frame will be ignored")
+
+        # Set real number label for struct operations
+        real_read = endian_prefix+"f" if self._is_single_prec else endian_prefix+"d"
+
+        # Read title record
+
+        self._title = self._fio.read(80).decode('ascii')
+
+        # Read number of species, molecule types, solvent (non-molecule) particles,
+        # all particles, bonds, and trajectory key and surface indicators
+
+        numspe, nmoldef, _, nsyst, numbonds, keytrj, _, _, _ = np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = 9)
+
+        self._number_of_atoms = nsyst
+        self._trajectory_key = keytrj
+
+        # Validate number of atoms
+        if self._number_of_atoms <= 0:
+            raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
+
+        # Print debug info
+        print(f"Reading DL_MESO_DPD HISTORY file with {self._number_of_atoms} atoms")
+        print("DL_MESO_DPD HISTORY Title:")
+        print(f"  {self._title}")
+
+        # Read in names of particle (species) and molecule types
+        species_names = []
+        masses = []
+        sizes = []
+        charges = []
+        frozen = []
+        for _ in range(numspe):
+            namspe = self._fio.read(8).decode('ascii').strip()
+            mass, rc, qi = np.fromfile(self._fio, dtype = np.dtype(real_read), count = 3)
+            lfrzn = (struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0] > 0)
+            species_names.append(namspe)
+            masses.append(mass)
+            sizes.append(rc)
+            charges.append(qi)
+            frozen.append(lfrzn)
+
+        mole_names = []
+        for _ in range(nmoldef):
+            mole_names.append(self._fio.read(8).decode('ascii').strip())
+
+        # Read in information about all particles and
+        # work out names of particle/molecule types and
+        # molecule numbers (residues), masses and charges
+
+        particle_prop = []
+        for _ in range(nsyst):
+            glob, spec, mole, chain = np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = 4)
+            particle_prop.append([glob, spec, mole, chain])
+        particle_prop = sorted(particle_prop, key = lambda x: x[0])
+
+        for i in range(nsyst):
+            spec = particle_prop[i][1]-1
+            mole = particle_prop[i][2]-1
+            self._atom_names.append(species_names[spec])
+            self._atom_masses.append(masses[spec])
+            self._atom_sizes.append(sizes[spec])
+            self._atom_charges.append(charges[spec])
+            self._atom_frozen.append(frozen[spec])
+            if mole<0:
+                self._mol_names.append('NONE')
+            else:
+                self._mol_names.append(mole_names[mole])
+            self._mol_numbers.append(particle_prop[i][3])
+
+        # Read in table of bonds/constraints
+        # (particle pairs connected together in molecules)
+
+        for i in range(numbonds):
+            bond1, bond2 = np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = 2)
+            self._bonds.append([min(bond1, bond2)-1, max(bond1, bond2)-1])
+
+    def _read_frames(self) -> None:
+        """
+        Read all frames from the file.
+
+        Processes frame data including:
+        - Cell parameters
+        - Atomic coordinates
+        - Frame metadata
+
+        Raises
+        ------
+        RuntimeError
+            If file not opened
+        struct.error
+            If binary data cannot be unpacked
+        """
+        if self._fio is None:
+            raise RuntimeError("File not opened")
+
+        # Calculate file positions
+        current_pos = self._fio.tell()
+        self._fio.seek(0, os.SEEK_END)
+        file_size = self._fio.tell()
+        self._fio.seek(current_pos)
+
+        # Calculate frame size and number
+        frame_size = self._calculate_frame_size()
+        remaining_size = file_size - current_pos
+        num_frames = remaining_size // frame_size
+
+        # Read each frame
+        for _ in range(num_frames):
+            try:
+                # Read frame data
+                cell_params = self._read_cell_parameters()
+                coords = self._read_coordinates()
+
+                # Create and store frame object
+                self._frames.append(Frame.from_coordinates(
+                    cell_params,
+                    coords,
+                    frame_type='.dlm'
+                ))
+            except struct.error as e:
+                print(f"Error reading frame: {e}")
+                break
+
+    def _read_cell_parameters(self) -> CellParameters:
+        """
+        Read cell parameters from current file position.
+
+        Returns
+        -------
+        CellParameters
+            Cell parameters for current frame
+        """
+        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        real_read = endian_prefix+"f" if self._is_single_prec else endian_prefix+"d"
+
+        # Read frame header data: time, number of atoms (ignored), cell size, shift due to shear (ignored here)
+        time = float(np.fromfile(self._fio, dtype = np.dtype(real_read), count = 1)[0])
+        _ = int(np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = 1)[0])
+        a, b, c, _, _, _ = np.fromfile(self._fio, dtype = np.dtype(real_read), count = 6)
+
+        # Set cell angles to 90 degrees
+        alpha = 90.0
+        beta = 90.0
+        gamma = 90.0
+
+        return CellParameters(a, b, c, alpha, beta, gamma, time)
+
+    def _read_coordinates(self) -> np.ndarray:
+        """
+        Read coordinates for current frame.
+
+        Returns
+        -------
+        np.ndarray
+            Nx3 array of atomic coordinates, or Nx6 array of atomic coordinates and velocities,
+            or Nx9 array of atomic coordinates, velocities and forces
+        """
+        endian_prefix = self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        real_read = endian_prefix+"f" if self._is_single_prec else endian_prefix+"d"
+
+        coords = np.zeros((self._number_of_atoms, 3*(self._trajectory_key+1)))
+
+        # Read atom numbers to determine ordering of coordinates in file
+        gloindex = np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = self._number_of_atoms)
+
+        # Read in data for each atom and assign to coordinates
+        for i in range(self._number_of_atoms):
+            framedata = np.fromfile(self._fio, dtype = np.dtype(real_read), count = (self._trajectory_key+1)*3)
+            part = gloindex[i]-1
+            coords[part, 0:3*(self._trajectory_key+1)] = framedata[0:3*(self._trajectory_key+1)]
+
+        return coords
+
+    def _calculate_frame_size(self) -> int:
+        """
+        Calculate the size of each frame in bytes.
+
+        Returns
+        -------
+        int
+            Total size of a single frame in bytes, including:
+            - Cell parameters record markers and data
+            - Coordinate records for each dimension
+        """
+        float_size = self.BYTES_PER_FLOAT if self._is_single_prec else self.BYTES_PER_DOUBLE
+        return (
+            # Cell parameters: integer for number of atoms (4 bytes) + 7 real values for time and cell size/shear shift (7 * 4 or 8 bytes)
+            self.BYTES_PER_INT + 7 * float_size +
+            # Atom indices: integer per atom
+            self.BYTES_PER_INT * self._number_of_atoms +
+            # Coordinates: for each dimension (x, y, z) and trajectory key (data level: positions, velocities, forces)
+            3 * (self._trajectory_key + 1) * (
+                # Coordinate data (number of atoms * bytes per coordinate)
+                self._number_of_atoms * float_size
+            )
+        )
+# end of DLMHISTORYTrajectory class
+
+@Trajectory.register_trajectory_type('.dlp')
+class DLPHISTORYTrajectory(Trajectory):
+    """
+    DL_POLY-specific trajectory implementation.
+
+    Handles reading and writing of HISTORY in DL_POLY (DLP) format.
+    Implements all methods required by the Trajectory base class.
+    """
+    #DLP HISTORY file parsing constants
+    INITIAL_HEADER_SIZE: int = 2
+
+    # Title constants
+    TITLE_LINE_LENGTH: int = 72
+
+    def __init__(self, fpath: Union[str, Path], mode: str = 'r'):
+        """
+        Initialise the DLP HISTORY trajectory with filepath and file mode.
+
+        Parameters
+        ----------
+        fpath : Union[str, Path]
+            Path to the HISTORY file
+        mode : str
+            File mode ('r' for read, 'w' for write)
+
+        Raises
+        ------
+        ValueError
+            If file extension is not .dlm or mode is invalid
+        """
+        super().__init__()  # Initialize base class
+        self._initialize(fpath, mode)
+
+    def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
+        """
+        Initialise DLP HISTORY-specific attributes.
+
+        Parameters
+        ----------
+        fpath : Union[str, Path]
+            Path to the HISTORY file
+        mode : str
+            File mode ('r' for read, 'w' for write)
+        """
+        self._fpath = Path(fpath)
+        self._mode = mode
+        self._number_of_atoms: int = 0  # Number of atoms per frame
+        self._atom_names: List = []
+        self._atom_masses: List[float] = []
+        self._atom_charges: List[float] = []
+        self._atom_disp: List = [] # Atom displacements (accumulates through frames)
+        self._fio = None  # File handle
+        self._name = None # Name of simulation
+        self._periodic_key: int = 0 # Periodic boundary key (0 = none, 1 = cubic, 2 = orthorhombic, 3 = triclinic)
+        self._trajectory_key: int = 0 # Trajectory data key (0 = positions, 1 = positions and velocities, 2 = positions, velocities and forces)
+        self._first_step: int = None # Timestep number for first frame
+        self._first_time: float = None # Time for first frame in ps
+        self._time_step: float = None # Timestep size in ps
+
+        if 'HISTORY' not in fpath.name:
+            if self._fpath.suffix.lower() != '.dlp':
+                raise ValueError(f"Invalid file extension: {self._fpath.suffix}")
+
+        if mode not in ['r', 'w']:
+            raise ValueError(f"Invalid mode: {mode}")
+
+        # Read file if in read mode
+        if mode == 'r':
+            self.read()
+
+    @property
+    def number_of_atoms(self) -> int:
+        """Get total number of atoms."""
+        return self._number_of_atoms
+
+    @property
+    def number_of_frames(self) -> int:
+        """Get total number of frames."""
+        return len(self._frames)
+
+    @property
+    def atom_names(self) -> List:
+        """Get names of atoms."""
+        return self._atom_names
+
+    @property
+    def atom_masses(self) -> List[float]:
+        """Get masses of atoms."""
+        return self._atom_masses
+
+    @property
+    def atom_charges(self) -> List[float]:
+        """Get charges (valencies) of atoms."""
+        return self._atom_charges
+
+    def read(self) -> None:
+        """
+        Read the entire trajectory.
+
+        Opens the DLP HISTORY file, reads header information and all frames.
+        Stores frames internally for later access.
+        """
+        with open(self._fpath, 'rt') as self._fio:
+            self._read_header()
+            self._read_frames()
+
+    def write(self, frames: List[Frame]) -> None:
+        """
+        Write frames to DLP HISTORY file.
+
+        Parameters
+        ----------
+        frames : List[Frame]
+            List of Frame objects to write
+
+        Raises
+        ------
+        IOError
+            If file not opened in write mode
+        ValueError
+            If no frames provided or inconsistent atom counts
+        """
+        if self._mode != 'w':
+            raise IOError("File not opened in write mode")
+
+        if not frames:
+            raise ValueError("No frames provided to write")
+
+        # Set number of atoms from first frame
+        self._number_of_atoms = len(frames[0].coordinates)
+
+        # Verify all frames have same number of atoms
+        if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
+            raise ValueError("All frames must have the same number of atoms")
+
+        # Set trajectory key based on available contents for each atom
+        self._trajectory_key = frames[0].coordinates.shape[1] % 3 - 1
+
+        # Work out periodic boundary key based on cell shapes
+
+        self._periodic_key = 0
+        for frame in frames:
+            cp = frame.cell_parameters
+            if cp.a == cp.b and cp.a == cp.c:
+                self._periodic_key = max(1, self._periodic_key)
+            elif cp.a > 0.0 and cp.b > 0.0 and cp.c > 0.0:
+                self._periodic_key = max(2, self._periodic_key)
+            if cp.alpha != 90.0 or cp.beta != 90.0 or cp.gamma != 90.0:
+                self._periodic_key = max(3, self._periodic_key)
+
+        # Verify atoms have defined properties (names, molecule names/numbers,
+        # masses, charges, sizes, frozen property)
+
+        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
+
+        # Open file and write data
+        with open(self._fiopath, 'wt') as fout:
+            self._write_dlp_header(fout, len(frames))
+            for frame in range(len(frames)):
+                if frame==0:
+                    self._write_frame(fout, frames[0], frames[0])
+                else:
+                    self._write_frame(fout, frames[frame], frames[frame-1])
+
+    def add_frame(self, frame) -> None:
+        self.frames.append(frame)
+
+    def _write_dlp_header(self, fout, num_frames: int) -> None:
+        """
+        Write the DLP HISTORY file header.
+
+        Parameters
+        ----------
+        fout : file object
+            Open file handle in text write mode
+        num_frames : int
+            Number of frames to write
+        """
+        # Work out important number: number of records (lines) in file
+
+        frame_header = 4 if self._trajectory_key>0 else 1
+        num_records = (self._number_of_atoms * (self._trajectory_key+2) + frame_header) * num_frames + 2
+
+        # First record: simulation name
+
+        fout.write(self._name.ljust(self.TITLE_LINE_LENGTH)+"\n")
+
+        # Second record: trajectory key, periodic boundary key, number of atoms, number of frames, number of records
+
+        fout.write("{0:10d}{1:10d}{2:10d}{3:21d}{4:21d}".format(self._trajectory_key, self._periodic_key, self._number_of_atoms, num_frames, num_records))
+
+    def _write_frame(self, fout, frame: Frame, frame0: Frame) -> None:
+        """
+        Write a single frame to the DLP HISTORY file.
+
+        Parameters
+        ----------
+        fout : file object
+            Open file handle in text write mode
+        frame : Frame
+            Frame object containing coordinates and cell parameters
+        frame0 : Frame
+            Frame object containing coordinates and cell parameters for previous
+            (or first) frame, used to calculate root-squared displacements
+        """
+
+        # Write unit cell parameters (work out unit cells from alpha,
+        # beta and gamma, assuming a always aligns with x-axis)
+
+        cp = frame.cell_parameters
+        alph_rad = np.radians(cp.alpha)
+        beta_rad = np.radians(cp.beta)
+        gamm_rad = np.radians(cp.gamma)
+        a_cell = [cp.a, 0.0, 0.0]
+        b_cell = [cp.b*np.cos(gamm_rad), cp.b*np.sin(gamm_rad), 0.0]
+        c_cell = [cp.c*np.cos(gamm_rad),
+                              cp.c*(np.cos(alph_rad)-np.cos(beta_rad)*np.cos(gamm_rad))/np.sin(gamm_rad),
+                              cp.c*np.sqrt(1-np.cos(alph_rad)**2-np.cos(beta_rad)**2-np.cos(gamm_rad)**2+2.0*np.cos(alph_rad)*np.cos(beta_rad)*np.cos(gamm_rad))/np.sin(gamm_rad)]
+
+        # Work out timestep number from current and first times and first timestep number
+        # (assign first frame time if not already done so and timestep to 1ps if not known)
+
+        if self._first_time == None:
+            self._first_time = cp.time
+            self._atom_disp = np.zeros(self._number_of_atoms, 3)
+
+        if self._time_step == None:
+            self._time_step = 1.0
+
+        nstep = self._first_step + (cp.time - self._first_time) // self._time_step
+
+        fout.write('timestep{0:10d}{1:10d}{2:2d}{3:2d}{4:20.6f}{5:20.6f}\n'.format(nstep, self._number_of_atoms, self._trajectory_key, self._periodic_key, self._time_step, cp.time))
+        fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*a_cell))
+        fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*b_cell))
+        fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*c_cell))
+
+        # Run through atoms and calculate root-squared displacements,
+        # using box sizes to deal with periodic boundaries, and then
+        # write atomic data (name, index, mass, charge, rsd and then
+        # coordinates)
+
+        coords = frame.coordinates
+        coords0 = frame0.coordinates
+        box = np.array((a_cell, b_cell, c_cell))
+        inv_box = np.linalg.pinv(box)
+
+        for i in range(self._number_of_atoms):
+            dxyz = coords[i, 0:3] - coords0[i, 0:3]
+            # adjusts atom displacement since previous frame based on periodic boundaries
+            G = inv_box @ dxyz
+            Ground = np.empty_like(G)
+            np.round(G, 0, Ground)
+            Gn = G - Ground
+            dxyz = box @ Gn
+            # accumulates atom displacement and calculates accumulated root-squared displacement
+            self._atom_disp[i, 0:3] = self._atom_disp[i, 0:3] + dxyz[0:3]
+            rsd = np.sqrt(self._atom_disp[i, 0]**2 + self._atom_disp[i, 1]**2 + self._atom_disp[i, 2]**2)
+            # prepare and write data
+            fout.write('{0:8s}{1:10d}{2:12.6f}{3:12.6f}{4:12.6f}                  \n'.format(self._atom_names[i], i+1, self._atom_masses[i], self._atom_charges[i], rsd))
+            fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(coords[i, 0], coords[i, 1], coords[i, 2]))
+            if(self._trajectory_key>0):
+                fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(coords[i, 3], coords[i, 4], coords[i, 5]))
+            if(self._trajectory_key>1):
+                fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(coords[i, 6], coords[i, 7], coords[i, 8]))
+
+
+    def close(self) -> None:
+        """Close the trajectory file if open."""
+        if self._fio and not self._fio.closed:
+            self._fio.close()
+
+    def get_volume_statistics(self) -> Dict[str, float]:
+        """
+        Calculate volume statistics across all frames.
+
+        Returns
+        -------
+        Dict[str, float]
+            Dictionary containing volume statistics
+        """
+        volumes = [frame.get_volume() for frame in self._frames]
+        return {
+            'mean': float(np.mean(volumes)),
+            'std': float(np.std(volumes)),
+            'min': float(np.min(volumes)),
+            'max': float(np.max(volumes)),
+            'volumes': volumes
+        }
+
+    def print_statistics(self) -> None:
+        """Print trajectory statistics."""
+        print("\n=== Trajectory Statistics ===")
+        print(f"Number of frames: {self.number_of_frames}")
+        print(f"Number of atoms: {self.number_of_atoms}")
+
+        vol_stats = self.get_volume_statistics()
+        print("\nVolume Statistics:")
+        print(f"Average volume: {vol_stats['mean']:.2f}")
+        print(f"Standard deviation: {vol_stats['std']:.2f}")
+        print(f"Minimum volume: {vol_stats['min']:.2f}")
+        print(f"Maximum volume: {vol_stats['max']:.2f}")
+
+    def _read_header(self) -> None:
+        """
+        Read and process the DLP HISTORY file header.
+
+        Reads file metadata including:
+        - Title information
+        - Number of atoms
+        - System parameters
+
+        Raises
+        ------
+        RuntimeError
+            If file not opened
+        ValueError
+            If file does not contain required information
+            (incorrect format and/or no atoms)
+        """
+        if self._fio is None:
+            raise RuntimeError("File not opened")
+
+        # Read simulation name
+        self._title = self._fio.readline()[0:self.TITLE_LINE_LENGTH]
+
+        # Read trajectory key, periodic boundary key, number of atoms
+        # (in last frame), number of frames and number of records (lines) in file
+
+        line = self._fio.readline()
+        words = line.split()
+
+        if len(words) != 5:
+            raise ValueError("Incorrect file format: cannot find important information")
+        else:
+            self._trajectory_key = int(words[0])
+            self._periodic_key = int(words[1])
+            self._number_of_atoms = int(words[2])
+
+        # Validate number of atoms
+        if self._number_of_atoms <= 0:
+            raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
+
+        # Print debug info
+        print(f"Reading DL_POLY HISTORY file with {self._number_of_atoms} atoms")
+        print("DL_POLY HISTORY Title:")
+        print(f"  {self._title}")
+
+    def _read_frames(self) -> None:
+        """
+        Read all frames from the file.
+
+        Processes frame data including:
+        - Cell parameters
+        - Atomic coordinates
+        - Frame metadata
+        - Atomic information (only from first frame)
+
+        Raises
+        ------
+        RuntimeError
+            If file not opened
+        """
+        if self._fio is None:
+            raise RuntimeError("File not opened")
+
+        # Find total number of remaining lines in file (after header)
+
+        current_pos = self._fio.tell()
+        num_records = sum(1 for _ in self._fio)
+        self._fio.seek(current_pos)
+
+        # Calculate frame size and number
+        frame_size = self._calculate_frame_size()
+        num_frames = num_records // frame_size
+
+        # Read each frame
+        for _ in range(num_frames):
+            try:
+                # Read frame data
+                cell_params = self._read_cell_parameters()
+                coords = self._read_coordinates()
+
+                # Create and store frame object
+                self._frames.append(Frame.from_coordinates(
+                    cell_params,
+                    coords,
+                    frame_type='.dlp'
+                ))
+            except struct.error as e:
+                print(f"Error reading frame: {e}")
+                break
+
+    def _read_cell_parameters(self) -> CellParameters:
+        """
+        Read cell parameters from current file position.
+
+        Returns
+        -------
+        CellParameters
+            Cell parameters for current frame
+        """
+        # Read frame header data: 'timestep' string, timestep number, number of atoms (ignored), trajectory key
+        # (ignored), periodic boundary key (ignored), integration timestep in ps, elapsed simulation time in ps
+
+        line = self._fio.readline()
+        words = line.split()
+
+        self._time_step = float(words[5])
+        time = float(words[6])
+
+        # Read off first timestep number and time for first frame
+
+        if self._first_step == None:
+            self._first_step = int(words[1])
+
+        if self._first_time == None:
+            self._first_time = time
+
+        # Read cell data for frame: simulation box size in unit cell vectors
+
+        if self._periodic_key>0:
+            line = self._fio.readline()
+            ax, ay, az = list(map(float, line.split()))
+            line = self._fio.readline()
+            bx, by, bz = list(map(float, line.split()))
+            line = self._fio.readline()
+            cx, cy, cz = list(map(float, line.split()))
+            a = np.sqrt(ax*ax+ay*ay+az*az)
+            b = np.sqrt(bx*bx+by*by+bz*bz)
+            c = np.sqrt(cx*cx+cy*cy+cz*cz)
+            alpha = np.degrees(np.arccos((bx*cx + by*cy + bz*cz)/(b*c)))
+            beta = np.degrees(np.arccos((ax*cx + ay*cy + az*cz)/(a*c)))
+            gamma = np.degrees(np.arccos((ax*bx + ay*by + az*bz)/(a*b)))
+        else:
+            a = b = c = 0.0
+            alpha = beta = gamma = 90.0
+
+        return CellParameters(a, b, c, alpha, beta, gamma, time)
+
+    def _read_coordinates(self) -> np.ndarray:
+        """
+        Read coordinates for current frame.
+
+        Returns
+        -------
+        np.ndarray
+            Nx3 array of atomic coordinates, or Nx6 array of atomic coordinates and velocities,
+            or Nx9 array of atomic coordinates, velocities and forces
+        """
+
+        coords = np.zeros((self._number_of_atoms, 3*(self._trajectory_key+1)))
+        atomdata = False
+        if len(self._atom_names)==0:
+            atomdata = True
+            self._atom_names = [None] * self._number_of_atoms
+            self._atom_masses = [0.0] * self._number_of_atoms
+            self._atom_charges = [0.0] * self._number_of_atoms
+        # Read in data for each atom: if not already filled,
+        # put in atom names, masses and charges (but ignore
+        # root squared displacements)
+        for _ in range(self._number_of_atoms):
+            line = self._fio.readline()
+            words = line.split()
+            iatm = int(words[1])-1
+            if atomdata:
+                atmnam = words[0]
+                weight = float(words[2])
+                charge = float(words[3])
+                self._atom_names[iatm] = atmnam
+                self._atom_masses[iatm] = weight
+                self._atom_charges[iatm] = charge
+        # Read in line with atom coordinates and assign
+            line = self._fio.readline()
+            atmcoord = list(map(float, line.split()))
+            coords[iatm, 0:3] = atmcoord[0:3]
+            # If available, read and assigned atom velocities and forces
+            if self._trajectory_key>0:
+                line = self._fio.readline()
+                atmcoord = list(map(float, line.split()))
+                coords[iatm, 3:6] = atmcoord[0:3]
+            if self._trajectory_key>1:
+                line = self._fio.readline()
+                atmcoord = list(map(float, line.split()))
+                coords[iatm, 6:9] = atmcoord[0:3]
+
+        return coords
+
+    def _calculate_frame_size(self) -> int:
+        """
+        Calculate the size of each frame in number of records (lines).
+
+        Returns
+        -------
+        int
+            Total size of a single frame in number of records (lines), including:
+            - Cell parameters record markers and data
+            - Coordinate records for each dimension
+        """
+        return (
+            # Cell parameters: 1 line for timestep information, 3 lines for cell size/shape
+            1 + (3 if self._periodic_key>0 else 0) +
+            # Coordinates: for each atom, data on atom and trajectory key (data level: positions, velocities, forces)
+            (self._trajectory_key + 2) * self._number_of_atoms
+        )
+
+# end of DLPHISTORYTrajectory class

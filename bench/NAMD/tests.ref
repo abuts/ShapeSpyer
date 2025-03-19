@@ -22,20 +22,20 @@ removed 'CLI_YAML.diff'
 
 > namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
-function:parse_pdb() took: 0.04158902168273926 sec
+function:parse_pdb() took: 0.044266462326049805 sec
 
-function:parse_rtf() took: 0.008719444274902344 sec
+function:parse_rtf() took: 0.013799190521240234 sec
 
-function:write_psf() took: 0.7618253231048584 sec
+function:write_psf() took: 0.7660892009735107 sec
 
-function:main() took: 0.8220725059509277 sec
+function:main() took: 0.8320636749267578 sec
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-function:write_constraintfile() took: 0.04792046546936035 sec
+function:write_constraintfile() took: 0.05224132537841797 sec
 
 
 TEST 1 PASSED - min.conf

@@ -43,8 +43,8 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob
-  ext: .dlm
+  base: CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0
+  ext: _cob
   file: CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob
   isbase: true
   path: .
@@ -54,10 +54,7 @@ shape:
   - 1
   - 1
   - 1
-  - 1
-  - 1.0
-  - 1.0
-  lring: 1
+  lring: 6
   nmols: 0
   nstep: 0
   offset: []

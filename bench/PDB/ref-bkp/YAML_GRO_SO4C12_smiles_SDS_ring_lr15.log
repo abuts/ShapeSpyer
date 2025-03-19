@@ -2,6 +2,7 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
+#               ver. 0.1.7 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -58,94 +59,12 @@ groFile.readInMols(): Reading GRO file 'inp/GRO_SO4C12_smiles.gro' from line # 0
 groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
 
 groFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
-groFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.522, 0.618, 1.504] }
-groFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.47, 0.618, 1.65] }
-groFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.474, 0.737, 1.436] }
-groFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.474, 0.5, 1.436] }
-groFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.677, 0.618, 1.504] }
-groFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.725, 0.618, 1.369] }
-groFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.688, 0.707, 1.318] }
-groFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.688, 0.529, 1.318] }
-groFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.879, 0.618, 1.369] }
-groFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.915, 0.529, 1.421] }
-groFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.915, 0.707, 1.421] }
-groFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.93, 0.618, 1.224] }
-groFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.894, 0.707, 1.173] }
-groFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.894, 0.529, 1.173] }
-groFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.084, 0.618, 1.224] }
-groFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.12, 0.529, 1.276] }
-groFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.12, 0.707, 1.276] }
-groFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.135, 0.618, 1.079] }
-groFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.099, 0.707, 1.028] }
-groFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.099, 0.529, 1.028] }
-groFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.289, 0.618, 1.079] }
-groFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.326, 0.529, 1.13] }
-groFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.326, 0.707, 1.13] }
-groFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.341, 0.618, 0.934] }
-groFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.304, 0.707, 0.882] }
-groFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.304, 0.529, 0.882] }
-groFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.495, 0.618, 0.934] }
-groFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.531, 0.529, 0.985] }
-groFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.531, 0.707, 0.985] }
-groFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.546, 0.618, 0.789] }
-groFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.51, 0.707, 0.737] }
-groFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.51, 0.529, 0.737] }
-groFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.7, 0.618, 0.789] }
-groFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.736, 0.529, 0.84] }
-groFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.736, 0.707, 0.84] }
-groFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.751, 0.618, 0.643] }
-groFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.715, 0.707, 0.592] }
-groFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.715, 0.529, 0.592] }
-groFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.905, 0.618, 0.643] }
-groFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.942, 0.529, 0.695] }
-groFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.942, 0.707, 0.695] }
-groFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3[1.942, 0.618, 0.541] }
 groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
 
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
-groFile.readInMols(): File 'inp/GRO_SO4C12_smiles.gro' successfully read: lines = 44 & natms = 42
+groFile.readInMolsTot(): File 'inp/GRO_SO4C12_smiles.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+function:readInMols() took: 0.0002598762512207031 sec
 
 shape.py::main(): Read-in GRO box: (   2.471   1.237   2.110); (   1.236   0.618   1.055)
 shape.py::main(): Read-in INI box: (   2.471   1.237   2.110); (   1.236   0.618   1.055)
@@ -182,26 +101,32 @@ shape.py::main(): MolSys sbox = [68.23828373 68.55907648 12.80954684] -> [68.238
 shape.py::main(): MolSys hbox = [34.11914187 34.27953824  6.40477342]
 shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-Applying PBC to molecules in set 'SDS': box = [68.23828373 68.55907648 12.80954684] & isMolPBC = True
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [68.23828373 68.55907648 12.80954684] & isMolSetPBC = False & isMolPBC = True
+
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
+function:updateRvecs() took: 0.0052907466888427734 sec
+
 
 shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.01654543]
 shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0415923]
 
 shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
 
-Applying PBC to molecules in set 'SDS': box = [68.23828373 68.55907648 12.80954684] & isMolPBC = True
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [68.23828373 68.55907648 12.80954684] & isMolSetPBC = False & isMolPBC = True
+
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
+function:updateRvecs() took: 0.0050928592681884766 sec
+
 
 shape.py::main(): MolSys *PBC* Rcom = Vec3[0.0, -0.0, -0.02504688]
 shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]

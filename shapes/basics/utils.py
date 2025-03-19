@@ -60,6 +60,8 @@ class Box:
 class WriterHandler:
     def __init__(self, options: Options, rems_add: str = "") -> None:
         self.options = options
+        options.output.construct_output_name(options.shape, options.molecule)
+
         self.dfout = options.output.full_path
         # Remark / comment lines from the input file if any
         self.rems_add = rems_add
@@ -98,6 +100,7 @@ class WriterHandler:
         self._set_writer()
         if self.writer is not None:
             self.writer.writeOutMols(self.rem, box.cbox, mols_out)
+            self.writer.close()
 
 
 class ReaderHandler:

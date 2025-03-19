@@ -74,7 +74,7 @@ pytest:
     #- pip install pytest
     - source ./pip-install.bsh $(pwd)
     - echo "Unit tests (pytest) ..."
-    - cd tests/CG/
+    - cd tests/
     - pytest -v
 
 # default Static Application Security Tests

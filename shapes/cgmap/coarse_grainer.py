@@ -160,7 +160,7 @@ class CoarseGrainer(object):
         box = []
         success = reader.readInMols(remarks, molsets, box,
                                     resnames=list(self.mapper.get_all_residues()),
-                                    resids=("ALL",),
+                                    resids=(0,),
                                    )
         if not success:
             raise RuntimeError(f"Failed to read reference configuration: "
@@ -179,26 +179,25 @@ class CoarseGrainer(object):
         frames: List[Frame] = []
 
         if fpath_trj.endswith(".dcd"):
-            dcd_in = DCDTrajectory(fpath_trj, "r")
+            dcd_inp = DCDTrajectory(fpath_trj, "r")
 
-            for frame_num, (cell_params, coordinates) in enumerate(dcd_in):
+            for frame_num, (cell_params, coordinates) in enumerate(dcd_inp):
                 print(f"Processing frame {frame_num}")
                 self._update_coordinates(molsets, coordinates)
 
-                #current_box = Vec3(cell_params.a, cell_params.b, cell_params.c)
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(molsets, Vec3(*box_out))
 
                 if frame_num == 0:
-                    output_is_gro = ref_cg_out.endswith(".gro")
-                    if output_is_gro:
+                    out_is_gro = ref_cg_out.endswith(".gro")
+                    if out_is_gro:
                         self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
                     else:
                         self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
                 frame = self._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            dcd_in.close()
+            dcd_inp.close()
 
             if not frames:
                 raise RuntimeError("No frames processed - check input trajectory file")
@@ -212,14 +211,14 @@ class CoarseGrainer(object):
             raise ValueError("Unsupported trajectory format. Use .dcd files.")
     # end of CoarseGrainer.coarse_grain_trajectory()
 
-    def coarse_grain_structure(self, structure_fname: str,
-                                     fpath_out: str) -> None:
+    def coarse_grain_structure(self, fpath_inp: str = '',
+                                     fpath_out: str = '') -> MolecularSystem:
         """
         Coarse grain a single structure file.
 
         Parameters
         ----------
-        structure_fname : str
+        fpath_inp : str
             Path to input structure (.gro or .pdb format)
         fpath_out : str
             Path where coarse-grained structure will be saved
@@ -233,29 +232,32 @@ class CoarseGrainer(object):
         - Accounts for scaleing
         """
 
-        ref_is_gro = structure_fname.lower().endswith(".gro")
-        output_is_gro = fpath_out.lower().endswith(".gro")
-        if structure_fname.endswith(".gro"):
-            reader = groFile(structure_fname)
-        elif structure_fname.endswith(".pdb"):
-            reader = pdbFile(structure_fname)
+        ref_is_gro = False
+        if fpath_inp:
+            ref_is_gro = fpath_inp.lower().endswith(".gro")
+            if fpath_inp.endswith(".gro"):
+                reader = groFile(fpath_inp)
+            elif fpath_inp.endswith(".pdb"):
+                reader = pdbFile(fpath_inp)
+            else:
+                raise ValueError(
+                    f"Unsupported structure file: {fpath_inp} - use either .gro or .pdb file!"
+                )
         else:
             raise ValueError(
-                "Unsupported structure file format. Use .gro or .pdb files."
+                f"Empty name of structure file - use either .gro or .pdb file!"
             )
 
         remarks: List[str] = []
         molsets: List[MoleculeSet] = []
         box = []
         success = reader.readInMols(
-            remarks,
-            molsets,
-            box,
+            remarks, molsets, box,
             resnames=list(self.mapper.get_all_residues()),
-            resids=("ALL",),
+            resids=(0,),
         )
         if not success:
-            raise RuntimeError(f"Failed to read structure file: {structure_fname}")
+            raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
         if ref_is_gro:
             box_half =  Vec3(*box[:3]) * 0.5
             for molset in molsets:
@@ -264,13 +266,17 @@ class CoarseGrainer(object):
             # nm -> Angstrom
             #molsys.getRvecsScaled(10.0)
 
-        if ref_is_gro:
-            lscale_out = 10.0 if not output_is_gro else 1.0
-        else:
-            lscale_out = 0.1 if output_is_gro else 1.0
-
         cg_molsys = self.create_cg_system(molsets, Vec3(*box[:3]))
-        self._write_output(cg_molsys, box, fpath_out, lscale_out)
+
+        if fpath_out:
+            out_is_gro = fpath_out.lower().endswith(".gro")
+            if ref_is_gro:
+                lscale_out = 10.0 if not out_is_gro else 1.0
+            else:
+                lscale_out = 0.1 if out_is_gro else 1.0
+            self._write_output(cg_molsys, box, fpath_out, lscale_out)
+
+        return cg_molsys
     # end of CoarseGrainer.coarse_grain_structure()
 
     def create_cg_system(self, molsets: List[MoleculeSet],
@@ -307,7 +313,7 @@ class CoarseGrainer(object):
         return MolecularSystem(
             sname="CG_System", stype="output", molsets=cg_molsets, vbox=box
         )
-    # end of CoarseGrainer.create_cg_system(
+    # end of CoarseGrainer.create_cg_system()
 
     def _update_coordinates(self, molsets: List[MoleculeSet],
                             coordinates: np.ndarray) -> None:

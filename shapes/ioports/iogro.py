@@ -318,7 +318,7 @@ class groFile(ioFile):
             is_molin = False
             mlast = 0
             for i in range(matms):
-                # do not lstrip here - relaying on field widths in GRO files!
+                # do not lstrip here - relying on field widths in GRO files!
                 line = self._fio.readline().rstrip()
                 if not line:  # or len(line.split())!=4 :
                     break
@@ -341,12 +341,6 @@ class groFile(ioFile):
                     if is_molin:
                         if is_another:
                         # AB: a species with a name different from the previous one
-                            if nmols > 0:
-                                # AB: assuming that the species is finished when resname changes
-                                print(f"{self.__class__.__name__}.readInMols(): "
-                                      f"In total {nmols+1} '{resnp}' "
-                                      f"molecule(s) of {natms} atom(s) found ... ",
-                                      flush=True)
                             if len(molnm) > 0 and resnm in molnm:
                                 # AB: a previously encountered molecular species
                                 mspec = molnm.index(resnm)
@@ -364,6 +358,7 @@ class groFile(ioFile):
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
+                                    #natms = 0
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
@@ -373,7 +368,15 @@ class groFile(ioFile):
                         mols[mspec-1].addItem(Molecule(nmols, resnm, 'input'))
                         mlast  = len(mols[mspec-1].items)-1
                         mmols += 1
-                    natms = 0
+
+                    if is_another and natms > 0:
+                        # AB: assuming that the species is finished when resname changes
+                        print(f"{self.__class__.__name__}.readInMols(): "
+                              f"In total {nmols + 1} '{resnp}' "
+                              f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
+                              flush=True)
+                        mnatm.append(natms)
+                        natms = 0
 
                 if is_molin:
                     natms += 1
@@ -414,7 +417,8 @@ class groFile(ioFile):
 
                 print(f"\n{self.__class__.__name__}.readInMols(): "
                       f"Read-in Mmols = {str(mmols)}, "
-                      f"Matms = {str(mnatm)}, MolNames = {str(molnm)}",
+                      f"Matms = {mnatm}, MolNames = {str(molnm)}",
+                      #f"Matms = {str(mnatm)}, MolNames = {str(molnm)}",
                       flush=True)
             else:
                 print(f"\n{self.__class__.__name__}.readInMols(): "

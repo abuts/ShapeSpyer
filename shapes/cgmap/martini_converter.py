@@ -37,7 +37,8 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-from typing import Dict, List, Tuple
+from pathlib import Path
+from typing import Dict, List, Tuple, Union
 from shapes.ioports.iotop import Topology
 
 
@@ -71,6 +72,37 @@ class MartiniMapConverter:
         self.residue = ""
         self.molecule = ""
         self.martini = ""
+
+    @classmethod
+    def from_file(cls, fpath: Union[str, Path]) -> "MartiniMapConverter":
+        """
+        Create a MartiniMapConverter instance from either a MAP file.
+
+        Parameters
+        ----------
+        fpath : str or Path
+            Path to the AA-CG mapping file in Martini .map format.
+
+        Returns
+        -------
+        MoleculeMapper
+            Initialised molecule mapper instance.
+        """
+        fpath = Path(fpath)
+
+        if not fpath.exists():
+            raise FileNotFoundError(f"Mapping file not found: {fpath}")
+
+        with open(fpath, "r") as f:
+            if fpath.suffix.lower() == ".map":
+                try:
+                    map_content = f.read()
+                except Exception as e:
+                    raise Exception(f"Error parsing .map file: {e}")
+            else:
+                raise ValueError(f"Unsupported file format: {fpath.suffix}")
+
+        return cls(MartiniMapConverter().parse_map_str(map_content))
 
     def parse_map_str(self, map_content: str) -> None:
         """

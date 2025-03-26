@@ -81,7 +81,7 @@ class CoarseGrainer(object):
 
         fpdir = os.path.dirname(fpath_map)
         fname, fext = os.path.splitext(os.path.basename(fpath_map))
-        fcgmap = os.path.join(fpdir, fname + "_cgmap.json")
+        fcgmap = os.path.join(fpdir, fname + ".json")
         #print(f"New cgmap name: {fcgmap}")
 
         if fpath_map.endswith(".map") and not fpath_itp:
@@ -304,10 +304,15 @@ class CoarseGrainer(object):
         """
         cg_molsets: List[MoleculeSet] = []
         for molset in molsets:
+            mcount = 0
             cg_molset = MoleculeSet(0, name=f"CG_{molset.name}", type="output")
             for molecule in molset:
                 if self.mapper.is_valid_residue(molecule.name):
                     cg_mol = self._coarse_grain_molecule(molecule, molecule.name)
+                    if cg_mol.isMassElems and mcount < 1:
+                        mcount += 1
+                        print(f"All bead masses in {cg_mol.name} "
+                              f"were set based on element masses...")
                     cg_molset.addItem(cg_mol)
             cg_molsets.append(cg_molset)
         return MolecularSystem(
@@ -475,9 +480,8 @@ class CoarseGrainer(object):
             raise Exception(f"Bead masses are inconsistent: "
                             f"only {n_mass_itp} / {len(beads)} "
                             f"were set in .itp file)")
-        elif n_mass_itp == 0 :
-            print(f"All bead masses in {cg_mol.name} "
-                  f"were set based on element masses...")
+        elif n_mass_itp == 0:
+            cg_mol.isMassElems = True
 
         cg_mol.getRvecs(isupdate=True)
         # print(f"\nCreated CG {cg_mol}\n")

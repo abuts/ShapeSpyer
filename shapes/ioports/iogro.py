@@ -358,7 +358,6 @@ class groFile(ioFile):
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
-                                    #natms = 0
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
@@ -496,7 +495,7 @@ class groFile(ioFile):
         # print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
         #       f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
-        gbox  = Vec3(*gbox)*lenscale
+        gbox  = Vec3(*gbox[:3])*lenscale
         hbox  = gbox*0.5
         ierr  = 0
         nlines = 0
@@ -557,7 +556,7 @@ class groFile(ioFile):
         self._lnum = 0
         self._lfrm = 0
         self._remark = ''
-        print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' closed")
+        #print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' closed")
 
     def __del__(self):
         self.close()

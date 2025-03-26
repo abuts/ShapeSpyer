@@ -115,13 +115,13 @@ class pdbFile(ioFile):
                 self._lnum += 1
                 lbox = line[6:].split()
                 # AB: make sure the box is an empty list
-                # box = []
+                #box = []
                 # MS: convert box size (unit cube) from Angstroems to nm,
                 # MS: but keep angles in degrees
                 for lb in range(min(6,len(lbox))):
                     box.append(float(lbox[lb])*(lenscale if lb < 3 else 1.0))
                 if len(lbox) > 6:
-                    lb = line.rfind(str(lbox[5]))
+                    lb = line.rfind(str(lbox[5])) + len(str(lbox[5]))
                     box.append(line[lb:])
                 print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (box): '{box}'\n")
                 line = self._fio.readline().rstrip()
@@ -208,12 +208,12 @@ class pdbFile(ioFile):
                                       f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
                             else:
                             # AB: another molecular species encountered
-                                print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
+                                print(f"{self.__class__.__name__}.readInMols(): "
+                                      f"Adding new molecular species "
                                       f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}")
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
-                                # if nmols > 0:
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
@@ -225,6 +225,13 @@ class pdbFile(ioFile):
                         mlast  = len(mols[mspec-1].items)-1
                         mmols += 1
 
+                    if is_another and natms > 0:
+                        # AB: assuming that the species is finished when resname changes
+                        print(f"{self.__class__.__name__}.readInMols(): "
+                              f"In total {nmols + 1} '{resnp}' "
+                              f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
+                              flush=True)
+                        mnatm.append(natms)
                         natms = 0
 
                 if is_molin: 
@@ -350,8 +357,9 @@ class pdbFile(ioFile):
                         elif len(box) > 6:
                             self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
                             self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
-                            lend = str(box[7:]).join(' ')
+                            lend = ' '.join(box[6:])
                             self._fio.write(lend + "\n")
+                            #print(f"CRYST for {box} : lend = {lend}")
                         nlines += 1
                     rems = None
                 elif resid < 10 or (resid < 100 and resid % 10 == 0) or \

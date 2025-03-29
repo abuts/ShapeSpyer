@@ -16,7 +16,10 @@ from shapes.basics.defaults import (
     OUTPUT_EXTENTIONS,
     SDLM,
     SDLP,
+    SGRO,
+    SPDB,
     SSML,
+    SXYZ,
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
@@ -36,7 +39,9 @@ class Listener(ABC):
     """
 
     @abstractmethod
-    def update(self, o: object, name: str, error: Union[Exception, None] = None) -> None:
+    def update(
+        self, o: object, name: str, error: Union[Exception, None] = None
+    ) -> None:
         """Method to be called, if attribute validation in
         :class:`shapes.basics.options.ValidatedAttrs` fails. Called if
         :class:`shapes.basics.options.ValidatedAttrs` has a new attribute in an
@@ -996,12 +1001,12 @@ class MoleculeOptions:
         self.fracs: List[List[float]] = []
         self.molids: List[int] = [Defaults.Molecule.MOLID]
         self.npick: int = Defaults.Molecule.NPICK
-        self.sfrc = None
+        self.sfrc = ""
         self.norm_fracs = None
         self.msurf = None
-        self.setname = None
-        self.dbkinks: List[str] = [] # list of elements that can produce 'kinks' due to double bounds
-        #dbkinks = ['C'] #  ['C','O','P'] # ['C','O','P']
+        self.dbkinks: List[str] = []
+        # list of elements that can produce 'kinks' due to double bounds
+        # dbkinks = ['C'] #  ['C','O','P'] # ['C','O','P']
 
     @property
     def molid(self) -> int:
@@ -1112,19 +1117,13 @@ class MoleculeOptions:
         for rnm in self.names:
             if rnm not in unique:
                 unique.append(rnm)
-        setname = "-".join(unique)
+
         self.resnm = unique[0]
         self.names = unique
-        self.setname = setname
 
         self.msurf = msurf
         self.sfrc = sfrc
         self.norm_fracs = inpFracs
-
-        print(
-            f"res-names suffix = '{self.setname}' "
-            f" based on unique names '{self.names}' ..."
-        )
 
 
 @dataclass
@@ -1188,307 +1187,117 @@ class OutputOptions:
 
     def __init__(self) -> None:
         """Constructor method"""
-        self.path: str = Defaults.Output.PATH
-        self.file: Union[str, None] = Defaults.Output.FILE
-        self.base: str = Defaults.Output.BASE
-        self.ext: str = Defaults.Output.EXT
-        self.is_base: bool = Defaults.Output.IS_BASE
+        self._ext = Defaults.Output.EXT
+        self._base = Defaults.Output.BASE
+        self._path = Defaults.Output.PATH
+        self.must_add_suffixes: bool = Defaults.Output.MUST_ADD_SUFFIXES
 
     @property
-    def full_path(self):
-        return f"{self.path}/{self.file}"
+    def full_path(self) -> str:
+        return os.path.join(self.path, self.file)
 
-    def validate(self) -> None:
-        """Check the correctness of the values stored in the `OutputOptions`
+    @full_path.setter
+    def full_path(self, value: str) -> None:
+        self.path = os.path.dirname(value)
+        self.file = os.path.basename(value)
 
-        Raises
-        ------
-        ValueError
-            if file != base + ext
-        ValueError
-            flag is_base is wrong for the current values of base and file
-        """
-        if self.ext not in OUTPUT_EXTENTIONS:
-            raise ValueError(
-                f"Unsupported output file extension: '{self.ext}'"
-            )
+    @property
+    def path(self) -> str:
+        return self._path
 
-        elif self.file and len(self.file) > 4:
-            self.base = self.file[:-4]
-            self.ext = self.file[-4:].lower()
+    @path.setter
+    def path(self, value: str) -> None:
+        if not os.path.isdir(value):
+            raise ValueError(f"Directory not found: '{value}'")
+        self._path = value
 
-        elif len(self.base) > 0:
-            self.is_base = True
+    @property
+    def file(self) -> str:
+        # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_'
+        # to beginning instead
+        return f"{self.base}{self.ext}"
 
-        else:
-            raise ValueError(
-                f"Inconsistent input for output file name base and/or "
-                f"extension: '{self.file}' =?= '{self.base}' + '{self.ext}'"
-            )
+    @file.setter
+    def file(self, value: str) -> None:
+        if len(value) == 0:
+            logger.info("Empty file name provided for OutputOptions, ignored")
+            return
 
-        if len(self.base) > 4:
-            if self.base[-4:] in OUTPUT_EXTENTIONS and self.is_base:
+        self.base, self.ext = os.path.splitext(value)
+
+        logger.info(
+            f"User-provided output file name '{self.file}' => extension"
+            f" '{self._ext}'\n"
+        )
+
+    @property
+    def base(self) -> str:
+        return self._base
+
+    @base.setter
+    def base(self, value: str) -> None:
+        if len(value) > 4:
+            if value[-4:] in OUTPUT_EXTENTIONS:
                 raise ValueError(
                     f"Inconsistent input for output file name base"
-                    f" and extension: '{self.base}' + '{self.ext}'"
+                    f" and extension: '{value}' + '{self._ext}'"
                 )
+        self._base = value
 
-        if not os.path.isdir(self.path):
-            raise RuntimeError(f"Directory not found: '{self.path}'")
+    @property
+    def ext(self) -> str:
+        if self._ext == SDLP or self._ext == SDLM:
+            return ""
+        return self._ext
 
-    def construct_output_name(
-        self, s_opts: ShapeOptions, m_opts: MoleculeOptions
-    ) -> None:
-        logger.debug(
-            "The state of OutputOptions before constructing the output name: "
-            f"{vars(self)}"
-        )
-        logger.info(f"Initial user-provided output name = {self.file}")
+    @ext.setter
+    def ext(self, value: str) -> None:
+        if len(value) == 0 and not self.has_config_prefix:
+            raise ValueError("Empty output file extension")
+        elif len(value) == 0:
+            self._ext = value
+            return
 
-        oext: str = ""
+        if value[0] != ".":
+            value = f".{value}"
 
-        if isinstance(self.file, str):
-            if len(self.file) > 4:
-                # MS: if directly calling file CONFIG or starts as such, assume it is DL_POLY or DL_MESO
-                if self.file[:6] == "CONFIG":
-                    logger.info(
-                        f"User-provided output file name '{self.file}' => DL_POLY/DL_MESO format"
-                    )
-                    # MS: 'dummy' extension added here to avoid full file name construction below
-                    #     but distinguishing between DL_POLY/DL_MESO based on any specified DPD length unit
-                    oext = SDLP if s_opts.ldpd == 0.1 else SDLM
-                    self.base = self.file
-                else:
-                    oext = self.file[-4:]
-                    logger.info(
-                        f"User-provided output file name '{self.file}' => extension '{oext}'\n"
-                    )
-                    self.base = self.file[:-4]
-                if oext not in OUTPUT_EXTENTIONS:
-                    raise ValueError(
-                        f"Unsupported output file extension '{oext}'"
-                    )
-                self.ext = oext
+        value = value.lower()
+
+        if value not in OUTPUT_EXTENTIONS:
+            raise ValueError(
+                f"Output file extension `{value}` is not supported"
+            )
+
+        if value == SDLP or value == SDLM:
+            logger.info(
+                f"User has provided the output file extension `{value}` - will"
+                " construct filename as 'CONFIG_' + 'base name'"
+            )
+            if not self.has_config_prefix:
+                self.base = f"CONFIG_{self.base}"
         else:
-            if self.ext == SDLP or self.ext == SDLM:
-                logger.info(
-                    "User did not provide the output file name - will construct it as 'CONFIG_' + 'base name'"
-                )
-                fout = "CONFIG_" + str(self.base)
+            logger.info(
+                f"User-provided output file extension "
+                f"'{self._ext}' (given separately or by default)"
+            )
 
-            else:
-                logger.info(
-                    "User did not provide the output file name - will construct it as 'base name' + 'extension'"
-                )
-                fout = str(self.base + self.ext)
-            self.file = fout
+        self._ext = value
 
-        if (
-            len(oext) < 4
-        ):  # the extension was provided by user separately => construct the full file name ...
-            if len(self.base) > 0:
-                logger.info(
-                    f"User-provided output file name base "
-                    f"'{self.base}' (given separately)"
-                )
-                if len(self.ext) > 0 and self.ext[0] == ".":
-                    if self.ext == SDLP or self.ext == SDLM:
-                        logger.info(
-                            f"User-provided output file extension "
-                            f"'{self.ext}' (given separately: will append 'CONFIG_' to beginning of file name)"
-                        )
-                    else:
-                        logger.info(
-                            f"User-provided output file extension "
-                            f"'{self.ext}' (given separately or by default)"
-                        )
-                else:
-                    raise ValueError(
-                        f"Unsupported output file extension '{self.ext}'"
-                    )
-            else:
-                raise ValueError(
-                    f"Unsupported output file extension '{self.ext}'"
-                )
+    @property
+    def has_config_prefix(self) -> bool:
+        return self.base[:6] == "CONFIG"
 
-            if len(self.ext) > 0 and (self.ext not in OUTPUT_EXTENTIONS):
-                raise ValueError(
-                    f"Unsupported output extension: '{self.ext}' [.xyz/.pdb/.gro; optional .dlp/.dlm for DL_POLY/DL_MESO CONFIG]\n"
-                )
-            # else :
-            #   print(f"{sname}::main(): Using output file: '"+fout+"' (extension: '"+oext+"')\n")
+    @property
+    def is_gro(self) -> bool:
+        return self.ext == SGRO
 
-            # AB: add unique solute (residue) names as a suffix to the output file name
-            self.base = self.base + "_" + m_opts.setname #.resnm
+    @property
+    def is_xyz(self) -> bool:
+        return self.ext == SXYZ
 
-            if len(m_opts.mint) > 0:
-                smint = ""
-                for m in m_opts.mint:
-                    smint += str(m) + "-"
-                smint = smint[:-1]
-                self.base = self.base + "_mi" + smint
-            if len(m_opts.mext) > 0:
-                smext = ""
-                for m in m_opts.mext:
-                    smext += str(m) + "-"
-                smext = smext[:-1]
-                self.base = self.base + "_mx" + smext
-
-            if m_opts.fracs:
-                self.base += f"_frc{m_opts.sfrc}"
-            if s_opts.random:
-                self.base = self.base + "_rnd"
-
-            # AB: add shape type as a suffix to the output file name
-            self.base += f"_{s_opts.type}"
-
-            # AB: commenting this out because npick should be deprecated as an input parameter
-            # AB: npick is now determined from the lengths of input lists, so is still used 'internally'
-            # if m_opts.npick > 1:
-            #     #if npick != len(mint):
-            #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-            #     #          f"number of 'bone' internal indices ({len(mint)})")
-            #     #    sys.exit(1)
-            #     #if npick != len(mext):
-            #     #    print(f"{sname}::main(): Number of requested molecules ({npick}) =/= "
-            #     #          f"number of 'bone' external indices ({len(mext)})")
-            #     #    sys.exit(1)
-            #     if abs(ishape) > 5:
-            #         self.base = self.base + '_np' + str(m_opts.npick) + '_lat' + str(s_opts.nlatx) + 'x' + str(s_opts.nlaty) + 'x' + str(s_opts.nlatz))
-            #     elif ishape in {-1,-2}:
-            #         self.base = self.base + '_np' + str(m_opts.npick))
-            #     else:
-            #         self.base = self.base + '_np' + str(m_opts.npick) + '_lr' + str(s_opts.lring))
-            # elif ishape in {-1,-2}:
-
-            if s_opts.type.is_smiles or s_opts.type.is_waves:
-                pass
-            elif s_opts.type.is_bilayer:
-                self.base = (
-                    self.base
-                    + "_ns"
-                    + str(s_opts.nside)
-                    + "_zsep"
-                    + str(int(s_opts.zsep))
-                )
-            elif s_opts.type.is_lattice:
-                self.base = (
-                    self.base
-                    + "_lat"
-                    + str(s_opts.nlatx)
-                    + "x"
-                    + str(s_opts.nlaty)
-                    + "x"
-                    + str(s_opts.nlatz)
-                )
-            elif s_opts.lring + s_opts.nmols > 1:
-                if s_opts.lring > 1:
-                    self.base = self.base + "_lr" + str(s_opts.lring)
-                if s_opts.layers[0] > 2:
-                    self.base = self.base + "_ml" + str(s_opts.layers[0])
-                elif not s_opts.type.is_vesicle and s_opts.layers[0] > 1:
-                    self.base = self.base + "_ml" + str(s_opts.layers[0])
-            else:
-                rm = round(s_opts.cavr * 10.0, 2)
-                srm = "{:<5}".format(rm).strip().rstrip("0")
-                if srm[-1:] == ".":
-                    srm = srm[:-1]
-                self.base = self.base + "_cr" + srm + "A"
-
-            if s_opts.turns == -1:
-                s_opts.turns = 1
-
-            if abs(s_opts.turns) > 1:  # non-default TURNS (for a 'rod')
-                self.base = self.base + "_nt" + str(s_opts.turns)
-            # AB: deprecated - ?
-            # if s_opts.turns > 1:
-            #     self.base = self.base + '_ndte' + str(s_opts.turns)
-            # elif s_opts.turns < -1:
-            #     self.base = self.base + '_ndto' + str(abs(s_opts.turns))
-            #     s_opts.nstep = 0
-
-            # if s_opts.nstep > 0:
-            #     self.base = self.base + '_nstu' + str(s_opts.nstep)
-            # elif s_opts.nstep < 0:
-            #     self.base = self.base + '_nstd' + str(abs(s_opts.nstep))
-
-            if s_opts.alpha > TINY:  # non-default LEFT
-                self.base = self.base + "_azml" + str(s_opts.alpha)
-            elif s_opts.alpha < -TINY:  # non-default RIGHT
-                self.base = self.base + "_azmr" + str(abs(s_opts.alpha))
-
-            if s_opts.theta > TINY:  # non-default UP
-                self.base = self.base + "_altu" + str(s_opts.theta)
-            elif s_opts.theta < -TINY:  # non-default DOWN
-                self.base = self.base + "_altd" + str(abs(s_opts.theta))
-
-            if s_opts.fxz:
-                self.base = self.base + "_fxz"
-            if s_opts.rev:
-                self.base = self.base + "_rev"
-            if s_opts.pin:
-                self.base = self.base + "_pin"
-
-            if s_opts.alignz:  # aligning along OZ
-                self.base = self.base + "_az"
-
-            if s_opts.origin is not ShapeOrigin.COG:  # non-default origin
-                self.base = self.base + "_" + s_opts.origin.name.lower()
-
-            if len(s_opts.offset) > 1:
-                logger.info(f"Required origin offset = {s_opts.offset}\n")
-                soff = ""
-                for val in s_opts.offset:
-                    sval = "{:<5}".format(val).strip().rstrip("0")
-                    soff += sval + "-"
-                soff = soff[:-1]
-                self.base = self.base + "_off"
-
-            # if s_opts.dmin != 0.5:  # non-default s_opts.dmin
-            if abs(s_opts.dmin - 0.5) > TINY:  # non-default s_opts.dmin
-                dm = s_opts.dmin
-                if dm < 1.0:
-                    dm *= 10.0
-                sdm = "{:<5}".format(dm).strip().rstrip("0")
-                if sdm[-1:] == ".":
-                    sdm = sdm[:-1]
-                self.base = self.base + "_dm" + sdm + "A"
-
-            # if s_opts.slv_buff != 1.0:  # non-default s_opts.abs_slv_buff
-            #    sb = s_opts.slv_buff * 10.0
-            if (
-                abs(s_opts.abs_slv_buff - 1.0) > TINY
-            ):  # non-default s_opts.abs_slv_buff
-                sb = s_opts.abs_slv_buff * 10.0
-                sbf = "{:<5}".format(sb).strip().rstrip("0")
-                if sbf[-1:] == ".":
-                    sbf = sbf[:-1]
-                self.base = self.base + "_sb" + sbf + "A"
-
-            # MS: add 'CONFIG_' to beginning of output file name if for DL_POLY/DL_MESO (don't use extension in filename)
-            if self.ext == SDLP or self.ext == SDLM:
-                if self.base[:6] != "CONFIG":
-                    self.base = "CONFIG_" + str(self.base)
-                fout = str(self.base)
-            else:
-                fout = str(self.base + self.ext)
-                if len(self.ext) < 1:
-                    self.ext = fout[-4:]
-                    if "." not in self.ext:
-                        self.ext = ""
-
-            logger.info(f"base name = '{self.base}' => '{fout}' (fout) ...")
-
-            if self.file != self.base + self.ext:
-                # if self.file != 'config_out.gro':
-                #     logger.info(f"user-provided output file name = '{self.file}'")
-                # else:
-                # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_' to beginning instead
-                if self.ext == SDLP or self.ext == SDLM:
-                    self.file = self.base
-                else:
-                    self.file = self.base + self.ext
-                logger.info(f"input-based output file name = '{self.file}'")
+    @property
+    def is_pdb(self) -> bool:
+        return self.ext == SPDB
 
 
 class Options:
@@ -1501,23 +1310,23 @@ class Options:
         inp: Union[None, InputOptions] = None,
         out: Union[None, OutputOptions] = None,
     ) -> None:
-        self.shape = ShapeOptions() if shape is None else shape
-        self.molecule = MoleculeOptions() if mol is None else mol
-        self.input = InputOptions() if inp is None else inp
-        self.output = OutputOptions() if out is None else out
+        self.shape: ShapeOptions = ShapeOptions() if shape is None else shape
+        self.molecule: MoleculeOptions = (
+            MoleculeOptions() if mol is None else mol
+        )
+        self.input: InputOptions = InputOptions() if inp is None else inp
+        self.output: OutputOptions = OutputOptions() if out is None else out
 
     def validate(self):
         self.input.validate(self.shape)
-        self.output.validate()
         self.molecule.validate(self.shape)
-        
 
 
 class OptionsSerDes:
     """Serialize and deserialize options objects"""
 
     @staticmethod
-    def _serialize(
+    def serialize(
         shape_options: ShapeOptions,
         input_options: InputOptions,
         output_options: OutputOptions,
@@ -1552,10 +1361,12 @@ class OptionsSerDes:
             },
             sdk.OUTPUT: {
                 sdk.Output.PATH: output_options.path,
-                sdk.Output.FILE: output_options.file,
+                sdk.Output.FILE: output_options.file
+                if not output_options.must_add_suffixes
+                else None,
                 sdk.Output.BASE: output_options.base,
                 sdk.Output.EXT: output_options.ext,
-                sdk.Output.IS_BASE: output_options.is_base,
+                sdk.Output.IS_BASE: output_options.must_add_suffixes,
             },
             sdk.MOLECULE: {
                 sdk.Molecule.RESNM: mol_options.resnm,
@@ -1636,7 +1447,7 @@ class OptionsSerDes:
         file_name : str, optional
             yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
         """
-        options = cls._serialize(
+        options = cls.serialize(
             opts.shape, opts.input, opts.output, opts.molecule
         )
 
@@ -1647,7 +1458,7 @@ class OptionsSerDes:
             yaml.dump(options, fstream, default_flow_style=False)
 
     @classmethod
-    def _deserialize(
+    def deserialize(
         cls,
         options: Dict[str, Any],
     ) -> Options:
@@ -1675,11 +1486,15 @@ class OptionsSerDes:
 
         output = options.get(sdk.OUTPUT, {})
         output_options = OutputOptions()
-        output_options.path = output.get(sdk.Input.PATH)
-        output_options.file = output.get(sdk.Input.FILE)
-        output_options.base = output.get(sdk.Input.BASE)
-        output_options.ext = output.get(sdk.Input.EXT)
-        output_options.is_base = output.get(sdk.Input.IS_BASE)
+        output_options.path = output.get(sdk.Output.PATH)
+        output_options.base = output.get(sdk.Output.BASE)
+        output_options.ext = output.get(sdk.Output.EXT)
+        file = output.get(sdk.Output.FILE)
+        if file is not None:
+            output_options.file = file
+            output_options.must_add_suffixes = False
+        else:
+            output_options.must_add_suffixes = output.get(sdk.Output.IS_BASE)
 
         molecule: Dict[str, Any] = options.get(sdk.MOLECULE, {})
         mol_options = MoleculeOptions()
@@ -1802,4 +1617,4 @@ class OptionsSerDes:
         """
         with open(file_name, "r") as fstream:
             saved_options = yaml.safe_load(fstream)
-        return cls._deserialize(saved_options)
+        return cls.deserialize(saved_options)

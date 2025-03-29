@@ -1,21 +1,29 @@
-from typing import Dict, cast, Any
+import os
+from typing import Any, Dict, cast
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
 from pytest_mock import MockerFixture
-from unittest.mock import Mock
 
-from shapes.basics.defaults import Fill, ShapeName
+from shapes.basics.defaults import (
+    OUTPUT_EXTENTIONS,
+    SDLM,
+    SDLP,
+    Fill,
+    ShapeName,
+)
 from shapes.basics.globals import TINY, Pi, TwoPi
 from shapes.basics.options import (
     InputOptions,
     MoleculeOptions,
     OptionsSerDes,
     OutputOptions,
-    ShapeType,
     ShapeOptions,
+    ShapeType,
     ValidatedAttrs,
 )
+
 
 class DummyVA(ValidatedAttrs):
     DUMMY_EXCEPTION = ValueError("provided value is invalid")
@@ -29,7 +37,7 @@ class DummyVA(ValidatedAttrs):
         self._register_dependency("prime", "dependent")
 
     @property
-    def prime(self):# -> Any:
+    def prime(self):  # -> Any:
         return self.__prime
 
     @prime.setter
@@ -37,7 +45,7 @@ class DummyVA(ValidatedAttrs):
         self.__prime = value
 
     @property
-    def dependent(self):# -> Any:
+    def dependent(self):  # -> Any:
         return self.__dependent
 
     @dependent.setter
@@ -45,6 +53,7 @@ class DummyVA(ValidatedAttrs):
         if self.prime == value:
             raise self.DUMMY_EXCEPTION
         self.__dependent = value
+
 
 @pytest.fixture
 def dummy() -> DummyVA:
@@ -99,7 +108,9 @@ class TestValidatedAttrs:
 
         assert len(dummy.invalid_attributes) == 0
 
-    def test_registered_notifications(self, dummy: DummyVA, mocker: MockerFixture):
+    def test_registered_notifications(
+        self, dummy: DummyVA, mocker: MockerFixture
+    ):
         m = cast(Mock, mocker.Mock())
 
         dummy.add_listener(m)
@@ -108,7 +119,9 @@ class TestValidatedAttrs:
         dummy.prime = 1
 
         assert dummy.prime == 1
-        m.update.assert_called_once_with(dummy, "dependent", dummy.DUMMY_EXCEPTION)
+        m.update.assert_called_once_with(
+            dummy, "dependent", dummy.DUMMY_EXCEPTION
+        )
 
 
 @pytest.fixture
@@ -132,10 +145,10 @@ def ishapes():
 
 
 class TestShape:
-    """Testing to validate the refactoring with code imported directly from 
-    shape.py. Rows are numbered based on 
+    """Testing to validate the refactoring with code imported directly from
+    shape.py. Rows are numbered based on
     commit #f2776c9b148dcb0c513932e268a996304288c313
-    At row 242 ishapes -3 and -5 are modified to be 3 and 5, so, after 242 
+    At row 242 ishapes -3 and -5 are modified to be 3 and 5, so, after 242
     what initially was 'balp' and 'vesp' are checked as ishapes 3 and 5
     """
 
@@ -154,11 +167,11 @@ class TestShape:
 
     def test_is_vesicle(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
-        # 488 elif ishape != 5
-            if ishape != 5 and ishape != -5: # after 242 change
+            # 488 elif ishape != 5
+            if ishape != 5 and ishape != -5:  # after 242 change
                 assert not shape.is_vesicle
-        # 1304 elif ishape == 5: 
-            if ishape == 5 or ishape == -5: # after 242 change
+            # 1304 elif ishape == 5:
+            if ishape == 5 or ishape == -5:  # after 242 change
                 assert shape.is_vesicle
 
     def test_is_full_vesicle(self, ishapes: Dict[ShapeType, int]):
@@ -312,7 +325,9 @@ class TestShapeOptions:
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 
-    def test_dmin_waves(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
+    def test_dmin_waves(
+        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock
+    ):
         # 1159
         # if ishape == -2:
         #     inpPars.setMinDist(0.7)
@@ -336,7 +351,13 @@ class TestShapeOptions:
         ],
     )
     def test_cavr_validation_dmin(
-        self, options: ShapeOptions, listener: Mock, cavr: float, dmin: float, fill: Fill, expected: float
+        self,
+        options: ShapeOptions,
+        listener: Mock,
+        cavr: float,
+        dmin: float,
+        fill: Fill,
+        expected: float,
     ):
         # 161-163
         # if inpPars.getShapeRadius() < DMIN:
@@ -349,7 +370,13 @@ class TestShapeOptions:
         listener.update.assert_any_call(options, "cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_cavr_validation_fill_rings(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, fill: Fill):
+    def test_cavr_validation_fill_rings(
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        listener: Mock,
+        fill: Fill,
+    ):
         # 241, 244-246
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #   if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
@@ -371,7 +398,9 @@ class TestShapeOptions:
 
         listener.update.assert_called_with(options, "cavr")
 
-    def test_cavr_validation_fill_fibo(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
+    def test_cavr_validation_fill_fibo(
+        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock
+    ):
         # 241, 252-255
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         # nmols = inpPars.getShapeNmols()
@@ -394,7 +423,13 @@ class TestShapeOptions:
         listener.update.assert_any_call(options, "cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_nmol_validation(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, fill: Fill):
+    def test_nmol_validation(
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        listener: Mock,
+        fill: Fill,
+    ):
         # 211 - 213
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
@@ -409,7 +444,9 @@ class TestShapeOptions:
         assert options.nmols == 0
         listener.update.assert_any_call(options, "nmols")
 
-    def test_nmol_validation_fill_fibo(self, mocker: MockerFixture, options: ShapeOptions):
+    def test_nmol_validation_fill_fibo(
+        self, mocker: MockerFixture, options: ShapeOptions
+    ):
         # 241, 252-260, 263, 264
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
@@ -452,7 +489,9 @@ class TestShapeOptions:
             options.nmols = illegal_nmols
 
     @pytest.mark.parametrize("cavr", [0.00001, 0.015, 0.3, 1, 15, 1500])
-    def test_check_empty_structure_fibo(self, mocker: MockerFixture, options: ShapeOptions, cavr: float):
+    def test_check_empty_structure_fibo(
+        self, mocker: MockerFixture, options: ShapeOptions, cavr: float
+    ):
         # 211 + 216-223
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeNmols() < 1\
@@ -487,7 +526,13 @@ class TestShapeOptions:
             (1500, Fill.RINGS0),
         ],
     )
-    def test_check_empty_structure_rings(self, mocker: MockerFixture, options: ShapeOptions, cavr: float, fill: Fill):
+    def test_check_empty_structure_rings(
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        cavr: float,
+        fill: Fill,
+    ):
         # 211 + 224-231
         # if abs(ishape) in {3,5}:
         # elif inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeLring() < 1\
@@ -523,7 +568,11 @@ class TestShapeOptions:
         ],
     )
     def test_check_empty_structure_lring_nmols(
-        self, mocker: MockerFixture, options: ShapeOptions, cavr: float, fill: Fill
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        cavr: float,
+        fill: Fill,
     ):
         # 211 + 232 - 239
         # if abs(ishape) in {3,5}:
@@ -543,7 +592,9 @@ class TestShapeOptions:
         options.cavr = cavr
         assert options.nmols + options.lring >= 1
 
-    def test_lring_validation_fibo(self, mocker: MockerFixture, options: ShapeOptions, listener: Mock):
+    def test_lring_validation_fibo(
+        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock
+    ):
         # 214 - 215
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
@@ -559,7 +610,9 @@ class TestShapeOptions:
         listener.update.assert_any_call(options, "nmols")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
-    def test_lring_validation_rings(self, mocker: MockerFixture, options: ShapeOptions, fill: Fill):
+    def test_lring_validation_rings(
+        self, mocker: MockerFixture, options: ShapeOptions, fill: Fill
+    ):
         # 241, 244-251
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
@@ -589,7 +642,12 @@ class TestShapeOptions:
         ],
     )
     def test_lring_validation_le_rmin_dmin_constraint(
-        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, illegal_lring: int, fill: Fill
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        listener: Mock,
+        illegal_lring: int,
+        fill: Fill,
     ):
         # REDONE THIS LOGIC. Now you can't setup lring that violates rmin/dmin contraint!
         # 241, 261-262
@@ -630,7 +688,15 @@ class TestShapeOptions:
         ],
     )
     def test_layers_validations(
-        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock, layers: int, expected: int, ves: bool, pin: bool, bal: bool
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        listener: Mock,
+        layers: int,
+        expected: int,
+        ves: bool,
+        pin: bool,
+        bal: bool,
     ):
         # 183 - 191
         # if inpPars.getShapeLayers()[0] > 1:
@@ -650,7 +716,13 @@ class TestShapeOptions:
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]
     )
-    def test_fill_ves_validation(self, mocker: MockerFixture, options: ShapeOptions, is_vesicle: bool, is_ball: bool):
+    def test_fill_ves_validation(
+        self,
+        mocker: MockerFixture,
+        options: ShapeOptions,
+        is_vesicle: bool,
+        is_ball: bool,
+    ):
         # 1304, 1330 - 1333, 1391, 1415-1418
         # elif ishape == 5:
         #     if inpPars.getShapeFill()[:5] == 'rings':
@@ -670,9 +742,7 @@ class TestShapeOptions:
         #         print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
         #               f"- FULL STOP!!!")
         #         sys.exit(1)
-        options.type = mocker.MagicMock(
-            is_vesicle=is_vesicle, is_ball=is_ball
-        )
+        options.type = mocker.MagicMock(is_vesicle=is_vesicle, is_ball=is_ball)
         options.cavr = options.dmin + 0.1
 
         options.fill = Fill.FIBO
@@ -684,7 +754,7 @@ class TestShapeOptions:
 
 
 @pytest.fixture
-def input_params_options() -> Dict[str, Any]:# -> dict[str, Any]:
+def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
     # default dict of inputs from shapes.basics.input:175-247
     _options: Dict[str, Any] = {  # INPUT path/file
         # AB: default: the full file name is expected
@@ -772,7 +842,7 @@ class TestOptionsSerDes:
     def test_serialize(self, input_params_options: Dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
 
-        serialize_output: Dict[str, Any] = OptionsSerDes._serialize(
+        serialize_output: Dict[str, Any] = OptionsSerDes.serialize(
             ShapeOptions(), InputOptions(), OutputOptions(), MoleculeOptions()
         )
 
@@ -781,29 +851,128 @@ class TestOptionsSerDes:
         # Since densitynames is used as a list everywere, desided to change that
         input_params_options["density"]["names"] = ["NONE"]
         # Ammended the logic for these options according to their validations
-        input_params_options["molecule"]["names"] = [input_params_options["molecule"]["resnm"]]
-        input_params_options["molecule"]["molids"] = [input_params_options["molecule"]["molid"]]
+        input_params_options["molecule"]["names"] = [
+            input_params_options["molecule"]["resnm"]
+        ]
+        input_params_options["molecule"]["molids"] = [
+            input_params_options["molecule"]["molid"]
+        ]
 
         assert input_params_options == serialize_output
 
     def test_deserialize(self, input_params_options: Dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
         # Ammended the logic for these options according to their validations
-        input_params_options["molecule"]["names"] = [input_params_options["molecule"]["resnm"]]
-        input_params_options["molecule"]["molids"] = [input_params_options["molecule"]["molid"]]
+        input_params_options["molecule"]["names"] = [
+            input_params_options["molecule"]["resnm"]
+        ]
+        input_params_options["molecule"]["molids"] = [
+            input_params_options["molecule"]["molid"]
+        ]
 
         default_shape_options = ShapeOptions()
         default_i_options = InputOptions()
         default_o_options = OutputOptions()
         default_mol_options = MoleculeOptions()
 
-        deserialize_output = OptionsSerDes._deserialize(input_params_options)
+        deserialize_output = OptionsSerDes.deserialize(input_params_options)
 
         assert vars(default_shape_options) == vars(deserialize_output.shape)
         assert vars(default_i_options) == vars(deserialize_output.input)
         assert vars(default_o_options) == vars(deserialize_output.output)
         assert vars(default_mol_options) == vars(deserialize_output.molecule)
 
+
+@pytest.fixture
+def output_options() -> OutputOptions:
+    return OutputOptions()
+
+
+class TestOutputOptions:
+    def test_default_full_path(self, output_options: OutputOptions):
+        assert output_options.full_path == os.path.sep.join(
+            [".", "config_out.gro"]
+        )
+
+    def test_ext_from_file(self, output_options: OutputOptions):
+        output_options.file = "nondefaultfile.pdb"
+        assert output_options.ext == ".pdb"
+
+    def test_ext_from_file_overridden(self, output_options: OutputOptions):
+        output_options.ext = ".xyz"
+        output_options.file = "nondefaultfile.pdb"
+        assert output_options.ext == ".pdb"
+
+    def test_ext_from_ext(self, output_options: OutputOptions):
+        output_options.ext = ".pdb"
+        assert output_options.ext == ".pdb"
+
+    def test_ext_from_ext_overridden(self, output_options: OutputOptions):
+        output_options.file = "nondefaultfile.xyz"
+        output_options.ext = ".pdb"
+        assert output_options.ext == ".pdb"
+
+    def test_base_from_file(self, output_options: OutputOptions):
+        output_options.file = "nondefaultfile.pdb"
+        assert output_options.base == "nondefaultfile"
+
+    def test_base_from_file_overridden(self, output_options: OutputOptions):
+        output_options.base = "nondefaultfile"
+        output_options.file = "othername.pdb"
+        assert output_options.base == "othername"
+
+    def test_base_from_base(self, output_options: OutputOptions):
+        output_options.base = "nondefaultfile"
+        assert output_options.base == "nondefaultfile"
+
+    def test_base_from_base_overridden(self, output_options: OutputOptions):
+        output_options.file = "nondefaultfile.pdb"
+        output_options.base = "othername"
+        assert output_options.base == "othername"
+
+    def test_file_from_file(self, output_options: OutputOptions):
+        output_options.file = "nondefaultfile.pdb"
+        assert output_options.file == "nondefaultfile.pdb"
+
+    def test_file_from_file_overridden(self, output_options: OutputOptions):
+        output_options.base = "nondefaultfile"
+        output_options.file = "othername.pdb"
+        assert output_options.file == "othername.pdb"
+
+    def test_file_from_base(self, output_options: OutputOptions):
+        output_options.base = "nondefaultfile"
+        assert output_options.file == "nondefaultfile.gro"
+
+    def test_file_from_base_overridden(self, output_options: OutputOptions):
+        output_options.file = "nondefaultfile.pdb"
+        output_options.base = "othername"
+        assert output_options.file == "othername.pdb"
+
+    @pytest.mark.parametrize(
+        "allowed_ext",
+        OUTPUT_EXTENTIONS,
+    )
+    def test_supported_ext(
+        self, output_options: OutputOptions, allowed_ext: str
+    ):
+        output_options.ext = allowed_ext
+        if allowed_ext == SDLP or allowed_ext == SDLM:
+            expected_ext = ""
+        else:
+            expected_ext = allowed_ext
+        assert output_options.ext == expected_ext
+
+    def test_unsupported_ext(self, output_options: OutputOptions):
+        with pytest.raises(ValueError):
+            output_options.ext = ".unsupported"
+
+    def test_file_rejects_unsupported_ext(self, output_options: OutputOptions):
+        with pytest.raises(ValueError):
+            output_options.file = "nondefaultfile.unsupported"
+
+    def test_file_rejects_missing_ext(self, output_options: OutputOptions):
+        with pytest.raises(ValueError):
+            output_options.file = "nondefaultfile"
 
 
 if __name__ == "__main__":

@@ -46,6 +46,7 @@ class Defaults:
         BASE = "config_out"
         EXT = ".gro"
         IS_BASE = True
+        MUST_ADD_SUFFIXES = True
     class Molecule:
         RESNM = "ANY"
         NAMES: List[str] = []

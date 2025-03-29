@@ -46,6 +46,8 @@ from typing import List, Union
 from shapes.basics.defaults import (
     CONFIG_BASE,
     OUTPUT_EXTENTIONS,
+    SDLM,
+    SDLP,
     Defaults,
     Fill,
     ShapeName,
@@ -171,7 +173,9 @@ class InputParser(object):
 
         return parser
 
-    def parseCLI(self, argv: List[str], options: Union[Options, None] = None) -> Options:
+    def parseCLI(
+        self, argv: List[str], options: Union[Options, None] = None
+    ) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
@@ -224,20 +228,34 @@ class InputParser(object):
             fout = args.out.strip()
             if fout[:6] == CONFIG_BASE:
                 # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
-                options.output.file = fout
-                options.output.is_base = False
+                logger.info(
+                    f"User-provided output file name '{fout}' => "
+                    "DL_POLY/DL_MESO format"
+                )
+
+                if fout[-4:] == SDLP or fout[-4:] == SDLM:
+                    options.output.file = fout
+                else:
+                    options.output.base = fout
+                options.output.must_add_suffixes = False
+
             elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
-                # AB: user provided the full file name
+                # # AB: user provided the full file name
+
                 options.output.file = fout
-                options.output.is_base = False
+                options.output.must_add_suffixes = False
             else:
                 # AB: user provided the file name base (make sure the '-x/--xout' is not used)
                 options.output.base = fout  # OutBase + OutExt = OutFile
-                options.output.is_base = True
+                options.output.must_add_suffixes = True
+                logger.debug(
+                    f"User-provided output file name base "
+                    f"'{fout}' (given separately)"
+                )
 
         if args.xout:
             options.output.ext = args.xout.strip().lower()
-            options.output.is_base = True
+            options.output.must_add_suffixes = True
 
         if args.shape:
             options.shape.type = ShapeType(args.shape.rstrip())

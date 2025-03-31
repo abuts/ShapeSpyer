@@ -43,22 +43,22 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob
+  base: CLI_POPC-single
   ext: .pdb
-  file: CLI_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb
+  file: null
   isbase: true
   path: .
 shape:
   fill: rings0
   layers:
   - 1
-  - 1.0
-  - 1.0
-  lring: 1
+  - 1
+  - 1
+  lring: 3
   nmols: 0
   nstep: 0
   offset: []
   origin: cob
-  radius: 0.5
+  radius: 0.25
   turns: 0
   type: bilayer

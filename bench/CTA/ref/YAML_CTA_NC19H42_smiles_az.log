@@ -2,6 +2,7 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
+#               ver. 0.1.7 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -266,7 +267,7 @@ Smiles.getTopology(): Partial topology for SMILES '[N+](C)(C)(C)CCCCCCCCCCCCCCCC
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(18, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(19, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('C', 19), ('N', 1)], 20 in total
+with counts = [('N', 1), ('C', 19)], 20 in total
 and H-atoms = [(0, 1), (2, 15), (3, 4)], 42 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 62 ...
@@ -318,8 +319,6 @@ Smiles.genBranch(): Got back from branch # 0 - rooted on atom 0 -> next 2 (natom
 
 Smiles.genBranch(): Updated branches = [[-1, [1], (4, 6, '(C)')], [1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] (0) ->  1 in [-1, 1, 1] ?.. True; 0 < 4 ?..
 
-Smiles.genBranch(): Got back from branch # 0 -  connecting atoms 0 -> 2 (natoms = 5)
-
 Smiles.genBranch(): Current branches = [[-1, [1], (4, 6, '(C)')], [1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] -  1 in [-1, 1, 1] ?.. True; 1 < 4 ?..
 
 Smiles.genBranch(): Getting onto branch # 1 -  between (2, 2), then 3 -> 
@@ -357,8 +356,6 @@ Smiles.genBranch(): Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1
 Smiles.genBranch(): Got back from branch # 1 - rooted on atom 0 -> next 3 (natoms = 9)
 
 Smiles.genBranch(): Updated branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] (1) ->  1 in [-1, -1, 1] ?.. True; 1 < 4 ?..
-
-Smiles.genBranch(): Got back from branch # 1 -  connecting atoms 0 -> 3 (natoms = 9)
 
 Smiles.genBranch(): Current branches = [[-1, [1], (4, 6, '(C)')], [-1, [2], (7, 9, '(C)')], [1, [3], (10, 12, '(C)')]] -  1 in [-1, -1, 1] ?.. True; 2 < 4 ?..
 
@@ -875,7 +872,7 @@ shape.py::main(): Added new molecule 0 based on SMILES '[N+](C)(C)(C)CCCCCCCCCCC
  rcog: Vec3[0.04509396, 0.29288786, 12.37461842] }', chemf = 'NC19H42', natoms = 62 ...
 
 
-shape.py::main(): MolSys resetting mass (a.u.) of all 284 atoms -> 284.54359999999997 (isMassElems = True)
+shape.py::main(): MolSys resetting mass (a.u.) of all 62 atoms -> 284.54359999999997 (isMassElems = True)
 
 shape.py::main(): MolSys initial Rcom = Vec3[0.00469501, 0.02973405, 1.24565489]
 shape.py::main(): MolSys initial Rcog = Vec3[0.0045094, 0.02928879, 1.23746184]
@@ -889,26 +886,34 @@ shape.py::main(): MolSys sbox = [1.35035974 1.36965447 3.21894501] -> [1.3503597
 shape.py::main(): MolSys hbox = [0.67517987 0.68482724 1.60947251]
 shape.py::main(): MolSys orig = [0.67517987 0.68482724 1.60947251] + [0.0, 0.0, 0.0]
 
-Applying PBC to molecules in set 'CTA16': box = [1.35035974 1.36965447 3.21894501] & isMolPBC = True
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'CTA16': box = [1.35035974 1.36965447 3.21894501] & isMolSetPBC = False & isMolPBC = True
+
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
+function:updateRvecs() took: 0.0005843639373779297 sec
+
 
 shape.py::main(): MolSys *PBC* Rcom = Vec3[0.00469501, 0.02973405, 1.24565489]
 shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0045094, 0.02928879, 1.23746184]
 
 shape.py::main(): MolSys placing structure COG at [0.67517987 0.68482724 1.60947251] ...
 
-Applying PBC to molecules in set 'CTA16': box = [1.35035974 1.36965447 3.21894501] & isMolPBC = True
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'CTA16': box = [1.35035974 1.36965447 3.21894501] & isMolSetPBC = False & isMolPBC = True
+
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
+function:updateRvecs() took: 0.0006163120269775391 sec
+
 
 shape.py::main(): MolSys *PBC* Rcom = Vec3[0.00018562, 0.00044526, 0.00819305]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
 
 shape.py::main(): MolSys final Rcob = Vec3[0.68462476, 0.65559393, 1.48148317]
 shape.py::main(): MolSys final Rcom = Vec3[0.67536549, 0.6852725, 1.61766556]
 shape.py::main(): MolSys final Rcog = Vec3[0.67517987, 0.68482724, 1.60947251]
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_CTA_NC19H42_smiles_az.gro' ...
-groFile.writeOutMols(): Writing GRO file './YAML_CTA_NC19H42_smiles_az.gro' from line # 0 ...
+groFile.writeOutMols(): Writing GRO file './YAML_CTA_NC19H42_smiles_az.gro' from line # 0 with 62 atoms in total ...
 groFile.writeOutMols(): Writing molecule '1CTA16' into GRO file './YAML_CTA_NC19H42_smiles_az.gro' ...
-groFile.writeOutMols(): File './YAML_CTA_NC19H42_smiles_az.gro' successfully written: lines = 65 : n_mols = 1 & n_atms = 62 / 62
+groFile.writeOutMols(): File './YAML_CTA_NC19H42_smiles_az.gro' successfully written: lines = 65, nmols = 1, natms = 62 / 62
+
+function:writeOutMols() took: 0.00040459632873535156 sec
 

@@ -1,0 +1,97 @@
+TO DO list
+==========
+
+0. Unify the code style and benchmarks [ALL]:
+---------------------------------------------
+
+0.1 Coding recommendations (to be followed!):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ - Preferably, use PyCharm IDE (community or educational edition) - helps a lot!
+ - CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+ - Hint on method/function return data type(s), same for the interface arguments
+ - One empty line between functions/methods & groups of interrelated imports
+ - Two empty lines between Classes & after all the imports done
+ - Classes and methods/functions must finish with a closing comment: '# end of <its name>'
+ - Meaningful DocStrings right after the definition (def) of Class/method/function/module
+ - Comments must be meaningful and start with '# ' (hash symbol followed by a space)
+ - Insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
+ # AB: This is an 'insightful' comment describing a crucial or difficult to follow piece of code
+
+0.2 Testing and benchmarking (CI/CD):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ - Unit-tests to be produced from every single case-study included in 'examples' subdirectory
+ - Purified (=simplified) versions of these are to be included in 'bench' subdirectory [ALL]
+ - Create benchmarks (=unit-tests) as part of the CI/CD merging workflow in the repo [AB - ongoing]
+
+0.3 Git commits, branches and pull/push rules:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ - In case there is no 'master' branch in your local repository (clone), create it:
+   while the 'main' branch is in focus (git checkout main; git checkout -b master)
+ - Only pull from / push to the remote origin (GitLab) while the 'master' is in focus
+   (git checkout master; git pull origin main / git push origin master)
+   NOTE: pulling from 'origin main' to local 'master'
+   whereas pushing to 'origin master' from local 'master'
+ - All development tasks must be done in local branches (a branch per a single task) 
+   and only committed when ready (i.e. when the task is done) to be included in the remote (GitLab)
+ - After committing to your local branch (git commit -m 'Commit description'), 
+   immediately change to the 'master' branch (git checkout master),
+   pull from the remote (git pull), try to merge your branch (git merge 'branch_name'), 
+   resolve the popping up conflicts if any, and only then push to the remote origin 
+   (git push origin master)
+ - After successfully pushing to remote 'origin master', go online (GitLab)
+   to create a merge request (master -> main) for the newly pushed commit,
+   and then see if it is successful (passed the CI/CD tests and was approved)!
+
+1. Introduce topology features in desings/models [AB ~ Feb'25]:
+-----------------------------------------------------------------------------------------
+ - bonds, angles, dihedrals (torsion angles) in stage.protospecies.Molecule [AB, MD - done]
+ - make sure these are unified between Smiles and Molecule classes
+ - topology descriptors (bonds, angles, dihedrals) in designs/models [AB, SB - done]
+   - bonds:  [ia, ib, r0, (func, func_pars)]
+   - angles: [ia, ib, ic, a0, (func, func_pars)]
+   - dihedrals: [ia, iab, ic, id, (func, func_pars)]
+ - make all the above compatible with MDverse / MDAnalysis package?
+
+2. Introduce a module / class for coarse-graining [SB, AB, MS ~ Jan'25+ - ongoing]:
+----------------------------------------------------------------------
+ - use YAML or Json formatted input file(s) [SB - done]
+ - see if XML input could also be supported? (for compatibility with DL_CGMAP and VOTCA packages)
+ - provide compatibility with DPD models (DL_MESO package) [MS ~ Jan'25 - ongoing]
+ - collate CG code(s) for Gromacs, NAMD and DL_MESO [AB ~ Jan'25 - ongoing]
+
+3. Introduce module(s) / class(es) for force-fields [AB ~ Jan-Feb'25 - ongoing]:
+---------------------------------------------------------------------------
+ - general force-field generation via calling DL_FIELD (a black-box for now) -> CHARMM/OPLS/Amber
+ - DL_FIELD API: atomic 3D XYZ configuration plus FF format -> topology specs plus FF returned
+ - DLF force-fields: written into a file of a particular format (*DL_POLY* / Gromacs / NAMD) [CY provided atom-typer]
+ - Shapespyer API: return topology in the above format (atoms, bonds, angles, dihedrals)
+ - Soft deadline: end of January (for progress)
+
+4. Introduce API porting from/to SasView (SAScalc) [AB - Feb'25]:
+--------------------------------------------------------------------
+ - remains to see what needs to be done (work with JD & TS)
+ - see if Ales could contribute here
+
+5. Support for DPD (DL_MESO) workflows [MS - scripts are done, API pending]:
+----------------------------------------------------------------
+ - start with scripts for a basic workflow, similar to existing bash-scripts (dlm-*.py)
+ - Python equivalents of workflow scripts for DPD / DL_MESO:
+
+6. Support for NAMD workflows [VL - done in scripts namd-*.py, API pending]:
+-------------------------------------------------------
+ - start with mono- and bi-layer structure generation (see designs/protoshape.py)
+ - POPC test with a single molecule: add Charmm-36 native FF (atom names convention)
+ - NAMD workflow: psfgen / CgenFF script(s) for generating NAMD topology and force-field files.
+ - introduce atom naming pertaining to NAMD / Charmm convention 
+ - add a mono- / bi-layer 2d grids in class Bilayer for placing molecules onto.
+
+7. Support for MC (DL_MONTE) workflows [AB]:
+----------------------------------------------------------------
+ - link with DLMONTE_Python package via APIs etc
+ - use DLMONTE_Python workflows
+ - see if we can extend these ...
+ - crude hard-sphere models based on coarse-graining
+ - method for a molecule rotation MC move
+ - method for a molecule translation MC move
+ - methods for regrowth and reptation MC moves?
+

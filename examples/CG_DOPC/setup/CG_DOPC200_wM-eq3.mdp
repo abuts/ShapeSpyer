@@ -1,0 +1,64 @@
+
+; Position restraint settings for equilibration
+;define                  = -DPOSRES -DPOSRES_FC_LIP=150.0
+
+; Integrator and timestep
+integrator              = md
+dt                      = 0.02          
+nsteps                  = 250000      ; 5 ns simulation 
+; Output control
+nstxtcout               = 2500        
+nstxout                 = 250000          
+nstvout                 = 250000          
+nstfout                 = 250000          
+nstcalcenergy           = 250          
+nstenergy               = 2500         
+nstlog                  = 2500     
+energygrps              = SYSTEM      ; DOPC W
+
+; Neighbor list and cutoffs
+cutoff-scheme           = Verlet
+verlet-buffer-tolerance = 0.005       
+nstlist                 = 20           
+rlist                   = 1.2       
+
+; Coulomb and VdW interactions
+coulombtype             = reaction-field  
+rcoulomb                = 1.2           
+epsilon_r               = 15	; 2.5 (with polarizable water)
+epsilon_rf              = 0 
+vdwtype                 = Cut-off       
+vdw-modifier            = Potential-shift  
+rvdw                    = 1.2           
+
+; Temperature coupling
+tcoupl                  = v-rescale    ; berendsen     
+tc_grps                 = SYSTEM       ; DOPC W
+tau_t                   = 1.0
+ref_t                   = 310
+
+; Pressure coupling for lipid bilayer
+pcoupl                  = parrinello-rahman ; berendsen
+pcoupltype              = semiisotropic  
+tau_p                   = 10.0 ;parrinello-rahman is more stable with larger tau-p   
+compressibility         = 3e-4  3e-4    
+ref_p                   = 1.0  1.0      
+
+; Constraints
+constraints             = none         
+constraint_algorithm    = Lincs         
+
+; Center of mass motion
+nstcomm                 = 100          
+comm_mode               = linear      
+comm_grps               = SYSTEM     ; DOPC W
+
+; Reference coordinate scaling
+refcoord-scaling        = all          
+
+gen_vel                  = yes
+gen_temp                 = 310
+gen_seed                 = 473529
+
+continuation            = no
+

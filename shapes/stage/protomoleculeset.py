@@ -35,21 +35,19 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#import os, sys, re #, yaml
-#import importlib.util
+import sys
 
-#from math import sqrt, sin, cos #, acos
-from numpy import sum #, array, dot, cross, random, double
-from numpy.linalg import norm
-
+from math import sin, cos, atan2, sqrt #, acos,
+from numpy import sum, zeros #, array, dot, cross, random, double
 from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc #, isVec3Like, pbc_rect #, pbc_cube
+from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 #from shapes.stage.protoatom import Atom
 #from shapes.stage.protoatomset import AtomSet
 from shapes.stage.protomolecule import Molecule
 
+#MAXR = 990 # max recursion depth
 
 class MoleculeSet(object):
 
@@ -63,6 +61,8 @@ class MoleculeSet(object):
         self.rvec   = None
         self.rcog   = None
         self.sample = None
+        self.neibs  = None
+        self.clust  = None
         if mols is not None:
             try:
                 iterator = iter(mols)
@@ -225,7 +225,7 @@ class MoleculeSet(object):
     def getRcomPBC(self, box = 1.0) -> Vec3:
         return pbc(self.getRvec().copy(), box)
 
-    def updateRcog(self, **kwargs) -> Vec3: # center of geometry
+    def updateRcog(self, **kwargs) -> None: # center of geometry
         if self.rcog is not None:
             del self.rcog
         self.nitems = len(self.items)
@@ -244,7 +244,142 @@ class MoleculeSet(object):
     def getRcogPBC(self, box = 1.0) -> Vec3:
         return pbc(self.getRcog().copy(), box)
 
-    def updateRvecs(self, **kwargs) -> None: # center of mass
+    @timing
+    def getRcomCls(self, box: list = [1.0, 1.0, 1.0]) -> Vec3:
+        xi_x = zeta_x = 0.0
+        xi_y = zeta_y = 0.0
+        xi_z = zeta_z = 0.0
+        mass = 0.0
+        for mol in self.items:
+            for atom in mol.items:
+                theta_x = (2.0 * atom.getRvec()[0] / box[0] + 1.0) * Pi
+                theta_y = (2.0 * atom.getRvec()[1] / box[1] + 1.0) * Pi
+                theta_z = (2.0 * atom.getRvec()[2] / box[2] + 1.0) * Pi
+                mass_i = atom.getMass()
+                xi_x += cos(theta_x) * mass_i
+                zeta_x += sin(theta_x) * mass_i
+                xi_y += cos(theta_y) * mass_i
+                zeta_y += sin(theta_y) * mass_i
+                xi_z += cos(theta_z) * mass_i
+                zeta_z += sin(theta_z) * mass_i
+                mass += mass_i
+        omega_x = atan2(-zeta_x, -xi_x) + Pi
+        omega_y = atan2(-zeta_y, -xi_y) + Pi
+        omega_z = atan2(-zeta_z, -xi_z) + Pi
+        com_x = 0.5 * box[0] * (omega_x / Pi - 1.0)
+        com_y = 0.5 * box[1] * (omega_y / Pi - 1.0)
+        com_z = 0.5 * box[2] * (omega_z / Pi - 1.0)
+        # now run through all solvent particles in the system,
+        # find its distance from the centre-of-mass
+        # (taking periodic boundaries into account) and assign to
+        # the required histogram bin, noting that first histogram
+        # bin should contain *all* solvent particles inside minimum
+        # solvation shell
+        self.rvec = Vec3(com_x, com_y, com_z)
+        return self.rvec
+
+    @timing
+    def findNeighbours(self, box, dmax: float = 1.5, nmax = 14):
+        # collect molecule neighbour-lists
+        # internally within the same molecule set
+        mmax = nmax+1
+        dmax2 = dmax*dmax
+        mnbr = [ [] for i in range(self.nitems) ]
+        for k in range(self.nitems-1):
+            if len(mnbr[k]) < mmax:
+                kvec = self.items[k].getRvec()
+                for l in range(k+1, self.nitems):
+                    if len(mnbr[l]) < mmax:
+                        dv = pbc(kvec - self.items[l].getRvec(), box)
+                        if dv[0]*dv[0]+dv[1]*dv[1]+dv[2]*dv[2] < dmax2:
+                            mnbr[k].append(l)
+                            mnbr[l].append(k)
+        nnbrs = [len(nbr) for nbr in mnbr]
+        # print(f"\nfindNeighbours(): nnbrs = {nnbrs} / {len(nnbrs)} ({sum(nnbrs)})\n")
+        print(f"\nfindNeighbours(): min = {min(nnbrs)}, max = {max(nnbrs)}, avr = {sum(nnbrs)/len(mnbr)}; dmax = {dmax}\n")
+        return mnbr  # list of neighbour-lists for each molecule in self (MolSet)
+    # end of findNeighbours()
+
+    @timing
+    def findClusters(self, box):
+        #from sys import setrecursionlimit
+        if self.nitems > sys.getrecursionlimit() :
+            sys.setrecursionlimit(self.nitems)
+
+        clusters = []
+        mnbr = self.neibs
+        for n in range(self.nitems):
+            is_skip = False
+            for clust in clusters:
+                mlst = n
+                if mlst in clust:
+                    is_skip = True
+                    break
+            if not is_skip:
+                clusters.append([n])
+                print(f"findClusters(): "
+                      f"Found 'loose' molecule {n} => starting a new cluster {len(clusters)} ...")
+                count = 0
+                self._extendCluster(clusters[-1], mnbr, n, count)
+
+        nclust = [len(ncls) for ncls in clusters]
+        print(f"\nfindClusters(): Found {len(clusters)} clusters of sizes {nclust} => {sum(nclust)} molecules in total\n")
+        #print(f"\nfindClusters(): self = {self}\n")
+
+        # reconstruct clusters and apply PBC to COMs
+        msetClust = []
+        for ic, clust in enumerate(clusters):
+            molc0 = self.items[clust[0]]
+            rvec0 = molc0.getRvec().copy()
+            rvec1 = molc0.getRvec().copy()
+            msetClust.append([molc0])
+            ipassed = [0]
+            for i in range(1,len(clust)):
+                k = clust[i-1]
+                l = clust[i]
+                if l not in self.neibs[k]:
+                    for k in self.neibs[l]:
+                        if k in ipassed: break
+                ipassed.append(l)
+                rveck = self.items[k].getRvec().copy()
+                molcl = self.items[l]
+                rvecl = molcl.getRvec().copy()
+                rvec0 = rvec0 + rvecl
+                dvecl = pbc(rvecl-rveck, box)
+                rvecl = rveck + dvecl
+                molcl.setRvecAt(rvecl)
+                rvec1 = rvec1 + rvecl
+                msetClust[-1].append(molcl)
+            flcls = float(len(clust))
+            rvec0 = rvec0/flcls
+            rvec1 = rvec1/flcls
+            rvec2 = pbc(rvec1.copy(), box)
+            dvec = rvec2 - rvec1
+            if abs(dvec[0]) + abs(dvec[1]) + abs(dvec[2]) > TINY:
+                print(f"\nfindClusters(): now applying PBC to cluster {ic} @ {rvec0} -> {rvec1} -> {rvec2} of {int(flcls)} molecules ...\n")
+                for im, mol in enumerate(msetClust[-1]):
+                    mol.moveBy(dvec)
+                    #print(f"findClusters(): mol {im} ({mol.indx}) moved by {dvec} -> {mol.getRvec()}\n")
+        #self.getRvecs(True)
+        print(f"\nfindClusters(): self = {self}\n")
+        return clusters
+    # end of findClusters()
+
+    def _extendCluster(self, cluster, mnbrs, l, count):
+        count += 1
+        if count > self.nitems-1: return
+        # print(f"extendCluster(): WARNING: recursion count reached its max - miscounting possible!")
+        # return  # avoid recursion overflow (beware of possible miscounting of clusters!)
+        for n in mnbrs[l]:
+            if n not in cluster:
+                cluster.append(n)
+                self._extendCluster(cluster, mnbrs, n, count)
+    # end of extendCluster()
+
+    @timing
+    def updateRvecs(self, **kwargs) -> None:  # center of mass
+        class_method = f"{self.updateRvecs.__qualname__}"
+        #
         if self.rvec is not None:
             del self.rvec
         if self.rcog is not None:
@@ -255,36 +390,59 @@ class MoleculeSet(object):
             self.rvec = Vec3()
             self.rcog = Vec3()
             box = None
-            isMolPBC = False
-            isMolSetPBC = False
+            is_MolPBC = False
+            is_MolSetPBC = False
             if 'box' in kwargs.keys():
                 # AB: check if PBC to be applied to molecules or the molecule set
                 box = kwargs['box']
                 if 'isMolPBC' in kwargs.keys():
-                    isMolPBC = kwargs['isMolPBC']
-                isMolSetPBC = (box is not None and not isMolPBC)
-            if isMolSetPBC:  # AB: applying PBC to the molecular set
-                print(f"\nApplying PBC to set of molecules '{self.name}': "
-                      f"box = {box} & isMolPBC = {isMolPBC}")
-                rcom0 = self.items[0].getRcom(True, **kwargs).copy()
-                rcog0 = self.items[0].getRcog().copy()
-                self.mass += self.items[0].getMass()
-                self.rvec += rcom0 * self.mass
-                self.rcog += rcog0
-                for mol in self.items[1:]:
-                    rcom, rcog = mol.getRvecs(True, **kwargs)
-                    rvec = rcom0 + pbc(rcom-rcom0, box)
-                    rcom0 = rcom.copy()
-                    mol.moveBy(rvec - rcom)
-                    self.mass += mol.getMass()
-                    self.rvec += mol.getRvec() * mol.getMass()
-                    self.rcog += mol.getRcog()
+                    is_MolPBC = kwargs['isMolPBC']
+                is_MolSetPBC = (box is not None and not is_MolPBC)
+            if is_MolSetPBC:  # AB: applying PBC to the molecular set
+                print(f"\n{class_method}(): "
+                      f"Applying PBC to molecules in set '{self.name}': "
+                      f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
+                      f"isMolPBC = {is_MolPBC}\n")
+                #
+                # agrps = None
+                # if 'agrps' in kwargs.keys():
+                #     agrps = kwargs['agrps']
+                # #
+                # aindx = None
+                # if 'aindx' in kwargs.keys():
+                #     agrps = kwargs['aindx']
+                # #
+                dmax = 1.33
+                if 'dmax' in kwargs.keys():
+                    dmax = kwargs['dmax']
+                #
+                #mmax = 5
+                mmax = 3
+                if 'nmax' in kwargs.keys():
+                    mmax = kwargs['nmax']
+                #
+                for mol in self.items:
+                    mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
+                #
+                self.neibs = self.findNeighbours(box, dmax=dmax, nmax=mmax)
+                self.clust = self.findClusters(box)
+                #
+                self.mass = 0.0
+                self.rvec = Vec3()
+                for mol in self.items:
+                    self.mass += mol.mass
+                    self.rvec += mol.rvec * mol.mass
+                    self.rcog += mol.rcog
                 self.rvec /= self.mass
                 self.rcog /= self.nitems
-            else:  # AB: possibly applying PBC to molecules (depending on kwargs)
+            else:  # AB: possibly applying PBC to molecul306222es (depending on kwargs)
                 if box is not None:
-                    print(f"\nApplying PBC to molecules in set '{self.name}': "
-                          f"box = {box} & isMolPBC = {isMolPBC}")
+                    print(f"\n{class_method}(): "
+                          f"Applying PBC to molecules in set '{self.name}': "
+                          f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
+                          f"isMolPBC = {is_MolPBC}\n")
+                self.mass = 0.0
+                self.rvec = Vec3()
                 for mol in self.items:
                     mol.updateRvecs(**kwargs)
                     self.mass += mol.mass
@@ -292,8 +450,14 @@ class MoleculeSet(object):
                     self.rcog += mol.rcog
                 self.rvec /= self.mass
                 self.rcog /= self.nitems
+    #end of updateRvecs()
 
-    def getRvecs(self, isupdate: bool = False, **kwargs) -> Vec3:
+    def getRvecsRMSD(self, isupdate: bool = False, **kwargs) -> (Vec3, Vec3):
+        if isupdate:
+            self.updateRvecsRMSD(**kwargs)
+        return self.rvec, self.rcog
+
+    def getRvecs(self, isupdate: bool = False, **kwargs) -> (Vec3, Vec3):
         if isupdate:
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog
@@ -310,6 +474,98 @@ class MoleculeSet(object):
             print(f"{self.__class__.__name__}.moveBy(): Input {dvec} does not qualify "
                   f"as Vec3(float, float, float) - skipped (no change)!")
 
+    def pairComsMSD(self, moli, molj, box, agrps=None):
+        rms = 0.0
+        #if atoms is not None:
+        Vecsi = []
+        Vecsj = []
+        for agrp in agrps:
+            mass = 0.0
+            rcom = Vec3()
+            for atom in moli.items:
+                if atom.indx in agrp:
+                    mass += atom.getMass()
+                    rcom += atom.getRvec()*atom.getMass()
+            Vecsi.append(rcom/mass)
+            mass = 0.0
+            rcom = Vec3()
+            for atom in molj.items:
+                if atom.indx in agrp:
+                    mass += atom.getMass()
+                    rcom += atom.getRvec()*atom.getMass()
+            Vecsj.append(rcom/mass)
+        for ig in range(len(Vecsi)):
+            #dvec = pbc_rect(gveci - gvecj, box)
+            dvec = pbc(Vecsi[ig] - Vecsj[ig], box)
+            rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+        rms /= len(Vecsi)
+        return rms
+    # end of pairComsMSD()
+
+    def pairComs3RMSD(self, moli, molj, box, atoms=None):
+        rms = 0.0
+        # atomsi = []
+        # atomsj = []
+        # atoms = [ (), (), () ]
+        if atoms is not None:
+            grpi = []
+            grpj = []
+            for agrp in atoms:
+                grpi.append([ atom for atom in moli.items if atom.name in agrp ])
+                grpj.append([ atom for atom in molj.items if atom.name in agrp ])
+            gVecsi = []
+            for agrp in grpi:
+                gmass = 0.0
+                rcomi = Vec3()
+                for atom in agrp:
+                    rcomi += atom.getRvec()*atom.getMass()
+                    gmass += atom.getMass()
+                gVecsi.append(rcomi/gmass)
+            gVecsj = []
+            for agrp in grpj:
+                gmass = 0.0
+                rcomj = Vec3()
+                for atom in agrp:
+                    rcomj += atom.getRvec()*atom.getMass()
+                    gmass += atom.getMass()
+                gVecsj.append(rcomj/gmass)
+            for gveci in gVecsi:
+                for gvecj in gVecsj:
+                    #dvec = pbc_rect(gveci - gvecj, box)
+                    dvec = pbc(gveci - gvecj, box)
+                    rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+            rms /= len(gVecsi) * len(gVecsj)
+        else:
+            atomsi = [ atom for atom in moli.items if atom.name[0] != 'H' ]
+            atomsj = [ atom for atom in molj.items if atom.name[0] != 'H' ]
+            for atomi in atomsi:
+                for atomj in atomsj:
+                    #dvec = pbc_rect(atomi.getRvec() - atomj.getRvec(), box)
+                    dvec = pbc(atomi.getRvec() - atomj.getRvec(), box)
+                    rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+            rms /= len(atomsi) * len(atomsj)
+        return sqrt(rms)
+    # end of pairComs3RMSD()
+
+    def pairRMSD(self, moli, molj, box, atoms=None):
+        rms = 0.0
+        atomsi = []
+        atomsj = []
+        if atoms is not None:
+            atomsi = [ atom for atom in moli.items if atom.name in atoms ]
+            atomsj = [ atom for atom in molj.items if atom.name in atoms ]
+        else:
+            atomsi = [ atom for atom in moli.items if atom.name[0] != 'H' ]
+            atomsj = [ atom for atom in molj.items if atom.name[0] != 'H' ]
+        for atomi in atomsi:
+            for atomj in atomsj:
+                #dvec = pbc_rect(atomi.getRvec() - atomj.getRvec(), box)
+                dvec = pbc(atomi.getRvec() - atomj.getRvec(), box)
+                rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+        return sqrt( rms / len(atomsi) * len(atomsj) )
+    # end of pairRMSD()
+
+    @timing
     def radialDensities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=[],
                         dlist=[], bname = None, is_com=True) -> None:
         if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
@@ -363,7 +619,7 @@ class MoleculeSet(object):
         dbinV = 4.0 * Pi * drange**2 * dbin # * 1.e3
         dbinM = dbinV * 602.2 # 0.6022  # 6.022e23 / 1.e24  # 1.e21
         print(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
-              f"with dbin = {dbin} -> {nbins} bins...\n")
+              f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
         hwater = np.zeros(nbins)
         atms = [a for mol in self.items for a in mol.items if mol.name in clist]
         anms = [a.getName() for a in atms]
@@ -463,8 +719,11 @@ class MoleculeSet(object):
         hgtot = []
         for ih, hist in enumerate(hlist):
             if ih > 0:
-                if hist[0][1] == hlist[ih-1][0][1]:
-                    hgtot[-1] += hist[1]
+                if hist[0][1] in gntot:
+                    hgtot[gntot.index(hist[0][1])] += hist[1]
+                    if gntot.count(hist[0][1]) > 1:
+                        print(f"\nWARNING: More than one histogram for group '{hist[0][1]}' "
+                              f"with {gntot.count(hist[0][1])} counts!!!\n")
                 else:
                     gntot.append(hist[0][1])
                     hgtot.append(hist[1])
@@ -539,7 +798,7 @@ class MoleculeSet(object):
                         if printS:
                             np.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
                                        np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-                        histM   = hist * gmass / dbinM
+                        histM   = hist * gmass / dbinM # gmass / (dbinV * 602.2)
                         histMG += histM
                         if printM:
                             np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',

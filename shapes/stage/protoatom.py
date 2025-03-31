@@ -35,15 +35,11 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#import os, sys, re #, yaml
-#import importlib.util
-
 #from math import sqrt, sin, cos #, acos
 #from numpy import array, dot, sum #, cross, random, double
 #from numpy.linalg import norm
 
-#from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc #, isVec3Like, pbc_rect pbc_cube
+from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 
@@ -124,6 +120,7 @@ class Atom(object):
         True - if the atom mass has been successfully (re-)set to the corresponding element's mass
         False - otherwise
         """
+        # TODO: similar method for setting atom mass from topology / force-field
         atype = self.name
         if len(atype) > 1:
             atype = atype[0:2].capitalize()

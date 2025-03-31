@@ -90,9 +90,9 @@ REFDIR="ref"
 if [ -f ${INPDIR}/${CONFINP} ]; then
 
   echo
-  echo "> shape.py --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+  echo "> shape.py -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
 
-  shape.py --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+  shape.py -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
       PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
@@ -165,9 +165,9 @@ else
 fi
 
 echo
-echo "> shape.py -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
+echo "> shape.py -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
 
-shape.py -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
+shape.py -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
 
 [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
 

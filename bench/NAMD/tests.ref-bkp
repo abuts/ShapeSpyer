@@ -20,7 +20,29 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
 removed 'CLI_YAML.diff'
 
-> namd-write-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
 pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+function:parse_pdb() took: 0.04158902168273926 sec
+
+function:parse_rtf() took: 0.008719444274902344 sec
+
+function:write_psf() took: 0.7618253231048584 sec
+
+function:main() took: 0.8220725059509277 sec
+
 
 TEST PASSED
+removed 'POPC_bilayer.psf'
+
+> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+function:write_constraintfile() took: 0.04792046546936035 sec
+
+
+TEST 1 PASSED - min.conf
+removed 'min.conf'
+
+TEST 2 PASSED - equil.conf
+removed 'equil.conf'
+
+TEST 3 PASSED - prod_1.conf
+removed 'prod_1.conf'

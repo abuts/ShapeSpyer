@@ -1,0 +1,33 @@
+1.10user 0.03system 0:00.70elapsed 162%CPU (0avgtext+0avgdata 50840maxresident)k
+0inputs+368outputs (0major+9579minor)pagefaults 0swaps
+
+TEST PASSED
+removed 'DPPC_CG_conf_pdb2.pdb'
+removed 'convert_aa2cg_pdb2pdb.log'
+1.07user 0.03system 0:00.66elapsed 166%CPU (0avgtext+0avgdata 51040maxresident)k
+0inputs+328outputs (2major+9582minor)pagefaults 0swaps
+
+TEST PASSED
+removed 'DPPC_CG_conf_pdb2.gro'
+removed 'convert_aa2cg_pdb2gro.log'
+1.09user 0.02system 0:00.67elapsed 165%CPU (0avgtext+0avgdata 51112maxresident)k
+0inputs+256outputs (0major+9574minor)pagefaults 0swaps
+
+TEST PASSED
+removed 'DPPC_CG_conf_gro2.gro'
+removed 'convert_aa2cg_gro2gro.log'
+1.09user 0.02system 0:00.68elapsed 164%CPU (0avgtext+0avgdata 51064maxresident)k
+0inputs+304outputs (0major+9584minor)pagefaults 0swaps
+
+TEST PASSED
+removed 'DPPC_CG_conf_gro2.pdb'
+removed 'convert_aa2cg_gro2gro.log'
+70.98user 0.11system 1:10.66elapsed 100%CPU (0avgtext+0avgdata 234028maxresident)k
+0inputs+8560outputs (0major+56901minor)pagefaults 0swaps
+
+TEST PASSED
+removed 'DPPC_CG_traj.pdb'
+removed 'convert_aa2cg_dcd.log'
+
+TEST PASSED
+removed 'DPPC_CG_traj.dcd'

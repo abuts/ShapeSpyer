@@ -2,61 +2,16 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
+#               ver. 0.1.7 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
-
-shape.py::main(): Parsing input parameters (from CLI or YAML) ...
-
-InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
-
-InputParser.parseCLI(): Verbose mode is OFF
-
-shape.py::main(): Parsing input parameters - DONE
-
-shape.py::main(): Input cavity radius < 0.5 nm - reset!
-
-shape.py::main(): Check globals & defaults:
-Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
-BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
-
-shape.py::main(): Input file extension: '.pdb'
-
-shape.py::main(): Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1 (1)
-
-shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
-
-shape.py::main(): Species' fractions from input = []
-shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
-
-shape.py::main(): names suffix = 'POPC' =?= 'POPC' (rnames)  based on unique names '['POPC']' ...
-shape.py::main(): Created [] - empty input list of species
-shape.py::main(): Created [] - empty (output) list of species
-
-shape.py::main(): Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
- rvec: None;
- rcog: None } to the output list of species
-
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'CLI_POPC-single' (given separately)
-shape.py::main(): User-provided output file extension '.pdb' (given separately or by default)
-
-shape.py::main(): base name = 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob' => 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.pdb' (fout) ...
-
-shape.py::main(): input-based output file name = 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.pdb'
-shape.py::main(): Using Nmol = 1
-shape.py::main(): Using Nlay = 1
-shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
-shape.py::main(): Using Rmin = 0.5 for target internal radius (if applicable)
-shape.py::main(): Using Rbuf = 1.0 for solvation buffer
-
-InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
-shape.py::main(): Doing: input 'POPC-single.pdb' => output 'CLI_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.pdb'
-
+INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+Number of layers to generate msurf = 1 0 -> [] ...
+res-names suffix = 'POPC'  based on unique names '['POPC']' ...
 pdbFile.readInMols(): Ready for reading PDB file 'inp/POPC-single.pdb' ...
 pdbFile.readInMols(): Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
 pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates '
@@ -337,65 +292,33 @@ pdbFile.readInMols(): In total 1 'POPC' of 134 atom(s) found ...
 pdbFile.readInMols(): Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
 pdbFile.readInMols(): File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
 
-shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
-
-shape.py::main(): WARNING! number of mint indices 0 < 1 (number of species read in) - resetting ...
-shape.py::main(): WARNING! number of mext indices 0 < 1 (number of species read in) - resetting ...
-shape.py::main(): Setting molecule 'bone' indices: [130] ... [0] ->  [0] ... [130] & (1 / 0)
-
-
-shape.py::main(): Total number of molecules OUT = 200
-shape.py::main(): Molecule distribution = [200]
-
+WARNING! utils.py._backbone_director:1050:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1058:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
 MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
 
-shape.py::main(): MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
+MolecularSystem.getDims(): min_xyz, min_ids = [np.float64(1.3013245853848905), np.float64(-14.312332243735957), np.float64(-28.807603294803084)] @ (np.int64(13443), np.int64(13489), np.int64(13533))
+MolecularSystem.getDims(): min_xyz, min_ids = [np.float64(57.08564967109818), np.float64(58.06233224373596), np.float64(28.807603294803084)] @ (np.int64(12125), np.int64(1295), np.int64(133))
 
-shape.py::main(): MolSys initial Rcom = Vec3[28.19218396, 22.5, 0.0]
-shape.py::main(): MolSys initial Rcog = Vec3[28.31389174, 22.5, -0.0]
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'POPC': box = [55.78432509 72.37466449 67.61520659] & isMolSetPBC = False & isMolPBC = True
 
-MolecularSystem.getDims(): min_xyz, min_ids = [1.3013245853848905, -11.812332243735957, -28.807603294803084] @ (43, 13489, 13533)
-MolecularSystem.getDims(): min_xyz, min_ids = [55.83564967109818, 56.81233224373596, 28.807603294803084] @ (12125, 1295, 133)
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
+function:updateRvecs() took: 0.19099712371826172 sec
 
-shape.py::main(): MolSys rcob = [28.568487128241536, 22.5, 0.0]
-shape.py::main(): MolSys bbox = [54.53432509 68.62466449 57.61520659]
-shape.py::main(): MolSys sbox = [54.53432509 68.62466449 67.61520659] -> [54.53432509 68.62466449 67.61520659]
-shape.py::main(): MolSys hbox = [27.26716254 34.31233224 33.80760329]
-shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-Applying PBC to molecules in set 'POPC': box = [54.53432509 68.62466449 67.61520659] & isMolPBC = True
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'POPC': box = [55.78432509 72.37466449 67.61520659] & isMolSetPBC = False & isMolPBC = True
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[0.92502142, 5.34383388, 0.0]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[1.0467292, 5.34383388, -0.0]
-
-shape.py::main(): MolSys placing bounding box at [0. 0. 0.] ...
-
-Applying PBC to molecules in set 'POPC': box = [54.53432509 68.62466449 67.61520659] & isMolPBC = True
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC ...
-
-shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.37630317, -0.0, 0.0]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.25459538, 0.0, -0.0]
-
-shape.py::main(): MolSys final Rcob = Vec3[28.56848713, 22.5, 0.0]
-shape.py::main(): MolSys final Rcom = Vec3[-0.37630317, -0.0, 0.0]
-shape.py::main(): MolSys final Rcog = Vec3[-0.25459538, 0.0, -0.0]
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
+Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
+function:updateRvecs() took: 0.19370245933532715 sec
 
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.pdb' from line # 0 ...

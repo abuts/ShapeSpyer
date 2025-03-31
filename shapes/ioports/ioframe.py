@@ -18,7 +18,7 @@ The module contains classes Frame(ABC) and DCDFrame
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
-#  Contrib: Dr Saul Beck (c) 2024                #
+#  Contrib: MSci Saul Beck (c) 2024              #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #          (DCD file IO and relevant tests)      #
 #                                                #
@@ -27,7 +27,6 @@ The module contains classes Frame(ABC) and DCDFrame
 
 from abc import ABC, abstractmethod
 import numpy as np
-import numpy.typing as npt
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
 import numpy as np
@@ -41,7 +40,7 @@ class CellParameters:
     a : float
         Length of first cell vector
     b : float
-        Length of second cell vector  
+        Length of second cell vector
     c : float
         Length of third cell vector
     alpha : float
@@ -50,13 +49,17 @@ class CellParameters:
         Angle between a and c vectors (degrees)
     gamma : float
         Angle between a and b vectors (degrees)
+    time : float
+        Time of current frame (frame number for DCD, in ps in DL_POLY,
+        in DPD time units for DL_MESO_DPD)
     """
     a: float
     b: float
     c: float
     alpha: float
-    beta: float  
+    beta: float
     gamma: float
+    time: float
 
     def validate(self) -> None:
         """
@@ -71,7 +74,7 @@ class CellParameters:
         if any(param <= 0 for param in [self.a, self.b, self.c]):
             raise ValueError("Cell lengths must be positive")
 
-        # Angles must be between 0 and 180 degrees 
+        # Angles must be between 0 and 180 degrees
         if any(not 0 <= angle <= 180 for angle in [self.alpha, self.beta, self.gamma]):
             raise ValueError("Angles must be between 0 and 180 degrees")
 
@@ -86,14 +89,14 @@ class CellParameters:
         """
         return {
             'a': self.a,
-            'b': self.b, 
+            'b': self.b,
             'c': self.c,
             'alpha': self.alpha,
             'beta': self.beta,
             'gamma': self.gamma
         }
 
-    @classmethod 
+    @classmethod
     def from_dict(cls, data: Dict[str, float]) -> 'CellParameters':
         """
         Create from dictionary representation.
@@ -112,6 +115,7 @@ class CellParameters:
 
 # end of CellParameters
 
+
 class Frame(ABC):
     """
     Abstract base class for trajectory frames.
@@ -120,7 +124,7 @@ class Frame(ABC):
     The interface includes methods for handling coordinates, cell parameters, and frame metadata.
     """
 
-    _frame_types = {}  # Registry for frame implementations 
+    _frame_types = {}  # Registry for frame implementations
 
     @classmethod
     def register_frame_type(cls, extension: str):
@@ -139,9 +143,10 @@ class Frame(ABC):
 
     @classmethod
     def from_coordinates(cls,
-                       cell_parameters: CellParameters,
-                       coordinates: npt.NDArray,
-                       frame_type: Optional[str] = None) -> 'Frame':
+        cell_parameters: CellParameters,
+        coordinates: np.ndarray,
+        frame_type: Optional[str] = None
+        ) -> 'Frame':
         """
         Factory method to create frames from coordinates.
 
@@ -149,8 +154,8 @@ class Frame(ABC):
         ----------
         cell_parameters : CellParameters
             Unit cell parameters
-        coordinates : npt.NDArray
-            Atomic coordinates (Nx3 array)
+        coordinates : np.ndarray
+            Atomic coordinates (Nx3/Nx6/Nx9 array)
         frame_type : Optional[str]
             Frame type to create (e.g., '.dcd'). If None, uses default.
 
@@ -189,7 +194,7 @@ class Frame(ABC):
         return frame_class(cell_parameters, coordinates)
 
     @abstractmethod
-    def __init__(self, cell_parameters: CellParameters, coordinates: npt.NDArray):
+    def __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray):
         """
         Initialize frame.
 
@@ -197,8 +202,8 @@ class Frame(ABC):
         ----------
         cell_parameters : CellParameters
             Unit cell parameters
-        coordinates : npt.NDArray
-            Atomic coordinates (Nx3 array)
+        coordinates : np.ndarray
+            Atomic coordinates (Nx3/Nx6/Nx9 array)
         """
         pass
 
@@ -210,7 +215,7 @@ class Frame(ABC):
 
     @property
     @abstractmethod
-    def coordinates(self) -> npt.NDArray:
+    def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
         pass
 
@@ -275,11 +280,12 @@ class Frame(ABC):
 
 # end of Frame class
 
-@Frame.register_frame_type('.dcd')
+
+@Frame.register_frame_type(".dcd")
 class DCDFrame(Frame):
     """DCD-specific frame implementation."""
 
-    def __init__(self, cell_parameters: CellParameters, coordinates: npt.NDArray):
+    def __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray):
         """
         Initialize DCD frame.
 
@@ -287,7 +293,7 @@ class DCDFrame(Frame):
         ----------
         cell_parameters : CellParameters
             Unit cell parameters
-        coordinates : npt.NDArray
+        coordinates : np.ndarray
             Atomic coordinates (Nx3 array)
 
         Raises
@@ -315,7 +321,7 @@ class DCDFrame(Frame):
         return self._cell_parameters
 
     @property
-    def coordinates(self) -> npt.NDArray:
+    def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
         return self._coordinates.copy()  # Return a copy to prevent modification
 
@@ -332,12 +338,14 @@ class DCDFrame(Frame):
         volume = (
                 cp.a * cp.b * cp.c *
                 np.sqrt(
-                    1 - np.cos(np.radians(cp.alpha)) ** 2 -
-                    np.cos(np.radians(cp.beta)) ** 2 -
-                    np.cos(np.radians(cp.gamma)) ** 2 +
-                    2 * np.cos(np.radians(cp.alpha)) *
-                    np.cos(np.radians(cp.beta)) *
-                    np.cos(np.radians(cp.gamma))
+                    1
+                    - np.cos(np.radians(cp.alpha)) ** 2
+                    - np.cos(np.radians(cp.beta)) ** 2
+                    - np.cos(np.radians(cp.gamma)) ** 2
+                    + 2
+                    * np.cos(np.radians(cp.alpha))
+                    * np.cos(np.radians(cp.beta))
+                    * np.cos(np.radians(cp.gamma))
                 )
         )
         return float(volume)  # Ensure float output
@@ -412,7 +420,7 @@ class DCDFrame(Frame):
         ----------
         data : Dict[str, Any]
             Dictionary containing cell parameters and coordinates
-            
+
         Returns
         -------
         DCDFrame
@@ -433,5 +441,322 @@ class DCDFrame(Frame):
         """
         return (f"DCDFrame(atoms={len(self._coordinates)}, "
                 f"volume={self.get_volume():.2f})")
-                
+
 # end of DCDFrame class
+
+
+@Frame.register_frame_type('.dlm')
+class DLMFrame(Frame):
+    """DL_MESO HISTORY-specific frame implementation."""
+
+    def __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray):
+        """
+        Initialize DL_MESO HISTORY frame.
+
+        Parameters
+        ----------
+        cell_parameters : CellParameters
+            Unit cell parameters
+        coordinates : np.ndarray
+            Atomic coordinates (Nx3/Nx6/Nx9 array)
+
+        Raises
+        ------
+        ValueError
+            If input validation fails
+        """
+        # Validate cell parameters
+        if not isinstance(cell_parameters, CellParameters):
+            raise ValueError("cell_parameters must be a CellParameters instance")
+        cell_parameters.validate()
+
+        # Validate coordinates
+        if not isinstance(coordinates, np.ndarray):
+            raise ValueError("coordinates must be a numpy array")
+        if coordinates.ndim != 2 or coordinates.shape[1]%3 != 0:
+            raise ValueError("coordinates must be an Nx3, Nx6 or Nx9 array")
+
+        self._cell_parameters = cell_parameters
+        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+
+    @property
+    def cell_parameters(self) -> CellParameters:
+        """Get cell parameters."""
+        return self._cell_parameters
+
+    @property
+    def coordinates(self) -> np.ndarray:
+        """Get atomic coordinates."""
+        return self._coordinates.copy()  # Return a copy to prevent modification
+
+    def get_volume(self) -> float:
+        """
+        Calculate the volume using the orthorhombic cell formula.
+
+        Returns
+        -------
+        float
+            Cell volume
+        """
+        cp = self._cell_parameters
+        volume = (
+                cp.a * cp.b * cp.c
+        )
+        return float(volume)  # Ensure float output
+
+    def get_coordinate_bounds(self) -> Dict[str, float]:
+        """
+        Get coordinate bounds in each dimension.
+
+        Returns
+        -------
+        Dict[str, float]
+            Min/max coordinates in each dimension
+        """
+        coords_min = np.min(self._coordinates, axis=0)
+        coords_max = np.max(self._coordinates, axis=0)
+        return {
+            'x_min': float(coords_min[0]),
+            'y_min': float(coords_min[1]),
+            'z_min': float(coords_min[2]),
+            'x_max': float(coords_max[0]),
+            'y_max': float(coords_max[1]),
+            'z_max': float(coords_max[2])
+        }
+
+    def print_frame_details(self) -> None:
+        """Print detailed frame information."""
+        print("\n=== Frame Details ===")
+
+        # Cell parameters
+        cp = self._cell_parameters
+        print(f"\nFrame time = {cp.time:.3f}")
+        print("\nUnit Cell Parameters:")
+        print(f"a = {cp.a:.3f}")
+        print(f"b = {cp.b:.3f}")
+        print(f"c = {cp.c:.3f}")
+        print(f"α = {cp.alpha:.2f}")
+        print(f"β = {cp.beta:.2f}")
+        print(f"γ = {cp.gamma:.2f}")
+
+        # Volume
+        print(f"\nBox volume: {self.get_volume():.2f}")
+
+        # Coordinate bounds
+        bounds = self.get_coordinate_bounds()
+        print("\nCoordinate Statistics:")
+        print(f"X range: {bounds['x_min']:.3f} to {bounds['x_max']:.3f}")
+        print(f"Y range: {bounds['y_min']:.3f} to {bounds['y_max']:.3f}")
+        print(f"Z range: {bounds['z_min']:.3f} to {bounds['z_max']:.3f}")
+
+        # Basic coordinate statistics
+        print(f"\nNumber of atoms: {len(self._coordinates)}")
+
+    def to_dict(self) -> Dict[str, Any]:
+        """
+        Convert frame to dictionary representation.
+
+        Returns
+        -------
+        Dict[str, Any]
+            Dictionary containing cell parameters and coordinates
+        """
+        return {
+            'cell_parameters': self._cell_parameters.to_dict(),
+            'coordinates': self._coordinates.tolist()
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> 'DLMFrame':
+        """
+        Create frame from dictionary representation.
+
+        Parameters
+        ----------
+        data : Dict[str, Any]
+            Dictionary containing cell parameters and coordinates
+
+        Returns
+        -------
+        DLMFrame
+            New frame instance
+        """
+        cell_params = CellParameters.from_dict(data['cell_parameters'])
+        coordinates = np.array(data['coordinates'])
+        return cls(cell_params, coordinates)
+
+    def __repr__(self) -> str:
+        """
+        String representation of frame.
+
+        Returns
+        -------
+        str
+            Frame information
+        """
+        return (f"DLMFrame(atoms={len(self._coordinates)}, "
+                f"volume={self.get_volume():.2f})")
+
+# end of DLMFrame class
+
+@Frame.register_frame_type('.dlp')
+class DLPFrame(Frame):
+    """DL_POLY HISTORY-specific frame implementation."""
+
+    def __init__(self, cell_parameters: CellParameters, coordinates: np.ndarray):
+        """
+        Initialize DL_POLY HISTORY frame.
+
+        Parameters
+        ----------
+        cell_parameters : CellParameters
+            Unit cell parameters
+        coordinates : np.ndarray
+            Atomic coordinates (Nx3/Nx6/Nx9 array)
+
+        Raises
+        ------
+        ValueError
+            If input validation fails
+        """
+        # Validate cell parameters
+        if not isinstance(cell_parameters, CellParameters):
+            raise ValueError("cell_parameters must be a CellParameters instance")
+        cell_parameters.validate()
+
+        # Validate coordinates
+        if not isinstance(coordinates, np.ndarray):
+            raise ValueError("coordinates must be a numpy array")
+        if coordinates.ndim != 2 or coordinates.shape[1]%3 != 0:
+            raise ValueError("coordinates must be an Nx3, Nx6 or Nx9 array")
+
+        self._cell_parameters = cell_parameters
+        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+
+    @property
+    def cell_parameters(self) -> CellParameters:
+        """Get cell parameters."""
+        return self._cell_parameters
+
+    @property
+    def coordinates(self) -> np.ndarray:
+        """Get atomic coordinates."""
+        return self._coordinates.copy()  # Return a copy to prevent modification
+
+    def get_volume(self) -> float:
+        """
+        Calculate the volume using the triclinic cell formula.
+
+        Returns
+        -------
+        float
+            Cell volume
+        """
+        cp = self._cell_parameters
+        volume = (
+                cp.a * cp.b * cp.c *
+                np.sqrt(
+                    1 - np.cos(np.radians(cp.alpha)) ** 2 -
+                    np.cos(np.radians(cp.beta)) ** 2 -
+                    np.cos(np.radians(cp.gamma)) ** 2 +
+                    2 * np.cos(np.radians(cp.alpha)) *
+                    np.cos(np.radians(cp.beta)) *
+                    np.cos(np.radians(cp.gamma))
+                )
+        )
+        return float(volume)  # Ensure float output
+
+    def get_coordinate_bounds(self) -> Dict[str, float]:
+        """
+        Get coordinate bounds in each dimension.
+
+        Returns
+        -------
+        Dict[str, float]
+            Min/max coordinates in each dimension
+        """
+        coords_min = np.min(self._coordinates, axis=0)
+        coords_max = np.max(self._coordinates, axis=0)
+        return {
+            'x_min': float(coords_min[0]),
+            'y_min': float(coords_min[1]),
+            'z_min': float(coords_min[2]),
+            'x_max': float(coords_max[0]),
+            'y_max': float(coords_max[1]),
+            'z_max': float(coords_max[2])
+        }
+
+    def print_frame_details(self) -> None:
+        """Print detailed frame information."""
+        print("\n=== Frame Details ===")
+
+        # Cell parameters
+        cp = self._cell_parameters
+        print("\nUnit Cell Parameters:")
+        print(f"\nFrame time = {cp.time:.3f}")
+        print(f"a = {cp.a:.3f}")
+        print(f"b = {cp.b:.3f}")
+        print(f"c = {cp.c:.3f}")
+        print(f"α = {cp.alpha:.2f}")
+        print(f"β = {cp.beta:.2f}")
+        print(f"γ = {cp.gamma:.2f}")
+
+        # Volume
+        print(f"\nBox volume: {self.get_volume():.2f}")
+
+        # Coordinate bounds
+        bounds = self.get_coordinate_bounds()
+        print("\nCoordinate Statistics:")
+        print(f"X range: {bounds['x_min']:.3f} to {bounds['x_max']:.3f}")
+        print(f"Y range: {bounds['y_min']:.3f} to {bounds['y_max']:.3f}")
+        print(f"Z range: {bounds['z_min']:.3f} to {bounds['z_max']:.3f}")
+
+        # Basic coordinate statistics
+        print(f"\nNumber of atoms: {len(self._coordinates)}")
+
+    def to_dict(self) -> Dict[str, Any]:
+        """
+        Convert frame to dictionary representation.
+
+        Returns
+        -------
+        Dict[str, Any]
+            Dictionary containing cell parameters and coordinates
+        """
+        return {
+            'cell_parameters': self._cell_parameters.to_dict(),
+            'coordinates': self._coordinates.tolist()
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> 'DCDFrame':
+        """
+        Create frame from dictionary representation.
+
+        Parameters
+        ----------
+        data : Dict[str, Any]
+            Dictionary containing cell parameters and coordinates
+
+        Returns
+        -------
+        DCDFrame
+            New frame instance
+        """
+        cell_params = CellParameters.from_dict(data['cell_parameters'])
+        coordinates = np.array(data['coordinates'])
+        return cls(cell_params, coordinates)
+
+    def __repr__(self) -> str:
+        """
+        String representation of frame.
+
+        Returns
+        -------
+        str
+            Frame information
+        """
+        return (f"DLPFrame(atoms={len(self._coordinates)}, "
+                f"volume={self.get_volume():.2f})")
+
+# end of DLPFrame class

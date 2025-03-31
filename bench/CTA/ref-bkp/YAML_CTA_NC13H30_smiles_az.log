@@ -12,11 +12,11 @@
 shape.py::main(): Parsing input parameters (from CLI or YAML) ...
 InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
 
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': True, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': True, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'CTA.sml', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['NC13H30'], 'npick': 1, 'resnm': 'NC13H30'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_CTA_NC13H30_smiles_az', 'ext': '.gro', 'file': 'YAML_CTA_NC13H30_smiles_az.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': 1, 'lring': 1, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.5, 'turns': 0, 'type': 'smiles'}}
+InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': True, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': True, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'CTA.sml', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [], 'mint': [], 'molid': 1, 'molids': [1], 'names': ['NC13H30'], 'npick': 1, 'resnm': 'NC13H30'}, 'other': {'ldpd': 0.1, 'minDist': 0.5, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 1.0}, 'output': {'base': 'YAML_CTA_NC13H30_smiles_az', 'ext': '.gro', 'file': 'YAML_CTA_NC13H30_smiles_az.gro', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': [1, 1.0, 1.0], 'lring': 1, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.5, 'turns': 0, 'type': 'smiles'}}
 
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'CTA.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_CTA_NC13H30_smiles_az.gro', 'base': 'YAML_CTA_NC13H30_smiles_az', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'NC13H30', 'names': ['NC13H30'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': True, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'CTA.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_CTA_NC13H30_smiles_az.gro', 'base': 'YAML_CTA_NC13H30_smiles_az', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'NC13H30', 'names': ['NC13H30'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 1, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': True, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'CTA.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_CTA_NC13H30_smiles_az.gro', 'base': 'YAML_CTA_NC13H30_smiles_az', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'NC13H30', 'names': ['NC13H30'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': 1, 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': True, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
+InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'CTA.sml', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'YAML_CTA_NC13H30_smiles_az.gro', 'base': 'YAML_CTA_NC13H30_smiles_az', 'ext': '.gro', 'isbase': True}, 'molecule': {'resnm': 'NC13H30', 'names': ['NC13H30'], 'mint': [], 'mext': [], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'smiles', 'radius': 0.5, 'lring': 1, 'turns': 0, 'nmols': 0, 'layers': [1, 1, 1, 1, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.5, 'slvBuff': 1.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': True, 'smiles': True, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
 
 shape.py::main(): Parsing input parameters - DONE
 
@@ -33,7 +33,7 @@ shape.py::main(): Requested molecule 'bone' indices: [] ... [] & (1)
 shape.py::main(): Species' fractions from input = []
 shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
 
-shape.py::main(): names suffix = 'NC13H30' =?= 'NC13H30' (rnames) ...
+shape.py::main(): names suffix = 'NC13H30' =?= 'NC13H30' (rnames)  based on unique names '['NC13H30']' ...
 shape.py::main(): Created [] - empty input list of species
 shape.py::main(): Created [] - empty (output) list of species
 
@@ -218,7 +218,7 @@ Smiles.getTopology(): Partial topology for SMILES '[N+](C)(C)(C)CCCCCCCCCC' =
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(12, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 2, 'cbonds': 2, 'geometry': 4, 'isaroma': False, 'bonds': [(13, 1.0, 1.54)], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['C', {'valency': 4, 'charge': 0.0, 'hatoms': 3, 'cbonds': 1, 'geometry': 4, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
-with counts = [('N', 1), ('C', 13)], 14 in total
+with counts = [('C', 13), ('N', 1)], 14 in total
 and H-atoms = [(0, 1), (2, 9), (3, 4)], 30 in total
 
 Smiles.getMolecule(): Number of atoms to generate is matoms = 44 ...
@@ -667,7 +667,19 @@ shape.py::main(): MolSys sbox = [1.35509509 1.37542943 2.46952541] -> [1.3550950
 shape.py::main(): MolSys hbox = [0.67754755 0.68771472 1.2347627 ]
 shape.py::main(): MolSys orig = [0.67754755 0.68771472 1.2347627 ] + [0.0, 0.0, 0.0]
 
+Applying PBC to molecules in set 'CTA10': box = [1.35509509 1.37542943 2.46952541] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[0.00126268, 0.02600858, 0.84931848]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[0.00115014, 0.02556681, 0.84193858]
+
 shape.py::main(): MolSys placing structure COG at [0.67754755 0.68771472 1.2347627 ] ...
+
+Applying PBC to molecules in set 'CTA10': box = [1.35509509 1.37542943 2.46952541] & isMolPBC = True
+Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC ...
+
+shape.py::main(): MolSys *PBC* Rcom = Vec3[0.00011254, 0.00044177, 0.0073799]
+shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
 
 shape.py::main(): MolSys final Rcob = Vec3[0.69114073, 0.66229108, 1.12758683]
 shape.py::main(): MolSys final Rcom = Vec3[0.67766009, 0.68815649, 1.24214261]

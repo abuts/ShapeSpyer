@@ -37,6 +37,8 @@ __version__ = "0.1.7 (Beta)"
 #import os
 #import sys
 #import time
+from pathlib import Path
+from typing import Union
 
 from shapes.basics.globals import *
 
@@ -56,10 +58,11 @@ class ioFile(object):
         Flag to open the file upon creating the file object
     """
 
-    def __init__(self, fname: str, fmode: str ='r', try_open=False):
+    #def __init__(self, fname: str, fmode: str ='r', try_open=False):
+    def __init__(self, fname: Union[str, Path], fmode: str ='r', try_open=False):
         self._fio = None
-        self._fname = fname
-        self._name, self._ext = os.path.splitext(os.path.basename(fname))
+        self._fname = str(fname)
+        self._name, self._ext = os.path.splitext(os.path.basename(self._fname))
         self._fmode = fmode
         self._is_open  = False
         self._is_rmode = False
@@ -67,12 +70,10 @@ class ioFile(object):
         self._is_amode = False
         if try_open:
             self.open(fmode)
-
     #end of __init__()
 
-
     def open(self, fmode: str = 'r'):
-        if fmode not in ['r','w','a']:
+        if fmode not in ['r','w','a', 'rb', 'wb', 'ab']:
             print(f"{self.__class__.__name__}:: Oops! Unknown mode '{fmode}' "
                   f"while trying to open file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
@@ -81,7 +82,10 @@ class ioFile(object):
                   f"in '{fmode}' mode ...")
             self.close()
         try:
-            self._fio = open(self._fname, fmode, encoding='utf-8')
+            if fmode.endswith('b'):
+                self._fio = open(self._fname, fmode)
+            else:
+                self._fio = open(self._fname, fmode, encoding='utf-8')
         except (IOError, EOFError) as err:
             print(f"{self.__class__.__name__}:: Oops! Could not open file '{self._fname}'"
                   f" in mode '{fmode}' - FULL STOP!!!\n")
@@ -92,7 +96,6 @@ class ioFile(object):
             sys.exit(3)
         self._is_open = True
         self._fmode = fmode
-        #self._name, self._ext = os.path.splitext(os.path.basename(fname))
         if self._fmode == 'r':
             self._is_rmode = True
         elif self._fmode == 'w':
@@ -103,9 +106,10 @@ class ioFile(object):
             print(f"{self.__class__.__name__}:: Oops! Unknown mode '{self._fmode}' "
                   f"for file '{self._fname}' upon opening - FULL STOP!!!")
             sys.exit(1)
-
     #end of open()
 
+    # def read(self, *args, **keys):
+    #     return self._fio.read( *args, **keys)
 
     def is_open(self):
         return self._is_open

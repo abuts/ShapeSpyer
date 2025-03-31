@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""
+This script converts a structure (single configuration in .gro or .pdb format)
+or a trajectory (in .dcd format) from atomistic to coarse-grain representation.
+
+The AA-to-CG mapping details can be provided in two ways:
+
+1. In a MARTINI style .map file, optionally complemented by a GROMACS topology .itp file.
+As a side effect of running script with a .map (and .itp) input, a .json file is created
+containing either (i) the minimum map for CG beads with atomic groups assigned to them or
+(ii) the entire map including connectivity 'bonds' and 'angles'.
+
+2.
+
+Usage:
+-----
+    convert_aa2cg.py  (-h | --help)
+
+    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
+
+    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --json <json_file>
+
+    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
+
+    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
+
+Options:
+-------
+    -h --help               Show this help.
+
+    -r --ref <ref_conf>        Reference config (.gro/.pdb) file for trajectory
+
+    -i --inp <inp_conf>        Input config (.gro/.pdb) or trajectory (.dcd) file
+
+    -o --out <out_conf>        Output config (.gro/.pdb) or trajectory (.dcd) file
+
+    -m --map <map_file>        MARTINI AA-to-CG mapping (.map) file
+
+    -t --itp <itp_file>        GROMACS molecular topology (.itp) file for CG system
+
+    -j --json <json_file>      JSON AA-to-CG mapping file (.json)
+"""
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+
+__author__ = "Andrey Brukhno"
+__version__ = "0.1.7 (Beta)"
+
+import sys
+import argparse
+
+from pathlib import Path
+from shapes.cgmap.coarse_grainer import CoarseGrainer
+
+
+def main():
+    """
+    Main function to handle command-line arguments and execute coarse-graining.
+    """
+    parser = argparse.ArgumentParser(
+        description="Coarse-grain a molecular system using either "
+                    ".map [+ .itp] or .json mapping file(s)."
+    )
+    parser.add_argument(
+        "-i", "--inp",
+        help="Path to the input structure or trajectory file (*.gro|*.pdb or *.dcd)"
+    )
+    parser.add_argument(
+        "-r", "--ref",
+        help="Path to the reference structure file (*.gro|*.pdb) "
+             "for converting input AA trajectory (*.dcd)"
+    )
+    parser.add_argument(
+        "-o", "--out",
+        help="Path to the output CG structure or trajectory file (*.gro|*.pdb or *.dcd)",
+    )
+    parser.add_argument(
+        "-m", "--map", help="Path to .map AA-CG mapping file"
+    )
+    parser.add_argument(
+        "-t", "--itp", help="Path to .itp topology file (requires --map)"
+    )
+    parser.add_argument(
+        "-j", "--json", help="Path to .json AA-CG mapping file"
+    )
+
+    args = parser.parse_args()
+
+    if not args.json and not args.map:
+        sys.exit(f"\nYou need to provide either .json file or .map file - "
+                 f"use option '-h' for more details.\n")
+
+    if args.json and (args.map or args.itp):
+        raise Exception("ERROR: You cannot provide both .json file "
+                        "and .map files.")
+
+    if args.itp and not args.map:
+        raise Exception("ERROR: You must provide either .map file "
+                        "to be able to use .itp file.")
+
+    if args.map and not args.itp:
+        print("WARNING: Only .map file provided - "
+              "bonds and angles details will be omitted.")
+
+    cg = None
+    if args.json:
+        cg = CoarseGrainer(args.json)
+    elif args.map:
+        if args.itp:
+            cg = CoarseGrainer(args.map, args.itp)
+        else:
+            cg = CoarseGrainer(args.map)
+    if not cg:
+        raise Exception("Failed to create CoarseGrainer object!")
+
+    is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and
+                Path(args.out).suffix.lower() in ['.gro', '.pdb'] )
+    is_traj = ( Path(args.inp).suffix.lower() == '.dcd' and
+                Path(args.out).suffix.lower() == '.dcd' )
+
+    if is_conf:
+        cg.coarse_grain_structure(args.inp, args.out)
+    elif is_traj:
+        if args.ref:
+            if Path(args.ref).suffix.lower() in ['.gro', '.pdb']:
+                cg.coarse_grain_trajectory(args.ref, args.inp, args.out)
+            else:
+                raise Exception(f"Unsupported reference structure file name: "
+                                f"{args.ref}!")
+        else:
+            raise Exception(f"Please provide reference structure file name!"
+                            f"{args.ref}!")
+    else:
+        raise Exception("One cannot coarse-grain structure into trajectory, "
+                        "nor vice versa!")
+
+# end of main()
+
+if __name__ == "__main__":
+    main()

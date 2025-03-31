@@ -56,10 +56,7 @@ shape:
   - 1
   - 1
   - 1
-  - 1
-  - 1.0
-  - 1.0
-  lring: 1
+  lring: 6
   nmols: 0
   nstep: 0
   offset: []

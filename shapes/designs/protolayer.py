@@ -3,7 +3,7 @@
    :platform: Linux - tested, Windows [WSL Ubuntu] - tested
    :synopsis: provides classes for generating lamellae molecular structures
 
-.. moduleauthor:: Dr Andrey Brukhno <andrey.brukhno[@]stfc.ac.uk>
+.. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk>
 
 The module contains class Bilayer(object)
 """
@@ -43,7 +43,6 @@ import sys
 from numpy import array, ndarray #, arange, dot, random, arccos  #, cross, double
 from shapes.basics.globals import TINY #, Pi, TwoPi, Degs2Rad, PiOver2  #, Rad2Degs
 from shapes.stage.protovector import Vec3
-#from shapes.stage.protospecies import Atom, Molecule #, MoleculeSet
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 #from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
@@ -56,8 +55,11 @@ class Bilayer (object):
     If `zsep = 0` (default), the two leaflets are separated by distance `dmin` (nm)
     between the *interior* atoms defined by `mint` indices for each species.
 
-    In contrast, if `zsep > 0`, the two leaflets are arranged so that distance `zsep` (nm)
+    In contrast, if `zsep > 0`, the two leaflets are placed so that distance `zsep` (nm)
     is maintained between their exterior atoms defined by `mext` indices for each species.
+    In this case `zsep` determines the initial width of the bilayer, which is more convenient
+    than setting the distance between tails in *multicomponent* bilayers since specific
+    atoms in the lipid head groups are placed on the same surface(s).
 
     Parameters
     ----------
@@ -80,7 +82,7 @@ class Bilayer (object):
         self.nside = nside
         self.mols_inp = mols_inp
         self.mols_out = mols_out
-        self.zsep = zsep 
+        self.zsep = zsep
         self.dmin = dmin
 
     def __del__(self):
@@ -109,8 +111,8 @@ class Bilayer (object):
             self.mols_inp = mols_inp
         elif isinstance(self.mols_inp, list) and len(self.mols_inp) > 0:  # reset local mols_inp
             mols_inp = self.mols_inp
-        else:  # AB: raise Exception(message) and halt execution
-            raise Exception(f"{self.__class__.__name__}.make(): "
+        else:  # AB: raise Exception(message)
+            raise TypeError(f"{self.__class__.__name__}.make(): "
                             f"Incorrect type of 'mols_inp' - must be non-empty list")
 
         if isinstance(mols_out, list) and len(mols_out) > 0:  # reset self.mols_out with the current input
@@ -118,24 +120,28 @@ class Bilayer (object):
         elif isinstance(self.mols_out, list) and len(self.mols_out) > 0:  # reset local mols_out
             mols_out = self.mols_out
         else:  # AB: raise Exception(message) and halt execution
-            raise Exception(f"{self.__class__.__name__}.make(): "
+            raise TypeError(f"{self.__class__.__name__}.make(): "
                             f"Incorrect type of 'mols_out' - must be non-empty list")
 
+        # zsep == 0 => default (dmin) separation between 'interior' atoms
+        # zsep > 0  => separation between 'exterior' atoms (exposed to solution)
+        # zsep > 0 serves as the initial width of the bilayer which is more convenient
+        # than setting the distance between tails in *multicomponent* bilayers
+        # since specific atoms in the lipid head groups are placed on the same surface
         if zsep > TINY:
             self.zsep = zsep
         elif self.zsep > TINY:
             zsep = self.zsep
-        # AB: zsep can be 0!
-        # else:
-        #     raise Exception(f"{self.__class__.__name__}.make(): "
-        #                     f"Incorrect input for 'zsep' = {zsep} - must be > 0")
+        if zsep < -TINY:
+            raise ValueError(f"{self.__class__.__name__}.make(): "
+                            f"Incorrect input for 'zsep' - must be >= 0")
 
         if nside > 0:
            self.nside = nside
         elif self.nside > 0:
            nside = self.nside
         else:
-            raise Exception(f"{self.__class__.__name__}.make(): "
+            raise ValueError(f"{self.__class__.__name__}.make(): "
                             f"Incorrect input for 'nside' = {nside} - must be > 0")
 
         if dmin > TINY:
@@ -143,7 +149,7 @@ class Bilayer (object):
         elif self.dmin > TINY:
            dmin = self.dmin
         else:
-            raise Exception(f"{self.__class__.__name__}.make(): "
+            raise ValueError(f"{self.__class__.__name__}.make(): "
                             f"Incorrect input for 'dmin' = {dmin} - must be > 0")
 
         # AB: make sure the inversion list (or array) is suitable
@@ -156,7 +162,7 @@ class Bilayer (object):
             if isinstance(invVec, list):
                 invVec = array(invVec)
         else:
-            invVec = array([1.0, 1.0, -1.0])
+            invVec = array([1.0, -1.0, -1.0])
 
         isZext = False
         zini = 0.0
@@ -166,6 +172,9 @@ class Bilayer (object):
             zini = 0.5*zsep
             isZext = True
 
+        # offset the two monolayers with respect to each other
+        # to reduce chances of atom clashes due to leaflets' intercalation
+        offset = dmin*0.25
         z_axis = array([0.0, 0.0, 1.0])
         for m in range(len(mols_inp)):
             # AB: get reference atom index
@@ -179,7 +188,7 @@ class Bilayer (object):
                 # AB: get the Z shift
                 z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
                 # AB: translate the molecule
-                mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
+                mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
 
         # create upper monolayer from single molecule input
         # MS: converting all distances from angstroms to nm
@@ -191,8 +200,10 @@ class Bilayer (object):
             for n in range(len(mols_inp_inv[m])):
                 # AB: apply coordinates inversion
                 for i in range (len(mols_inp_inv[m][n])):
-                    mols_inp_inv[m][n][i].rvec[0] = invVec[0]*mols_inp_inv[m][n][i].rvec[0]
-                    mols_inp_inv[m][n][i].rvec[1] = invVec[1]*mols_inp_inv[m][n][i].rvec[1]
+                    mols_inp_inv[m][n][i].rvec[0] = (invVec[0]*mols_inp_inv[m][n][i].rvec[0]
+                                                     - offset)
+                    mols_inp_inv[m][n][i].rvec[1] = (invVec[1]*mols_inp_inv[m][n][i].rvec[1]
+                                                     - offset)
                     mols_inp_inv[m][n][i].rvec[2] = invVec[2]*mols_inp_inv[m][n][i].rvec[2]
 
         # create second layer
@@ -207,11 +218,12 @@ class Bilayer (object):
             matms = len(mols_inp[m][0])
             for k in range(nside):  # iterate over molecules on each side of the monolayer
                 mlast = mols_out[m].nitems
-                mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m].name, atype='output'))
+                mols_out[m].addItem(Molecule(mindx=mlast,
+                                             aname=mols_inp[m].name,
+                                             atype='output'))
                 for i in range(matms):
                     vec0 = mols_inp[m][0].items[i].getRvec()
                     # replicate over x
-                    #vec1 = array([(k+1)*dmin, 0, 0])
                     vec1 = Vec3((k+1)*dmin, 0.0, 0.0)
                     vec2 = vec0 + vec1
                     mols_out[m].items[mlast].addItem(
@@ -219,7 +231,6 @@ class Bilayer (object):
                              atype=mols_inp[m][0].items[i].type,
                              aindx=natms,
                              arvec=Vec3(*vec2)))
-                             #arvec=[vec2[0], vec2[1], vec2[2]]))
                     natms += 1
                 for k1 in range (nside-1):  # expand along y
                     mlast = mols_out[m].nitems  # len(mols_out[m].items)
@@ -229,7 +240,6 @@ class Bilayer (object):
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].getRvec()
                         # replicate all the molecules in x over y
-                        #vec1 = array([(k+1)*dmin, (k1+1)*dmin, 0])
                         vec1 = Vec3((k+1)*dmin, (k1+1)*dmin, 0.0)
                         vec2 = vec0 + vec1
                         mols_out[m].items[mlast].addItem(
@@ -237,7 +247,6 @@ class Bilayer (object):
                                   atype=mols_inp[m][0].items[i].type,
                                   aindx=natms,
                                   arvec=Vec3(*vec2)))
-                                  #arvec = [vec2[0], vec2[1], vec2[2]]))
                         natms += 1
     # end of create_monolayer()
 

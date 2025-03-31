@@ -47,7 +47,7 @@ from dataclasses import dataclass
 from typing import BinaryIO, Tuple, List, Optional, Union
 import struct
 import numpy as np
-import numpy.typing as npt
+#import numpy.typing as npt
 import warnings
 import os
 
@@ -114,7 +114,8 @@ class DCDFile(ioFile):
         super(DCDFile, self).__init__(*args, **keys)
 
         self._number_of_atoms: int = 0
-        self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
+        #self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
+        self._frames: List[Tuple[CellParameters, np.ndarray]] = []
         self._is_big_endian: Optional[bool] = None
         self._lnum = 0
         self.input_file = None
@@ -295,7 +296,8 @@ class DCDFile(ioFile):
     # end of number_of_atoms
 
     @property
-    def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
+    #def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
+    def frames(self) -> List[Tuple[CellParameters, np.ndarray]]:
         """Get the trajectory frames data."""
         return self._frames
 
@@ -376,7 +378,8 @@ class DCDFile(ioFile):
 
     # end of _read_frames()
 
-    def _read_frame(self) -> Tuple[CellParameters, npt.NDArray]:
+    #def _read_frame(self) -> Tuple[CellParameters, npt.NDArray]:
+    def _read_frame(self) -> Tuple[CellParameters, np.ndarray]:
         """Read a single trajectory frame."""
         cell_params = self._read_cell_parameters()
         coordinates = self._read_coordinates()
@@ -405,7 +408,8 @@ class DCDFile(ioFile):
 
     # end of _read_cell_parameters()
 
-    def _read_coordinates(self) -> npt.NDArray:
+    #def _read_coordinates(self) -> npt.NDArray:
+    def _read_coordinates(self) -> np.ndarray:
         """Read atomic coordinates."""
         coords = np.zeros((3, self._number_of_atoms))
 

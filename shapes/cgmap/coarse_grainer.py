@@ -54,11 +54,10 @@ from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
 from shapes.cgmap.molecule_mapper import MoleculeMapper
 from shapes.cgmap.martini_converter import MartiniMapConverter
-#from shapes.cgmap.convert_mapping import MartiniMappingConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
 from shapes.ioports.ioframe import Frame, CellParameters
-
+from shapes.cgmap.watercg import get_water_atom_indices_global, wrap_atoms, cluster_traj
 
 class CoarseGrainer(object):
     """
@@ -81,7 +80,7 @@ class CoarseGrainer(object):
 
         fpdir = os.path.dirname(fpath_map)
         fname, fext = os.path.splitext(os.path.basename(fpath_map))
-        fcgmap = os.path.join(fpdir, fname + ".json")
+        fcgmap = os.path.join(fpdir, fname + "_cgmap.json")
         #print(f"New cgmap name: {fcgmap}")
 
         if fpath_map.endswith(".map") and not fpath_itp:
@@ -118,9 +117,8 @@ class CoarseGrainer(object):
             )
     # end of CoarseGrainer.__init__()
 
-    def coarse_grain_trajectory(self, fpath_ref: str,
-                                      fpath_trj: str,
-                                      fpath_out: str) -> None:
+    def coarse_grain_trajectory(self, fpath_ref: str, fpath_trj: str, fpath_out: str, water_resname=None):
+
         """
         Coarse grain atomistic trajectory.
 
@@ -142,6 +140,11 @@ class CoarseGrainer(object):
         - Accounts for re-scaling: nm <-> Angstrom (.gro <-> .pdb)
         """
 
+        # Step 1: Load trajectory
+        traj = DCDTrajectory(fpath_trj, mode='r')
+
+        # Step 2: Open writer and write frame-by-frame
+        writer = DCDTrajectory(fpath_out, mode='w')
         ref_is_gro = fpath_ref.lower().endswith(".gro")
         ref_is_pdb = fpath_ref.lower().endswith(".pdb")
 
@@ -155,16 +158,15 @@ class CoarseGrainer(object):
         ref_cg_ext = ".gro" if ref_is_gro else ".pdb"
         ref_cg_out = os.path.splitext(fpath_out)[0] + ref_cg_ext
 
-        remarks: List[str] = []
-        molsets: List[MoleculeSet] = []
+        remarks = []
+        molsets = []
         box = []
         success = reader.readInMols(remarks, molsets, box,
-                                    resnames=list(self.mapper.get_all_residues()),
-                                    resids=(0,),
-                                   )
+                                resnames=list(self.mapper.get_all_residues()),
+                                resids=(0,)) if reader else False
+
         if not success:
-            raise RuntimeError(f"Failed to read reference configuration: "
-                               f"{fpath_ref}")
+            raise RuntimeError(f"Failed to read reference configuration: {fpath_ref}")
 
         molsys = MolecularSystem(molsets=molsets)
 
@@ -180,6 +182,8 @@ class CoarseGrainer(object):
 
         if fpath_trj.endswith(".dcd"):
             dcd_inp = DCDTrajectory(fpath_trj, "r")
+            if water_resname:
+                water_indices = get_water_atom_indices_global(fpath_ref, water_resname)
 
             for frame_num, (cell_params, coordinates) in enumerate(dcd_inp):
                 print(f"Processing frame {frame_num}")
@@ -188,14 +192,65 @@ class CoarseGrainer(object):
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(molsets, Vec3(*box_out))
 
+                if water_resname:
+                    # Coarse grain the water part dynamically
+                    water_coords = coordinates[water_indices]
+                    water_beads = cluster_traj(
+                        fpath_ref, water_coords, box_out, frame_num, water_resname
+                    )
+
+                    # Convert all CG molecules to flattened coordinate list
+                    cg_coords = []
+                    for molset in cg_molsys.items:
+                        for mol in molset:
+                            mol.getRvecs(isupdate=True)
+                            for atom in mol:
+                                cg_coords.append(atom.getRvec().arr3())
+               
+                    cg_coords.extend(water_beads)
+
+                    cg_coords = np.array(cg_coords, dtype=np.float32)
+                    print(f"[CG] Writing frame {frame_num} with {cg_coords.shape[0]} coordinates.")
+
                 if frame_num == 0:
+
+                    if water_resname:
+                        # Create CG water molset to write the reference structure
+                        water_molset = MoleculeSet(name="CG_Water", type="output")
+                        for i, water_coord in enumerate(water_beads):
+                            water_atom = Atom(aname="W", atype="W", aindx=i, arvec=water_coord)
+                            water_molecule = Molecule(i)
+                            water_molecule.addItem(water_atom)
+                            water_molset.addItem(water_molecule)
+
+                        # Append water molset to CG system
+                        cg_molsys.items.append(water_molset)
+
+                    # Write initial structure with lipids + water
                     out_is_gro = ref_cg_out.endswith(".gro")
                     if out_is_gro:
                         self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
                     else:
                         self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
-                frame = self._create_frame(cg_molsys, cell_params)
-                frames.append(frame)
+                else: 
+
+                    if water_resname:
+                        # After writing the output for the first frame, append water beads to cg_molsys
+                        # Create the MoleculeSet for the water molecules
+                        water_molset = MoleculeSet(name="CG_Water", type="output")
+
+                        # Create water molecules and add them to the water_molset
+                        for i, water_coord in enumerate(water_beads):
+                            water_atom = Atom(aname="W", atype="W", aindx=i, arvec=water_coord)
+                            water_molecule = Molecule(i)
+                            water_molecule.addItem(water_atom)
+                            water_molset.addItem(water_molecule)
+
+                        # Append the water molecule set to cg_molsys
+                        cg_molsys.items.append(water_molset)  # Correct way to add it to the system
+
+                    frame = self._create_frame(cg_molsys, cell_params)
+                    frames.append(frame)
 
             dcd_inp.close()
 
@@ -203,7 +258,6 @@ class CoarseGrainer(object):
                 raise RuntimeError("No frames processed - check input trajectory file")
 
             dcd_out = DCDTrajectory(fpath_out, "w")
-            print(len(frames))
             dcd_out.write(frames)
             dcd_out.close()
 
@@ -212,7 +266,7 @@ class CoarseGrainer(object):
     # end of CoarseGrainer.coarse_grain_trajectory()
 
     def coarse_grain_structure(self, fpath_inp: str = '',
-                                     fpath_out: str = '') -> MolecularSystem:
+                                     fpath_out: str = '', water_resname=None):
         """
         Coarse grain a single structure file.
 
@@ -267,6 +321,26 @@ class CoarseGrainer(object):
             #molsys.getRvecsScaled(10.0)
 
         cg_molsys = self.create_cg_system(molsets, Vec3(*box[:3]))
+        if fpath_out and water_resname:
+            from watercg import get_water_bead_coords
+            bead_coords, _ = get_water_bead_coords(fpath_inp, water_resname=water_resname)
+    
+            # Convert to Å if writing .pdb, or keep as nm for .gro
+            scale = 10.0 if fpath_out.endswith(".pdb") else 1.0
+            bead_coords = [Vec3(*(scale * x for x in b)) for b in bead_coords]
+
+            if water_resname:
+                # Make water molset
+                water_molset = MoleculeSet(name="CG_Water", type="output")
+                for i, coord in enumerate(bead_coords):
+                    bead_atom = Atom("W", "W", aindx=i, arvec=coord)
+                    bead_mol = Molecule(i)
+                    bead_mol.name = "W"
+                    bead_mol.addItem(bead_atom)
+                    water_molset.addItem(bead_mol)
+
+                cg_molsys.items.append(water_molset)
+
 
         if fpath_out:
             out_is_gro = fpath_out.lower().endswith(".gro")
@@ -304,15 +378,10 @@ class CoarseGrainer(object):
         """
         cg_molsets: List[MoleculeSet] = []
         for molset in molsets:
-            mcount = 0
             cg_molset = MoleculeSet(0, name=f"CG_{molset.name}", type="output")
             for molecule in molset:
                 if self.mapper.is_valid_residue(molecule.name):
                     cg_mol = self._coarse_grain_molecule(molecule, molecule.name)
-                    if cg_mol.isMassElems and mcount < 1:
-                        mcount += 1
-                        print(f"All bead masses in {cg_mol.name} "
-                              f"were set based on element masses...")
                     cg_molset.addItem(cg_mol)
             cg_molsets.append(cg_molset)
         return MolecularSystem(
@@ -480,8 +549,9 @@ class CoarseGrainer(object):
             raise Exception(f"Bead masses are inconsistent: "
                             f"only {n_mass_itp} / {len(beads)} "
                             f"were set in .itp file)")
-        elif n_mass_itp == 0:
-            cg_mol.isMassElems = True
+        elif n_mass_itp == 0 :
+            print(f"All bead masses in {cg_mol.name} "
+                  f"were set based on element masses...")
 
         cg_mol.getRvecs(isupdate=True)
         # print(f"\nCreated CG {cg_mol}\n")

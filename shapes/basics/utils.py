@@ -983,9 +983,11 @@ class Generator:
 
     def _gen_lattice(self) -> None:
         shape = Lattice(
-            nx=self.options.shape.nlatx,
-            ny=self.options.shape.nlaty,
-            nz=self.options.shape.nlatz,
+            [
+                self.options.shape.nlatx,
+                self.options.shape.nlaty,
+                self.options.shape.nlatz,
+            ]
         )
         shape.make(
             gbox=self.gbox,

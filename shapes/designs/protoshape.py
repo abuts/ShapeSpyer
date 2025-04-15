@@ -55,14 +55,19 @@ class Ring(object):
     ----------
     nmols : int
         Number of molecules in a ring
-    rint : float
-        Radius of the *interior* circle on which each molecule's 'bone' *internal* atoms are placed
-    ovec : [float,float,float]
-        Radius-vector for the *origin* (centre) of the created 'ring'
-    mols_inp : MoleculeSet list
-        A minimal set of *distinct* molecular species (input)
-    mols_out : MoleculeSet list
-        The *final* set (list) of molecules arranged in a ring configuration in XY plane (output)
+    rint : float [0.0] (nm)
+        Radius of the *inner* circle onto which each molecule's
+        *internal* (mint) atom is placed
+    dmin : float [0.5] (nm)
+        Minimum distance between consecutive molecules on the inner circle
+    ovec : [float, float, float]
+        The *origin* for the generated 'ring' to be centred at
+    mols_inp : list[MoleculeSet]
+        List of *minimal* molecular sets of *distinct* template molecules (input)
+    mols_out : list[MoleculeSet]
+        The *final* list of the generated molecular sets (output)
+    frcs : list[float]
+        List of fractions for *different* molecules (auto-normalised)
     """
 
     def __init__(
@@ -74,6 +79,7 @@ class Ring(object):
         ovec: Vec3 = None,
         mols_inp: [] = None,
         mols_out: [] = None,
+        frcs: [] = None,
     ):
         self.nmols = nmols
         self.rint = rint
@@ -81,6 +87,7 @@ class Ring(object):
         self.rvorg = ovec
         self.mols_inp = mols_inp
         self.mols_out = mols_out
+        self.frcs = frcs
         self.rblen = []
 
     def __del__(self):
@@ -177,11 +184,11 @@ class Ring(object):
         mins = sum([1 for mo in mols_order if mo > -1])
         if mins != ntot:
             print(
-                f"{self.__class__.__name__}.sortMolsInserts({im}): # inserted mols "
+                f"{self.__class__.__name__}.sortMolsInserts(): # inserted mols "
                 f"{mins} =?= {ntot} # filled in places"
             )
             print(
-                f"{self.__class__.__name__}.sortMolsInserts({im}): check\n"
+                f"{self.__class__.__name__}.sortMolsInserts(): check\n"
                 f"mols_order = {mols_order} ({mtot})\n"
                 f"mols_ins   = {mols_ins} ({mspc})\n"
             )
@@ -204,12 +211,12 @@ class Ring(object):
         nmols: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcs=[],
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
+        frcs: [] = None,
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
         mols_order: [] = None,
-        be_verbose=False,
+        be_verbose: bool = False,
     ):
         # , dzmove=0.0):  # for Z-stepping
         """
@@ -222,17 +229,46 @@ class Ring(object):
         :param nmols: as above
         :param mols_inp: as above
         :param mols_out: as above
-        :param is_invert: **True** inverts the molecule 'bone' orientation
-        :param is_pinned: **True** creates holes through the structure along axes
         :return: None (``mols_out = self.mols_out``)
         """
-        # use internal references to molecule sets
-        # if isinstance(self.mols_inp, MoleculeSet):
-        # mols_inp = self.mols_inp
-        if isinstance(self.mols_inp, list):
+
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcs, list):
+            self.frcs = frcs
+        elif isinstance(self.frcs, list):
+            frcs = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+        # flatten the fraction list, if necessary
+        mfracs = 0
+        if isinstance(frcs, list) and len(frcs) > 0:
+            if isinstance(frcs[0], list):
+                frcs = frcs[0]
+            mfracs = len(frcs)
+        mpick = len(mols_inp)
+
         if nmols < 1:
             if self.nmols < 1:
                 print(
@@ -243,12 +279,16 @@ class Ring(object):
             nmols = self.nmols
         else:
             self.nmols = nmols
-        # internal radius of a ring, from the origin to the nearest 'bone' atom (normally 'mint')
+
+        # internal radius of a ring, from the origin
+        # to the nearest 'bone' atom (normally 'mint')
         rmin = self.rint
         if rint > TINY:
             rmin = rint
-        arad = alpha * Degs2Rad  # initial rotation angle (azimuth)  [radians]
-        trad = theta * Degs2Rad  # initial rotation angle (altitude) [radians]
+
+        # initial rotation angles (azimuth/altitude)  [radians]
+        arad = alpha * Degs2Rad
+        trad = theta * Degs2Rad
         cosa = cos(arad)
         sina = sin(arad)
         cost = cos(trad)
@@ -274,17 +314,9 @@ class Ring(object):
         aphi0 = 0.0
         natms = 0
 
-        # flatten the fraction list, if necessary
-        if isinstance(frcs, list) and len(frcs) > 0:
-            if isinstance(frcs[0], list):
-                frcs = frcs[0]
-        mplace = len(frcs)
-        mpick = len(mols_inp)
-        # dzstp = dzmove / float(nmols)  # Z-step per molecule
-
         ntot = 0
         mtot = nmols
-        if mplace > 0:
+        if mfracs > 0:
             if isinstance(mols_order, list):
                 ntot = len(mols_order)
                 if ntot > nmols:
@@ -295,14 +327,16 @@ class Ring(object):
                 mols_order = [-1 for m in range(mtot)]
                 self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
 
+        # dzstp = dzmove / float(nmols)  # Z-step per molecule
         # the loop produces one ring of molecules (each rotated around Z axis)
         for k in range(nmols):
             aphi = aphi0 + float(k) * dphi
             m = 0
             # AB: new version - random molecule placement within the entire shape (not a ring only)
-            if mplace > 1:
+            if mfracs > 1:
                 m = mols_order[ntot]
                 mols_order[ntot] = -m - 1
+                # AB: random placement on a separate ring:
                 # frnd = random.random()
                 # while frnd > frcs[m]:
                 #    m += 1
@@ -315,17 +349,20 @@ class Ring(object):
                 Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")
             )
 
-            # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+            # bone_int  # index of backbone interior atom
+            # 38 'C12' for SDS (CHARMM-36)
             mint = mols_inp[m][0].getBoneInt()
 
-            # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+            # bone_ext  # index of backbone exterior atom
+            # 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
             # mext = mols_inp[m][0].getBoneExt()
 
             # vector along radial direction + Z-shift
             vec0 = array([cos(aphi), sin(aphi), 0.0]) * rmin + vecz
 
             if mpick > 1:
-                # AB: if more than one species, make sure the head atoms are placed on the outer surface
+                # AB: if more than one species, make sure
+                # all head (mext) atoms are placed on the outer surface
                 if not is_invert:
                     vec0 = (
                         array([cos(aphi), sin(aphi), 0.0])
@@ -340,7 +377,8 @@ class Ring(object):
             rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
 
             # if is_pinned:
-            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
+            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() -
+            #            mols_inp[m][0].items[mint].rvec.arr3()
             #     vec2 = dot(rotM, vec1)
             #     vec1 = vec2 + vec0
             #     #AB: ad hoc implementation for now
@@ -397,7 +435,7 @@ class Ring(object):
     def alignMolsTo(
         self,
         tvec=(1.0, 0.0, 0.0),
-        mols_inp=[],
+        mols_inp: [] = None,
         is_flatxz=False,
         is_invert=False,
         be_verbose=False,
@@ -416,13 +454,14 @@ class Ring(object):
         self,
         alpha=0.0,
         theta=0.0,
-        mols_inp=[],
+        mols_inp: [] = None,
         is_flatxz=False,
         is_invert=False,
         be_verbose=False,
     ):
-        arad = alpha * Degs2Rad  # initial rotation angle (azimuth)  [radians]
-        trad = theta * Degs2Rad  # initial rotation angle (altitude) [radians]
+        # initial rotation angles (azimuth/altitude)  [degree -> radian]
+        arad = alpha * Degs2Rad
+        trad = theta * Degs2Rad
         cosa = cos(arad)
         sina = sin(arad)
         cost = cos(trad)
@@ -441,34 +480,87 @@ class Ring(object):
         nmols: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcs=[],
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
+        frcs: [] = None,
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
         mols_order: [] = None,
-        be_verbose=False,
+        be_verbose: bool = False,
     ):
         # , dzmove=0.0):  # for Z-stepping
         """
-        Takes a minimal set of distinct molecules as input and populates a Ring object (``self``)
-        with molecules placed accordingly.
+        Takes a minimal set of distinct (template) molecules as input
+        and populates 'self.mols_out' with molecules arranged in a **Ring**
+        configuration.
 
-        :param rint: as above
-        :param alpha: azimuth angle
-        :param theta: altitude angle
-        :param nmols: as above
-        :param mols_inp: as above
-        :param mols_out: as above
-        :param is_invert: **True** inverts the molecule 'bone' orientation
-        :param is_pinned: **True** creates holes through the structure along axes
-        :return: None (``mols_out = self.mols_out``)
+        Parameters
+        ----------
+        nmols : int
+            Number of molecules in a ring (can be rest based on 'dmin' and 'rmin')
+        rint : float [0.0] (nm)
+            Radius of the *inner* circle onto which each molecule's
+            *internal* (mint) atom is placed (can be reset based on 'nmols' and 'dmin')
+        alpha: float [0.0] (degree)
+            Azimuthal angle from the OX axis in the XY plane for all molecule 'bone' vectors
+        theta: float [0.0] (degree)
+            Altitude (polar) angle from the OZ axis for all molecule 'bone' vectors
+        mols_inp : list[MoleculeSet]
+            List of *minimal* molecular sets of *distinct* template molecules (input)
+        mols_out : list[MoleculeSet]
+            The *final* list of the generated molecular sets (output)
+        frcs : list[float]
+            List of fractions for *different* molecules
+        is_flatxz : bool [False]
+            Flag to rotate molecule around it's 'bone' vector
+            so it is *flattened* in the XZ plane
+        is_invert : bool [False]
+            Flag to invert each molecule's 'bone' vector by swapping 'mint' and 'mext'.
+        mols_order : list[int]
+            Auxiliary list of molecule indices defining the order of placement thereof
+            (populated and used internally in subclasses of 'Ring')
+        Returns
+        -------
+        None
+            Note that ``mols_out = self.mols_out'' being populated.
         """
-        # use internal references to molecule sets
 
-        if isinstance(self.mols_inp, list):
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcs, list):
+            self.frcs = frcs
+        elif isinstance(self.frcs, list):
+            frcs = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+        # flatten the fraction list, if necessary
+        mfracs = 0
+        if isinstance(frcs, list) and len(frcs) > 0:
+            if isinstance(frcs[0], list):
+                frcs = frcs[0]
+            mfracs = len(frcs)
+        mpick = len(mols_inp)
+
         if nmols < 1:
             if self.nmols < 1:
                 print(
@@ -486,10 +578,11 @@ class Ring(object):
         rmin = self.rint
         if rint > TINY:
             rmin = rint
-            self.rint
+            self.rint = rmin
 
-        arad = alpha * Degs2Rad  # initial rotation angle (azimuth)  [radians]
-        trad = theta * Degs2Rad  # initial rotation angle (altitude) [radians]
+        # initial rotation angles (azimuth/altitude)  [radians]
+        arad = alpha * Degs2Rad
+        trad = theta * Degs2Rad
         cosa = cos(arad)
         sina = sin(arad)
         cost = cos(trad)
@@ -505,19 +598,10 @@ class Ring(object):
         if isinstance(self.rvorg, Vec3):
             vecz = self.rvorg.arr3()
         dphi = TwoPi / float(nmols)
-        # flatten the fraction list, if necessary
-        if isinstance(frcs, list) and len(frcs) > 0:
-            if isinstance(frcs[0], list):
-                frcs = frcs[0]
-        mplace = len(frcs)
-        mpick = len(mols_inp)
 
-        # rotation angle in the XY plane
-        aphi0 = 0.0  # arad
-        natms = 0
         ntot = 0
         mtot = nmols
-        if mplace > 0:
+        if mfracs > 0:
             if isinstance(mols_order, list):
                 ntot = len(mols_order)
                 if ntot > nmols:
@@ -526,20 +610,23 @@ class Ring(object):
             else:
                 mols_order = [-1 for m in range(mtot)]
                 self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
+            # AB: for testing only
+            # frcd = [frcs[0]]
+            # frcd.extend([ frcs[mf + 1] - frcs[mf] for mf in range(mfracs - 1) ])
+            # print(f"{self.__class__.__name__}.makeNew(): Current fractions = {frcd}")
 
-        # AB: for testing only
-        # frcd = [frcs[0]]
-        # frcd.extend([ frcs[mf + 1] - frcs[mf] for mf in range(mplace - 1) ])
-        # print(f"{self.__class__.__name__}.makeNew(): Current fractions = {frcd}")
-
+        # rotation angle in the XY plane
+        aphi0 = 0.0
+        natms = 0
         # dzstp = dzmove / float(nmols)  # Z-step per molecule
         # the loop produces one ring of molecules (each rotated around Z axis)
         for k in range(nmols):
             aphi = aphi0 + float(k) * dphi
 
             m = 0
-            # AB: new version - random molecule placement within the entire shape (not a ring only)
-            if mplace > 1:
+            # AB: random molecule placement within the entire shape
+            # i.e. not on a separate ring only
+            if mfracs > 1:
                 m = mols_order[ntot]
                 mols_order[ntot] = -m - 1
             elif mpick > 1:
@@ -551,17 +638,20 @@ class Ring(object):
                 Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")
             )
 
-            # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+            # bone_int  # index of backbone interior atom
+            # 38 'C12' for SDS (CHARMM-36)
             mint = mols_inp[m][0].getBoneInt()
 
-            # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+            # bone_ext  # index of backbone exterior atom
+            # 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
             # mext = mols_inp[m][0].getBoneExt()
 
             # vector along radial direction + Z-shift
             vec0 = array([cos(aphi), sin(aphi), 0.0]) * rmin + vecz
 
             if mpick > 1:
-                # AB: if more than one species, make sure the head atoms are placed on the outer surface
+                # AB: if more than one species, make sure
+                # all head (mext) atoms are placed on the outer surface
                 if not is_invert:
                     dr = rbmax - self.rblen[m]
                     vec0 += array(
@@ -574,7 +664,8 @@ class Ring(object):
             rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
 
             # if is_pinned:
-            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() - mols_inp[m][0].items[mint].rvec.arr3()
+            #     vec1 = mols_inp[m][0].items[0].rvec.arr3() -
+            #            mols_inp[m][0].items[mint].rvec.arr3()
             #     vec2 = dot(rotM, vec1)
             #     vec1 = vec2 + vec0
             #     #AB: ad hoc implementation for now
@@ -670,11 +761,11 @@ class Ball(Ring):
     the distances between neighbour molecules (i.e. `mint` or `mext` atoms) is not constant.
     """
 
-    # def __init__(self, nturns: int = 1, rint: float = 0.0, ovec: Vec3 = None,
-    #              mols_inp=None, mols_out=None):
-    def __init__(self, isvesicle=False, layers: [] = [1, 1.0, 1.0], *args, **keys):
+    def __init__(self, isvesicle=False, layers: [] = None, *args, **keys):
         super(Ball, self).__init__(*args, **keys)
         self.isvesicle = isvesicle
+        if layers is None:
+            layers = [1, 1.0, 1.0]
         if isvesicle and layers[0] < 2:
             layers = 2
         self.lnring = [self.nmols]  # <- Ring class
@@ -731,17 +822,46 @@ class Ball(Ring):
         nlring: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcl=[],
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
-        be_verbose=False,
+        frcl: [] = None,
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
+        be_verbose: bool = False,
     ):
-        # use internal references to molecule sets
-        if isinstance(self.mols_inp, list):
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcl, list):
+            self.frcs = frcl
+        elif isinstance(self.frcs, list):
+            frcl = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+        # flatten the fractions list if necessary
+        fracs = frcl
+        if isinstance(frcl, list) and len(frcl) > 0:
+            if isinstance(frcl[0], list):
+                fracs = frcl[0]
 
         # if rmin < TINY: rmin = self.rint
         # if nlring < 10:
@@ -749,6 +869,7 @@ class Ball(Ring):
         #           f"Requested number of molecules on 'equator' {nlring} < 10 (unsupported) "
         #           f"- FULL STOP!!!")
         #     sys.exit(1)
+
         # use the initial values of self in case the input is irrelevant
         # and then amend if necessary
         if self.ilayer == 0:
@@ -769,6 +890,7 @@ class Ball(Ring):
             #       f"Number of molecules on 'equator' lring = "
             #       f"{nring0} -> {nlring} based on Rmin = {rmin}")
             # f"{self.lnring} -> {nlring}; Rmin -> {rmin} (adjusted)")
+
         if nlring < 10:
             print(
                 f"{self.__class__.__name__}.make(ERROR): "
@@ -821,21 +943,15 @@ class Ball(Ring):
             f"Number of rings (turns) in a ball: turns = {nturns}"
         )
 
-        # start from the bottom with just one molecule and build up to the top symmetrically if possible
-        zsorg = -rmin
-        alpha = 0.0  # initial rotation angle of molecule bones (azimuth)
-        theta = -90.0  # initial rotation angle of molecule bones (altitude)
+        # initial rotation angles (azimuth/altitude)  [radians]
+        alpha = 0.0
+        theta = -90.0
         dthet = 180.0 / float(nturns - 1)
         rminc = 0.0
         mmols = 1
-        # ipick = 0
 
-        fracs = frcl
-        # flatten the fractions list if necessary
-        if isinstance(frcl, list) and len(frcl) > 0:
-            if isinstance(frcl[0], list):
-                fracs = frcl[0]
-
+        # start from the bottom with just one molecule and build up to the top symmetrically if possible
+        zsorg = -rmin
         for i in range(nturns):
             print(
                 f"{self.__class__.__name__}.make(inner): "
@@ -850,7 +966,7 @@ class Ball(Ring):
                 frcs=fracs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )
             theta += dthet
             zsorg = rmin * sin(theta * Degs2Rad)
@@ -888,13 +1004,13 @@ class Ball(Ring):
             nlring = int(rmin * TwoPi / self.dmin)
             nturns = int(nlring / 2) + 1
 
-            alpha = 0.0  # initial rotation angle (azimuth)
-            theta = -90.0  # initial rotation angle (altitude)
+            # initial rotation angles (azimuth/altitude)
+            alpha = 0.0
+            theta = -90.0
             dthet = 180.0 / float(nturns - 1)
             zsorg = -rmin
             rminc = 0.0
             mmols = 1
-            # ipick = 1
 
             # flatten the fractions list if necessary
             if isinstance(frcl, list) and len(frcl) > 1:
@@ -915,7 +1031,7 @@ class Ball(Ring):
                     frcs=fracs,
                     is_flatxz=is_flatxz,
                     is_invert=(not is_invert),
-                    is_pinned=is_pinned,
+                    # is_pinned=is_pinned,
                 )
                 theta += dthet
                 zsorg = rmin * sin(theta * Degs2Rad)
@@ -933,18 +1049,80 @@ class Ball(Ring):
         nlring: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcl=[],
-        fill="rings0",
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
-        be_verbose=False,
+        frcl: [] = None,
+        fill: str = "rings0",
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
+        be_verbose: bool = False,
     ):
-        # use internal references to molecule sets
-        if isinstance(self.mols_inp, list):
+        """
+        Takes a minimal set of distinct (template) molecules as input and
+        populates 'self.mols_out' with molecules arranged in a **Ball**
+        structure.
+
+        Parameters
+        ----------
+        nlring: int,
+            Number of molecules in the largest (equatorial) ring (can be rest based on 'dmin' and 'rmin')
+        rmin : float [0.0] (nm)
+            Radius of the *inner* circle onto which each molecule's
+            *internal* (mint) atom is placed (can be reset based on 'nmols' and 'dmin')
+        mols_inp : list[MoleculeSet]
+            List of *minimal* molecular sets of *distinct* template molecules (input)
+        mols_out : list[MoleculeSet]
+            The *final* list of the generated molecular sets (output)
+        frcs : list[float]
+            List of fractions for *different* molecules
+        fill : str ["rings0"],
+            The type of *filling* of the spherical surface with **Ring** objects:
+
+            "rings0" (default) places :math:`N_{ring0} = int(\pi r_{min} / d_{min}) + 1`
+            rings symmetrically w.r.t. the equator (the equator itself won't
+            be populated if the number of altitudes, i.e. the rings created,
+            is even for the given parameters),
+
+            "rings" (if specified) relieves the symmetry constraint with
+            :math:`N_{ring} = (int(2 \pi r_{min} / d_{min}) + 1)/2` and
+            can result in one extra ring on the sphere (for some parameter
+            combinations).
+
+        Returns
+        -------
+        None
+            Note that ``mols_out = self.mols_out'' being populated.
+        """
+
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcl, list):
+            self.frcs = frcl
+        elif isinstance(self.frcs, list):
+            frcl = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+
         is_rings0 = fill == "rings0"
         # use the initial values of self in case the input is irrelevant
         # and then amend if necessary
@@ -1027,7 +1205,7 @@ class Ball(Ring):
             # nturns = int(nlring / 2) + 1
             # if mturns % 2 < TINY: mturns += 1  # ensure nturns is odd
             dthet = Pi / float(nturns - 1)
-            theta = -PiOver2  # initial rotation angle of molecule bones (altitude)
+            theta = -PiOver2
             for mt in range(nturns):
                 rmint = rmin * cos(theta)
                 mmols = 1
@@ -1039,7 +1217,7 @@ class Ball(Ring):
             # AB: new style
             # nturns = nlring
             dthet = Pi / float(nturns)
-            theta = -PiOver2  # initial rotation angle of molecule bones (altitude)
+            theta = -PiOver2
             ins = True
             for mt in range(nturns + 1):
                 if ins:
@@ -1058,6 +1236,7 @@ class Ball(Ring):
         self.lnmols[-1] = nmols
 
         mols_order = None
+        mfracs = 0
         fracs = frcl
         if isinstance(frcl, list):
             lfrc = len(frcl)
@@ -1067,15 +1246,18 @@ class Ball(Ring):
             elif lfrc > 0:
                 if isinstance(frcl[-1], list):
                     fracs = frcl[-1]
+            mfracs = len(fracs)
 
-        if len(fracs) > 0:
+        if mfracs > 0:
             mols_order = [-1 for m in range(nmols)]
             self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
 
         # start from the bottom with just one molecule
         # and build up to the top symmetrically if possible
-        alpha = 0.0  # initial rotation angle of molecule (azimuth)
-        theta = -90.0  # initial rotation angle of molecule (altitude)
+
+        # initial rotation angles (azimuth/altitude)
+        alpha = 0.0
+        theta = -90.0
 
         if is_rings0:
             dthet = 180.0 / float(nturns - 1)
@@ -1098,7 +1280,7 @@ class Ball(Ring):
                     frcs=fracs,
                     is_flatxz=is_flatxz,
                     is_invert=is_invert,
-                    is_pinned=is_pinned,
+                    # is_pinned=is_pinned,
                     mols_order=mols_order,
                 )
                 theta += dthet
@@ -1128,7 +1310,7 @@ class Ball(Ring):
                         frcs=fracs,
                         is_flatxz=is_flatxz,
                         is_invert=is_invert,
-                        is_pinned=is_pinned,
+                        # is_pinned=is_pinned,
                         mols_order=mols_order,
                     )
                     i += 1
@@ -1170,8 +1352,8 @@ class Ball(Ring):
             )
 
             self.makeRings(
-                rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, is_invert, is_pinned
-            )
+                rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, is_invert
+            )  # , is_pinned
 
     # end of Ball.makeRings()
 
@@ -1182,17 +1364,41 @@ class Ball(Ring):
         nmols: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcl=[],
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
-        be_verbose=False,
+        frcl: [] = None,
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
+        be_verbose: bool = False,
     ):
-        # use internal references to molecule sets
-        if isinstance(self.mols_inp, list):
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcl, list):
+            self.frcs = frcl
+        elif isinstance(self.frcs, list):
+            frcl = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
 
         # use the initial values of self in case the input is irrelevant
         if self.ilayer == 0:
@@ -1201,6 +1407,7 @@ class Ball(Ring):
             else:
                 self.lradii[0] = rmin
             self.nmols = 0
+
         isnew = False
         if nmols < 2 and (rmin - self.dmin) > TINY:
             isnew = True
@@ -1210,6 +1417,7 @@ class Ball(Ring):
                 f"{self.__class__.__name__}.makeFibo(warn): "
                 f"Estimated number of molecules for 'ball' of Rmin = {rmin} : {nmols0} -> {nmols}"
             )
+
         if nmols < 10:
             print(
                 f"{self.__class__.__name__}.make(ERROR): "
@@ -1225,6 +1433,7 @@ class Ball(Ring):
                 f"Internal radius of layer {self.ilayer} Rmin = "
                 f"{rmin0} -> {rmin} based on nmols = {nmols}"
             )
+
         if not isnew:
             print(
                 f"{self.__class__.__name__}.makeFibo(info): "
@@ -1250,6 +1459,7 @@ class Ball(Ring):
         # x,y,z  = cos(aRange) * sin(tRange), sin(aRange) * sin(tRange), cos(tRange)
         # xyz = np.vstack([x, y, z]).T
 
+        mfracs = 0
         fracs = frcl
         # flatten the fractions list if necessary
         if isinstance(frcl, list):
@@ -1260,13 +1470,13 @@ class Ball(Ring):
             elif lfrc > 0:
                 if isinstance(frcl[-1], list):
                     fracs = frcl[-1]
-
-        if len(fracs) > 0:
-            mols_order = [-1 for m in range(nmols)]
-            self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
-
-        mplace = len(fracs)
+            mfracs = len(fracs)
         mpick = len(mols_inp)
+
+        # mols_order = None
+        # if mfracs > 0:
+        #     mols_order = [-1 for m in range(nmols)]
+        #     self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
 
         # Z-shift
         # vecz = array([0.0, 0.0, 0.0])
@@ -1296,12 +1506,13 @@ class Ball(Ring):
             sina = sin(alpha)
 
             m = 0
-            if mplace > 1:
-                m = mols_order[ntot]
-                mols_order[ntot] = -m - 1
-                # frnd = random.random()
-                # while frnd > fracs[m]:
-                #      m += 1
+            if mfracs > 1:
+                # m = mols_order[ntot]
+                # mols_order[ntot] = -m - 1
+                # AB: random placement on a Fibo-spiral:
+                frnd = random.random()
+                while frnd > fracs[m]:
+                    m += 1
             elif mpick > 1:
                 m = imol % mpick
             ntot += 1
@@ -1316,10 +1527,12 @@ class Ball(Ring):
                 Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")
             )
 
-            # bone_int  # index of backbone interior atom - 38 'C12' for SDS (CHARMM-36)
+            # bone_int  # index of backbone interior atom
+            # 38 'C12' for SDS (CHARMM-36)
             mint = mols_inp[m][0].getBoneInt()
 
-            # bone_ext  # index of backbone exterior atom - 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
+            # bone_ext  # index of backbone exterior atom
+            # 1 for 'S1' or 5 'C1'  for SDS (CHARMM-36)
             # mext = mols_inp[m][0].getBoneExt()
 
             x, y, z = (
@@ -1338,7 +1551,8 @@ class Ball(Ring):
             # mVecs.append(vec0)
 
             if mpick > 1:
-                # AB: if more than one species, make sure the head atoms are placed on the outer surface
+                # AB: if more than one species, make sure
+                # all head (mext) atoms are placed on the outer surface
                 if not is_invert:
                     dr = rbmax - self.rblen[m]
                     vec0 += array([cosa * cost * dr, sina * cost * dr, sint * dr])
@@ -1418,8 +1632,8 @@ class Ball(Ring):
             )
 
             self.makeFibo(
-                rmin, 0, mols_inp, mols_out, frcl, is_flatxz, is_invert, is_pinned
-            )
+                rmin, 0, mols_inp, mols_out, frcl, is_flatxz, is_invert
+            )  # , is_pinned
 
     # end of Ball.makeFibo()
 
@@ -1468,17 +1682,45 @@ class Rod(Ring):
         nturns: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcs=[],
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
-        be_verbose=False,
+        frcs: [] = None,
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
+        be_verbose: bool = False,
     ):
-        # use internal references to molecule sets
-        if isinstance(self.mols_inp, list):
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcs, list):
+            self.frcs = frcs
+        elif isinstance(self.frcs, list):
+            frcs = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+        # flatten the fractions list if necessary
+        if isinstance(frcs, list) and len(frcs) > 0:
+            if isinstance(frcs[0], list):
+                frcs = frcs[0]
 
         # use the initial values of self in case the input is irrelevant
         if nlring < 10:
@@ -1491,6 +1733,7 @@ class Rod(Ring):
             nlring = self.lnring
         else:
             self.lnring = nlring
+
         if ntcaps < 1:  # ntcaps = self.ntcaps
             if self.ntcaps < 1:
                 ntcaps = int(nlring / 2) + 1
@@ -1506,6 +1749,7 @@ class Rod(Ring):
                 ntcaps = self.ntcaps
         else:
             self.ntcaps = ntcaps
+
         if nturns < 1:
             if self.nturns < 1:
                 print(
@@ -1516,15 +1760,9 @@ class Rod(Ring):
             nturns = self.nturns
         else:
             self.nturns = nturns
+
         if rmin < TINY:
             rmin = self.rint
-
-        # flatten the fractions list if necessary
-        if isinstance(frcs, list) and len(frcs) > 0:
-            if isinstance(frcs[0], list):
-                frcs = frcs[0]
-
-        # start from the bottom with just one molecule and build up to the top symmetrically if possible
 
         # add the outer layer in the case of vesicle
         # TODO: add a double layer option like for vesicles above
@@ -1533,9 +1771,13 @@ class Rod(Ring):
         #          f"+ {norm(mols_inp[ipick][0].getBoneRvecIntToExt().arr3())} + {self.dmin}")
         #    ....
 
+        # start from the bottom with just one molecule
+        # and build up to the top symmetrically if possible
+
         # create a bottom semi-sphere cap
-        alpha = 0.0  # initial rotation angle (azimuth)
-        theta = -90.0  # initial rotation angle (altitude)
+        # initial rotation angles (azimuth/altitude)
+        alpha = 0.0
+        theta = -90.0
         dthet = 180.0 / float(ntcaps - 1)
         zorg0 = -self.dmin * (-0.5 + float(nturns) / 2.0)
         zsorg = zorg0 - rmin
@@ -1557,7 +1799,7 @@ class Rod(Ring):
                 frcs=frcs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )  # , dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # zorg0 + rmin * sin(theta * Degs2Rad)
@@ -1582,12 +1824,12 @@ class Rod(Ring):
                 frcs=frcs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )  # , dzmove=self.dmin)
             zsorg = zsorg + self.dmin
 
         # create a top semi-sphere cap
-        alpha = 0.0  # initial rotation angle (azimuth)
+        alpha = 0.0
         theta += dthet
         zorg0 = self.dmin * (-0.5 + float(nturns) / 2.0)
         zsorg = zorg0 + rmin * sin(theta * Degs2Rad)
@@ -1611,7 +1853,7 @@ class Rod(Ring):
                 frcs=frcs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )  # , dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # rmin * sin(theta * Degs2Rad)
@@ -1633,18 +1875,46 @@ class Rod(Ring):
         nturns: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcs=[],
-        is_flatxz=False,
-        is_invert=False,
-        is_pinned=False,
-        be_verbose=False,
+        frcs: [] = None,
+        is_flatxz: bool = False,
+        is_invert: bool = False,
+        # is_pinned: bool = False,
+        be_verbose: bool = False,
     ):
-        # use internal references to molecule sets
-        # if isinstance(self.mols_inp, MoleculeSet): mols_inp = self.mols_inp
-        if isinstance(self.mols_inp, list):
+        # check and reset molecule sets if necessary
+        if isinstance(mols_inp, list):
+            self.mols_inp = mols_inp
+        elif isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
-        if isinstance(self.mols_out, list):
+        else:
+            raise ValueError(
+                "ERROR: Incorrect input containerfor template molecules (not a list)!"
+            )
+
+        if isinstance(mols_out, list):
+            self.mols_out = mols_out
+        elif isinstance(self.mols_out, list):
             mols_out = self.mols_out
+        else:
+            raise ValueError(
+                "ERROR: Incorrect output container"
+                "for molecules to be generated (not a list)!"
+            )
+
+        if isinstance(frcs, list):
+            self.frcs = frcs
+        elif isinstance(self.frcs, list):
+            frcs = self.frcs
+        # else:
+        #     raise ValueError(
+        #         "ERROR: Incorrect input"
+        #         "for molecule fractions (not a list)!"
+        #     )
+        # flatten the fractions list if necessary
+        if isinstance(frcs, list) and len(frcs) > 0:
+            if isinstance(frcs[0], list):
+                frcs = frcs[0]
+
         # use the initial values of self in case the input is irrelevant
         if nlring < 10:
             if self.lnring < 10:
@@ -1656,6 +1926,7 @@ class Rod(Ring):
             nlring = self.lnring
         else:
             self.lnring = nlring
+
         if ntcaps < 1:  # ntcaps = self.ntcaps
             if self.ntcaps < 1:
                 ntcaps = int(nlring / 2) + 1
@@ -1670,6 +1941,7 @@ class Rod(Ring):
                 ntcaps = self.ntcaps
         else:
             self.ntcaps = ntcaps
+
         if nturns < 1:
             if self.nturns < 1:
                 print(
@@ -1680,15 +1952,9 @@ class Rod(Ring):
             nturns = self.nturns
         else:
             self.nturns = nturns
+
         if rmin < TINY:
             rmin = self.rint
-
-        # flatten the fractions list if necessary
-        if isinstance(frcs, list) and len(frcs) > 0:
-            if isinstance(frcs[0], list):
-                frcs = frcs[0]
-
-        # start from the bottom with just one molecule and build up to the top symmetrically if possible
 
         # add the outer layer in the case of vesicle
         # TODO: add a double layer option like for vesicles above
@@ -1697,9 +1963,13 @@ class Rod(Ring):
         #          f"+ {norm(mols_inp[ipick][0].getBoneRvecIntToExt().arr3())} + {self.dmin}")
         #    ....
 
+        # start from the bottom with just one molecule
+        # and build up to the top symmetrically if possible
+
         # create a bottom semi-sphere cap
-        alpha = 0.0  # initial rotation angle (azimuth)
-        theta = -90.0  # initial rotation angle (altitude)
+        # initial rotation angles (azimuth/altitude)
+        alpha = 0.0
+        theta = -90.0
         dthet = 180.0 / float(ntcaps - 1)
         zorg0 = -self.dmin * (-0.5 + float(nturns) / 2.0)
         zsorg = zorg0 - rmin
@@ -1721,7 +1991,7 @@ class Rod(Ring):
                 frcs=frcs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )  # , dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # zorg0 + rmin * sin(theta * Degs2Rad)
@@ -1746,12 +2016,12 @@ class Rod(Ring):
                 frcs=frcs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )  # , dzmove=self.dmin)
             zsorg = zsorg + self.dmin
 
         # create a top semi-sphere cap
-        alpha = 0.0  # initial rotation angle (azimuth)
+        alpha = 0.0
         theta += dthet
         zorg0 = self.dmin * (-0.5 + float(nturns) / 2.0)
         zsorg = zorg0 + rmin * sin(theta * Degs2Rad)
@@ -1775,7 +2045,7 @@ class Rod(Ring):
                 frcs=frcs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                is_pinned=is_pinned,
+                # is_pinned=is_pinned,
             )  # , dzmove=dzorg)
             theta += dthet
             zsorg = zorg0 + dzorg  # rmin * sin(theta * Degs2Rad)

@@ -925,7 +925,7 @@ class Generator:
                 fill=self.options.shape.fill.name.lower(),
                 is_flatxz=self.options.shape.fxz,
                 is_invert=self.options.shape.rev,
-                is_pinned=self.options.shape.pin,
+                # is_pinned=self.options.shape.pin,
             )
 
         elif self.options.shape.fill is Fill.FIBO:
@@ -934,7 +934,7 @@ class Generator:
                 frcl=self.options.molecule.norm_fracs,
                 is_flatxz=self.options.shape.fxz,
                 is_invert=self.options.shape.rev,
-                is_pinned=self.options.shape.pin,
+                # is_pinned=self.options.shape.pin,
             )
 
         self._calc_mols_num()

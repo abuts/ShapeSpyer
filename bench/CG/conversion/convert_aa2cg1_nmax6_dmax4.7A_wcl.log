@@ -1,6 +1,6 @@
 /home/andrey/PycharmProjects/shapespyer/scripts/convert_aa2cg.py::
 Extra options for water:
-{'name': 'TIP3', 'dmax': 4.7, 'nmax': 6, 'min_clashes': True}
+{'name': 'TIP3', 'nmax': 6, 'dmax': 4.7, 'min_clashes': True}
 
 Reading residues ['DPPC', 'TIP3'] from file begin.pdb...
 pdbFile.readInMols(): Ready for reading PDB file 'begin.pdb' ...
@@ -573,14 +573,14 @@ All bead masses in DPPC were set based on element masses...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'TIP3': box = Vec3[84.42900085, 69.08999634, 82.60700226] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.22692632675170898 sec
+function:updateRvecs() took: 0.22603082656860352 sec
 
 
 findNeighbours():
  min = 0 (6), max = 19, avr = 8.960010028832894; dmax = 4.7
  counts = [(0, 6), (1, 26), (2, 66), (3, 105), (4, 150), (5, 238), (6, 432), (7, 3116), (8, 401), (9, 389), (10, 445), (11, 559), (12, 591), (13, 582), (14, 467), (15, 231), (16, 115), (17, 47), (18, 10), (19, 1)]
 
-function:findNeighbours() took: 80.77284812927246 sec
+function:findNeighbours() took: 75.42751121520996 sec
 
 
 :cluster_molset(): Neighbours' stats for wmolset:
@@ -696,19 +696,21 @@ pdbFile.writeOutMols(): Appending molecule '900WCG' to file '5frames_cg1.pdb' ..
 pdbFile.writeOutMols(): Appending molecule '1000WCG' to file '5frames_cg1.pdb' ...
 pdbFile.writeOutMols(): Appending molecule '2000WCG' to file '5frames_cg1.pdb' ...
 pdbFile.writeOutMols(): Appending molecule '2194WCG' to file '5frames_cg1.pdb' ...
+pdbFile.writeOutMols(): File '5frames_cg1.pdb' successfully written: lines = 4396 : n_mols = 2194 & n_atms = 4394 / 4394
+
 Processing frame 1 with 2 molsets...
 All bead masses in DPPC were set based on element masses...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'TIP3': box = Vec3[84.42900085, 69.08999634, 82.60700226] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.344496488571167 sec
+function:updateRvecs() took: 0.22899317741394043 sec
 
 
 findNeighbours():
  min = 0 (6), max = 19, avr = 8.960010028832894; dmax = 4.7
  counts = [(0, 6), (1, 26), (2, 66), (3, 105), (4, 150), (5, 238), (6, 432), (7, 3116), (8, 401), (9, 389), (10, 445), (11, 559), (12, 591), (13, 582), (14, 467), (15, 231), (16, 115), (17, 47), (18, 10), (19, 1)]
 
-function:findNeighbours() took: 93.84857368469238 sec
+function:findNeighbours() took: 77.59401559829712 sec
 
 
 :cluster_molset(): Neighbours' stats for wmolset:
@@ -797,14 +799,14 @@ All bead masses in DPPC were set based on element masses...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'TIP3': box = Vec3[84.42948151, 69.09035492, 82.60658264] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.23416948318481445 sec
+function:updateRvecs() took: 0.23508214950561523 sec
 
 
 findNeighbours():
  min = 0 (6), max = 19, avr = 8.960260749655259; dmax = 4.7
  counts = [(0, 6), (1, 26), (2, 66), (3, 105), (4, 148), (5, 239), (6, 433), (7, 3116), (8, 399), (9, 391), (10, 446), (11, 558), (12, 591), (13, 584), (14, 465), (15, 231), (16, 115), (17, 47), (18, 10), (19, 1)]
 
-function:findNeighbours() took: 84.78908038139343 sec
+function:findNeighbours() took: 77.49496984481812 sec
 
 
 :cluster_molset(): Neighbours' stats for wmolset:
@@ -893,14 +895,14 @@ All bead masses in DPPC were set based on element masses...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'TIP3': box = Vec3[84.42948151, 69.09035492, 82.16699219] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.2386164665222168 sec
+function:updateRvecs() took: 0.23560500144958496 sec
 
 
 findNeighbours():
  min = 0 (7), max = 19, avr = 8.961765074589445; dmax = 4.7
  counts = [(0, 7), (1, 22), (2, 56), (3, 126), (4, 158), (5, 232), (6, 409), (7, 3137), (8, 379), (9, 381), (10, 465), (11, 569), (12, 604), (13, 548), (14, 456), (15, 250), (16, 137), (17, 36), (18, 4), (19, 1)]
 
-function:findNeighbours() took: 80.06199526786804 sec
+function:findNeighbours() took: 77.71333909034729 sec
 
 
 :cluster_molset(): Neighbours' stats for wmolset:
@@ -989,14 +991,14 @@ All bead masses in DPPC were set based on element masses...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'TIP3': box = Vec3[84.42948151, 69.09035492, 82.43582916] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.24257326126098633 sec
+function:updateRvecs() took: 0.23888349533081055 sec
 
 
 findNeighbours():
  min = 0 (6), max = 18, avr = 8.960511470477623; dmax = 4.7
  counts = [(0, 6), (1, 26), (2, 60), (3, 108), (4, 153), (5, 253), (6, 387), (7, 3137), (8, 373), (9, 414), (10, 466), (11, 570), (12, 576), (13, 575), (14, 459), (15, 274), (16, 101), (17, 31), (18, 8)]
 
-function:findNeighbours() took: 87.06303882598877 sec
+function:findNeighbours() took: 77.54310822486877 sec
 
 
 :cluster_molset(): Neighbours' stats for wmolset:
@@ -1085,14 +1087,14 @@ All bead masses in DPPC were set based on element masses...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'TIP3': box = Vec3[84.42948151, 69.09035492, 82.4484024] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.23748087882995605 sec
+function:updateRvecs() took: 0.24259042739868164 sec
 
 
 findNeighbours():
  min = 0 (2), max = 19, avr = 8.93694371317538; dmax = 4.7
  counts = [(0, 2), (1, 39), (2, 64), (3, 106), (4, 162), (5, 242), (6, 418), (7, 3126), (8, 358), (9, 413), (10, 453), (11, 548), (12, 625), (13, 565), (14, 447), (15, 278), (16, 91), (17, 33), (18, 5), (19, 2)]
 
-function:findNeighbours() took: 90.42124509811401 sec
+function:findNeighbours() took: 77.24078035354614 sec
 
 
 :cluster_molset(): Neighbours' stats for wmolset:

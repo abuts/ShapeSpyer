@@ -181,7 +181,7 @@ def main():
                 cg.coarse_grain_trajectory(fpath_ref=args.ref,
                                            fpath_trj=args.inp,
                                            fpath_out=args.out,
-                                           water_data=wpars,
+                                           water_pars=wpars,
                 )
             else:
                 raise Exception(f"Unsupported reference structure file name: "

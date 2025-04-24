@@ -226,43 +226,6 @@ class CoarseGrainer(object):
                     wpars=water_pars,
                 )
 
-                # cg_molsys = self.create_cg_system(molsets,
-                #                                   Vec3(*box_out),
-                #                                   wpars=water_pars,
-                #                                   )
-                # if wname:
-                #     wbeads_coords = cluster_molset(
-                #         box_out,
-                #         wmolset=molsets[windx],
-                #         wresname=wname,
-                #         wdmax=wdmax,  #4.5  #5.0
-                #         nbmax=8,
-                #         isMinClash=wmin_clashes,
-                #     )
-                #
-                #     # Create CG water molset to write the reference structure
-                #     wbeads_molset = MoleculeSet(name="CG_Water", type="output")
-                #
-                #     # Create water molecules and add them to the wbeads_molset
-                #     for i, wbead_coord in enumerate(wbeads_coords):
-                #         wbead_atom = Atom(
-                #             aname="W",
-                #             atype="W",
-                #             aindx=i,
-                #             arvec=wbead_coord,
-                #         )
-                #         water_bead = Molecule(
-                #             aindx=i,
-                #             aname="WCG",
-                #             atype="WCG",
-                #         )
-                #         water_bead.addItem(wbead_atom)
-                #         water_bead.updateRvecs()
-                #         wbeads_molset.addItem(water_bead)
-                #
-                #     # Append water molset to CG system
-                #     cg_molsys.items.append(wbeads_molset)
-
                 if frame_num == 0:
                     # Write initial structure with lipids + water
                     out_is_gro = ref_cg_out.endswith(".gro")
@@ -445,13 +408,7 @@ class CoarseGrainer(object):
                 box_out,
                 wmolset=molsets[windx],
                 wpars=wpars, 
-                # wresname=wname,
-                # wdmax=wpars["dmax"],  # 4.5  #5.0
-                # nbmax=wpars["nmax"],
-                # isMinClash=wpars["min_clashes"],
             )
-            #     wpars=wpars,
-            # )
 
             # Create CG water molset to write the reference structure
             wbeads_molset = MoleculeSet(name="CG_Water", type="output")

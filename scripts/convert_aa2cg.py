@@ -23,20 +23,21 @@ the system, which is the most time-consuming operation carried out (when water
 is included in the mapping process).
 
 Unfortunately, if the mapping is performed strictly, so that a CG bead is formed only
-where *all the included four water molecules are mutual neighbours of each other*,
+when *all the included four water molecules are mutual neighbours of each other*,
 the resulting number of CG water beads is typically significantly smaller than
 the expected [N_w / 4]. To circumvent this issue, the following approach is employed.
 
 1) First, the algorithm loops through the water set and sequentially finds the closest
 neighbour triplet for each water molecule that is not yet included in any CG bead
-(these molecules are *central* in their neighbour-list). The resulting quartet forms
-a new CG bead. Then, the neighbours of neighbours are considered as being *central*
-molecules to form more CG beads in the same fashion.
-Clearly, no pair of *central* molecules (for which neighbours triplets were found)
-is included in the same CG bead, while the so-collected list of CG beads is exhaustive,
-i.e. it contains many pairs of beads that share water molecules between them.
+(these molecules are *central* in their respective neighbour-lists). The resulting
+quartet forms a new CG bead. Then, the neighbours of neighbours are considered as
+being *central* molecules to form more CG beads in the same fashion.
+Clearly, no pair of *central* molecules (for which neighbour triplets were found)
+contribute to the same CG bead, while the so-collected list of CG beads is exhaustive,
+i.e. it contains many pairs of beads that share (intermediate neighbour) water
+molecules between them.
 
-2) Second, water molecules that have either (i) the greatest total overlap with their
+2) Second, water beads that have either (i) the greatest total overlap with their
 neighbouring beads (estimated based on distances from their centres),
 or (ii) the largest number of overlapping neighbouring beads, are
 excluded until the number of remaining beads in the list equals [N_w / 4].
@@ -75,9 +76,11 @@ Options:
 
     -w --wname <resname>       Water residue name (invokes MARTINI 4:1 mapping for water)
 
-    -d --wdmax <dmax>          Cut-off distance for water neighbour search
+    -m --wnmap <wnmap>           Number of water molecules per CG bead
 
     -n --wnmax <nmax>          Upper cap for water neighbour search
+
+    -d --wdmax <dmax>          Cut-off distance for water neighbour search
 
     --[no]wcl                  Switch [off] minimising total bead clashes
 """
@@ -142,6 +145,9 @@ def main():
         "-w", "--wname", default="", help="Water residue name"
     )
     parser.add_argument(
+        "-p", "--wnmap", default=4, help="Number of water molecules per CG bead"
+    )
+    parser.add_argument(
         "-n", "--wnmax", default=8, help="Upper cap for water neighbour search"
     )
     parser.add_argument(
@@ -174,6 +180,8 @@ def main():
 
     wpars = None
     if args.wname:
+        if int(args.wnmap) > 6 or int(args.wnmap) < 2:
+            raise Exception("ERROR: wnmap must be in the interval [2,6]")
         if args.wdmax < 2.5:
             raise Exception("ERROR: wdmax cannot be set < 2.5 A")
         if args.wdmax > 6.0:
@@ -182,6 +190,7 @@ def main():
             raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"
                             "at the same time!")
         wpars = {"name": str(args.wname),
+                 "nmap": int(args.wnmap),
                  "nmax": int(args.wnmax),
                  "dmax": float(args.wdmax),
                  "min_clashes": bool(args.wcl)}

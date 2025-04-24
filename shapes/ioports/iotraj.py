@@ -28,15 +28,46 @@ The module contains class Trajectory(ABC) and DCDTrajectory
 #                                                #
 ##################################################
 
-import os
+import os, sys
 import struct
 import numpy as np
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Dict, Iterator, Union, List, Type, Tuple
+from typing import IO, Dict, Iterator, Union, List, Type, Tuple
 
 from shapes.ioports.ioframe import Frame, CellParameters
 from shapes.ioports.iofiles import ioFile
+
+
+def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> (tuple, int, int):
+    prefxi = prefix + 'i'
+    sfmt = prefix + sfmt
+    ierr = 0
+
+    recl = struct.unpack(prefxi,finp.read(4))[0]
+
+    if (recl - struct.calcsize(sfmt.replace(',', ' '))) > 0 :
+        # special case with more than one remark string
+        # print(f"Found special case: {recl} =/= {struct.calcsize(sfmt.replace(',', ' '))}\n")
+        nrmk = np.fromfile(finp,dtype=prefxi,count=1)[0]
+        sfmt = prefix + '80B'
+        data = list([nrmk]) # list can be appended to
+        for i in range(nrmk) :
+             data.append(list(np.fromfile(finp,dtype=sfmt,count=1)[0]))
+        data = tuple(data)
+    else:
+        data = np.fromfile(finp,dtype=sfmt,count=1)[0] # tuple
+
+    endr = struct.unpack(prefxi,finp.read(4))[0]
+
+    if int(endr) != int(recl) :
+        ierr = -1
+        print("fort_read_bin(): unexpected end of record ",
+              "or data size mismatch?",recl,endr,"'",sfmt,"'")
+        sys.exit(0)
+
+    return (data, recl, ierr)
+# end of read_fortran_rec()
 
 
 class Trajectory(ioFile, ABC):
@@ -373,6 +404,16 @@ class DCDTrajectory(Trajectory):
         """Get total number of frames."""
         return len(self._frames)
 
+    def read_header(self) -> None:
+        """
+        Read the entire trajectory.
+
+        Opens the DCD file, reads header.
+        Stores frames internally for later access.
+        """
+        with open(self._fpath, "rb") as self._fio:
+            self._read_header()
+
     def read(self) -> None:
         """
         Read the entire trajectory.
@@ -576,7 +617,7 @@ class DCDTrajectory(Trajectory):
 
     # end of _check_endianness()
 
-    def _read_header(self) -> None:
+    def _read_header(self, is_head: bool = False) -> None:
         """
         Read and process the DCD file header.
 
@@ -593,6 +634,9 @@ class DCDTrajectory(Trajectory):
         ValueError
             If header data is invalid
         """
+        import string
+        printable = set(string.printable)
+
         if self._fio is None:
             raise RuntimeError("File not opened")
 
@@ -605,58 +649,140 @@ class DCDTrajectory(Trajectory):
             self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
         )
 
-        # Skip first record - Is read later if needed
-        record_length = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
-        self._fio.seek(record_length + 4, os.SEEK_CUR)
+        natm = 0
+        recl = 0
+        ierr = 0
+        hsize = 24
 
-        # Read title record
-        record_length = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
-        num_titles = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        # is_bigend = self._is_big_endian
 
-        # Validate number of titles
-        if num_titles < 0:
-            raise ValueError(f"Invalid number of titles: {num_titles}")
+        # 84 bytes (+8 per FORTRAN record)
+        rec1, recl, ierr = read_fortran_rec(self._fio, '4B,9i,f,10i', endian_prefix)
+        hsize += recl
 
-        # Read title content
-        titles = []
-        for i in range(num_titles):
-            title_data = self._fio.read(self.TITLE_LINE_LENGTH)
-            title = struct.unpack(
-                f"{endian_prefix}{self.TITLE_LINE_LENGTH}s", title_data
-            )[0]
+        # 4+80*nrmk bytes (+8)
+        rec2, recl, ierr = read_fortran_rec(self._fio, 'i,80B', endian_prefix)
+        hsize += recl
 
-            stitle = title.strip().decode("utf-8", errors="ignore")
-            loc = len(stitle)
-            if "plugin" in stitle:
-                loc = stitle.find("plugin") + 7
-                titles.append(stitle[:loc])
-            elif len(titles)>0 and "plugin" not in titles[0]:
+        # 4 bytes (+8)
+        natm, recl, ierr = read_fortran_rec(self._fio, 'i', endian_prefix)
+        hsize += recl
+
+        if is_head: self._fio.close()  # close if reading only header
+
+        head = bytes(rec1[0]).decode('utf-8')
+
+        # header size = 3*8 + hsize
+        fsize = 3 * int(natm + 2) * 4  # 3 cord records
+        if rec1[3][0] > 0: fsize += 56  # 1 cell record
+        nfrms = int((os.path.getsize(self._fpath) - hsize) / fsize)
+
+        if nfrms != rec1[1][0]:
+            print(f"Warning: Number of frames in the header: "
+                  f"{rec1[1][0]} =/= {nfrms} frames found in the file!\n")
+
+        print("\n==============")
+        print("  DCD header")
+        print("--------------")
+        # print("dcd header   =", head, bytes(head.encode('utf-8')))
+        print("dcd type     =", head)
+        print("dcd timestep =", rec1[2])  # * 48.8882099)
+        print("dcd var cell =", rec1[3][0])
+        print("dcd # atoms  =", int(natm))
+        print("dcd # frames =", rec1[1][0])  #, nfrms)
+        print("dcd # stride =", rec1[1][2])
+        print("dcd # steps  =", (rec1[1][0] - 1) * rec1[1][2])
+        print("dcd 1st step =", rec1[1][1])
+        print("dcd fin step =", rec1[1][3])
+        print("--------------")
+        print("dcd # titles =", rec2[0])
+        if (rec2[0] > 1):
+            titles = []
+            for it in range(1, rec2[0]+1):
+                # stitle = bytes(rec2[it]).decode('ascii', errors="ignore")
+                try:
+                    stitle = bytes(rec2[it]).decode('utf-8')
+                except:
+                    stitle = bytes(rec2[it][:-4]).decode('utf-8')
+                stitle = ''.join(filter(lambda x: x in printable, stitle))
+                sformt = "dcd title {:>2} = '{:<" + str(len(stitle)) + "}' {}"
+                print("dcd title {:>2} = '{}'".format(it, stitle))
+                # print(sformt.format(it, stitle, len(stitle)))
                 titles.append(stitle)
-                #titles.append(title.strip().decode("utf-8"))
-        # Skip end marker
-        _ = self._fio.read(4)
+        print("creator vers =", rec1[3][9])
+        print("==============\n", flush=True)
 
-        # Read number of atoms
-        _ = struct.unpack(
-            f"{endian_prefix}i", self._fio.read(self.RECORD_MARKER_SIZE)
-        )[
-            0
-        ]  # record marker
-        self._number_of_atoms = struct.unpack(
-            f"{endian_prefix}i", self._fio.read(self.RECORD_MARKER_SIZE)
-        )[0]
-        _ = self._fio.read(4)  # end marker
-
-        # Validate number of atoms
+        self._number_of_atoms = int(natm)
         if self._number_of_atoms <= 0:
             raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
 
-        # Print debug info
-        print(f"Reading DCD file with {self._number_of_atoms} atoms")
-        if titles:
-            print("DCD Titles:")
-            for title in titles:
-                print(f"  {title}")
+        # Set endian prefix for struct operations
+        # endian_prefix = (
+        #     self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+        # )
+        #
+        # # Skip first record - Is read later if needed
+        # record_length = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        # self._fio.seek(record_length + 4, os.SEEK_CUR)
+        #
+        # # Read title record
+        # record_length = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        # num_titles = struct.unpack(f"{endian_prefix}i", self._fio.read(4))[0]
+        #
+        # # Validate number of titles
+        # if num_titles < 0:
+        #     raise ValueError(f"Invalid number of titles: {num_titles}")
+        #
+        # # Read title content
+        # titles = []
+        # for i in range(num_titles):
+        #     title_data = self._fio.read(self.TITLE_LINE_LENGTH)
+        #     title = struct.unpack(
+        #         f"{endian_prefix}{self.TITLE_LINE_LENGTH}s", title_data
+        #     )[0]
+        #
+        #     try:
+        #         stitle = bytes(title).decode("utf-8")
+        #         # stitle = title.strip().decode("utf-8")
+        #     except:
+        #         stitle = bytes(title[:-4]).decode("utf-8")
+        #         # stitle = title.strip()[:-4].decode("utf-8")
+        #     titles.append(stitle)
+        #
+        #     # #stitle = title.strip().decode("utf-8", errors="ignore")
+        #     # stitle = title.strip().decode("ascii", errors="ignore")
+        #     # loc = len(stitle)
+        #     # if "plugin" in stitle:
+        #     #     loc = stitle.find("plugin") + 6
+        #     #     titles.append(stitle[:loc])
+        #     # elif len(titles)>0 and "plugin" not in titles[0]:
+        #     #     titles.append(stitle)
+        #     #     #titles.append(title.strip().decode("utf-8"))
+        #
+        # # Skip end marker
+        # _ = self._fio.read(4)
+        #
+        # # Read number of atoms
+        # _ = struct.unpack(
+        #     f"{endian_prefix}i", self._fio.read(self.RECORD_MARKER_SIZE)
+        # )[0]  # record marker
+        # self._number_of_atoms = struct.unpack(
+        #     f"{endian_prefix}i", self._fio.read(self.RECORD_MARKER_SIZE)
+        # )[0]
+        # _ = self._fio.read(4)  # end marker
+        #
+        # # Validate number of atoms
+        # if self._number_of_atoms <= 0:
+        #     raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
+        #
+        # # Print debug info
+        # print(f"Reading DCD file with {self._number_of_atoms} atoms")
+        # if titles:
+        #     print("DCD Titles:")
+        #     for title in titles:
+        #         print(f"  {title}")
+        # else:
+        #     print("DCD Titles: none (empty?)")
 
     def _read_frames(self) -> None:
         """

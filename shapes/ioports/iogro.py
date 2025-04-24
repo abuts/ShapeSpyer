@@ -81,7 +81,8 @@ class groFile(ioFile):
     # end of __init__()
 
     @timing
-    def readInMolsTot(self, rems=[], mols=[], box=[], lenscale=1.0):
+    def readInMolsTot(self, rems=[], mols=[], box=[],
+                      lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
         if not self.is_open():
@@ -255,12 +256,14 @@ class groFile(ioFile):
                   f"natms = {natms} / {matms}, "
                   f"frame = {self._lfrm}\n",
                   flush=True)
-
+        if is_close:
+            self.close()
         return (ierr == 0)
     # end of readInMolsTot()
 
     @timing
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=1.0):
+    def readInMols(self, rems=[], mols=[], box=[],
+                   resnames=(), resids=(), lenscale=1.0, is_close=True):
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
         if not self.is_open():
@@ -467,7 +470,8 @@ class groFile(ioFile):
             #       f"File '{self._fname}' successfully read: "
             #       f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
             #       flush=True)
-
+        if is_close:
+            self.close()
         return (ierr == 0)
     # end of readInMols()
 
@@ -548,6 +552,7 @@ class groFile(ioFile):
                   f"successfully written: lines = {nlines}, "
                   f"nmols = {resid}, "
                   f"natms = {natms} / {nout}\n")
+        self.close()
         return (ierr == 0)
     # end of writeOutMols()
 

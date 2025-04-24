@@ -12,17 +12,50 @@ containing either (i) the minimum map for CG beads with atomic groups assigned t
 
 2. In a .json file that was earlier generated using option 1.
 
+**Experimental:** Optionally, one can also include water in the coarse-graining procedure
+by (at least) specifying the (residue) name for water molecules with option `--wname`.
+Obviously, the provided water name must be found in the input (or reference) configuration file.
+
+*NOTE:* The Martini style 4:1 mapping for water assumes that one water bead corresponds
+to 4 water molecules that are found in the close vicinity of each other. Therefore,
+the first step is to produce a nearest-neighbour-list for each water molecule in
+the system, which is the most time-consuming operation carried out (when water
+is included in the mapping process).
+
+Unfortunately, if the mapping is performed strictly, so that a CG bead is formed only
+where *all the included four water molecules are mutual neighbours of each other*,
+the resulting number of CG water beads is typically significantly smaller than
+the expected [N_w / 4]. To circumvent this issue, the following approach is employed.
+
+1) First, the algorithm loops through the water set and sequentially finds the closest
+neighbour triplet for each water molecule that is not yet included in any CG bead
+(these molecules are *central* in their neighbour-list). The resulting quartet forms
+a new CG bead. Then, the neighbours of neighbours are considered as being *central*
+molecules to form more CG beads in the same fashion.
+Clearly, no pair of *central* molecules (for which neighbours triplets were found)
+is included in the same CG bead, while the so-collected list of CG beads is exhaustive,
+i.e. it contains many pairs of beads that share water molecules between them.
+
+2) Second, water molecules that have either (i) the greatest total overlap with their
+neighbouring beads (estimated based on distances from their centres),
+or (ii) the largest number of overlapping neighbouring beads, are
+excluded until the number of remaining beads in the list equals [N_w / 4].
+
 Usage:
 -----
     convert_aa2cg.py  (-h | --help)
 
     convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
 
+    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
+
     convert_aa2cg.py --inp <inp_conf> --out <out_conf> --json <json_file>
 
     convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
 
     convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
+
+    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
 
 Options:
 -------

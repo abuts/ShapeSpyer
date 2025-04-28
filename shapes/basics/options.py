@@ -1,10 +1,44 @@
+"""Storing, automatically validating options used for shapes generation.
+
+The module contains `*Options` classes (such as `ShapeOptions`, `InputOptions`,
+etc.) that contain user input for generation.
+In cases the attribute values are dependent on other attributes (or other
+classes attributes), they are automatically validated if the prime attribute
+is changed. Conatains support-classes such as listeners and SerDes.
+
+Notes
+-----
+`ShapeOptions` and `MoleculeOptions` are derived from `ValidatedAttrs`
+and contain attributes which may trigger validations of dependent attributes.
+Such dependencies are registered and stored in a shared `Validator`.
+
+`Options` is used as a reference point for all other `*Options` classes and also
+instantiates and binds a `Validator` to all the `*Options`.
+
+`OptionsSerDes` is used to read and write `*Options` from/to a yaml file.
+
+`Listener` abstract class has an interface of an object, that can be added to
+an object of a class derived from `ValidatedAttrs` to receive updates of auto-
+updates of attributes or error-states of dependent attributes in case their
+validation failed.
+
+Example
+-------
+>>> opts = Options()
+
+Creates an `*Options` container with default options values and a shared
+`Validator`.
+
+>>> opts = OptionsSerDes.read_validated_yaml()
+
+Creates an `*Options` container with values specified in a yaml file.
+"""
+
 import logging
 import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from collections.abc import Collection
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Tuple, Union, cast
+from typing import Any, Dict, List, Set, Tuple, Union
 
 import numpy as np
 import yaml
@@ -26,202 +60,503 @@ from shapes.basics.defaults import (
     ShapeName,
     ShapeOrigin,
 )
-from shapes.basics.defaults import SerDesKeys as sdk
+from shapes.basics.defaults import SerDesKeys as keys
 from shapes.basics.globals import TINY
 
 logger = logging.getLogger("__main__")
 
 
 class Listener(ABC):
-    """Abstract class that. Inherited classes may be registered as a listener
-    in the :class:`shapes.basics.options.ValidatedAttrs` to get updates about
-    invalid_attributes
+    """Interface to use to be registered as a `ValidatedAttrs` listener.
+
+    Derive from this class and implement the `update` method. If passed to
+    `ValidatedAttrs.add_listener` call, the `update` method will be called
+    upon `ValidatedAttrs` attributes auto-updates or validation fails.
     """
 
     @abstractmethod
     def update(
-        self, o: object, name: str, error: Union[Exception, None] = None
+        self,
+        o: "ValidatedAttrs",
+        name: str,
+        error: Union[Exception, None] = None,
     ) -> None:
-        """Method to be called, if attribute validation in
-        :class:`shapes.basics.options.ValidatedAttrs` fails. Called if
-        :class:`shapes.basics.options.ValidatedAttrs` has a new attribute in an
-        illegal state or if an attribute is updated during validation.
+        """Called to send notifications from `ValidatedAttrs`
+
+        Called if `ValidatedAttrs` has a new attribute in an invalid state or
+        if the actual value of an attribute is different from what was passed
+        to it due to auto-update during validation.
+
+        Parameters
+        ----------
+        o : ValidatedAttrs
+            Object, which called the update method.
+        name : str
+            `o` attribute, which was autoupdated or failed its validation.
+        error : Exception, optional
+            Outlines what failed during validation of a dependent attribute
+            (usually a `ValueError`). If error is `None`, then `name` did not
+            fail validation, but was autoupdated.
         """
         pass
 
 
 class ValidatedAttrs:
-    """Inherit from this class to create properties with interdependent
+    """A parent for `*Options` classes to support validation functionality.
+
+    Inherit from this class to create properties with interdependent
     validations (within respective setters), which raise ValueError in case
-    of a failed validation
+    of a failed validation. The notification method should be called from
+    `*Options` classes property setters to notify listeners in case of an
+    autoupdate (if the value which was passed to the setter is different from
+    the value which was assigned).
 
     Attributes
     ----------
-    _dependency_map: dict[str, set[str]]
-        a map between prime properties and their dependent properties
-    _invalid_attributes: dict[str, ValueError]
-        a map between a name of an attribute that raised an exception during
-        validation and the exception itself
-    _validation_listeners: set[Listener]
-        a list of listeners, which get an ``update`` call for implicit changes
-        or failed validations of attributes
+    _invalid_attributes : dict[str, ValueError]
+        A map between the name of an attribute that raised an exception during
+        validation and the exception itself.
+    _validation_listeners : set[Listener]
+        Listeners that get an `update` call for implicit changes
+        or failed validations of attributes.
+    __validator : Validator, optional
+        A common validator that maps dependencies between attributes.
     """
 
     def __init__(self) -> None:
-        """Constructor method"""
-        self._dependency_map: dict[str, set[str]] = defaultdict(set)
-        self._invalid_attributes: dict[str, ValueError] = dict()
+        """Constructor method to instantiate default values for class attrs."""
+        self._invalid_attributes: dict[str, Exception] = dict()
         self._validation_listeners: set[Listener] = set()
+        self.__validator: Union[None, Validator] = None
 
     def __setattr__(self, name: str, value: Any) -> None:
-        """Override setattr method to clean the changed attribute or property from
-        ``_invalid_attributes`` and to call validations for dependent
-        properties listed in ``_dependency_map``
+        """Override setattr to trigger validation of dependent attributes.
+
+        Makes sure to trigger validations of dependent attributes in case if
+        the prime attribute is changed (prime attribute is whatever the setattr
+        was called for). Cleans the changed attribute or property from
+        `_invalid_attributes`.
 
         Parameters
         ----------
         name : str
-            attribute or property name
+            An attribute name.
         value : Any
-            new attribute or property value
+            A new attribute value.
         """
 
         if hasattr(self, "_invalid_attributes"):
             self._invalid_attributes.pop(name, None)
+
         prev_value = getattr(self, name) if hasattr(self, name) else None
+
         object.__setattr__(self, name, value)
-        if value != prev_value or value is None:
-            if hasattr(self, "_dependency_map") and hasattr(
-                self, "_invalid_attributes"
-            ):
-                self.__validate_dependent_attrs(name)
 
-    def __validate_dependent_attrs(self, prime: str) -> None:
-        """Revalidate current values of dependent properties and register
-        failed validations. Using it outside __setattr__ may cause infinite
-        recursion.
+        new_value = getattr(self, name)
+        if new_value != value:
+            self._notify_updated_attributes(name)
 
-        Parameters
-        ----------
-        prime : str
-            a property or a method, on which other properties may be dependent
-        """
+        if (
+            hasattr(self, "_ValidatedAttrs__validator")
+            and hasattr(self, "_invalid_attributes")
+            and self.__validator is not None
+            and (new_value != prev_value or value is None)
+        ):
+            self.__validator.validate_dependencies(self, name)
 
-        for dependent in self._dependency_map.get(prime, set()):
-            try:
-                setattr(self, dependent, getattr(self, dependent))
-            except ValueError as ve:
-                self._register_invalid_attributes(dependent, ve)
-
-    def _register_dependency(self, prime: str, *dependents: str) -> None:
-        """Register an internal (one-to-many) dependency between properties
+    def add_validator(self, val: "Validator") -> None:
+        """Add a reference to call to validate dependent attributes.
 
         Parameters
         ----------
-        prime : str
-            a property, on which other properties may be dependent
-        *depebdebts : str
-            positional parameter for all the properties which depend on the
-            ``prime`` properties
+        val : Validator
+            A common validator that maps dependencies between attributes.
         """
+        self.__validator = val
 
-        self._dependency_map[prime].update(dependents)
-        self.__validate_dependent_attrs(prime)
+    def register_invalid_attributes(self, name: str, error: Exception) -> None:
+        """Register properties that have failed validation.
 
-    def _register_invalid_attributes(
-        self, name: str, error: ValueError
-    ) -> None:
-        """Register properties that have failed validation upon their prime
-        modification
+        An exception (usually a `ValueError`) is raised when a property checks
+        it's value against another (prime) property with an invalid value to
+        set. If you set it directly, the exception is raised to the user who
+        tries to set it. But if it happens during validations from
+        `__setattr__`, the invalid property state is registered in the
+        `_invalid_attributes`.
 
         Parameters
         ----------
         name : str
-            property name
-        error : ValueError
-            exception, raised from a property setter
+            A property name.
+        error : Exception
+            An exception, raised from a property setter.
         """
         self._invalid_attributes[name] = error
         for listener in self._validation_listeners:
             listener.update(self, name, error)
 
     def _notify_updated_attributes(self, name: str) -> None:
+        """Notify listeners of an autoupdate of a property.
+
+        Call this method when the actual value being set is different from
+        what was passed to the property setter.
+
+        Parameters
+        ----------
+        name : str
+            A name of a property which was auto-updated.
+        """
         for listener in self._validation_listeners:
             listener.update(self, name)
 
     def add_listener(self, listener: Listener) -> None:
-        """Adds a class derived from :class:`shapes.basics.options.Listener`
-        to the set of listeners, which get an update in case of a failed
-        property validation
+        """Adds a class derived from `Listener` to the set of listeners
+
+        The listeners which were passed to this method get an update in case
+        of a failed property validation or a property autoupdate.
 
         Parameters
         ----------
         listener : Listener
-            a ``shapes.basics.options.Listener`` instance
+            An instance of a class that implemented the `Listener` interface.
         """
         self._validation_listeners.add(listener)
 
     @property
-    def invalid_attributes(self) -> Dict[str, ValueError]:
-        """A map of properties which are currently in an invalid state and
-        their respective ``ValueError`` exception from property setter
+    def invalid_attributes(self) -> Dict[str, Exception]:
+        """A map of properties which are currently in an invalid state.
+
+        Provides a map between a property name to their respective exception
+        (usually `ValueError`) raised from the property setter and caught in
+        `Validator` dependencies validations.
 
         Returns
         -------
         Dict[str, ValueError]
-            A map of property names and a corresponding exceptions
+            A copy of a map of property names and their respective exceptions.
         """
         return self._invalid_attributes.copy()
 
 
-class ShapeType:
-    """This class is dedicated for shape logic checks. The shapes are listed in
-    a ``shapes.basics.options.ShapeName`` class.
+class Validator:
+    """Triggers validations of dependent properties across multiple objects.
+
+    By holding references to multiple objects and holding a map of prime and
+    dependent properties, it is able to call setattrs of dependent properties
+    after a change was made to a prime attribute.
+
+    Attributes
+    ----------
+    __dependency_map : dict[str, set[str]]
+        Maps the name of a prime attribute (stored as class_name.attr) and
+        a set of properties names, which values depend on prime's value.
+    __object_refs : dict[str, Any]
+        Maps the name of a class which holds dependent properties and the
+        reference to it.
+    """
+
+    def __init__(self) -> None:
+        """Constructor method to instantiate default values for class attrs."""
+        self.__dependency_map: Dict[str, Set[str]] = defaultdict(set)
+        self.__object_refs: Dict[str, Any] = {}
+
+    def _check_cyclic(
+        self, key: str, path: List[str], visited: Set[str]
+    ) -> bool:
+        """Recursive DFS to check if `__dependency_map` contains cycles.
+
+        Parameters
+        ----------
+        key : str
+            Name of a prime attribute
+        path : List[str]
+            Names of attributes that the algorithm walked through.
+        visited : Set[str]
+            Indicates if the attribute name was walked through.
+
+        Returns
+        -------
+        bool
+            True if contains a cyclic dependency.
+        """
+        if key in visited:
+            return False
+
+        path.append(key)
+        visited.add(key)
+
+        vals = self.__dependency_map[key]
+        if len(vals) == 0:
+            return False
+
+        for val in vals:
+            if val in path:
+                return True
+            if self._check_cyclic(val, path, visited):
+                return True
+
+        return False
+
+    def set_dependency(
+        self,
+        prime_attr_name: str,
+        dependent_attr_name: str,
+        prime_object: ValidatedAttrs,
+        dependent_object: Any = None,
+    ) -> None:
+        """Register a dependency between attributes of different objects.
+
+        If any classes property's (dependent) value is checked agains a
+        `ValidatedAttrs` attribute (prime), register that dependency via this
+        method to trigger validation upon change of the prime attribute.
+
+        Parameters
+        ----------
+        prime_attr_name : str
+            Name of the attribute/property that has attributes, dependent
+            on its value.
+        dependent_attr_name : str
+            Name of the attribute/property dependent on the `prime_attr_name`
+            value.
+        prime_object : ValidatedAttrs
+            Reference to the object that contains `prime_attr_name` attribute.
+        dependent_object : Any, optional
+            Reference to the object that contains `dependent_attr_name`
+            property. If None, replaced with prime_object ref. By default None.
+
+        Raises
+        ------
+        ValueError
+            If a new prime:dependent pair creates a cyclic dependency.
+        """
+        if dependent_object is None:
+            dependent_object = prime_object
+        key = f"{type(prime_object).__name__}.{prime_attr_name}"
+        val = f"{type(dependent_object).__name__}.{dependent_attr_name}"
+
+        self.__dependency_map[key].add(val)
+        if self._check_cyclic(key, [], set()):
+            raise ValueError(
+                f"The dependency pair {key}:{val} creates a cycle in a "
+                "dependency graph, which may freeze the application."
+            )
+        prime_object.add_validator(self)
+
+        self.__object_refs[type(dependent_object).__name__] = dependent_object
+
+    def validate_dependencies(
+        self, prime_object: ValidatedAttrs, prime_attr_name: str
+    ) -> None:
+        """Triggers any dependencies registered for the prime attribute.
+
+        Parameters
+        ----------
+        prime_object : ValidatedAttrs
+            Reference to the object with the `prime_attr_name` attribute.
+        prime_attr_name : str
+            Name of the prime attribute.
+
+        Raises
+        ------
+        Exception
+            Propagates and exception from dependent attributes' setattr if it
+            does not belong to a `ValidatedAttrs` class.
+        """
+        key = f"{type(prime_object).__name__}.{prime_attr_name}"
+        dependent = self.__dependency_map[key]
+        for dep_attr in dependent:
+            obj_name, attr_name = dep_attr.split(".")
+            if obj_name not in self.__object_refs:
+                logger.debug(f"Could not find {obj_name} among references")
+                continue
+            dependent_object = self.__object_refs[obj_name]
+            try:
+                setattr(
+                    dependent_object,
+                    attr_name,
+                    getattr(dependent_object, attr_name),
+                )
+            except Exception as e:
+                if isinstance(dependent_object, ValidatedAttrs):
+                    dependent_object.register_invalid_attributes(attr_name, e)
+                else:
+                    raise e
+
+
+class Layers(ValidatedAttrs):
+    """Contains properties for multi-layered structures generation.
+
+    This class is intended as a transitioning point between a list-version
+    of shape.layers property and more complicated layer creation logic.
+
+    Attributes
+    ----------
+    quantity: int
+        The amount of layers to generate for the Vesicle shape.
+    dmin_scaling: float
+        A coefficient for the scaling factor for the dmin shape property.
+    cavr_scaling: float
+        A coefficient for the scaling factor for the cavr shape property.
+    """
+
+    def __init__(self, *args: Union[float, int]) -> None:
+        """Initializes attributes of the instance.
+
+        Sets the default values of `ValidatedAttrs` and takes in a list of
+        values, of which up to 3 are used for the layers definition:
+        quantity, dmin_scaling and cavr_scaling. If any are missing, the
+        default values are used. Any values after the first 3 are ignored.
+
+        Raises
+        ------
+        ValueError
+            If any of the first 3 provided values are negative.
+        """
+        super().__init__()
+        vals: List[Union[float, int]] = Defaults.Shape.LAYERS.copy()
+        for idx, arg in enumerate(args):
+            if arg < 0:
+                raise ValueError("Layers cannot have negative input")
+            vals[idx] = arg
+            if idx == 2:
+                break
+
+        self.quantity: int = int(vals[0])
+        self.dmin_scaling: float = float(vals[1])
+        self.cavr_scaling: float = float(vals[2])
+
+    def __eq__(self, other: Any) -> bool:
+        """Compares the instances of the `Layers` class.
+
+        Parameters
+        ----------
+        other : Any
+            An instance of another class.
+
+        Returns
+        -------
+        bool
+            True if the other instance is `Layers` and its attributes are equal.
+        """
+        if not isinstance(other, Layers):
+            return False
+        else:
+            return (
+                self.quantity == other.quantity
+                and self.dmin_scaling == other.dmin_scaling
+                and self.cavr_scaling == other.cavr_scaling
+            )
+
+    @property
+    def as_list(self) -> List[Union[int, float]]:
+        """Provides `Layers` attributes as a list for compatibility.
+
+        Returns
+        -------
+        List[Union[int, float]]
+            Quantity, dmin_scaling and cavr_scaling.
+        """
+        return [self.quantity, self.dmin_scaling, self.cavr_scaling]
+
+
+class ShapeType(ValidatedAttrs):
+    """Dedicated for shape attributes checks based on the shape type.
+
+    The possible shape types are listed in a `ShapeName` class.
+
+    Attributes
+    ----------
+    name : ShapeName
+        Name of the shape type.
+    is_ball : bool
+        Is shape type `ball` or `balp`.
+    is_vesicle : bool
+        Is shape type `ves` or `vesp`.
+    can_have_fracs : bool
+        Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`.
+    is_spherical : bool
+        Is shape type `ball`, `balp`, `ves` or `vesp`.
+    is_partially_spherical : bool
+        Is shape type `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`.
+    is_smiles : bool
+        Is shape type `smiles`.
+    is_bilayer : bool
+        Is shape type `bilayer`.
+    is_pinned : bool
+        Is shape type `balp`, `vesp`, `lat2` or `waves`.
+    is_lattice : bool
+        Is shape type `lat`, `lat2` or `lat3`.
+    is_dens : bool
+        Is shape type `dens`.
+    is_backboned : bool
+        Is shape type `lat`, `lat2`, `lat3` or `mix`.
+    is_waves : bool
+        Is shape type `waves`.
+    is_rod : bool
+        Is shape type `rod`.
+    is_ring : bool
+        Is shape type `ring`.
+    ishape : bool
+        Numeric value for the shape type.
     """
 
     def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
-        """Constructor method"""
+        super().__init__()
+        """Initializes the object with the default values."""
 
         self.name = name if name is not None else ShapeName.RING
 
     def __eq__(self, other: Any) -> bool:
-        """Comparison mehtod override"""
+        """Compares the instances of the `ShapeType` class.
+
+        Parameters
+        ----------
+        other : Any
+            Instance of another class.
+
+        Returns
+        -------
+        bool
+            True off the other instance is `ShapeType` and their `name`
+            attributes are equal.
+        """
         if other is None:
             return False
         if not isinstance(other, type(self)):
             return False
-        return cast(bool, vars(self) == vars(other))
+        return self.name == other.name
 
     def __hash__(self):
-        """Hashing mehtod override"""
+        """Hashing mehtod override."""
         return hash(vars(self).values())
 
     @property
     def name(self) -> ShapeName:
-        """Getter for a shape name
+        """Shape type name.
 
         Returns
         -------
         ShapeName
-            One of the allowed shapes
+            One of the allowed shape types.
         """
 
         return self.__name
 
     @name.setter
     def name(self, value: Union[ShapeName, str]) -> None:
-        """Setter for a shape name which changes the logic check properties of
-        ``Shape``
+        """Setter for a shape type name.
+
+        Influences the logic check properties of `Shape`.
 
         Parameters
         ----------
         value : Union[ShapeName, str]
-            the shape name
+            The shape type name.
 
         Raises
         ------
         ValueError
-            if provided string cannot be mapped to a valid ShapeName
+            If the provided str value cannot be mapped to a valid ShapeName.
         """
 
         if isinstance(value, str):
@@ -232,44 +567,44 @@ class ShapeType:
         self.__name = value
 
     def __repr__(self) -> str:
-        """Representation mehtod override"""
+        """Representation mehtod override."""
         return f"<{self.__class__.__name__}:{self.name}>"
 
     def __str__(self) -> str:
-        """String mehtod override"""
+        """String mehtod override."""
         return self.name.name.lower()
 
     @property
     def is_ball(self) -> bool:
-        """Check if the shape is `ball` or `balp`
+        """Check if the shape type is `ball` or `balp`.
 
         Returns
         -------
         bool
-            Is shape `ball` or `balp`
+            Is shape type `ball` or `balp`.
         """
         return self.name is ShapeName.BALL or self.name is ShapeName.BALP
 
     @property
     def is_vesicle(self) -> bool:
-        """Check if the shape is `ves` or `vesp`
+        """Check if the shape type is `ves` or `vesp`.
 
         Returns
         -------
         bool
-            Is shape `ves` or `vesp`
+            Is shape type `ves` or `vesp`.
         """
         return self.name is ShapeName.VES or self.name is ShapeName.VESP
 
     @property
     def can_have_fracs(self) -> bool:
-        """Check if the shape may have fracs. Not true for `smiles`, `mix`,
-        `lat`, `lat2`, `lat3`, `bilayer`
+        """Check if the shape type may have fracs.
 
         Returns
         -------
         bool
-            Is shape not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`
+            Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3` or
+            `bilayer`.
         """
         return self.name not in (
             ShapeName.SMILES,
@@ -282,23 +617,23 @@ class ShapeType:
 
     @property
     def is_spherical(self) -> bool:
-        """Check if the shape is `ball`, `balp`, `ves` or `vesp`
+        """Check if the shape type is `ball`, `balp`, `ves` or `vesp`.
 
         Returns
         -------
         bool
-            Is shape `ball`, `balp`, `ves` or `vesp`
+            Is shape type `ball`, `balp`, `ves` or `vesp`.
         """
         return self.is_ball or self.is_vesicle
 
     @property
     def is_partially_spherical(self) -> bool:
-        """Check if the shape is `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`
+        """Check if the shape type is spherical or uses rings.
 
         Returns
         -------
         bool
-            Is shape `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`
+            Is shape type `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`.
         """
         return (
             self.is_spherical
@@ -308,52 +643,50 @@ class ShapeType:
 
     @property
     def is_smiles(self) -> bool:
-        """Check if the shape is `smiles`
+        """Check if the shape type is `smiles` for the smiles workflow.
 
         Returns
         -------
         bool
-            Is shape `smiles`
+            Is shape type `smiles`.
         """
         return self.name is ShapeName.SMILES
 
     @property
     def is_bilayer(self) -> bool:
-        """Check if the shape is `bilayer`
+        """Check if the shape type is `bilayer`.
 
         Returns
         -------
         bool
-            Is shape `bilayer`
+            Is shape type `bilayer`.
         """
         return self.name is ShapeName.BILAYER
 
     @property
     def is_pinned(self) -> bool:
-        """Check if the shape contains pins like in `balp`, `vesp`, `lat2`,
-        `waves` or `smiles`
+        """Check if the shape type contains pins.
 
         Returns
         -------
         bool
-            Is shape `balp`, `vesp`, `lat2`, `waves` or `smiles`
+            Is shape type `balp`, `vesp`, `lat2`, `waves` or `smiles`.
         """
         return self.name in (
             ShapeName.BALP,
             ShapeName.VESP,
             ShapeName.LAT2,
             ShapeName.WAVES,
-            ShapeName.SMILES,
         )
 
     @property
     def is_lattice(self) -> bool:
-        """Check if the shape is `lat`, `lat2` or `lat3`
+        """Check if the shape type is `lat`, `lat2` or `lat3`.
 
         Returns
         -------
         bool
-            Is shape `lat`, `lat2` or `lat3`
+            Is shape type `lat`, `lat2` or `lat3`.
         """
         return (
             self.name is ShapeName.LAT
@@ -363,62 +696,70 @@ class ShapeType:
 
     @property
     def is_dens(self) -> bool:
-        """Check if the shape is `dens`
+        """Check if the shape type is `dens`.
 
         Returns
         -------
         bool
-            Is shape `dens`
+            Is shape `dens`.
         """
         return self.name is ShapeName.DENS
 
     @property
     def is_backboned(self) -> bool:
-        """Check if the shape is `lat`, `lat2`, `lat3` or `mix`
+        """Check if the shape type is `lat`, `lat2`, `lat3` or `mix`.
 
         Returns
         -------
         bool
-            Is shape `lat`, `lat2`, `lat3` or `mix`
+            Is shape type `lat`, `lat2`, `lat3` or `mix`.
         """
         return not (self.name is ShapeName.MIX or self.is_lattice)
 
     @property
     def is_waves(self) -> bool:
-        """Check if the shape is `waves`
+        """Check if the shape type is `waves`.
 
         Returns
         -------
         bool
-            Is shape `waves`
+            Is shape type `waves`.
         """
         return self.name is ShapeName.WAVES
 
     @property
     def is_rod(self) -> bool:
-        """Check if the shape is `rod`
+        """Check if the shape type is `rod`.
 
         Returns
         -------
         bool
-            Is shape `rod`
+            Is shape type `rod`.
         """
         return self.name is ShapeName.ROD
 
     @property
     def is_ring(self) -> bool:
-        """Check if the shape is `ring`
+        """Check if the shape type is `ring`.
 
         Returns
         -------
         bool
-            Is shape `ring`
+            Is shape type `ring`.
         """
         return self.name is ShapeName.RING
 
     @property
     def ishape(self) -> int:
-        """Deprecated. Used for backwards compatability"""
+        """Numerical value of the shape type.
+
+        Deprecated. Used for backwards compatability.
+
+        Returns
+        -------
+        int
+            Numerical value of the shape type.
+        """
         ishape_map = {
             ShapeName.ROD: 2,
             ShapeName.BALL: 3,
@@ -439,91 +780,45 @@ class ShapeType:
 
 
 class ShapeOptions(ValidatedAttrs):
-    """Conatainer for options for shapes generation. Contains dependencies
-    between properties and triggers revalidation when `prime` property is
-    modified. Also notifies Listener instances of implicit changes if they
-    were registered for updates
+    """Conatainer for options related to the shape generation.
 
     Attributes
     ----------
     MINIMUM_NMOLS : int
-        the lower bound of the number of molecules for the fibo fill
+        The lower bound of the number of molecules for the fibo fill.
     MINIMUM_LRING : int
-        the lower bound of the number of molecules for the rings fill
-    alpha : float
-        initial azimuth angle (in XY plane), for molecules on the 'equator'
-        ring (0,...,360)
-    theta : float
-        initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator'
-        ring (0,...,180)
-    shape : ShapeType
-        geometrical shape to create
+        The lower bound of the number of molecules for the rings fill.
+    type : ShapeType
+        Geometrical shape type to create.
     dmin : float
-        minimum distance between 'bone' atoms in the generated structure
+        Minimum distance between 'bone' atoms in the generated structure.
     cavr : float
-        radius of internal cavity in the centre of the generated structure
+        Radius of internal cavity in the centre of the generated structure.
     fill : Fill
-        type of molecules' placement for filling in the shape
+        Type of molecules' placement for filling in the shape.
     nmols : int
-        number of molecules in the (inner) ball for 'ball' or 'ves' structures
+        Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
     lring : int
-        number of molecules in the largest ring within the output structure
-    pin : bool
-        create a 'pinned-through' ball or vesicle, i.e. with holes on its sides
-    random : bool
-        a flag for random population of molecular species in a multicomponent
-        structure (the only option for now)
-    layers : List
-        number of (mono-)layers in the output 'ves' structure and scaling
-        factors for dmin and layer radii
+        Number of molecules in the largest ring within the output structure.
+    layers : Layers
+        Number of (mono-)layers in the output 'ves' structure and scaling
+        factors for dmin and layer radii.
     turns : int
-        number of full turns in a 'rod', i.e. stack of rings, or a band spiral
-    nstep : int
-        Number of layer steps per turn in a pitched band (ad hoc, do not use!)
+        Number of full turns in a 'rod', i.e. stack of rings, or a band spiral
     origin : ShapeOrigin
-        either COG, COM or COB (center of bounding box) is placed at the origin
-    offset : List
-        offset (shift) for the structure's origin
-    nside : int
-        number of molecules on the side of a bilayer
-    zsep : float
-        Z distance between lipid heads
+        Either COG, COM or COB (center of bounding box) is placed at
+        the origin.
+    offset : list
+        Offset (shift) for the structure's origin.
     slv_buff : float
-        solvation buffer size around the generated structure
-    nlatt : int
-        3D lattice number, i.e. same number of nodes in each dimension on a
-        cubic 3D lattice
-    nlatx : int
-        lattice number in X, i.e. number of nodes in X dimension on a
-        rectangular 3D lattice
-    nlaty : int
-        lattice number in Y, i.e. number of nodes in Y dimension on a
-        rectangular 3D lattice
-    nlatz : int
-        lattice number in Z, i.e. number of nodes in Z dimension on a
-        rectangular 3D lattice
+        Solvation buffer size around the generated structure.
     ldpd : float
         DPD length scale of input/output configuration files in nm; only needed
-        for DL_MESO
-    fxz : bool
-        use 'XZ-flattened' initial molecule orientation to minimise its 'spread'
-        along Y axis
-    rev : bool
-        reverse 'internal' <-> 'external' atom indexing in each of the
-        picked-up molecules
-    wav : bool
-        Reserved (to be defined)
-    alignz : bool
-        Align initial molecule configuration along Z axis (only valid with
-        'smiles' input for shape)
-    smiles : bool
-        Flag for using SMILES string from input file (set ON with the option
-        'shape=smiles')
-    inpbox : bool
-        Flag for box dimensions or a cell matrix read from a separate input
-        file 'shape.box'
-    density : str
-        List of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}
+        for DL_MESO.
+    density_names : list[str]
+        A list of molecule names to pick up from input {ALL/ANY/SDS,CTAB/etc}.
+    dens_range : list[float]
+        A list of radii to pick up for the density workflow.
     """
 
     MINIMUM_NMOLS = 10
@@ -532,43 +827,48 @@ class ShapeOptions(ValidatedAttrs):
     def __init__(self) -> None:
         """Constructor method"""
         super().__init__()
-        self.__shape = ShapeType()
-        self.__dmin = Defaults.Other.MIN_DIST
-        self.__fill = Defaults.Shape.FILL
-        self.__nstep: int = Defaults.Shape.NSTEP
-        self.__layers: List[Union[int, float]] = Defaults.Shape.LAYERS
+        self.__type: ShapeType = ShapeType()
+        self.__dmin: float = Defaults.Other.MIN_DIST
+        self.__fill: Fill = Defaults.Shape.FILL
+        self.__layers: Layers = Layers()
         self.__cavr: List[float] = [Defaults.Shape.CAVR]
-        self.__density_names = Defaults.Density.NAMES
-        self.__turns = Defaults.Shape.TURNS
-
-        self.origin = Defaults.Shape.ORIGIN
+        self.__density_names: List[str] = Defaults.Density.NAMES
+        self.__turns: int = Defaults.Shape.TURNS
         self.__offset = Defaults.Shape.OFFSET
-
-        self.alpha: float = Defaults.Angle.ALPHA
-        self.theta: float = Defaults.Angle.THETA
-
-        self.nside: int = Defaults.Membrane.NSIDE
-        self.zsep: float = Defaults.Membrane.ZSEP
+        self.origin = Defaults.Shape.ORIGIN
 
         self.slv_buff: float = Defaults.Other.SLV_BUFF
-        self.nlatx: int = Defaults.Other.NLATX
-        self.nlaty: int = Defaults.Other.NLATY
-        self.nlatz: int = Defaults.Other.NLATZ
         self.ldpd: float = Defaults.Other.LDPD
 
-        self.fxz: bool = Defaults.Flags.FXZ
-        self.rev: bool = Defaults.Flags.REV
-        self.wav: bool = Defaults.Flags.WAV
-        self.alignz: bool = Defaults.Flags.ALIGNZ
-        self.inpbox: bool = Defaults.Flags.INPBOX
-        self.__random = Defaults.Flags.RANDOM
+    def __eq__(self, other: Any) -> bool:
+        """Compares the instances of the `ShapeOptions` class.
 
-        self._register_dependency(
-            "type", "dmin", "cavr", "random", "layers", "fill"
+        Parameters
+        ----------
+        other : Any
+            An instance of another class.
+
+        Returns
+        -------
+        bool
+            True if the other instance is `ShapeOptions` and their attributes
+            are equal.
+        """
+        if not isinstance(other, ShapeOptions):
+            return False
+        return (
+            self.type == other.type
+            and self.dmin == other.dmin
+            and self.fill == other.fill
+            and self.layers == other.layers
+            and self.cavr == other.cavr
+            and self.density_names == other.density_names
+            and self.turns == other.turns
+            and self.origin == other.origin
+            and self.offset == other.offset
+            and self.slv_buff == other.slv_buff
+            and self.ldpd == other.ldpd
         )
-        self._register_dependency("layers", "type")
-        self._register_dependency("fill", "cavr")
-        self._register_dependency("dmin", "cavr")
 
     @property
     def type(self) -> ShapeType:
@@ -577,66 +877,61 @@ class ShapeOptions(ValidatedAttrs):
         Returns
         -------
         ShapeType
-            ShapeType instance
+            ShapeType instance.
         """
-        return self.__shape
+        return self.__type
 
     @type.setter
     def type(self, value: Union[ShapeType, str]) -> None:
-        """Shape type property setter. Ball shape defaults to vesicle if layers is
-        set to 2
+        """Shape type property setter.
+
+        Geometrical shape to create such as
+        {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}
 
         Parameters
         ----------
         value : ShapeType
-            New ShapeType instance
+            New ShapeType instance.
         """
         if isinstance(value, str):
             value = ShapeType(value)
-        if self.layers[0] == 2 and value.is_ball:
-            value.name = ShapeName.VES
-            logger.info(
-                f"Requested number of layers {self.layers[0]} > 1 "
-                "for 'ball' shape -> reset to 'ves' (vesicle) shape!.."
-            )
-            self._notify_updated_attributes("type")
-        self.__shape = value
+        self.__type = value
 
     @property
     def dmin(self) -> float:
-        """Minimum distance between 'bone' atoms in the generated structure
+        """Minimum distance between 'bone' atoms in the generated structure.
 
         Returns
         -------
         float
-            minimum distance between 'bone' atoms in the generated structure
+            Minimum distance between 'bone' atoms in the generated structure.
         """
         return self.__dmin
 
     @dmin.setter
     def dmin(self, value: float) -> None:
-        """Setter for minimum distance between 'bone' atoms in the generated structure.
+        """Setter for the minimum distance between 'bone' atoms.
+
         Resets to 0.7 if shape is waves.
 
         Parameters
         ----------
         value : float
-            minimum distance between 'bone' atoms in the generated structure
+            Minimum distance between 'bone' atoms in the generated structure.
         """
         if self.type.is_waves:
             self.__dmin = 0.7
-            self._notify_updated_attributes("dmin")
         else:
             self.__dmin = value
 
     @property
     def cavr(self) -> float:
-        """Radius of internal cavity in the centre of the generated structure
+        """Radius of internal cavity in the centre of the generated structure.
 
         Returns
         -------
         float
-            radius of internal cavity in the centre of the generated structure
+            Radius of internal cavity in the centre of the generated structure.
         """
         return self.__cavr[0]
 
@@ -644,15 +939,18 @@ class ShapeOptions(ValidatedAttrs):
     def cavr(
         self, value: Union[float, List[float], Tuple[float, ...]]
     ) -> None:
-        """Setter for the radius of internal cavity in the centre of the generated
-        structure. Can't be less than ``dmin`` for FIBO fill and 0.5``dmin`` for
+        """Setter for the radius of internal cavity.
+
+        The cavity is in the centre of the generated structure. Can't be less
+        than ``dmin`` for FIBO fill and 0.5``dmin`` for
         RINGS/RINGS0 fill. ``Lring`` and ``nmols`` properties are calculated
         based on this value.
 
         Parameters
         ----------
         value : float
-            radius of internal cavity in the centre of the generated structure
+            The radius of internal cavity in the centre of the generated
+            structure.
         """
         update = False
         if isinstance(value, list) or isinstance(value, tuple):
@@ -683,7 +981,6 @@ class ShapeOptions(ValidatedAttrs):
             self.__cavr[0] = first_value
 
         if update:
-            self._notify_updated_attributes("cavr")
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
                 self._notify_updated_attributes("lring")
             if self.fill is Fill.FIBO:
@@ -691,29 +988,33 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def fill(self) -> Fill:
-        """Type of molecules' placement for filling in the ``type`` {rings*/area/fibo/mesh}
+        """Type of molecules' placement for filling in the ``type``.
+
+        One of the following: {rings*/area/fibo/mesh}.
 
         Returns
         -------
         Fill
-            type of molecules' placement for filling in the ``type`` {rings*/area/fibo/mesh}
+            Type of molecules' placement for filling in the ``type``.
         """
         return self.__fill
 
     @fill.setter
     def fill(self, value: Union[str, Fill]) -> None:
-        """Type of molecules' placement for filling in the shape {rings*/area/fibo/mesh}
+        """Type of molecules' placement for filling in the shape.
+
+        One of the following: {rings*/area/fibo/mesh}.
 
         Parameters
         ----------
         value : Union[str, Fill]
-            Fill instance or a corresponding name
+            Fill instance or a corresponding name.
 
         Raises
         ------
         ValueError
-            Raises exception if the shape is specified to be a vesicle or a ball,
-            but the fill value to set is not fibo or rings*
+            Raises exception if the shape is specified to be a vesicle or a
+            ball, but the fill value to set is not fibo or rings*.
         """
         if isinstance(value, str):
             value = Fill[value.upper()]
@@ -722,7 +1023,7 @@ class ShapeOptions(ValidatedAttrs):
             Fill.RINGS0,
             Fill.FIBO,
         ):
-            raise ValueError(f"Unsupported option '--fill={value}' ")
+            raise ValueError(f"Unsupported option '--fill={value}'.")
         if value != self.__fill:
             self.__fill = value
             self._notify_updated_attributes("lring")
@@ -730,13 +1031,13 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def nmols(self) -> int:
-        """Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
-        Is supposed to be used with ``FIBO`` ``fill``, defaults to 0 otherwise.
+        """Number of molecules in the inner ball for 'ball' or 'ves' structures.
+        Is supposed to be used with `FIBO` `fill`, defaults to 0 otherwise.
 
         Returns
         -------
         int
-            Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+            Number of molecules in the inner ball for 'ball' or 'ves' structures.
         """
         if self.fill is not Fill.FIBO:
             return 0
@@ -744,36 +1045,40 @@ class ShapeOptions(ValidatedAttrs):
 
     @nmols.setter
     def nmols(self, value: int) -> None:
-        """Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+        """Number of molecules in the inner ball for 'ball' or 'ves' structures.
 
         Parameters
         ----------
         value : int
-            Number of molecules in the (inner) ball for 'ball' or 'ves' structures.
+            Number of molecules in the (inner) ball for 'ball' or 'ves'
+            structures.
 
         Raises
         ------
         ValueError
-            Raised if the number specified is less than required by ``dmin``/``cavr``
-            (see formula in the getter and assume ``cavr`` can'be less than ``dmin``)
+            Raised if the number specified is less than required by `dmin`/
+            `cavr` (see the formula in the getter and assume `cavr` can't be
+            less than `dmin`).
         ValueError
-            Raised if ``Fill`` is not correct to use with ``nmols``
+            Raised if `Fill` is not correct to use with `nmols`.
         ValueError
-            Raised if ``Shape`` is not correct to use with ``nmols``
+            Raised if `ShapeType` is not correct to use with `nmols`.
         """
         if value < self.MINIMUM_NMOLS:
             raise ValueError(
-                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin / Cavr constraints!"
+                f"Nmols cannot be less than {self.MINIMUM_NMOLS} due to Dmin "
+                "/ Cavr constraints!"
             )
 
         if self.fill is not Fill.FIBO:
             raise ValueError(
-                "Nmols cannot be set for Fill values other than FIBO"
+                "Nmols cannot be set for Fill values other than FIBO."
             )
 
         if not self.type.is_partially_spherical:
             raise ValueError(
-                "Nmols can only be set for a spherical or a partially spherical shape"
+                "Nmols can only be set for a spherical or a partially "
+                "spherical shape."
             )
 
         new_cavr = np.sqrt(self.dmin**2 * value / (3.04 * np.pi))
@@ -807,26 +1112,30 @@ class ShapeOptions(ValidatedAttrs):
         Raises
         ------
         ValueError
-            Raised if the number specified is less than required by ``dmin``/``cavr``
-            (see formula in the getter and assume ``cavr`` can'be less than ``dmin``)
+            Raised if the number specified is less than required by `dmin`/
+            `cavr` (see the formula in the getter and assume `cavr` can't be
+            less than `dmin`).
         ValueError
-            Raised if ``Fill`` is not correct to use with ``lring``
+            Raised if `Fill` is not correct to use with `lring`.
         ValueError
-            Raised if ``Shape`` is not correct to use with ``lring``
+            Raised if `Shape` is not correct to use with `lring`.
         """
         if value < self.MINIMUM_LRING:
             raise ValueError(
-                f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin / Cavr constraints!"
+                f"Lring cannot be less than {self.MINIMUM_LRING} due to Dmin "
+                "/ Cavr constraints!"
             )
 
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
             raise ValueError(
-                "Lring cannot be set for Fill values other than Rings or Rings0"
+                "Lring cannot be set for Fill values other than Rings or "
+                "Rings0."
             )
 
         if not self.type.is_partially_spherical:
             raise ValueError(
-                "Lring can only be set for a spherical or a partially spherical shape"
+                "Lring can only be set for a spherical or a partially "
+                "spherical shape."
             )
 
         new_cavr = self.dmin * value / (2 * np.pi)
@@ -835,133 +1144,117 @@ class ShapeOptions(ValidatedAttrs):
             self._notify_updated_attributes("cavr")
 
     @property
-    def pin(self) -> bool:
-        """Flag to create a 'pinned-through' ball or vesicle, i.e. with holes
-        on its sides (ad hoc)
+    def layers(self) -> Layers:
+        """A set of parameters to create a layered structure.
+
+        A number of (mono-)layers in the output `ves` structure and scaling
+        factors for `dmin` and `layer radii`.
 
         Returns
         -------
-        bool
-            Is a shape marked to be a 'pinned-through' ball or vesicle,
-            i.e. with holes on its sides (ad hoc)
-        """
-        return self.type.is_partially_spherical and self.type.is_pinned
-
-    @property
-    def random(self) -> bool:
-        """Flag for random population of molecular species in a multicomponent
-        structure (the only option for now)
-
-        Returns
-        -------
-        bool
-            Flag for random population of molecular species in a multicomponent
-            structure (the only option for now)
-        """
-        return self.__random
-
-    @random.setter
-    def random(self, value: bool) -> None:
-        """Flag for random population of molecular species in a multicomponent
-        structure (the only option for now)
-
-        Parameters
-        ----------
-        value : bool
-            Flag for random population of molecular species in a multicomponent
-            structure (the only option for now)
-        """
-        if not self.type.can_have_fracs:
-            self.__random = False
-            self._notify_updated_attributes("random")
-        else:
-            self.__random = value
-
-    @property
-    def layers(self) -> List[Union[int, float]]:
-        """Number of (mono-)layers in the output ``ves`` structure and scaling
-        factors for ``dmin`` and ``layer radii``
-
-        Returns
-        -------
-        Tuple[Union[int, float], ...]
-            number of (mono-)layers in the output 'ves' structure and scaling
-            factors for dmin and layer radii {1*}
+        Layers
+            An instance with the number of (mono-)layers in the output `ves`
+            structure and scaling factors for dmin and layer radii {1*}.
         """
         return self.__layers
 
     @layers.setter
-    def layers(self, value: Union[int, Collection]) -> None:
-        """number of (mono-)``layer``s in the output 'ves' structure and scaling
-        factors for dmin and ``layer ``radii {1*}
+    def layers(
+        self, value: Union[Layers, int, List[Union[float, int]]]
+    ) -> None:
+        """Setter for the parameters to create a layered structure.
+
+        Anumber of (mono-)`layer`s in the output `ves` structure and scaling
+        factors for dmin and `layer `radii {1*}.
 
         Parameters
         ----------
-        value : Union[int, List, Tuple]
-            int to set only the number of`` layer``s, iterable to set possibly
-            other values in the following order: number of ``layer``s, scaling factor
-            for ``dmin``, scaling factor for ``cavr``
+        value : Union[Layers, int, List]
+            int to set only the number of `layer`s, iterable to set possibly
+            other values in the following order: number of `layer`s, scaling
+            factor for `dmin`, scaling factor for `cavr`.
 
 
         Raises
         ------
         ValueError
-            Raised if int input is negative
+            Raised if int input is negative.
         ValueError
-            Raised if iterable input has negative values
+            Raised if iterable input has negative values.
         """
-        new_vals: List[Union[int, float]] = list(Defaults.Shape.LAYERS)
         if isinstance(value, int):
-            if value < 0:
-                raise ValueError("Layers property cannot have negative input")
-            new_vals[0] = value
+            new_layers = Layers(value)
+        elif isinstance(value, list):
+            new_layers = Layers(*value)
         else:
-            for idx, val in enumerate(value):
-                if val < 0:
-                    raise ValueError(
-                        "Layers property cannot have negative input"
-                    )
-                new_vals[idx] = val
-                if idx == 2:
-                    break
+            new_layers: Layers = value
 
-        if new_vals[0] > 1 and not (
+        if new_layers.quantity > 1 and not (
             self.type.is_vesicle and not self.type.is_pinned
         ):
-            new_vals[0] = 1
-            self._notify_updated_attributes("layers")
+            new_layers.quantity = 1
         elif (
-            new_vals[0] <= 1
+            new_layers.quantity <= 1
             and self.type.is_vesicle
             and not self.type.is_pinned
         ):
-            new_vals[0] = 2
-            self._notify_updated_attributes("layers")
+            new_layers.quantity = 2
 
-        new_vals[0] = int(new_vals[0])
-
-        self.__layers = list(new_vals)
+        self.__layers = new_layers
 
     @property
     def turns(self) -> int:
+        """A number of full turns in a 'rod'.
+
+        Stack of rings, or a band spiral (>0) {0*}.
+
+        Returns
+        -------
+        int
+            A number of full turns in a 'rod'.
+        """
         return self.__turns
 
     @turns.setter
-    def turns(self, value: int):
+    def turns(self, value: int) -> None:
+        """A setter for a number of full turns in a 'rod'.
+
+        Parameters
+        ----------
+        value : int
+            A number of full turns in a 'rod'.
+
+        Raises
+        ------
+        ValueError
+            If the value is less than 0.
+        """
         if value < 0:
-            raise ValueError("Turns can't be less than 0")
+            raise ValueError("Turns can't be less than 0.")
         self.__turns = value
 
     @property
-    def nstep(self) -> int:
-        return self.__nstep
-
-    @property
     def density_names(self) -> List[str]:
+        """A list of density names to calculate using `dens` `ShapeType`.
+
+        Default value is {NONE*}. Example: '[CH2,C,H,O]'.
+
+        Returns
+        -------
+        List[str]
+            A list of density names.
+        """
         return self.__density_names
 
     @density_names.setter
-    def density_names(self, value: Union[List[str], str]):
+    def density_names(self, value: Union[List[str], str]) -> None:
+        """A list of density names to calculate using `dens` `ShapeType`.
+
+        Parameters
+        ----------
+        value : Union[List[str], str]
+            A list of density names or a single name.
+        """
         if isinstance(value, str):
             value = [value]
         self.__density_names = value
@@ -991,195 +1284,327 @@ class ShapeOptions(ValidatedAttrs):
         return abs(self.slv_buff)
 
 
-class MoleculeOptions:
-    """Class dedicated to storing options from molecule info parsing"""
+class MoleculeOptions(ValidatedAttrs):
+    def __init__(self, shape: ShapeOptions):
+        super().__init__()
+        self._shape = shape
 
-    def __init__(self) -> None:
-        self.names: List[str] = [Defaults.Molecule.RESNM]
         self.mint: List[int] = []
         self.mext: List[int] = []
-        self.fracs: List[List[float]] = []
-        self.molids: List[int] = [Defaults.Molecule.MOLID]
-        self.npick: int = Defaults.Molecule.NPICK
-        self.sfrc = ""
-        self.norm_fracs = None
-        self.msurf = None
+        self.__fracs: List[List[float]] = []
+        self.__norm_fracs: List[List[int]] = []
+        self.__cumulative_fracs: List[List[float]] = []
+        self.__names: List[str] = [Defaults.Molecule.RESNM]
+        self.__molids: List[int] = [Defaults.Molecule.MOLID]
         self.dbkinks: List[str] = []
-        # list of elements that can produce 'kinks' due to double bounds
-        # dbkinks = ['C'] #  ['C','O','P'] # ['C','O','P']
 
     @property
-    def molid(self) -> int:
-        if not self.molids:
-            raise RuntimeError(
-                "MoleculeOptions.molids is empty, no molid to return"
-            )
-        return self.molids[0]
+    def id(self) -> int:
+        if not self.ids:
+            raise RuntimeError("molids is empty, no molid to return")
+        return self.ids[0]
 
-    @molid.setter
-    def molid(self, value: int) -> None:
-        if self.molids:
-            self.molids[0] = value
+    @id.setter
+    def id(self, value: int) -> None:
+        if self.ids:
+            self.ids[0] = value
         else:
-            self.molids.append(value)
+            self.ids.append(value)
 
     @property
     def resnm(self) -> str:
         if not self.names:
             raise RuntimeError(
-                "MoleculeOptions.names is empty, no resnm to return"
+                "The list of names is empty, no resnm to return"
             )
         return self.names[0]
 
     @resnm.setter
-    def resnm(self, value: str):
+    def resnm(self, value: str) -> None:
+        if value == "":
+            logger.warning(
+                "Empty value provided for resnm, nothing was changed"
+            )
+            return
         if self.names:
             self.names[0] = value
         else:
             self.names.append(value)
 
-    def validate(self, shape_options: ShapeOptions):
-        if self.npick != len(self.names) or self.npick != len(self.molids):
-            mpick = max(len(self.names), len(self.molids))
-            logger.info(
-                f"Number of requested unique molecules ({self.npick}) =/= "
-                f"number of given molecule names ({len(self.names)}) or "
-                f"number of given molecule indices ({len(self.molids)}) - "
-                f"setting it to {mpick}"
-            )
-            self.npick = mpick
+    @property
+    def ids(self) -> List[int]:
+        return self.__molids
 
+    @ids.setter
+    def ids(self, value: List[int]) -> None:
         if (
-            not shape_options.type.is_lattice
+            not self._shape.type.is_lattice
             and len(self.names) == 0
-            and len(self.molids) == 0
+            and len(self.ids) == 0
         ):
             raise ValueError("Either molids or rnames have to be specified")
+        self.__molids = value
 
-        if not shape_options.type.can_have_fracs:
-            self.fracs = []
+    @property
+    def names(self) -> List[str]:
+        return self.__names
 
-        sfrc = ""
-        fmax = 0
-        # AB: get a copy of the input for fractions as it's going to be adjusted below!
-        inpFracs: List[List[float]] = []
-
-        for frcs in self.fracs:
-            inpFracs.append(frcs.copy())
-        msurf = len(inpFracs)
-        logger.info(f"Species' fractions from input = {self.fracs}")
-        if msurf > shape_options.layers[0]:
-            raise ValueError(
-                f"Number of fraction sets {msurf} > {shape_options.layers[0]} "
-                f"number of (mono-)layers"
-            )
-
-        elif msurf > 0:
-            fmax = max([len(frcs) for frcs in self.fracs])
-            if fmax > self.npick:
-                raise ValueError(
-                    f"Max number of species' fractions ({fmax}) > "
-                    f"number of species to be picked ({self.npick})"
-                )
-
-            fmin = min([len(frcs) for frcs in self.fracs])
-            if fmin > 0:
-                for frcs in inpFracs:
-                    fsum = 0
-                    for frc in frcs:
-                        fsum += frc
-                    sfrc1 = "-"
-                    for i in range(0, len(frcs)):
-                        frcs[i] /= fsum
-                        sfrc += sfrc1 + str(int(frcs[i] * 100.0))
-                        sfrc1 = "x"
-                    for i in range(1, len(frcs)):
-                        frcs[i] = frcs[i - 1] + frcs[i]
-                sfrc = sfrc[1:]
-                logger.info(
-                    f"Species' fractions from input = {inpFracs} / "
-                    f"{[sum(frcs) for frcs in inpFracs]} -> '{sfrc}'"
-                )
-            else:
-                raise ValueError(
-                    f"Min number of species' fractions ({fmin}) < 2 "
-                    f"does not make sense for random placement ({self.npick})"
-                )
-
-        else:
-            msurf = 1
-            print(
-                f"Number of layers to generate msurf = {msurf} "
-                f"{len(self.fracs)} -> {self.fracs} ..."
-            )
-
+    @names.setter
+    def names(self, value: List[str]) -> None:
         unique: List[str] = []
-        for rnm in self.names:
+        for rnm in value:
             if rnm not in unique:
                 unique.append(rnm)
+        if unique != value:
+            logger.info("Duplicate names were removed from the names input")
+        self.__names = unique
 
-        self.resnm = unique[0]
-        self.names = unique
+    @property
+    def fracs(self) -> List[List[float]]:
+        return self.__fracs
 
-        self.msurf = msurf
-        self.sfrc = sfrc
-        self.norm_fracs = inpFracs
+    @fracs.setter
+    def fracs(self, value: List[List[float]]) -> None:
+        if len(value) > self._shape.layers.quantity:
+            raise ValueError(
+                f"Number of fraction sets {len(value)} > {self._shape.layers.quantity} "
+                f"number of (mono-)layers"
+            )
+        logger.info(f"Species' fractions from input = {value}")
+        self.__fracs = value
+
+        self.__norm_fracs = []
+        self.__cumulative_fracs = []
+        for layer in self.fracs:
+            layer_norm_fracs: List[float] = list(
+                map(lambda frac: frac / sum(layer), layer)
+            )
+            layer_norm_fracs_pct = list(
+                map(lambda x: int(100 * x), layer_norm_fracs)
+            )
+            self.__norm_fracs.append(layer_norm_fracs_pct)
+            self.__cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+
+        self._notify_updated_attributes("mol_msurf")
+        logger.debug(
+            f"Number of layers to generate mol_msurf = {self.msurf} "
+            f"{len(self.fracs)} -> {self.fracs} ..."
+        )
+
+    @property
+    def norm_fracs(self) -> List[List[int]]:
+        return self.__norm_fracs
+
+    @property
+    def cumulative_fracs(self) -> List[List[float]]:
+        return self.__cumulative_fracs
+
+    @property
+    def msurf(self) -> int:
+        value = len(self.fracs)
+        if value == 0:
+            value = 1
+
+        return value
 
 
-@dataclass
+class LatticeOptions:
+    """An Options class for lattice attributes.
+
+    Attributes
+    ----------
+    nlatx : int
+        lattice number in X, i.e. number of nodes in X dimension on a
+        rectangular 3D lattice
+    nlaty : int
+        lattice number in Y, i.e. number of nodes in Y dimension on a
+        rectangular 3D lattice
+    nlatz : int
+        lattice number in Z, i.e. number of nodes in Z dimension on a
+        rectangular 3D lattice
+    """
+
+    def __init__(self) -> None:
+        self.nlatx: int = Defaults.Other.NLATX
+        self.nlaty: int = Defaults.Other.NLATY
+        self.nlatz: int = Defaults.Other.NLATZ
+
+
+class MembraneOptions:
+    """An Options class for membrane attributes.
+
+    Attributes
+    ----------
+    nside : int
+        number of molecules on the side of a bilayer
+    zsep : float
+        Z distance between lipid heads
+    """
+
+    def __init__(self):
+        self.nside: int = Defaults.Membrane.NSIDE
+        self.zsep: float = Defaults.Membrane.ZSEP
+
+
+class FlagOptions:
+    """An Options class for flag attributes.
+
+    Attributes
+    ----------
+    fxz : bool
+        use 'XZ-flattened' initial molecule orientation to minimise its 'spread'
+        along Y axis
+    rev : bool
+        reverse 'internal' <-> 'external' atom indexing in each of the
+        picked-up molecules
+    wav : bool
+        Reserved (to be defined)
+    alignz : bool
+        Align initial molecule configuration along Z axis (only valid with
+        'smiles' input for shape)
+    inpbox : bool
+        Flag for box dimensions or a cell matrix read from a separate input
+        file 'shape.box'
+    """
+
+    def __init__(self):
+        self.fxz: bool = Defaults.Flags.FXZ
+        self.rev: bool = Defaults.Flags.REV
+        self.wav: bool = Defaults.Flags.WAV
+        self.alignz: bool = Defaults.Flags.ALIGNZ
+        self.inpbox: bool = Defaults.Flags.INPBOX
+
+
+class AngleOptions:
+    """An Options class for angle attributes.
+
+    Attributes
+    ----------
+    alpha : float
+        initial azimuth angle (in XY plane), for molecules on the 'equator'
+        ring (0,...,360)
+    theta : float
+        initial altitude angle (w.r.t. OZ axis), for molecules on the 'equator'
+        ring (0,...,180)
+    """
+
+    def __init__(self):
+        self.alpha: float = Defaults.Angle.ALPHA
+        self.theta: float = Defaults.Angle.THETA
+
+
 class InputOptions:
     """Class dedicated to storing options for input handling"""
 
-    path: str = Defaults.Input.PATH
-    file: str = Defaults.Input.FILE
-    base: Union[str, None] = Defaults.Input.BASE
-    ext: Union[str, None] = Defaults.Input.EXT
-    box: Union[str, None] = Defaults.Input.BOX
-    is_base: bool = Defaults.Input.IS_BASE
-    smiles: bool = Defaults.Flags.SMILES
-    rems_inp: List = field(default_factory=list)
+    def __init__(self) -> None:
+        """Constructor method"""
+        self._ext: str = Defaults.Input.EXT
+        self._base: str = Defaults.Input.BASE
+        self._path: str = Defaults.Input.PATH
 
     @property
-    def full_path(self):
-        return f"{self.path}/{self.file}"
+    def full_path(self) -> str:
+        return os.path.join(self.path, self.file)
 
-    def validate(self, shape_options: ShapeOptions):
-        iext = self.file[-4:]
+    @property
+    def path(self) -> str:
+        return self._path
+
+    @path.setter
+    def path(self, value: str) -> None:
+        if not os.path.isdir(value):
+            raise ValueError(f"Directory not found: '{value}'")
+        self._path = value
+
+    @property
+    def file(self) -> str:
+        return f"{self._base}{self._ext}"
+
+    @file.setter
+    def file(self, value: str) -> None:
+        if len(value) == 0:
+            logger.info("Empty file name provided for InputOptions, ignored")
+            return
+
+        self.base, self.ext = os.path.splitext(value)
+
+        logger.info(f"User-provided input file name '{self.file}'")
         if self.file[:6] != CONFIG_BASE and self.file[:5] != FIELD_BASE:
-            logger.debug(f"Input file extension: '{iext}'")
+            logger.debug(f"Input file extension: '{self.ext}'")
+
+    @property
+    def base(self) -> str:
+        return self._base
+
+    @base.setter
+    def base(self, value: str) -> None:
+        if len(value) > 4 and value[-4:] in INPUT_EXTENTIONS:
+            raise ValueError(
+                f"Inconsistent input for input file name base"
+                f" and extension: '{value}' + '{self._ext}'"
+            )
+        self._base = value
+
+    @property
+    def ext(self) -> str:
+        return self._ext
+
+    @ext.setter
+    def ext(self, value: str) -> None:
+        if len(value) == 0:
+            logger.info("User provided an empty extension")
+            self._ext = value
+            return
+
+        if value[0] != ".":
+            value = f".{value}"
+
+        value = value.lower()
+
         if (
-            (iext not in INPUT_EXTENTIONS)
-            and self.file[:6] != CONFIG_BASE
-            and self.file[:5] != FIELD_BASE
+            (value not in INPUT_EXTENTIONS)
+            and not self.is_config
+            and not self.is_field
         ):
-            if iext[1] == ".":
-                message = (
-                    f"Unsupported input extension: '{iext}' [.xyz/.pdb/.gro; "
-                    "optional .dlp/.dlm for DL_POLY/DL_MESO {CONFIG_BASE}/{FIELD_BASE}]"
-                )
-            else:
-                message = (
-                    f"Unsupported input file-name: '{self.file}' [no extension"
-                    " => DL_POLY/DL_MESO '{CONFIG_BASE}', DL_MESO '{FIELD_BASE}']"
-                )
-            raise ValueError(message)
-        # else :
-        #   print(f"Using input file: '"+finp+"'\n")
+            raise ValueError(
+                f"Unsupported input extension: '{value}' [.xyz/.pdb/.gro; "
+                "optional .dlp/.dlm for DL_POLY/DL_MESO"
+                f" {CONFIG_BASE}/{FIELD_BASE}]"
+            )
 
-        if iext == SSML:
-            if shape_options.type.is_smiles:
-                self.smiles = True
-            else:
-                raise ValueError(
-                    f"Unsupported input file-name: '{self.file}' for shape "
-                    f"'{shape_options.type}' - try '-i smiles.sml -s smiles' ...\n"
-                )
+        self._ext = value
 
-        if not os.path.isdir(self.path):
-            raise RuntimeError(f"Directory not found: '{self.path}'")
+    @property
+    def is_smiles(self) -> bool:
+        return self.ext == SSML
 
-        if not os.path.isfile(self.full_path):
-            raise RuntimeError(f"input file not found: '{self.full_path}'")
+    @property
+    def is_gro(self) -> bool:
+        return self.ext == SGRO
+
+    @property
+    def is_xyz(self) -> bool:
+        return self.ext == SXYZ
+
+    @property
+    def is_pdb(self) -> bool:
+        return self.ext == SPDB
+
+    @property
+    def is_dlp(self) -> bool:
+        return self.ext == SDLP
+
+    @property
+    def is_dlm(self) -> bool:
+        return self.ext == SDLM
+
+    @property
+    def is_config(self) -> bool:
+        return self.base[:6] == CONFIG_BASE
+
+    @property
+    def is_field(self) -> bool:
+        return self.base[:5] == FIELD_BASE
 
 
 class OutputOptions:
@@ -1187,9 +1612,9 @@ class OutputOptions:
 
     def __init__(self) -> None:
         """Constructor method"""
-        self._ext = Defaults.Output.EXT
-        self._base = Defaults.Output.BASE
-        self._path = Defaults.Output.PATH
+        self._ext: str = Defaults.Output.EXT
+        self._base: str = Defaults.Output.BASE
+        self._path: str = Defaults.Output.PATH
         self.must_add_suffixes: bool = Defaults.Output.MUST_ADD_SUFFIXES
 
     @property
@@ -1307,19 +1732,49 @@ class Options:
         self,
         shape: Union[None, ShapeOptions] = None,
         mol: Union[None, MoleculeOptions] = None,
+        lat: Union[None, LatticeOptions] = None,
+        memb: Union[None, MembraneOptions] = None,
+        flag: Union[None, FlagOptions] = None,
+        ang: Union[None, AngleOptions] = None,
         inp: Union[None, InputOptions] = None,
         out: Union[None, OutputOptions] = None,
     ) -> None:
-        self.shape: ShapeOptions = ShapeOptions() if shape is None else shape
-        self.molecule: MoleculeOptions = (
-            MoleculeOptions() if mol is None else mol
-        )
-        self.input: InputOptions = InputOptions() if inp is None else inp
-        self.output: OutputOptions = OutputOptions() if out is None else out
+        self.shape = ShapeOptions() if shape is None else shape
+        self.molecule = MoleculeOptions(self.shape) if mol is None else mol
+        self.lattice = LatticeOptions() if lat is None else lat
+        self.membrane = MembraneOptions() if memb is None else memb
+        self.flag = FlagOptions() if flag is None else flag
+        self.angle = AngleOptions() if ang is None else ang
+        self.input = InputOptions() if inp is None else inp
+        self.output = OutputOptions() if out is None else out
 
-    def validate(self):
-        self.input.validate(self.shape)
-        self.molecule.validate(self.shape)
+        val = Validator()
+        val.set_dependency("name", "type", self.shape.type, self.shape)
+        val.set_dependency("type", "dmin", self.shape)
+        val.set_dependency("type", "cavr", self.shape)
+        val.set_dependency("quantity", "layers", self.shape.layers, self.shape)
+        val.set_dependency(
+            "cavr_scaling", "layers", self.shape.layers, self.shape
+        )
+        val.set_dependency(
+            "dmin_scaling", "layers", self.shape.layers, self.shape
+        )
+        val.set_dependency("type", "layers", self.shape)
+        val.set_dependency("type", "fill", self.shape)
+        val.set_dependency("type", "names", self.shape, self.molecule)
+        val.set_dependency("type", "ids", self.shape, self.molecule)
+        val.set_dependency("layers", "fracs", self.shape, self.molecule)
+        val.set_dependency("fill", "cavr", self.shape)
+        val.set_dependency("dmin", "cavr", self.shape)
+        val.set_dependency("names", "ids", self.molecule)
+        self.validator = val
+
+    @property
+    def attributes_are_valid(self) -> bool:
+        return (
+            len(self.shape.invalid_attributes) == 0
+            and len(self.molecule.invalid_attributes) == 0
+        )
 
 
 class OptionsSerDes:
@@ -1327,23 +1782,14 @@ class OptionsSerDes:
 
     @staticmethod
     def serialize(
-        shape_options: ShapeOptions,
-        input_options: InputOptions,
-        output_options: OutputOptions,
-        mol_options: MoleculeOptions,
+        opts: Options,
     ) -> Dict[str, Any]:
         """Serialize options objects
 
         Parameters
         ----------
-        shape_options : ShapeOptions
-            shape options
-        input_options : InputOptions
-            input options
-        output_options : OutputOptions
-            output options
-        mol_options : MoleculeOptions
-            molecule options
+        opts : Options
+            container for Options classes
 
         Returns
         -------
@@ -1351,79 +1797,74 @@ class OptionsSerDes:
             Serealized data from options objects
         """
         return {
-            sdk.INPUT: {
-                sdk.Input.PATH: input_options.path,
-                sdk.Input.FILE: input_options.file,
-                sdk.Input.BASE: input_options.base,
-                sdk.Input.EXT: input_options.ext,
-                sdk.Input.BOX: input_options.box,
-                sdk.Input.IS_BASE: input_options.is_base,
+            keys.INPUT: {
+                keys.Input.PATH: opts.input.path,
+                keys.Input.FILE: opts.input.file,
+                keys.Input.BASE: opts.input.base,
+                keys.Input.EXT: opts.input.ext,
             },
-            sdk.OUTPUT: {
-                sdk.Output.PATH: output_options.path,
-                sdk.Output.FILE: output_options.file
-                if not output_options.must_add_suffixes
+            keys.OUTPUT: {
+                keys.Output.PATH: opts.output.path,
+                keys.Output.FILE: opts.output.file
+                if not opts.output.must_add_suffixes
                 else None,
-                sdk.Output.BASE: output_options.base,
-                sdk.Output.EXT: output_options.ext,
-                sdk.Output.IS_BASE: output_options.must_add_suffixes,
+                keys.Output.BASE: opts.output.base,
+                keys.Output.EXT: opts.output.ext,
+                keys.Output.IS_BASE: opts.output.must_add_suffixes,
             },
-            sdk.MOLECULE: {
-                sdk.Molecule.RESNM: mol_options.resnm,
-                sdk.Molecule.NAMES: mol_options.names,
-                sdk.Molecule.MINT: mol_options.mint,
-                sdk.Molecule.MEXT: mol_options.mext,
-                sdk.Molecule.FRACS: mol_options.fracs,
-                sdk.Molecule.MOLIDS: mol_options.molids,
-                sdk.Molecule.MOLID: mol_options.molid,
-                sdk.Molecule.NPICK: mol_options.npick,
+            keys.MOLECULE: {
+                keys.Molecule.RESNM: opts.molecule.resnm,
+                keys.Molecule.NAMES: opts.molecule.names,
+                keys.Molecule.MINT: opts.molecule.mint,
+                keys.Molecule.MEXT: opts.molecule.mext,
+                keys.Molecule.FRACS: opts.molecule.fracs,
+                keys.Molecule.MOLIDS: opts.molecule.ids,
+                keys.Molecule.MOLID: opts.molecule.id,
             },
-            sdk.SHAPE: {
-                sdk.Shape.TYPE: str(shape_options.type).lower(),
-                sdk.Shape.CAVR: shape_options.cavr,
-                sdk.Shape.LRING: shape_options.lring,
-                sdk.Shape.TURNS: shape_options.turns,
-                sdk.Shape.NMOLS: shape_options.nmols,
-                sdk.Shape.LAYERS: list(map(int, shape_options.layers)),
-                sdk.Shape.NSTEP: shape_options.nstep,
-                sdk.Shape.FILL: shape_options.fill.name.lower(),
-                sdk.Shape.ORIGIN: shape_options.origin.name.lower(),
-                sdk.Shape.OFFSET: shape_options.offset,
+            keys.SHAPE: {
+                keys.Shape.TYPE: str(opts.shape.type).lower(),
+                keys.Shape.CAVR: opts.shape.cavr,
+                keys.Shape.LRING: opts.shape.lring,
+                keys.Shape.TURNS: opts.shape.turns,
+                keys.Shape.NMOLS: opts.shape.nmols,
+                keys.Shape.LAYERS: list(map(int, opts.shape.layers.as_list)),
+                keys.Shape.FILL: opts.shape.fill.name.lower(),
+                keys.Shape.ORIGIN: opts.shape.origin.name.lower(),
+                keys.Shape.OFFSET: opts.shape.offset,
             },
-            sdk.ANGLE: {
-                sdk.Angle.ALPHA: shape_options.alpha,
-                sdk.Angle.THETA: shape_options.theta,
+            keys.ANGLE: {
+                keys.Angle.ALPHA: opts.angle.alpha,
+                keys.Angle.THETA: opts.angle.theta,
             },
-            sdk.MEMBRANE: {
-                sdk.Membrane.NSIDE: shape_options.nside,
-                sdk.Membrane.ZSEP: int(shape_options.zsep),
+            keys.MEMBRANE: {
+                keys.Membrane.NSIDE: opts.membrane.nside,
+                keys.Membrane.ZSEP: int(opts.membrane.zsep),
             },
-            sdk.OTHER: {
-                sdk.Other.MIN_DIST: shape_options.dmin,
-                sdk.Other.SLV_BUFF: shape_options.slv_buff,
-                sdk.Other.NLATT: shape_options.nlatx
+            keys.OTHER: {
+                keys.Other.MIN_DIST: opts.shape.dmin,
+                keys.Other.SLV_BUFF: opts.shape.slv_buff,
+                keys.Other.NLATT: opts.lattice.nlatx
                 if (
-                    shape_options.nlatx
-                    == shape_options.nlaty
-                    == shape_options.nlatz
+                    opts.lattice.nlatx
+                    == opts.lattice.nlaty
+                    == opts.lattice.nlatz
                 )
                 else Defaults.Other.NLATT,
-                sdk.Other.NLATX: shape_options.nlatx,
-                sdk.Other.NLATY: shape_options.nlaty,
-                sdk.Other.NLATZ: shape_options.nlatz,
-                sdk.Other.LDPD: shape_options.ldpd,
+                keys.Other.NLATX: opts.lattice.nlatx,
+                keys.Other.NLATY: opts.lattice.nlaty,
+                keys.Other.NLATZ: opts.lattice.nlatz,
+                keys.Other.LDPD: opts.shape.ldpd,
             },
-            sdk.FLAGS: {
-                sdk.Flags.FXZ: shape_options.fxz,
-                sdk.Flags.REV: shape_options.rev,
-                sdk.Flags.PIN: shape_options.pin,
-                sdk.Flags.WAV: shape_options.wav,
-                sdk.Flags.ALIGNZ: shape_options.alignz,
-                sdk.Flags.SMILES: input_options.smiles,
-                sdk.Flags.INPBOX: shape_options.inpbox,
-                sdk.Flags.RANDOM: shape_options.random,
+            keys.FLAGS: {
+                keys.Flags.FXZ: opts.flag.fxz,
+                keys.Flags.REV: opts.flag.rev,
+                keys.Flags.PIN: opts.shape.type.is_pinned,
+                keys.Flags.WAV: opts.flag.wav,
+                keys.Flags.ALIGNZ: opts.flag.alignz,
+                keys.Flags.SMILES: opts.input.is_smiles,
+                keys.Flags.INPBOX: opts.flag.inpbox,
             },
-            sdk.DENSITY: {sdk.Density.NAMES: shape_options.density_names},
+            keys.DENSITY: {keys.Density.NAMES: opts.shape.density_names},
         }
 
     @classmethod
@@ -1436,20 +1877,12 @@ class OptionsSerDes:
 
         Parameters
         ----------
-        shape_options : ShapeOptions
+        opts : Options
             shape options
-        input_options : InputOptions
-            input options
-        output_options : OutputOptions
-            output options
-        mol_options : MoleculeOptions
-            molecule options
         file_name : str, optional
             yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
         """
-        options = cls.serialize(
-            opts.shape, opts.input, opts.output, opts.molecule
-        )
+        options = cls.serialize(opts)
 
         if os.path.isfile(file_name):
             logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
@@ -1457,9 +1890,8 @@ class OptionsSerDes:
         with open(file_name, "w", encoding="utf-8") as fstream:
             yaml.dump(options, fstream, default_flow_style=False)
 
-    @classmethod
+    @staticmethod
     def deserialize(
-        cls,
         options: Dict[str, Any],
     ) -> Options:
         """Deserialize a dict into different options objects
@@ -1474,130 +1906,124 @@ class OptionsSerDes:
         Options
             a container for options objects
         """
-        input = options.get(sdk.INPUT, {})
-        input_options = InputOptions(
-            path=input.get(sdk.Input.PATH),
-            file=input.get(sdk.Input.FILE),
-            base=input.get(sdk.Input.BASE),
-            ext=input.get(sdk.Input.EXT),
-            box=input.get(sdk.Input.BOX),
-            is_base=input.get(sdk.Input.IS_BASE),
-        )
+        opts = Options()
 
-        output = options.get(sdk.OUTPUT, {})
-        output_options = OutputOptions()
-        output_options.path = output.get(sdk.Output.PATH)
-        output_options.base = output.get(sdk.Output.BASE)
-        output_options.ext = output.get(sdk.Output.EXT)
-        file = output.get(sdk.Output.FILE)
+        input = options.get(keys.INPUT, {})
+        input_path = input.get(keys.Input.PATH, Defaults.Input.PATH)
+        if input_path is not None:
+            opts.input.path = input_path
+        input_file = input.get(keys.Input.FILE, Defaults.Input.FILE)
+        if input_file is not None:
+            opts.input.file = input_file
+        input_base = input.get(keys.Input.BASE, Defaults.Input.BASE)
+        if input_base is not None:
+            opts.input.base = input_base
+        input_ext = input.get(keys.Input.EXT, Defaults.Input.EXT)
+        if input_ext is not None:
+            opts.input.ext = input_ext
+
+        output = options.get(keys.OUTPUT, {})
+        output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)
+        if output_path is not None:
+            opts.output.path = output_path
+        output_base = output.get(keys.Output.BASE, Defaults.Output.BASE)
+        if output_base is not None:
+            opts.output.base = output_base
+        output_ext = output.get(keys.Output.EXT, Defaults.Output.EXT)
+        if output_ext is not None:
+            opts.output.ext = output_ext
+        file = output.get(keys.Output.FILE, Defaults.Output.FILE)
         if file is not None:
-            output_options.file = file
-            output_options.must_add_suffixes = False
+            opts.output.file = file
+            opts.output.must_add_suffixes = False
         else:
-            output_options.must_add_suffixes = output.get(sdk.Output.IS_BASE)
+            opts.output.must_add_suffixes = output.get(
+                keys.Output.IS_BASE, Defaults.Output.IS_BASE
+            )
 
-        molecule: Dict[str, Any] = options.get(sdk.MOLECULE, {})
-        mol_options = MoleculeOptions()
-        mol_options.names = molecule.get(
-            sdk.Molecule.NAMES, [Defaults.Molecule.RESNM]
+        molecule: Dict[str, Any] = options.get(keys.MOLECULE, {})
+        opts.molecule.names = molecule.get(
+            keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
         )
-        mol_options.mint = molecule.get(
-            sdk.Molecule.MINT, Defaults.Molecule.MINT
+        opts.molecule.mint = molecule.get(
+            keys.Molecule.MINT, Defaults.Molecule.MINT
         )
-        mol_options.mext = molecule.get(
-            sdk.Molecule.MEXT, Defaults.Molecule.MEXT
+        opts.molecule.mext = molecule.get(
+            keys.Molecule.MEXT, Defaults.Molecule.MEXT
         )
-        mol_options.fracs = molecule.get(
-            sdk.Molecule.FRACS, Defaults.Molecule.FRACS
+        opts.molecule.fracs = molecule.get(
+            keys.Molecule.FRACS, Defaults.Molecule.FRACS
         )
-        mol_options.molids = molecule.get(
-            sdk.Molecule.MOLIDS, [Defaults.Molecule.MOLID]
-        )
-        mol_options.npick = molecule.get(
-            sdk.Molecule.NPICK, Defaults.Molecule.NPICK
+        opts.molecule.ids = molecule.get(
+            keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID]
         )
 
-        shape_options = ShapeOptions()
-        shape = options.get(sdk.SHAPE, {})
-        if shape.get(sdk.Shape.TYPE):
-            shape_options.type = ShapeType(shape.get(sdk.Shape.TYPE))
-        shape_options.cavr = shape.get(sdk.Shape.CAVR, Defaults.Shape.CAVR)
-        shape_options.turns = shape.get(sdk.Shape.TURNS, Defaults.Shape.TURNS)
-        layers = shape.get(sdk.Shape.LAYERS, Defaults.Shape.LAYERS)
+        shape = options.get(keys.SHAPE, {})
+        if shape.get(keys.Shape.TYPE):
+            opts.shape.type = ShapeType(shape.get(keys.Shape.TYPE))
+        opts.shape.cavr = shape.get(keys.Shape.CAVR, Defaults.Shape.CAVR)
+        opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
+        layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        shape_options.layers = layers
-        if shape.get(sdk.Shape.FILL):
-            shape_options.fill = Fill[shape.get(sdk.Shape.FILL).upper()]
-        if shape.get(sdk.Shape.ORIGIN):
-            shape_options.origin = ShapeOrigin[
-                shape.get(sdk.Shape.ORIGIN).upper()
+        opts.shape.layers = layers
+        if shape.get(keys.Shape.FILL):
+            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
+        if shape.get(keys.Shape.ORIGIN):
+            opts.shape.origin = ShapeOrigin[
+                shape.get(keys.Shape.ORIGIN).upper()
             ]
-        shape_options.offset = shape.get(
-            sdk.Shape.OFFSET, Defaults.Shape.OFFSET
+        opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)
+
+        angle = options.get(keys.ANGLE, {})
+        opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
+        opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
+
+        membrane = options.get(keys.MEMBRANE, {})
+        opts.membrane.nside = membrane.get(
+            keys.Membrane.NSIDE, Defaults.Membrane.NSIDE
+        )
+        opts.membrane.zsep = float(
+            membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)
         )
 
-        angle = options.get(sdk.ANGLE, {})
-        shape_options.alpha = angle.get(sdk.Angle.ALPHA, Defaults.Angle.ALPHA)
-        shape_options.theta = angle.get(sdk.Angle.THETA, Defaults.Angle.THETA)
-
-        membrane = options.get(sdk.MEMBRANE, {})
-        shape_options.nside = membrane.get(
-            sdk.Membrane.NSIDE, Defaults.Membrane.NSIDE
+        other = options.get(keys.OTHER, {})
+        opts.shape.dmin = other.get(
+            keys.Other.MIN_DIST, Defaults.Other.MIN_DIST
         )
-        shape_options.zsep = float(
-            membrane.get(sdk.Membrane.ZSEP, Defaults.Membrane.ZSEP)
+        opts.shape.slv_buff = other.get(
+            keys.Other.SLV_BUFF, Defaults.Other.SLV_BUFF
         )
-
-        other = options.get(sdk.OTHER, {})
-        shape_options.dmin = other.get(
-            sdk.Other.MIN_DIST, Defaults.Other.MIN_DIST
-        )
-        shape_options.slv_buff = other.get(
-            sdk.Other.SLV_BUFF, Defaults.Other.SLV_BUFF
-        )
-        if (nl := other.get(sdk.Other.NLATT, Defaults.Other.NLATT)) > 0:
-            shape_options.nlatx = nl
-            shape_options.nlaty = nl
-            shape_options.nlatz = nl
+        if (nl := other.get(keys.Other.NLATT, Defaults.Other.NLATT)) > 0:
+            opts.lattice.nlatx = nl
+            opts.lattice.nlaty = nl
+            opts.lattice.nlatz = nl
         else:
-            shape_options.nlatx = other.get(
-                sdk.Other.NLATX, Defaults.Other.NLATX
+            opts.lattice.nlatx = other.get(
+                keys.Other.NLATX, Defaults.Other.NLATX
             )
-            shape_options.nlaty = other.get(
-                sdk.Other.NLATY, Defaults.Other.NLATY
+            opts.lattice.nlaty = other.get(
+                keys.Other.NLATY, Defaults.Other.NLATY
             )
-            shape_options.nlatz = other.get(
-                sdk.Other.NLATZ, Defaults.Other.NLATZ
+            opts.lattice.nlatz = other.get(
+                keys.Other.NLATZ, Defaults.Other.NLATZ
             )
-        shape_options.ldpd = other.get(sdk.Other.LDPD, Defaults.Other.LDPD)
+        opts.shape.ldpd = other.get(keys.Other.LDPD, Defaults.Other.LDPD)
 
-        flags = options.get(sdk.FLAGS, {})
-        shape_options.fxz = flags.get(sdk.Flags.FXZ, Defaults.Flags.FXZ)
-        shape_options.rev = flags.get(sdk.Flags.REV, Defaults.Flags.REV)
-        shape_options.wav = flags.get(sdk.Flags.WAV, Defaults.Flags.WAV)
-        shape_options.alignz = flags.get(
-            sdk.Flags.ALIGNZ, Defaults.Flags.ALIGNZ
-        )
-        input_options.smiles = flags.get(
-            sdk.Flags.SMILES, Defaults.Flags.SMILES
-        )
-        shape_options.inpbox = flags.get(
-            sdk.Flags.INPBOX, Defaults.Flags.INPBOX
-        )
-        shape_options.random = flags.get(
-            sdk.Flags.RANDOM, Defaults.Flags.RANDOM
+        flags = options.get(keys.FLAGS, {})
+        opts.flag.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
+        opts.flag.rev = flags.get(keys.Flags.REV, Defaults.Flags.REV)
+        opts.flag.wav = flags.get(keys.Flags.WAV, Defaults.Flags.WAV)
+        opts.flag.alignz = flags.get(keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
+        opts.flag.inpbox = flags.get(keys.Flags.INPBOX, Defaults.Flags.INPBOX)
+
+        density = options.get(keys.DENSITY, {})
+
+        opts.shape.density_names = density.get(
+            keys.Density.NAMES, Defaults.Density.NAMES
         )
 
-        density = options.get(sdk.DENSITY, {})
-
-        shape_options.density_names = density.get(
-            sdk.Density.NAMES, Defaults.Density.NAMES
-        )
-
-        return Options(
-            shape_options, mol_options, input_options, output_options
-        )
+        return opts
 
     @classmethod
     def read_validated_yaml(

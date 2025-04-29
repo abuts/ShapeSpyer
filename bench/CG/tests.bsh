@@ -115,7 +115,7 @@ if [ -f ${FOUT} ] ; then
   rm -v ${FOUT} *log
 fi
 
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2gro.log
+${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
 
 #[[ $? -gt 0 ]] && exit 1
 

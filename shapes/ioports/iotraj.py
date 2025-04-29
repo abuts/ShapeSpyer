@@ -35,7 +35,8 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import IO, Dict, Iterator, Union, List, Type, Tuple
 
-from shapes.ioports.ioframe import Frame, CellParameters
+from shapes.stage.protovector import Vec3
+from shapes.ioports.ioframe import Frame, DCDFrame, CellParameters
 from shapes.ioports.iofiles import ioFile
 
 
@@ -191,6 +192,27 @@ class Trajectory(ioFile, ABC):
 
         return trajectory_class(fpath, mode)
 
+    # @property
+    # @abstractmethod
+    # def cell_params(self) -> CellParameters:
+    #     """
+    #     Get the unit cell parameters.
+    #
+    #     Returns
+    #     -------
+    #     CellParameters
+    #         An instance of CellParameters class
+    #     """
+    #     pass
+    #
+    # @cell_params.setter
+    # @abstractmethod
+    # def cell_params(self) -> None:
+    #     """
+    #     Set the unit cell parameters.
+    #     """
+    #     pass
+
     @property
     @abstractmethod
     def number_of_atoms(self) -> int:
@@ -262,7 +284,7 @@ class Trajectory(ioFile, ABC):
             Iterator yielding cell parameters and coordinates for each frame
         """
         for frame in self._frames:
-            yield frame.cell_parameters, frame.coordinates
+            yield frame.cell_params, frame.coordinates
 
     def __getitem__(self, index: Union[int, slice]) -> Union[Frame, List[Frame]]:
         """
@@ -305,7 +327,7 @@ class Trajectory(ioFile, ABC):
         -------
         Dict[str, float]
             Dictionary containing:
-            - 'mean': Average volume
+            - 'avr': Average volume
             - 'std': Standard deviation
             - 'min': Minimum volume
             - 'max': Maximum volume
@@ -324,8 +346,8 @@ class Trajectory(ioFile, ABC):
 class DCDTrajectory(Trajectory):
     """
     DCD-specific trajectory implementation.
-    
-    Handles reading and writing of DCD. Implements all methods required 
+
+    Handles reading and writing of DCD. Implements all methods required
     by the Trajectory base class.
     """
 
@@ -336,7 +358,7 @@ class DCDTrajectory(Trajectory):
     NUM_COORDINATE_DIMENSIONS: int = 3
     CELL_PARAMETER_COUNT: int = 6
     BYTES_PER_CELL_PARAMETER: int = 8
-    
+
     # Fortran record and endian constants
     EXPECTED_ENDIAN_MARKER: int = 84
     COORDINATE_FORMAT_ID: bytes = b'CORD'
@@ -370,7 +392,7 @@ class DCDTrajectory(Trajectory):
     def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
         """
         Initialise DCD-specific attributes.
-        
+
         Parameters
         ----------
         fpath : Union[str, Path]
@@ -381,8 +403,17 @@ class DCDTrajectory(Trajectory):
         self._fpath = Path(fpath)
         self._fmode = mode
         self._fio = None  # File handle
-        self._is_big_endian: bool = None  # Endianness flag
-        self._number_of_atoms: int = 0    # Number of atoms per frame
+        self._is_big_endian:   bool = False  # Endianness flag
+        self._number_of_frames: int = 0
+        self._number_of_atoms:  int = 0  # Number of atoms, same for all frames
+        self._num_fixed_atoms:  int = 0  # Number of fixed atoms, same for all frames
+        self._num_free_atoms:   int = 0  # Number of free atoms, same for all frames
+        self._num_step_beg: int = 0
+        self._num_step_end: int = 0
+        self._num_step_skp: int = 1
+        self._is_cell_var:  int = 1
+        self._timestep: float = 1.0
+        self._cell_params = CellParameters()
 
         if self._fpath.suffix.lower() != ".dcd":
             raise ValueError(f"Unsupported file extension: {self._fpath.suffix}")
@@ -395,14 +426,104 @@ class DCDTrajectory(Trajectory):
             self.read()
 
     @property
-    def number_of_atoms(self) -> int:
-        """Get total number of atoms."""
-        return self._number_of_atoms
+    def cell_params(self) -> CellParameters:
+        """
+        Get the unit cell parameters.
+
+        Returns
+        -------
+        CellParameters
+            An instance of CellParameters class
+        """
+        return self._cell_params
+
+    @cell_params.setter
+    def cell_params(self,
+                    cell_pars: CellParameters or
+                               dict or list or
+                               np.ndarray or Vec3 = None) -> None:
+        """
+        Set the unit cell parameters.
+        """
+        if isinstance(cell_pars, CellParameters):
+            self._cell_params = cell_pars
+        elif isinstance(cell_pars, dict):
+            self._cell_params = CellParameters.from_dict(cell_pars)
+        elif(isinstance(cell_pars, list) or
+             isinstance(cell_pars, np.ndarray)
+            ):
+            self._cell_params.a = cell_pars[0]
+            self._cell_params.b = cell_pars[1]
+            self._cell_params.c = cell_pars[2]
+            if len(cell_pars) == 3:
+                self._cell_params.alpha = 90.0
+                self._cell_params.beta  = 90.0
+                self._cell_params.gamma = 90.0
+            elif len(cell_pars) == 6:
+                self._cell_params.alpha = cell_pars[3]
+                self._cell_params.beta  = cell_pars[4]
+                self._cell_params.gamma = cell_pars[5]
+            elif len(cell_pars) == 7:
+                self._cell_params.alpha = cell_pars[3]
+                self._cell_params.beta = cell_pars[4]
+                self._cell_params.gamma = cell_pars[5]
+                self._cell_params.time = cell_pars[6]
+            else:
+                raise ValueError(f"CellParameters input length = {cell_pars}, "
+                                 f"must have exactly 3 or 6 cell elements "
+                                 f"and optionally time in the 7-th place.")
+        elif isinstance(cell_pars, Vec3):
+            self._cell_params.a = cell_pars[0]
+            self._cell_params.b = cell_pars[1]
+            self._cell_params.c = cell_pars[2]
+            self._cell_params.alpha = 90.0
+            self._cell_params.beta  = 90.0
+            self._cell_params.gamma = 90.0
+            self._cell_params.time = 0.0
+        else:
+            raise ValueError(f"CellParameters invalid input type = {type(cell_pars)}!"
+                             f"Must be either dict, list, np.ndarray or Vec3 instance")
+    # end of cell_params.setter()
 
     @property
     def number_of_frames(self) -> int:
         """Get total number of frames."""
         return len(self._frames)
+
+    @property
+    def number_of_atoms(self) -> int:
+        """Get total number of atoms."""
+        return self._number_of_atoms
+
+    @property
+    def num_fixed_atoms(self) -> int:
+        """Get number of fixed atoms."""
+        return self._num_fixed_atoms
+
+    @property
+    def num_free_atoms(self) -> int:
+        """Get number of free atoms."""
+        return self._num_free_atoms
+
+    @property
+    def num_step_beg(self) -> int:
+        """Get index of first frame."""
+        return self._num_step_beg
+
+    @property
+    def num_step_end(self) -> int:
+        """Get index of last frame."""
+        return self._num_step_end
+
+    @property
+    def num_step_skp(self) -> int:
+        """Get number of steps skipped between frames."""
+        return self._num_step_skp
+
+    @property
+    def timestep(self) -> int:
+        """Get timestep."""
+        return self._timestep
 
     def read_header(self) -> None:
         """
@@ -417,189 +538,13 @@ class DCDTrajectory(Trajectory):
     def read(self) -> None:
         """
         Read the entire trajectory.
-        
+
         Opens the DCD file, reads header information and all frames.
         Stores frames internally for later access.
         """
         with open(self._fpath, "rb") as self._fio:
             self._read_header()
             self._read_frames()
-
-    def write(self, frames: List[Frame]) -> None:
-        """
-        Write frames to DCD file.
-
-        Parameters
-        ----------
-        frames : List[Frame]
-            List of Frame objects to write
-            
-        Raises
-        ------
-        IOError
-            If file not opened in write mode
-        ValueError
-            If no frames provided or inconsistent atom counts
-        """
-        if self._fmode != "w":
-            raise IOError("File not opened in write mode")
-
-        if not frames:
-            raise ValueError("No frames provided to write")
-
-        # Set number of atoms from first frame
-        self._number_of_atoms = len(frames[0].coordinates)
-        
-        # Verify all frames have same number of atoms
-        if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
-            raise ValueError("All frames must have the same number of atoms")
-        
-        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
-        
-        # Open file and write data
-        with open(self._fpath, "wb") as fout:
-            self._write_dcd_header(fout, len(frames))
-            for frame in frames:
-                self._write_frame(fout, frame)
-
-    def add_frame(self, frame) -> None:
-        self.frames.append(frame)
-
-    def _write_dcd_header(self, fout, num_frames: int) -> None:
-        """
-        Write the DCD file header.
-
-        Parameters
-        ----------
-        fout : file object
-            Open file handle in binary write mode
-        num_frames : int
-            Number of frames to write
-        """
-        # First record: simulation parameters
-        rec1_data = []
-        rec1_data.extend([ord(c) for c in "CORD"])  # File type identifier
-        rec1_data.extend([
-            num_frames,  # Number of frames in file
-            0,           # Starting timestep
-            1,           # Timestep frequency
-            num_frames,  # Total timesteps
-            0, 0, 0, 0, 0,  # Padding
-        ])
-        rec1_data.append(1.0)  # Timestep size
-        rec1_data.extend([2] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG])  # System flags and CHARMM version
-
-        # Write records
-        self._write_fortran_record(fout, [rec1_data], "4B 9i f 10i ")
-
-        # Second record: title information
-        title = "DCD file created by IOTraj".ljust(self.TITLE_LINE_LENGTH)
-        remark = "Generated by DCDTrajectory class".ljust(self.TITLE_LINE_LENGTH)
-        rec2_data = []
-        rec2_data.append(2)  # Number of title lines
-        rec2_data.extend([ord(c) for c in title])
-        rec2_data.extend([ord(c) for c in remark])
-
-        self._write_fortran_record(
-            fout, [rec2_data], f"i {len(title)}B {len(remark)}B "
-        )
-
-        # Write number of atoms
-        self._write_fortran_record(fout, [[self._number_of_atoms]], "i ")
-
-    def _write_frame(self, fout, frame: Frame) -> None:
-        """
-        Write a single frame to the DCD file.
-
-        Parameters
-        ----------
-        fout : file object
-            Open file handle in binary write mode
-        frame : Frame
-            Frame object containing coordinates and cell parameters
-        """
-        # Write unit cell parameters
-        cp = frame.cell_parameters
-        cell_array = [cp.a, cp.gamma, cp.b, cp.beta, cp.alpha, cp.c]
-        self._write_fortran_record(fout, [cell_array], "6d ")
-
-        # Write coordinates by component (x, y, z)
-        coords = frame.coordinates
-        ffmt = f"{len(coords)}f "
-
-        for i in range(3):
-            coord_component = coords[:, i].tolist()
-            self._write_fortran_record(fout, [coord_component], ffmt)
-
-    def _write_fortran_record(self, fout, data, format_string: str) -> None:
-        """
-        Write a Fortran-style record to binary file.
-
-        Parameters
-        ----------
-        fout : file object
-            File handle assumed to be open in binary write `wb` mode
-        data : list
-            Data record to write
-        format_string : str
-            Format string specifying data types
-        """
-        # Calculate record length
-        format_string = format_string.replace(",", " ")
-        record_length = struct.calcsize(format_string)
-
-        # Determine endianness prefix
-        prefix = "<" if not self._is_big_endian else ">"
-
-        # Write record length marker
-        fout.write(struct.pack(f"{prefix}i", record_length))
-
-        # Write data according to format
-        if len(data) == 1 and hasattr(data[0], "__len__"):
-            fmt = prefix + format_string.strip()
-            fout.write(struct.pack(fmt, *data[0]))
-        else:
-            fmt = prefix + format_string.strip()
-            fout.write(struct.pack(fmt, *data))
-
-        # Write closing record length marker
-        fout.write(struct.pack(f"{prefix}i", record_length))
-
-    def close(self) -> None:
-        """Close the trajectory file if open."""
-        if self._fio and not self._fio.closed:
-            self._fio.close()
-
-    def get_volume_statistics(self) -> Dict[str, float]:
-        """
-        Calculate volume statistics across all frames.
-
-        Returns
-        -------
-        Dict[str, float]
-            Dictionary containing volume statistics
-        """
-        volumes = [frame.get_volume() for frame in self._frames]
-        return {
-            "mean": float(np.mean(volumes)),
-            "std": float(np.std(volumes)),
-            "min": float(np.min(volumes)),
-            "max": float(np.max(volumes)),
-            "volumes": volumes,
-        }
-
-    def print_statistics(self) -> None:
-        """Print trajectory statistics."""
-        print("\n=== Trajectory Statistics ===")
-        print(f"Number of frames: {self.number_of_frames}")
-        print(f"Number of atoms: {self.number_of_atoms}")
-
-        vol_stats = self.get_volume_statistics()
-        print("\nVolume Statistics:")
-        print(f"Average volume: {vol_stats['mean']:.2f}")
-        print(f"Standard deviation: {vol_stats['std']:.2f}")
-        print(f"Minimum volume: {vol_stats['min']:.2f}")
-        print(f"Maximum volume: {vol_stats['max']:.2f}")
 
     def _check_endianness(self) -> bool:
         """
@@ -614,7 +559,6 @@ class DCDTrajectory(Trajectory):
         with open(self._fpath, "rb") as f:
             value = struct.unpack("<i", f.read(4))[0]
         return value == self.EXPECTED_ENDIAN_MARKER
-
     # end of _check_endianness()
 
     def _read_header(self, is_head: bool = False) -> None:
@@ -672,47 +616,77 @@ class DCDTrajectory(Trajectory):
 
         head = bytes(rec1[0]).decode('utf-8')
 
-        # header size = 3*8 + hsize
-        fsize = 3 * int(natm + 2) * 4  # 3 cord records
-        if rec1[3][0] > 0: fsize += 56  # 1 cell record
-        nfrms = int((os.path.getsize(self._fpath) - hsize) / fsize)
+        # AB: number of fixed atoms (substrate / MOF / etc)
+        latm = int(rec1[1][8])
 
-        if nfrms != rec1[1][0]:
+        # header size = 3*8 + hsize
+        xsize = 12 * (int(latm) + 2) if latm > 0 else 0  # fixed coord records
+        fsize = 12 * int((natm-latm) + 2)   #* 4  # coord records
+        if rec1[3][0] > 0: fsize += 56      # cell record
+        frames_nbytes = int(os.path.getsize(self._fpath) - hsize - xsize)
+        nframes = frames_nbytes // fsize
+
+        if nframes != rec1[1][0]:
             print(f"Warning: Number of frames in the header: "
-                  f"{rec1[1][0]} =/= {nfrms} frames found in the file!\n")
+                  f"{rec1[1][0]} =/= {nframes} frames found in the file!\n")
+
+        if frames_nbytes != nframes*fsize:
+            print(f"Warning: Mismatch in total size of frames: "
+                  f"{frames_nbytes} =/= {nframes*fsize} (bytes)!\n")
 
         print("\n==============")
         print("  DCD header")
         print("--------------")
+        # AB: debugging <<<
+        # print("dcd record 1 =",rec1)
+        # print("dcd record 2 =",rec2)
+        # print("--------------")
+        # # AB: debugging >>>
         # print("dcd header   =", head, bytes(head.encode('utf-8')))
-        print("dcd type     =", head)
-        print("dcd timestep =", rec1[2])  # * 48.8882099)
-        print("dcd var cell =", rec1[3][0])
-        print("dcd # atoms  =", int(natm))
-        print("dcd # frames =", rec1[1][0])  #, nfrms)
-        print("dcd # stride =", rec1[1][2])
-        print("dcd # steps  =", (rec1[1][0] - 1) * rec1[1][2])
+        print("dcd type     =", head)        # rec1[0]
+        print("dcd # frames =", rec1[1][0],f"({fsize} bytes each)")
         print("dcd 1st step =", rec1[1][1])
-        print("dcd fin step =", rec1[1][3])
+        print("dcd # stride =", rec1[1][2])
+        print("dcd fin step =", rec1[1][3])  # zeros up to rec1[1][8]
+        print("dcd # steps  =", rec1[1][4], (rec1[1][0] - 1) * rec1[1][2])
+        print("dcd timestep =", rec1[2])  # * 48.88821) # uncomment for NAMD (AKMA units)!
+        print("--------------")
+        print("dcd var cell =", rec1[3][0]," (1 = CHARMM unit cell blocks present)")  # zeros up to rec1[3][9] - ?
         print("--------------")
         print("dcd # titles =", rec2[0])
         if (rec2[0] > 1):
             titles = []
             for it in range(1, rec2[0]+1):
-                # stitle = bytes(rec2[it]).decode('ascii', errors="ignore")
-                try:
-                    stitle = bytes(rec2[it]).decode('utf-8')
-                except:
-                    stitle = bytes(rec2[it][:-4]).decode('utf-8')
-                stitle = ''.join(filter(lambda x: x in printable, stitle))
-                sformt = "dcd title {:>2} = '{:<" + str(len(stitle)) + "}' {}"
+                lstr = 80
+                # AB: find the EOL (NULL) character
+                if np.uint8(0) in rec2[it]:
+                    lstr = rec2[it].index(np.uint8(0))
+                stitle = bytes(rec2[it][:lstr]).decode('utf-8')
+                # stitle = bytes(rec2[it][:lstr]).decode('ascii')
+                # try:
+                #     stitle = bytes(rec2[it]).decode('utf-8', errors="ignore")
+                # except:
+                #     stitle = bytes(rec2[it][:-4]).decode('utf-8')
+                # stitle = ''.join(filter(lambda x: x in printable, stitle))
+                # if it == 2 and 'plugin' in titles[0]:
+                #     stitle = stitle[:-1]
                 print("dcd title {:>2} = '{}'".format(it, stitle))
-                # print(sformt.format(it, stitle, len(stitle)))
                 titles.append(stitle)
-        print("creator vers =", rec1[3][9])
+        print("creator vers =", rec1[3][9], "(> 0 for CHARMM or NAMD ver.2.2+)")
+        print("--------------")
+        print("total atoms  =", int(natm))
+        print("fixed atoms  =", int(latm))
         print("==============\n", flush=True)
 
+        self._number_of_frames = nframes  # actual number of frames
         self._number_of_atoms = int(natm)
+        self._num_fixed_atoms = int(latm)
+        self._num_free_atoms = int(natm-latm)
+        self._num_step_beg = rec1[1][1]
+        self._num_step_end = rec1[1][3]
+        self._num_step_skp = rec1[1][2]
+        self._is_cell_var  = rec1[3][0]
+
         if self._number_of_atoms <= 0:
             raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
 
@@ -783,6 +757,7 @@ class DCDTrajectory(Trajectory):
         #         print(f"  {title}")
         # else:
         #     print("DCD Titles: none (empty?)")
+    # end of _read_header()
 
     def _read_frames(self) -> None:
         """
@@ -805,7 +780,8 @@ class DCDTrajectory(Trajectory):
 
         # Set endian prefix for struct operations
         endian_prefix = (
-            self.BIG_ENDIAN_PREFIX if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
+            self.BIG_ENDIAN_PREFIX
+            if self._is_big_endian else self.LITTLE_ENDIAN_PREFIX
         )
 
         # Calculate file positions
@@ -820,23 +796,29 @@ class DCDTrajectory(Trajectory):
         num_frames = remaining_size // frame_size
 
         # Read each frame
-        for frame in range(num_frames):
+        for nframe in range(num_frames):
             try:
                 # Read frame data
-                cell_params = self._read_cell_parameters(frame)
+                cell_params = self.cell_params
+                if self._is_cell_var:
+                    cell_params = self._read_cell_parameters(nframe)
+                    self.cell_params = cell_params  #.to_dict()
+                    self.cell_params.populated = True
                 coords = self._read_coordinates()
 
                 # Create and store frame object
-                self._frames.append(Frame.from_coordinates(
+                self._frames.append(
+                    DCDFrame.from_coordinates(
                     cell_params,
                     coords,
-                    frame_type=".dcd"
-                ))
+                    frame_type=".dcd")
+                )
             except struct.error as e:
                 print(f"Error reading frame: {e}")
                 break
+    # end of _read_frames()
 
-    def _read_cell_parameters(self, frame) -> CellParameters:
+    def _read_cell_parameters(self, nframe) -> CellParameters:
         """
         Read cell parameters from current file position.
 
@@ -870,7 +852,8 @@ class DCDTrajectory(Trajectory):
         gamma = 90.0 if gamma == 0.0 else gamma
 
         # Use frame number as frame time
-        return CellParameters(a, b, c, alpha, beta, gamma, float(frame))
+        return CellParameters(a, b, c, alpha, beta, gamma, float(nframe)*self.timestep)
+    # end of _read_cell_parameters()
 
     def _read_coordinates(self) -> np.ndarray:
         """
@@ -903,6 +886,7 @@ class DCDTrajectory(Trajectory):
             )[0]
 
         return coords
+    # end of _read_coordinates()
 
     def _calculate_frame_size(self) -> int:
         """
@@ -923,11 +907,193 @@ class DCDTrajectory(Trajectory):
             # Coordinates: for each dimension (x, y, z)
             3 * (
                 # Record markers for each coordinate component (2 * 4 bytes)
-                self.RECORD_MARKER_SIZE * 2 + 
+                self.RECORD_MARKER_SIZE * 2 +
                 # Coordinate data (number of atoms * bytes per coordinate)
                 self._number_of_atoms * self.BYTES_PER_COORDINATE
             )
         )
+    # end of _calculate_frame_size()
+
+    def write(self, frames: List[Frame]) -> None:
+        """
+        Write frames to DCD file.
+
+        Parameters
+        ----------
+        frames : List[Frame]
+            List of Frame objects to write
+
+        Raises
+        ------
+        IOError
+            If file not opened in write mode
+        ValueError
+            If no frames provided or inconsistent atom counts
+        """
+        if self._fmode != "w":
+            raise IOError("File not opened in write mode")
+
+        if not frames:
+            raise ValueError("No frames provided to write")
+
+        # Set number of atoms from first frame
+        self._number_of_atoms = len(frames[0].coordinates)
+
+        # Verify all frames have same number of atoms
+        if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
+            raise ValueError("All frames must have the same number of atoms")
+
+        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
+
+        # Open file and write data
+        with open(self._fpath, "wb") as fout:
+            self._write_dcd_header(fout, len(frames))
+            for frame in frames:
+                self._write_frame(fout, frame)
+
+    def add_frame(self, frame) -> None:
+        self.frames.append(frame)
+
+    def _write_dcd_header(self, fout, num_frames: int) -> None:
+        """
+        Write the DCD file header.
+
+        Parameters
+        ----------
+        fout : file object
+            Open file handle in binary write mode
+        num_frames : int
+            Number of frames to write
+        """
+        # First record: simulation parameters
+        rec1_data = []
+        rec1_data.extend([ord(c) for c in "CORD"])  # File type identifier
+        rec1_data.extend([
+            num_frames,     # Number of frames in file
+            0,              # Starting timestep
+            1,              # Timestep frequency
+            (num_frames-1), # Total timesteps  # (nfrms-1)*stride
+            0, 0, 0, 0, 0,  # Padding
+        ])
+        rec1_data.append(1.0)  # Timestep size
+        rec1_data.extend([2] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG])  # System flags and CHARMM version
+
+        # Write records
+        self._write_fortran_record(fout, [rec1_data], "4B 9i f 10i ")
+
+        # Second record: title information
+        title = "DCD file created by IOTraj".ljust(self.TITLE_LINE_LENGTH)
+        remark = "Generated by DCDTrajectory class".ljust(self.TITLE_LINE_LENGTH)
+        rec2_data = []
+        rec2_data.append(2)  # Number of title lines
+        rec2_data.extend([ord(c) for c in title])
+        rec2_data.extend([ord(c) for c in remark])
+
+        self._write_fortran_record(
+            fout, [rec2_data], f"i {len(title)}B {len(remark)}B "
+        )
+
+        # Write number of atoms
+        self._write_fortran_record(fout, [[self._number_of_atoms]], "i ")
+
+    def _write_frame(self, fout, frame: Frame) -> None:
+        """
+        Write a single frame to the DCD file.
+
+        Parameters
+        ----------
+        fout : file object
+            Open file handle in binary write mode
+        frame : Frame object
+            Frame object containing coordinates and cell parameters
+        """
+        # Write unit cell parameters
+        cp = frame.cell_params
+        cell_array = [cp.a, cp.gamma, cp.b, cp.beta, cp.alpha, cp.c]
+        self._write_fortran_record(fout, [cell_array], "6d ")
+
+        # Write coordinates by component (x, y, z)
+        coords = frame.coordinates
+        ffmt = f"{len(coords)}f "
+
+        for i in range(3):
+            coord_component = coords[:, i].tolist()
+            self._write_fortran_record(fout, [coord_component], ffmt)
+
+    def _write_fortran_record(self, fout, data, format_string: str) -> None:
+        """
+        Write a Fortran-style record to binary file.
+
+        Parameters
+        ----------
+        fout : file object
+            File handle assumed to be open in binary write `wb` mode
+        data : list
+            Data record to write
+        format_string : str
+            Format string specifying data types
+        """
+        # Calculate record length
+        format_string = format_string.replace(",", " ")
+        record_length = struct.calcsize(format_string)
+
+        # Determine endianness prefix
+        prefix = "<" if not self._is_big_endian else ">"
+
+        # Write record length marker
+        fout.write(struct.pack(f"{prefix}i", record_length))
+
+        # Write data according to format
+        if len(data) == 1 and hasattr(data[0], "__len__"):
+            fmt = prefix + format_string.strip()
+            fout.write(struct.pack(fmt, *data[0]))
+        else:
+            fmt = prefix + format_string.strip()
+            fout.write(struct.pack(fmt, *data))
+
+        # Write closing record length marker
+        fout.write(struct.pack(f"{prefix}i", record_length))
+
+    def close(self) -> None:
+        """Close the trajectory file if open."""
+        if self._fio and not self._fio.closed:
+            self._fio.close()
+
+    def get_volume_statistics(self) -> Dict[str, float]:
+        """
+        Calculate volume statistics across all frames.
+
+        Returns
+        -------
+        Dict[str, float]
+            Dictionary containing volume statistics
+        """
+        volumes = [frame.get_volume() for frame in self._frames]
+        return {
+            "avr": float(np.mean(volumes)),
+            "std": float(np.std(volumes)),
+            "min": float(np.min(volumes)),
+            "max": float(np.max(volumes)),
+            "vol": volumes,
+        }
+
+    def print_statistics(self) -> None:
+        """Print trajectory statistics."""
+        print("=====================")
+        print("\n Trajectory details ")
+        print("--------------------")
+        print(f"Total frames: {self.number_of_frames}")
+        print(f"Total atoms: {self.number_of_atoms}")
+        print(f"Fixed atoms: {self.num_fixed_atoms}")
+
+        vol_stats = self.get_volume_statistics()
+        print("--------------------")
+        print("\n Volume statistics ")
+        print("--------------------")
+        print(f"Minimum volume: {vol_stats['min']:.2f}")
+        print(f"Maximum volume: {vol_stats['max']:.2f}")
+        print(f"Average volume: {vol_stats['avr']:.2f}")
+        print(f"Standard deviation: {vol_stats['std']:.2f}")
 
 # end of DCDTrajectory class
 
@@ -1231,7 +1397,7 @@ class DLMHISTORYTrajectory(Trajectory):
         real_write = "f" if self._is_single_prec else "d"
 
         # Write unit cell parameters
-        cp = frame.cell_parameters
+        cp = frame.cell_params
         fout.write(struct.pack(f"{endian_prefix}{real_write}", cp.time))
         fout.write(struct.pack(f"{endian_prefix}i", self._number_of_atoms))
         cell_array = [cp.a, cp.b, cp.c, 0.0, 0.0, 0.0]
@@ -1265,11 +1431,11 @@ class DLMHISTORYTrajectory(Trajectory):
         """
         volumes = [frame.get_volume() for frame in self._frames]
         return {
-            'mean': float(np.mean(volumes)),
+            'avr': float(np.mean(volumes)),
             'std': float(np.std(volumes)),
             'min': float(np.min(volumes)),
             'max': float(np.max(volumes)),
-            'volumes': volumes
+            'vol': volumes
         }
 
     def print_statistics(self) -> None:
@@ -1280,7 +1446,7 @@ class DLMHISTORYTrajectory(Trajectory):
 
         vol_stats = self.get_volume_statistics()
         print("\nVolume Statistics:")
-        print(f"Average volume: {vol_stats['mean']:.2f}")
+        print(f"Average volume: {vol_stats['avr']:.2f}")
         print(f"Standard deviation: {vol_stats['std']:.2f}")
         print(f"Minimum volume: {vol_stats['min']:.2f}")
         print(f"Maximum volume: {vol_stats['max']:.2f}")
@@ -1695,7 +1861,7 @@ class DLPHISTORYTrajectory(Trajectory):
 
         self._periodic_key = 0
         for frame in frames:
-            cp = frame.cell_parameters
+            cp = frame.cell_params
             if cp.a == cp.b and cp.a == cp.c:
                 self._periodic_key = max(1, self._periodic_key)
             elif cp.a > 0.0 and cp.b > 0.0 and cp.c > 0.0:
@@ -1762,7 +1928,7 @@ class DLPHISTORYTrajectory(Trajectory):
         # Write unit cell parameters (work out unit cells from alpha,
         # beta and gamma, assuming a always aligns with x-axis)
 
-        cp = frame.cell_parameters
+        cp = frame.cell_params
         alph_rad = np.radians(cp.alpha)
         beta_rad = np.radians(cp.beta)
         gamm_rad = np.radians(cp.gamma)
@@ -1835,11 +2001,11 @@ class DLPHISTORYTrajectory(Trajectory):
         """
         volumes = [frame.get_volume() for frame in self._frames]
         return {
-            'mean': float(np.mean(volumes)),
+            'avr': float(np.mean(volumes)),
             'std': float(np.std(volumes)),
             'min': float(np.min(volumes)),
             'max': float(np.max(volumes)),
-            'volumes': volumes
+            'vol': volumes
         }
 
     def print_statistics(self) -> None:
@@ -1850,7 +2016,7 @@ class DLPHISTORYTrajectory(Trajectory):
 
         vol_stats = self.get_volume_statistics()
         print("\nVolume Statistics:")
-        print(f"Average volume: {vol_stats['mean']:.2f}")
+        print(f"Average volume: {vol_stats['avr']:.2f}")
         print(f"Standard deviation: {vol_stats['std']:.2f}")
         print(f"Minimum volume: {vol_stats['min']:.2f}")
         print(f"Maximum volume: {vol_stats['max']:.2f}")

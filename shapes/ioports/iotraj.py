@@ -35,6 +35,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import IO, Dict, Iterator, Union, List, Type, Tuple
 
+from shapes.basics.globals import TINY
 from shapes.stage.protovector import Vec3
 from shapes.ioports.ioframe import Frame, DCDFrame, CellParameters
 from shapes.ioports.iofiles import ioFile
@@ -411,9 +412,14 @@ class DCDTrajectory(Trajectory):
         self._num_step_beg: int = 0
         self._num_step_end: int = 0
         self._num_step_skp: int = 1
-        self._is_cell_var:  int = 1
-        self._timestep: float = 1.0
+        self._is_cell_var: bool = False
+        self._timestep:   float = 1.0
         self._cell_params = CellParameters()
+
+        self._cell_params_size:  int = 0
+        self._fixed_coords_size: int = 0
+        self._single_frame_size: int = 0
+        self._total_frames_size: int = 0
 
         if self._fpath.suffix.lower() != ".dcd":
             raise ValueError(f"Unsupported file extension: {self._fpath.suffix}")
@@ -486,9 +492,29 @@ class DCDTrajectory(Trajectory):
     # end of cell_params.setter()
 
     @property
+    def cell_params_size(self) -> int:
+        """Get size of the cell parameters block."""
+        return len(self._cell_params_size)
+
+    @property
+    def fixed_coords_size(self) -> int:
+        """Get size of a single frame (excluding fixed atoms)."""
+        return len(self._fixed_coords_size)
+
+    @property
+    def single_frame_size(self) -> int:
+        """Get size of a single frame (excluding fixed atoms)."""
+        return len(self._single_frame_size)
+
+    @property
+    def total_frames_size(self) -> int:
+        """Get total size of all frames (excluding header and fixed atoms)."""
+        return len(self._total_frames_size)
+
+    @property
     def number_of_frames(self) -> int:
         """Get total number of frames."""
-        return len(self._frames)
+        return len(self._number_frames)
 
     @property
     def number_of_atoms(self) -> int:
@@ -621,18 +647,58 @@ class DCDTrajectory(Trajectory):
 
         # header size = 3*8 + hsize
         xsize = 12 * (int(latm) + 2) if latm > 0 else 0  # fixed coord records
-        fsize = 12 * int((natm-latm) + 2)   #* 4  # coord records
+        fsize = 12 * int((natm-latm) + 2)   # coord records
         if rec1[3][0] > 0: fsize += 56      # cell record
-        frames_nbytes = int(os.path.getsize(self._fpath) - hsize - xsize)
-        nframes = frames_nbytes // fsize
+        tsize = int(os.path.getsize(self._fpath) - hsize - xsize)
+        nframes = tsize // fsize
 
         if nframes != rec1[1][0]:
             print(f"Warning: Number of frames in the header: "
                   f"{rec1[1][0]} =/= {nframes} frames found in the file!\n")
 
-        if frames_nbytes != nframes*fsize:
+        if tsize != nframes*fsize:
             print(f"Warning: Mismatch in total size of frames: "
-                  f"{frames_nbytes} =/= {nframes*fsize} (bytes)!\n")
+                  f"{tsize} =/= {nframes*fsize} (bytes)!\n")
+
+        self._is_cell_var       = (rec1[3][0] > 0)
+        self._cell_params_size  = 56 if self._is_cell_var else 0
+        self._fixed_coords_size = xsize
+        self._single_frame_size = fsize
+        self._total_frames_size = tsize
+
+        self._number_of_frames = nframes  # actual number of frames
+        self._number_of_atoms = int(natm)
+        self._num_fixed_atoms = int(latm)
+        self._num_free_atoms = int(natm-latm)
+        self._num_step_beg = rec1[1][1]
+        self._num_step_end = rec1[1][3]
+        self._num_step_skp = rec1[1][2]
+
+        # AB: See the following links (if not broken yet)
+        # https://www.ks.uiuc.edu/Research/vmd/plugins/doxygen/dcdplugin_8c-source.html
+        # https://github.com/MDAnalysis/mdanalysis/wiki/FileFormats#dcd
+        # [quote from the latter]
+        # The timestep is stored in the DCD file in NAMD internal (AKMA) units
+        # and must be multiplied by TIMEFACTOR=48.88821 to convert to fs.
+        # Positions in DCD files are stored in Å.
+        # Velocities in DCD files are stored in NAMD internal units
+        # and must be multiplied by PDBVELFACTOR=20.45482706 to convert to Å/ps.
+        # Forces in DCD files are stored in kcal/mol/Å.
+        # [end of quote]
+
+        # BUT in an DCD file produced by MDAnalysis from a GROMACS XTC file
+        # the reported timestep is 20.45483 (*48.88821 -> 1000.00006 [fs?])
+        # the actual timestep in .mdp was 0.02 ps = 20 fs!
+        # nstxtcout was 10000 in .mdp so actual delta(t) between frames = 200 ps
+        # It appears MDAnalysis does not store the correct timestep.
+
+        # NOTE: VMD stores timestep = 1.0 (for .gro + .xtc -> .dcd)
+        # likely because timestep is not available in GROMACS trajectory files(?)
+        tstep = float(rec1[2])
+        if tstep > 1.0:
+            if tstep % int(tstep) > TINY:
+                tstep *= 48.88821 / 1000.0
+        self._timestep = tstep
 
         print("\n==============")
         print("  DCD header")
@@ -648,8 +714,9 @@ class DCDTrajectory(Trajectory):
         print("dcd 1st step =", rec1[1][1])
         print("dcd # stride =", rec1[1][2])
         print("dcd fin step =", rec1[1][3])  # zeros up to rec1[1][8]
+        # AB: in the next field MDAnalysis / VMD store: '1st step' '# steps' respectively
         print("dcd # steps  =", rec1[1][4], (rec1[1][0] - 1) * rec1[1][2])
-        print("dcd timestep =", rec1[2])  # * 48.88821) # uncomment for NAMD (AKMA units)!
+        print("dcd timestep =", rec1[2],"->", tstep)  # * 48.88821) # uncomment for NAMD (AKMA units)!
         print("--------------")
         print("dcd var cell =", rec1[3][0]," (1 = CHARMM unit cell blocks present)")  # zeros up to rec1[3][9] - ?
         print("--------------")
@@ -662,6 +729,7 @@ class DCDTrajectory(Trajectory):
                 if np.uint8(0) in rec2[it]:
                     lstr = rec2[it].index(np.uint8(0))
                 stitle = bytes(rec2[it][:lstr]).decode('utf-8')
+                # AB: keeping the below initial variant for reference (depricated!)
                 # stitle = bytes(rec2[it][:lstr]).decode('ascii')
                 # try:
                 #     stitle = bytes(rec2[it]).decode('utf-8', errors="ignore")
@@ -672,20 +740,11 @@ class DCDTrajectory(Trajectory):
                 #     stitle = stitle[:-1]
                 print("dcd title {:>2} = '{}'".format(it, stitle))
                 titles.append(stitle)
-        print("creator vers =", rec1[3][9], "(> 0 for CHARMM or NAMD ver.2.2+)")
+        print("creator vers =", rec1[3][9], "(> 0 for CHARMM 22+ or NAMD 2.5+)")
         print("--------------")
         print("total atoms  =", int(natm))
         print("fixed atoms  =", int(latm))
         print("==============\n", flush=True)
-
-        self._number_of_frames = nframes  # actual number of frames
-        self._number_of_atoms = int(natm)
-        self._num_fixed_atoms = int(latm)
-        self._num_free_atoms = int(natm-latm)
-        self._num_step_beg = rec1[1][1]
-        self._num_step_end = rec1[1][3]
-        self._num_step_skp = rec1[1][2]
-        self._is_cell_var  = rec1[3][0]
 
         if self._number_of_atoms <= 0:
             raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
@@ -804,6 +863,8 @@ class DCDTrajectory(Trajectory):
                     cell_params = self._read_cell_parameters(nframe)
                     self.cell_params = cell_params  #.to_dict()
                     self.cell_params.populated = True
+                    if nframe< 4:
+                        print(f"Read-in cell_params = {self.cell_params}\n")
                 coords = self._read_coordinates()
 
                 # Create and store frame object
@@ -846,10 +907,24 @@ class DCDTrajectory(Trajectory):
         # Unpack parameters
         a, gamma, b, beta, alpha, c = raw_params
 
-        # Handle zero angles (set to 90 degrees)
-        alpha = 90.0 if alpha == 0.0 else alpha
-        beta = 90.0 if beta == 0.0 else beta
-        gamma = 90.0 if gamma == 0.0 else gamma
+        # AB: following VMD plugin logic here:
+        if ((-1.0 <= gamma <= 1.0) and
+            (-1.0 <= beta <= 1.0) and
+            (-1.0 <= alpha <= 1.0)):
+            # Angles are defined by cos(angle)!
+            # This file was generated by CHARMM, or by NAMD > 2.5, with the angle
+            # cosines of the periodic cell angles written to the DCD file.
+            # Using asin() improves rounding behavior for orthogonal cells
+            # so that the angles end up at precisely 90 degrees, unlike acos().
+            alpha = 90.0 - float(np.degrees(np.asin(alpha)))
+            beta  = 90.0 - float(np.degrees(np.asin(beta)))
+            gamma = 90.0 - float(np.degrees(np.asin(gamma)))
+        # else:
+        #     # Angles are given in degrees (nothing to do!)
+        #     # Zero angles indicate that cos(angle) are used
+        #     alpha = 90.0 if alpha == 0.0 else alpha
+        #     beta  = 90.0 if beta == 0.0 else beta
+        #     gamma = 90.0 if gamma == 0.0 else gamma
 
         # Use frame number as frame time
         return CellParameters(a, b, c, alpha, beta, gamma, float(nframe)*self.timestep)
@@ -899,19 +974,19 @@ class DCDTrajectory(Trajectory):
             - Cell parameters record markers and data
             - Coordinate records for each dimension
         """
-        return (
-            # Cell parameters: record markers (2 * 4 bytes) + 6 double values (6 * 8 bytes)
-            self.RECORD_MARKER_SIZE * 2
-            + self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
-            +
-            # Coordinates: for each dimension (x, y, z)
-            3 * (
+        nbytes = 3 * (
                 # Record markers for each coordinate component (2 * 4 bytes)
                 self.RECORD_MARKER_SIZE * 2 +
                 # Coordinate data (number of atoms * bytes per coordinate)
                 self._number_of_atoms * self.BYTES_PER_COORDINATE
             )
-        )
+        if self._is_cell_var:
+            # Cell parameters: record markers (2 * 4 bytes) + 6 double values (6 * 8 bytes)
+            nbytes += (
+                    self.RECORD_MARKER_SIZE * 2 +
+                    self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
+            )
+        return nbytes
     # end of _calculate_frame_size()
 
     def write(self, frames: List[Frame]) -> None:

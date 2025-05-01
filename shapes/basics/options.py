@@ -119,7 +119,7 @@ class ValidatedAttrs:
     _validation_listeners : set[Listener]
         Listeners that get an `update` call for implicit changes
         or failed validations of attributes.
-    __validator : Validator, optional
+    _validator : Validator, optional
         A common validator that maps dependencies between attributes.
     """
 
@@ -127,7 +127,7 @@ class ValidatedAttrs:
         """Constructor method to instantiate default values for class attrs."""
         self._invalid_attributes: dict[str, Exception] = dict()
         self._validation_listeners: set[Listener] = set()
-        self.__validator: Union[None, Validator] = None
+        self._validator: Union[None, Validator] = None
 
     def __setattr__(self, name: str, value: Any) -> None:
         """Override setattr to trigger validation of dependent attributes.
@@ -157,12 +157,12 @@ class ValidatedAttrs:
             self._notify_updated_attributes(name)
 
         if (
-            hasattr(self, "_ValidatedAttrs__validator")
+            hasattr(self, "_validator")
             and hasattr(self, "_invalid_attributes")
-            and self.__validator is not None
+            and self._validator is not None
             and (new_value != prev_value or value is None)
         ):
-            self.__validator.validate_dependencies(self, name)
+            self._validator.validate_dependencies(self, name)
 
     def add_validator(self, val: "Validator") -> None:
         """Add a reference to call to validate dependent attributes.
@@ -172,7 +172,7 @@ class ValidatedAttrs:
         val : Validator
             A common validator that maps dependencies between attributes.
         """
-        self.__validator = val
+        self._validator = val
 
     def register_invalid_attributes(self, name: str, error: Exception) -> None:
         """Register properties that have failed validation.
@@ -247,23 +247,23 @@ class Validator:
 
     Attributes
     ----------
-    __dependency_map : dict[str, set[str]]
+    _dependency_map : dict[str, set[str]]
         Maps the name of a prime attribute (stored as class_name.attr) and
         a set of properties names, which values depend on prime's value.
-    __object_refs : dict[str, Any]
+    _object_refs : dict[str, Any]
         Maps the name of a class which holds dependent properties and the
         reference to it.
     """
 
     def __init__(self) -> None:
         """Constructor method to instantiate default values for class attrs."""
-        self.__dependency_map: Dict[str, Set[str]] = defaultdict(set)
-        self.__object_refs: Dict[str, Any] = {}
+        self._dependency_map: Dict[str, Set[str]] = defaultdict(set)
+        self._object_refs: Dict[str, Any] = {}
 
     def _check_cyclic(
         self, key: str, path: List[str], visited: Set[str]
     ) -> bool:
-        """Recursive DFS to check if `__dependency_map` contains cycles.
+        """Recursive DFS to check if `_dependency_map` contains cycles.
 
         Parameters
         ----------
@@ -285,7 +285,7 @@ class Validator:
         path.append(key)
         visited.add(key)
 
-        vals = self.__dependency_map[key]
+        vals = self._dependency_map[key]
         if len(vals) == 0:
             return False
 
@@ -334,7 +334,7 @@ class Validator:
         key = f"{type(prime_object).__name__}.{prime_attr_name}"
         val = f"{type(dependent_object).__name__}.{dependent_attr_name}"
 
-        self.__dependency_map[key].add(val)
+        self._dependency_map[key].add(val)
         if self._check_cyclic(key, [], set()):
             raise ValueError(
                 f"The dependency pair {key}:{val} creates a cycle in a "
@@ -342,7 +342,7 @@ class Validator:
             )
         prime_object.add_validator(self)
 
-        self.__object_refs[type(dependent_object).__name__] = dependent_object
+        self._object_refs[type(dependent_object).__name__] = dependent_object
 
     def validate_dependencies(
         self, prime_object: ValidatedAttrs, prime_attr_name: str
@@ -363,13 +363,13 @@ class Validator:
             does not belong to a `ValidatedAttrs` class.
         """
         key = f"{type(prime_object).__name__}.{prime_attr_name}"
-        dependent = self.__dependency_map[key]
+        dependent = self._dependency_map[key]
         for dep_attr in dependent:
             obj_name, attr_name = dep_attr.split(".")
-            if obj_name not in self.__object_refs:
+            if obj_name not in self._object_refs:
                 logger.debug(f"Could not find {obj_name} among references")
                 continue
-            dependent_object = self.__object_refs[obj_name]
+            dependent_object = self._object_refs[obj_name]
             try:
                 setattr(
                     dependent_object,
@@ -540,7 +540,7 @@ class ShapeType(ValidatedAttrs):
             One of the allowed shape types.
         """
 
-        return self.__name
+        return self._name
 
     @name.setter
     def name(self, value: Union[ShapeName, str]) -> None:
@@ -564,7 +564,7 @@ class ShapeType(ValidatedAttrs):
                 value = ShapeName[value.upper()]
             except KeyError:
                 raise ValueError(f"Input value {value} is not a valid Shape")
-        self.__name = value
+        self._name = value
 
     def __repr__(self) -> str:
         """Representation mehtod override."""
@@ -827,14 +827,14 @@ class ShapeOptions(ValidatedAttrs):
     def __init__(self) -> None:
         """Constructor method"""
         super().__init__()
-        self.__type: ShapeType = ShapeType()
-        self.__dmin: float = Defaults.Other.MIN_DIST
-        self.__fill: Fill = Defaults.Shape.FILL
-        self.__layers: Layers = Layers()
-        self.__cavr: List[float] = [Defaults.Shape.CAVR]
-        self.__density_names: List[str] = Defaults.Density.NAMES
-        self.__turns: int = Defaults.Shape.TURNS
-        self.__offset = Defaults.Shape.OFFSET
+        self._type: ShapeType = ShapeType()
+        self._dmin: float = Defaults.Other.MIN_DIST
+        self._fill: Fill = Defaults.Shape.FILL
+        self._layers: Layers = Layers()
+        self._cavr: List[float] = [Defaults.Shape.CAVR]
+        self._density_names: List[str] = Defaults.Density.NAMES
+        self._turns: int = Defaults.Shape.TURNS
+        self._offset = Defaults.Shape.OFFSET
         self.origin = Defaults.Shape.ORIGIN
 
         self.slv_buff: float = Defaults.Other.SLV_BUFF
@@ -879,7 +879,7 @@ class ShapeOptions(ValidatedAttrs):
         ShapeType
             ShapeType instance.
         """
-        return self.__type
+        return self._type
 
     @type.setter
     def type(self, value: Union[ShapeType, str]) -> None:
@@ -895,7 +895,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if isinstance(value, str):
             value = ShapeType(value)
-        self.__type = value
+        self._type = value
 
     @property
     def dmin(self) -> float:
@@ -906,7 +906,7 @@ class ShapeOptions(ValidatedAttrs):
         float
             Minimum distance between 'bone' atoms in the generated structure.
         """
-        return self.__dmin
+        return self._dmin
 
     @dmin.setter
     def dmin(self, value: float) -> None:
@@ -920,9 +920,9 @@ class ShapeOptions(ValidatedAttrs):
             Minimum distance between 'bone' atoms in the generated structure.
         """
         if self.type.is_waves:
-            self.__dmin = 0.7
+            self._dmin = 0.7
         else:
-            self.__dmin = value
+            self._dmin = value
 
     @property
     def cavr(self) -> float:
@@ -933,7 +933,7 @@ class ShapeOptions(ValidatedAttrs):
         float
             Radius of internal cavity in the centre of the generated structure.
         """
-        return self.__cavr[0]
+        return self._cavr[0]
 
     @cavr.setter
     def cavr(
@@ -976,9 +976,9 @@ class ShapeOptions(ValidatedAttrs):
             update = True
 
         if isinstance(value, list) or isinstance(value, tuple):
-            self.__cavr = list(value[:3])
-        if self.__cavr[0] != first_value:
-            self.__cavr[0] = first_value
+            self._cavr = list(value[:3])
+        if self._cavr[0] != first_value:
+            self._cavr[0] = first_value
 
         if update:
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
@@ -997,7 +997,7 @@ class ShapeOptions(ValidatedAttrs):
         Fill
             Type of molecules' placement for filling in the ``type``.
         """
-        return self.__fill
+        return self._fill
 
     @fill.setter
     def fill(self, value: Union[str, Fill]) -> None:
@@ -1024,8 +1024,8 @@ class ShapeOptions(ValidatedAttrs):
             Fill.FIBO,
         ):
             raise ValueError(f"Unsupported option '--fill={value}'.")
-        if value != self.__fill:
-            self.__fill = value
+        if value != self._fill:
+            self._fill = value
             self._notify_updated_attributes("lring")
             self._notify_updated_attributes("nmols")
 
@@ -1156,7 +1156,7 @@ class ShapeOptions(ValidatedAttrs):
             An instance with the number of (mono-)layers in the output `ves`
             structure and scaling factors for dmin and layer radii {1*}.
         """
-        return self.__layers
+        return self._layers
 
     @layers.setter
     def layers(
@@ -1200,7 +1200,7 @@ class ShapeOptions(ValidatedAttrs):
         ):
             new_layers.quantity = 2
 
-        self.__layers = new_layers
+        self._layers = new_layers
 
     @property
     def turns(self) -> int:
@@ -1213,7 +1213,7 @@ class ShapeOptions(ValidatedAttrs):
         int
             A number of full turns in a 'rod'.
         """
-        return self.__turns
+        return self._turns
 
     @turns.setter
     def turns(self, value: int) -> None:
@@ -1231,7 +1231,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if value < 0:
             raise ValueError("Turns can't be less than 0.")
-        self.__turns = value
+        self._turns = value
 
     @property
     def density_names(self) -> List[str]:
@@ -1244,7 +1244,7 @@ class ShapeOptions(ValidatedAttrs):
         List[str]
             A list of density names.
         """
-        return self.__density_names
+        return self._density_names
 
     @density_names.setter
     def density_names(self, value: Union[List[str], str]) -> None:
@@ -1257,27 +1257,27 @@ class ShapeOptions(ValidatedAttrs):
         """
         if isinstance(value, str):
             value = [value]
-        self.__density_names = value
+        self._density_names = value
 
     @property
     def dens_range(self) -> List[float]:
-        if len(self.__cavr) > 2:
-            return self.__cavr[:3]
-        elif len(self.__cavr) == 2:
-            return [self.__cavr[0], 0.0, self.__cavr[1]]
+        if len(self._cavr) > 2:
+            return self._cavr[:3]
+        elif len(self._cavr) == 2:
+            return [self._cavr[0], 0.0, self._cavr[1]]
         else:
-            return [self.__cavr[0], 0.0, 0.1]
+            return [self._cavr[0], 0.0, 0.1]
 
     @property
     def offset(self) -> List[float]:
-        return self.__offset
+        return self._offset
 
     @offset.setter
     def offset(self, value: List[float]) -> None:
         if value:
             while len(value) < 3:
                 value.append(0.0)
-        self.__offset: List[float] = value[:3]
+        self._offset: List[float] = value[:3]
 
     @property
     def abs_slv_buff(self) -> float:
@@ -1291,11 +1291,11 @@ class MoleculeOptions(ValidatedAttrs):
 
         self.mint: List[int] = []
         self.mext: List[int] = []
-        self.__fracs: List[List[float]] = []
-        self.__norm_fracs: List[List[int]] = []
-        self.__cumulative_fracs: List[List[float]] = []
-        self.__names: List[str] = [Defaults.Molecule.RESNM]
-        self.__molids: List[int] = [Defaults.Molecule.MOLID]
+        self._fracs: List[List[float]] = []
+        self._norm_fracs: List[List[int]] = []
+        self._cumulative_fracs: List[List[float]] = []
+        self._names: List[str] = [Defaults.Molecule.RESNM]
+        self._molids: List[int] = [Defaults.Molecule.MOLID]
         self.dbkinks: List[str] = []
 
     @property
@@ -1333,7 +1333,7 @@ class MoleculeOptions(ValidatedAttrs):
 
     @property
     def ids(self) -> List[int]:
-        return self.__molids
+        return self._molids
 
     @ids.setter
     def ids(self, value: List[int]) -> None:
@@ -1343,11 +1343,11 @@ class MoleculeOptions(ValidatedAttrs):
             and len(self.ids) == 0
         ):
             raise ValueError("Either molids or rnames have to be specified")
-        self.__molids = value
+        self._molids = value
 
     @property
     def names(self) -> List[str]:
-        return self.__names
+        return self._names
 
     @names.setter
     def names(self, value: List[str]) -> None:
@@ -1357,11 +1357,11 @@ class MoleculeOptions(ValidatedAttrs):
                 unique.append(rnm)
         if unique != value:
             logger.info("Duplicate names were removed from the names input")
-        self.__names = unique
+        self._names = unique
 
     @property
     def fracs(self) -> List[List[float]]:
-        return self.__fracs
+        return self._fracs
 
     @fracs.setter
     def fracs(self, value: List[List[float]]) -> None:
@@ -1371,10 +1371,10 @@ class MoleculeOptions(ValidatedAttrs):
                 f"number of (mono-)layers"
             )
         logger.info(f"Species' fractions from input = {value}")
-        self.__fracs = value
+        self._fracs = value
 
-        self.__norm_fracs = []
-        self.__cumulative_fracs = []
+        self._norm_fracs = []
+        self._cumulative_fracs = []
         for layer in self.fracs:
             layer_norm_fracs: List[float] = list(
                 map(lambda frac: frac / sum(layer), layer)
@@ -1382,8 +1382,8 @@ class MoleculeOptions(ValidatedAttrs):
             layer_norm_fracs_pct = list(
                 map(lambda x: int(100 * x), layer_norm_fracs)
             )
-            self.__norm_fracs.append(layer_norm_fracs_pct)
-            self.__cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+            self._norm_fracs.append(layer_norm_fracs_pct)
+            self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
 
         self._notify_updated_attributes("mol_msurf")
         logger.debug(
@@ -1393,11 +1393,11 @@ class MoleculeOptions(ValidatedAttrs):
 
     @property
     def norm_fracs(self) -> List[List[int]]:
-        return self.__norm_fracs
+        return self._norm_fracs
 
     @property
     def cumulative_fracs(self) -> List[List[float]]:
-        return self.__cumulative_fracs
+        return self._cumulative_fracs
 
     @property
     def msurf(self) -> int:

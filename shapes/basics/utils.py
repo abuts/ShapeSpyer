@@ -635,7 +635,7 @@ class Generator:
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species\n")
 
-    def __guess_bonds(self) -> None:
+    def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
         logger.info(

@@ -182,9 +182,9 @@ def main():
     if args.wname:
         if int(args.wnmap) > 6 or int(args.wnmap) < 2:
             raise Exception("ERROR: wnmap must be in the interval [2,6]")
-        if args.wdmax < 2.5:
+        if float(args.wdmax) < 2.5:
             raise Exception("ERROR: wdmax cannot be set < 2.5 A")
-        if args.wdmax > 6.0:
+        if float(args.wdmax) > 6.0:
             raise Exception("ERROR: wdmax cannot be set > 6.0 A")
         if args.wcl and args.nowcl:
             raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"

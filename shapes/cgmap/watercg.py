@@ -317,46 +317,80 @@ def cluster_molset(box, wmolset: MoleculeSet = None, wpars: dict = None):
     # beadset.append((beadmol, beadnbr))
 
     # AB: get bead list sorted by number of their neighbours closer than wdmax
-    beads_sorted = [x for _, x in
-                    sorted(zip(bdnbrs, beadset),
-                        key=lambda pair: pair[0])][:bead_number]
-    # AB: sort neighbour numbers as well
-    beads_neibrs = sorted(bdnbrs)[:bead_number]
+    beads_sorted = sorted(zip(bdnbrs, beadset),
+                          key=lambda pair: pair[0]) #[:bead_number]
 
     water_beads = []
     beads_clash = []
     beads_rest = []
 
-    if isMinClash:
-        # --- OVERALL CLASH CRITERION <<<
-        # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
-        for ib, bead in enumerate(beadset):
-            bdist = 0.0
-            if len(bead[1]) > 0:
-                for bnbr in bead[1]:
-                    if bnbr[1] <= wdmax:
-                        bdist += wdmax - bnbr[1]
-                    else:
-                        print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
-                bdist /= float(len(bead[1]))
+    # ---
+    # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
+    for ib, bead in enumerate(beadset):
+        bdist = 0.0
+        if len(bead[1]) > 0:
+            for bnbr in bead[1]:
+                if bnbr[1] <= wdmax:
+                    bdist += wdmax - bnbr[1]
+                else:
+                    print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
+            bdist /= float(len(bead[1]))
             beads_clash.append(bdist)
+    clash_avr = sum(beads_clash) / float(len(beadset))
+    # ---
+
+    if isMinClash:
+        # OVERALL CLASH CRITERION <<<
+        # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
+        # for ib, bead in enumerate(beadset):
+        #     bdist = 0.0
+        #     if len(bead[1]) > 0:
+        #         for bnbr in bead[1]:
+        #             if bnbr[1] <= wdmax:
+        #                 bdist += wdmax - bnbr[1]
+        #             else:
+        #                 print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
+        #         bdist /= float(len(bead[1]))
+        #         beads_clash.append(bdist)
+        #
+        # clash_avr = sum(beads_clash)/float(len(beadset))
 
         # AB: sort the beads wit 'clash' estimates and keep only the first (N/4) beads
         # AB: thereby minimising the overall 'clash' estimate for the required number of beads
         water_beads = [x for _, x in
                        sorted(zip(beads_clash, beadset),
-                           key=lambda pair: pair[0])][:bead_number]
-        # --- OVERALL CLASH CRITERION >>>
+                           key=lambda pair: pair[0])[:bead_number]]
+
+        # beads_clash = []
+        # for ib, bead in enumerate(water_beads):
+        #     bdist = 0.0
+        #     if len(bead[1]) > 0:
+        #         for bnbr in bead[1]:
+        #             if bnbr[1] <= wdmax:
+        #                 bdist += wdmax - bnbr[1]
+        #             else:
+        #                 print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
+        #         bdist /= float(len(bead[1]))
+        #         beads_clash.append(bdist)
+        #
+        # clash_min = sum(beads_clash)/float(len(water_beads))
+        # print(f"Beads <clash>: tot = {clash_avr} -> min = {clash_min}\n")
+
+        # OVERALL CLASH CRITERION >>>
     else:
         nbeads = 0
-        for ib, bead in enumerate(beads_sorted):
-            if beads_neibrs[ib] <= mcount:
-                water_beads.append(bead)
-            else:
-                beads_rest.append(bead)
+        for bead in beads_sorted:
+            if bead[0] < mcount:
+                water_beads.append(bead[1])
+            elif bead[0] == mcount:
+                beads_rest.append(bead[1])
+
+        print(f"Initially collected {len(water_beads)} beads with up to {mcount-1} neighbours")
 
         if len(water_beads) < bead_number:
             bnum_rest = bead_number - len(water_beads)
+
+            beads_clash = []
             # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
             for ib, bead in enumerate(beads_rest):
                 bdist = 0.0
@@ -368,12 +402,16 @@ def cluster_molset(box, wmolset: MoleculeSet = None, wpars: dict = None):
                         else:
                             print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
                     bdist /= float(len(bead[1]))
-                beads_clash.append(bdist)
+                    beads_clash.append(bdist)
+
             # AB: sort the beads with 'clash' estimates and keep only the first [N/wnmap] beads
             # AB: thereby minimising the overall 'clash' estimate for the required number of beads
             brest_sort = [x for _, x in
                             sorted(zip(beads_clash, beads_rest),
-                                key=lambda pair: pair[0])][:bnum_rest]
+                                key=lambda pair: pair[0])[:bnum_rest]]
+
+            print(f"Extended with extra {len(brest_sort)} beads with exactly {mcount} neighbours")
+
             water_beads.extend(brest_sort)
             if len(water_beads) != bead_number:
                 #print(f"\n:cluster_molset(): incorrect number of beads collected: "
@@ -385,6 +423,29 @@ def cluster_molset(box, wmolset: MoleculeSet = None, wpars: dict = None):
             raise RuntimeError(f"\n:cluster_molset(): too many beads collected: "
                                f"{len(water_beads)} > {bead_number}")
             #sys.exit()
+
+    if len(water_beads) != bead_number:
+        print(f"\n:cluster_molset(): incorrect number of beads collected: "
+        #raise RuntimeError(f"\n:cluster_molset(): incorrect number of beads collected: "
+                           f"{len(water_beads)} =/= {bead_number}\n")
+
+    # ---
+    # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
+    beads_clash = []
+    for ib, bead in enumerate(water_beads):
+        bdist = 0.0
+        if len(bead[1]) > 0:
+            for bnbr in bead[1]:
+                if bnbr[1] <= wdmax:
+                    bdist += wdmax - bnbr[1]
+                else:
+                    print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
+            bdist /= float(len(bead[1]))
+            beads_clash.append(bdist)
+    clash_min = sum(beads_clash)/float(len(water_beads))
+    print(f"Beads <clash>: tot = {clash_avr} ({len(beadset)}) -> min = {clash_min} "
+          f"(for {len(water_beads)} beads)\n")
+    # ---
 
     bdnbrs = [ len(bmol[1]) for bmol in water_beads ]
     minnbs = min(bdnbrs)

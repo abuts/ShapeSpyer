@@ -28,146 +28,92 @@ else
     shift
   fi
   if [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
-    rm *pdb *gro *dcd *log
+    rm *gro *pdb *dcd *log
     #rm CLI* YAML* CONFIG* *yaml *log *diff
     exit 0
   fi
 fi
 
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUT="DPPC_CG_conf_pdb2.pdb"
-
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
-
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUT="DPPC_CG_conf_pdb2.gro"
-
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
-
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUT="DPPC_CG_conf_gro2.gro"
-
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
-
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUT="DPPC_CG_conf_gro2.pdb"
-
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
-
-${OTIME}convert_aa2cg.py -j inp/DPPC_martini.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUTS="DPPC_CG_traj.pdb DPPC_CG_traj.dcd"
-
-for FOUT in ${FOUTS}; do
-  if [ -f ${FOUT} ] ; then
-    if [ -f ref/${FOUT} ]; then
-      DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/${FOUT}"
-        echo "${FOUT}"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *pdb *log ./fails/
-        exit 1
+function check_output() {
+  FOUTS="$1"
+  LOG="$2"
+  let "i = 0"
+  for FOUT in ${FOUTS}; do
+    if [ -f ${FOUT} ] ; then
+      BOUT=$(basename "${FOUT}")
+      if [ -f ref/${BOUT} ]; then
+        DIFF="$(diff -q ref/${BOUT} ${FOUT})"
+        if [ "$DIFF" != "" ]; then
+          echo
+          echo "TEST FAILED - Files must not differ: "
+          echo "ref/${BOUT}"
+          echo "${BOUT}"
+          echo
+          [[ ! -d ./fails ]] && mkdir ./fails
+          mv -fv *gro *pdb *dcd *log ./fails/
+          return 1
+        else
+          [[ $i -lt 1 ]] && echo
+          echo "TEST PASSED for output file '${FOUT}'"
+          let "i = $(($i+1))"
+        fi
       else
         echo
-        echo "TEST PASSED"
+        echo "Reference file 'ref/${BOUT}' not found! - NEW TEST CASE CREATED"
+        echo
+        [[ "${BOUT}" == "$FOUT" ]] && mv -v ${FOUT} ref/
       fi
+      [ -f ${BOUT} ] && rm -v ${BOUT}
+    else
+      echo
+      echo "Output file '${FOUT}' not found! - TEST FAILED"
+      echo
+      [[ ! -d ./fails ]] && mkdir ./fails
+      mv -fv *gro *pdb *log ./fails/
+      return 1
     fi
-    [ -f ${FOUT} ] && rm -v ${FOUT}
-    [ -f convert_aa2cg_dcd.log ] && rm -v convert_aa2cg_dcd.log
-  fi
-done
+  done
+  [ -f ${LOG} ] && rm -v ${LOG}
+}
+
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log"
+
+${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
+check_output "inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb" "convert_aa2cg_pdb2pdb.log"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log"
+
+${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
+check_output "inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro" "convert_aa2cg_pdb2gro.log"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log"
+
+${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
+check_output "inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro" "convert_aa2cg_gro2gro.log"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log"
+
+${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
+check_output "inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb" "convert_aa2cg_gro2pdb.log"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/DPPC_martini.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+check_output "DPPC_CG_traj.pdb DPPC_CG_traj.dcd" "convert_aa2cg_dcd.log"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+#[[ $? -gt 0 ]] && exit 1

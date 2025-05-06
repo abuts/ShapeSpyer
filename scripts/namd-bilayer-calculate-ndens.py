@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-The script calculates the number densities of every single atom, averaged over a DCD trajectory.
+The script calculates the number densities for every atom found in the input
+topology file (.psf), by averaging over the input trajectory file (.dcd).
 
 Usage:
   namd-bilayer-calculate-ndens.py -d <dcd_file> -t <topology_file>
   namd-bilayer-calculate-ndens.py (-h | --help)
 
 Options:
-  -h --help                Show this screen.
-  -d <dcd_file>            Input DCD file.
-  -t <topology_file>       Input topology file.
+  -h --help                Show this help page
+  -d <dcd_file>            Input trajectory file (.dcd)
+  -t <topology_file>       Input topology file (.psf)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -42,14 +43,17 @@ from shapes.basics.functions import timing
 
 class NumberDensityCalculator:
     """
-    A class to calculate number densities for atoms along the z-axis of a simulation box.
-    This class reads a DCD trajectory and topology file, and calculates the number of atoms per bin in the z-dimension, normalised by the volume of each slice.
+    A class to calculate number densities for atoms along the z-axis of
+    a simulation box. This class reads a DCD trajectory and topology file,
+    and calculates the number of atoms per bin in the z-dimension,
+    normalised by the volume of each slice.
     """
     
     def __init__(self, dcd_reader, topology_file, bin_size=0.5):
         """
-        Initialise the number density calculator with the DCDReader object and the topology file.
-        
+        Initialise the number density calculator with the DCDReader object and
+        the topology file.
+
         :param dcd_reader: A custom DCDReader object (from SB & AB 's DCDReader.py script) that loads and reads frames from a DCD trajectory.
         :param topology_file: A topology file containing atom and residue information.
         :param bin_size: Size of each bin in the z-direction (default 0.5 Angstroms).

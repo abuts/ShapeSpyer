@@ -494,7 +494,12 @@ class DCDTrajectory(Trajectory):
     @property
     def cell_params_size(self) -> int:
         """Get size of the cell parameters block."""
-        return len(self._cell_params_size)
+        if self._cell_params_size < TINY:
+            self._cell_params_size = (
+                self.RECORD_MARKER_SIZE * 2 +
+                self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
+            )
+        return self._cell_params_size
 
     @property
     def fixed_coords_size(self) -> int:
@@ -514,7 +519,7 @@ class DCDTrajectory(Trajectory):
     @property
     def number_of_frames(self) -> int:
         """Get total number of frames."""
-        return len(self._number_frames)
+        return len(self._frames)
 
     @property
     def number_of_atoms(self) -> int:
@@ -982,12 +987,26 @@ class DCDTrajectory(Trajectory):
             )
         if self._is_cell_var:
             # Cell parameters: record markers (2 * 4 bytes) + 6 double values (6 * 8 bytes)
-            nbytes += (
-                    self.RECORD_MARKER_SIZE * 2 +
-                    self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
-            )
+            nbytes += self.cell_params_size
+            # nbytes += (
+            #         self.RECORD_MARKER_SIZE * 2 +
+            #         self.CELL_PARAMETER_COUNT * self.BYTES_PER_CELL_PARAMETER
+            # )
         return nbytes
     # end of _calculate_frame_size()
+
+    def set_frames(self, frames: List[Frame]) -> None:
+        # Set number of frames
+        self._number_of_frames = len(frames)
+
+        # Set number of atoms from first frame
+        self._number_of_atoms = len(frames[0].coordinates)
+
+        # Verify all frames have same number of atoms
+        if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
+            raise ValueError("All frames must have the same number of atoms!")
+
+    # end of set_frames()
 
     def write(self, frames: List[Frame]) -> None:
         """
@@ -1010,6 +1029,9 @@ class DCDTrajectory(Trajectory):
 
         if not frames:
             raise ValueError("No frames provided to write")
+
+        # Set number of frames
+        self._number_of_frames = len(frames)
 
         # Set number of atoms from first frame
         self._number_of_atoms = len(frames[0].coordinates)
@@ -1040,6 +1062,36 @@ class DCDTrajectory(Trajectory):
         num_frames : int
             Number of frames to write
         """
+        # AB: reference for reading a dcd file:
+        # self._is_cell_var       = (rec1[3][0] > 0)
+        # self._cell_params_size  = 56 if self._is_cell_var else 0
+        # self._fixed_coords_size = xsize
+        # self._single_frame_size = fsize
+        # self._total_frames_size = tsize
+        #
+        # self._number_of_frames = nframes  # actual number of frames
+        # self._number_of_atoms = int(natm)
+        # self._num_fixed_atoms = int(latm)
+        # self._num_free_atoms = int(natm-latm)
+        # self._num_step_beg = rec1[1][1]
+        # self._num_step_skp = rec1[1][2]
+        # self._num_step_end = rec1[1][3]
+        #
+        # AB: need to set (and validate?) all the attributes before writing the header
+        # - where should the values originate from?
+        # print(f"DCDTrajectory._write_dcd_header(): Number of frames = {self.number_of_frames}")
+        # print(f"DCDTrajectory._write_dcd_header(): Number of atoms  = {self.number_of_atoms}")
+        # print(f"DCDTrajectory._write_dcd_header(): First step # = {self.num_step_beg}")
+        # print(f"DCDTrajectory._write_dcd_header(): Stride steps = {self.num_step_skp}")
+        # print(f"DCDTrajectory._write_dcd_header(): Last step  # = {self.num_step_end}")
+        # rec1_data.extend([
+        #     self._number_of_frames,   # Number of frames in file
+        #     self._num_step_beg,       # Starting timestep
+        #     self._num_step_skp,       # Timestep frequency
+        #     self._number_of_frames-1, # Total timesteps  # (nfrms-1)*stride
+        #     0, 0, 0, 0, 0,  # Padding
+        # ])
+
         # First record: simulation parameters
         rec1_data = []
         rec1_data.extend([ord(c) for c in "CORD"])  # File type identifier
@@ -1050,14 +1102,15 @@ class DCDTrajectory(Trajectory):
             (num_frames-1), # Total timesteps  # (nfrms-1)*stride
             0, 0, 0, 0, 0,  # Padding
         ])
+
         rec1_data.append(1.0)  # Timestep size
-        rec1_data.extend([2] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG])  # System flags and CHARMM version
+        rec1_data.extend([1] + [0] * self.BYTES_PER_CELL_PARAMETER + [self.CHARMM_VERSION_FLAG])  # System flags and CHARMM version
 
         # Write records
         self._write_fortran_record(fout, [rec1_data], "4B 9i f 10i ")
 
         # Second record: title information
-        title = "DCD file created by IOTraj".ljust(self.TITLE_LINE_LENGTH)
+        title = "DCD file created by Shapespyer".ljust(self.TITLE_LINE_LENGTH)
         remark = "Generated by DCDTrajectory class".ljust(self.TITLE_LINE_LENGTH)
         rec2_data = []
         rec2_data.append(2)  # Number of title lines

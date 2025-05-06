@@ -65,7 +65,7 @@ class CellParameters:
     time: float = 0.0
     populated = False
 
-    def validate(self) -> None:
+    def validate(self, be_verbose: bool = False) -> None:
         """
         Validate cell parameters.
 
@@ -88,8 +88,8 @@ class CellParameters:
 
         if not self.populated:
             self.populated = True
-            print("CellParameters.validate(): Populated CellParameters = {self}")
-            #print("CellParameters.validate(): Warning! CellParameters not populated yet.")
+            if be_verbose:
+                print(f"CellParameters.validate(): Populated as {self}")
             return
 
     def to_dict(self) -> Dict[str, float]:
@@ -348,7 +348,7 @@ class DCDFrame(Frame):
         float
             Cell volume
         """
-        if self.populated:
+        if self._cell_params.populated:
             cp = self._cell_params
             volume = (
                     cp.a * cp.b * cp.c *

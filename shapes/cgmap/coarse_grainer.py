@@ -147,12 +147,6 @@ class CoarseGrainer(object):
         - Accounts for re-scaling: nm <-> Angstrom (.gro <-> .pdb)
         """
 
-        # AB: these two steps open files but not use them
-        # Step 1: Load trajectory
-        # traj = DCDTrajectory(fpath_trj, mode='r')
-        # Step 2: Open writer and write frame-by-frame
-        # writer = DCDTrajectory(fpath_out, mode='w')
-
         ref_is_gro = fpath_ref.lower().endswith(".gro")
         ref_is_pdb = fpath_ref.lower().endswith(".pdb")
 
@@ -181,22 +175,23 @@ class CoarseGrainer(object):
 
         success = reader.readInMols(
             remarks, molsets, box,
-            resnames=res_names, # list(self.mapper.get_all_residues()),
+            resnames=res_names,
             resids=(0,),
         ) if reader else False
 
         if not success:
             raise IOError(f"Failed to read reference configuration: {fpath_ref}")
 
-        mol_names = [mols[0].name for mols in molsets]
-
-        windx = -1
-        if wname:
-            if wname in mol_names:
-                windx = mol_names.index(wname)
-            else:
-                raise ValueError(f"Input resname for water '{wname}' "
-                                 f"not found in the input file '{fpath_ref}'!")
+        # get index of water species if it is present in molsets
+        # it seems not being needed here, so commended out
+        # windx = -1
+        # if wname:
+        #     mol_names = [mols[0].name for mols in molsets]
+        #     if wname in mol_names:
+        #         windx = mol_names.index(wname)
+        #     else:
+        #         raise ValueError(f"Input resname for water '{wname}' "
+        #                          f"not found in the input file '{fpath_ref}'!")
 
         molsys = MolecularSystem(molsets=molsets)
 
@@ -227,7 +222,7 @@ class CoarseGrainer(object):
                 )
 
                 if frame_num == 0:
-                    # Write initial structure with lipids + water
+                    # Write initial structure
                     out_is_gro = ref_cg_out.endswith(".gro")
                     if out_is_gro:
                         self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
@@ -312,15 +307,16 @@ class CoarseGrainer(object):
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
 
-        mol_names = [mols[0].name for mols in molsets]
-
-        windx = -1
-        if wname:
-            if wname in mol_names:
-                windx = mol_names.index(wname)
-            else:
-                raise ValueError(f"Input resname for water '{wname}' "
-                                 f"not found in the input file '{fpath_inp}'!")
+        # get index of water species if it is present in molsets
+        # it seems not being needed here, so commended out
+        # windx = -1
+        # if wname:
+        #     mol_names = [mols[0].name for mols in molsets]
+        #     if wname in mol_names:
+        #         windx = mol_names.index(wname)
+        #     else:
+        #         raise ValueError(f"Input resname for water '{wname}' "
+        #                          f"not found in the input file '{fpath_inp}'!")
 
         if ref_is_gro:
             box_half =  Vec3(*box[:3]) * 0.5
@@ -373,6 +369,9 @@ class CoarseGrainer(object):
         - Creates new coarse-grained molecule sets
         - Maps each molecule to its CG representation
         """
+
+        # get index of water species if it is present in molsets
+        # it is used below
         windx = -1
         wname = ""
         if wpars:

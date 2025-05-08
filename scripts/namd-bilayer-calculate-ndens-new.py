@@ -64,37 +64,27 @@ class NumberDensityCalculator:
                  top_file: str or PSFTopology or ITPTopology = None,
                  bin_size=0.5):
         """
-        Initialise the number density calculator with the DCDReader object and
-        the topology file.
+        Initialise a NumberDensityCalculator object.
 
-        :param dcd_reader: A custom DCDReader object (from SB & AB 's DCDReader.py script) that loads and reads frames from a DCD trajectory.
-        :param topology: A topology file containing atom and residue information.
-        :param bin_size: Size of each bin in the z-direction (default 0.5 Angstroms).
+        In order to assign residue and atom names to the coordinates
+        read from a DCD file, one needs to provide a reference configuration
+        file
+
+        :param ref_file: A reference configuration file name (*.gro or *.pdb).
+        :param dcd_traj: A DCDTrajectory file name or object (from ioports/iotraj.py script).
+        :param topology: A Topology file name or object (containing atom and residue details).
+        :param bin_size: Size of each bin in the z-direction (default is 0.5 Angstroms).
         """
-        # self.ref_config = None  # Reference file
-        # if isinstance(ref_file, groFile):
-        #     self.dcd_reader = ref_file
-        # elif isinstance(ref_file, pdbFile):
-        #     self.dcd_reader = ref_file
-        # elif isinstance(ref_file, str):
-        #     if ref_file.endswith('.gro'):
-        #         self.ref_config = groFile(ref_file)
-        #     elif ref_file.endswith('.pdb'):
-        #         self.ref_config = pdbFile(ref_file)
-        #     else:
-        #         raise IOError(f"Unrecognised reference (GRO or PDB) file: {ref_file}")
-        # else:
-        #     raise IOError(f"Incorrect input for reference (GRO or PDB) file: {ref_file}")
 
-        self.dcd_reader = None  # Trajectory file
+        self.dcd_traj = None  # Trajectory file
         if isinstance(dcd_file, DCDTrajectory):
-            self.dcd_reader = dcd_file
+            self.dcd_traj = dcd_file
         elif isinstance(dcd_file, str):
             if not isinstance(ref_file, str):
                 raise IOError(f"Incorrect input for reference (GRO or PDB) file: "
                               f"{dcd_file}")
             if dcd_file.endswith('.dcd'):
-                self.dcd_reader = DCDTrajectory.from_file(dcd_file, ref_file, 'r')
+                self.dcd_traj = DCDTrajectory.from_file(dcd_file, ref_file, 'r')
         else:
             raise IOError(f"Unrecognised trajectory (DCD) file: {dcd_file}")
 
@@ -128,7 +118,7 @@ class NumberDensityCalculator:
                 atom_residue_pairs.append((atom['residue']['name'], atom['name']))
             print(f"(Residue, Atom) pairs = {atom_residue_pairs} from topology.")
         else:
-            for molset in self.dcd_reader._molsys.items:
+            for molset in self.dcd_traj.molsys.items:
                 for atom in molset[0]:
                     atom_residue_pairs.append((molset[0].name, atom.name))
             print(f"(Residue, Atom) pairs = {atom_residue_pairs} from configiration.")
@@ -168,12 +158,12 @@ class NumberDensityCalculator:
         """
         max_z_length = 0  # Track the maximum z-length across all frames
 
-        num_atoms = self.dcd_reader.number_of_atoms
-        print(f"Number of species in dcd file = {len(self.dcd_reader.molsys.items)}")
+        num_atoms = self.dcd_traj.number_of_atoms
+        print(f"Number of species in dcd file = {len(self.dcd_traj.molsys.items)}")
         print(f"Number of atoms in dcd file = {num_atoms}")
 
         areas, zdims = zip(*[(frame.cell_params.a * frame.cell_params.b,
-                              frame.cell_params.c) for frame in self.dcd_reader.frames])
+                              frame.cell_params.c) for frame in self.dcd_traj.frames])
         # Total number of bins based on z_max and bin_size
         z_max = max(zdims)
         num_bins = int(z_max / self.bin_size)
@@ -190,8 +180,8 @@ class NumberDensityCalculator:
         z_mid = z_max * 0.5
         # is_box_shift = False
         # Iterate over each frame in the DCD trajectory
-        # for frame in self.dcd_reader.frames:
-        for ifrm, frame in enumerate(self.dcd_reader.frames):
+        # for frame in self.dcd_traj.frames:
+        for ifrm, frame in enumerate(self.dcd_traj.frames):
             cbox = list(frame.cell_params.get_dimensions()) # [a, b, c]
             area = cbox[0] * cbox[1]
             zdim = cbox[2]
@@ -220,7 +210,7 @@ class NumberDensityCalculator:
 
             # AB: is_MolPBC=True puts whole molecules back into the primary cell
             # but adds a noticeable overhead!
-            molsys = self.dcd_reader._update_molsys(frame) #, is_MolPBC=True)
+            molsys = self.dcd_traj.update_molsys(frame) #, is_MolPBC=True)
 
             aidx = 0
             for molset in molsys.items:
@@ -347,20 +337,8 @@ def main():
     if bsize < 0.001:
         raise Exception(f"Bin size must be greater than 0.001 (A), got {bsize}")
 
-    # Load the DCD trajectory
-    # dcd_reader = DCDFile(args['-d'])
-
     ref_input = None
     ref_fname = args['-r']
-    # if ref_fname:
-    #     # if ref_fname.endswith('.gro'):
-    #     #     ref_input = groFile(ref_fname)
-    #     # elif ref_fname.endswith('.pdb'):
-    #     #     ref_input = pdbFile(ref_fname)
-    #     # else:
-    #     #     raise IOError(f"Topology in either PSF or ITP format is expected "
-    #     #                   f"(*.psf or *.itp), got '{ref_fname}'")
-    # else:
     ref_fpath = Path(ref_fname)
     extension = ref_fpath.suffix.lower()
     if not ref_fname or extension not in ['.gro','.pdb']:

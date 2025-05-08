@@ -260,12 +260,13 @@ class pdbFile(ioFile):
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
 
-                    if nmols <= nout:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
-                    elif nmols == nout+1 and natms < 2:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"More than {nout} '{resnm}' molecule(s) ... ")
+                    # AB: the outputs below were mostly for testing purposes
+                    # if nmols <= nout:
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
+                    # elif nmols == nout+1 and natms < 2:
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"More than {nout} '{resnm}' molecule(s) ... ")
             if mmols > 0:
                 mnmol[0] =  sum(mnmol[1:])
                 if natms > 0 :

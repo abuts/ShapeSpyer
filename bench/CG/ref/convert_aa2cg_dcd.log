@@ -1,0 +1,1247 @@
+Reading residues ['DPPC'] from file inp/DPPC_AA_conf.pdb...
+pdbFile.readInMols(): Ready for reading PDB file 'inp/DPPC_AA_conf.pdb' ...
+pdbFile.readInMols(): Reading PDB file 'inp/DPPC_AA_conf.pdb' from line # 0 (file is_open = True)...
+pdbFile.readInMols(): PDB CRYST (box): '[84.429, 69.09, 82.607, 90.0, 90.0, 90.0, ' P 1           1']'
+
+pdbFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
+pdbFile.readInMols(): In total 200 'DPPC' molecule(s) of 26000 atom(s) found ... 
+pdbFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 199
+pdbFile.readInMols(): In total 1 'DPPC' molecule(s) of 26000 atom(s) found ... 
+pdbFile.readInMols(): In total 7977 'TIP3' molecule(s) of 23931 atom(s) found ... 
+pdbFile.readInMols(): Adding new molecular species - 2, mspec = 2, nmols = 7976
+pdbFile.readInMols(): In total 1 'TIP3' molecule(s) of 23931 atom(s) found ... 
+pdbFile.readInMols(): In total 22 'SOD' molecule(s) of 22 atom(s) found ... 
+pdbFile.readInMols(): Adding new molecular species - 3, mspec = 3, nmols = 21
+pdbFile.readInMols(): In total 1 'SOD' molecule(s) of 22 atom(s) found ... 
+pdbFile.readInMols(): In total 22 'CLA' of 22 atom(s) found ... 
+
+pdbFile.readInMols(): Read-in Mmols = 8221, Matms = [26000, 26000, 23931, 23931, 22, 22, 22], MolNames = ['DPPC', 'TIP3', 'SOD', 'CLA']
+pdbFile.readInMols(): File 'inp/DPPC_AA_conf.pdb' successfully read: lines = 49976 & natms = 49975
+
+Read-in cell_params = CellParameters(a=84.429, b=69.09, c=82.607, alpha=90.0, beta=90.0, gamma=90.0, time=0.0)
+Successfully loaded reference config from inp/DPPC_AA_conf.pdb
+function:_read_ref_config() took: 0.98872971534729 sec
+
+
+DCD header was read, now reading the file...
+
+==============
+  DCD header
+--------------
+dcd type     = CORD
+dcd # frames = 145 (599780 bytes each)
+dcd 1st step = 0
+dcd # stride = 1
+dcd fin step = 145
+dcd # steps  = 0 144
+dcd timestep = 1.0 -> 1.0
+--------------
+dcd var cell = 1  (1 = CHARMM unit cell blocks present)
+--------------
+dcd # titles = 2
+dcd title  1 = 'Created by DCD plugin'
+dcd title  2 = 'REMARKS Created 10 March, 2025 at '
+creator vers = 24 (> 0 for CHARMM 22+ or NAMD 2.5+)
+--------------
+total atoms  = 49975
+fixed atoms  = 0
+==============
+
+Read-in cell_params = CellParameters(a=84.42948150634766, b=69.0903549194336, c=82.60658264160156, alpha=90.0, beta=90.0, gamma=90.0, time=0.0)
+
+Read-in cell_params = CellParameters(a=84.42948150634766, b=69.0903549194336, c=82.1669921875, alpha=90.0, beta=90.0, gamma=90.0, time=1.0)
+
+Read-in cell_params = CellParameters(a=84.42948150634766, b=69.0903549194336, c=82.43582916259766, alpha=90.0, beta=90.0, gamma=90.0, time=2.0)
+
+Read-in cell_params = CellParameters(a=84.42948150634766, b=69.0903549194336, c=82.44840240478516, alpha=90.0, beta=90.0, gamma=90.0, time=3.0)
+
+function:read() took: 0.11471748352050781 sec
+
+Processing frame 0 for 1 residues ['DPPC'] ...
+Centering the system at the origin is OFF (unnecessary)
+function:_update_molsys() took: 2.0290658473968506 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5309665203094482 sec
+
+pdbFile.writeOutMols(): Ready for writing PDB file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Writing PDB file './DPPC_CG_traj.pdb' from line # 0 ...
+pdbFile.writeOutMols(): Writing molecule '1DPPC' into PDB file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '2DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '3DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '4DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '5DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '6DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '7DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '8DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '9DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '10DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '20DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '30DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '40DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '50DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '60DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '70DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '80DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '90DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '100DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): Appending molecule '200DPPC' to file './DPPC_CG_traj.pdb' ...
+pdbFile.writeOutMols(): File './DPPC_CG_traj.pdb' successfully written: lines = 2402 : n_mols = 200 & n_atms = 2400 / 2400
+
+function:_create_frame() took: 0.024541854858398438 sec
+
+Processing frame 1 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9067037105560303 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5156123638153076 sec
+
+function:_create_frame() took: 0.01946425437927246 sec
+
+Processing frame 2 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8835978507995605 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5243265628814697 sec
+
+function:_create_frame() took: 0.01946544647216797 sec
+
+Processing frame 3 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9900991916656494 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5267589092254639 sec
+
+function:_create_frame() took: 0.01942157745361328 sec
+
+Processing frame 4 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8952078819274902 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.520866870880127 sec
+
+function:_create_frame() took: 0.01952505111694336 sec
+
+Processing frame 5 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9054038524627686 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5255565643310547 sec
+
+function:_create_frame() took: 0.019321203231811523 sec
+
+Processing frame 6 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9138972759246826 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5191864967346191 sec
+
+function:_create_frame() took: 0.019452810287475586 sec
+
+Processing frame 7 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9136204719543457 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5282266139984131 sec
+
+function:_create_frame() took: 0.019451618194580078 sec
+
+Processing frame 8 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9166312217712402 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5773336887359619 sec
+
+function:_create_frame() took: 0.019430160522460938 sec
+
+Processing frame 9 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8696339130401611 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5265448093414307 sec
+
+function:_create_frame() took: 0.019470930099487305 sec
+
+Processing frame 10 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.889594316482544 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5261623859405518 sec
+
+function:_create_frame() took: 0.019419431686401367 sec
+
+Processing frame 11 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9005966186523438 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5280368328094482 sec
+
+function:_create_frame() took: 0.01941204071044922 sec
+
+Processing frame 12 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9176979064941406 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5240249633789062 sec
+
+function:_create_frame() took: 0.019467830657958984 sec
+
+Processing frame 13 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9261901378631592 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.528618574142456 sec
+
+function:_create_frame() took: 0.01955866813659668 sec
+
+Processing frame 14 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9009037017822266 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5288877487182617 sec
+
+function:_create_frame() took: 0.019388914108276367 sec
+
+Processing frame 15 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.7833294868469238 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5266900062561035 sec
+
+function:_create_frame() took: 0.01932215690612793 sec
+
+Processing frame 16 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.7099158763885498 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5284273624420166 sec
+
+function:_create_frame() took: 0.019030094146728516 sec
+
+Processing frame 17 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8849568367004395 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5250484943389893 sec
+
+function:_create_frame() took: 0.01950836181640625 sec
+
+Processing frame 18 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9144701957702637 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5771875381469727 sec
+
+function:_create_frame() took: 0.019295692443847656 sec
+
+Processing frame 19 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9197585582733154 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5206460952758789 sec
+
+function:_create_frame() took: 0.019349098205566406 sec
+
+Processing frame 20 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9526300430297852 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5302376747131348 sec
+
+function:_create_frame() took: 0.01937127113342285 sec
+
+Processing frame 21 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9480228424072266 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.528418779373169 sec
+
+function:_create_frame() took: 0.019370079040527344 sec
+
+Processing frame 22 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9434385299682617 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5278124809265137 sec
+
+function:_create_frame() took: 0.019493818283081055 sec
+
+Processing frame 23 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9117622375488281 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5301392078399658 sec
+
+function:_create_frame() took: 0.019455671310424805 sec
+
+Processing frame 24 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9648284912109375 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5311415195465088 sec
+
+function:_create_frame() took: 0.01948833465576172 sec
+
+Processing frame 25 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9591975212097168 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5157885551452637 sec
+
+function:_create_frame() took: 0.019470691680908203 sec
+
+Processing frame 26 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9127533435821533 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5331652164459229 sec
+
+function:_create_frame() took: 0.01958012580871582 sec
+
+Processing frame 27 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9075448513031006 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5817255973815918 sec
+
+function:_create_frame() took: 0.01953864097595215 sec
+
+Processing frame 28 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9110758304595947 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5313341617584229 sec
+
+function:_create_frame() took: 0.019559383392333984 sec
+
+Processing frame 29 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9015233516693115 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5262773036956787 sec
+
+function:_create_frame() took: 0.019409656524658203 sec
+
+Processing frame 30 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9334957599639893 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5281286239624023 sec
+
+function:_create_frame() took: 0.019125938415527344 sec
+
+Processing frame 31 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9361555576324463 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5313644409179688 sec
+
+function:_create_frame() took: 0.01938462257385254 sec
+
+Processing frame 32 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9071121215820312 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5310642719268799 sec
+
+function:_create_frame() took: 0.019580602645874023 sec
+
+Processing frame 33 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9023101329803467 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5319364070892334 sec
+
+function:_create_frame() took: 0.019617319107055664 sec
+
+Processing frame 34 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9148249626159668 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.53208327293396 sec
+
+function:_create_frame() took: 0.01953721046447754 sec
+
+Processing frame 35 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.909374475479126 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.530379056930542 sec
+
+function:_create_frame() took: 0.019405364990234375 sec
+
+Processing frame 36 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.934324026107788 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5318093299865723 sec
+
+function:_create_frame() took: 0.019289255142211914 sec
+
+Processing frame 37 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9282443523406982 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5796501636505127 sec
+
+function:_create_frame() took: 0.01933002471923828 sec
+
+Processing frame 38 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9027283191680908 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5236003398895264 sec
+
+function:_create_frame() took: 0.01957416534423828 sec
+
+Processing frame 39 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8987126350402832 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5337197780609131 sec
+
+function:_create_frame() took: 0.01952505111694336 sec
+
+Processing frame 40 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9205946922302246 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5318624973297119 sec
+
+function:_create_frame() took: 0.019532203674316406 sec
+
+Processing frame 41 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9202229976654053 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5318446159362793 sec
+
+function:_create_frame() took: 0.01935291290283203 sec
+
+Processing frame 42 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9295930862426758 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5318045616149902 sec
+
+function:_create_frame() took: 0.019364595413208008 sec
+
+Processing frame 43 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.982706069946289 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.531592607498169 sec
+
+function:_create_frame() took: 0.01935744285583496 sec
+
+Processing frame 44 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9540669918060303 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5220978260040283 sec
+
+function:_create_frame() took: 0.01932811737060547 sec
+
+Processing frame 45 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9457643032073975 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.531801700592041 sec
+
+function:_create_frame() took: 0.019423723220825195 sec
+
+Processing frame 46 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9690289497375488 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5860636234283447 sec
+
+function:_create_frame() took: 0.01959395408630371 sec
+
+Processing frame 47 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9978694915771484 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5338521003723145 sec
+
+function:_create_frame() took: 0.01938796043395996 sec
+
+Processing frame 48 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9728903770446777 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.533099889755249 sec
+
+function:_create_frame() took: 0.0194394588470459 sec
+
+Processing frame 49 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.954484462738037 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5336134433746338 sec
+
+function:_create_frame() took: 0.019411325454711914 sec
+
+Processing frame 50 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.977398157119751 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5329790115356445 sec
+
+function:_create_frame() took: 0.01961374282836914 sec
+
+Processing frame 51 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9740660190582275 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5341341495513916 sec
+
+function:_create_frame() took: 0.019325971603393555 sec
+
+Processing frame 52 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.945634365081787 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5344059467315674 sec
+
+function:_create_frame() took: 0.019516944885253906 sec
+
+Processing frame 53 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.999635934829712 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.533909797668457 sec
+
+function:_create_frame() took: 0.019465208053588867 sec
+
+Processing frame 54 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 2.004978656768799 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5269403457641602 sec
+
+function:_create_frame() took: 0.019132375717163086 sec
+
+Processing frame 55 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.975579023361206 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5290999412536621 sec
+
+function:_create_frame() took: 0.019269466400146484 sec
+
+Processing frame 56 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9505610466003418 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5817034244537354 sec
+
+function:_create_frame() took: 0.01927495002746582 sec
+
+Processing frame 57 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.950305461883545 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5222153663635254 sec
+
+function:_create_frame() took: 0.018840312957763672 sec
+
+Processing frame 58 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.969954252243042 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5309252738952637 sec
+
+function:_create_frame() took: 0.01938033103942871 sec
+
+Processing frame 59 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9833276271820068 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5323605537414551 sec
+
+function:_create_frame() took: 0.01918792724609375 sec
+
+Processing frame 60 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9686975479125977 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5325028896331787 sec
+
+function:_create_frame() took: 0.019295215606689453 sec
+
+Processing frame 61 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9583728313446045 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5323526859283447 sec
+
+function:_create_frame() took: 0.019350528717041016 sec
+
+Processing frame 62 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9793872833251953 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5325005054473877 sec
+
+function:_create_frame() took: 0.01930379867553711 sec
+
+Processing frame 63 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9706835746765137 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5212929248809814 sec
+
+function:_create_frame() took: 0.019279003143310547 sec
+
+Processing frame 64 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9107651710510254 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5328531265258789 sec
+
+function:_create_frame() took: 0.01940321922302246 sec
+
+Processing frame 65 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9159083366394043 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5863990783691406 sec
+
+function:_create_frame() took: 0.01931452751159668 sec
+
+Processing frame 66 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.921806812286377 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5342772006988525 sec
+
+function:_create_frame() took: 0.019407272338867188 sec
+
+Processing frame 67 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9224765300750732 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5292761325836182 sec
+
+function:_create_frame() took: 0.019342899322509766 sec
+
+Processing frame 68 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9000239372253418 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5297067165374756 sec
+
+function:_create_frame() took: 0.019236087799072266 sec
+
+Processing frame 69 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.890343427658081 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.528855562210083 sec
+
+function:_create_frame() took: 0.019388914108276367 sec
+
+Processing frame 70 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9174785614013672 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5303471088409424 sec
+
+function:_create_frame() took: 0.01921391487121582 sec
+
+Processing frame 71 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9181609153747559 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5309174060821533 sec
+
+function:_create_frame() took: 0.01920294761657715 sec
+
+Processing frame 72 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9176859855651855 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5313899517059326 sec
+
+function:_create_frame() took: 0.01926732063293457 sec
+
+Processing frame 73 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.919344425201416 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5307936668395996 sec
+
+function:_create_frame() took: 0.019303321838378906 sec
+
+Processing frame 74 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8980810642242432 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5312211513519287 sec
+
+function:_create_frame() took: 0.01943063735961914 sec
+
+Processing frame 75 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.890056848526001 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.580549955368042 sec
+
+function:_create_frame() took: 0.019428253173828125 sec
+
+Processing frame 76 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9298746585845947 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5209395885467529 sec
+
+function:_create_frame() took: 0.019525766372680664 sec
+
+Processing frame 77 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9353010654449463 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5315561294555664 sec
+
+function:_create_frame() took: 0.019467830657958984 sec
+
+Processing frame 78 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9136667251586914 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5324530601501465 sec
+
+function:_create_frame() took: 0.019467830657958984 sec
+
+Processing frame 79 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9103925228118896 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5311100482940674 sec
+
+function:_create_frame() took: 0.019404172897338867 sec
+
+Processing frame 80 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9016263484954834 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5308904647827148 sec
+
+function:_create_frame() took: 0.019299030303955078 sec
+
+Processing frame 81 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9013497829437256 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5301604270935059 sec
+
+function:_create_frame() took: 0.01929616928100586 sec
+
+Processing frame 82 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.948655128479004 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5229966640472412 sec
+
+function:_create_frame() took: 0.019348621368408203 sec
+
+Processing frame 83 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9449374675750732 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5292744636535645 sec
+
+function:_create_frame() took: 0.01950860023498535 sec
+
+Processing frame 84 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9049313068389893 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5867025852203369 sec
+
+function:_create_frame() took: 0.01952385902404785 sec
+
+Processing frame 85 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9545292854309082 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.527061939239502 sec
+
+function:_create_frame() took: 0.01923394203186035 sec
+
+Processing frame 86 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9756972789764404 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5312423706054688 sec
+
+function:_create_frame() took: 0.01925349235534668 sec
+
+Processing frame 87 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9799373149871826 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5301828384399414 sec
+
+function:_create_frame() took: 0.0193328857421875 sec
+
+Processing frame 88 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.954761028289795 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5324456691741943 sec
+
+function:_create_frame() took: 0.01934528350830078 sec
+
+Processing frame 89 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9649717807769775 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5333425998687744 sec
+
+function:_create_frame() took: 0.01933002471923828 sec
+
+Processing frame 90 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9771716594696045 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.532207727432251 sec
+
+function:_create_frame() took: 0.019224166870117188 sec
+
+Processing frame 91 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9820992946624756 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5317761898040771 sec
+
+function:_create_frame() took: 0.019397735595703125 sec
+
+Processing frame 92 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9598867893218994 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5327589511871338 sec
+
+function:_create_frame() took: 0.01951456069946289 sec
+
+Processing frame 93 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9551894664764404 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5324816703796387 sec
+
+function:_create_frame() took: 0.019470691680908203 sec
+
+Processing frame 94 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9852542877197266 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5850231647491455 sec
+
+function:_create_frame() took: 0.018917560577392578 sec
+
+Processing frame 95 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9748270511627197 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5166597366333008 sec
+
+function:_create_frame() took: 0.01909470558166504 sec
+
+Processing frame 96 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.952604055404663 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5321848392486572 sec
+
+function:_create_frame() took: 0.01944279670715332 sec
+
+Processing frame 97 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9552252292633057 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5338265895843506 sec
+
+function:_create_frame() took: 0.019503116607666016 sec
+
+Processing frame 98 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9791624546051025 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5347988605499268 sec
+
+function:_create_frame() took: 0.01885986328125 sec
+
+Processing frame 99 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9806804656982422 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5327434539794922 sec
+
+function:_create_frame() took: 0.01929640769958496 sec
+
+Processing frame 100 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9649863243103027 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5327134132385254 sec
+
+function:_create_frame() took: 0.019490957260131836 sec
+
+Processing frame 101 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9532744884490967 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5241138935089111 sec
+
+function:_create_frame() took: 0.019350051879882812 sec
+
+Processing frame 102 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.971954345703125 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5333287715911865 sec
+
+function:_create_frame() took: 0.019495487213134766 sec
+
+Processing frame 103 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9711475372314453 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5873289108276367 sec
+
+function:_create_frame() took: 0.019672393798828125 sec
+
+Processing frame 104 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9491984844207764 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5338683128356934 sec
+
+function:_create_frame() took: 0.01941061019897461 sec
+
+Processing frame 105 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9731004238128662 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.534503698348999 sec
+
+function:_create_frame() took: 0.019439697265625 sec
+
+Processing frame 106 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.954542636871338 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5344221591949463 sec
+
+function:_create_frame() took: 0.01957535743713379 sec
+
+Processing frame 107 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9485836029052734 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.533639669418335 sec
+
+function:_create_frame() took: 0.019547224044799805 sec
+
+Processing frame 108 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9116010665893555 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5366380214691162 sec
+
+function:_create_frame() took: 0.019477367401123047 sec
+
+Processing frame 109 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9131474494934082 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5357730388641357 sec
+
+function:_create_frame() took: 0.01959824562072754 sec
+
+Processing frame 110 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9068152904510498 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5338644981384277 sec
+
+function:_create_frame() took: 0.019384145736694336 sec
+
+Processing frame 111 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9029691219329834 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5349938869476318 sec
+
+function:_create_frame() took: 0.019443035125732422 sec
+
+Processing frame 112 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9359898567199707 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5339274406433105 sec
+
+function:_create_frame() took: 0.01925349235534668 sec
+
+Processing frame 113 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.942481517791748 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5869097709655762 sec
+
+function:_create_frame() took: 0.019238710403442383 sec
+
+Processing frame 114 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9079093933105469 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5260982513427734 sec
+
+function:_create_frame() took: 0.019263744354248047 sec
+
+Processing frame 115 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.905491590499878 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5358777046203613 sec
+
+function:_create_frame() took: 0.019273042678833008 sec
+
+Processing frame 116 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9097301959991455 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5374910831451416 sec
+
+function:_create_frame() took: 0.019317150115966797 sec
+
+Processing frame 117 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9137308597564697 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5349287986755371 sec
+
+function:_create_frame() took: 0.019297361373901367 sec
+
+Processing frame 118 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9305815696716309 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5337426662445068 sec
+
+function:_create_frame() took: 0.019561290740966797 sec
+
+Processing frame 119 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9334778785705566 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5341846942901611 sec
+
+function:_create_frame() took: 0.01942610740661621 sec
+
+Processing frame 120 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9084961414337158 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5251798629760742 sec
+
+function:_create_frame() took: 0.019289493560791016 sec
+
+Processing frame 121 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9032471179962158 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.535515546798706 sec
+
+function:_create_frame() took: 0.019361495971679688 sec
+
+Processing frame 122 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9130303859710693 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5888872146606445 sec
+
+function:_create_frame() took: 0.019387006759643555 sec
+
+Processing frame 123 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.8673679828643799 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.4854907989501953 sec
+
+function:_create_frame() took: 0.019167661666870117 sec
+
+Processing frame 124 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9278204441070557 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.531435489654541 sec
+
+function:_create_frame() took: 0.019322633743286133 sec
+
+Processing frame 125 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9298961162567139 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.531627893447876 sec
+
+function:_create_frame() took: 0.01949763298034668 sec
+
+Processing frame 126 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9050889015197754 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5332601070404053 sec
+
+function:_create_frame() took: 0.019338369369506836 sec
+
+Processing frame 127 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9754631519317627 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5339162349700928 sec
+
+function:_create_frame() took: 0.01934528350830078 sec
+
+Processing frame 128 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9440488815307617 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5331203937530518 sec
+
+function:_create_frame() took: 0.019583940505981445 sec
+
+Processing frame 129 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9750354290008545 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5338761806488037 sec
+
+function:_create_frame() took: 0.019326448440551758 sec
+
+Processing frame 130 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9879939556121826 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5328564643859863 sec
+
+function:_create_frame() took: 0.019536256790161133 sec
+
+Processing frame 131 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.976433277130127 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5311286449432373 sec
+
+function:_create_frame() took: 0.01942300796508789 sec
+
+Processing frame 132 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9536106586456299 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5879237651824951 sec
+
+function:_create_frame() took: 0.019223690032958984 sec
+
+Processing frame 133 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9386961460113525 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.524212121963501 sec
+
+function:_create_frame() took: 0.019311904907226562 sec
+
+Processing frame 134 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9639225006103516 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5316250324249268 sec
+
+function:_create_frame() took: 0.01926732063293457 sec
+
+Processing frame 135 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 2.0015833377838135 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5321877002716064 sec
+
+function:_create_frame() took: 0.01939868927001953 sec
+
+Processing frame 136 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9825713634490967 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5332658290863037 sec
+
+function:_create_frame() took: 0.01929950714111328 sec
+
+Processing frame 137 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9556007385253906 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.532252311706543 sec
+
+function:_create_frame() took: 0.01937580108642578 sec
+
+Processing frame 138 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9759764671325684 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5324764251708984 sec
+
+function:_create_frame() took: 0.01938915252685547 sec
+
+Processing frame 139 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9716722965240479 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5230538845062256 sec
+
+function:_create_frame() took: 0.019271373748779297 sec
+
+Processing frame 140 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9497435092926025 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5331599712371826 sec
+
+function:_create_frame() took: 0.01888298988342285 sec
+
+Processing frame 141 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9973828792572021 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5877244472503662 sec
+
+function:_create_frame() took: 0.01922893524169922 sec
+
+Processing frame 142 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 2.0025343894958496 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.533341646194458 sec
+
+function:_create_frame() took: 0.019344806671142578 sec
+
+Processing frame 143 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9842529296875 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5343441963195801 sec
+
+function:_create_frame() took: 0.019362449645996094 sec
+
+Processing frame 144 for 1 residues ['DPPC'] ...
+function:_update_molsys() took: 1.9550502300262451 sec
+
+All bead masses in DPPC were set based on element masses...
+function:create_cg_system() took: 0.5332920551300049 sec
+
+function:_create_frame() took: 0.019274473190307617 sec
+
+Writing 145 frames with 2400 atoms each
+function:write() took: 0.03846621513366699 sec
+

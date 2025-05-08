@@ -44,6 +44,7 @@ import numpy as np
 from typing import List, Optional, Dict, Any, Tuple
 
 from shapes.basics.globals import TINY
+from shapes.basics.functions import timing #, pbc, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -118,6 +119,7 @@ class CoarseGrainer(object):
             )
     # end of CoarseGrainer.__init__()
 
+
     def coarse_grain_trajectory(
             self,
             fpath_ref: str,
@@ -172,7 +174,7 @@ class CoarseGrainer(object):
 
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 # but adds a noticeable overhead!
-                molsys = dcd_inp._update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
+                molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolComPBC=True)
 
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
@@ -303,6 +305,7 @@ class CoarseGrainer(object):
         return cg_molsys
     # end of CoarseGrainer.coarse_grain_structure()
 
+    @timing
     def create_cg_system(self,
                          molsets: List[MoleculeSet],
                          box: Vec3,
@@ -409,9 +412,10 @@ class CoarseGrainer(object):
                 mol.getRvecs(isupdate=True)
     # end of CoarseGrainer._update_coordinates()
 
+    @timing
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
-        box = list(cell_params.get_dimensions())
+        box = Vec3(*cell_params.get_dimensions())  # list(cell_params.get_dimensions())
         cg_coords: List[List[float]] = []
         for molset in cg_molsys.items:
             for mol in molset:

@@ -199,6 +199,8 @@ class groFile(ioFile):
                                                     arvec=lenscale*Vec3(float(latm[0]),
                                                                         float(latm[1]),
                                                                         float(latm[2]))))
+
+            # AB: the outputs below were mostly for testing purposes
             # if nmols <= nout:
             #     print(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -400,6 +402,8 @@ class groFile(ioFile):
                                                             arvec=lenscale*Vec3(float(latm[0]),
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
+
+                    # AB: the outputs below were mostly for testing purposes
                     # if nmols <= nout:
                     #     print(f"{self.__class__.__name__}.readInMols(): "
                     #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")

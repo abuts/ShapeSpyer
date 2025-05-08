@@ -340,8 +340,12 @@ class DCDFrame(Frame):
         if coordinates.ndim != 2 or coordinates.shape[1] != 3:
             raise ValueError("Coordinates must be an Nx3 numpy.ndarray.")
 
+        # Make a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        # AB: Neither it is wise to unnecessarily duplicate large data sets
+        # AB: One can always send  a copy as an input parameter, if need be
         self._cell_params = cell_parameters #.copy()
-        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+        self._coordinates = coordinates  #.copy()
 
     @property
     def cell_params(self) -> CellParameters:
@@ -351,7 +355,9 @@ class DCDFrame(Frame):
     @property
     def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
-        return self._coordinates.copy()  # Return a copy to prevent modification
+        # Return a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify coordinates, where necessary!
+        return self._coordinates  # .copy()
 
     def get_volume(self) -> float:
         """

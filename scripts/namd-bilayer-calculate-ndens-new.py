@@ -165,7 +165,9 @@ class NumberDensityCalculator:
         areas, zdims = zip(*[(frame.cell_params.a * frame.cell_params.b,
                               frame.cell_params.c) for frame in self.dcd_traj.frames])
         # Total number of bins based on z_max and bin_size
+        z_min = min(zdims)
         z_max = max(zdims)
+        z_mid = z_max * 0.5
         num_bins = int(z_max / self.bin_size)
         if num_bins & 1:  # % 2 > 0:
             num_bins += 1
@@ -173,11 +175,11 @@ class NumberDensityCalculator:
 
         self.z_lengths = zdims
         self.total_bins = num_bins
-        print(f"Total number of bins = {num_bins}\n")
+        print(f"Total number of bins = {num_bins} "
+              f"in Z-max range [-{z_mid}, {z_mid}], z_min/max = {z_min} / {z_max}\n")
 
         self.atom_residue_pairs = self.get_atom_residue_pairs()
 
-        z_mid = z_max * 0.5
         # is_box_shift = False
         # Iterate over each frame in the DCD trajectory
         # for frame in self.dcd_traj.frames:
@@ -232,7 +234,7 @@ class NumberDensityCalculator:
                         if bin < num_bins:
                             frame_densities[(residue_name, atom.name)][bin] += binc
                         else:
-                            print(f"Z-coord = {z_atom} >? {z_max} => bin = {bin}")
+                            print(f"Z-coord ({atom.name}) = {z_atom} >? {z_max} => bin = {bin}")
                         aidx += 1
 
             # AB: This adds noticeable overhead! So doing it in-place above...

@@ -36,7 +36,7 @@ from pathlib import Path
 from typing import IO, Dict, Iterator, Union, List, Type, Tuple, Optional
 
 from shapes.basics.globals import TINY
-from shapes.basics.functions import timing #, pbc, pbc_rect, pbc_cube
+from shapes.basics.functions import timing, pbc, pbc_rect, pbc_cube, nint
 from shapes.stage.protovector import Vec3
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
 from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
@@ -684,39 +684,84 @@ class DCDTrajectory(Trajectory):
         MolSys
             The internal instance of MolecularSystem
         """
+        def min_max_dims(frame_coordinates):
+            cmins = Vec3(float('inf'), float('inf'), float('inf'))
+            cmaxs = Vec3(float('-inf'), float('-inf'), float('-inf'))
+            for fcoords in frame_coordinates:
+                if cmins[0] > fcoords[0]: cmins[0] = fcoords[0]
+                if cmaxs[0] < fcoords[0]: cmaxs[0] = fcoords[0]
+                if cmins[1] > fcoords[1]: cmins[1] = fcoords[1]
+                if cmaxs[1] < fcoords[1]: cmaxs[1] = fcoords[1]
+                if cmins[2] > fcoords[2]: cmins[2] = fcoords[2]
+                if cmaxs[2] < fcoords[2]: cmaxs[2] = fcoords[2]
+            cdims = cmaxs - cmins
+            print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+            return ( cmins, cmaxs, cdims )
+
         cell_box = None
         box_shift = Vec3()
         if frame.cell_params:
             cell_ang = frame.cell_params.get_angles()
             if not frame.cell_params.is_rectangular():
                 raise ValueError(f"Unsupported cell type (non-rectangular): "
-                                 f"{frame.cellpars}")
+                                 f"{frame.cell_params}")
             cell_box = frame.cell_params.get_dimensions()
+
             # AB: set the flag for centering (or not) the system at the origin
             # (in case it was not initially; do it only once!)
+
             if self._molsys_shift_flag > 0:
                 box_shift = 0.5*Vec3(*cell_box)
             elif self._molsys_shift_flag == 0:
-                cord_min = min(np.reshape(frame.coordinates,(frame.coordinates.size)))
-                if cord_min > -TINY:
+                # cord_min = min(np.reshape(frame.coordinates,(frame.coordinates.size)))
+                cmins, cmaxs, cdims = min_max_dims(frame.coordinates)
+                if any( ( cdim > cell_box[ic] ) for ic, cdim in enumerate(cdims) ):
+                    # raise RuntimeWarning(f"Max coordinate separation > "
+                    print(f"WARNING: Max coordinate separation > "
+                          f"the corresponding cell size! - Applying PBC to atoms ... "
+                          f"{frame.coordinates.shape}\n")
+                    cbox = cell_box
+                    ncoords = 0
+                    npbcatm = 0
+                    noutbox = 0
+                    # for fcoords in frame.coordinates:
+                    #     frcds = Vec3(*fcoords)
+                    #     _ = pbc_rect(fcoords, np.array(cell_box))
+                    #     if any((abs(fcrd) > cbox[icr] * 0.5) for icr, fcrd in enumerate(fcoords)):
+                    #         noutbox += 1
+                    for ifr in range(len(frame.coordinates)):
+                        frcds = Vec3(*frame.coordinates[ifr])
+                        fcoords = pbc(frame.coordinates[ifr], np.array(cell_box))
+                        frame.coordinates[ifr][0] = fcoords[0] + cell_box[0]*0.5
+                        frame.coordinates[ifr][1] = fcoords[1] + cell_box[1]*0.5
+                        frame.coordinates[ifr][2] = fcoords[2] + cell_box[2]*0.5
+                        # if any( (abs(fcrd) > cbox[icr]*0.5) for icr, fcrd in enumerate(fcoords) ):
+                        if any( (abs(fcrd) > cbox[icr]*0.5) for icr, fcrd in enumerate(frame.coordinates[ifr]) ):
+                            noutbox += 1
+                        if any( (abs(fcrd - fcoords[icr]) > TINY) for icr, fcrd in enumerate(frcds) ):
+                            npbcatm += 1
+                        ncoords += 1
+                    print(f"Number of atoms put back: {npbcatm} / {ncoords} ({noutbox} missed)")
+                    cmins, cmaxs, cdims = min_max_dims(frame.coordinates)
+                if min(cmins) > -TINY:
                     box_shift = 0.5*Vec3(*cell_box)
                     self._molsys_shift_flag = 1
-                    print(f"Centering the system at the origin is ON (required)")
+                    print(f"Centering the system at the origin is ON (required)\n")
                 else:
                     self._molsys_shift_flag = -1
-                    print(f"Centering the system at the origin is OFF (unnecessary)")
+                    print(f"Centering the system at the origin is OFF (unnecessary)\n")
         else:
             raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
 
         atom_idx = 0
         for molset in self._molsys.items:
             for mol in molset:
-                # rcom, rcog = mol.getRvecs()
                 for atom in mol:
                     atom.setRvec(Vec3(*frame.coordinates[atom_idx])-box_shift)
                     atom_idx += 1
                 # make molecule whole, update COM & COG and re-apply PBC molecule-wise
-                mol.updateRvecs(box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
+                # mol.updateRvecs() # box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
+                mol.refresh() # box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
         return self._molsys
     # end of update_molsys()
 

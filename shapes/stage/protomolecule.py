@@ -298,6 +298,13 @@ class Molecule(AtomSet):
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog
 
+    def applyPBC(self, abox: list or Vec3 = None) -> None: # centers of mass / geometry
+        """
+        **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
+        """
+        for atom in self:
+            atom.setRvec(atom.getRvecPBC(Vec3(*abox)))
+
     def getBoneInt(self):
         return self.bone_int
 

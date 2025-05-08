@@ -146,24 +146,10 @@ class CoarseGrainer(object):
         - Writes coarse-grained configuration and frames to trajectory file (fpath_out)
         - Accounts for re-scaling: nm <-> Angstrom (.gro <-> .pdb)
         """
-
+        # ref_is_pdb = fpath_ref.lower().endswith(".pdb")
         ref_is_gro = fpath_ref.lower().endswith(".gro")
-        ref_is_pdb = fpath_ref.lower().endswith(".pdb")
-
-        reader = None
-        if ref_is_gro:
-            reader = groFile(fpath_ref)
-        elif ref_is_pdb:
-            reader = pdbFile(fpath_ref)
-        else:
-            raise ValueError(f"Unsupported file type: {fpath_ref}")
-
         ref_cg_ext = ".gro" if ref_is_gro else ".pdb"
         ref_cg_out = os.path.splitext(fpath_out)[0] + ref_cg_ext
-
-        remarks: List[str] = []
-        molsets: List[MoleculeSet] = []
-        box: List[float] = []
         res_names = list(self.mapper.get_all_residues())
 
         wname = ""
@@ -173,55 +159,29 @@ class CoarseGrainer(object):
                 res_names.append(wname)
         print(f"Reading residues {res_names} from file {fpath_ref}...")
 
-        success = reader.readInMols(
-            remarks, molsets, box,
-            resnames=res_names,
-            resids=(0,),
-        ) if reader else False
-
-        if not success:
-            raise IOError(f"Failed to read reference configuration: {fpath_ref}")
-
-        # get index of water species if it is present in molsets
-        # it seems not being needed here, so commended out
-        # windx = -1
-        # if wname:
-        #     mol_names = [mols[0].name for mols in molsets]
-        #     if wname in mol_names:
-        #         windx = mol_names.index(wname)
-        #     else:
-        #         raise ValueError(f"Input resname for water '{wname}' "
-        #                          f"not found in the input file '{fpath_ref}'!")
-
-        molsys = MolecularSystem(molsets=molsets)
-
-        if ref_is_gro:
-            box_half = Vec3(*box) * 0.5
-            for molset in molsets:
-                for mol in molset:
-                    mol.moveBy(-box_half)
-            # nm -> Angstrom
-            molsys.getRvecsScaled(10.0)
-
         frames: List[Frame] = []
 
         if fpath_trj.endswith(".dcd"):
-            dcd_inp = DCDTrajectory(fpath_trj, "r")
 
-            for frame_num, (cell_params, coordinates) in enumerate(dcd_inp):
-                print(f"Processing frame {frame_num} with {len(molsets)} molsets...")
+            dcd_inp = DCDTrajectory(fpath=fpath_trj, fpath_ref=fpath_ref, mode="r")
 
-                # updating the coordinates of all molecule sets present (i.e. read in)
-                self._update_coordinates(molsets, coordinates)
+            for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
+                # print(f"Processing frame {iframe} with {len(molsets)} molsets...")
+                print(f"Processing frame {iframe} for {len(res_names)} "
+                      f"residues {res_names} ...")
+
+                # AB: is_MolPBC=True puts whole molecules back into the primary cell
+                # but adds a noticeable overhead!
+                molsys = dcd_inp._update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
 
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
-                    molsets=molsets,
+                    molsets=molsys.items,
                     box=Vec3(*box_out[:3]),
                     wpars=water_pars,
                 )
 
-                if frame_num == 0:
+                if iframe == 0:
                     # Write initial structure
                     out_is_gro = ref_cg_out.endswith(".gro")
                     if out_is_gro:
@@ -237,7 +197,7 @@ class CoarseGrainer(object):
             if not frames:
                 raise RuntimeError("No frames processed - check input trajectory file")
 
-            dcd_out = DCDTrajectory(fpath_out, "w")
+            dcd_out = DCDTrajectory(fpath=fpath_out, mode="w")
             dcd_out.write(frames)
             dcd_out.close()
 
@@ -318,16 +278,16 @@ class CoarseGrainer(object):
         #         raise ValueError(f"Input resname for water '{wname}' "
         #                          f"not found in the input file '{fpath_inp}'!")
 
+        molsys = MolecularSystem(molsets=molsets)
+        molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
         if ref_is_gro:
-            box_half =  Vec3(*box[:3]) * 0.5
-            for molset in molsets:
-                for mol in molset:
-                    mol.moveBy(-box_half)
-            # nm -> Angstrom
-            #molsys.getRvecsScaled(10.0)
+            box_half = Vec3(*box[:3]) * 0.5
+            molsys.moveBy(-box_half)
+            molsys.getRvecsScaled(10.0)
 
         cg_molsys = self.create_cg_system(
-            molsets=molsets,
+            # molsets=molsets,
+            molsets=molsys.items,
             box=Vec3(*box[:3]),
             wpars=water_pars,
         )
@@ -397,6 +357,7 @@ class CoarseGrainer(object):
                         mcount += 1
                         print(f"All bead masses in {cg_mol.name} "
                               f"were set based on element masses...")
+                    cg_mol.updateRvecs(box=box, isMolPBC=True)
                     cg_molset.addItem(cg_mol)
             if len(cg_molset) > 0:
                 cg_molsets.append(cg_molset)
@@ -430,7 +391,6 @@ class CoarseGrainer(object):
                 wbeads_molset.addItem(water_bead)
 
             # Append water molset to CG system
-            #cg_molsets.items.append(wbeads_molset)
             cg_molsets.append(wbeads_molset)
 
         return MolecularSystem(
@@ -451,10 +411,12 @@ class CoarseGrainer(object):
 
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
+        box = list(cell_params.get_dimensions())
         cg_coords: List[List[float]] = []
         for molset in cg_molsys.items:
             for mol in molset:
-                mol.getRvecs(isupdate=True)
+                #mol.getRvecs(isupdate=True)
+                mol.applyPBC(box)
                 for atom in mol:
                     coords = atom.getRvec().arr3()
                     cg_coords.append(coords)
@@ -495,7 +457,8 @@ class CoarseGrainer(object):
     def _coarse_grain_molecule(self, molecule: Molecule,
                                residue_name: str) -> Molecule:
         molecule.setMassElems()
-        molecule.getRvecs(isupdate=True)
+        # AB: all molecules COM's & COG's should have been updated upon reading
+        molecule.updateRvecs() # isupdate=True)
         # print(f"\nCoarse-graining {molecule}\n")
 
         cg_mol = Molecule(mindx=molecule.indx)
@@ -603,7 +566,7 @@ class CoarseGrainer(object):
             # print(f"All bead masses in {cg_mol.name} "
             #       f"were set based on element masses...")
 
-        cg_mol.getRvecs(isupdate=True)
+        # cg_mol.getRvecs(isupdate=True)
         # print(f"\nCreated CG {cg_mol}\n")
         return cg_mol
     # end of coarse_grain_molecule()

@@ -33,12 +33,17 @@ import struct
 import numpy as np
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import IO, Dict, Iterator, Union, List, Type, Tuple
+from typing import IO, Dict, Iterator, Union, List, Type, Tuple, Optional
 
 from shapes.basics.globals import TINY
 from shapes.stage.protovector import Vec3
+from shapes.stage.protomoleculeset import MoleculeSet as MolSet
+from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
+
 from shapes.ioports.ioframe import Frame, DCDFrame, CellParameters
 from shapes.ioports.iofiles import ioFile
+from shapes.ioports.iogro import groFile
+from shapes.ioports.iopdb import pdbFile
 
 
 def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> (tuple, int, int):
@@ -143,7 +148,7 @@ class Trajectory(ioFile, ABC):
         return decorator
 
     @classmethod
-    def from_file(cls, fpath: Union[str, Path], mode: str = "r") -> "Trajectory":
+    def from_file(cls, fpath: Union[str, Path] = None, mode: str = "r") -> "Trajectory":
         """
         Factory method to create trajectory from file.
 
@@ -371,7 +376,10 @@ class DCDTrajectory(Trajectory):
     MAX_TITLE_LINES: int = 10
     CHARMM_VERSION_FLAG: int = 410
 
-    def __init__(self, fpath: Union[str, Path], mode: str = "r"):
+    def __init__(self,
+                 fpath: Union[str, Path] = None,
+                 fpath_ref: Union[str, Path] = None,
+                 mode: str = "h"):
         """
         Initialise the DCD trajectory with filepath and file mode.
 
@@ -388,9 +396,14 @@ class DCDTrajectory(Trajectory):
             If file extension is not .dcd or mode is invalid
         """
         super().__init__()  # Initialize base class
-        self._initialize(fpath, mode)
+        self._initialize(fpath, fpath_ref, mode)
+    # end of __init__()
 
-    def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
+    def _initialize(self,
+                    fpath: Union[str, Path] = None,
+                    fpath_ref: Union[str, Path] = None,
+                    mode: str = "h"):
+        # fpath: Union[str, Path], mode: str) -> None:
         """
         Initialise DCD-specific attributes.
 
@@ -421,15 +434,49 @@ class DCDTrajectory(Trajectory):
         self._single_frame_size: int = 0
         self._total_frames_size: int = 0
 
+        # AB: MolecularSystem container in case reference file will be read
+        self._molsys = None
+        self._molsys_shift_flag = 0
+
         if self._fpath.suffix.lower() != ".dcd":
             raise ValueError(f"Unsupported file extension: {self._fpath.suffix}")
 
-        if mode not in ["r", "w"]:
+        if mode not in ["h", "r", "w"]:
             raise ValueError(f"Unsupported mode: {mode}")
 
         # Read file if in read mode
-        if "r" in mode:
+        if "h" in mode:
+            self.read_header(is_close=True)
+            print(f"\nOnly DCD header was read, closing the file.")
+        elif "r" in mode:
+            if fpath_ref:
+                self._read_ref_config(fpath_ref)
+                print(f"\nDCD header was read, now reading the file...")
             self.read()
+
+        # # Read file if in read mode
+        # if "r" in mode:
+        #     self.read()
+    # end of _initialize()
+
+    @property
+    def molsys_shift_flag(self)-> int:
+        """Returns 1 if each frame in DCD file needs to be (re-)centered
+        at the origin by subtracting half the cell sizes,
+        returns -1 if (re-)centering is not required.
+        Returns 0 if the flag has not been set."""
+        return self._molsys_shift_flag
+
+    @molsys_shift_flag.setter
+    def molsys_shift_flag(self, iflag: int = 0)-> int:
+        """Resets the flag for (re-)centering the system at the origin."""
+        self._molsys_shift_flag = iflag
+
+    @property
+    def is_cell_var(self)-> bool:
+        """Returns True if each frame in DCD file contains cell parameters block,
+        return False otherwise."""
+        return self._is_cell_var
 
     @property
     def cell_params(self) -> CellParameters:
@@ -451,6 +498,7 @@ class DCDTrajectory(Trajectory):
         """
         Set the unit cell parameters.
         """
+        # print(f"Input cell_pars = {cell_pars}")
         if isinstance(cell_pars, CellParameters):
             self._cell_params = cell_pars
         elif isinstance(cell_pars, dict):
@@ -458,18 +506,25 @@ class DCDTrajectory(Trajectory):
         elif(isinstance(cell_pars, list) or
              isinstance(cell_pars, np.ndarray)
             ):
+            # print(f"Input cell_pars = {cell_pars} ({len(cell_pars)})")
+            npars = len(cell_pars)
+            # AB: do not use the last (7-th field in `CRYST` record from PDB)
+            if npars > 6 and not isinstance(cell_pars[6],float):
+                npars = 6
             self._cell_params.a = cell_pars[0]
             self._cell_params.b = cell_pars[1]
             self._cell_params.c = cell_pars[2]
-            if len(cell_pars) == 3:
+            if npars == 3:
                 self._cell_params.alpha = 90.0
                 self._cell_params.beta  = 90.0
                 self._cell_params.gamma = 90.0
-            elif len(cell_pars) == 6:
+                self._cell_params.time = 0.0
+            elif npars == 6:
                 self._cell_params.alpha = cell_pars[3]
                 self._cell_params.beta  = cell_pars[4]
                 self._cell_params.gamma = cell_pars[5]
-            elif len(cell_pars) == 7:
+                self._cell_params.time = 0.0
+            elif npars == 7:
                 self._cell_params.alpha = cell_pars[3]
                 self._cell_params.beta = cell_pars[4]
                 self._cell_params.gamma = cell_pars[5]
@@ -493,7 +548,7 @@ class DCDTrajectory(Trajectory):
 
     @property
     def cell_params_size(self) -> int:
-        """Get size of the cell parameters block."""
+        """Returns size of the cell parameters block."""
         if self._cell_params_size < TINY:
             self._cell_params_size = (
                 self.RECORD_MARKER_SIZE * 2 +
@@ -503,60 +558,163 @@ class DCDTrajectory(Trajectory):
 
     @property
     def fixed_coords_size(self) -> int:
-        """Get size of a single frame (excluding fixed atoms)."""
+        """Returns size of a single frame (excluding fixed atoms)."""
         return len(self._fixed_coords_size)
 
     @property
     def single_frame_size(self) -> int:
-        """Get size of a single frame (excluding fixed atoms)."""
+        """Returns size of a single frame (excluding fixed atoms)."""
         return len(self._single_frame_size)
 
     @property
     def total_frames_size(self) -> int:
-        """Get total size of all frames (excluding header and fixed atoms)."""
+        """Returns total size of all frames (excluding header and fixed atoms)."""
         return len(self._total_frames_size)
 
     @property
     def number_of_frames(self) -> int:
-        """Get total number of frames."""
+        """Returns total number of frames."""
         return len(self._frames)
 
     @property
     def number_of_atoms(self) -> int:
-        """Get total number of atoms."""
+        """Returns total number of atoms."""
         return self._number_of_atoms
 
     @property
     def num_fixed_atoms(self) -> int:
-        """Get number of fixed atoms."""
+        """Returns number of fixed atoms."""
         return self._num_fixed_atoms
 
     @property
     def num_free_atoms(self) -> int:
-        """Get number of free atoms."""
+        """Returns number of free atoms."""
         return self._num_free_atoms
 
     @property
     def num_step_beg(self) -> int:
-        """Get index of first frame."""
+        """Returns index of first frame."""
         return self._num_step_beg
 
     @property
     def num_step_end(self) -> int:
-        """Get index of last frame."""
+        """Returns index of last frame."""
         return self._num_step_end
 
     @property
     def num_step_skp(self) -> int:
-        """Get number of steps skipped between frames."""
+        """Returns number of steps skipped between frames."""
         return self._num_step_skp
 
     @property
     def timestep(self) -> int:
-        """Get timestep."""
+        """Returns timestep."""
         return self._timestep
 
-    def read_header(self) -> None:
+    @property
+    def molsys(self) -> MolSys:
+        """Returns the internal instance of MolecularSystem class."""
+        return self._molsys
+
+    def _read_ref_config(self, fpath_ref: str = None) -> None:
+        """Read reference configuration file (*.gro or *.pdb)
+
+        Parameters
+        ----------
+        fpath : Union[str, Path]
+            Path to the reference configuration file
+        """
+        ref_is_gro = fpath_ref.lower().endswith(".gro")
+        ref_is_pdb = fpath_ref.lower().endswith(".pdb")
+
+        ref_input = None
+        if ref_is_gro:
+            ref_input = groFile(fpath_ref)
+        elif ref_is_pdb:
+            ref_input = pdbFile(fpath_ref)
+        else:
+            raise ValueError(f"Unsupported file type: {fpath_ref}")
+
+        remarks: List[str] = []
+        molsets: List[MolSet] = []
+        box: List[float] = []
+        res_names = ['ALL']
+
+        success = ref_input.readInMols(
+            remarks, molsets, box,
+            resnames=res_names,
+            resids=(0,),
+        ) if ref_input else False
+
+        if not success:
+            raise IOError(f"Failed to read reference configuration: {fpath_ref}")
+
+        self.cell_params = box
+
+        self._molsys = MolSys(molsets=molsets)
+        self._molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
+        if ref_is_gro:
+            box_half = Vec3(*box) * 0.5
+            self._molsys.moveBy(-box_half)
+            self._molsys.getRvecsScaled(10.0)
+        print(f"Read-in cell_params = {self._cell_params}")
+        print(f"Successfully loaded reference config from {fpath_ref}", flush=True)
+    # end of  _read_ref_config()
+
+    def _update_molsys(self, frame: DCDFrame = None, is_MolPBC: bool = False) -> MolSys:
+        """Repopulate coordinates in `self.molsys` from those found in `frame`,
+        while possibly shifting the whole system by half the cell dimensions
+        (if all coordinates are initially positive).
+
+        The molecules are made whole (unwrapped), their COM's and COG's are
+        updated and, possibly, moved back to the main box (if `is_MolPBC == True`).
+
+        Parameters
+        ----------
+        frame : DCDFrame
+            A frame read from a DCD file.
+        is_MolPBC: bool
+            A flag to put molecules (COM) back into the primary cell.
+
+        Returns
+        -------
+        MolSys
+            The internal instance of MolecularSystem
+        """
+        box_shift = Vec3()
+        if frame.cell_params:
+            cell_ang = frame.cell_params.get_angles()
+            if not frame.cell_params.is_rectangular():
+                raise ValueError(f"Unsupported cell type (non-rectangular): "
+                                 f"{frame.cellpars}")
+            cell_box = frame.cell_params.get_dimensions()
+            # AB: set the flag for centering (or not) the system at the origin
+            # (in case it was not initially; do it only once!)
+            if self._molsys_shift_flag > 0:
+                box_shift = 0.5*Vec3(*cell_box)
+            elif self._molsys_shift_flag == 0:
+                cord_min = min(np.reshape(frame.coordinates,(frame.coordinates.size)))
+                if cord_min > -TINY:
+                    box_shift = 0.5*Vec3(*cell_box)
+                    self._molsys_shift_flag = 1
+                    print(f"Centering the system at the origin is ON (required)")
+                else:
+                    self._molsys_shift_flag = -1
+                    print(f"Centering the system at the origin is OFF (unnecessary)")
+
+        atom_idx = 0
+        for molset in self._molsys.items:
+            for mol in molset:
+                # rcom, rcog = mol.getRvecs()
+                for atom in mol:
+                    atom.setRvec(Vec3(*frame.coordinates[atom_idx])-box_shift)
+                    atom_idx += 1
+                # make molecule whole, update COM & COG and re-apply PBC molecule-wise
+                mol.updateRvecs(box=Vec3(*cell_box), isMolPBC=is_MolPBC)
+        return self._molsys
+    # end of _update_molsys()
+
+    def read_header(self, is_close: bool = False) -> None:
         """
         Read the entire trajectory.
 
@@ -564,7 +722,7 @@ class DCDTrajectory(Trajectory):
         Stores frames internally for later access.
         """
         with open(self._fpath, "rb") as self._fio:
-            self._read_header()
+            self._read_header(is_close)
 
     def read(self) -> None:
         """
@@ -592,7 +750,7 @@ class DCDTrajectory(Trajectory):
         return value == self.EXPECTED_ENDIAN_MARKER
     # end of _check_endianness()
 
-    def _read_header(self, is_head: bool = False) -> None:
+    def _read_header(self, is_close: bool = False) -> None:
         """
         Read and process the DCD file header.
 
@@ -602,16 +760,18 @@ class DCDTrajectory(Trajectory):
         - Number of atoms
         - System parameters
 
+        Parameters
+        ----------
+        is_close: bool
+            Flag to close the DCD file upon reading the header only.
+
         Raises
         ------
         RuntimeError
             If file not opened
         ValueError
-            If header data is invalid
+            If header data are invalid
         """
-        import string
-        printable = set(string.printable)
-
         if self._fio is None:
             raise RuntimeError("File not opened")
 
@@ -643,7 +803,7 @@ class DCDTrajectory(Trajectory):
         natm, recl, ierr = read_fortran_rec(self._fio, 'i', endian_prefix)
         hsize += recl
 
-        if is_head: self._fio.close()  # close if reading only header
+        if is_close: self.close()  # close if reading only header
 
         head = bytes(rec1[0]).decode('utf-8')
 
@@ -708,7 +868,7 @@ class DCDTrajectory(Trajectory):
         print("\n==============")
         print("  DCD header")
         print("--------------")
-        # AB: debugging <<<
+        # # AB: debugging <<<
         # print("dcd record 1 =",rec1)
         # print("dcd record 2 =",rec2)
         # print("--------------")
@@ -734,15 +894,6 @@ class DCDTrajectory(Trajectory):
                 if np.uint8(0) in rec2[it]:
                     lstr = rec2[it].index(np.uint8(0))
                 stitle = bytes(rec2[it][:lstr]).decode('utf-8')
-                # AB: keeping the below initial variant for reference (depricated!)
-                # stitle = bytes(rec2[it][:lstr]).decode('ascii')
-                # try:
-                #     stitle = bytes(rec2[it]).decode('utf-8', errors="ignore")
-                # except:
-                #     stitle = bytes(rec2[it][:-4]).decode('utf-8')
-                # stitle = ''.join(filter(lambda x: x in printable, stitle))
-                # if it == 2 and 'plugin' in titles[0]:
-                #     stitle = stitle[:-1]
                 print("dcd title {:>2} = '{}'".format(it, stitle))
                 titles.append(stitle)
         print("creator vers =", rec1[3][9], "(> 0 for CHARMM 22+ or NAMD 2.5+)")
@@ -860,15 +1011,15 @@ class DCDTrajectory(Trajectory):
         num_frames = remaining_size // frame_size
 
         # Read each frame
-        for nframe in range(num_frames):
+        for iframe in range(num_frames):
             try:
                 # Read frame data
                 cell_params = self.cell_params
                 if self._is_cell_var:
-                    cell_params = self._read_cell_parameters(nframe)
-                    self.cell_params = cell_params  #.to_dict()
+                    cell_params = self._read_cell_parameters(iframe)
+                    self.cell_params = cell_params
                     self.cell_params.populated = True
-                    if nframe< 4:
+                    if iframe< 4:
                         print(f"Read-in cell_params = {self.cell_params}\n")
                 coords = self._read_coordinates()
 
@@ -884,9 +1035,14 @@ class DCDTrajectory(Trajectory):
                 break
     # end of _read_frames()
 
-    def _read_cell_parameters(self, nframe) -> CellParameters:
+    def _read_cell_parameters(self, iframe: int = 0) -> CellParameters:
         """
         Read cell parameters from current file position.
+
+        Parameters
+        ----------
+        iframe
+            Index of the DCD frame the cell corresponds to
 
         Returns
         -------
@@ -924,15 +1080,9 @@ class DCDTrajectory(Trajectory):
             alpha = 90.0 - float(np.degrees(np.asin(alpha)))
             beta  = 90.0 - float(np.degrees(np.asin(beta)))
             gamma = 90.0 - float(np.degrees(np.asin(gamma)))
-        # else:
-        #     # Angles are given in degrees (nothing to do!)
-        #     # Zero angles indicate that cos(angle) are used
-        #     alpha = 90.0 if alpha == 0.0 else alpha
-        #     beta  = 90.0 if beta == 0.0 else beta
-        #     gamma = 90.0 if gamma == 0.0 else gamma
 
         # Use frame number as frame time
-        return CellParameters(a, b, c, alpha, beta, gamma, float(nframe)*self.timestep)
+        return CellParameters(a, b, c, alpha, beta, gamma, float(iframe)*self.timestep)
     # end of _read_cell_parameters()
 
     def _read_coordinates(self) -> np.ndarray:
@@ -1187,7 +1337,31 @@ class DCDTrajectory(Trajectory):
         if self._fio and not self._fio.closed:
             self._fio.close()
 
+    def get_dim_stats(self, idim: int = 0) -> Dict[str, float]:
+        dims = [frame.cell_params.get_dimensions()[idim]
+                for frame in self._frames]
+        return {
+            "avr": float(np.mean(dims)),
+            "std": float(np.std(dims)),
+            "min": float(np.min(dims)),
+            "max": float(np.max(dims)),
+            "dim": dims,
+        }
+
+    def get_dims_stats(self) -> Dict[str, float]:
+        dims = [frame.cell_params.get_dimensions() for frame in self._frames]
+        return {
+            "avr": float(np.mean(dims)),
+            "std": float(np.std(dims)),
+            "min": float(np.min(dims)),
+            "max": float(np.max(dims)),
+            "dim": dims,
+        }
+
     def get_volume_statistics(self) -> Dict[str, float]:
+        return self.get_vol_stats()
+
+    def get_vol_stats(self) -> Dict[str, float]:
         """
         Calculate volume statistics across all frames.
 
@@ -1310,52 +1484,52 @@ class DLMHISTORYTrajectory(Trajectory):
 
     @property
     def number_of_atoms(self) -> int:
-        """Get total number of atoms."""
+        """Returns total number of atoms."""
         return self._number_of_atoms
 
     @property
     def number_of_frames(self) -> int:
-        """Get total number of frames."""
+        """Returns total number of frames."""
         return len(self._frames)
 
     @property
     def atom_names(self) -> List:
-        """Get names of atoms."""
+        """Returns names of atoms."""
         return self._atom_names
 
     @property
     def mol_names(self) -> List:
-        """Get names of molecules (residues) associated with atoms."""
+        """Returns names of molecules (residues) associated with atoms."""
         return self._mol_names
 
     @property
     def mol_numbers(self) -> List[int]:
-        """Get molecule numbers for atoms."""
+        """Returns molecule numbers for atoms."""
         return self._mol_numbers
 
     @property
     def atom_masses(self) -> List[float]:
-        """Get masses of atoms."""
+        """Returns masses of atoms."""
         return self._atom_masses
 
     @property
     def atom_sizes(self) -> List[float]:
-        """Get sizes (interaction lengths) of atoms."""
+        """Returns sizes (interaction lengths) of atoms."""
         return self._atom_sizes
 
     @property
     def atom_charges(self) -> List[float]:
-        """Get charges (valencies) of atoms."""
+        """Returns charges (valencies) of atoms."""
         return self._atom_charges
 
     @property
     def atom_frozen(self) -> List[bool]:
-        """Get frozen properties (whether or not frozen in position) for atoms."""
+        """Returns frozen properties (whether or not frozen in position) for atoms."""
         return self._atom_frozen
 
     @property
     def bonds(self) -> List[Tuple[int, int]]:
-        """Get bonds list as pairs of connected atoms."""
+        """Returns bonds list as pairs of connected atoms."""
         return self._bonds
 
     def read(self) -> None:
@@ -1919,27 +2093,27 @@ class DLPHISTORYTrajectory(Trajectory):
 
     @property
     def number_of_atoms(self) -> int:
-        """Get total number of atoms."""
+        """Returns total number of atoms."""
         return self._number_of_atoms
 
     @property
     def number_of_frames(self) -> int:
-        """Get total number of frames."""
+        """Returns total number of frames."""
         return len(self._frames)
 
     @property
     def atom_names(self) -> List:
-        """Get names of atoms."""
+        """Returns names of atoms."""
         return self._atom_names
 
     @property
     def atom_masses(self) -> List[float]:
-        """Get masses of atoms."""
+        """Returns masses of atoms."""
         return self._atom_masses
 
     @property
     def atom_charges(self) -> List[float]:
-        """Get charges (valencies) of atoms."""
+        """Returns charges (valencies) of atoms."""
         return self._atom_charges
 
     def read(self) -> None:

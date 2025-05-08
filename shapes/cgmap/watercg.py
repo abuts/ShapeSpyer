@@ -210,11 +210,7 @@ def cluster_molset(box, wmolset: MoleculeSet = None, wpars: dict = None):
     box = Vec3(*box)
 
     # AB: restore whole molecules and put their COMs back into the cell
-    rCom, Rcog = wmolset.getRvecs(isupdate=True, box=box, isMolPBC=True)
-    #, dmax=wdmax, nmax=nbmax)
-
-    # AB: only restore whole molecules but keep their COMs where they are
-    # rCom, Rcog = wmolset.getRvecs(isupdate=True, box=box)
+    wmolset.updateRvecs(box=box, isMolPBC=True)
 
     # AB: collect neighbour-list for each water molecule (within distance wdmax)
     wmolset.neibs = wmolset.findNeighbours(box, dmax=wdmax, nmax=nbmax)

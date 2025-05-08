@@ -26,7 +26,7 @@ The module contains classes Frame(ABC) and DCDFrame
 
 
 from abc import ABC, abstractmethod
-# import numpy as np
+from shapes.basics.globals import TINY
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
 import numpy as np
@@ -91,6 +91,20 @@ class CellParameters:
             if be_verbose:
                 print(f"CellParameters.validate(): Populated as {self}")
             return
+
+    def get_dimensions(self):
+        return (self.a, self.b, self.c)
+
+    def get_angles(self):
+        return (self.alpha, self.beta, self.gamma)
+
+    def is_rectangular(self):
+        angles = self.get_angles()
+        orthos = (90.0, 90.0, 90.0)
+        return all(np.isclose(angles, orthos, atol=TINY))
+
+    def get_time(self):
+        return self.time
 
     def to_dict(self) -> Dict[str, float]:
         """

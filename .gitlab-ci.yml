@@ -63,6 +63,8 @@ shapes:
 bench:
   stage: bench
   script:
+    - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
+    - export PATH=$PATH:$HOME/shapespyer/scripts
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."

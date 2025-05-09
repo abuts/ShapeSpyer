@@ -52,7 +52,7 @@ shapes:
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
-    - ./shape.py -h 2>&1 > shape-help.log
+    - shape.py -h 2>&1 > shape-help.log
     - cat shape-help.log
   artifacts:
     paths:
@@ -64,6 +64,7 @@ shapes:
 bench:
   stage: bench
   script:
+    - pip install $(pwd)
     - echo "export PATH=$PATH:$(pwd)/scripts"
     - export PATH="$PATH:$(pwd)/scripts"
     - echo "Acceptance tests (bench) ..."

@@ -3,10 +3,10 @@
 The script creates NAMD .psf file based on input .pdb file.
 
 Usage:
-    namd-write-psf.py
-    namd-write-psf.py (-h | --help)
-    namd-write-psf.py [-i <input>] [-o <output>] [-y <yaml_file>]
-    namd-write-psf.py [--inp <input>] [--out <output>] [--yaml <yaml_file>]
+    namd-setup-psf.py
+    namd-setup-psf.py (-h | --help)
+    namd-setup-psf.py [-i <input>] [-o <output>] [-y <yaml_file>]
+    namd-setup-psf.py [--inp <input>] [--out <output>] [--yaml <yaml_file>]
 
 Options:
     -h --help                Show help page.

@@ -45,10 +45,10 @@ shapes:
     #- pip install -r requirements.txt
     # here we use setup.py
     #- pip install pytest
-    #- source ./pip-install.bsh $(pwd)
-    - pip install $(pwd)
-    - echo "export PATH=$PATH:$(pwd)/scripts"
-    - export PATH="$PATH:$(pwd)/scripts"
+    - source ./pip-install.bsh $(pwd)
+    #- pip install $(pwd)
+    #- echo "export PATH=$PATH:$(pwd)/scripts"
+    #- export PATH="$PATH:$(pwd)/scripts"
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
@@ -64,7 +64,7 @@ shapes:
 bench:
   stage: bench
   script:
-    - pip install $(pwd)
+    #- python -m pip install $(pwd)
     - echo "export PATH=$PATH:$(pwd)/scripts"
     - export PATH="$PATH:$(pwd)/scripts"
     - echo "Acceptance tests (bench) ..."
@@ -73,7 +73,7 @@ bench:
     - cd CG
     - echo "Now in '$(pwd)' ..."
     - ./tests.bsh
-    - more ./fails/convert_aa2cg_dcd.log
+    #- more ./fails/convert_aa2cg_dcd.log
     - cd ../
     - echo "Now in '$(pwd)' ..."
     - ./do_tests.bsh

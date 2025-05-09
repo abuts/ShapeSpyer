@@ -46,8 +46,8 @@ IDIR="./"
 if [[ "${IDIR}" != "" ]] && [[ -d "${IDIR}" ]]; then
 
   PYTH="python"
-  #PIPV="$(pip --version | grep 'python3 ')"
-  PIPV="$(pip --version | grep 'pip ')"
+  PIPV="$(pip --version | grep 'python3 ')"
+  #PIPV="$(pip --version | grep 'pip ')"
   PIP3="pip"
   if [[ -z ${PIPV} ]]; then
     PIPV="$(pip3 --version | grep 'python3 ')"
@@ -70,8 +70,8 @@ if [[ "${IDIR}" != "" ]] && [[ -d "${IDIR}" ]]; then
     echo
     echo "Installing Shapespyer package found in '${IDIR}'"
     echo
-    #$PYTH -m $PIP3 install ${EDIT} ${IDIR}
-    $PIP3 install ${EDIT} ${IDIR}
+    $PYTH -m $PIP3 install ${EDIT} ${IDIR}
+    #$PIP3 install ${EDIT} ${IDIR}
 
     if [ $? -eq 0 ] && [ "$(echo $PATH | grep 'shapespyer/scripts')" == "" ]; then
       export PATH="$PATH:${IDIR}/scripts"

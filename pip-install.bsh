@@ -46,8 +46,8 @@ IDIR="./"
 if [[ "${IDIR}" != "" ]] && [[ -d "${IDIR}" ]]; then
 
   PYTH="python"
-  PIPV="$(pip --version | grep 'python3 ')"
-  #PIPV="$(pip --version | grep 'pip ')"
+  #PIPV="$(pip --version | grep 'python3 ')"
+  PIPV="$(pip --version | grep 'pip ')"
   PIP3="pip"
   if [[ -z ${PIPV} ]]; then
     PIPV="$(pip3 --version | grep 'python3 ')"

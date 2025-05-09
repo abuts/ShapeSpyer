@@ -1,87 +1,33 @@
 #!/bin/bash
-
-if [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
-cat <<EOF
-
-The script installs Shapespyer Python package
-by invoking 'pythom -m pip install' command
-and adding 'shaperspyer/scripts' to the system PATH.
-
-============
- Main usage
-============
-
-To show this help page:
-
-> ./${0##*/} -h
-> ./${0##*/} --help
-
-To install from the current directory:
-
-> . ./${0##*/}
-> . ./${0##*/} ./
-> source ${0##*/} \$(pwd)
-> source ${0##*/} -e \$(pwd)
-
-NOTE for developers: option '-e' can be used so that the installation
-is "editable", i.e. one does not need to reinstall the package upon
-each and every amendment in the codebase.
-
-EOF
-   exit 0
-fi
-
-# check for 'editable' option
-EDIT="$1"
-if [[ "${EDIT:0:2}" == "-e" || "${EDIT}" == "--editable" ]]; then
-  EDIT="-e"
-  shift
-else
-  EDIT=""
-fi
-
-IDIR="./"
-[[ "$1" != "" ]] && IDIR="$1"
-
+IDIR="$1"
 if [[ "${IDIR}" != "" ]] && [[ -d "${IDIR}" ]]; then
-
-  PYTH="python"
-  #PIPV="$(pip --version | grep 'python3 ')"
-  PIPV="$(pip --version | grep 'pip ')"
+  PIPV="$(pip --version | grep python3 )"
   PIP3="pip"
   if [[ -z ${PIPV} ]]; then
-    PIPV="$(pip3 --version | grep 'python3 ')"
-    if [[ -n ${PIPV} ]]; then
-      PIP3="pip3"
-      PYTH="python3"
-    else
-      echo
-      echo "Neither 'python / pip' nor 'python3 / pip3' combination found!"
-      echo "Check your active environment and make sure pip is installed."
-      echo
-      exit 1
-    fi
+    PIPV="$(pip3 --version | grep python3 )"
+    PIP3="pip3"
   fi
-
   if [[ "${PIPV}" != "" ]]; then
-
-    echo
-    echo "$PYTH -m $PIP3 install ${EDIT} ${IDIR}"
-    echo
-    echo "Installing Shapespyer package found in '${IDIR}'"
-    echo
-    $PYTH -m $PIP3 install ${EDIT} ${IDIR}
-    #$PIP3 install ${EDIT} ${IDIR}
-
+    # AB: we don't need to check for and remove an existing installation since pip does it!
+    #
+    #PYTHON3="$(find $HOME/.local/lib/ -mindepth 1 -maxdepth 1 -type d -name python3*)"
+    #SHAPES="$(find ${PYTHON3}/site-packages -mindepth 1 -maxdepth 1 -type d -name Shapespyer*)"
+    #if [[ ! -z ${SHAPES} ]]; then
+    #  echo "Removing previous installation:"
+    #  echo "rm -rfv  ${SHAPES}"
+    #  rm -rfv  ${SHAPES}
+    #fi
+    echo "Installing Shapespyer package found in '$1'"
+    $PIP3 install ${IDIR}
+    
     if [ $? -eq 0 ] && [ "$(echo $PATH | grep 'shapespyer/scripts')" == "" ]; then
       export PATH="$PATH:${IDIR}/scripts"
     fi
-
   else
     echo "No pip nor pip3 command found - FULL STOP!"
   fi
   
 else
-  echo "Directory '$IDIR' not found - FULL STOP!"
+  echo "Directory '$1' not found - FULL STOP!"
 fi
 

@@ -66,12 +66,18 @@ bench:
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
+    - cd CG
+    - echo "Now in '$(pwd)' ..."
+    - ./tests.bsh
+    - more ./fails/convert_aa2cg_dcd.log
+    - cd ../
+    - echo "Now in '$(pwd)' ..."
     - ./do_tests.bsh
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
-  artifacts:
-    paths:
-      - "./CG/fails"
-    expire_in: 1 hour
+#  artifacts:
+#    paths:
+#      - "./CG/fails"
+#   expire_in: 1 hour
 
 pytest:
   stage: test

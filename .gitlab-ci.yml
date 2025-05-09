@@ -65,6 +65,7 @@ bench:
   stage: bench
   script:
     #- python -m pip install $(pwd)
+    - source venv/bin/activate
     - echo "export PATH=$PATH:$(pwd)/scripts"
     - export PATH="$PATH:$(pwd)/scripts"
     - echo "Acceptance tests (bench) ..."

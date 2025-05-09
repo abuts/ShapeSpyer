@@ -165,6 +165,9 @@ class CoarseGrainer(object):
 
         if fpath_trj.endswith(".dcd"):
 
+            # ref_out = os.path.splitext(fpath_out)[0] + '_ref' + ref_cg_ext
+            # self.coarse_grain_structure(fpath_ref, ref_out)
+
             dcd_inp = DCDTrajectory(fpath=fpath_trj, fpath_ref=fpath_ref, mode="r")
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):

@@ -1,7 +1,7 @@
 
 > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
-2.00user 4.81system 0:00.97elapsed 697%CPU (0avgtext+0avgdata 48948maxresident)k
-0inputs+456outputs (0major+10442minor)pagefaults 0swaps
+1.34user 0.01system 0:00.92elapsed 147%CPU (0avgtext+0avgdata 51868maxresident)k
+0inputs+336outputs (0major+9658minor)pagefaults 0swaps
 
 TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 TEST PASSED for output file 'DPPC_CG_conf_pdb2.pdb'
@@ -9,8 +9,8 @@ removed 'DPPC_CG_conf_pdb2.pdb'
 removed 'convert_aa2cg_pdb2pdb.log'
 
 > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
-1.96user 4.84system 0:00.96elapsed 703%CPU (0avgtext+0avgdata 48380maxresident)k
-0inputs+256outputs (1major+9254minor)pagefaults 0swaps
+1.29user 0.02system 0:00.88elapsed 149%CPU (0avgtext+0avgdata 51416maxresident)k
+0inputs+256outputs (0major+9631minor)pagefaults 0swaps
 
 TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 TEST PASSED for output file 'DPPC_CG_conf_pdb2.gro'
@@ -18,8 +18,8 @@ removed 'DPPC_CG_conf_pdb2.gro'
 removed 'convert_aa2cg_pdb2gro.log'
 
 > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
-1.94user 4.84system 0:00.95elapsed 711%CPU (0avgtext+0avgdata 48408maxresident)k
-0inputs+256outputs (2major+9494minor)pagefaults 0swaps
+1.32user 0.02system 0:00.90elapsed 149%CPU (0avgtext+0avgdata 51848maxresident)k
+0inputs+256outputs (0major+9634minor)pagefaults 0swaps
 
 TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 TEST PASSED for output file 'DPPC_CG_conf_gro2.gro'
@@ -27,8 +27,8 @@ removed 'DPPC_CG_conf_gro2.gro'
 removed 'convert_aa2cg_gro2gro.log'
 
 > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
-1.85user 4.97system 0:00.99elapsed 689%CPU (0avgtext+0avgdata 48408maxresident)k
-0inputs+304outputs (0major+9393minor)pagefaults 0swaps
+1.33user 0.01system 0:00.91elapsed 148%CPU (0avgtext+0avgdata 51760maxresident)k
+0inputs+304outputs (0major+9637minor)pagefaults 0swaps
 
 TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
 TEST PASSED for output file 'DPPC_CG_conf_gro2.pdb'
@@ -36,8 +36,8 @@ removed 'DPPC_CG_conf_gro2.pdb'
 removed 'convert_aa2cg_gro2pdb.log'
 
 > time convert_aa2cg.py -j inp/DPPC_martini.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
-424.72user 5.18system 7:05.06elapsed 101%CPU (0avgtext+0avgdata 256904maxresident)k
-0inputs+8592outputs (3major+64159minor)pagefaults 0swaps
+154.18user 0.11system 2:33.89elapsed 100%CPU (0avgtext+0avgdata 256080maxresident)k
+0inputs+8584outputs (0major+60774minor)pagefaults 0swaps
 
 TEST PASSED for output file 'DPPC_CG_traj.pdb'
 removed 'DPPC_CG_traj.pdb'

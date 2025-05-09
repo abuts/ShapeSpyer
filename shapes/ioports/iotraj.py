@@ -753,15 +753,27 @@ class DCDTrajectory(Trajectory):
         else:
             raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
 
-        atom_idx = 0
-        for molset in self._molsys.items:
-            for mol in molset:
-                for atom in mol:
-                    atom.setRvec(Vec3(*frame.coordinates[atom_idx])-box_shift)
-                    atom_idx += 1
-                # make molecule whole, update COM & COG and re-apply PBC molecule-wise
-                # mol.updateRvecs() # box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
-                mol.refresh() # box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
+        if is_MolComPBC:
+            atom_idx = 0
+            for molset in self._molsys.items:
+                for mol in molset:
+                    for atom in mol:
+                        atom.setRvec(Vec3(*frame.coordinates[atom_idx])-box_shift)
+                        atom_idx += 1
+                    # make molecule whole, update COM & COG and re-apply PBC molecule-wise
+                    mol.updateRvecs(box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
+                    #mol.refresh(box=Vec3(*cell_box), isMolPBC=is_MolComPBC)
+        else:
+            atom_idx = 0
+            for molset in self._molsys.items:
+                for mol in molset:
+                    for atom in mol:
+                        atom.setRvec(Vec3(*frame.coordinates[atom_idx]) - box_shift)
+                        atom_idx += 1
+                    # make molecule whole, update COM & COG and re-apply PBC molecule-wise
+                    mol.updateRvecs()
+                    #mol.refresh()
+
         return self._molsys
     # end of update_molsys()
 

@@ -45,9 +45,10 @@ shapes:
     #- pip install -r requirements.txt
     # here we use setup.py
     #- pip install pytest
-    - source ./pip-install.bsh $(pwd)
-    - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
-    - export PATH=$PATH:$HOME/shapespyer/scripts
+    #- source ./pip-install.bsh $(pwd)
+    - pip install $(pwd)
+    - echo "export PATH=$PATH:$(pwd)/scripts"
+    - export PATH="$PATH:$(pwd)/scripts"
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
@@ -63,8 +64,8 @@ shapes:
 bench:
   stage: bench
   script:
-    - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
-    - export PATH=$PATH:$HOME/shapespyer/scripts
+    - echo "export PATH=$PATH:$(pwd)/scripts"
+    - export PATH="$PATH:$(pwd)/scripts"
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."

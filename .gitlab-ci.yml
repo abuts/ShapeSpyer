@@ -68,6 +68,10 @@ bench:
     - echo "Now in '$(pwd)' ..."
     - ./do_tests.bsh
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
+  artifacts:
+    paths:
+      - "./CG/fails"
+    expire_in: 1 hour
 
 pytest:
   stage: test

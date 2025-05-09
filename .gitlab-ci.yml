@@ -50,10 +50,12 @@ shapes:
     #- echo "export PATH=$PATH:$(pwd)/scripts"
     #- export PATH="$PATH:$(pwd)/scripts"
     - env 2>&1 > build.log
-    - env
+    - cat build.log
     # simple check if everything went OK
     - shape.py -h 2>&1 > shape-help.log
     - cat shape-help.log
+    - ana-solvent.py3 --help 2>&1 > ana-solvent-help.log
+    - cat ana-solvent-help.log
   artifacts:
     paths:
       - "build.log"
@@ -65,8 +67,10 @@ bench:
   stage: bench
   script:
     #- python -m pip install $(pwd)
+    - virtualenv venv
     - source venv/bin/activate
     - echo "export PATH=$PATH:$(pwd)/scripts"
+    - source ./pip-install.bsh $(pwd)
     - export PATH="$PATH:$(pwd)/scripts"
     - echo "Acceptance tests (bench) ..."
     - cd bench

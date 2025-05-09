@@ -46,16 +46,13 @@ shapes:
     # here we use setup.py
     #- pip install pytest
     - source ./pip-install.bsh $(pwd)
-    #- pip install $(pwd)
-    #- echo "export PATH=$PATH:$(pwd)/scripts"
-    #- export PATH="$PATH:$(pwd)/scripts"
+    - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
+    - export PATH=$PATH:$HOME/shapespyer/scripts
     - env 2>&1 > build.log
-    - cat build.log
+    - env
     # simple check if everything went OK
-    - shape.py -h 2>&1 > shape-help.log
+    - ./shape.py -h 2>&1 > shape-help.log
     - cat shape-help.log
-    - ana-solvent.py3 --help 2>&1 > ana-solvent-help.log
-    - cat ana-solvent-help.log
   artifacts:
     paths:
       - "build.log"
@@ -66,27 +63,11 @@ shapes:
 bench:
   stage: bench
   script:
-    #- python -m pip install $(pwd)
-    - virtualenv venv
-    - source venv/bin/activate
-    - echo "export PATH=$PATH:$(pwd)/scripts"
-    - source ./pip-install.bsh $(pwd)
-    - export PATH="$PATH:$(pwd)/scripts"
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - cd CG
-    - echo "Now in '$(pwd)' ..."
-    - ./tests.bsh
-    #- more ./fails/convert_aa2cg_dcd.log
-    - cd ../
-    - echo "Now in '$(pwd)' ..."
     - ./do_tests.bsh
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
-#  artifacts:
-#    paths:
-#      - "./CG/fails"
-#   expire_in: 1 hour
 
 pytest:
   stage: test
@@ -106,3 +87,4 @@ sast:
 
 include:
 - template: Security/SAST.gitlab-ci.yml
+

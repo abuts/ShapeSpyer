@@ -17,13 +17,16 @@ image: python:3.10-buster
 
 # Unfortunately, this section gets executed for all stages and
 # then interfers with SAST tests, so had to include this in 'build'
-# before_script:
-#   - apt-get update -qy
-#   - apt-get install -y python-dev python-pip
-#   - python --version ; pip --version  # For debugging
-#   - pip install virtualenv
-#   - virtualenv venv
-#   - source venv/bin/activate
+install_prerequisites: &install_prerequisites
+  script:
+    - apt-get update -qy
+    - apt-get install -y python-dev python-pip
+    - python --version ; pip --version  # For debugging
+    - pip install virtualenv
+    - virtualenv venv
+    - source venv/bin/activate
+    - source ./pip-install.bsh $(pwd)
+
 variables:
   CI_DEBUG_SERVICES: "True"
 
@@ -34,19 +37,20 @@ stages:
 
 shapes:
   stage: build
+  <<: *install_prerequisites
   script:
-    - apt-get update -qy
-    #- apt-get install -y python-dev python-pip
-    - apt-get install -y python-pip
-    - python --version ; pip --version  # For debugging
-    - pip install virtualenv
-    - virtualenv venv
-    - source venv/bin/activate
-    - echo "build stage in $(pwd) ..."
-    # one way of installing dependencies
-    #- pip install -r requirements.txt
-    # here we use setup.py
-    - source ./pip-install.bsh $(pwd)
+    # - apt-get update -qy
+    # #- apt-get install -y python-dev python-pip
+    # - apt-get install -y python-pip
+    # - python --version ; pip --version  # For debugging
+    # - pip install virtualenv
+    # - virtualenv venv
+    # - source venv/bin/activate
+    # - echo "build stage in $(pwd) ..."
+    # # one way of installing dependencies
+    # #- pip install -r requirements.txt
+    # # here we use setup.py
+    # - source ./pip-install.bsh $(pwd)
     #- echo "export PATH=$PATH:$(pwd)/scripts"
     #- export PATH=$PATH:$(pwd)/scripts
     - env 2>&1 > build.log
@@ -66,13 +70,14 @@ shapes:
 # acceptance tests
 bench:
   stage: bench
+  <<: *install_prerequisites
   script:
-    - apt-get update -qy
-    - apt-get install -y python-pip
-    - pip install virtualenv
-    - virtualenv venv
-    - source venv/bin/activate
-    - source ./pip-install.bsh $(pwd)
+    # - apt-get update -qy
+    # - apt-get install -y python-pip
+    # - pip install virtualenv
+    # - virtualenv venv
+    # - source venv/bin/activate
+    # - source ./pip-install.bsh $(pwd)
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench/CG

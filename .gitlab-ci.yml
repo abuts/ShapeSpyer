@@ -48,8 +48,8 @@ shapes:
     # here we use setup.py
     #- pip install pytest
     - source ./pip-install.bsh $(pwd)
-    - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
-    - export PATH=$PATH:$HOME/shapespyer/scripts
+    #- echo "export PATH=$PATH:$(pwd)/scripts"
+    #- export PATH=$PATH:$(pwd)/scripts
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
@@ -69,13 +69,12 @@ bench:
   stage: bench
   script:
     - echo "Acceptance tests (bench) ..."
-    - cd bench
-    - cd CG
+    - cd bench/CG
     - echo "Now in '$(pwd)' ..."
-    - ./tests.bsh
+    - ./tests.bsh -b
     - cd ../
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh
+    - ./do_tests.bsh -b
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
 
 pytest:

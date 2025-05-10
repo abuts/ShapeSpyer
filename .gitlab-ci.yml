@@ -29,7 +29,7 @@ variables:
 
 stages:
  - build
- #- bench
+ - bench
  - test
 
 shapes:
@@ -46,7 +46,6 @@ shapes:
     # one way of installing dependencies
     #- pip install -r requirements.txt
     # here we use setup.py
-    #- pip install pytest
     - source ./pip-install.bsh $(pwd)
     #- echo "export PATH=$PATH:$(pwd)/scripts"
     #- export PATH=$PATH:$(pwd)/scripts
@@ -64,15 +63,15 @@ shapes:
       - "ana-solvent-help.log"
     expire_in: 1 hour
 
-# acceptance tests (bash driven)
+# acceptance tests
 bench:
-  stage: build
+  stage: bench
   script:
-    #- virtualenv venv
-    #- source venv/bin/activate
-    #- source ./pip-install.bsh $(pwd)
-    #- echo "export PATH=$PATH:$(pwd)/scripts"
-    #- export PATH="$PATH:$(pwd)/scripts"
+    - apt-get install -y python-pip
+    - pip install virtualenv
+    - virtualenv venv
+    - source venv/bin/activate
+    - source ./pip-install.bsh $(pwd)
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench/CG

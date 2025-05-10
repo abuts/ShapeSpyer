@@ -60,6 +60,8 @@ if [ -f ${FOUT} ] ; then
       echo "TEST PASSED"
     fi
   fi
+  ls
+  [[ -f convert_aa2cg_pdb2pdb.log ]] && cat convert_aa2cg_pdb2pdb.log
   rm -v ${FOUT} *log
 fi
 

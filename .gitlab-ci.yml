@@ -19,7 +19,7 @@ image: python:3.10-buster
 # then interfers with SAST tests, so had to include this in 'build'
 before_script:
   - apt-get update -qy
-  - apt-get install -y python-dev python-pip
+  - apt-get install -y python-dev python-pip time
   - python --version ; pip --version
   - pip install virtualenv
   - virtualenv venv
@@ -83,9 +83,10 @@ bench:
 #    - ./tests.bsh
 #    - cd ../
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -b
+    - ./do_tests.bsh
     - cd ../
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
+    #
   artifacts:
     paths:
       - "bench/*/*txt"

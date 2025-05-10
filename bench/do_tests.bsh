@@ -257,6 +257,14 @@ for d in $TDIRS; do
 
   ${OTIME}./tests.bsh ${BENCH} > ./tests.txt 2>&1
 
+  ret=$?
+  if [ $ret -ne 0 ]; then
+    echo
+    echo "In $d : TEST FAILED (the last command exit status: $ret)"
+    echo
+    exit $ret
+  fi
+
   if [ -f ./tests.ref ] && [ -f ./tests.txt ]; then
     cat ./tests.txt
     DIFF="$(diff -q tests.ref tests.txt)"

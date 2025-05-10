@@ -83,7 +83,7 @@ bench:
 #    - ./tests.bsh
 #    - cd ../
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh
+    - ./do_tests.bsh -b
     - cd ../
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
     #

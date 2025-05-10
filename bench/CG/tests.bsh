@@ -87,6 +87,7 @@ ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.p
 ./check_output.bsh "DPPC_CG_traj.pdb DPPC_CG_traj.dcd" "convert_aa2cg_dcd.log"
 
 ret=$?
-[[ $ret -ne 0 ]] && exit $ret
+[[ $ret -ne 0 ]] && exit $ret || exit 0
 
 #[[ $? -gt 0 ]] && exit 1
+exit 0

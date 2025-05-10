@@ -17,15 +17,14 @@ image: python:3.10-buster
 
 # Unfortunately, this section gets executed for all stages and
 # then interfers with SAST tests, so had to include this in 'build'
-install_prerequisites: &install_prerequisites
-  script:
-    - apt-get update -qy
-    - apt-get install -y python-dev python-pip
-    - python --version ; pip --version  # For debugging
-    - pip install virtualenv
-    - virtualenv venv
-    - source venv/bin/activate
-    - source ./pip-install.bsh $(pwd)
+before_script:
+  - apt-get update -qy
+  - apt-get install -y python-dev python-pip
+  - python --version ; pip --version  # For debugging
+  - pip install virtualenv
+  - virtualenv venv
+  - source venv/bin/activate
+  - source ./pip-install.bsh $(pwd)
 
 variables:
   CI_DEBUG_SERVICES: "True"
@@ -37,7 +36,6 @@ stages:
 
 shapes:
   stage: build
-  <<: *install_prerequisites
   script:
     # - apt-get update -qy
     # #- apt-get install -y python-dev python-pip
@@ -70,7 +68,6 @@ shapes:
 # acceptance tests
 bench:
   stage: bench
-  <<: *install_prerequisites
   script:
     # - apt-get update -qy
     # - apt-get install -y python-pip
@@ -100,9 +97,9 @@ pytest:
 # default Static Application Security Tests
 sast:
   stage: test
-#  image: gitlab/gitlab-runner:latest
-  script:
-    - echo "Security tests (sast) ..."
+  image: gitlab/gitlab-runner:latest
+#  script:
+#    - echo "Security tests (sast) ..."
 
 include:
 - template: Security/SAST.gitlab-ci.yml

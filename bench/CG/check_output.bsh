@@ -34,7 +34,7 @@ for FOUT in ${FOUTS}; do
       echo
       [[ "${BOUT}" == "$FOUT" ]] && mv -v ${FOUT} ref/
     fi
-    [ -f ${BOUT} ] && rm -v ${BOUT}
+    [[ -f ${BOUT} ]] && rm -v ${BOUT}
   else
     ls -l ./
     echo
@@ -46,6 +46,8 @@ for FOUT in ${FOUTS}; do
   fi
 done
 
-[ -f ${LOG} ] && rm -v ${LOG}
+[[ -f ${LOG} ]] && rm -v ${LOG}
+
+#echo "Ok"
 
 exit 0

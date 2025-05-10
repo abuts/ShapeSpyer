@@ -67,6 +67,7 @@ shapes:
 bench:
   stage: bench
   script:
+    - apt-get update -qy
     - apt-get install -y python-pip
     - pip install virtualenv
     - virtualenv venv

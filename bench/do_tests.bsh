@@ -254,9 +254,11 @@ for d in $TDIRS; do
   cd $d
   #pwd
   echo "In $d : running tests..."
-  ${OTIME}./tests.bsh ${BENCH} > tests.txt 2>&1
-  if [ -f tests.ref ] && [ -f tests.txt ]; then
-    cat tests.txt
+
+  ${OTIME}./tests.bsh ${BENCH} > ./tests.txt 2>&1
+
+  if [ -f ./tests.ref ] && [ -f ./tests.txt ]; then
+    cat ./tests.txt
     DIFF="$(diff -q tests.ref tests.txt)"
     if [ "$DIFF" != "" ]; then
       echo "DIFF in $d - checking for failures..."

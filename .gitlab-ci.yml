@@ -17,33 +17,29 @@
 #image: python:3.8-buster
 #image: python:3.10-buster
 
-stages:
- - build
- - bench
- - test
-
-build:
-  image: docker:19.03.12
-  stage: .pre
-  services:
-    - docker:19.03.12-dind
-  script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker pull $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME || true
-    - docker build --cache-from $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME -t $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME .
-    - docker push $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
+#build:
+#  image: docker:19.03.12
+#  stage: .pre
+#  services:
+#    - docker:19.03.12-dind
+#  script:
+#    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#    - docker pull $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME || true
+#    - docker build --cache-from $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME -t $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME .
+#    - docker push $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
 
 variables:  # Change pip's cache directory to be inside the project directory because we can only cache local items.
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  VENV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/venv"
+  #VENV_CACHE_DIR: "$CI_PROJECT_DIR/venv"
 
 default:
+  image: python:3.10-buster
   #image: python:latest
-  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
+  #image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
   cache:                      # Pip's cache doesn't store the python packages
     paths:                    # https://pip.pypa.io/en/stable/topics/caching/
       - .cache/pip
-      - .cache/venv
+      #- venv
   before_script:
     - apt-get update -qy
     - apt-get install -y python-dev python-pip time
@@ -51,7 +47,12 @@ default:
     - pip install virtualenv
     - virtualenv venv
     - source venv/bin/activate
-    - source ./pip-install.bsh $(pwd)
+    #- source ./pip-install.bsh $(pwd)
+
+stages:
+ - build
+ - bench
+ - test
 
 # Unfortunately, this section gets executed for all stages and
 # then interfers with SAST tests, so had to include this in 'build'
@@ -85,7 +86,7 @@ shapes:
     # # one way of installing dependencies
     # #- pip install -r requirements.txt
     # # here we use setup.py
-    # - source ./pip-install.bsh $(pwd)
+    - source ./pip-install.bsh $(pwd)
     #- echo "export PATH=$PATH:$(pwd)/scripts"
     #- export PATH=$PATH:$(pwd)/scripts
     - env 2>&1 > build.log
@@ -111,7 +112,7 @@ bench:
 #      files:
 #        - Gemfile.lock
 #    paths:
-#      - /builds/simnavi/shapespyer
+#      - venv
 #    policy: pull # only download the cache, don't upload it  before_script: []
   script:
     # - apt-get update -qy
@@ -119,7 +120,7 @@ bench:
     # - pip install virtualenv
     # - virtualenv venv
     # - source venv/bin/activate
-    # - source ./pip-install.bsh $(pwd)
+    - source ./pip-install.bsh $(pwd)
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench

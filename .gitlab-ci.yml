@@ -67,7 +67,7 @@ stages:
 
 shapes:
   stage: build
-  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
+#  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
 #  cache:
 #    key:
 #      files:
@@ -106,7 +106,7 @@ shapes:
 # acceptance tests
 bench:
   stage: bench
-  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
+#  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
 #  cache:
 #    key:
 #      files:
@@ -140,8 +140,8 @@ bench:
 
 pytest:
   stage: test
-  image: python:3.10-buster
-  cache: []
+  # image: python:3.10-buster
+  # cache: []
   # before_script: [ ]
   script:
     #- pip install pytest

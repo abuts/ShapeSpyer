@@ -68,6 +68,9 @@ shapes:
 bench:
   stage: bench
   script:
+    - echo "export PATH=$PATH:$(pwd)/scripts"
+    - export PATH="$PATH:$(pwd)/scripts"
+    - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench/CG
     - echo "Now in '$(pwd)' ..."

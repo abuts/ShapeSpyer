@@ -8,23 +8,10 @@
 
 # Use Alpine Linux image
 #image: alpine
-#image: python:latest
 
 # Use Debian Buster image with Python 3.8 installed.
 #image: python:3.8-buster
 #image: python:3.10-buster
-
-# The docker version needs to be figured out!
-#build:
-#  image: docker:19.03.12
-#  stage: .pre
-#  services:
-#    - docker:19.03.12-dind
-#  script:
-#    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-#    - docker pull $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME || true
-#    - docker build --cache-from $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME -t $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME .
-#    - docker push $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
 
 # pip's cache directory must be inside the project because local items are cacheable.
 variables:
@@ -32,7 +19,6 @@ variables:
   #CI_DEBUG_SERVICES: "True"
 
 default:
-  #image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
   #image: python:3.8-buster
   image: python:3.10-buster
   #image: python:latest
@@ -48,15 +34,6 @@ default:
     - source venv/bin/activate
     - source ./pip-install.bsh $(pwd)
 
-#before_script:
-#  - apt-get update -qy
-#  - apt-get install -y python-dev python-pip time
-#  - python --version ; pip --version
-#  - pip install virtualenv
-#  - virtualenv venv
-#  - source venv/bin/activate
-#  - source ./pip-install.bsh $(pwd)
-
 stages:
  - build
  - bench
@@ -64,29 +41,7 @@ stages:
 
 shapes:
   stage: build
-#  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
-#  the example below is for caching ruby
-#  cache:
-#    key:
-#      files:
-#        - Gemfile.lock
-#    paths:
-#      - vendor/ruby
   script:
-    # - apt-get update -qy
-    # #- apt-get install -y python-dev python-pip
-    # - apt-get install -y python-pip
-    # - python --version ; pip --version  # For debugging
-    # - pip install virtualenv
-    # - virtualenv venv
-    # - source venv/bin/activate
-    # - echo "build stage in $(pwd) ..."
-    # # one way of installing dependencies
-    # #- pip install -r requirements.txt
-    # # here we use setup.py
-    # - source ./pip-install.bsh $(pwd)
-    #- echo "export PATH=$PATH:$(pwd)/scripts"
-    #- export PATH=$PATH:$(pwd)/scripts
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
@@ -104,34 +59,15 @@ shapes:
 # acceptance tests
 bench:
   stage: bench
-#  image: $CI_REGISTRY/group/project/image:$CI_BRANCH_NAME
-#  the example below is for caching ruby
-#  cache:
-#    key:
-#      files:
-#        - Gemfile.lock
-#    paths:
-#      - vendor/ruby
-#    policy: pull # only download the cache, don't upload it  before_script: []
   script:
-    # - apt-get update -qy
-    # - apt-get install -y python-pip
-    # - pip install virtualenv
-    # - virtualenv venv
-    # - source venv/bin/activate
-    # - source ./pip-install.bsh $(pwd)
+    #- source ./pip-install.bsh $(pwd)
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench
-#    - cd CG
-#    - echo "Now in '$(pwd)' ..."
-#    - ./tests.bsh
-#    - cd ../
     - echo "Now in '$(pwd)' ..."
     - ./do_tests.bsh -b
     - cd ../
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
-    #
   artifacts:
     paths:
       - "bench/*/*txt"
@@ -139,9 +75,6 @@ bench:
 
 pytest:
   stage: test
-  # image: python:3.10-buster
-  # cache: []
-  # before_script: [ ]
   script:
     #- pip install pytest
     #- source ./pip-install.bsh $(pwd)

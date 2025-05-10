@@ -48,6 +48,4 @@ done
 
 [[ -f ${LOG} ]] && rm -v ${LOG}
 
-#echo "Ok"
-
 exit 0

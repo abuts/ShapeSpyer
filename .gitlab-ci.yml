@@ -20,7 +20,7 @@ image: python:3.10-buster
 before_script:
   - apt-get update -qy
   - apt-get install -y python-dev python-pip
-  - python --version ; pip --version  # For debugging
+  - python --version ; pip --version
   - pip install virtualenv
   - virtualenv venv
   - source venv/bin/activate
@@ -77,16 +77,23 @@ bench:
     # - source ./pip-install.bsh $(pwd)
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
-    - cd bench/CG
+    - cd bench
+#    - cd CG
+#    - echo "Now in '$(pwd)' ..."
+#    - ./tests.bsh
+#    - cd ../
     - echo "Now in '$(pwd)' ..."
-    - ./tests.bsh
+    - ./do_tests.bsh -b
     - cd ../
-    - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
+  artifacts:
+    paths:
+      - "bench/*/*txt"
+    expire_in: 1 hour
 
 pytest:
   stage: test
+  before_script: [ ]
   script:
     #- pip install pytest
     - source ./pip-install.bsh $(pwd)
@@ -98,8 +105,9 @@ pytest:
 sast:
   stage: test
   image: gitlab/gitlab-runner:latest
-#  script:
-#    - echo "Security tests (sast) ..."
+  before_script: []
+  script:
+    - echo "Security tests (sast) ..."
 
 include:
 - template: Security/SAST.gitlab-ci.yml

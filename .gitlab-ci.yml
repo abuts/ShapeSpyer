@@ -68,6 +68,8 @@ shapes:
 bench:
   stage: bench
   script:
+    - virtualenv venv
+    - source venv/bin/activate
     - source ./pip-install.bsh $(pwd)
     #- echo "export PATH=$PATH:$(pwd)/scripts"
     #- export PATH="$PATH:$(pwd)/scripts"

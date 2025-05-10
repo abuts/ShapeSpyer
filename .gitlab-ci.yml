@@ -24,6 +24,8 @@ image: python:3.10-buster
 #   - pip install virtualenv
 #   - virtualenv venv
 #   - source venv/bin/activate
+variables:
+  CI_DEBUG_SERVICES: "True"
 
 stages:
  - build

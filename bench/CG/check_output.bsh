@@ -1,0 +1,51 @@
+#!/bin/bash
+
+FOUTS="$1"
+LOG="$2"
+
+#echo "$FOUTS"
+
+let "i = 0"
+for FOUT in ${FOUTS}; do
+  #echo
+  #echo "checking '$FOUT'"
+  if [ -f ${FOUT} ] ; then
+    BOUT=$(basename "${FOUT}")
+    if [ -f ref/${BOUT} ]; then
+      DIFF="$(diff -q ref/${BOUT} ${FOUT})"
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/${BOUT}"
+        echo "${BOUT}"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *gro *pdb *dcd *log ./fails/
+        exit 1
+      else
+        [[ $i -lt 1 ]] && echo
+        echo "TEST PASSED for output file '${FOUT}'"
+        let "i = $(($i+1))"
+      fi
+    else
+      ls -l ref/
+      echo
+      echo "Reference file 'ref/${BOUT}' not found! - NEW TEST CASE CREATED"
+      echo
+      [[ "${BOUT}" == "$FOUT" ]] && mv -v ${FOUT} ref/
+    fi
+    [ -f ${BOUT} ] && rm -v ${BOUT}
+  else
+    ls -l ./
+    echo
+    echo "Output file '${FOUT}' not found! - TEST FAILED"
+    echo
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *gro *pdb *log ./fails/
+    exit 1
+  fi
+done
+
+[ -f ${LOG} ] && rm -v ${LOG}
+
+exit 0

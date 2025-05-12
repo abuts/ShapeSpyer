@@ -2,12 +2,45 @@ stage package
 =============
 
 ..
-    Submodules----------
+    Submodules
+    ----------
 
-stage.protospecies module
--------------------------
+shapes.stage.protoatom module
+-----------------------------
 
-.. automodule:: stage.protospecies
+.. automodule:: shapes.stage.protoatom
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.stage.protoatomset module
+--------------------------------
+
+.. automodule:: shapes.stage.protoatomset
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.stage.protomolecule module
+---------------------------------
+
+.. automodule:: shapes.stage.protomolecule
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.stage.protomoleculeset module
+------------------------------------
+
+.. automodule:: shapes.stage.protomoleculeset
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.stage.protomolecularsystem module
+----------------------------------------
+
+.. automodule:: shapes.stage.protomolecularsystem
     :members:
     :undoc-members:
     :show-inheritance:
@@ -15,14 +48,13 @@ stage.protospecies module
 stage.protovector module
 ------------------------
 
-.. automodule:: stage.protovector
+.. automodule:: shapes.stage.protovector
     :members:
     :undoc-members:
     :show-inheritance:
 
 ..
-    Module contents
-    ---------------
+    Module contents---------------
 
 ..
-    automodule:: stage    :members:    :undoc-members:    :show-inheritance:
+    automodule:: shapes.stage    :members:    :undoc-members:    :show-inheritance:

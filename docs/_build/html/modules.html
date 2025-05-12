@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
-    <title>Library / API &#8212; shapespyer 0.1.6 (Beta) documentation</title>
+    <title>Library / API &#8212; shapespyer 0.2.0 (Beta) documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -15,7 +15,7 @@
     <script src="_static/doctools.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="basics package" href="basics.html" />
+    <link rel="next" title="shapes.basics package" href="basics.html" />
     <link rel="prev" title="Example 3: mixed SDS-CTAB" href="example3.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -28,12 +28,12 @@
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="basics.html" title="basics package"
+          <a href="basics.html" title="shapes.basics package"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="example3.html" title="Example 3: mixed SDS-CTAB"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>Library / API</strong></a></li> 
       </ul>
     </div>  
@@ -47,21 +47,37 @@
 <h1><strong>Library / API</strong><a class="headerlink" href="#library-api" title="Permalink to this headline">¶</a></h1>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="basics.html">basics package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basics.html#module-basics.input">basics.input module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basics.html">shapes.basics package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.input">shapes.basics.input module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.options">shapes.basics.options module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.defaults">shapes.basics.defaults module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.utils">shapes.basics.utils module</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="designs.html">designs package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="designs.html#module-designs.protoshape">designs.protoshape module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="designs.html">shapes.designs package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="designs.html#module-shapes.designs.protoshape">shapes.designs.protoshape module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs.html#module-shapes.designs.protolayer">shapes.designs.protolayer module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs.html#module-shapes.designs.protolattice">shapes.designs.protolattice module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs.html#module-shapes.designs.smiles">shapes.designs.smiles module</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="ioports.html">ioports package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-ioports.iogro">ioports.iogro module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ioports.html">shapes.ioports package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.iofiles">shapes.ioports.iofiles module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.iogro">shapes.ioports.iogro module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.iopdb">shapes.ioports.iopdb module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.ioframe">shapes.ioports.ioframe module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.iotraj">shapes.ioports.iotraj module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.ioconfig">shapes.ioports.ioconfig module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html#module-shapes.ioports.iofield">shapes.ioports.iofield module</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="stage.html">stage package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-stage.protospecies">stage.protospecies module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-stage.protovector">stage.protovector module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protoatom">shapes.stage.protoatom module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protoatomset">shapes.stage.protoatomset module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecule">shapes.stage.protomolecule module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomoleculeset">shapes.stage.protomoleculeset module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecularsystem">shapes.stage.protomolecularsystem module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protovector">stage.protovector module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="stage.html#example-0">Example 0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="stage.html#example-1">Example 1</a></li>
 <li class="toctree-l3"><a class="reference internal" href="stage.html#example-2">Example 2</a></li>
@@ -88,7 +104,7 @@
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="basics.html"
-                          title="next chapter">basics package</a></p>
+                          title="next chapter">shapes.basics package</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -121,17 +137,17 @@
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="basics.html" title="basics package"
+          <a href="basics.html" title="shapes.basics package"
              >next</a> |</li>
         <li class="right" >
           <a href="example3.html" title="Example 3: mixed SDS-CTAB"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>Library / API</strong></a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2024, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2025, Dr Andrey Brukhno.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
     </div>
   </body>

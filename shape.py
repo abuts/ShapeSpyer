@@ -52,7 +52,7 @@ from shapes.basics.utils import Generator, LogListener
 print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
-print("#               ver. 0.1.7 (beta)                #")
+print("#               ver. 0.2.0 (beta)                #")
 print("#                                                #")
 print("#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")

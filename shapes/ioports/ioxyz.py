@@ -16,7 +16,7 @@ to be promoted to / replaced by class xyzFile(ioFiles)
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################

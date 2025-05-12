@@ -10,7 +10,7 @@
    Table of Contents:
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
    :caption: Contents:
 
    intro
@@ -23,7 +23,7 @@
    modules
 
 ..
-   automodule:: ioports   :members: __all__
+   automodule:: shapes.ioports   :members: __all__
 
 ..
    autoclass:: groFile   :members:

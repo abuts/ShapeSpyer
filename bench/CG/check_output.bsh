@@ -1,22 +1,31 @@
 #!/bin/bash
 
-FOUTS="$1"
+#FOUTS="$1"
+FOUTS=( $1 )
 LOG="$2"
 
-#echo "$FOUTS"
+echo
+echo "Out-files to check:" "${FOUTS[@]}"
+echo "Log-file  to check: ${LOG}"
 
 let "i = 0"
-for FOUT in ${FOUTS}; do
+for FOUT in "${FOUTS[@]}"; do
   #echo
   #echo "checking '$FOUT'"
+  REF="ref"
   if [ -f ${FOUT} ] ; then
+
+    #BOUT="${fullfile##*/}"
     BOUT=$(basename "${FOUT}")
-    if [ -f ref/${BOUT} ]; then
-      DIFF="$(diff -q ref/${BOUT} ${FOUT})"
+    BEXT="${BOUT##*.}"
+    [[ "$BEXT" == "dat" ]] && REF="ref/data"
+
+    if [ -f ${REF}/${BOUT} ]; then
+      DIFF="$(diff -q ${REF}/${BOUT} ${FOUT})"
       if [ "$DIFF" != "" ]; then
         echo
         echo "TEST FAILED - Files must not differ: "
-        echo "ref/${BOUT}"
+        echo "${REF}/${BOUT}"
         echo "${BOUT}"
         echo
         [[ ! -d ./fails ]] && mkdir ./fails
@@ -28,11 +37,11 @@ for FOUT in ${FOUTS}; do
         let "i = $(($i+1))"
       fi
     else
-      ls -l ref/
+      ls -l ${REF}/
       echo
-      echo "Reference file 'ref/${BOUT}' not found! - NEW TEST CASE CREATED"
+      echo "Reference file '${REF}/${BOUT}' not found! - NEW TEST CASE CREATED"
       echo
-      [[ "${BOUT}" == "$FOUT" ]] && mv -v ${FOUT} ref/
+      [[ "${BOUT}" == "$FOUT" ]] && mv -v ${FOUT} ${REF}/
     fi
     [[ -f ${BOUT} ]] && rm -v ${BOUT}
   else

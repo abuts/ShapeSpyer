@@ -20,7 +20,7 @@ pdbFile.readInMols(): File 'inp/DPPC_AA_conf.pdb' successfully read: lines = 499
 
 Read-in cell_params = CellParameters(a=84.429, b=69.09, c=82.607, alpha=90.0, beta=90.0, gamma=90.0, time=0.0)
 Successfully loaded reference config from inp/DPPC_AA_conf.pdb
-function:_read_ref_config() took: 0.8119549751281738 sec
+function:_read_ref_config() took: 0.7947707176208496 sec
 
 
 DCD header was read, now reading the file...
@@ -55,22 +55,18 @@ Read-in cell_params = CellParameters(a=84.42948150634766, b=69.0903549194336, c=
 
 Read-in cell_params = CellParameters(a=84.42948150634766, b=69.0903549194336, c=82.44840240478516, alpha=90.0, beta=90.0, gamma=90.0, time=3.0)
 
-function:read() took: 0.12885642051696777 sec
+function:read() took: 0.07553768157958984 sec
 
 Processing frame 0 for 1 residues ['DPPC'] ...
-Max - Min coords => Bounds : Vec3[np.float64(51.30673981), np.float64(43.85691071), np.float64(45.56330109)] - Vec3[np.float64(-49.2389946), np.float64(-44.59068298), np.float64(-41.33766937)] => Vec3[np.float64(100.54573441), np.float64(88.44759369), np.float64(86.90097046)]
+Max - Min coords => Bounds : Vec3[51.30673981, 43.85691071, 45.56330109] - Vec3[-49.2389946, -44.59068298, -41.33766937] => Vec3[100.54573441, 88.44759369, 86.90097046]
 
-WARNING: Max coordinate separation > the corresponding cell size! - Applying PBC to atoms ... (49975, 3)
+Centering the system at the origin is OFF (unnecessary)
 
-Number of atoms put back: 49975 / 49975 (43684 missed)
-Max - Min coords => Bounds : Vec3[np.float64(84.42618561), np.float64(69.08943558), np.float64(82.60641479)] - Vec3[np.float64(2.67e-05), np.float64(0.00171661), np.float64(0.00263214)] => Vec3[np.float64(84.42615891), np.float64(69.08771896), np.float64(82.60378265)]
-
-Centering the system at the origin is ON (required)
-
-function:update_molsys() took: 0.9595892429351807 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5627927780151367 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4097309112548828 sec
+function:create_cg_system() took: 0.4019591808319092 sec
 
 pdbFile.writeOutMols(): Ready for writing PDB file './DPPC_CG_traj.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './DPPC_CG_traj.pdb' from line # 0 ...
@@ -96,1160 +92,1304 @@ pdbFile.writeOutMols(): Appending molecule '100DPPC' to file './DPPC_CG_traj.pdb
 pdbFile.writeOutMols(): Appending molecule '200DPPC' to file './DPPC_CG_traj.pdb' ...
 pdbFile.writeOutMols(): File './DPPC_CG_traj.pdb' successfully written: lines = 2402 : n_mols = 200 & n_atms = 2400 / 2400
 
-function:_create_frame() took: 0.009729623794555664 sec
+function:_create_frame() took: 0.009147405624389648 sec
 
 Processing frame 1 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6151494979858398 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5296967029571533 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40613627433776855 sec
+function:create_cg_system() took: 0.4036102294921875 sec
 
-function:_create_frame() took: 0.01045680046081543 sec
+function:_create_frame() took: 0.009029865264892578 sec
 
 Processing frame 2 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.613908052444458 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.534860372543335 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4083075523376465 sec
+function:create_cg_system() took: 0.41391921043395996 sec
 
-function:_create_frame() took: 0.009793758392333984 sec
+function:_create_frame() took: 0.009097814559936523 sec
 
 Processing frame 3 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6232445240020752 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5326125621795654 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4086177349090576 sec
+function:create_cg_system() took: 0.40579795837402344 sec
 
-function:_create_frame() took: 0.009712457656860352 sec
+function:_create_frame() took: 0.008886575698852539 sec
 
 Processing frame 4 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6145646572113037 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5248622894287109 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41005802154541016 sec
+function:create_cg_system() took: 0.404010534286499 sec
 
-function:_create_frame() took: 0.009613990783691406 sec
+function:_create_frame() took: 0.00912165641784668 sec
 
 Processing frame 5 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6116232872009277 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5301675796508789 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.39641809463500977 sec
+function:create_cg_system() took: 0.3916597366333008 sec
 
-function:_create_frame() took: 0.00958108901977539 sec
+function:_create_frame() took: 0.00928497314453125 sec
 
 Processing frame 6 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6122362613677979 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5559053421020508 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4096510410308838 sec
+function:create_cg_system() took: 0.4060850143432617 sec
 
-function:_create_frame() took: 0.010036706924438477 sec
+function:_create_frame() took: 0.009215831756591797 sec
 
 Processing frame 7 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6194095611572266 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5343120098114014 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40792346000671387 sec
+function:create_cg_system() took: 0.4056856632232666 sec
 
-function:_create_frame() took: 0.009729146957397461 sec
+function:_create_frame() took: 0.00916290283203125 sec
 
 Processing frame 8 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6232712268829346 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5385570526123047 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.44586801528930664 sec
+function:create_cg_system() took: 0.4523892402648926 sec
 
-function:_create_frame() took: 0.009712696075439453 sec
+function:_create_frame() took: 0.009833097457885742 sec
 
 Processing frame 9 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.622408390045166 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5379612445831299 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40757083892822266 sec
+function:create_cg_system() took: 0.4069192409515381 sec
 
-function:_create_frame() took: 0.009495735168457031 sec
+function:_create_frame() took: 0.009341239929199219 sec
 
 Processing frame 10 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6227495670318604 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5337488651275635 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.405686616897583 sec
+function:create_cg_system() took: 0.3983592987060547 sec
 
-function:_create_frame() took: 0.009694099426269531 sec
+function:_create_frame() took: 0.009012222290039062 sec
 
 Processing frame 11 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6246182918548584 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5393633842468262 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40293407440185547 sec
+function:create_cg_system() took: 0.412121057510376 sec
 
-function:_create_frame() took: 0.009757280349731445 sec
+function:_create_frame() took: 0.008866548538208008 sec
 
 Processing frame 12 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6292128562927246 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.541863203048706 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41346311569213867 sec
+function:create_cg_system() took: 0.3981175422668457 sec
 
-function:_create_frame() took: 0.009799003601074219 sec
+function:_create_frame() took: 0.008915424346923828 sec
 
 Processing frame 13 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6241452693939209 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5362453460693359 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40761399269104004 sec
+function:create_cg_system() took: 0.4074692726135254 sec
 
-function:_create_frame() took: 0.00984811782836914 sec
+function:_create_frame() took: 0.009257793426513672 sec
 
 Processing frame 14 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6230506896972656 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5339698791503906 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40288686752319336 sec
+function:create_cg_system() took: 0.39836764335632324 sec
 
-function:_create_frame() took: 0.009786605834960938 sec
+function:_create_frame() took: 0.008905887603759766 sec
 
 Processing frame 15 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6124100685119629 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5539443492889404 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4098165035247803 sec
+function:create_cg_system() took: 0.4693467617034912 sec
 
-function:_create_frame() took: 0.009445667266845703 sec
+function:_create_frame() took: 0.01679706573486328 sec
 
 Processing frame 16 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6279456615447998 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.9926702976226807 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41106224060058594 sec
+function:create_cg_system() took: 0.7416608333587646 sec
 
-function:_create_frame() took: 0.009813070297241211 sec
+function:_create_frame() took: 0.01686406135559082 sec
 
 Processing frame 17 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6295168399810791 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.9410707950592041 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4111032485961914 sec
+function:create_cg_system() took: 0.5005793571472168 sec
 
-function:_create_frame() took: 0.009743928909301758 sec
+function:_create_frame() took: 0.009088754653930664 sec
 
 Processing frame 18 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6316909790039062 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5336062908172607 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.42597174644470215 sec
+function:create_cg_system() took: 0.43476176261901855 sec
 
-function:_create_frame() took: 0.009708881378173828 sec
+function:_create_frame() took: 0.00901174545288086 sec
 
 Processing frame 19 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6267809867858887 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5298376083374023 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4097166061401367 sec
+function:create_cg_system() took: 0.40219855308532715 sec
 
-function:_create_frame() took: 0.009816646575927734 sec
+function:_create_frame() took: 0.00908970832824707 sec
 
 Processing frame 20 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6252241134643555 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5272102355957031 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40755653381347656 sec
+function:create_cg_system() took: 0.40630269050598145 sec
 
-function:_create_frame() took: 0.009390592575073242 sec
+function:_create_frame() took: 0.009377002716064453 sec
 
 Processing frame 21 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.615227460861206 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5354373455047607 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4114820957183838 sec
+function:create_cg_system() took: 0.3991396427154541 sec
 
-function:_create_frame() took: 0.009786605834960938 sec
+function:_create_frame() took: 0.009175300598144531 sec
 
 Processing frame 22 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.63177490234375 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5283353328704834 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4127678871154785 sec
+function:create_cg_system() took: 0.40280628204345703 sec
 
-function:_create_frame() took: 0.009801626205444336 sec
+function:_create_frame() took: 0.00904536247253418 sec
 
 Processing frame 23 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6312768459320068 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5373454093933105 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41269659996032715 sec
+function:create_cg_system() took: 0.4194200038909912 sec
 
-function:_create_frame() took: 0.009861469268798828 sec
+function:_create_frame() took: 0.009343385696411133 sec
 
 Processing frame 24 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6658313274383545 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5323858261108398 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40665459632873535 sec
+function:create_cg_system() took: 0.3977193832397461 sec
 
-function:_create_frame() took: 0.009691238403320312 sec
+function:_create_frame() took: 0.009825706481933594 sec
 
 Processing frame 25 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.629326581954956 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5361161231994629 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4102661609649658 sec
+function:create_cg_system() took: 0.41274046897888184 sec
 
-function:_create_frame() took: 0.009528875350952148 sec
+function:_create_frame() took: 0.009102106094360352 sec
 
 Processing frame 26 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6271202564239502 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5374956130981445 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4160170555114746 sec
+function:create_cg_system() took: 0.40439891815185547 sec
 
-function:_create_frame() took: 0.009817361831665039 sec
+function:_create_frame() took: 0.00885915756225586 sec
 
 Processing frame 27 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6302857398986816 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5343422889709473 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.45248961448669434 sec
+function:create_cg_system() took: 0.44796156883239746 sec
 
-function:_create_frame() took: 0.009642362594604492 sec
+function:_create_frame() took: 0.009164571762084961 sec
 
 Processing frame 28 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6285979747772217 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5354158878326416 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4022672176361084 sec
+function:create_cg_system() took: 0.4324162006378174 sec
 
-function:_create_frame() took: 0.009801864624023438 sec
+function:_create_frame() took: 0.009474039077758789 sec
 
 Processing frame 29 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.630291223526001 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5393702983856201 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4134640693664551 sec
+function:create_cg_system() took: 0.40834474563598633 sec
 
-function:_create_frame() took: 0.009842872619628906 sec
+function:_create_frame() took: 0.009137630462646484 sec
 
 Processing frame 30 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6334066390991211 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5440750122070312 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4133188724517822 sec
+function:create_cg_system() took: 0.41152477264404297 sec
 
-function:_create_frame() took: 0.009689092636108398 sec
+function:_create_frame() took: 0.009081840515136719 sec
 
 Processing frame 31 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6281740665435791 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5418441295623779 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4145846366882324 sec
+function:create_cg_system() took: 0.4318814277648926 sec
 
-function:_create_frame() took: 0.009694576263427734 sec
+function:_create_frame() took: 0.008779287338256836 sec
 
 Processing frame 32 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6278293132781982 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5562567710876465 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.411358118057251 sec
+function:create_cg_system() took: 0.39922142028808594 sec
 
-function:_create_frame() took: 0.009717464447021484 sec
+function:_create_frame() took: 0.008949756622314453 sec
 
 Processing frame 33 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6279792785644531 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.525416374206543 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4123828411102295 sec
+function:create_cg_system() took: 0.4045116901397705 sec
 
-function:_create_frame() took: 0.009612083435058594 sec
+function:_create_frame() took: 0.009126663208007812 sec
 
 Processing frame 34 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6272778511047363 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5450689792633057 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4101848602294922 sec
+function:create_cg_system() took: 0.4028139114379883 sec
 
-function:_create_frame() took: 0.009715795516967773 sec
+function:_create_frame() took: 0.008806228637695312 sec
 
 Processing frame 35 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6302175521850586 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5337400436401367 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4121279716491699 sec
+function:create_cg_system() took: 0.4080219268798828 sec
 
-function:_create_frame() took: 0.009669065475463867 sec
+function:_create_frame() took: 0.009137630462646484 sec
 
 Processing frame 36 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6336796283721924 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.542769193649292 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.413433313369751 sec
+function:create_cg_system() took: 0.4064908027648926 sec
 
-function:_create_frame() took: 0.009619474411010742 sec
+function:_create_frame() took: 0.009093999862670898 sec
 
 Processing frame 37 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.631648063659668 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5454239845275879 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43312859535217285 sec
+function:create_cg_system() took: 0.4291388988494873 sec
 
-function:_create_frame() took: 0.009718656539916992 sec
+function:_create_frame() took: 0.009050369262695312 sec
 
 Processing frame 38 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6355078220367432 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5430595874786377 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41440343856811523 sec
+function:create_cg_system() took: 0.4114060401916504 sec
 
-function:_create_frame() took: 0.009896278381347656 sec
+function:_create_frame() took: 0.009278297424316406 sec
 
 Processing frame 39 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6265077590942383 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5424320697784424 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4044373035430908 sec
+function:create_cg_system() took: 0.4122731685638428 sec
 
-function:_create_frame() took: 0.009436845779418945 sec
+function:_create_frame() took: 0.009180307388305664 sec
 
 Processing frame 40 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6219666004180908 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5470666885375977 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4108302593231201 sec
+function:create_cg_system() took: 0.4077122211456299 sec
 
-function:_create_frame() took: 0.009641647338867188 sec
+function:_create_frame() took: 0.009218931198120117 sec
 
 Processing frame 41 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6276922225952148 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5395474433898926 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4129197597503662 sec
+function:create_cg_system() took: 0.4052565097808838 sec
 
-function:_create_frame() took: 0.009735584259033203 sec
+function:_create_frame() took: 0.009110212326049805 sec
 
 Processing frame 42 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6308746337890625 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5569913387298584 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4107356071472168 sec
+function:create_cg_system() took: 0.4079296588897705 sec
 
-function:_create_frame() took: 0.009830474853515625 sec
+function:_create_frame() took: 0.009018659591674805 sec
 
 Processing frame 43 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.629183292388916 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5457606315612793 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40128374099731445 sec
+function:create_cg_system() took: 0.39899778366088867 sec
 
-function:_create_frame() took: 0.009681940078735352 sec
+function:_create_frame() took: 0.008945465087890625 sec
 
 Processing frame 44 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.63179612159729 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5391502380371094 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40919017791748047 sec
+function:create_cg_system() took: 0.41011953353881836 sec
 
-function:_create_frame() took: 0.009737014770507812 sec
+function:_create_frame() took: 0.00879979133605957 sec
 
 Processing frame 45 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6339423656463623 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5434753894805908 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4113931655883789 sec
+function:create_cg_system() took: 0.4118185043334961 sec
 
-function:_create_frame() took: 0.009892702102661133 sec
+function:_create_frame() took: 0.00917506217956543 sec
 
 Processing frame 46 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6339690685272217 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5402603149414062 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4569859504699707 sec
+function:create_cg_system() took: 0.45241284370422363 sec
 
-function:_create_frame() took: 0.009511232376098633 sec
+function:_create_frame() took: 0.008829116821289062 sec
 
 Processing frame 47 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6332223415374756 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5359969139099121 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40947985649108887 sec
+function:create_cg_system() took: 0.4078705310821533 sec
 
-function:_create_frame() took: 0.009807586669921875 sec
+function:_create_frame() took: 0.009215116500854492 sec
 
 Processing frame 48 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6294949054718018 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5413467884063721 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41069960594177246 sec
+function:create_cg_system() took: 0.40538907051086426 sec
 
-function:_create_frame() took: 0.009839296340942383 sec
+function:_create_frame() took: 0.00903630256652832 sec
 
 Processing frame 49 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.631298303604126 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5355253219604492 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41197633743286133 sec
+function:create_cg_system() took: 0.40668225288391113 sec
 
-function:_create_frame() took: 0.009846210479736328 sec
+function:_create_frame() took: 0.008903026580810547 sec
 
 Processing frame 50 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6314945220947266 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5394654273986816 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4044764041900635 sec
+function:create_cg_system() took: 0.4087991714477539 sec
 
-function:_create_frame() took: 0.009727239608764648 sec
+function:_create_frame() took: 0.008998394012451172 sec
 
 Processing frame 51 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6307482719421387 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5398514270782471 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4112827777862549 sec
+function:create_cg_system() took: 0.4055900573730469 sec
 
-function:_create_frame() took: 0.009904146194458008 sec
+function:_create_frame() took: 0.009043455123901367 sec
 
 Processing frame 52 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6454768180847168 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5380637645721436 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4148085117340088 sec
+function:create_cg_system() took: 0.4104022979736328 sec
 
-function:_create_frame() took: 0.009530305862426758 sec
+function:_create_frame() took: 0.008885860443115234 sec
 
 Processing frame 53 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.643108606338501 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5720226764678955 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4154379367828369 sec
+function:create_cg_system() took: 0.44527530670166016 sec
 
-function:_create_frame() took: 0.009846925735473633 sec
+function:_create_frame() took: 0.009172201156616211 sec
 
 Processing frame 54 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6369709968566895 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5603692531585693 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4078996181488037 sec
+function:create_cg_system() took: 0.42130589485168457 sec
 
-function:_create_frame() took: 0.009910345077514648 sec
+function:_create_frame() took: 0.00909876823425293 sec
 
 Processing frame 55 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6342258453369141 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5279533863067627 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41045212745666504 sec
+function:create_cg_system() took: 0.40459537506103516 sec
 
-function:_create_frame() took: 0.009593725204467773 sec
+function:_create_frame() took: 0.009017467498779297 sec
 
 Processing frame 56 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6359686851501465 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5406687259674072 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43364667892456055 sec
+function:create_cg_system() took: 0.43059611320495605 sec
 
-function:_create_frame() took: 0.010133743286132812 sec
+function:_create_frame() took: 0.00899958610534668 sec
 
 Processing frame 57 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6382477283477783 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5383338928222656 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4132063388824463 sec
+function:create_cg_system() took: 0.4085867404937744 sec
 
-function:_create_frame() took: 0.009859323501586914 sec
+function:_create_frame() took: 0.008958578109741211 sec
 
 Processing frame 58 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6349601745605469 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5353729724884033 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.412092924118042 sec
+function:create_cg_system() took: 0.40996575355529785 sec
 
-function:_create_frame() took: 0.009751558303833008 sec
+function:_create_frame() took: 0.00934910774230957 sec
 
 Processing frame 59 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.638157844543457 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5397720336914062 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4152193069458008 sec
+function:create_cg_system() took: 0.40880441665649414 sec
 
-function:_create_frame() took: 0.010105133056640625 sec
+function:_create_frame() took: 0.009054899215698242 sec
 
 Processing frame 60 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6390271186828613 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5451910495758057 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 3.2992331981658936 sec
+function:create_cg_system() took: 0.4059154987335205 sec
 
-function:_create_frame() took: 0.0098876953125 sec
+function:_create_frame() took: 0.00891733169555664 sec
 
 Processing frame 61 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6363146305084229 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5349459648132324 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4120018482208252 sec
+function:create_cg_system() took: 0.40860462188720703 sec
 
-function:_create_frame() took: 0.009644269943237305 sec
+function:_create_frame() took: 0.009038686752319336 sec
 
 Processing frame 62 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6426680088043213 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5440864562988281 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40162181854248047 sec
+function:create_cg_system() took: 0.40020155906677246 sec
 
-function:_create_frame() took: 0.009786367416381836 sec
+function:_create_frame() took: 0.009194374084472656 sec
 
 Processing frame 63 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6306362152099609 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5351572036743164 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40619730949401855 sec
+function:create_cg_system() took: 0.40889406204223633 sec
 
-function:_create_frame() took: 0.009398698806762695 sec
+function:_create_frame() took: 0.00912022590637207 sec
 
 Processing frame 64 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6388170719146729 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.53421950340271 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41018033027648926 sec
+function:create_cg_system() took: 0.4156620502471924 sec
 
-function:_create_frame() took: 0.009849071502685547 sec
+function:_create_frame() took: 0.009175300598144531 sec
 
 Processing frame 65 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6412484645843506 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5457532405853271 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4589252471923828 sec
+function:create_cg_system() took: 0.4584159851074219 sec
 
-function:_create_frame() took: 0.009736299514770508 sec
+function:_create_frame() took: 0.008868217468261719 sec
 
 Processing frame 66 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6323864459991455 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5481076240539551 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4123523235321045 sec
+function:create_cg_system() took: 0.41164064407348633 sec
 
-function:_create_frame() took: 0.009649515151977539 sec
+function:_create_frame() took: 0.00926518440246582 sec
 
 Processing frame 67 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6337590217590332 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5648519992828369 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4093616008758545 sec
+function:create_cg_system() took: 0.4061157703399658 sec
 
-function:_create_frame() took: 0.00980687141418457 sec
+function:_create_frame() took: 0.009072065353393555 sec
 
 Processing frame 68 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6332435607910156 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5433051586151123 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41370272636413574 sec
+function:create_cg_system() took: 0.41066479682922363 sec
 
-function:_create_frame() took: 0.009442329406738281 sec
+function:_create_frame() took: 0.009029626846313477 sec
 
 Processing frame 69 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.634901762008667 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5506577491760254 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4132254123687744 sec
+function:create_cg_system() took: 0.4129304885864258 sec
 
-function:_create_frame() took: 0.00991678237915039 sec
+function:_create_frame() took: 0.009074211120605469 sec
 
 Processing frame 70 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6347651481628418 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5419690608978271 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41239404678344727 sec
+function:create_cg_system() took: 0.41165685653686523 sec
 
-function:_create_frame() took: 0.009665727615356445 sec
+function:_create_frame() took: 0.009165048599243164 sec
 
 Processing frame 71 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6417191028594971 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5260758399963379 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41334962844848633 sec
+function:create_cg_system() took: 0.40691590309143066 sec
 
-function:_create_frame() took: 0.009761333465576172 sec
+function:_create_frame() took: 0.00903773307800293 sec
 
 Processing frame 72 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6313960552215576 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5387897491455078 sec
 
 All bead masses in DPPC were set based on element masses...
 function:create_cg_system() took: 0.41185879707336426 sec
 
-function:_create_frame() took: 0.009665966033935547 sec
+function:_create_frame() took: 0.009208202362060547 sec
 
 Processing frame 73 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6325547695159912 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5423922538757324 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41435766220092773 sec
+function:create_cg_system() took: 0.4083535671234131 sec
 
-function:_create_frame() took: 0.009670495986938477 sec
+function:_create_frame() took: 0.00896453857421875 sec
 
 Processing frame 74 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6307461261749268 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.535001277923584 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4117164611816406 sec
+function:create_cg_system() took: 0.412914514541626 sec
 
-function:_create_frame() took: 0.009430646896362305 sec
+function:_create_frame() took: 0.009315013885498047 sec
 
 Processing frame 75 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6315410137176514 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5474989414215088 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43108057975769043 sec
+function:create_cg_system() took: 0.4431891441345215 sec
 
-function:_create_frame() took: 0.009658575057983398 sec
+function:_create_frame() took: 0.009493350982666016 sec
 
 Processing frame 76 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6416668891906738 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5413999557495117 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4133176803588867 sec
+function:create_cg_system() took: 0.41260862350463867 sec
 
-function:_create_frame() took: 0.009679794311523438 sec
+function:_create_frame() took: 0.009109258651733398 sec
 
 Processing frame 77 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6304411888122559 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5438411235809326 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4149208068847656 sec
+function:create_cg_system() took: 0.4087975025177002 sec
 
-function:_create_frame() took: 0.009668827056884766 sec
+function:_create_frame() took: 0.008983850479125977 sec
 
 Processing frame 78 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6312730312347412 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5629627704620361 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41020846366882324 sec
+function:create_cg_system() took: 0.44733428955078125 sec
 
-function:_create_frame() took: 0.009820222854614258 sec
+function:_create_frame() took: 0.009433746337890625 sec
 
 Processing frame 79 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6340463161468506 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5480122566223145 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4114546775817871 sec
+function:create_cg_system() took: 0.41342997550964355 sec
 
-function:_create_frame() took: 0.009485244750976562 sec
+function:_create_frame() took: 0.011348247528076172 sec
 
 Processing frame 80 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6354973316192627 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5432248115539551 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.448408842086792 sec
+function:create_cg_system() took: 0.40674901008605957 sec
 
-function:_create_frame() took: 0.009544849395751953 sec
+function:_create_frame() took: 0.009029150009155273 sec
 
 Processing frame 81 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6459054946899414 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5389914512634277 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.3946216106414795 sec
+function:create_cg_system() took: 0.42791175842285156 sec
 
-function:_create_frame() took: 0.009859800338745117 sec
+function:_create_frame() took: 0.009471893310546875 sec
 
 Processing frame 82 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6384787559509277 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.546912431716919 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41249513626098633 sec
+function:create_cg_system() took: 0.4120955467224121 sec
 
-function:_create_frame() took: 0.009924888610839844 sec
+function:_create_frame() took: 0.009076118469238281 sec
 
 Processing frame 83 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6354904174804688 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5431833267211914 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41469287872314453 sec
+function:create_cg_system() took: 0.4066588878631592 sec
 
-function:_create_frame() took: 0.009828805923461914 sec
+function:_create_frame() took: 0.00903940200805664 sec
 
 Processing frame 84 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6379122734069824 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5371718406677246 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.46259641647338867 sec
+function:create_cg_system() took: 0.4514658451080322 sec
 
-function:_create_frame() took: 0.009531974792480469 sec
+function:_create_frame() took: 0.00912618637084961 sec
 
 Processing frame 85 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6334054470062256 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.540830135345459 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.412980318069458 sec
+function:create_cg_system() took: 0.4057457447052002 sec
 
-function:_create_frame() took: 0.009805440902709961 sec
+function:_create_frame() took: 0.009273052215576172 sec
 
 Processing frame 86 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6287684440612793 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5426962375640869 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4157395362854004 sec
+function:create_cg_system() took: 0.40755653381347656 sec
 
-function:_create_frame() took: 0.009808063507080078 sec
+function:_create_frame() took: 0.009089231491088867 sec
 
 Processing frame 87 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6346609592437744 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5414865016937256 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41147422790527344 sec
+function:create_cg_system() took: 0.4081075191497803 sec
 
-function:_create_frame() took: 0.010000228881835938 sec
+function:_create_frame() took: 0.008887052536010742 sec
 
 Processing frame 88 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6374144554138184 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.542971134185791 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.414935827255249 sec
+function:create_cg_system() took: 0.4115753173828125 sec
 
-function:_create_frame() took: 0.009667158126831055 sec
+function:_create_frame() took: 0.008960723876953125 sec
 
 Processing frame 89 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6370828151702881 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5391769409179688 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41536617279052734 sec
+function:create_cg_system() took: 0.407243013381958 sec
 
-function:_create_frame() took: 0.009907245635986328 sec
+function:_create_frame() took: 0.009256601333618164 sec
 
 Processing frame 90 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6370158195495605 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5907864570617676 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41466593742370605 sec
+function:create_cg_system() took: 0.4119741916656494 sec
 
-function:_create_frame() took: 0.009713172912597656 sec
+function:_create_frame() took: 0.009121417999267578 sec
 
 Processing frame 91 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6378593444824219 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5974152088165283 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4166419506072998 sec
+function:create_cg_system() took: 0.4284193515777588 sec
 
-function:_create_frame() took: 0.00997781753540039 sec
+function:_create_frame() took: 0.009854555130004883 sec
 
 Processing frame 92 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6417298316955566 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5492551326751709 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41065454483032227 sec
+function:create_cg_system() took: 0.41162681579589844 sec
 
-function:_create_frame() took: 0.009537220001220703 sec
+function:_create_frame() took: 0.00914144515991211 sec
 
 Processing frame 93 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6394715309143066 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5452382564544678 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41505861282348633 sec
+function:create_cg_system() took: 0.41138172149658203 sec
 
-function:_create_frame() took: 0.009953498840332031 sec
+function:_create_frame() took: 0.008960247039794922 sec
 
 Processing frame 94 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6356260776519775 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5503191947937012 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4292430877685547 sec
+function:create_cg_system() took: 0.4403808116912842 sec
 
-function:_create_frame() took: 0.009508132934570312 sec
+function:_create_frame() took: 0.009423494338989258 sec
 
 Processing frame 95 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6400697231292725 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5510830879211426 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41327333450317383 sec
+function:create_cg_system() took: 0.4260561466217041 sec
 
-function:_create_frame() took: 0.00992274284362793 sec
+function:_create_frame() took: 0.009113788604736328 sec
 
 Processing frame 96 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6395812034606934 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5429041385650635 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41399097442626953 sec
+function:create_cg_system() took: 0.4275946617126465 sec
 
-function:_create_frame() took: 0.00993490219116211 sec
+function:_create_frame() took: 0.009378671646118164 sec
 
 Processing frame 97 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6287984848022461 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5329194068908691 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40928125381469727 sec
+function:create_cg_system() took: 0.4115457534790039 sec
 
-function:_create_frame() took: 0.009914398193359375 sec
+function:_create_frame() took: 0.010466575622558594 sec
 
 Processing frame 98 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6415793895721436 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.535550594329834 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41100287437438965 sec
+function:create_cg_system() took: 0.4098215103149414 sec
 
-function:_create_frame() took: 0.009848833084106445 sec
+function:_create_frame() took: 0.009096622467041016 sec
 
 Processing frame 99 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6375839710235596 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5409684181213379 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41487932205200195 sec
+function:create_cg_system() took: 0.4459037780761719 sec
 
-function:_create_frame() took: 0.009831428527832031 sec
+function:_create_frame() took: 0.009691476821899414 sec
 
 Processing frame 100 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.635986328125 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5568630695343018 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4001469612121582 sec
+function:create_cg_system() took: 0.39340782165527344 sec
 
-function:_create_frame() took: 0.009677886962890625 sec
+function:_create_frame() took: 0.009111166000366211 sec
 
 Processing frame 101 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6357676982879639 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5427398681640625 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4145781993865967 sec
+function:create_cg_system() took: 0.4030494689941406 sec
 
-function:_create_frame() took: 0.009788751602172852 sec
+function:_create_frame() took: 0.008959054946899414 sec
 
 Processing frame 102 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.636538028717041 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.534125804901123 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41593456268310547 sec
+function:create_cg_system() took: 0.40875673294067383 sec
 
-function:_create_frame() took: 0.009792566299438477 sec
+function:_create_frame() took: 0.009171247482299805 sec
 
 Processing frame 103 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6395728588104248 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.541428804397583 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4624207019805908 sec
+function:create_cg_system() took: 0.4787418842315674 sec
 
-function:_create_frame() took: 0.009729385375976562 sec
+function:_create_frame() took: 0.009731292724609375 sec
 
 Processing frame 104 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6381106376647949 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5460860729217529 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41259288787841797 sec
+function:create_cg_system() took: 0.4127335548400879 sec
 
-function:_create_frame() took: 0.009846925735473633 sec
+function:_create_frame() took: 0.008941888809204102 sec
 
 Processing frame 105 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6312456130981445 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.58585524559021 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4123806953430176 sec
+function:create_cg_system() took: 0.41442370414733887 sec
 
-function:_create_frame() took: 0.009868860244750977 sec
+function:_create_frame() took: 0.009653806686401367 sec
 
 Processing frame 106 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6380248069763184 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5440001487731934 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43103623390197754 sec
+function:create_cg_system() took: 0.40851259231567383 sec
 
-function:_create_frame() took: 0.009677648544311523 sec
+function:_create_frame() took: 0.00901651382446289 sec
 
 Processing frame 107 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6358520984649658 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5777840614318848 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41124606132507324 sec
+function:create_cg_system() took: 0.4533236026763916 sec
 
-function:_create_frame() took: 0.009799480438232422 sec
+function:_create_frame() took: 0.014673709869384766 sec
 
 Processing frame 108 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6363265514373779 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6557936668395996 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4108738899230957 sec
+function:create_cg_system() took: 0.45842933654785156 sec
 
-function:_create_frame() took: 0.00968480110168457 sec
+function:_create_frame() took: 0.010197877883911133 sec
 
 Processing frame 109 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6360831260681152 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5604102611541748 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41990065574645996 sec
+function:create_cg_system() took: 0.4356389045715332 sec
 
-function:_create_frame() took: 0.009867668151855469 sec
+function:_create_frame() took: 0.015716552734375 sec
 
 Processing frame 110 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6376011371612549 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5472733974456787 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4134364128112793 sec
+function:create_cg_system() took: 0.4078812599182129 sec
 
-function:_create_frame() took: 0.009891033172607422 sec
+function:_create_frame() took: 0.009127378463745117 sec
 
 Processing frame 111 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6404938697814941 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5458412170410156 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4142792224884033 sec
+function:create_cg_system() took: 0.41382384300231934 sec
 
-function:_create_frame() took: 0.00980234146118164 sec
+function:_create_frame() took: 0.009074926376342773 sec
 
 Processing frame 112 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.637040376663208 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5427474975585938 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4147040843963623 sec
+function:create_cg_system() took: 0.41362500190734863 sec
 
-function:_create_frame() took: 0.009751558303833008 sec
+function:_create_frame() took: 0.008852481842041016 sec
 
 Processing frame 113 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6386430263519287 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5458543300628662 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43250155448913574 sec
+function:create_cg_system() took: 0.43363428115844727 sec
 
-function:_create_frame() took: 0.010259151458740234 sec
+function:_create_frame() took: 0.00888371467590332 sec
 
 Processing frame 114 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6337192058563232 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5716767311096191 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4146292209625244 sec
+function:create_cg_system() took: 0.43074464797973633 sec
 
-function:_create_frame() took: 0.009741783142089844 sec
+function:_create_frame() took: 0.009076356887817383 sec
 
 Processing frame 115 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6360266208648682 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5402770042419434 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.412797212600708 sec
+function:create_cg_system() took: 0.44771647453308105 sec
 
-function:_create_frame() took: 0.009724855422973633 sec
+function:_create_frame() took: 0.009166240692138672 sec
 
 Processing frame 116 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6358113288879395 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5848515033721924 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4090564250946045 sec
+function:create_cg_system() took: 0.4361286163330078 sec
 
-function:_create_frame() took: 0.009753704071044922 sec
+function:_create_frame() took: 0.0091400146484375 sec
 
 Processing frame 117 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6397814750671387 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5761215686798096 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41332507133483887 sec
+function:create_cg_system() took: 0.41276025772094727 sec
 
-function:_create_frame() took: 0.009869098663330078 sec
+function:_create_frame() took: 0.009263038635253906 sec
 
 Processing frame 118 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6374926567077637 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6010847091674805 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.411452054977417 sec
+function:create_cg_system() took: 0.41467976570129395 sec
 
-function:_create_frame() took: 0.009856939315795898 sec
+function:_create_frame() took: 0.009054422378540039 sec
 
 Processing frame 119 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6354465484619141 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5445263385772705 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40402889251708984 sec
+function:create_cg_system() took: 0.40007448196411133 sec
 
-function:_create_frame() took: 0.009875297546386719 sec
+function:_create_frame() took: 0.009165048599243164 sec
 
 Processing frame 120 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6472439765930176 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6194911003112793 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41336584091186523 sec
+function:create_cg_system() took: 0.4160494804382324 sec
 
-function:_create_frame() took: 0.009600162506103516 sec
+function:_create_frame() took: 0.009562015533447266 sec
 
 Processing frame 121 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6347970962524414 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5538263320922852 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4133281707763672 sec
+function:create_cg_system() took: 0.41896700859069824 sec
 
-function:_create_frame() took: 0.009780168533325195 sec
+function:_create_frame() took: 0.009300470352172852 sec
 
 Processing frame 122 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6406481266021729 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5506818294525146 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.46134424209594727 sec
+function:create_cg_system() took: 0.5150871276855469 sec
 
-function:_create_frame() took: 0.009844541549682617 sec
+function:_create_frame() took: 0.009094476699829102 sec
 
 Processing frame 123 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6397545337677002 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5496072769165039 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4111464023590088 sec
+function:create_cg_system() took: 0.41142868995666504 sec
 
-function:_create_frame() took: 0.009943962097167969 sec
+function:_create_frame() took: 0.009866476058959961 sec
 
 Processing frame 124 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6359703540802002 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5470900535583496 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40941429138183594 sec
+function:create_cg_system() took: 0.4120616912841797 sec
 
-function:_create_frame() took: 0.010107278823852539 sec
+function:_create_frame() took: 0.009367942810058594 sec
 
 Processing frame 125 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6354184150695801 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5480520725250244 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4078855514526367 sec
+function:create_cg_system() took: 0.4124014377593994 sec
 
-function:_create_frame() took: 0.009519815444946289 sec
+function:_create_frame() took: 0.009132623672485352 sec
 
 Processing frame 126 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6364080905914307 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.548015832901001 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4108266830444336 sec
+function:create_cg_system() took: 0.43410706520080566 sec
 
-function:_create_frame() took: 0.009486198425292969 sec
+function:_create_frame() took: 0.009364604949951172 sec
 
 Processing frame 127 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.638319730758667 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5442466735839844 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4154179096221924 sec
+function:create_cg_system() took: 0.4097416400909424 sec
 
-function:_create_frame() took: 0.009836912155151367 sec
+function:_create_frame() took: 0.008971452713012695 sec
 
 Processing frame 128 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6403622627258301 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5894424915313721 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41300249099731445 sec
+function:create_cg_system() took: 0.409595251083374 sec
 
-function:_create_frame() took: 0.009902000427246094 sec
+function:_create_frame() took: 0.00934290885925293 sec
 
 Processing frame 129 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6350505352020264 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5414371490478516 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4093613624572754 sec
+function:create_cg_system() took: 0.41168665885925293 sec
 
-function:_create_frame() took: 0.009779214859008789 sec
+function:_create_frame() took: 0.00908660888671875 sec
 
 Processing frame 130 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.64080810546875 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.539254903793335 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4156768321990967 sec
+function:create_cg_system() took: 0.43233251571655273 sec
 
-function:_create_frame() took: 0.009863615036010742 sec
+function:_create_frame() took: 0.009169340133666992 sec
 
 Processing frame 131 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6412112712860107 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5720169544219971 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4139385223388672 sec
+function:create_cg_system() took: 0.41027259826660156 sec
 
-function:_create_frame() took: 0.009823083877563477 sec
+function:_create_frame() took: 0.009067773818969727 sec
 
 Processing frame 132 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6457858085632324 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.602581262588501 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43531250953674316 sec
+function:create_cg_system() took: 0.42113542556762695 sec
 
-function:_create_frame() took: 0.00969552993774414 sec
+function:_create_frame() took: 0.01461648941040039 sec
 
 Processing frame 133 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.642589807510376 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6128635406494141 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4180643558502197 sec
+function:create_cg_system() took: 0.3998911380767822 sec
 
-function:_create_frame() took: 0.009859323501586914 sec
+function:_create_frame() took: 0.009308815002441406 sec
 
 Processing frame 134 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6457324028015137 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6439175605773926 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4180467128753662 sec
+function:create_cg_system() took: 0.46422243118286133 sec
 
-function:_create_frame() took: 0.010195493698120117 sec
+function:_create_frame() took: 0.009190082550048828 sec
 
 Processing frame 135 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6419463157653809 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5303277969360352 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4142191410064697 sec
+function:create_cg_system() took: 0.4032461643218994 sec
 
-function:_create_frame() took: 0.00955963134765625 sec
+function:_create_frame() took: 0.009199142456054688 sec
 
 Processing frame 136 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6353232860565186 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5544018745422363 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.410189151763916 sec
+function:create_cg_system() took: 0.4095454216003418 sec
 
-function:_create_frame() took: 0.009558916091918945 sec
+function:_create_frame() took: 0.009248971939086914 sec
 
 Processing frame 137 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6733121871948242 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5365931987762451 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.43329644203186035 sec
+function:create_cg_system() took: 0.4115302562713623 sec
 
-function:_create_frame() took: 0.009477376937866211 sec
+function:_create_frame() took: 0.009301185607910156 sec
 
 Processing frame 138 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6396324634552002 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5486540794372559 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.40113139152526855 sec
+function:create_cg_system() took: 0.4005403518676758 sec
 
-function:_create_frame() took: 0.009582996368408203 sec
+function:_create_frame() took: 0.008905410766601562 sec
 
 Processing frame 139 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.633887529373169 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6125659942626953 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41222095489501953 sec
+function:create_cg_system() took: 0.4296691417694092 sec
 
-function:_create_frame() took: 0.00938558578491211 sec
+function:_create_frame() took: 0.010804414749145508 sec
 
 Processing frame 140 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.640082836151123 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.6117501258850098 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.41559314727783203 sec
+function:create_cg_system() took: 0.4627201557159424 sec
 
-function:_create_frame() took: 0.00985860824584961 sec
+function:_create_frame() took: 0.009809494018554688 sec
 
 Processing frame 141 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6472444534301758 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5489788055419922 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.46213722229003906 sec
+function:create_cg_system() took: 0.49895381927490234 sec
 
-function:_create_frame() took: 0.010064125061035156 sec
+function:_create_frame() took: 0.009351253509521484 sec
 
 Processing frame 142 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6440160274505615 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5593643188476562 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4129350185394287 sec
+function:create_cg_system() took: 0.4384918212890625 sec
 
-function:_create_frame() took: 0.009918689727783203 sec
+function:_create_frame() took: 0.009364128112792969 sec
 
 Processing frame 143 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6378772258758545 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5498344898223877 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.4109163284301758 sec
+function:create_cg_system() took: 0.4148123264312744 sec
 
-function:_create_frame() took: 0.010034561157226562 sec
+function:_create_frame() took: 0.009247064590454102 sec
 
 Processing frame 144 for 1 residues ['DPPC'] ...
-function:update_molsys() took: 0.6381173133850098 sec
+Applying Mol.COM.PBC: True, box shift = Vec3[0.0, 0.0, 0.0]
+function:update_molsys() took: 0.5538012981414795 sec
 
 All bead masses in DPPC were set based on element masses...
-function:create_cg_system() took: 0.414196252822876 sec
+function:create_cg_system() took: 0.44752931594848633 sec
 
-function:_create_frame() took: 0.009668827056884766 sec
+function:_create_frame() took: 0.01677727699279785 sec
 
 Writing 145 frames with 2400 atoms each
-function:write() took: 0.030945301055908203 sec
+function:write() took: 0.03292083740234375 sec
 

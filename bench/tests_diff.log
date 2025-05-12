@@ -1,0 +1,1051 @@
+DIFF in CONFIG-dlp - checking for failures...
+2c2
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r C12SO4 --alignz > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r C12SO4 --alignz > SDS.log
+10c10
+< > shape.py -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+---
+> > shape.py -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+23c23
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -s smiles -r SO4C12 --alignz > SDS.log
+31c31
+< > shape.py -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+---
+> > shape.py -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+44c44
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ring -r SDS -l 15 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ring -r SDS -l 15 --fxz > SDS-single2.log
+52c52
+< > shape.py -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
+65c65
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ball -r SDS -l 15 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ball -r SDS -l 15 --fxz > SDS-single2.log
+73c73
+< > shape.py -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
+86c86
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+94c94
+< > shape.py -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
+107c107
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ves -r SDS -l 15 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -s ves -r SDS -l 15 --fxz > SDS-single2.log
+115c115
+< > shape.py -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
+128c128
+< > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ring -r SDS -l 15 > CONFIG_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ring -r SDS -l 15 > CONFIG_SO4C12_smiles_az.log
+136c136
+< > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log
+---
+> > shape.py -v -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15.log
+149c149
+< > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ball -r SDS -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ball -r SDS -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
+157c157
+< > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+170c170
+< > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ves -r SDS -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s ves -r SDS -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
+178c178
+< > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
+191c191
+< > shape.py --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
+199c199
+< > shape.py -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+---
+> > shape.py -v -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+212c212
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -s bilayer -r POPC --nside 10 --origin=cob > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -s bilayer -r POPC --nside 10 --origin=cob > POPC-single.log
+220c220
+< > shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log
+233c233
+< > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r NC15H34  > DTA.log
+---
+> > shape.py -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r NC15H34  > DTA.log
+241c241
+< > shape.py -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+---
+> > shape.py -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+254c254
+< > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r C15H34N --alignz > DTA.log
+---
+> > shape.py -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -s smiles -r C15H34N --alignz > DTA.log
+262c262
+< > shape.py -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+---
+> > shape.py -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+275c275
+< > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -s smiles -r SDS,DTA  > SDS-DTA.log
+---
+> > shape.py -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -s smiles -r SDS,DTA  > SDS-DTA.log
+283c283
+< > shape.py -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+---
+> > shape.py -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+296c296
+< > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ring -r DTA -l 15 > CONFIG_NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ring -r DTA -l 15 > CONFIG_NC15H34_smiles_az.log
+304c304
+< > shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log
+---
+> > shape.py -v -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15.log
+317c317
+< > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ball -r DTA -l 15 --rev > CONFIG_NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s ball -r DTA -l 15 --rev > CONFIG_NC15H34_smiles_az.log
+325c325
+< > shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
+---
+> > shape.py -v -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
+338c338
+< > shape.py --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
+346c346
+< > shape.py -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
+359c359
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+367c367
+< > shape.py -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
+...
+DIFF in FIELD-dlm - checking for failures...
+2c2
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+10c10
+< > shape.py -y input_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_ring_lr15_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ring_lr15_fxz.log
+23c23
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+31c31
+< > shape.py -y input_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_fxz.log
+44c44
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+52c52
+< > shape.py -y input_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_nt10_fxz.log
+65c65
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 15 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+73c73
+< > shape.py -y input_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_fxz.log
+86c86
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 --ldpd=0.564622 > FIELD_SDS_DPD.log
+94c94
+< > shape.py -y input_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A.log
+107c107
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 16 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ball -r SDS -l 16 --fxz --ldpd=0.564622 > FIELD_SDS_DPD.log
+115c115
+< > shape.py -y input_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_fxz.log
+128c128
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 16 --fxz --rev --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s ves -r SDS -l 16 --fxz --rev --ldpd=0.564622 > FIELD_SDS_DPD.log
+136c136
+< > shape.py -y input_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.yaml > YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.yaml > YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_fxz_rev.log
+149c149
+< > shape.py --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --ldpd=0.564622 > FIELD_SDS_DPD.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_SDS_DPD -o CLI_FIELD_SDS_DPD -x .dlm -s rod -r SDS -l 15 -t 10 --mint=6 --mext=0 --dmin=0.4 --sbuff=2.0 --ldpd=0.564622 > FIELD_SDS_DPD.log
+157c157
+< > shape.py -y input_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+---
+> > shape.py -v -y input_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+170c170
+< > shape.py --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -s bilayer -r POPC --nside 10 --origin=cob --ldpd=0.711431 > FIELD_POPC.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -s bilayer -r POPC --nside 10 --origin=cob --ldpd=0.711431 > FIELD_POPC.log
+178c178
+< > shape.py -y input_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.log
+---
+> > shape.py -v -y input_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0_cob.log
+191c191
+< > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ring -r DTA -l 15 --ldpd=0.564622 > FIELD_CTA_DTA.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ring -r DTA -l 15 --ldpd=0.564622 > FIELD_CTA_DTA.log
+199c199
+< > shape.py -y input_FIELD_CTA_DTA_DTA_ring_lr15.yaml > YAML_FIELD_CTA_DTA_DTA_ring_lr15.log
+---
+> > shape.py -v -y input_FIELD_CTA_DTA_DTA_ring_lr15.yaml > YAML_FIELD_CTA_DTA_DTA_ring_lr15.log
+212c212
+< > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ball -r DTA -l 15 --rev --ldpd=0.564622 > FIELD_CTA_DTA.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ball -r DTA -l 15 --rev --ldpd=0.564622 > FIELD_CTA_DTA.log
+220c220
+< > shape.py -y input_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.yaml > YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.log
+---
+> > shape.py -v -y input_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.yaml > YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_rev.log
+233c233
+< > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s rod -r DTA -l 16 --fxz  --mint=0 --mext=6 --ldpd=0.564622 > FIELD_CTA_DTA.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s rod -r DTA -l 16 --fxz  --mint=0 --mext=6 --ldpd=0.564622 > FIELD_CTA_DTA.log
+241c241
+< > shape.py -y input_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.yaml > YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.yaml > YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_fxz.log
+254c254
+< > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r DTA -l 16 --fxz --ldpd=0.564622 > FIELD_CTA_DTA.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r DTA -l 16 --fxz --ldpd=0.564622 > FIELD_CTA_DTA.log
+262c262
+< > shape.py -y input_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.yaml > YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.log
+---
+> > shape.py -v -y input_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.yaml > YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_fxz.log
+275c275
+< > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --ldpd=0.564622 > FIELD_CTA_DTA.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --ldpd=0.564622 > FIELD_CTA_DTA.log
+283c283
+< > shape.py -y input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.yaml > YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.log
+---
+> > shape.py -v -y input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.yaml > YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz.log
+296c296
+< > shape.py --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --rev --ldpd=0.564622 > FIELD_CTA_DTA.log
+---
+> > shape.py -v --dio=inp,. -i FIELD_CTA_DTA -o CLI_FIELD_CTA_DTA -x .dlm -s ves -r CTA -l 16 --fxz --rev --ldpd=0.564622 > FIELD_CTA_DTA.log
+304c304
+< > shape.py -y input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.yaml > YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.yaml > YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_fxz_rev.log
+...
+DIFF in NAMD - checking for failures...
+2c2
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
+10c10
+< > shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0.log
+25c25
+< function:parse_pdb() took: 0.044266462326049805 sec
+---
+> function:parse_pdb() took: 0.04014015197753906 sec
+27c27
+< function:parse_rtf() took: 0.013799190521240234 sec
+---
+> function:parse_rtf() took: 0.008444547653198242 sec
+29c29
+< function:write_psf() took: 0.7660892009735107 sec
+---
+> function:write_psf() took: 0.7072558403015137 sec
+31c31
+< function:main() took: 0.8320636749267578 sec
+---
+> function:main() took: 0.7668042182922363 sec
+38c38
+< function:write_constraintfile() took: 0.05224132537841797 sec
+---
+> function:write_constraintfile() took: 0.04040861129760742 sec
+...
+DIFF in CTA - checking for failures...
+2c2
+< > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34  > DTA.log
+---
+> > shape.py -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34  > DTA.log
+10c10
+< > shape.py -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+---
+> > shape.py -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+23c23
+< > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34 --alignz > DTA.log
+---
+> > shape.py -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r NC15H34 --alignz > DTA.log
+31c31
+< > shape.py -y input_DTA_NC15H34_smiles_az.yaml > YAML_DTA_NC15H34_smiles_az.log
+---
+> > shape.py -v -y input_DTA_NC15H34_smiles_az.yaml > YAML_DTA_NC15H34_smiles_az.log
+44c44
+< > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N   > DTA.log
+---
+> > shape.py -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N   > DTA.log
+52c52
+< > shape.py -y input_DTA_C15H34N_smiles.yaml > YAML_DTA_C15H34N_smiles.log
+---
+> > shape.py -v -y input_DTA_C15H34N_smiles.yaml > YAML_DTA_C15H34N_smiles.log
+65c65
+< > shape.py --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N --alignz > DTA.log
+---
+> > shape.py -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .gro -s smiles -r C15H34N --alignz > DTA.log
+73c73
+< > shape.py -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+---
+> > shape.py -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+86c86
+< > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SDS,DTA  > SDS-DTA.log
+---
+> > shape.py -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SDS,DTA  > SDS-DTA.log
+94c94
+< > shape.py -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+---
+> > shape.py -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+107c107
+< > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SO4C12,NC15H34  > SDS-DTA.log
+---
+> > shape.py -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r SO4C12,NC15H34  > SDS-DTA.log
+115c115
+< > shape.py -y input_SDS-DTA_SO4C12-NC15H34_smiles.yaml > YAML_SDS-DTA_SO4C12-NC15H34_smiles.log
+---
+> > shape.py -v -y input_SDS-DTA_SO4C12-NC15H34_smiles.yaml > YAML_SDS-DTA_SO4C12-NC15H34_smiles.log
+128c128
+< > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [SO4C12,NC15H34] --alignz > SDS-DTA.log
+---
+> > shape.py -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [SO4C12,NC15H34] --alignz > SDS-DTA.log
+136c136
+< > shape.py -y input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml > YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log
+---
+> > shape.py -v -y input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml > YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log
+149c149
+< > shape.py --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [NC15H34,SO4C12] --alignz > SDS-DTA.log
+---
+> > shape.py -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .gro -s smiles -r [NC15H34,SO4C12] --alignz > SDS-DTA.log
+157c157
+< > shape.py -y input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml > YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log
+---
+> > shape.py -v -y input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml > YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log
+170c170
+< > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA10  > CTA.log
+---
+> > shape.py -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA10  > CTA.log
+178c178
+< > shape.py -y input_CTA_CTA10_smiles.yaml > YAML_CTA_CTA10_smiles.log
+---
+> > shape.py -v -y input_CTA_CTA10_smiles.yaml > YAML_CTA_CTA10_smiles.log
+191c191
+< > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C13H30N  > CTA.log
+---
+> > shape.py -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C13H30N  > CTA.log
+199c199
+< > shape.py -y input_CTA_C13H30N_smiles.yaml > YAML_CTA_C13H30N_smiles.log
+---
+> > shape.py -v -y input_CTA_C13H30N_smiles.yaml > YAML_CTA_C13H30N_smiles.log
+212c212
+< > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC13H30 --alignz > CTA.log
+---
+> > shape.py -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC13H30 --alignz > CTA.log
+220c220
+< > shape.py -y input_CTA_NC13H30_smiles_az.yaml > YAML_CTA_NC13H30_smiles_az.log
+---
+> > shape.py -v -y input_CTA_NC13H30_smiles_az.yaml > YAML_CTA_NC13H30_smiles_az.log
+233c233
+< > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC19H42 --alignz > CTA.log
+---
+> > shape.py -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r NC19H42 --alignz > CTA.log
+241c241
+< > shape.py -y input_CTA_NC19H42_smiles_az.yaml > YAML_CTA_NC19H42_smiles_az.log
+---
+> > shape.py -v -y input_CTA_NC19H42_smiles_az.yaml > YAML_CTA_NC19H42_smiles_az.log
+254c254
+< > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA16  > CTA.log
+---
+> > shape.py -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r CTA16  > CTA.log
+262c262
+< > shape.py -y input_CTA_CTA16_smiles.yaml > YAML_CTA_CTA16_smiles.log
+---
+> > shape.py -v -y input_CTA_CTA16_smiles.yaml > YAML_CTA_CTA16_smiles.log
+275c275
+< > shape.py --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C19H42N  > CTA.log
+---
+> > shape.py -v --dio=inp,. -i CTA.sml -o CLI_CTA -x .gro -s smiles -r C19H42N  > CTA.log
+283c283
+< > shape.py -y input_CTA_C19H42N_smiles.yaml > YAML_CTA_C19H42N_smiles.log
+---
+> > shape.py -v -y input_CTA_C19H42N_smiles.yaml > YAML_CTA_C19H42N_smiles.log
+296c296
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 > NC15H34_smiles_az.log
+304c304
+< > shape.py -y input_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15.log
+317c317
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --rev > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --rev > NC15H34_smiles_az.log
+325c325
+< > shape.py -y input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.log
+338c338
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ring -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
+346c346
+< > shape.py -y input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log
+359c359
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 > NC15H34_smiles_az.log
+367c367
+< > shape.py -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log
+380c380
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --rev > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --rev > NC15H34_smiles_az.log
+388c388
+< > shape.py -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
+401c401
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ball -r DTA -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
+409c409
+< > shape.py -y input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log
+422c422
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+430c430
+< > shape.py -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log
+443c443
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
+451c451
+< > shape.py -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log
+464c464
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s rod -r DTA -l 16 --fxz  --mint=0 --mext=46 > NC15H34_smiles_az.log
+472c472
+< > shape.py -y input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
+485c485
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz > NC15H34_smiles_az.log
+493c493
+< > shape.py -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
+506c506
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --rev > NC15H34_smiles_az.log
+514c514
+< > shape.py -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log
+527c527
+< > shape.py --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --mint=0 --mext=46 > NC15H34_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -s ves -r DTA -l 16 --fxz --mint=0 --mext=46 > NC15H34_smiles_az.log
+535c535
+< > shape.py -y input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log
+---
+> > shape.py -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log
+...
+DIFF in SDS - checking for failures...
+2c2
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r C12SO4 --alignz > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r C12SO4 --alignz > SDS.log
+10c10
+< > shape.py -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+---
+> > shape.py -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+23c23
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r SO4C12 --alignz > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r SO4C12 --alignz > SDS.log
+31c31
+< > shape.py -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+---
+> > shape.py -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+44c44
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ring -r SDS -l 15 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ring -r SDS -l 15 --fxz > SDS-single2.log
+52c52
+< > shape.py -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
+65c65
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ball -r SDS -l 15 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ball -r SDS -l 15 --fxz > SDS-single2.log
+73c73
+< > shape.py -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
+86c86
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+94c94
+< > shape.py -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
+107c107
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz > SDS-single2.log
+115c115
+< > shape.py -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
+128c128
+< > shape.py --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz --rev > SDS-single2.log
+---
+> > shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz --rev > SDS-single2.log
+136c136
+< > shape.py -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log
+---
+> > shape.py -v -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log
+149c149
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 > SO4C12_smiles_az.log
+157c157
+< > shape.py -y input_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15.log
+170c170
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --rev > SO4C12_smiles_az.log
+178c178
+< > shape.py -y input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.log
+191c191
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > SO4C12_smiles_az.log
+199c199
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log
+212c212
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0 > SO4C12_smiles_az.log
+220c220
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log
+233c233
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 > SO4C12_smiles_az.log
+241c241
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log
+254c254
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+262c262
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log
+275c275
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > SO4C12_smiles_az.log
+283c283
+< > shape.py -y input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log
+296c296
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+304c304
+< > shape.py -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+317c317
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+325c325
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log
+338c338
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+346c346
+< > shape.py -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log
+359c359
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+367c367
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log
+380c380
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+388c388
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log
+401c401
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > SO4C12_smiles_az.log
+409c409
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log
+422c422
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+430c430
+< > shape.py -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
+443c443
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+451c451
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log
+464c464
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+472c472
+< > shape.py -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log
+485c485
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+493c493
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log
+506c506
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+514c514
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+527c527
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+535c535
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+548c548
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+556c556
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+569c569
+< > shape.py --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+577c577
+< > shape.py -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+---
+> > shape.py -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+...
+DIFF in PDB - checking for failures...
+2c2
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob > POPC-single.log
+10c10
+< > shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.log
+23c23
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob --rev > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 --origin=cob --rev > POPC-single.log
+31c31
+< > shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0_rev_cob.log
+44c44
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob > POPC-single.log
+52c52
+< > shape.py -y input_POPC-single_POPC_bilayer_ns12_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns12_zsep0_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob.log
+65c65
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --dmin=0.4 > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --dmin=0.4 > POPC-single.log
+73c73
+< > shape.py -y input_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0_cob_dm4A.log
+86c86
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --zsep=4 > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --zsep=4 > POPC-single.log
+94c94
+< > shape.py -y input_POPC-single_POPC_bilayer_ns12_zsep4_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep4_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_bilayer_ns12_zsep4_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep4_cob.log
+107c107
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
+115c115
+< > shape.py -y input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.yaml > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.yaml > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0_cob.log
+128c128
+< > shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=87 > POPC-single.log
+---
+> > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=87 > POPC-single.log
+136c136
+< > shape.py -y input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.yaml > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.log
+---
+> > shape.py -v -y input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.yaml > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0_cob.log
+149c149
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4  > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4  > SDS.log
+157c157
+< > shape.py -y input_SDS_C12SO4_smiles.yaml > YAML_SDS_C12SO4_smiles.log
+---
+> > shape.py -v -y input_SDS_C12SO4_smiles.yaml > YAML_SDS_C12SO4_smiles.log
+170c170
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12  > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12  > SDS.log
+178c178
+< > shape.py -y input_SDS_SO4C12_smiles.yaml > YAML_SDS_SO4C12_smiles.log
+---
+> > shape.py -v -y input_SDS_SO4C12_smiles.yaml > YAML_SDS_SO4C12_smiles.log
+191c191
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4 --alignz > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r C12SO4 --alignz > SDS.log
+199c199
+< > shape.py -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+---
+> > shape.py -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+212c212
+< > shape.py --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12 --alignz > SDS.log
+---
+> > shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -s smiles -r SO4C12 --alignz > SDS.log
+220c220
+< > shape.py -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+---
+> > shape.py -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+233c233
+< > shape.py --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -s ring -r SDS -l 15 > GRO_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -s ring -r SDS -l 15 > GRO_SO4C12_smiles.log
+241c241
+< > shape.py -y input_GRO_SO4C12_smiles_SDS_ring_lr15.yaml > YAML_GRO_SO4C12_smiles_SDS_ring_lr15.log
+---
+> > shape.py -v -y input_GRO_SO4C12_smiles_SDS_ring_lr15.yaml > YAML_GRO_SO4C12_smiles_SDS_ring_lr15.log
+254c254
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ring -r SDS -l 15 > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ring -r SDS -l 15 > PDB_SO4C12_smiles.log
+262c262
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_SDS_ring_lr15.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_SDS_ring_lr15.log
+275c275
+< > shape.py --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_C12SO4_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_C12SO4_smiles_az.log
+283c283
+< > shape.py -y input_PDB_C12SO4_smiles_az_SDS_ring_lr15.yaml > YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.log
+---
+> > shape.py -v -y input_PDB_C12SO4_smiles_az_SDS_ring_lr15.yaml > YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15.log
+296c296
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 > PDB_SO4C12_smiles_az.log
+304c304
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15.log
+317c317
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --rev > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --rev > PDB_SO4C12_smiles_az.log
+325c325
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_rev.log
+338c338
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > PDB_SO4C12_smiles_az.log
+346c346
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log
+359c359
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
+367c367
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log
+380c380
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
+388c388
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log
+401c401
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
+409c409
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log
+422c422
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > PDB_SO4C12_smiles_az.log
+430c430
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log
+443c443
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz > PDB_SO4C12_smiles_az.log
+451c451
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
+464c464
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
+472c472
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log
+485c485
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles_az.log
+493c493
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log
+506c506
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
+514c514
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log
+527c527
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
+535c535
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log
+548c548
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > PDB_SO4C12_smiles_az.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > PDB_SO4C12_smiles_az.log
+556c556
+< > shape.py -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log
+569c569
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --rev > PDB_SO4C12_smiles.log
+577c577
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz_rev.log
+590c590
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles.log
+598c598
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log
+611c611
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz > PDB_SO4C12_smiles.log
+619c619
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_fxz.log
+632c632
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles.log
+640c640
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log
+653c653
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
+661c661
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+674c674
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
+682c682
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+695c695
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
+703c703
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log
+716c716
+< > shape.py --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
+---
+> > shape.py -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
+724c724
+< > shape.py -y input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+---
+> > shape.py -v -y input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
+...
+DIFF in CG - checking for failures...
+2,4c2,5
+< > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
+< 1.34user 0.01system 0:00.92elapsed 147%CPU (0avgtext+0avgdata 51868maxresident)k
+< 0inputs+336outputs (0major+9658minor)pagefaults 0swaps
+---
+> PATH=/home/andrey/.local/share/virtualenvs/shapespyer2/bin:/home/andrey/votca-dev/bin:/usr/local/gromacs/bin:/opt/intel/oneapi/mkl/2024.0/bin/:/opt/intel/oneapi/compiler/2024.0/bin:/home/andrey/bin:/home/andrey/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/andrey/bin/dlm:/home/andrey/.local/bin:/home/andrey/PycharmProjects/shapespyer/scripts
+> 
+> 
+> > convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
+11,13c12
+< > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
+< 1.29user 0.02system 0:00.88elapsed 149%CPU (0avgtext+0avgdata 51416maxresident)k
+< 0inputs+256outputs (0major+9631minor)pagefaults 0swaps
+---
+> > convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
+20,22c19
+< > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
+< 1.32user 0.02system 0:00.90elapsed 149%CPU (0avgtext+0avgdata 51848maxresident)k
+< 0inputs+256outputs (0major+9634minor)pagefaults 0swaps
+---
+> > convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
+29,31c26
+< > time convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
+< 1.33user 0.01system 0:00.91elapsed 148%CPU (0avgtext+0avgdata 51760maxresident)k
+< 0inputs+304outputs (0major+9637minor)pagefaults 0swaps
+---
+> > convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
+38,40c33
+< > time convert_aa2cg.py -j inp/DPPC_martini.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+< 154.18user 0.11system 2:33.89elapsed 100%CPU (0avgtext+0avgdata 256080maxresident)k
+< 0inputs+8584outputs (0major+60774minor)pagefaults 0swaps
+---
+> > convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+...

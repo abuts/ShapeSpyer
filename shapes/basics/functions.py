@@ -101,7 +101,7 @@ def pbc(dvec, box):
     elif dvec[0] < -hbox[0]:
     #elif (dvec[0] + hbox[0]) < -TINY:
         dvec[0] += box[0]
-        if dvec[0] < hbox[0]:
+        if dvec[0] < -hbox[0]:
             dvec[0] -= box[0] * float(nint(dvec[0] / box[0]))
     if dvec[1] >= hbox[1]:
     #if (dvec[1] - hbox[1]) > TINY:
@@ -111,7 +111,7 @@ def pbc(dvec, box):
     elif dvec[1] < -hbox[1]:
     #elif (dvec[1] + hbox[1]) < -TINY:
         dvec[1] += box[1]
-        if dvec[1] < hbox[1]:
+        if dvec[1] < -hbox[1]:
             dvec[1] -= box[1] * float(nint(dvec[1] / box[1]))
     if dvec[2] >= hbox[2]:
     #if (dvec[2] - hbox[2]) > TINY:
@@ -121,9 +121,21 @@ def pbc(dvec, box):
     elif dvec[2] < -hbox[2]:
     #elif (dvec[2] + hbox[2]) < -TINY:
         dvec[2] += box[2]
-        if dvec[2] < hbox[2]:
+        if dvec[2] < -hbox[2]:
             dvec[2] -= box[2] * float(nint(dvec[2] / box[2]))
     return dvec
+
+def pbc_dim(crd: float, box: float) -> float:
+    hbox = box * 0.5
+    if crd >= hbox:
+        crd -= box
+        if crd >= hbox:
+            crd -= box * float(nint(crd / box))
+    elif crd < -hbox:
+        crd += box
+        if crd < -hbox:
+            crd -= box * float(nint(crd / box))
+    return crd
 
 def get_mins(axyz):
     vmin = [0., 0., 0.]

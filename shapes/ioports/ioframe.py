@@ -27,6 +27,8 @@ The module contains classes Frame(ABC) and DCDFrame
 
 from abc import ABC, abstractmethod
 from shapes.basics.globals import TINY
+from shapes.basics.functions import pbc_dim
+from shapes.stage.protovector import Vec3
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
 import numpy as np
@@ -235,6 +237,32 @@ class Frame(ABC):
         """
         pass
 
+    @staticmethod
+    def min_max_dims(frame_coordinates):
+        cmins = Vec3(float('inf'), float('inf'), float('inf'))
+        cmaxs = Vec3(float('-inf'), float('-inf'), float('-inf'))
+        for fcoords in frame_coordinates:
+            if cmins[0] > float(fcoords[0]): cmins[0] = float(fcoords[0])
+            if cmaxs[0] < float(fcoords[0]): cmaxs[0] = float(fcoords[0])
+            if cmins[1] > float(fcoords[1]): cmins[1] = float(fcoords[1])
+            if cmaxs[1] < float(fcoords[1]): cmaxs[1] = float(fcoords[1])
+            if cmins[2] > float(fcoords[2]): cmins[2] = float(fcoords[2])
+            if cmaxs[2] < float(fcoords[2]): cmaxs[2] = float(fcoords[2])
+        cdims = cmaxs - cmins
+        # print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+        return ( cmins, cmaxs, cdims )
+
+    @staticmethod
+    def min_max_zdim(frame_coordinates):
+        zmin = float('inf')
+        zmax = float('-inf')
+        for fcoords in frame_coordinates:
+            if zmin > float(fcoords[2]): zmin = float(fcoords[2])
+            if zmax < float(fcoords[2]): zmax = float(fcoords[2])
+        zdim = zmax - zmin
+        # print(f"Max - Min coords => Bounds : {zmax} - {zmin} => {zdim}\n")
+        return ( zmin, zmax, zdim )
+
     @property
     @abstractmethod
     def cell_params(self) -> CellParameters:
@@ -343,14 +371,70 @@ class DCDFrame(Frame):
         # Make a copy to prevent modification
         # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
         # AB: Neither it is wise to unnecessarily duplicate large data sets
-        # AB: One can always send  a copy as an input parameter, if need be
-        self._cell_params = cell_parameters #.copy()
-        self._coordinates = coordinates  #.copy()
+        # AB: One can always send a copy as an input parameter, if need be
+        self._cell_params = cell_parameters # .copy()
+        self._coordinates = coordinates  # .copy()
 
     @property
     def cell_params(self) -> CellParameters:
         """Get cell parameters."""
         return self._cell_params
+
+    @cell_params.setter
+    def cell_params(self,
+                    cell_pars: CellParameters or
+                               dict or list or
+                               np.ndarray or Vec3 = None) -> None:
+        """
+        Set the unit cell parameters.
+        """
+        # print(f"Input cell_pars = {cell_pars}")
+        if isinstance(cell_pars, CellParameters):
+            self._cell_params = cell_pars
+        elif isinstance(cell_pars, dict):
+            self._cell_params = CellParameters.from_dict(cell_pars)
+        elif(isinstance(cell_pars, list) or
+             isinstance(cell_pars, np.ndarray)
+            ):
+            # print(f"Input cell_pars = {cell_pars} ({len(cell_pars)})")
+            npars = len(cell_pars)
+            # AB: do not use the last (7-th field in `CRYST` record from PDB)
+            if npars > 6 and not isinstance(cell_pars[6],float):
+                npars = 6
+            self._cell_params.a = cell_pars[0]
+            self._cell_params.b = cell_pars[1]
+            self._cell_params.c = cell_pars[2]
+            if npars == 3:
+                self._cell_params.alpha = 90.0
+                self._cell_params.beta  = 90.0
+                self._cell_params.gamma = 90.0
+                self._cell_params.time = 0.0
+            elif npars == 6:
+                self._cell_params.alpha = cell_pars[3]
+                self._cell_params.beta  = cell_pars[4]
+                self._cell_params.gamma = cell_pars[5]
+                self._cell_params.time = 0.0
+            elif npars == 7:
+                self._cell_params.alpha = cell_pars[3]
+                self._cell_params.beta = cell_pars[4]
+                self._cell_params.gamma = cell_pars[5]
+                self._cell_params.time = cell_pars[6]
+            else:
+                raise ValueError(f"CellParameters input length = {cell_pars}, "
+                                 f"must have exactly 3 or 6 cell elements "
+                                 f"and optionally time in the 7-th place.")
+        elif isinstance(cell_pars, Vec3):
+            self._cell_params.a = cell_pars[0]
+            self._cell_params.b = cell_pars[1]
+            self._cell_params.c = cell_pars[2]
+            self._cell_params.alpha = 90.0
+            self._cell_params.beta  = 90.0
+            self._cell_params.gamma = 90.0
+            self._cell_params.time = 0.0
+        else:
+            raise ValueError(f"CellParameters invalid input type = {type(cell_pars)}!"
+                             f"Must be either dict, list, np.ndarray or Vec3 instance")
+    # end of cell_params.setter()
 
     @property
     def coordinates(self) -> np.ndarray:
@@ -514,8 +598,11 @@ class DLMFrame(Frame):
         if coordinates.ndim != 2 or coordinates.shape[1]%3 != 0:
             raise ValueError("Coordinates must be an Nx3, Nx6 or Nx9 numpy.ndarray.")
 
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        # AB: Neither it is wise to unnecessarily duplicate large data sets
+        # AB: One can always send a copy as an input parameter, if need be
         self._cell_params = cell_parameters
-        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+        self._coordinates = coordinates  # .copy()  # Make a copy to prevent modification
 
     @property
     def cell_params(self) -> CellParameters:
@@ -525,7 +612,8 @@ class DLMFrame(Frame):
     @property
     def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
-        return self._coordinates.copy()  # Return a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        return self._coordinates  # .copy()  # Return a copy to prevent modification
 
     def get_volume(self) -> float:
         """
@@ -669,8 +757,11 @@ class DLPFrame(Frame):
         if coordinates.ndim != 2 or coordinates.shape[1]%3 != 0:
             raise ValueError("Coordinates must be an Nx3, Nx6 or Nx9 numpy.ndarray.")
 
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        # AB: Neither it is wise to unnecessarily duplicate large data sets
+        # AB: One can always send a copy as an input parameter, if need be
         self._cell_params = cell_parameters
-        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+        self._coordinates = coordinates  # .copy()  # Make a copy to prevent modification
 
     @property
     def cell_params(self) -> CellParameters:
@@ -680,7 +771,8 @@ class DLPFrame(Frame):
     @property
     def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
-        return self._coordinates.copy()  # Return a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        return self._coordinates  # .copy()  # Return a copy to prevent modification
 
     def get_volume(self) -> float:
         """

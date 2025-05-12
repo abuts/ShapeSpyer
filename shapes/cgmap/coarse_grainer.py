@@ -176,8 +176,7 @@ class CoarseGrainer(object):
                       f"residues {res_names} ...")
 
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
-                # but adds a noticeable overhead!
-                molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolComPBC=True)
+                molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
 
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
@@ -286,9 +285,17 @@ class CoarseGrainer(object):
         molsys = MolecularSystem(molsets=molsets)
         molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
         if ref_is_gro:
+            # AB: here 'box' only contains 3 items (cell dimensions)
             box_half = Vec3(*box[:3]) * 0.5
             molsys.moveBy(-box_half)
             molsys.getRvecsScaled(10.0)
+            # box = Vec3(*box[:3])*10.0
+        #     molsys.refresh(box=box, isMolPBC=True)
+        # else:
+        #     # AB: here 'box' can contain more than 3 items (cell dimensions)
+        #     # AB: e.g. 'CRYST' record in PDB file also contains 3 angles
+        #     # AB: but it does not matter for the next call (at least for now)
+        #     molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
 
         cg_molsys = self.create_cg_system(
             # molsets=molsets,

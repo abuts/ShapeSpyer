@@ -34,10 +34,9 @@ else
   fi
 fi
 
-echo
-echo "PATH=$PATH"
-echo
-#ls ../../scripts/
+# echo
+# echo "PATH=$PATH"
+# echo
 
 echo
 echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log"
@@ -85,6 +84,48 @@ echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_A
 ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
 
 ./check_output.bsh "DPPC_CG_traj.pdb DPPC_CG_traj.dcd" "convert_aa2cg_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+
+./check_output.bsh "DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
+
+${OTIME}namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+
+./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+# || exit 0
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
+
+./check_output.bsh "SDS80_3frames_cg.gro SDS80_3frames_cg.dcd" "convert_aa2cg_SDS80_3frames_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+# || exit 0
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+
+./check_output.bsh "SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
 
 ret=$?
 [[ $ret -ne 0 ]] && exit $ret || exit 0

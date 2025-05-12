@@ -1,5 +1,5 @@
 
-> shape.py --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
+> shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0.pdb
 SUFFIX = POPC_bilayer_ns10_zsep0
@@ -7,7 +7,7 @@ renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.log'
 renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
 'inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
 
-> shape.py -y input_POPC-single_POPC_bilayer_ns10_zsep0.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0.log
+> shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
 
 TEST PASSED
@@ -20,22 +20,21 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.log'
 removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
-pdb_file= ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
-function:parse_pdb() took: 0.044266462326049805 sec
+> namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb --out POPC_bilayer.psf
+function:parse_pdb() took: 0.04672360420227051 sec
 
-function:parse_rtf() took: 0.013799190521240234 sec
+function:parse_rtf() took: 0.008401155471801758 sec
 
-function:write_psf() took: 0.7660892009735107 sec
+function:write_psf() took: 0.761016845703125 sec
 
-function:main() took: 0.8320636749267578 sec
+function:main() took: 0.8236157894134521 sec
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-function:write_constraintfile() took: 0.05224132537841797 sec
+function:write_constraintfile() took: 0.058470964431762695 sec
 
 
 TEST 1 PASSED - min.conf

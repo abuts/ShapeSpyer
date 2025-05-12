@@ -209,8 +209,8 @@ class help:
    #switches
    opt_rev    = "    n/a     | --rev             : "
    REVERSE    = "reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules"
-   opt_pin    = "    n/a     | --pin             : "
-   PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
+   # opt_pin    = "    n/a     | --pin             : "
+   # PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
    opt_fxz    = "    n/a     | --fxz             : "
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
    opt_alignz = "    n/a     | --alignz          : "

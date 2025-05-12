@@ -84,7 +84,8 @@ class pdbFile(ioFile):
             sys.exit(1)
     # end of __init__()
 
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=1.0):
+    def readInMols(self, rems=[], mols=[], box=[],
+                   resnames=(), resids=(), lenscale=1.0, is_close=True):
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -259,12 +260,13 @@ class pdbFile(ioFile):
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
 
-                    if nmols <= nout:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
-                    elif nmols == nout+1 and natms < 2:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"More than {nout} '{resnm}' molecule(s) ... ")
+                    # AB: the outputs below were mostly for testing purposes
+                    # if nmols <= nout:
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
+                    # elif nmols == nout+1 and natms < 2:
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"More than {nout} '{resnm}' molecule(s) ... ")
             if mmols > 0:
                 mnmol[0] =  sum(mnmol[1:])
                 if natms > 0 :
@@ -290,7 +292,8 @@ class pdbFile(ioFile):
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
-
+        if is_close:
+            self.close()
         return (ierr == 0)
 #   end of readInMols(...)
 
@@ -385,10 +388,11 @@ class pdbFile(ioFile):
                     # print("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
                     #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
 
-        if ierr == 0 and is_fin:
+        if ierr == 0: #and is_fin:
             print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
                   f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
                   f"& n_atms = {str(natms)} / {str(nout)}\n")
+        self.close()
         return (ierr == 0)
     # end of writeOutMols()
 

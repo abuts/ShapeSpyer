@@ -1,0 +1,57 @@
+; Mapping file created 20160527 by pbuslaev
+; typo fixed 20170809 by jbarnoud
+
+[ molecule ]
+SDS
+
+[ martini ]
+SO4 C1 C2 C3
+;
+
+[ mapping ]
+charmm27 charmm36
+
+[ atoms ]
+; Terminal head group (SO4)
+    1     S   SO4
+    2   OS1   SO4
+    3   OS2   SO4
+    4   OS3   SO4
+    5   OS4   SO4
+    6    C1    C1
+    7   H11    C1
+    8   H12    C1
+    9    C2    C1
+   10   H21    C1
+   11   H22    C1
+   12    C3    C1
+   13   H31    C1
+   14   H32    C1
+   15    C4    C1
+   16   H41    C1
+   17   H42    C1
+   18    C5    C2
+   19   H51    C2
+   20   H52    C2
+   21    C6    C2
+   22   H61    C2
+   23   H62    C2
+   24    C7    C2
+   25   H71    C2
+   26   H72    C2
+   27    C8    C2
+   28   H81    C2
+   29   H82    C2
+   30    C9    C3
+   31   H91    C3
+   32   H92    C3
+   33   C10    C3
+   34  H101    C3
+   35  H102    C3
+   36   C11    C3
+   37  H111    C3
+   38  H112    C3
+   39   C12    C3
+   40  H121    C3
+   41  H122    C3
+   42  H123    C3

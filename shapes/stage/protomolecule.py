@@ -261,9 +261,9 @@ class Molecule(AtomSet):
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
-                if self.indx < 6:
-                    print(f"{self.__class__.__name__}.updateRvecs(): Molecule {self.indx} "
-                          f"has been restored w.r.t. PBC & isMolPBC = {isMolPBC} ...")
+                # if self.indx < 6:
+                #     print(f"{self.__class__.__name__}.updateRvecs(): Molecule {self.indx} "
+                #           f"has been restored w.r.t. PBC & isMolPBC = {isMolPBC} ...")
                 if isMolPBC:  # AB: put molecule COM back into box if necessary
                     dcom = pbc(self.rvec.copy(), box) - self.rvec
                     dcog = pbc(self.rcog.copy(), box) - self.rcog
@@ -297,6 +297,13 @@ class Molecule(AtomSet):
         if isupdate:
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog
+
+    def applyPBC(self, abox: list or Vec3 = None) -> None: # centers of mass / geometry
+        """
+        **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
+        """
+        for atom in self:
+            atom.setRvec(atom.getRvecPBC(Vec3(*abox)))
 
     def getBoneInt(self):
         return self.bone_int

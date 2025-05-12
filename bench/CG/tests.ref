@@ -1,33 +1,119 @@
-1.10user 0.03system 0:00.70elapsed 162%CPU (0avgtext+0avgdata 50840maxresident)k
-0inputs+368outputs (0major+9579minor)pagefaults 0swaps
 
-TEST PASSED
+> convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb
+Log-file  to check: convert_aa2cg_pdb2pdb.log
+
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
+TEST PASSED for output file 'DPPC_CG_conf_pdb2.pdb'
 removed 'DPPC_CG_conf_pdb2.pdb'
 removed 'convert_aa2cg_pdb2pdb.log'
-1.07user 0.03system 0:00.66elapsed 166%CPU (0avgtext+0avgdata 51040maxresident)k
-0inputs+328outputs (2major+9582minor)pagefaults 0swaps
 
-TEST PASSED
+> convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro
+Log-file  to check: convert_aa2cg_pdb2gro.log
+
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
+TEST PASSED for output file 'DPPC_CG_conf_pdb2.gro'
 removed 'DPPC_CG_conf_pdb2.gro'
 removed 'convert_aa2cg_pdb2gro.log'
-1.09user 0.02system 0:00.67elapsed 165%CPU (0avgtext+0avgdata 51112maxresident)k
-0inputs+256outputs (0major+9574minor)pagefaults 0swaps
 
-TEST PASSED
+> convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro
+Log-file  to check: convert_aa2cg_gro2gro.log
+
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
+TEST PASSED for output file 'DPPC_CG_conf_gro2.gro'
 removed 'DPPC_CG_conf_gro2.gro'
 removed 'convert_aa2cg_gro2gro.log'
-1.09user 0.02system 0:00.68elapsed 164%CPU (0avgtext+0avgdata 51064maxresident)k
-0inputs+304outputs (0major+9584minor)pagefaults 0swaps
 
-TEST PASSED
+> convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
+
+Out-files to check: inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb
+Log-file  to check: convert_aa2cg_gro2pdb.log
+
+TEST PASSED for output file 'inp/DPPC_martini_cgmap.json'
+TEST PASSED for output file 'DPPC_CG_conf_gro2.pdb'
 removed 'DPPC_CG_conf_gro2.pdb'
-removed 'convert_aa2cg_gro2gro.log'
-70.98user 0.11system 1:10.66elapsed 100%CPU (0avgtext+0avgdata 234028maxresident)k
-0inputs+8560outputs (0major+56901minor)pagefaults 0swaps
+removed 'convert_aa2cg_gro2pdb.log'
 
-TEST PASSED
+> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+
+Out-files to check: DPPC_CG_traj.pdb DPPC_CG_traj.dcd
+Log-file  to check: convert_aa2cg_dcd.log
+
+TEST PASSED for output file 'DPPC_CG_traj.pdb'
 removed 'DPPC_CG_traj.pdb'
+TEST PASSED for output file 'DPPC_CG_traj.dcd'
+removed 'DPPC_CG_traj.dcd'
 removed 'convert_aa2cg_dcd.log'
 
-TEST PASSED
-removed 'DPPC_CG_traj.dcd'
+> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+
+Out-files to check: DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd
+Log-file  to check: convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb'
+removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd'
+removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd'
+removed 'convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log'
+
+> namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+
+Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat W_WCG.dat
+Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+
+TEST PASSED for output file 'C1A_DPPC.dat'
+removed 'C1A_DPPC.dat'
+TEST PASSED for output file 'C1B_DPPC.dat'
+removed 'C1B_DPPC.dat'
+TEST PASSED for output file 'C2A_DPPC.dat'
+removed 'C2A_DPPC.dat'
+TEST PASSED for output file 'C2B_DPPC.dat'
+removed 'C2B_DPPC.dat'
+TEST PASSED for output file 'C3A_DPPC.dat'
+removed 'C3A_DPPC.dat'
+TEST PASSED for output file 'C3B_DPPC.dat'
+removed 'C3B_DPPC.dat'
+TEST PASSED for output file 'C4A_DPPC.dat'
+removed 'C4A_DPPC.dat'
+TEST PASSED for output file 'C4B_DPPC.dat'
+removed 'C4B_DPPC.dat'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat'
+removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat'
+TEST PASSED for output file 'GL1_DPPC.dat'
+removed 'GL1_DPPC.dat'
+TEST PASSED for output file 'GL2_DPPC.dat'
+removed 'GL2_DPPC.dat'
+TEST PASSED for output file 'NC3_DPPC.dat'
+removed 'NC3_DPPC.dat'
+TEST PASSED for output file 'PO4_DPPC.dat'
+removed 'PO4_DPPC.dat'
+TEST PASSED for output file 'W_WCG.dat'
+removed 'W_WCG.dat'
+removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log'
+
+> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
+
+Out-files to check: SDS80_3frames_cg.gro SDS80_3frames_cg.dcd
+Log-file  to check: convert_aa2cg_SDS80_3frames_dcd.log
+
+TEST PASSED for output file 'SDS80_3frames_cg.gro'
+removed 'SDS80_3frames_cg.gro'
+TEST PASSED for output file 'SDS80_3frames_cg.dcd'
+removed 'SDS80_3frames_cg.dcd'
+removed 'convert_aa2cg_SDS80_3frames_dcd.log'
+
+> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+
+Out-files to check: SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd
+Log-file  to check: convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+
+TEST PASSED for output file 'SDS80-wM_3frames_cg46_nowcl.gro'
+removed 'SDS80-wM_3frames_cg46_nowcl.gro'
+TEST PASSED for output file 'SDS80-wM_3frames_cg46_nowcl.dcd'
+removed 'SDS80-wM_3frames_cg46_nowcl.dcd'
+removed 'convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log'

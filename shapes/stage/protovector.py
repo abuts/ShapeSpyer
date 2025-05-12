@@ -24,14 +24,14 @@ Creating zero-vector (0,0,0)
 
    # creating zero-vector (0,0,0)
    ov = Vec3()
-   print(f"Example 0: Zero vector = {ov}")
+   print(f'Example 0: Zero vector = {ov}')
 
    # the following operations on Vec3 are invalid
    ov.append(2)
    ov.remove(0)
    ov.pop()
-   print(f"Example 0: Zero vector = {ov.insert(len(ov),3)} after ov.insert({len(ov)},3)")
-   print(f"Example 0: Zero vector = {ov.extend([5,6,7])} after ov.extend({[5,6,7]})")
+   print(f'Example 0: Zero vector = {ov.insert(len(ov),3)} after ov.insert({len(ov)},3)')
+   print(f'Example 0: Zero vector = {ov.extend([5,6,7])} after ov.extend({[5,6,7]})')
 
 The output should be:
 
@@ -55,7 +55,7 @@ Creating and manipulating 3D vectors -- basic operations
 
    # creating 3D vector 'av' with coordinates (x=3, y=4, z=0)
    av = Vec3(3, 4, 0)
-   print(f"Example 1a: |av| = abs( {av} ) = {abs(av)}")
+   print(f'Example 1a: |av| = abs( {av} ) = {abs(av)}')
 
    # creating another 3D vector 'bv' by copying and inverting 'av'
    bv = -av.copy()
@@ -64,11 +64,11 @@ Creating and manipulating 3D vectors -- basic operations
    bv /= -2
    bv -= Vec3(2,4,6)
    bv += 0.5*Vec3(4,8,12)
-   print(f"Example 1b: |bv| = {bv}.norm() = {bv.norm()}")
+   print(f'Example 1b: |bv| = {bv}.norm() = {bv.norm()}')
 
    # creating another 3D vector 'cv' based on 'bv'
    cv = -2.0*bv/8.0
-   print(f"Example 1c: unit_vector(cv) = Vec3.unit( {cv} ) = {Vec3.unit(cv)}")
+   print(f'Example 1c: unit_vector(cv) = Vec3.unit( {cv} ) = {Vec3.unit(cv)}')
 
 The output should be:
 
@@ -92,10 +92,10 @@ Creating **Vec3** objects from *tuple* or *list*, and other operations
    cv = av.vec3alignedTo(bv.unit())
    phi = av.angleFrom(bv)
    rotM = av.getMatrixAligningTo(bv)
-   print(f"Example 2a: phi * 180/pi = {round(phi*180/pi,5)} = {round(bv.angleFrom(av, False),5)}")
-   print(f"Example 2b: {av}.vec3alignedTo({bv.unit()}) = {cv}")
-   print(f"Example 2c: array({cv}) = {av.arr3alignedTo(bv.unit())}")
-   print("Example 2d: Rotation matrix for av || bv = [", *rotM, "]")
+   print(f'Example 2a: phi * 180/pi = {round(phi*180/pi,5)} = {round(bv.angleFrom(av, False),5)}')
+   print(f'Example 2b: {av}.vec3alignedTo({bv.unit()}) = {cv}')
+   print(f'Example 2c: array({cv}) = {av.arr3alignedTo(bv.unit())}')
+   print('Example 2d: Rotation matrix for av || bv = [', *rotM, ']')
 
 The output should be:
 
@@ -104,7 +104,7 @@ The output should be:
    Example 2a: phi * 180/pi = 90.0 = 90.0
    Example 2b: Vec3[3, 4, 0].vec3alignedTo(Vec3[0.0, 0.0, 1.0]) = Vec3[0.0, 0.0, 5.0]
    Example 2c: array(Vec3[0.0, 0.0, 5.0]) = [4.4408921e-16 0.0000000e+00 5.0000000e+00]
-   Example 2d: Rotation matrix for av || bv = [ [ 0.64 -0.48 -0.6 ] [-0.48  0.36 -0.8 ] [0.6 0.8 0. ] ]
+   Example 2d: Rotation matrix for av || bv = [ [ 0.64 -0.48 -0.6 ] [-0.48  0.36 -0.8 ] [0.6 0.8 0.0 ] ]
 
 """
 

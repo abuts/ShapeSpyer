@@ -3,16 +3,15 @@
 The script creates NAMD .psf file based on input .pdb file.
 
 Usage:
-    namd-write-psf.py
-    namd-write-psf.py (-h | --help)
-    namd-write-psf.py [-i <input>] [-o <output>] [-y <yaml_file>]
-    namd-write-psf.py [--inp <input>] [--out <output>] [--yaml <yaml_file>]
+    namd-setup-psf.py
+    namd-setup-psf.py (-h | --help)
+    namd-setup-psf.py [-i <input>] [-o <output>] 
+    namd-setup-psf.py [--inp <input>] [--out <output>] 
 
 Options:
     -h --help                Show help page.
     -i --inp <input>         Input PDB file for the system (3D coordinates etc)
     -o --out <output>        Output topology PSF file
-    -y --yaml <yaml_file>    Input YAML file that was used to generate the PDB file (alternative to the input PDB)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -44,7 +43,7 @@ __version__ = "0.1.7 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 
-import os, yaml
+import os
 from docopt import docopt
 from typing import Dict, List, Tuple, Any
 from collections import defaultdict
@@ -246,22 +245,11 @@ def main():
     args = docopt(__doc__, version="3.0")
     pdb_file = args["--inp"]
     psf_file = args["--out"] or "output.psf"
-    yamlfile = args["--yaml"] or os.path.join(os.getcwd(), "input-dump.yaml")
 
-    # Handle yaml input if no PDB file specified
-    if not pdb_file and yamlfile:
-        try:
-            with open(yamlfile, "r") as file:
-                yaml_data = yaml.safe_load(file)
-            yaml_dir = os.path.dirname(yamlfile)
-            pdb_file = os.path.join(yaml_dir, yaml_data["output"]["file"])
-            if not os.path.isfile(pdb_file):
-                pdb_file = os.path.join("ref", yaml_data["output"]["file"])
-        except FileNotFoundError:
-            print("ERROR: Cannot open/find YAML file")
-            return
+    if not pdb_file:
+        print("ERROR: Cannot open/find PDB file")
+        return
 
-    print("pdb_file=", pdb_file)
     rtf_files = ["toppar/top_all36_lipid.rtf", "toppar/top_all36_water_ions.rtf"]
 
     try:

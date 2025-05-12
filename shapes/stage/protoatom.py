@@ -171,7 +171,7 @@ class Atom(object):
             print(f"{self.__class__.__name__}.getRvec(): position vector not set yet - skipped!")
         return self.rvec
 
-    def getRvecPBC(self, box = 1.0):
+    def getRvecPBC(self, box = Vec3(1.0, 1.0, 1.0)):
         return pbc(self.getRvec().copy(), box)
 
 # end of class Atom

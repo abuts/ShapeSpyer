@@ -1,0 +1,115 @@
+# You can override the included template(s) by including variable overrides
+# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
+# Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/#customizing-settings
+# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
+# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
+# Note that environment variables can be set in several places
+# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
+
+# Use Alpine Linux image
+#image: alpine
+
+#image: python:latest
+
+# Use Debian Buster image with Python 3.8 installed.
+#image: python:3.8-buster
+image: python:3.10-buster
+
+# Unfortunately, this section gets executed for all stages and
+# then interfers with SAST tests, so had to include this in 'build'
+before_script:
+  - apt-get update -qy
+  - apt-get install -y python-dev python-pip time
+  - python --version ; pip --version
+  - pip install virtualenv
+  - virtualenv venv
+  - source venv/bin/activate
+  - source ./pip-install.bsh $(pwd)
+
+variables:
+  CI_DEBUG_SERVICES: "True"
+
+stages:
+ - build
+ - bench
+ - test
+
+shapes:
+  stage: build
+  script:
+    # - apt-get update -qy
+    # #- apt-get install -y python-dev python-pip
+    # - apt-get install -y python-pip
+    # - python --version ; pip --version  # For debugging
+    # - pip install virtualenv
+    # - virtualenv venv
+    # - source venv/bin/activate
+    # - echo "build stage in $(pwd) ..."
+    # # one way of installing dependencies
+    # #- pip install -r requirements.txt
+    # # here we use setup.py
+    # - source ./pip-install.bsh $(pwd)
+    #- echo "export PATH=$PATH:$(pwd)/scripts"
+    #- export PATH=$PATH:$(pwd)/scripts
+    - env 2>&1 > build.log
+    - env
+    # simple check if everything went OK
+    - ./shape.py -h 2>&1 > shape-help.log
+    - cat shape-help.log
+    - ana-solvent.py3 --help 2>&1 > ana-solvent-help.log
+    - cat ana-solvent-help.log
+  artifacts:
+    paths:
+      - "build.log"
+      - "shape-help.log"
+      - "ana-solvent-help.log"
+    expire_in: 1 hour
+
+# acceptance tests
+bench:
+  stage: bench
+  script:
+    # - apt-get update -qy
+    # - apt-get install -y python-pip
+    # - pip install virtualenv
+    # - virtualenv venv
+    # - source venv/bin/activate
+    # - source ./pip-install.bsh $(pwd)
+    - echo "$PATH"
+    - echo "Acceptance tests (bench) ..."
+    - cd bench
+#    - cd CG
+#    - echo "Now in '$(pwd)' ..."
+#    - ./tests.bsh
+#    - cd ../
+    - echo "Now in '$(pwd)' ..."
+    - ./do_tests.bsh -b
+    - cd ../
+    #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
+    #
+  artifacts:
+    paths:
+      - "bench/*/*txt"
+    expire_in: 1 hour
+
+pytest:
+  stage: test
+  before_script: [ ]
+  script:
+    #- pip install pytest
+    - source ./pip-install.bsh $(pwd)
+    - echo "Unit tests (pytest) ..."
+    - cd tests/
+    - pytest -v
+
+# default Static Application Security Tests
+sast:
+  stage: test
+  image: gitlab/gitlab-runner:latest
+  before_script: []
+  script:
+    - echo "Security tests (sast) ..."
+
+include:
+- template: Security/SAST.gitlab-ci.yml
+

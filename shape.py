@@ -46,7 +46,7 @@ from typing import List
 
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
-from shapes.basics.options import OptionsSerDes, Options
+from shapes.basics.options import Options, OptionsSerDes
 from shapes.basics.utils import Generator, LogListener
 
 print("\n##################################################")
@@ -78,7 +78,6 @@ def main(argv: List[str]):
     logger.info("Parsing input parameters (from CLI or YAML) ...")
     try:
         options = inpPars.parseCLI(argv, options)
-        options.validate()
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
@@ -99,17 +98,17 @@ def main(argv: List[str]):
     )
     logger.info(
         f"Requested molecule names and ids: { options.molecule.names} -> "
-        f"{options.molecule.resnm} & {options.molecule.molids} -> "
-        f"{options.molecule.molid} ({options.molecule.npick})\n"
+        f"{options.molecule.resnm} & {options.molecule.ids} -> "
+        f"{options.molecule.id}\n"
     )
     logger.info(
-        f"Requested molecule 'bone' indices: {options.molecule.mint} ... "
-        f"{options.molecule.mext} & ({options.molecule.npick})\n"
+        f"Requested shape 'bone' indices: {options.molecule.mint} ... "
+        f"{options.molecule.mext}\n"
     )
     logger.info(
         f"Using Nmol = {max(options.shape.lring, options.shape.nmols)}"
     )
-    logger.info(f"Using Nlay = {options.shape.layers[0]}")
+    logger.info(f"Using Nlay = {options.shape.layers.quantity}")
     logger.info(
         f"Using Dmin = {options.shape.dmin} for min separation between heavy atoms"
     )
@@ -129,7 +128,7 @@ def main(argv: List[str]):
     ##### - ARGUMENTS ANALYSIS - DONE
 
     gen = Generator(options)
-    
+
     if options.shape.type.is_smiles:
         gen.generate_smiles()
     elif options.shape.type.is_dens:
@@ -140,6 +139,8 @@ def main(argv: List[str]):
         gen.generate_shape()
 
     gen.dump_file()
+
+
 # end of main(argv)
 
 

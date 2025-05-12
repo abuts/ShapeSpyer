@@ -569,261 +569,261 @@
     ],
     "bonds": [
       {
-        "name": "NC3-PO4",
-        "type": "Q0-Qa",
         "indx": [
           0,
           1
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "NC3-PO4",
+        "type": "Q0-Qa"
       },
       {
-        "name": "PO4-GL1",
-        "type": "Qa-Na",
         "indx": [
           1,
           2
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "PO4-GL1",
+        "type": "Qa-Na"
       },
       {
-        "name": "GL1-GL2",
-        "type": "Na-Na",
         "indx": [
           2,
           3
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.37,
           1250.0
-        ]
+        ],
+        "name": "GL1-GL2",
+        "type": "Na-Na"
       },
       {
-        "name": "GL1-C1A",
-        "type": "Na-C1",
         "indx": [
           2,
           4
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "GL1-C1A",
+        "type": "Na-C1"
       },
       {
-        "name": "C1A-C2A",
-        "type": "C1-C1",
         "indx": [
           4,
           5
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "C1A-C2A",
+        "type": "C1-C1"
       },
       {
-        "name": "C2A-C3A",
-        "type": "C1-C1",
         "indx": [
           5,
           6
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "C2A-C3A",
+        "type": "C1-C1"
       },
       {
-        "name": "C3A-C4A",
-        "type": "C1-C1",
         "indx": [
           6,
           7
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "C3A-C4A",
+        "type": "C1-C1"
       },
       {
-        "name": "GL2-C1B",
-        "type": "Na-C1",
         "indx": [
           3,
           8
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "GL2-C1B",
+        "type": "Na-C1"
       },
       {
-        "name": "C1B-C2B",
-        "type": "C1-C1",
         "indx": [
           8,
           9
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "C1B-C2B",
+        "type": "C1-C1"
       },
       {
-        "name": "C2B-C3B",
-        "type": "C1-C1",
         "indx": [
           9,
           10
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "C2B-C3B",
+        "type": "C1-C1"
       },
       {
-        "name": "C3B-C4B",
-        "type": "C1-C1",
         "indx": [
           10,
           11
         ],
-        "func": [
-          "1",
+        "func": 1,
+        "fprm": [
           0.47,
           1250.0
-        ]
+        ],
+        "name": "C3B-C4B",
+        "type": "C1-C1"
       }
     ],
     "angles": [
       {
-        "name": "PO4-GL1-GL2",
-        "type": "Qa-Na-Na",
         "indx": [
           1,
           2,
           3
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           120.0,
           25.0
-        ]
+        ],
+        "name": "PO4-GL1-GL2",
+        "type": "Qa-Na-Na"
       },
       {
-        "name": "PO4-GL1-C1A",
-        "type": "Qa-Na-C1",
         "indx": [
           1,
           2,
           4
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "PO4-GL1-C1A",
+        "type": "Qa-Na-C1"
       },
       {
-        "name": "GL1-C1A-C2A",
-        "type": "Na-C1-C1",
         "indx": [
           2,
           4,
           5
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "GL1-C1A-C2A",
+        "type": "Na-C1-C1"
       },
       {
-        "name": "C1A-C2A-C3A",
-        "type": "C1-C1-C1",
         "indx": [
           4,
           5,
           6
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "C1A-C2A-C3A",
+        "type": "C1-C1-C1"
       },
       {
-        "name": "C2A-C3A-C4A",
-        "type": "C1-C1-C1",
         "indx": [
           5,
           6,
           7
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "C2A-C3A-C4A",
+        "type": "C1-C1-C1"
       },
       {
-        "name": "GL2-C1B-C2B",
-        "type": "Na-C1-C1",
         "indx": [
           3,
           8,
           9
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "GL2-C1B-C2B",
+        "type": "Na-C1-C1"
       },
       {
-        "name": "C1B-C2B-C3B",
-        "type": "C1-C1-C1",
         "indx": [
           8,
           9,
           10
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "C1B-C2B-C3B",
+        "type": "C1-C1-C1"
       },
       {
-        "name": "C2B-C3B-C4B",
-        "type": "C1-C1-C1",
         "indx": [
           9,
           10,
           11
         ],
-        "func": [
-          "2",
+        "func": 2,
+        "fprm": [
           180.0,
           25.0
-        ]
+        ],
+        "name": "C2B-C3B-C4B",
+        "type": "C1-C1-C1"
       }
     ]
   }

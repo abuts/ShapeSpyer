@@ -298,7 +298,7 @@ the last line of the log file - it is 80 in this case.
 
 The resulting molecular structure ``configS_SDS_ball_lr16_fxz.gro`` is illustrated below.
 
-.. image:: images/SDS80-NAT80-wTIP3-eq0-ini.png
+.. image:: images/SDS62-NAT62-wTIP3-eq0-ini.png
   :width: 300
   :alt: SDS ball configuration
 
@@ -649,7 +649,7 @@ Both files can be directly opened and processed in Grace (xmgrace) plotting soft
 The radius of gyration evolution through the final configurations from each of the equilibration
 stages is illustrated below.
 
-.. image:: images/SDS80-NAT80-wTIP3-eq05-GyrRXYZ.png
+.. image:: images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png
   :width: 600
   :alt: Rg equilibration for SDS micelle
 
@@ -727,7 +727,7 @@ As we see, the script created a new configuration file ``SDS80-NAT80-wTIP3-eq0_T
 containing only the extracted water molecules. Below we visualise its contents overlayed on top
 of the cross-sectional view of SDS micelle:
 
-.. image:: images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png
+.. image:: images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png
   :width: 400
   :alt: Water content in the 1 nm interior of SDS micelle
 
@@ -862,7 +862,7 @@ Additionally, the data for the number of water molecules and the corresponding n
 
 The data collected over all the equilibration stages are illustarted in the following graph.
 
-.. image:: images/SDS80-NAT80-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png
+.. image:: images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png
   :width: 600
   :alt: Water content witin SDS micelle (2 nm)
 
@@ -871,25 +871,25 @@ at stages ``eq0`` and ``eq1`` are displaced towards its exterior in the final co
 
 **eq0:** Water content within 2 nm of the SDS micelle
 
-.. image:: images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq0
 
 **eq1:**
 
-.. image:: images/SDS80-NAT80-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq1
 
 **eq2:**
 
-.. image:: images/SDS80-NAT80-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq2
 
 **eq3:**
 
-.. image:: images/SDS80-NAT80-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png
+.. image:: images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png
   :width: 400
   :alt: Water content within the SDS micelle at stage eq3
 

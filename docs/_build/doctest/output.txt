@@ -1,5 +1,27 @@
-Results of doctest builder run on 2024-06-17 18:48:38
+Results of doctest builder run on 2025-05-12 16:41:11
 =====================================================
+
+Document: basics
+----------------
+**********************************************************************
+File "../shapes/basics/options.py", line ?, in default
+Failed example:
+    opts = OptionsSerDes.read_validated_yaml()
+Exception raised:
+    Traceback (most recent call last):
+      File "/usr/lib/python3.8/doctest.py", line 1336, in __run
+        exec(compile(example.source, filename, "single",
+      File "<doctest default[0]>", line 1, in <module>
+        opts = OptionsSerDes.read_validated_yaml()
+      File "/home/avb7119/PycharmProjects/shapespyer/shapes/basics/options.py", line 2048, in read_validated_yaml
+        with open(file_name, "r") as fstream:
+    FileNotFoundError: [Errno 2] No such file or directory: 'input-dump.yaml'
+**********************************************************************
+1 items had failures:
+   1 of   2 in default
+2 tests in 1 items.
+1 passed and 1 failed.
+***Test Failed*** 1 failures.
 
 Document: stage
 ---------------
@@ -13,7 +35,7 @@ Test passed.
 
 Doctest summary
 ===============
-    3 tests
-    0 failures in tests
+    5 tests
+    1 failure in tests
     0 failures in setup code
     0 failures in cleanup code

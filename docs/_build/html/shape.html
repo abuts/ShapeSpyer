@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
-    <title>shape.py &#8212; shapespyer 0.1.6 (Beta) documentation</title>
+    <title>shape.py &#8212; shapespyer 0.2.0 (Beta) documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -33,7 +33,7 @@
         <li class="right" >
           <a href="workflow.html" title="Workflow"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>shape.py</strong></a></li> 
       </ul>
     </div>  
@@ -94,119 +94,115 @@ the form of short or long arguments supplied with the relevant values where nece
 <td><p><code class="docutils literal notranslate"><span class="pre">--help</span></code></p></td>
 <td><p>show this help message and exit</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-g</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--gopt</span></code></p></td>
-<td><p>use ‘getopt’ for parsing the script arguments (parameters); if not present, use ‘argparser’</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-y</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-y</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--yaml</span></code></p></td>
 <td><p>use a .yaml file to configure options</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-d</span> <span class="pre">&lt;IODIR&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-d</span> <span class="pre">&lt;IODIR&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--dio=&lt;IODIR&gt;</span></code></p></td>
 <td><p>directory or list of (two) directories for input/output files {‘.’*}; example: ‘input,output’</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">&lt;IBOX&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">&lt;IBOX&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--box=&lt;IBOX&gt;</span></code></p></td>
 <td><p>input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/&lt;name&gt;.box}</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-i</span> <span class="pre">&lt;IFILE&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-i</span> <span class="pre">&lt;IFILE&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--inp=&lt;IFILE&gt;</span></code></p></td>
 <td><p>input configuration file containing molecule(s) coordinates {config_inp.gro*/&lt;name&gt;.gro/&lt;name&gt;.xyz}</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">&lt;ONAME&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">&lt;ONAME&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--out=&lt;ONAME&gt;</span></code></p></td>
 <td><p>base name of the output configuration file without extension {config_out*}</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-x</span> <span class="pre">&lt;OEXT&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-x</span> <span class="pre">&lt;OEXT&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--xout=&lt;OEXT&gt;</span></code></p></td>
 <td><p>output configuration file extension {.gro*/.xyz/.pdb?/.dlp?/.dlm?/.dpd?}</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">&lt;SHAPE&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">&lt;SHAPE&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--shape=&lt;SHAPE&gt;</span></code></p></td>
 <td><p>geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3}</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">&lt;NPICK&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">&lt;NPICK&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--npick=&lt;NPICK&gt;</span></code></p></td>
 <td><p>number of molecules to pick up from input {1*}</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;LRING&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;LRING&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--lring=&lt;LRING&gt;</span></code></p></td>
 <td><p>number of molecules in the largest ring within the output structure (&gt;9) {10*}</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&lt;MOLIDS&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&lt;MOLIDS&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--molids=&lt;MOLIDS&gt;</span></code></p></td>
 <td><p>list of molecule (residue) indices to pick up from input {1*}; example: ‘1,3’</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span> <span class="pre">&lt;RNAMES&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span> <span class="pre">&lt;RNAMES&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--rnames=&lt;RNAMES&gt;</span></code></p></td>
 <td><p>list of residue (molecule) names to pick up from input {ANY*}; example: ‘SDS,CTAB’</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">&lt;CAVR&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">&lt;CAVR&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--cavr=&lt;CAVR&gt;</span></code></p></td>
 <td><p>radius of internal cavity in the centre of the generated structure {1.0* nm}</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">&lt;TURNS&gt;</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">&lt;TURNS&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--turns=&lt;TURNS&gt;</span></code></p></td>
 <td><p>number of full turns in a ‘rod’ (i.e. stack of rings) or a band spiral {1* =&gt; a single ring}</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--alpha=&lt;ALPHA&gt;</span></code></p></td>
 <td><p>initial azimuth angle (in XY plane) for each added molecule (0,…,360) {0.0* degrees}</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--theta=&lt;THETA&gt;</span></code></p></td>
 <td><p>initial altitude angle (w.r.t. OZ axis) for each added molecule (0,…,180) {0.0* degrees}</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--sbuff=&lt;SBUFF&gt;</span></code></p></td>
 <td><p>solvation buffer size around the generated structure {2.0* nm}</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--dmin=&lt;DMIN&gt;</span></code></p></td>
 <td><p>minimum distance between ‘bone’ atoms in the generated structure {0.5 * nm}</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--mint=&lt;MINT&gt;</span></code></p></td>
 <td><p>‘internal’ atom indices (for each picked-up molecule), placed closest to the centre {1*}; example: ‘41,40’</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--mext=&lt;MEXT&gt;</span></code></p></td>
 <td><p>‘external’ atom indices (for each picked-up molecule), placed farther from the centre {2*}; example: ‘0,16’</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--frc=&lt;FRC&gt;</span></code></p></td>
 <td><p>average fractions of the compounds in the structure; example: [0.4,0.6]</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--nl=&lt;NL&gt;</span></code></p></td>
 <td><p>3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--nl=&lt;NX&gt;</span></code></p></td>
 <td><p>lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--nl=&lt;NY&gt;</span></code></p></td>
 <td><p>lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--nl=&lt;NZ&gt;</span></code></p></td>
 <td><p>lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--rev</span></code></p></td>
 <td><p>reverse ‘internal’ &lt;-&gt; ‘external’ atom indexing in each of the picked-up molecules</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--pin</span></code></p></td>
 <td><p>create a ‘pinned-through’ ball or vesicle, i.e. with holes on its sides (ad hoc)</p></td>
 </tr>
-<tr class="row-even"><td><p>n/a</p></td>
+<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--fxz</span></code></p></td>
 <td><p>use ‘XZ-flattened’ initial molecule orientation to minimise its ‘spread’ along Y axis</p></td>
 </tr>
-<tr class="row-odd"><td><p>n/a</p></td>
+<tr class="row-even"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--alignz</span></code></p></td>
 <td><p>align initial molecule configuration along Z axis (only valid with ‘smiles’ input)</p></td>
 </tr>
@@ -217,18 +213,17 @@ the form of short or long arguments supplied with the relevant values where nece
 <section id="help">
 <h2>Help<a class="headerlink" href="#help" title="Permalink to this headline">¶</a></h2>
 <p>In order to see the help page, type the following command and press ‘Enter’.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py -g -h
-
-##################################################
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2021     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
-Using &#39;getopt&#39; ...
+INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
 
 ============
  Notation :
@@ -236,47 +231,66 @@ Using &#39;getopt&#39; ...
 [option]    - an optional command-line parameter (excluding [] brackets if any)
 &lt;VALUE&gt;     - a value to be provided by the user (excluding &lt;&gt; brackets if any)
 {VAL1/VAL2} - a set of alternatives, i.e. mutually exclusive values
+{VALUE(*)}  - an alternative value that can optionally be extended
 VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
 {VALUE*}    - the default value in the absence of an option in the user input
 {*}         - no default value assumed
 ============
 
-usage: shape.py [options]
+usage: shape.py -i &lt;INP&gt; -o &lt;OUT&gt; -s &lt;SHAPE&gt; [options]
 
-============
- options :
-------------
--h          | --help            : show this help message and exit
--y          | --yaml            : use a .yaml file to configure options
--g          | --gopt            : use &#39;getopt&#39; for parsing the script arguments (parameters); if not present, use &#39;argparser&#39;
--d &lt;IODIR&gt;  | --dio=&lt;IODIR&gt;     : directory or list of (two) directories for input/output files {&#39;.&#39;*}; example: &#39;input,output&#39;
--b &lt;IBOX&gt;   | --box=&lt;IBOX&gt;      : input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/&lt;name&gt;.box}
--i &lt;IFILE&gt;  | --inp=&lt;IFILE&gt;     : input configuration file containing molecule(s) coordinates {config_inp.gro*/&lt;name&gt;.gro/&lt;name&gt;.xyz}
--o &lt;ONAME&gt;  | --out=&lt;ONAME&gt;     : base name of the output configuration file without extension {config_out*}
--x &lt;OEXT&gt;   | --xout=&lt;OEXT&gt;     : output configuration file extension {.gro*/.xyz/.pdb?/.dlp?/.dlm?/.dpd?}
--s &lt;SHAPE&gt;  | --shape=&lt;SHAPE&gt;   : geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3}
--p &lt;NPICK&gt;  | --npick=&lt;NPICK&gt;   : number of molecules to pick up from input {1*}
--l &lt;LRING&gt;  | --lring=&lt;LRING&gt;   : number of molecules in the largest ring within the output structure (&gt;9) {10*}
--m &lt;MOLIDS&gt; | --molids=&lt;MOLIDS&gt; : list of molecule (residue) indices to pick up from input {1*}; example: &#39;1,3&#39;
--r &lt;RNAMES&gt; | --rnames=&lt;RNAMES&gt; : list of residue (molecule) names to pick up from input {ANY*}; example: &#39;SDS,CTAB&#39;
--c &lt;CAVR&gt;   | --cavr=&lt;CAVR&gt;     : radius of internal cavity in the centre of the generated structure {1.0* nm}
--t &lt;TURNS&gt;  | --turns=&lt;TURNS&gt;   : number of full turns in a &#39;rod&#39; (i.e. stack of rings) or a band spiral {1* =&gt; a single ring}
-    n/a     | --alpha=&lt;ALPHA&gt;   : initial azimuth angle (in XY plane) for each added molecule (0,...,360) {0.0* degrees}
-    n/a     | --theta=&lt;THETA&gt;   : initial altitude angle (w.r.t. OZ axis) for each added molecule (0,...,180) {0.0* degrees}
-    n/a     | --sbuff=&lt;SBUFF&gt;   : solvation buffer size around the generated structure {2.0* nm}
-    n/a     | --dmin=&lt;DMIN&gt;     : minimum distance between &#39;bone&#39; atoms in the generated structure {0.5 * nm}
-    n/a     | --mint=&lt;MINT&gt;     : &#39;internal&#39; atom indices (for each picked-up molecule), placed closest to the centre {1*}; example: &#39;41,40&#39;
-    n/a     | --mext=&lt;MEXT&gt;     : &#39;external&#39; atom indices (for each picked-up molecule), placed farther from the centre {2*}; example: &#39;0,16&#39;
-    n/a     | --frc=&lt;FRC&gt;       : average fractions of the compounds in the structure; example: [0.4,0.6]
-    n/a     | --nl=&lt;NL&gt;         : 3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}
-    n/a     | --nx=&lt;NX&gt;         : lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
-    n/a     | --ny=&lt;NY&gt;         : lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
-    n/a     | --nz=&lt;NZ&gt;         : lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}
-    n/a     | --rev             : reverse &#39;internal&#39; &lt;-&gt; &#39;external&#39; atom indexing in each of the picked-up molecules
-    n/a     | --pin             : create a &#39;pinned-through&#39; ball or vesicle, i.e. with holes on its sides (ad hoc)
-    n/a     | --fxz             : use &#39;XZ-flattened&#39; initial molecule orientation to minimise its &#39;spread&#39; along Y axis
-    n/a     | --alignz          : align initial molecule configuration along Z axis (only valid with &#39;smiles&#39; input)
-============
+positional arguments:
+  sname
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -y YAML, --yaml YAML  use a .yaml file to configure options
+  -v, --verbose         switch to verbose output with additional info
+  -d IODIR, --dio IODIR
+                        directory or list of (two) directories for input/output files {&#39;.&#39;*}; example: &#39;input,output&#39;
+  -b IBOX, --box IBOX   input file specifying box dimensions (3 values) or cell matrix (9 values) {shape.box*/&lt;name&gt;.box}
+  -i IFILE, --inp IFILE
+                        input configuration file containing molecule(s) coordinates {config_inp.gro*/&lt;name&gt;.gro/&lt;name&gt;.xyz/CONFIG(*)/FIELD(*)}
+  -o ONAME, --out ONAME
+                        base name of the output configuration file without extension {config_out*}
+  -x OEXT, --xout OEXT  output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename
+  -s SHAPE, --shape SHAPE
+                        geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}
+  -f FILL, --fill FILL  type of molecules&#39; placement for filling in the shape {rings*/area/fibo/mesh}
+  -l LRING, --lring LRING
+                        number of molecules in the largest ring within the output structure (&gt;9) {0*}
+  -t TURNS, --turns TURNS
+                        number of full turns in a &#39;rod&#39;, i.e. stack of rings, or a band spiral (&gt;0) {0*}
+  -n NMOLS, --nmols NMOLS
+                        number of molecules in the (inner) ball for &#39;ball&#39; or &#39;ves&#39; structures (&gt;9) {0*}
+  --layers LAYERS       number of (mono-)layers in the output &#39;ves&#39; structure and scaling factors for dmin and layer radii {1*}
+  --nside NSIDE         number of molecules on the side of a bilayer
+  --zsep ZSEP           xy distance between molecules in a bilayer
+  -m MOLIDS, --molids MOLIDS
+                        list of molecule (residue) indices to pick up from input {1*}; example: &#39;1,3&#39;
+  -r RNAMES, --rnames RNAMES
+                        list of residue (molecule) names to pick up from input {ANY*}; example: &#39;SDS,CTAB&#39;
+  --dnames DNAMES       list of density names to calculate {NONE*} (using &#39;--shape=dens&#39;); example: &#39;[CH2,C,H,O]&#39;
+  -c CAVR, --cavr CAVR  radius of internal cavity in the centre of the generated structure {0.25* nm}
+  --dmin DMIN           minimum distance between &#39;bone&#39; atoms in the generated structure {0.5 * nm}
+  --ldpd LDPD           DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO
+  --origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin {&#39;cog&#39;*,&#39;com&#39;,&#39;cob&#39;}
+  --offset OFFSET       offset (shift) for the structure&#39;s origin {[0,0,0]*}
+  --alpha ALPHA         initial azimuth angle (in XY plane), for molecules on the &#39;equator&#39; ring (0,...,360) {0.0* degrees}
+  --theta THETA         initial altitude angle (w.r.t. OZ axis), for molecules on the &#39;equator&#39; ring (0,...,180) {0.0* degrees}
+  --sbuff SBUFF         solvation buffer size around the generated structure {1.0* nm}
+  --fxz                 use &#39;XZ-flattened&#39; initial molecule orientation to minimise its &#39;spread&#39; along Y axis
+  --rev                 reverse &#39;internal&#39; &lt;-&gt; &#39;external&#39; atom indexing in each of the picked-up molecules
+  --alignz              align initial molecule configuration along Z axis (only valid with &#39;smiles&#39; input)
+  --frc FRC             average fractions of the compounds in the structure; example: [0.4,0.6]
+  --mint MINT           &#39;interior&#39; atom indices (one per input species), closer to the centre {1*}; example: &#39;41,40&#39;
+  --mext MEXT           &#39;exterior&#39; atom indices (one per input species), farther from the centre {2*}; example: &#39;0,16&#39;
+  --nl NL               3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}
+  --nx NX               lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
+  --ny NY               lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
+  --nz NZ               lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}
+
+End of help (nothing done)
 </pre></div>
 </div>
 </section>
@@ -350,12 +364,12 @@ usage: shape.py [options]
         <li class="right" >
           <a href="workflow.html" title="Workflow"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>shape.py</strong></a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2024, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2025, Dr Andrey Brukhno.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
     </div>
   </body>

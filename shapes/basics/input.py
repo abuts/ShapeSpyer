@@ -15,7 +15,7 @@ The module contains class InputParser(object)
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
@@ -24,7 +24,7 @@ The module contains class InputParser(object)
 ##################################################
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)

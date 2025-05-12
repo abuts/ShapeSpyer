@@ -1,13 +1,38 @@
-designs package
-===============
+shapes.designs package
+======================
 
 ..
-    Submodules----------
+    Submodules
+    ----------
 
-designs.protoshape module
--------------------------
+shapes.designs.protoshape module
+--------------------------------
 
-.. automodule:: designs.protoshape
+.. automodule:: shapes.designs.protoshape
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.designs.protolayer module
+--------------------------------
+
+.. automodule:: shapes.designs.protolayer
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.designs.protolattice module
+----------------------------------
+
+.. automodule:: shapes.designs.protolattice
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+shapes.designs.smiles module
+----------------------------
+
+.. automodule:: shapes.designs.smiles
     :members:
     :undoc-members:
     :show-inheritance:
@@ -16,4 +41,4 @@ designs.protoshape module
     Module contents---------------
 
 ..
-    automodule:: designs    :members:    :undoc-members:    :show-inheritance:
+    automodule:: shapes.designs    :members:    :undoc-members:    :show-inheritance:

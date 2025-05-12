@@ -15,7 +15,7 @@ The module contains class pdbFile(ioFile)
 #                                                # 
 #  Shapespyer - soft matter structure generator  # 
 #                                                # 
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  # 
 #                                                #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
@@ -26,7 +26,7 @@ The module contains class pdbFile(ioFile)
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -84,8 +84,22 @@ class pdbFile(ioFile):
             sys.exit(1)
     # end of __init__()
 
-    def readInMols(self, rems=[], mols=[], box=[],
+    def readInMols(self, rems: list = None, mols: list = None, box: list or Vec3 = None,
                    resnames=(), resids=(), lenscale=1.0, is_close=True):
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list : {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -297,8 +311,22 @@ class pdbFile(ioFile):
         return (ierr == 0)
 #   end of readInMols(...)
 
-    def writeOutMols(self, rems=[], box=[],  mols=[], lenscale=1.0):
+    def writeOutMols(self, rems: str or list = None, box: list or Vec3 or np.ndarray = None,
+                     mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
+    
+        if rems is None:
+            rems = []
+        elif not ( isinstance(rems, list) or isinstance(rems, str)):
+            raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
+        if box is None:
+            box = []
+        elif not (isinstance(box, list) or isinstance(box, Vec3) or isinstance(box, np.ndarray)):
+            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list : {type(mols)}")
 
         if not self._is_open:
             self.open(fmode='w')

@@ -22,6 +22,10 @@ an object of a class derived from `ValidatedAttrs` to receive updates of auto-
 updates of attributes or error-states of dependent attributes in case their
 validation failed.
 
+.. testsetup:: *
+
+   from shapes.basics.options import Options, OptionsSerDes
+
 Example
 -------
 >>> opts = Options()

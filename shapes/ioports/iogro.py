@@ -81,10 +81,25 @@ class groFile(ioFile):
     # end of __init__()
 
     @timing
-    def readInMolsTot(self, rems=[], mols=[], box=[],
+#    def readInMolsTot(self, rems=[], mols=[], box=[],
+    def readInMolsTot(self, rems: list = None, mols: list = None, box: list or Vec3 = None,
                       lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMolsTot(): Ready for reading GRO file '{self._fname}' ...")
@@ -264,10 +279,25 @@ class groFile(ioFile):
     # end of readInMolsTot()
 
     @timing
-    def readInMols(self, rems=[], mols=[], box=[],
+#    def readInMols(self, rems=[], mols=[], box=[],
+    def readInMols(self, rems: list = None, mols: list = None, box: list = None,
                    resnames=(), resids=(), lenscale=1.0, is_close=True):
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): "
@@ -480,8 +510,24 @@ class groFile(ioFile):
     # end of readInMols()
 
     @timing
-    def writeOutMols(self, rem, gbox, mols, lenscale=1.0):
+#    def writeOutMols(self, rem, gbox, mols, lenscale=1.0):
+    def writeOutMols(self, rem: str = None, gbox: list or Vec3 or np.ndarray = None,
+                     mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
+
+        if rem is None:
+            rem = ""
+        elif not isinstance(rem, str):
+            raise TypeError(f"Invalid type for 'rem' list ; {type(rem)}")
+        if gbox is None:
+            gbox = []
+        elif not (isinstance(gbox, list) or isinstance(gbox, Vec3) or isinstance(gbox, np.ndarray)):
+            raise TypeError(f"Invalid type for 'gbox' list ; {type(gbox)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self._is_open:
             self.open(fmode='w')
             print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing GRO file '{self._fname}' ...")
@@ -503,7 +549,11 @@ class groFile(ioFile):
         # print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
         #       f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
-        gbox  = Vec3(*gbox[:3])*lenscale
+        if isinstance(gbox, Vec3):
+            gbox[:3] = gbox[:3]*lenscale
+        else:
+            gbox = Vec3(*gbox[:3])*lenscale
+
         hbox  = gbox*0.5
         ierr  = 0
         nlines = 0

@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
 
-    <title>Example 1: SDS &#8212; shapespyer 0.1.6 (Beta) documentation</title>
+    <title>Example 1: SDS &#8212; shapespyer 0.2.0 (Beta) documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -33,7 +33,7 @@
         <li class="right" >
           <a href="examples.html" title="Examples"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>Example 1: SDS</strong></a></li> 
       </ul>
     </div>  
@@ -281,7 +281,7 @@ Since the script does not take in the total number of molecules from the input, 
 to obtain the micelle size close to the desired one. The number of molecules that were generated can be found in
 the last line of the log file - it is 80 in this case.</p>
 <p>The resulting molecular structure <code class="docutils literal notranslate"><span class="pre">configS_SDS_ball_lr16_fxz.gro</span></code> is illustrated below.</p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq0-ini.png"><img alt="SDS ball configuration" src="images/SDS80-NAT80-wTIP3-eq0-ini.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-ini.png"><img alt="SDS ball configuration" src="_images/SDS62-NAT62-wTIP3-eq0-ini.png" style="width: 300px;" /></a>
 </section>
 <section id="generating-a-rod">
 <h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Permalink to this headline">¶</a></h2>
@@ -572,7 +572,7 @@ all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?
 <p>Both files can be directly opened and processed in Grace (xmgrace) plotting software.</p>
 <p>The radius of gyration evolution through the final configurations from each of the equilibration
 stages is illustrated below.</p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="images/SDS80-NAT80-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" /></a>
 <p>We see that the size of the micelle appears to converge rather quickly within just under one
 nanosecond of equilibration.</p>
 <p>The question remains though: whether the micelle adopts its natural compact structure with very
@@ -640,7 +640,7 @@ File &#39;eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro&#39; successfully written:
 <p>As we see, the script created a new configuration file <code class="docutils literal notranslate"><span class="pre">SDS80-NAT80-wTIP3-eq0_TIP3_1.0-nm.gro</span></code>
 containing only the extracted water molecules. Below we visualise its contents overlayed on top
 of the cross-sectional view of SDS micelle:</p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png" style="width: 400px;" /></a>
 <p>It is more convenient, however, to use another script, called <code class="docutils literal notranslate"><span class="pre">gmx-ana-solvation.bsh</span></code>,
 which automates the job by calling the above script in a few useful scenarios.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-solvation.bsh -h
@@ -763,17 +763,17 @@ $ cat eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
 </pre></div>
 </div>
 <p>The data collected over all the equilibration stages are illustarted in the following graph.</p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png"><img alt="Water content witin SDS micelle (2 nm)" src="images/SDS80-NAT80-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png"><img alt="Water content witin SDS micelle (2 nm)" src="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png" style="width: 600px;" /></a>
 <p>We can also verify visually in VMD that all the water molecules that are initially present within the micelle interior
 at stages <code class="docutils literal notranslate"><span class="pre">eq0</span></code> and <code class="docutils literal notranslate"><span class="pre">eq1</span></code> are displaced towards its exterior in the final configurations from the later stages.</p>
 <p><strong>eq0:</strong> Water content within 2 nm of the SDS micelle</p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq0" src="images/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq0" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
 <p><strong>eq1:</strong></p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq1" src="images/SDS80-NAT80-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq1" src="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
 <p><strong>eq2:</strong></p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq2" src="images/SDS80-NAT80-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq2" src="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
 <p><strong>eq3:</strong></p>
-<a class="reference internal image-reference" href="images/SDS80-NAT80-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq3" src="images/SDS80-NAT80-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq3" src="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
 </section>
 </section>
 </section>
@@ -851,12 +851,12 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
         <li class="right" >
           <a href="examples.html" title="Examples"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.1.6 (Beta) documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>Example 1: SDS</strong></a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2024, Dr Andrey Brukhno.
+        &#169; Copyright 2020-2025, Dr Andrey Brukhno.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
     </div>
   </body>

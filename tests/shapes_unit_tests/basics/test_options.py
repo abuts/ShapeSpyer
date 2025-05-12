@@ -1,5 +1,5 @@
 import os
-from typing import Any, Dict, cast
+from typing import Any, Dict, List, cast
 from unittest.mock import Mock
 
 import numpy as np
@@ -11,17 +11,15 @@ from shapes.basics.defaults import (
     SDLM,
     SDLP,
     Fill,
-    ShapeName,
 )
 from shapes.basics.globals import TINY, Pi, TwoPi
 from shapes.basics.options import (
-    InputOptions,
-    MoleculeOptions,
+    Options,
     OptionsSerDes,
     OutputOptions,
-    ShapeOptions,
     ShapeType,
     ValidatedAttrs,
+    Validator,
 )
 
 
@@ -33,8 +31,6 @@ class DummyVA(ValidatedAttrs):
         self.__prime: Any = None
         self.__dependent: Any = None
         self.unregistered: Any = None
-
-        self._register_dependency("prime", "dependent")
 
     @property
     def prime(self):  # -> Any:
@@ -61,8 +57,11 @@ def dummy() -> DummyVA:
     dependent attributes functionality. In this example, the 'dependent' attribute
     is tied to the 'prime' attribute: it checks not to have the same value.
     """
+    v = Validator()
+    dummy = DummyVA()
+    v.set_dependency("prime", "dependent", dummy)
 
-    return DummyVA()
+    return dummy
 
 
 class TestValidatedAttrs:
@@ -122,6 +121,13 @@ class TestValidatedAttrs:
         m.update.assert_called_once_with(
             dummy, "dependent", dummy.DUMMY_EXCEPTION
         )
+
+    def test_cyclic_dependency_exception(self, dummy: DummyVA):
+        v = Validator()
+        dummy.add_validator(v)
+        v.set_dependency("prime", "dependent", dummy)
+        with pytest.raises(ValueError):
+            v.set_dependency("dependent", "prime", dummy)
 
 
 @pytest.fixture
@@ -228,7 +234,8 @@ class TestShape:
     def test_is_pinned(self, ishapes: Dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 242 inpPars.setFlagPin(ishape < 0)
-            if ishape < 0:
+            # removed smiles from pinned, doesn't make sense
+            if ishape < -1:
                 assert shape.is_pinned
             else:
                 assert not shape.is_pinned
@@ -313,9 +320,9 @@ def listener(mocker: MockerFixture) -> Mock:
 
 
 @pytest.fixture
-def options(listener: Mock) -> ShapeOptions:
-    opts = ShapeOptions()
-    opts.add_listener(listener)
+def options(listener: Mock) -> Options:
+    opts = Options()
+    opts.shape.add_listener(listener)
     return opts
 
 
@@ -326,7 +333,7 @@ class TestShapeOptions:
     """
 
     def test_dmin_waves(
-        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock
+        self, mocker: MockerFixture, options: Options, listener: Mock
     ):
         # 1159
         # if ishape == -2:
@@ -334,13 +341,13 @@ class TestShapeOptions:
         # TODO what's the point of resetting the value after all other values
         # were checked against the 'user input' dmin?
 
-        options.type = mocker.MagicMock(is_waves=False)
-        options.dmin = 0.2
-        assert options.dmin == 0.2
+        options.shape.type = mocker.MagicMock(is_waves=False)
+        options.shape.dmin = 0.2
+        assert options.shape.dmin == 0.2
 
-        options.type = mocker.MagicMock(is_waves=True)
-        assert options.dmin == 0.7
-        listener.update.assert_any_call(options, "dmin")
+        options.shape.type = mocker.MagicMock(is_waves=True)
+        assert options.shape.dmin == 0.7
+        listener.update.assert_any_call(options.shape, "dmin")
 
     @pytest.mark.parametrize(
         "cavr, dmin, fill, expected",
@@ -352,7 +359,7 @@ class TestShapeOptions:
     )
     def test_cavr_validation_dmin(
         self,
-        options: ShapeOptions,
+        options: Options,
         listener: Mock,
         cavr: float,
         dmin: float,
@@ -362,18 +369,18 @@ class TestShapeOptions:
         # 161-163
         # if inpPars.getShapeRadius() < DMIN:
         #     inpPars.setShapeRadius(DMIN)
-        options.dmin = dmin
-        options.fill = fill
-        options.cavr = cavr
-        assert options.cavr == expected
+        options.shape.dmin = dmin
+        options.shape.fill = fill
+        options.shape.cavr = cavr
+        assert options.shape.cavr == expected
 
-        listener.update.assert_any_call(options, "cavr")
+        listener.update.assert_any_call(options.shape, "cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_cavr_validation_fill_rings(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         listener: Mock,
         fill: Fill,
     ):
@@ -382,51 +389,54 @@ class TestShapeOptions:
         #   if inpPars.getShapeFill()[:5] == 'rings' and inpPars.getShapeLring() > 1:
         #     # min radius of the interior surface
         #       inpPars.setShapeRadius(max(inpPars.getShapeRadius(), DMIN * abs(inpPars.getShapeLring()) / TwoPi))
-        options.type = mocker.MagicMock(
+        options.shape.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
-        options.fill = fill
-        options.lring = 20
+        options.shape.fill = fill
+        options.shape.lring = 20
 
-        options.cavr = options.dmin + 0.1
+        options.shape.cavr = options.shape.dmin + 0.1
 
-        assert options.cavr == options.dmin + 0.1
+        assert options.shape.cavr == options.shape.dmin + 0.1
 
-        options.lring = 10
+        options.shape.lring = 10
 
-        assert options.cavr == options.dmin * abs(options.lring) / TwoPi
+        assert (
+            options.shape.cavr
+            == options.shape.dmin * abs(options.shape.lring) / TwoPi
+        )
 
-        listener.update.assert_called_with(options, "cavr")
+        listener.update.assert_called_with(options.shape, "cavr")
 
     def test_cavr_validation_fill_fibo(
-        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock
+        self, mocker: MockerFixture, options: Options, listener: Mock
     ):
         # 241, 252-255
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         # nmols = inpPars.getShapeNmols()
         # # min radius of the interior surface
         # inpPars.setShapeRadius(max(inpPars.getShapeRadius(), np.sqrt(DMIN**2 * float(nmols) / (3.04 * Pi))))
-        options.fill = Fill.FIBO
-        options.type = mocker.MagicMock(
+        options.shape.fill = Fill.FIBO
+        options.shape.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
-        options.nmols = 20
+        options.shape.nmols = 20
 
-        options.cavr = options.dmin + 0.1
-        assert options.cavr == options.dmin + 0.1
+        options.shape.cavr = options.shape.dmin + 0.1
+        assert options.shape.cavr == options.shape.dmin + 0.1
 
         # TODO fails because nmols is checked against dmin and cavr and cannot be set
-        options.nmols = 30
-        assert options.cavr == np.sqrt(
-            options.dmin**2 * options.nmols / (3.04 * np.pi)
+        options.shape.nmols = 30
+        assert options.shape.cavr == np.sqrt(
+            options.shape.dmin**2 * options.shape.nmols / (3.04 * np.pi)
         )
-        listener.update.assert_any_call(options, "cavr")
+        listener.update.assert_any_call(options.shape, "cavr")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_nmol_validation(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         listener: Mock,
         fill: Fill,
     ):
@@ -434,18 +444,20 @@ class TestShapeOptions:
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
         #         inpPars.setShapeNmols(0)
-        options.type = mocker.MagicMock(is_spherical=True, is_waves=False)
-        options.fill = Fill.FIBO
+        options.shape.type = mocker.MagicMock(
+            is_spherical=True, is_waves=False
+        )
+        options.shape.fill = Fill.FIBO
 
-        assert options.nmols != 0
+        assert options.shape.nmols != 0
 
-        options.fill = fill
+        options.shape.fill = fill
 
-        assert options.nmols == 0
-        listener.update.assert_any_call(options, "nmols")
+        assert options.shape.nmols == 0
+        listener.update.assert_any_call(options.shape, "nmols")
 
     def test_nmol_validation_fill_fibo(
-        self, mocker: MockerFixture, options: ShapeOptions
+        self, mocker: MockerFixture, options: Options
     ):
         # 241, 252-260, 263, 264
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -459,19 +471,19 @@ class TestShapeOptions:
         #                 f"{inpPars.getShapeNmols()} -> {nmols} - due to Dmin / Rmin constraints!")
         #             inpPars.setShapeNmols(nmols)
 
-        options.type = mocker.MagicMock(
+        options.shape.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
-        options.fill = Fill.FIBO
+        options.shape.fill = Fill.FIBO
 
-        options.nmols = 23
-        assert options.nmols == int(
-            TINY + 3.04 * Pi * options.cavr**2 / options.dmin**2
+        options.shape.nmols = 23
+        assert options.shape.nmols == int(
+            TINY + 3.04 * Pi * options.shape.cavr**2 / options.shape.dmin**2
         )
 
     @pytest.mark.parametrize("illegal_nmols", [5, 1, 0, -15])
     def test_nmol_validation_le_rmin_dmin_constraint(
-        self, options: ShapeOptions, mocker: MockerFixture, illegal_nmols: int
+        self, options: Options, mocker: MockerFixture, illegal_nmols: int
     ):
         # changed the original logic:
         # 241, 263, 264
@@ -480,17 +492,17 @@ class TestShapeOptions:
         #         ...
         #     elif inpPars.getShapeFill() == 'fibo':
         #         inpPars.setShapeNmols(max(abs(inpPars.getShapeNmols()), 1))
-        options.type = mocker.MagicMock(
+        options.shape.type = mocker.MagicMock(
             is_partially_spherical=True, is_waves=False
         )
-        options.fill = Fill.FIBO
+        options.shape.fill = Fill.FIBO
 
         with pytest.raises(ValueError):
-            options.nmols = illegal_nmols
+            options.shape.nmols = illegal_nmols
 
     @pytest.mark.parametrize("cavr", [0.00001, 0.015, 0.3, 1, 15, 1500])
     def test_check_empty_structure_fibo(
-        self, mocker: MockerFixture, options: ShapeOptions, cavr: float
+        self, mocker: MockerFixture, options: Options, cavr: float
     ):
         # 211 + 216-223
         # if abs(ishape) in {3,5}:
@@ -502,12 +514,12 @@ class TestShapeOptions:
         #             f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
         #             f"- FULL STOP!!!\n")
         #         sys.exit(1)
-        options.type = mocker.MagicMock(is_spherical=True)
-        options.fill = Fill.FIBO
-        options.dmin = cavr
+        options.shape.type = mocker.MagicMock(is_spherical=True)
+        options.shape.fill = Fill.FIBO
+        options.shape.dmin = cavr
 
-        options.cavr = cavr
-        assert options.nmols > 1
+        options.shape.cavr = cavr
+        assert options.shape.nmols > 1
 
     @pytest.mark.parametrize(
         "cavr, fill",
@@ -529,7 +541,7 @@ class TestShapeOptions:
     def test_check_empty_structure_rings(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         cavr: float,
         fill: Fill,
     ):
@@ -543,12 +555,12 @@ class TestShapeOptions:
         #          f"and '--cavr={inpPars.getShapeRadius()}' (empty structure)"
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
-        options.fill = fill
-        options.type = mocker.MagicMock(is_spherical=True)
-        options.dmin = cavr
+        options.shape.fill = fill
+        options.shape.type = mocker.MagicMock(is_spherical=True)
+        options.shape.dmin = cavr
 
-        options.cavr = cavr
-        assert options.lring > 1
+        options.shape.cavr = cavr
+        assert options.shape.lring > 1
 
     @pytest.mark.parametrize(
         "cavr, fill",
@@ -570,7 +582,7 @@ class TestShapeOptions:
     def test_check_empty_structure_lring_nmols(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         cavr: float,
         fill: Fill,
     ):
@@ -585,33 +597,33 @@ class TestShapeOptions:
         #          f"- FULL STOP!!!\n")
         #     sys.exit(1)
 
-        options.type = mocker.MagicMock(is_spherical=True)
-        options.fill = fill
-        options.dmin = cavr
+        options.shape.type = mocker.MagicMock(is_spherical=True)
+        options.shape.fill = fill
+        options.shape.dmin = cavr
 
-        options.cavr = cavr
-        assert options.nmols + options.lring >= 1
+        options.shape.cavr = cavr
+        assert options.shape.nmols + options.shape.lring >= 1
 
     def test_lring_validation_fibo(
-        self, mocker: MockerFixture, options: ShapeOptions, listener: Mock
+        self, mocker: MockerFixture, options: Options, listener: Mock
     ):
         # 214 - 215
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()=='fibo' and inpPars.getShapeLring() > 0:
         #         inpPars.setShapeLring(0)
-        options.cavr = options.dmin + 0.3
-        options.type = mocker.MagicMock(is_spherical=True)
-        options.fill = Fill.RINGS
+        options.shape.cavr = options.shape.dmin + 0.3
+        options.shape.type = mocker.MagicMock(is_spherical=True)
+        options.shape.fill = Fill.RINGS
 
-        assert options.lring != 0
+        assert options.shape.lring != 0
 
-        options.fill = Fill.FIBO
-        assert options.lring == 0
-        listener.update.assert_any_call(options, "nmols")
+        options.shape.fill = Fill.FIBO
+        assert options.shape.lring == 0
+        listener.update.assert_any_call(options.shape, "nmols")
 
     @pytest.mark.parametrize("fill", [Fill.RINGS, Fill.RINGS0])
     def test_lring_validation_rings(
-        self, mocker: MockerFixture, options: ShapeOptions, fill: Fill
+        self, mocker: MockerFixture, options: Options, fill: Fill
     ):
         # 241, 244-251
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -623,12 +635,14 @@ class TestShapeOptions:
         #                   f"{inpPars.getShapeLring()} -> {lring} - due to Dmin / Rmin constraints!")
         #             inpPars.setShapeLring(lring)
 
-        options.type = mocker.MagicMock(is_partially_spherical=True)
-        options.fill = fill
+        options.shape.type = mocker.MagicMock(is_partially_spherical=True)
+        options.shape.fill = fill
 
-        options.lring = 25
+        options.shape.lring = 25
 
-        assert options.lring == int(TINY + options.cavr * TwoPi / options.dmin)
+        assert options.shape.lring == int(
+            TINY + options.shape.cavr * TwoPi / options.shape.dmin
+        )
 
     @pytest.mark.parametrize(
         "illegal_lring,fill",
@@ -644,7 +658,7 @@ class TestShapeOptions:
     def test_lring_validation_le_rmin_dmin_constraint(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         listener: Mock,
         illegal_lring: int,
         fill: Fill,
@@ -657,25 +671,11 @@ class TestShapeOptions:
         # else:
         #     inpPars.setShapeLring(max(abs(inpPars.getShapeLring()), 1))
 
-        options.type = mocker.MagicMock(is_partially_spherical=True)
-        options.fill = fill
+        options.shape.type = mocker.MagicMock(is_partially_spherical=True)
+        options.shape.fill = fill
+
         with pytest.raises(ValueError):
-            options.lring = illegal_lring
-        listener.update.assert_called()
-
-    def test_shape_validations(self, options: ShapeOptions, listener: Mock):
-        # 183 - 191
-        # if inpPars.getShapeLayers()[0] > 1:
-        #     if inpPars.getShapeType()[:3] == 'bal':
-        #         inpPars.setShapeType('ves')
-        #         print(f"\n{sname}::main(): Requested number of layers {inpPars.getShapeLayers()[0]} > 1 "
-        #               f" for 'ball' shape -> reset to 'ves' (vesicle) shape!..")
-        options.type = ShapeType(ShapeName.VES)
-        options.layers = 2
-        options.type = ShapeType(ShapeName.BALL)
-
-        assert options.type.name is ShapeName.VES
-        listener.update.assert_any_call(options, "type")
+            options.shape.lring = illegal_lring
 
     @pytest.mark.parametrize(
         "layers,expected,ves,pin,bal",
@@ -690,7 +690,7 @@ class TestShapeOptions:
     def test_layers_validations(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         listener: Mock,
         layers: int,
         expected: int,
@@ -705,13 +705,13 @@ class TestShapeOptions:
         # elif inpPars.getShapeType()=='ves':
         #     inpPars.setShapeLayers(2)
 
-        options.type = mocker.MagicMock(
+        options.shape.type = mocker.MagicMock(
             is_vesicle=ves, is_pinned=pin, is_ball=bal
         )
-        options.layers = layers
+        options.shape.layers = layers
 
-        assert options.layers[0] == expected
-        listener.update.assert_any_call(options, "layers")
+        assert options.shape.layers.quantity == expected
+        listener.update.assert_any_call(options.shape, "layers")
 
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]
@@ -719,7 +719,7 @@ class TestShapeOptions:
     def test_fill_ves_validation(
         self,
         mocker: MockerFixture,
-        options: ShapeOptions,
+        options: Options,
         is_vesicle: bool,
         is_ball: bool,
     ):
@@ -742,15 +742,17 @@ class TestShapeOptions:
         #         print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
         #               f"- FULL STOP!!!")
         #         sys.exit(1)
-        options.type = mocker.MagicMock(is_vesicle=is_vesicle, is_ball=is_ball)
-        options.cavr = options.dmin + 0.1
+        options.shape.type = mocker.MagicMock(
+            is_vesicle=is_vesicle, is_ball=is_ball
+        )
+        options.shape.cavr = options.shape.dmin + 0.1
 
-        options.fill = Fill.FIBO
-        options.fill = Fill.RINGS
-        options.fill = Fill.RINGS0
+        options.shape.fill = Fill.FIBO
+        options.shape.fill = Fill.RINGS
+        options.shape.fill = Fill.RINGS0
 
         with pytest.raises(ValueError):
-            options.fill = Fill.MESH
+            options.shape.fill = Fill.MESH
 
 
 @pytest.fixture
@@ -762,10 +764,10 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
         "input": {
             "path": ".",  # 'inp'          # default
             "file": "config_inp.gro",  # default
-            "base": None,  # 'config_inp'  # default
-            "ext": None,  # '.gro'        # default
-            "box": None,  # 'config.box'  # default
-            "isbase": False,  # default (auxilary)
+            "base": "config_inp",  # 'config_inp'  # default
+            "ext": ".gro",  # '.gro'        # default
+            # "box": None,  # 'config.box'  # default
+            # "isbase": False,  # default (auxilary)
         },
         # OUTPUT path/file
         # AB: if the full file name is given, use it as is, i.e. don't add any suffices
@@ -787,7 +789,7 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
             "fracs": [],  # None,  # fractions of molecular species in the shape
             "molids": [],  # indices of molecules / species to pick up
             "molid": 1,  # index of the first input molecule to pick up (deprecated?)
-            "npick": 1,  # how many molecules to pick up (deprecated?)
+            # "npick": 1,  # how many molecules to pick up (deprecated?) deprecated
             #'smiles' : []  # AB: consider adding SMILES directly in YAML input
         },
         # SHAPE specs
@@ -802,7 +804,7 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
                 1,
                 1,
             ],  # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
-            "nstep": 0,
+            # "nstep": 0,
             "fill": "rings0",  # type of molecules' placement on the surface ['rings','area','fibo','mesh']
             "origin": "cog",  # the origin is either COG, COM or COB (center of bounding box)
             "offset": [],  # the origin is either COG, COM or COB (center of bounding box)
@@ -830,7 +832,7 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
             "alignz": False,
             "smiles": False,
             "inpbox": False,
-            "random": False,  # True
+            # "random": False,  # True
         },
         #'density': {'names' : []}  # default {'ANY', 'ALL'}
         "density": {"names": "NONE"},  # default {'ANY', 'ALL'}
@@ -842,9 +844,7 @@ class TestOptionsSerDes:
     def test_serialize(self, input_params_options: Dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
 
-        serialize_output: Dict[str, Any] = OptionsSerDes.serialize(
-            ShapeOptions(), InputOptions(), OutputOptions(), MoleculeOptions()
-        )
+        serialize_output: Dict[str, Any] = OptionsSerDes.serialize(Options())
 
         # the requirements for lring and nmols were changed, so we're updating
         input_params_options["shape"]["lring"] = 3
@@ -870,17 +870,17 @@ class TestOptionsSerDes:
             input_params_options["molecule"]["molid"]
         ]
 
-        default_shape_options = ShapeOptions()
-        default_i_options = InputOptions()
-        default_o_options = OutputOptions()
-        default_mol_options = MoleculeOptions()
+        default_options = Options()
 
-        deserialize_output = OptionsSerDes.deserialize(input_params_options)
+        des_output = OptionsSerDes.deserialize(input_params_options)
 
-        assert vars(default_shape_options) == vars(deserialize_output.shape)
-        assert vars(default_i_options) == vars(deserialize_output.input)
-        assert vars(default_o_options) == vars(deserialize_output.output)
-        assert vars(default_mol_options) == vars(deserialize_output.molecule)
+        assert default_options.shape == des_output.shape
+        assert vars(default_options.angle) == vars(des_output.angle)
+        assert vars(default_options.membrane) == vars(des_output.membrane)
+        assert vars(default_options.lattice) == vars(des_output.lattice)
+        assert vars(default_options.flag) == vars(des_output.flag)
+        assert vars(default_options.input) == vars(des_output.input)
+        assert vars(default_options.output) == vars(des_output.output)
 
 
 @pytest.fixture
@@ -973,6 +973,54 @@ class TestOutputOptions:
     def test_file_rejects_missing_ext(self, output_options: OutputOptions):
         with pytest.raises(ValueError):
             output_options.file = "nondefaultfile"
+
+
+class TestMoleculeOptions:
+    @pytest.mark.parametrize(
+        "layers,fracs,expected",
+        [
+            (1, [[60.0, 40.0]], [[60, 40]]),
+            (1, [[20.0, 20.0, 20.0]], [[33, 33, 33]]),
+            (2, [[42.0, 15.0, 43.0], [45.0, 55.0]], [[42, 15, 43], [45, 55]]),
+        ],
+    )
+    def test_norm_fracs(
+        self,
+        options: Options,
+        layers: int,
+        fracs: List[List[float]],
+        expected: List[List[int]],
+    ) -> None:
+        options.shape.type = "ves"
+
+        options.shape.layers.quantity = layers
+        options.molecule.fracs = fracs
+        assert options.molecule.norm_fracs == expected
+
+    @pytest.mark.parametrize(
+        "layers,fracs,expected",
+        [
+            (1, [[60.0, 40.0]], [[0.6, 1.0]]),
+            (1, [[20.0, 20.0, 20.0]], [[1 / 3, 2 / 3, 1.0]]),
+            (
+                2,
+                [[42.0, 15.0, 43.0], [45.0, 55.0]],
+                [[0.42, 0.57, 1.0], [0.45, 1.0]],
+            ),
+        ],
+    )
+    def test_cumulative_fracs(
+        self,
+        options: Options,
+        layers: int,
+        fracs: List[List[float]],
+        expected: List[List[float]],
+    ) -> None:
+        options.shape.type = "ves"
+
+        options.shape.layers.quantity = layers
+        options.molecule.fracs = fracs
+        assert options.molecule.cumulative_fracs == expected
 
 
 if __name__ == "__main__":

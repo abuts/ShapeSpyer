@@ -16,14 +16,14 @@ The module contains class MoleculeSet(object)
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -295,8 +295,19 @@ class MoleculeSet(object):
                             mnbr[k].append(l)
                             mnbr[l].append(k)
         nnbrs = [len(nbr) for nbr in mnbr]
+        nnbrs0 = [len(nbr) for nbr in mnbr if len(nbr)==0]
+        minnbs = min(nnbrs)
+        maxnbs = max(nnbrs)
+        counts = []
+        for nc in range(minnbs, maxnbs+1):
+            num = nnbrs.count(nc)
+            if num > 0:
+                counts.append((nc,num))
         # print(f"\nfindNeighbours(): nnbrs = {nnbrs} / {len(nnbrs)} ({sum(nnbrs)})\n")
-        print(f"\nfindNeighbours(): min = {min(nnbrs)}, max = {max(nnbrs)}, avr = {sum(nnbrs)/len(mnbr)}; dmax = {dmax}\n")
+        print(f"\nfindNeighbours():"
+              f"\n min = {min(nnbrs)} ({len(nnbrs0)}), "
+              f"max = {max(nnbrs)}, avr = {sum(nnbrs)/len(mnbr)}; dmax = {dmax}"
+              f"\n counts = {counts}\n")
         return mnbr  # list of neighbour-lists for each molecule in self (MolSet)
     # end of findNeighbours()
 
@@ -323,7 +334,16 @@ class MoleculeSet(object):
                 self._extendCluster(clusters[-1], mnbr, n, count)
 
         nclust = [len(ncls) for ncls in clusters]
-        print(f"\nfindClusters(): Found {len(clusters)} clusters of sizes {nclust} => {sum(nclust)} molecules in total\n")
+        mincls = min(nclust)
+        maxcls = max(nclust)
+        counts = []
+        for nc in range(mincls, maxcls+1):
+            numcls = nclust.count(nc)
+            if numcls > 0:
+                counts.append((nc,numcls))
+        print(f"\nfindClusters(): Found {len(clusters)} clusters of sizes:"
+              f"\n counts = {counts} ->"
+              f"\n {nclust} => {sum(nclust)} =?= {self.nitems} molecules in total\n")
         #print(f"\nfindClusters(): self = {self}\n")
 
         # reconstruct clusters and apply PBC to COMs
@@ -398,11 +418,14 @@ class MoleculeSet(object):
                 if 'isMolPBC' in kwargs.keys():
                     is_MolPBC = kwargs['isMolPBC']
                 is_MolSetPBC = (box is not None and not is_MolPBC)
+                # print(f"\n{class_method}(): "
+                #       f"Check: box = {box} & isMolPBC = {is_MolPBC} "
+                #       f"=> isMolSetPBC = {is_MolSetPBC}\n", flush=True)
             if is_MolSetPBC:  # AB: applying PBC to the molecular set
                 print(f"\n{class_method}(): "
                       f"Applying PBC to molecules in set '{self.name}': "
                       f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
-                      f"isMolPBC = {is_MolPBC}\n")
+                      f"isMolPBC = {is_MolPBC}\n", flush=True)
                 #
                 # agrps = None
                 # if 'agrps' in kwargs.keys():
@@ -435,7 +458,7 @@ class MoleculeSet(object):
                     self.rcog += mol.rcog
                 self.rvec /= self.mass
                 self.rcog /= self.nitems
-            else:  # AB: possibly applying PBC to molecul306222es (depending on kwargs)
+            else:  # AB: possibly applying PBC to molecules (depending on kwargs)
                 if box is not None:
                     print(f"\n{class_method}(): "
                           f"Applying PBC to molecules in set '{self.name}': "

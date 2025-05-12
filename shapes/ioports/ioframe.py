@@ -15,7 +15,7 @@ The module contains classes Frame(ABC) and DCDFrame
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSci Saul Beck (c) 2024              #
@@ -26,10 +26,13 @@ The module contains classes Frame(ABC) and DCDFrame
 
 
 from abc import ABC, abstractmethod
-import numpy as np
+from shapes.basics.globals import TINY
+from shapes.basics.functions import pbc_dim
+from shapes.stage.protovector import Vec3
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
 import numpy as np
+
 
 @dataclass
 class CellParameters:
@@ -52,16 +55,19 @@ class CellParameters:
     time : float
         Time of current frame (frame number for DCD, in ps in DL_POLY,
         in DPD time units for DL_MESO_DPD)
+    populated : bool
+        Flag indicating if CellParameters object has been populated {False*}
     """
-    a: float
-    b: float
-    c: float
-    alpha: float
-    beta: float
-    gamma: float
-    time: float
+    a: float = 0.0
+    b: float = 0.0
+    c: float = 0.0
+    alpha: float = 0.0
+    beta: float = 0.0
+    gamma: float = 0.0
+    time: float = 0.0
+    populated = False
 
-    def validate(self) -> None:
+    def validate(self, be_verbose: bool = False) -> None:
         """
         Validate cell parameters.
 
@@ -70,13 +76,37 @@ class CellParameters:
         ValueError
             If any parameters are invalid
         """
+
         # Cell lengths must be positive
-        if any(param <= 0 for param in [self.a, self.b, self.c]):
-            raise ValueError("Cell lengths must be positive")
+        if any(param <= 0.0 for param in [self.a, self.b, self.c]):
+            raise ValueError("Cell lengths must be positive.")
 
         # Angles must be between 0 and 180 degrees
-        if any(not 0 <= angle <= 180 for angle in [self.alpha, self.beta, self.gamma]):
-            raise ValueError("Angles must be between 0 and 180 degrees")
+        if any(not 0.0 <= angle <= 180.0 for angle in [self.alpha, self.beta, self.gamma]):
+            raise ValueError("Angles must be between 0 and 180 degrees.")
+
+        if self.time < 0.0:
+            raise ValueError("Cell time must be positive.")
+
+        if not self.populated:
+            self.populated = True
+            if be_verbose:
+                print(f"CellParameters.validate(): Populated as {self}")
+            return
+
+    def get_dimensions(self):
+        return (self.a, self.b, self.c)
+
+    def get_angles(self):
+        return (self.alpha, self.beta, self.gamma)
+
+    def is_rectangular(self):
+        angles = self.get_angles()
+        orthos = (90.0, 90.0, 90.0)
+        return all(np.isclose(angles, orthos, atol=TINY))
+
+    def get_time(self):
+        return self.time
 
     def to_dict(self) -> Dict[str, float]:
         """
@@ -93,11 +123,12 @@ class CellParameters:
             'c': self.c,
             'alpha': self.alpha,
             'beta': self.beta,
-            'gamma': self.gamma
+            'gamma': self.gamma,
+            'time': self.time,
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, float]) -> 'CellParameters':
+    def from_dict(cls, data: Dict[str, float] = None) -> 'CellParameters':
         """
         Create from dictionary representation.
         
@@ -161,7 +192,7 @@ class Frame(ABC):
 
         Returns
         -------
-        Frame
+        Frame object
             Frame instance of appropriate type
 
         Raises
@@ -171,13 +202,13 @@ class Frame(ABC):
         """
         # Validate input
         if not isinstance(cell_parameters, CellParameters):
-            raise ValueError("cell_parameters must be a CellParameters instance") 
+            raise ValueError("Cell_parameters must be a CellParameters instance.")
 
         if not isinstance(coordinates, np.ndarray):
-            raise ValueError("coordinates must be a numpy array")
+            raise ValueError("Coordinates must be a numpy.ndarray.")
 
         if coordinates.ndim != 2 or coordinates.shape[1] != 3:
-            raise ValueError("coordinates must be an Nx3 array")
+            raise ValueError("Coordinates must be an Nx3 numpy.ndarray.")
 
         # Determine frame class to use
         if frame_type is None:
@@ -188,9 +219,8 @@ class Frame(ABC):
                 supported = ", ".join(cls._frame_types.keys())
                 raise ValueError(
                     f"Unsupported frame type: {frame_type}. "
-                    f"Supported types are: {supported}"
+                    f"Supported types are: {supported}."
                 )
-
         return frame_class(cell_parameters, coordinates)
 
     @abstractmethod
@@ -207,9 +237,35 @@ class Frame(ABC):
         """
         pass
 
+    @staticmethod
+    def min_max_dims(frame_coordinates):
+        cmins = Vec3(float('inf'), float('inf'), float('inf'))
+        cmaxs = Vec3(float('-inf'), float('-inf'), float('-inf'))
+        for fcoords in frame_coordinates:
+            if cmins[0] > float(fcoords[0]): cmins[0] = float(fcoords[0])
+            if cmaxs[0] < float(fcoords[0]): cmaxs[0] = float(fcoords[0])
+            if cmins[1] > float(fcoords[1]): cmins[1] = float(fcoords[1])
+            if cmaxs[1] < float(fcoords[1]): cmaxs[1] = float(fcoords[1])
+            if cmins[2] > float(fcoords[2]): cmins[2] = float(fcoords[2])
+            if cmaxs[2] < float(fcoords[2]): cmaxs[2] = float(fcoords[2])
+        cdims = cmaxs - cmins
+        # print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+        return ( cmins, cmaxs, cdims )
+
+    @staticmethod
+    def min_max_zdim(frame_coordinates):
+        zmin = float('inf')
+        zmax = float('-inf')
+        for fcoords in frame_coordinates:
+            if zmin > float(fcoords[2]): zmin = float(fcoords[2])
+            if zmax < float(fcoords[2]): zmax = float(fcoords[2])
+        zdim = zmax - zmin
+        # print(f"Max - Min coords => Bounds : {zmax} - {zmin} => {zdim}\n")
+        return ( zmin, zmax, zdim )
+
     @property
     @abstractmethod
-    def cell_parameters(self) -> CellParameters:
+    def cell_params(self) -> CellParameters:
         """Get cell parameters."""
         pass
 
@@ -303,27 +359,89 @@ class DCDFrame(Frame):
         """
         # Validate cell parameters
         if not isinstance(cell_parameters, CellParameters):
-            raise ValueError("cell_parameters must be a CellParameters instance")
+            raise ValueError("Cell_parameters must be a CellParameters instance.")
         cell_parameters.validate()
 
         # Validate coordinates
         if not isinstance(coordinates, np.ndarray):
-            raise ValueError("coordinates must be a numpy array")
+            raise ValueError("Coordinates must be a numpy.ndarray.")
         if coordinates.ndim != 2 or coordinates.shape[1] != 3:
-            raise ValueError("coordinates must be an Nx3 array")
+            raise ValueError("Coordinates must be an Nx3 numpy.ndarray.")
 
-        self._cell_parameters = cell_parameters
-        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+        # Make a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        # AB: Neither it is wise to unnecessarily duplicate large data sets
+        # AB: One can always send a copy as an input parameter, if need be
+        self._cell_params = cell_parameters # .copy()
+        self._coordinates = coordinates  # .copy()
 
     @property
-    def cell_parameters(self) -> CellParameters:
+    def cell_params(self) -> CellParameters:
         """Get cell parameters."""
-        return self._cell_parameters
+        return self._cell_params
+
+    @cell_params.setter
+    def cell_params(self,
+                    cell_pars: CellParameters or
+                               dict or list or
+                               np.ndarray or Vec3 = None) -> None:
+        """
+        Set the unit cell parameters.
+        """
+        # print(f"Input cell_pars = {cell_pars}")
+        if isinstance(cell_pars, CellParameters):
+            self._cell_params = cell_pars
+        elif isinstance(cell_pars, dict):
+            self._cell_params = CellParameters.from_dict(cell_pars)
+        elif(isinstance(cell_pars, list) or
+             isinstance(cell_pars, np.ndarray)
+            ):
+            # print(f"Input cell_pars = {cell_pars} ({len(cell_pars)})")
+            npars = len(cell_pars)
+            # AB: do not use the last (7-th field in `CRYST` record from PDB)
+            if npars > 6 and not isinstance(cell_pars[6],float):
+                npars = 6
+            self._cell_params.a = cell_pars[0]
+            self._cell_params.b = cell_pars[1]
+            self._cell_params.c = cell_pars[2]
+            if npars == 3:
+                self._cell_params.alpha = 90.0
+                self._cell_params.beta  = 90.0
+                self._cell_params.gamma = 90.0
+                self._cell_params.time = 0.0
+            elif npars == 6:
+                self._cell_params.alpha = cell_pars[3]
+                self._cell_params.beta  = cell_pars[4]
+                self._cell_params.gamma = cell_pars[5]
+                self._cell_params.time = 0.0
+            elif npars == 7:
+                self._cell_params.alpha = cell_pars[3]
+                self._cell_params.beta = cell_pars[4]
+                self._cell_params.gamma = cell_pars[5]
+                self._cell_params.time = cell_pars[6]
+            else:
+                raise ValueError(f"CellParameters input length = {cell_pars}, "
+                                 f"must have exactly 3 or 6 cell elements "
+                                 f"and optionally time in the 7-th place.")
+        elif isinstance(cell_pars, Vec3):
+            self._cell_params.a = cell_pars[0]
+            self._cell_params.b = cell_pars[1]
+            self._cell_params.c = cell_pars[2]
+            self._cell_params.alpha = 90.0
+            self._cell_params.beta  = 90.0
+            self._cell_params.gamma = 90.0
+            self._cell_params.time = 0.0
+        else:
+            raise ValueError(f"CellParameters invalid input type = {type(cell_pars)}!"
+                             f"Must be either dict, list, np.ndarray or Vec3 instance")
+    # end of cell_params.setter()
 
     @property
     def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
-        return self._coordinates.copy()  # Return a copy to prevent modification
+        # Return a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify coordinates, where necessary!
+        return self._coordinates  # .copy()
 
     def get_volume(self) -> float:
         """
@@ -334,20 +452,24 @@ class DCDFrame(Frame):
         float
             Cell volume
         """
-        cp = self._cell_parameters
-        volume = (
-                cp.a * cp.b * cp.c *
-                np.sqrt(
-                    1
-                    - np.cos(np.radians(cp.alpha)) ** 2
-                    - np.cos(np.radians(cp.beta)) ** 2
-                    - np.cos(np.radians(cp.gamma)) ** 2
-                    + 2
-                    * np.cos(np.radians(cp.alpha))
-                    * np.cos(np.radians(cp.beta))
-                    * np.cos(np.radians(cp.gamma))
-                )
-        )
+        if self._cell_params.populated:
+            cp = self._cell_params
+            volume = (
+                    cp.a * cp.b * cp.c *
+                    np.sqrt(
+                        1
+                        - np.cos(np.radians(cp.alpha)) ** 2
+                        - np.cos(np.radians(cp.beta)) ** 2
+                        - np.cos(np.radians(cp.gamma)) ** 2
+                        + 2
+                        * np.cos(np.radians(cp.alpha))
+                        * np.cos(np.radians(cp.beta))
+                        * np.cos(np.radians(cp.gamma))
+                    )
+            )
+        else:
+            volume = 0.0
+            print("DCDFrame.get_volume(): Warning! CellParameters not populated yet.")
         return float(volume)  # Ensure float output
 
     def get_coordinate_bounds(self) -> Dict[str, float]:
@@ -375,17 +497,17 @@ class DCDFrame(Frame):
         print("\n=== Frame Details ===")
         
         # Cell parameters
-        cp = self._cell_parameters
+        cp = self._cell_params
         print("\nUnit Cell Parameters:")
         print(f"a = {cp.a:.3f}")
         print(f"b = {cp.b:.3f}")
         print(f"c = {cp.c:.3f}")
-        print(f"α = {cp.alpha:.2f}")
-        print(f"β = {cp.beta:.2f}")
-        print(f"γ = {cp.gamma:.2f}")
+        print(f"α = {cp.alpha:.3f}")
+        print(f"β = {cp.beta:.3f}")
+        print(f"γ = {cp.gamma:.3f}")
 
         # Volume
-        print(f"\nBox volume: {self.get_volume():.2f}")
+        print(f"\nCell volume: {self.get_volume():.3f}")
 
         # Coordinate bounds
         bounds = self.get_coordinate_bounds()
@@ -407,7 +529,7 @@ class DCDFrame(Frame):
             Dictionary containing cell parameters and coordinates
         """
         return {
-            'cell_parameters': self._cell_parameters.to_dict(),
+            'cell_params': self._cell_params.to_dict(),
             'coordinates': self._coordinates.tolist()
         }
 
@@ -426,7 +548,7 @@ class DCDFrame(Frame):
         DCDFrame
             New frame instance
         """
-        cell_params = CellParameters.from_dict(data['cell_parameters'])
+        cell_params = CellParameters.from_dict(data['cell_params'])
         coordinates = np.array(data['coordinates'])
         return cls(cell_params, coordinates)
 
@@ -467,27 +589,31 @@ class DLMFrame(Frame):
         """
         # Validate cell parameters
         if not isinstance(cell_parameters, CellParameters):
-            raise ValueError("cell_parameters must be a CellParameters instance")
+            raise ValueError("Cell_parameters must be a CellParameters instance.")
         cell_parameters.validate()
 
         # Validate coordinates
         if not isinstance(coordinates, np.ndarray):
-            raise ValueError("coordinates must be a numpy array")
+            raise ValueError("Coordinates must be a numpy.ndarray.")
         if coordinates.ndim != 2 or coordinates.shape[1]%3 != 0:
-            raise ValueError("coordinates must be an Nx3, Nx6 or Nx9 array")
+            raise ValueError("Coordinates must be an Nx3, Nx6 or Nx9 numpy.ndarray.")
 
-        self._cell_parameters = cell_parameters
-        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        # AB: Neither it is wise to unnecessarily duplicate large data sets
+        # AB: One can always send a copy as an input parameter, if need be
+        self._cell_params = cell_parameters
+        self._coordinates = coordinates  # .copy()  # Make a copy to prevent modification
 
     @property
-    def cell_parameters(self) -> CellParameters:
+    def cell_params(self) -> CellParameters:
         """Get cell parameters."""
-        return self._cell_parameters
+        return self._cell_params
 
     @property
     def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
-        return self._coordinates.copy()  # Return a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        return self._coordinates  # .copy()  # Return a copy to prevent modification
 
     def get_volume(self) -> float:
         """
@@ -498,7 +624,7 @@ class DLMFrame(Frame):
         float
             Cell volume
         """
-        cp = self._cell_parameters
+        cp = self._cell_params
         volume = (
                 cp.a * cp.b * cp.c
         )
@@ -529,7 +655,7 @@ class DLMFrame(Frame):
         print("\n=== Frame Details ===")
 
         # Cell parameters
-        cp = self._cell_parameters
+        cp = self._cell_params
         print(f"\nFrame time = {cp.time:.3f}")
         print("\nUnit Cell Parameters:")
         print(f"a = {cp.a:.3f}")
@@ -562,7 +688,7 @@ class DLMFrame(Frame):
             Dictionary containing cell parameters and coordinates
         """
         return {
-            'cell_parameters': self._cell_parameters.to_dict(),
+            'cell_params': self._cell_params.to_dict(),
             'coordinates': self._coordinates.tolist()
         }
 
@@ -581,7 +707,7 @@ class DLMFrame(Frame):
         DLMFrame
             New frame instance
         """
-        cell_params = CellParameters.from_dict(data['cell_parameters'])
+        cell_params = CellParameters.from_dict(data['cell_params'])
         coordinates = np.array(data['coordinates'])
         return cls(cell_params, coordinates)
 
@@ -598,6 +724,7 @@ class DLMFrame(Frame):
                 f"volume={self.get_volume():.2f})")
 
 # end of DLMFrame class
+
 
 @Frame.register_frame_type('.dlp')
 class DLPFrame(Frame):
@@ -621,27 +748,31 @@ class DLPFrame(Frame):
         """
         # Validate cell parameters
         if not isinstance(cell_parameters, CellParameters):
-            raise ValueError("cell_parameters must be a CellParameters instance")
+            raise ValueError("Cell_parameters must be a CellParameters instance")
         cell_parameters.validate()
 
         # Validate coordinates
         if not isinstance(coordinates, np.ndarray):
-            raise ValueError("coordinates must be a numpy array")
+            raise ValueError("Coordinates must be a numpy.ndarray")
         if coordinates.ndim != 2 or coordinates.shape[1]%3 != 0:
-            raise ValueError("coordinates must be an Nx3, Nx6 or Nx9 array")
+            raise ValueError("Coordinates must be an Nx3, Nx6 or Nx9 numpy.ndarray.")
 
-        self._cell_parameters = cell_parameters
-        self._coordinates = coordinates.copy()  # Make a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        # AB: Neither it is wise to unnecessarily duplicate large data sets
+        # AB: One can always send a copy as an input parameter, if need be
+        self._cell_params = cell_parameters
+        self._coordinates = coordinates  # .copy()  # Make a copy to prevent modification
 
     @property
-    def cell_parameters(self) -> CellParameters:
+    def cell_params(self) -> CellParameters:
         """Get cell parameters."""
-        return self._cell_parameters
+        return self._cell_params
 
     @property
     def coordinates(self) -> np.ndarray:
         """Get atomic coordinates."""
-        return self._coordinates.copy()  # Return a copy to prevent modification
+        # AB: Actually WE WANT to be able to modify both cell and coordinates, if need be!
+        return self._coordinates  # .copy()  # Return a copy to prevent modification
 
     def get_volume(self) -> float:
         """
@@ -652,7 +783,7 @@ class DLPFrame(Frame):
         float
             Cell volume
         """
-        cp = self._cell_parameters
+        cp = self._cell_params
         volume = (
                 cp.a * cp.b * cp.c *
                 np.sqrt(
@@ -691,7 +822,7 @@ class DLPFrame(Frame):
         print("\n=== Frame Details ===")
 
         # Cell parameters
-        cp = self._cell_parameters
+        cp = self._cell_params
         print("\nUnit Cell Parameters:")
         print(f"\nFrame time = {cp.time:.3f}")
         print(f"a = {cp.a:.3f}")
@@ -724,7 +855,7 @@ class DLPFrame(Frame):
             Dictionary containing cell parameters and coordinates
         """
         return {
-            'cell_parameters': self._cell_parameters.to_dict(),
+            'cell_params': self._cell_params.to_dict(),
             'coordinates': self._coordinates.tolist()
         }
 
@@ -743,7 +874,7 @@ class DLPFrame(Frame):
         DCDFrame
             New frame instance
         """
-        cell_params = CellParameters.from_dict(data['cell_parameters'])
+        cell_params = CellParameters.from_dict(data['cell_params'])
         coordinates = np.array(data['coordinates'])
         return cls(cell_params, coordinates)
 

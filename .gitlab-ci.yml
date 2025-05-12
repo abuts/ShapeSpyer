@@ -9,21 +9,30 @@
 # Use Alpine Linux image
 #image: alpine
 
-#image: python:latest
-
 # Use Debian Buster image with Python 3.8 installed.
 #image: python:3.8-buster
-image: python:3.10-buster
+#image: python:3.10-buster
 
-# Unfortunately, this section gets executed for all stages and
-# then interfers with SAST tests, so had to include this in 'build'
-# before_script:
-#   - apt-get update -qy
-#   - apt-get install -y python-dev python-pip
-#   - python --version ; pip --version  # For debugging
-#   - pip install virtualenv
-#   - virtualenv venv
-#   - source venv/bin/activate
+# pip's cache directory must be inside the project because local items are cacheable.
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  #CI_DEBUG_SERVICES: "True"
+
+default:
+  #image: python:3.8-buster
+  image: python:3.10-buster
+  #image: python:latest
+  cache:                      # Pip's cache doesn't store the python packages
+    paths:                    # https://pip.pypa.io/en/stable/topics/caching/
+      - .cache/pip
+  before_script:
+    - apt-get update -qy
+    - apt-get install -y python-dev python-pip time
+    - python -V ; pip --version
+    - pip install virtualenv
+    - virtualenv venv
+    - source venv/bin/activate
+    - source ./pip-install.bsh $(pwd)
 
 stages:
  - build
@@ -33,47 +42,44 @@ stages:
 shapes:
   stage: build
   script:
-    - apt-get update -qy
-    #- apt-get install -y python-dev python-pip
-    - apt-get install -y python-pip
-    - python --version ; pip --version  # For debugging
-    - pip install virtualenv
-    - virtualenv venv
-    - source venv/bin/activate
-    - echo "build stage in $(pwd) ..."
-    # one way of installing dependencies
-    #- pip install -r requirements.txt
-    # here we use setup.py
-    #- pip install pytest
-    - source ./pip-install.bsh $(pwd)
-    - echo "export PATH=$PATH:$HOME/shapespyer/scripts"
-    - export PATH=$PATH:$HOME/shapespyer/scripts
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
     - ./shape.py -h 2>&1 > shape-help.log
     - cat shape-help.log
+    - ana-solvent.py3 --help 2>&1 > ana-solvent-help.log
+    - cat ana-solvent-help.log
   artifacts:
     paths:
       - "build.log"
       - "shape-help.log"
+      - "ana-solvent-help.log"
     expire_in: 1 hour
 
-# acceptance tests (bash driven)
+# acceptance tests
 bench:
   stage: bench
   script:
+    #- source ./pip-install.bsh $(pwd)
+    - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh
+    - ./do_tests.bsh -b -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
+    - cd CG
+    - ./tests-short.bsh
+    - cd ../../
     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
+  artifacts:
+    paths:
+      - "bench/*/*txt"
+    expire_in: 1 hour
 
 pytest:
   stage: test
   script:
     #- pip install pytest
-    - source ./pip-install.bsh $(pwd)
+    #- source ./pip-install.bsh $(pwd)
     - echo "Unit tests (pytest) ..."
     - cd tests/
     - pytest -v
@@ -81,9 +87,12 @@ pytest:
 # default Static Application Security Tests
 sast:
   stage: test
-#  image: gitlab/gitlab-runner:latest
+  image: gitlab/gitlab-runner:latest
+  cache: []
+  before_script: []
   script:
     - echo "Security tests (sast) ..."
 
 include:
 - template: Security/SAST.gitlab-ci.yml
+

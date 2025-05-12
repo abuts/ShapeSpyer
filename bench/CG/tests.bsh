@@ -28,146 +28,109 @@ else
     shift
   fi
   if [ "$1" == "-c" ] || [ "$1" == "--clean" ]; then
-    rm *pdb *gro *dcd *log
+    rm *gro *pdb *dcd *log
     #rm CLI* YAML* CONFIG* *yaml *log *diff
     exit 0
   fi
 fi
 
+# echo
+# echo "PATH=$PATH"
+# echo
+
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log"
+
 ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
 
-#[[ $? -gt 0 ]] && exit 1
+./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb" "convert_aa2cg_pdb2pdb.log"
 
-FOUT="DPPC_CG_conf_pdb2.pdb"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
 
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log"
 
 ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
 
-#[[ $? -gt 0 ]] && exit 1
+./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro" "convert_aa2cg_pdb2gro.log"
 
-FOUT="DPPC_CG_conf_pdb2.gro"
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
 
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log"
 
 ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
 
+./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro" "convert_aa2cg_gro2gro.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log"
+
+${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
+
+./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb" "convert_aa2cg_gro2pdb.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+
+./check_output.bsh "DPPC_CG_traj.pdb DPPC_CG_traj.dcd" "convert_aa2cg_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+
+./check_output.bsh "DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+
+echo
+echo "> ${OTIME}namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
+
+${OTIME}namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+
+./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $re
+#|| exit 0
+
+# Comment out the below tests as too time-consuming (not to overflow GitLab runner's quota)
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
+
+./check_output.bsh "SDS80_3frames_cg.gro SDS80_3frames_cg.dcd" "convert_aa2cg_SDS80_3frames_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret
+# || exit 0
+
+echo
+echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
+
+${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+
+./check_output.bsh "SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $ret || exit 0
+
 #[[ $? -gt 0 ]] && exit 1
-
-FOUT="DPPC_CG_conf_gro2.gro"
-
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
-
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2gro.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUT="DPPC_CG_conf_gro2.pdb"
-
-if [ -f ${FOUT} ] ; then
-  if [ -f ref/${FOUT} ]; then
-    DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-    if [ "$DIFF" != "" ]; then
-      echo
-      echo "TEST FAILED - Files must not differ: "
-      echo "ref/${FOUT}"
-      echo "${FOUT}"
-      echo
-      [[ ! -d ./fails ]] && mkdir ./fails
-      mv -fv *pdb *log ./fails/
-      exit 1
-    else
-      echo
-      echo "TEST PASSED"
-    fi
-  fi
-  rm -v ${FOUT} *log
-fi
-
-${OTIME}convert_aa2cg.py -j inp/DPPC_martini.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
-
-#[[ $? -gt 0 ]] && exit 1
-
-FOUTS="DPPC_CG_traj.pdb DPPC_CG_traj.dcd"
-
-for FOUT in ${FOUTS}; do
-  if [ -f ${FOUT} ] ; then
-    if [ -f ref/${FOUT} ]; then
-      DIFF="$(diff -q ref/${FOUT} ${FOUT})"
-
-      if [ "$DIFF" != "" ]; then
-        echo
-        echo "TEST FAILED - Files must not differ: "
-        echo "ref/${FOUT}"
-        echo "${FOUT}"
-        echo
-        [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *pdb *log ./fails/
-        exit 1
-      else
-        echo
-        echo "TEST PASSED"
-      fi
-    fi
-    [ -f ${FOUT} ] && rm -v ${FOUT}
-    [ -f convert_aa2cg_dcd.log ] && rm -v convert_aa2cg_dcd.log
-  fi
-done
+exit 0

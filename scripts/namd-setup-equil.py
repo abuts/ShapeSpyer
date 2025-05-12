@@ -4,9 +4,9 @@ This script prepares the NAMD input files for minimisation, equilibration and pr
 allowing the choice of file names, temperature and number of MD steps for each phase.
 
 Usage:
-    namd-write-files.py 
-    namd-write-files.py (-h | --help)
-    namd-write-files.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
+    namd-setup-equil.py 
+    namd-setup-equil.py (-h | --help)
+    namd-setup-equil.py [--out_min <outfile1>] [--out_equil <outfile2>] [--out_prod <outfile3>]  [--struct <structure>] [--temp <temperature>] [--steps_min <steps1>] [--steps_equil <steps2>] [--steps_prod <steps3>] 
 
 Options:
     -h --help                Show this screen.

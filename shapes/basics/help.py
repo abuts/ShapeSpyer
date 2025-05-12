@@ -12,7 +12,7 @@ The module contains classes: beauty & help
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
@@ -29,7 +29,7 @@ The module contains classes: beauty & help
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -209,8 +209,8 @@ class help:
    #switches
    opt_rev    = "    n/a     | --rev             : "
    REVERSE    = "reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules"
-   opt_pin    = "    n/a     | --pin             : "
-   PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
+   # opt_pin    = "    n/a     | --pin             : "
+   # PINNED     = "create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)"
    opt_fxz    = "    n/a     | --fxz             : "
    FLATTEN    = "use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis"
    opt_alignz = "    n/a     | --alignz          : "
@@ -282,8 +282,23 @@ class help:
        print(">    Thank you for your interest!                               <")
        print(">    Hope you find the Shapespyer package useful.               <")
        print(">                                                               <")
-       print(">    Author: Dr Andrey Brukhno (c) 2020 - 2023                  <")
+       print(">    Author: Dr Andrey Brukhno (c) 2020 - 2025                  <")
        print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
+       print(">                                                               <")
+       print(">    Contrib: Dr Michael Seaton (c) 2024 - 2025                 <")
+       print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
+       print(">                                                               <")
+       print(">    Contrib: Dr Valeria Losasso (c) 2024 - 2025                <")
+       print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
+       print(">                                                               <")
+       print(">    Contrib: MSci Mariam Demir (c) 2023 - 2024                 <")
+       print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
+       print(">                                                               <")
+       print(">    Contrib: MSci Saul Beck (c) 2024 - 2025                    <")
+       print(">            Daresbury Laboratory, SCD, STFC/UKRI               <")
+       print(">                                                               <")
+       print(">    Contrib: Dr Ales Kutsepau (c) 2025                         <")
+       print(">            Technical Univeristy of Denmark, ESS               <")
        print(">                                                               <")
        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n")
 

@@ -15,7 +15,7 @@ The module contains class pdbFile(ioFile)
 #                                                # 
 #  Shapespyer - soft matter structure generator  # 
 #                                                # 
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  # 
 #                                                #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
@@ -26,7 +26,7 @@ The module contains class pdbFile(ioFile)
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -84,7 +84,22 @@ class pdbFile(ioFile):
             sys.exit(1)
     # end of __init__()
 
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=1.0):
+    def readInMols(self, rems: list = None, mols: list = None, box: list or Vec3 = None,
+                   resnames=(), resids=(), lenscale=1.0, is_close=True):
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list : {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading PDB file '{self._fname}' ...")
@@ -259,12 +274,13 @@ class pdbFile(ioFile):
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
 
-                    if nmols <= nout:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
-                    elif nmols == nout+1 and natms < 2:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"More than {nout} '{resnm}' molecule(s) ... ")
+                    # AB: the outputs below were mostly for testing purposes
+                    # if nmols <= nout:
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
+                    # elif nmols == nout+1 and natms < 2:
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"More than {nout} '{resnm}' molecule(s) ... ")
             if mmols > 0:
                 mnmol[0] =  sum(mnmol[1:])
                 if natms > 0 :
@@ -290,12 +306,27 @@ class pdbFile(ioFile):
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
-
+        if is_close:
+            self.close()
         return (ierr == 0)
 #   end of readInMols(...)
 
-    def writeOutMols(self, rems=[], box=[],  mols=[], lenscale=1.0):
+    def writeOutMols(self, rems: str or list = None, box: list or Vec3 or np.ndarray = None,
+                     mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
+    
+        if rems is None:
+            rems = []
+        elif not ( isinstance(rems, list) or isinstance(rems, str)):
+            raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
+        if box is None:
+            box = []
+        elif not (isinstance(box, list) or isinstance(box, Vec3) or isinstance(box, np.ndarray)):
+            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list : {type(mols)}")
 
         if not self._is_open:
             self.open(fmode='w')
@@ -385,10 +416,11 @@ class pdbFile(ioFile):
                     # print("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
                     #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
 
-        if ierr == 0 and is_fin:
+        if ierr == 0: #and is_fin:
             print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
                   f"successfully written: lines = {str(nlines)} : n_mols = {str(resid)} "
                   f"& n_atms = {str(natms)} / {str(nout)}\n")
+        self.close()
         return (ierr == 0)
     # end of writeOutMols()
 

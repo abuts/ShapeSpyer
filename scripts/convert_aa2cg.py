@@ -10,7 +10,37 @@ As a side effect of running script with a .map (and .itp) input, a .json file is
 containing either (i) the minimum map for CG beads with atomic groups assigned to them or
 (ii) the entire map including connectivity 'bonds' and 'angles'.
 
-2.
+2. In a .json file that was earlier generated using option 1.
+
+**Experimental:** Optionally, one can also include water in the coarse-graining procedure
+by (at least) specifying the (residue) name for water molecules with option `--wname`.
+Obviously, the provided water name must be found in the input (or reference) configuration file.
+
+*NOTE:* The Martini style 4:1 mapping for water assumes that one water bead corresponds
+to 4 water molecules that are found in the close vicinity of each other. Therefore,
+the first step is to produce a nearest-neighbour-list for each water molecule in
+the system, which is the most time-consuming operation carried out (when water
+is included in the mapping process).
+
+Unfortunately, if the mapping is performed strictly, so that a CG bead is formed only
+when *all the included four water molecules are mutual neighbours of each other*,
+the resulting number of CG water beads is typically significantly smaller than
+the expected [N_w / 4]. To circumvent this issue, the following approach is employed.
+
+1) First, the algorithm loops through the water set and sequentially finds the closest
+neighbour triplet for each water molecule that is not yet included in any CG bead
+(these molecules are *central* in their respective neighbour-lists). The resulting
+quartet forms a new CG bead. Then, the neighbours of neighbours are considered as
+being *central* molecules to form more CG beads in the same fashion.
+Clearly, no pair of *central* molecules (for which neighbour triplets were found)
+contribute to the same CG bead, while the so-collected list of CG beads is exhaustive,
+i.e. it contains many pairs of beads that share (intermediate neighbour) water
+molecules between them.
+
+2) Second, water beads that have either (i) the greatest total overlap with their
+neighbouring beads (estimated based on distances from their centres),
+or (ii) the largest number of overlapping neighbouring beads, are
+excluded until the number of remaining beads in the list equals [N_w / 4].
 
 Usage:
 -----
@@ -18,11 +48,15 @@ Usage:
 
     convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
 
+    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
+
     convert_aa2cg.py --inp <inp_conf> --out <out_conf> --json <json_file>
 
     convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
 
     convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
+
+    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
 
 Options:
 -------
@@ -39,6 +73,16 @@ Options:
     -t --itp <itp_file>        GROMACS molecular topology (.itp) file for CG system
 
     -j --json <json_file>      JSON AA-to-CG mapping file (.json)
+
+    -w --wname <resname>       Water residue name (invokes MARTINI 4:1 mapping for water)
+
+    -m --wnmap <wnmap>           Number of water molecules per CG bead
+
+    -n --wnmax <nmax>          Upper cap for water neighbour search
+
+    -d --wdmax <dmax>          Cut-off distance for water neighbour search
+
+    --[no]wcl                  Switch [off] minimising total bead clashes
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -97,6 +141,24 @@ def main():
     parser.add_argument(
         "-j", "--json", help="Path to .json AA-CG mapping file"
     )
+    parser.add_argument(
+        "-w", "--wname", default="", help="Water residue name"
+    )
+    parser.add_argument(
+        "-p", "--wnmap", default=4, help="Number of water molecules per CG bead"
+    )
+    parser.add_argument(
+        "-n", "--wnmax", default=8, help="Upper cap for water neighbour search"
+    )
+    parser.add_argument(
+        "-d", "--wdmax", default=4.7, help="Max distance for water neighbour search"
+    )
+    parser.add_argument(
+        "--wcl", action="store_true", help="Minimise total bead clashes"
+    )
+    parser.add_argument(
+        "--nowcl", action="store_true", help="Minimise clashing bead neighbours"
+    )
 
     args = parser.parse_args()
 
@@ -116,6 +178,27 @@ def main():
         print("WARNING: Only .map file provided - "
               "bonds and angles details will be omitted.")
 
+    wpars = None
+    if args.wname:
+        if int(args.wnmap) > 6 or int(args.wnmap) < 2:
+            raise Exception("ERROR: wnmap must be in the interval [2,6]")
+        if float(args.wdmax) < 2.5:
+            raise Exception("ERROR: wdmax cannot be set < 2.5 A")
+        if float(args.wdmax) > 6.0:
+            raise Exception("ERROR: wdmax cannot be set > 6.0 A")
+        if args.wcl and args.nowcl:
+            raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"
+                            "at the same time!")
+        wpars = {"name": str(args.wname),
+                 "nmap": int(args.wnmap),
+                 "nmax": int(args.wnmax),
+                 "dmax": float(args.wdmax),
+                 "min_clashes": bool(args.wcl)}
+        if args.nowcl:
+            wpars["min_clashes"] = False
+        print(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
+
+    # Initialise CoarseGrainer
     cg = None
     if args.json:
         cg = CoarseGrainer(args.json)
@@ -133,11 +216,15 @@ def main():
                 Path(args.out).suffix.lower() == '.dcd' )
 
     if is_conf:
-        cg.coarse_grain_structure(args.inp, args.out)
+        cg.coarse_grain_structure(args.inp, args.out, water_pars=wpars)
     elif is_traj:
         if args.ref:
             if Path(args.ref).suffix.lower() in ['.gro', '.pdb']:
-                cg.coarse_grain_trajectory(args.ref, args.inp, args.out)
+                cg.coarse_grain_trajectory(fpath_ref=args.ref,
+                                           fpath_trj=args.inp,
+                                           fpath_out=args.out,
+                                           water_pars=wpars,
+                )
             else:
                 raise Exception(f"Unsupported reference structure file name: "
                                 f"{args.ref}!")

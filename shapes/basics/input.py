@@ -15,7 +15,7 @@ The module contains class InputParser(object)
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
@@ -24,7 +24,7 @@ The module contains class InputParser(object)
 ##################################################
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -218,6 +218,9 @@ class InputParser(object):
             )
 
         if args.box:
+            raise NotImplementedError(
+                "Box attribute of InputOptions is not used anywhere"
+            )
             options.shape.inpbox = True
             options.input.box = args.box.strip()
 
@@ -276,13 +279,13 @@ class InputParser(object):
             options.shape.layers = self.list_of_floats(args.layers)
 
         if args.nside:
-            options.shape.nside = abs(int(args.nside))
+            options.membrane.nside = abs(int(args.nside))
 
         if args.zsep:
-            options.shape.zsep = abs(float(args.zsep))
+            options.membrane.zsep = abs(float(args.zsep))
 
         if args.molids:
-            options.molecule.molids = self.list_of_abs_ints(args.molids)
+            options.molecule.ids = self.list_of_abs_ints(args.molids)
 
         if args.rnames:
             options.molecule.names = self.list_of_strings(args.rnames)
@@ -323,25 +326,24 @@ class InputParser(object):
             )
 
         if args.alpha:
-            options.shape.alpha = float(args.alpha.strip())
+            options.angle.alpha = float(args.alpha.strip())
 
         if args.theta:
-            options.shape.theta = float(args.theta.strip())
+            options.angle.theta = float(args.theta.strip())
 
         if args.sbuff:
             options.shape.slv_buff = float(args.sbuff.strip())
 
         if args.fxz:
-            options.shape.fxz = args.fxz
+            options.flag.fxz = args.fxz
 
         if args.alignz:
-            options.shape.alignz = args.alignz
+            options.flag.alignz = args.alignz
 
         if args.rev:
-            options.shape.rev = args.rev
+            options.flag.rev = args.rev
 
         if args.frc:
-            options.shape.random = True
             options.molecule.fracs = self.list_of_list_of_floats(args.frc)
             logger.info(f"Species' fractions = {options.molecule.fracs}")
 
@@ -353,19 +355,19 @@ class InputParser(object):
 
         if args.nl:
             nlatt = abs(args.nl.strip())
-            options.shape.nlatx = nlatt
-            options.shape.nlaty = nlatt
-            options.shape.nlatz = nlatt
+            options.lattice.nlatx = nlatt
+            options.lattice.nlaty = nlatt
+            options.lattice.nlatz = nlatt
             logger.warning(f"Nlatt ('{args.nl}') overrides options nx, ny, nz")
 
         if args.nx and not args.nl:
-            options.shape.nlatx = abs(args.nx.strip())
+            options.lattice.nlatx = abs(args.nx.strip())
 
         if args.ny and not args.nl:
-            options.shape.nlaty = abs(args.ny.strip())
+            options.lattice.nlaty = abs(args.ny.strip())
 
         if args.nz and not args.nl:
-            options.shape.nlatz = abs(args.nz.strip())
+            options.lattice.nlatz = abs(args.nz.strip())
 
         logger.debug(f"(parse_args):\n{args}\n")
 

@@ -7,11 +7,11 @@ be chosen.
 Usage:
     namd-solvate.py
     namd-solvate.py (-h | --help) 
-    namd-solvate.py [--inptop <topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
+    namd-solvate.py [--inp <pdb_file,topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
 
 Options:
     -h --help     Show this screen.
-    --inptop <topology>     Topology file for the input pdb 
+    --inp <pdb_file,topology>   Input pdb and its topology file, separated by a comma
     --out <outfile>         Solvated pdb [default: solvated.pdb]
     --zlayer <float>        Thickness of the z layer [default: 20.0]
     --cation <cation>       Species of salt cations - options: LI, NA, MG, K, CA, RU, CS, BA, ZN, CD. [default: NA]
@@ -38,7 +38,6 @@ Options:
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
-import yaml
 import math, os
 from docopt import docopt
 import numpy as np
@@ -256,24 +255,16 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 # end of replace_water_with_ions()
 
 @timing
-def main (topology, yamlfile):
+def main (pdb_file, topology):
     # main routine
     rcut = 2.5
     curr_dir = os.getcwd()
-    if yamlfile == None:
-       yamlfile = curr_dir + "/input-dump.yaml"
-    try:
-        with open(yamlfile, 'r') as file:
-            yaml_data = yaml.safe_load(file)
-        yaml_dir = os.path.dirname(yamlfile)
-        pdb_file = yaml_dir+"/"+yaml_data['output']['file']
-        if not os.path.isfile(pdb_file):
-            pdb_file = None
-    except FileNotFoundError:
-        print("ERROR: Cannot open/find YAML file")
-
     args = docopt(__doc__, version='Naval Fate 2.0')
-    topology = args["--inptop"]
+    inp = args["--inp"]
+    inp_files = inp.split(',')
+    file_map = {ext: f for f in inp_files if (ext := f.split('.')[-1]) in ('pdb', 'psf')}
+    pdb_file = file_map.get('pdb')
+    topology = file_map.get('psf')
     outfile = args["--out"]
     zlayer = args["--zlayer"]
     saltconc = float(args["--saltconc"])
@@ -288,7 +279,7 @@ def main (topology, yamlfile):
     nmol = math.ceil(rho*volume)
     zmax_water_top = max_z + float(zlayer)
     zmin_water_bottom = min_z - float(zlayer)
-    L = np.asfarray([dimx, dimy, dimz], np.double)
+    L = np.asarray([dimx, dimy, dimz], np.double)
     box = L * np.eye(3)
     Ncell = (L // rcut).astype(int)
     lc = {}
@@ -344,5 +335,5 @@ def main (topology, yamlfile):
 # end of main()
 
 if __name__ == '__main__':
-    main(topology=None, yamlfile=None)
+    main(pdb_file=None, topology=None)
 

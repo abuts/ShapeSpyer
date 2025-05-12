@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-This script takes the output files of number_density_calculator and groups them by atom type, water or groups relevant for NR. 
+This script takes the output files of namd-bilayer-calculate-ndens.py
+and groups them by atom type, water or groups relevant for NR.
 
 Usage:
   namd-bilayer-postprocessing.py -m <molecule>

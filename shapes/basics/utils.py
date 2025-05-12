@@ -7,14 +7,8 @@ from typing import List, Union
 import numpy as np
 
 from shapes.basics.defaults import (
-    CONFIG_BASE,
-    FIELD_BASE,
     FWAV,
-    SDLM,
-    SDLP,
-    SGRO,
     SPDB,
-    SXYZ,
     Defaults,
     Fill,
     ShapeOrigin,
@@ -43,11 +37,11 @@ class LogListener(Listener):
     def update(
         self, o: object, name: str, error: Union[Exception, None] = None
     ) -> None:
-        """Log message if an attribute validation in
+        """Log a message if an attribute validation in
         :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
         """
         if error is None:
-            logger.debug(
+            logger.warning(
                 f"Attribute {name} was auto-updated to {getattr(o, name)}"
                 " due to the changes in one of it's prime attributes"
             )
@@ -84,8 +78,8 @@ class WriterHandler:
 
     def _construct_suffixes(self) -> List[str]:
         suffixes: List[str] = []
-        m_opts = self.options.molecule
         s_opts = self.options.shape
+        m_opts = self.options.molecule
 
         # AB: add unique solute (residue) names as a suffix to the output file name
         setname = "-".join(m_opts.names)
@@ -104,10 +98,11 @@ class WriterHandler:
             suffixes.append(f"mx{smext}")
 
         if m_opts.fracs:
-            suffixes.append(f"frc{m_opts.sfrc}")
-
-        if s_opts.random:
-            suffixes.append("rnd")
+            frac_strs: List[str] = [
+                "x".join(map(str, f)) for f in m_opts.norm_fracs
+            ]
+            frac_str: str = "-".join(frac_strs)
+            suffixes.append(f"frc{frac_str}")
 
         # AB: add shape type as a suffix to the output file name
         suffixes.append(str(s_opts.type))
@@ -115,43 +110,46 @@ class WriterHandler:
         if s_opts.type.is_smiles or s_opts.type.is_waves:
             pass
         elif s_opts.type.is_bilayer:
-            suffixes.append(f"ns{s_opts.nside}")
-            suffixes.append(f"zsep{int(s_opts.zsep)}")
+            suffixes.append(f"ns{self.options.membrane.nside}")
+            suffixes.append(f"zsep{int(self.options.membrane.zsep)}")
 
         elif s_opts.type.is_lattice:
-            sfx = f"lat{s_opts.nlatx}x{s_opts.nlaty}x{s_opts.nlatz}"
-            suffixes.append(sfx)
+            suffixes.append(
+                f"lat{self.options.lattice.nlatx}"
+                f"x{self.options.lattice.nlaty}"
+                f"x{self.options.lattice.nlatz}"
+            )
 
         elif s_opts.lring + s_opts.nmols > 1:
             if s_opts.lring > 1:
                 suffixes.append(f"lr{s_opts.lring}")
-            if s_opts.layers[0] > 2:
-                suffixes.append(f"ml{s_opts.layers[0]}")
-            elif not s_opts.type.is_vesicle and s_opts.layers[0] > 1:
-                suffixes.append(f"ml{s_opts.layers[0]}")
+            if s_opts.layers.quantity > 2:
+                suffixes.append(f"ml{s_opts.layers.quantity}")
+            elif not s_opts.type.is_vesicle and s_opts.layers.quantity > 1:
+                suffixes.append(f"ml{s_opts.layers.quantity}")
         else:
             suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
 
         if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
             suffixes.append(f"nt{s_opts.turns}")
 
-        if s_opts.alpha > 0:  # non-default LEFT
-            suffixes.append(f"azml{s_opts.alpha}")
-        elif s_opts.alpha < 0:  # non-default RIGHT
-            suffixes.append(f"azmr{abs(s_opts.alpha)}")
+        if self.options.angle.alpha > 0:  # non-default LEFT
+            suffixes.append(f"azml{self.options.angle.alpha}")
+        elif self.options.angle.alpha < 0:  # non-default RIGHT
+            suffixes.append(f"azmr{abs(self.options.angle.alpha)}")
 
-        if s_opts.theta > 0:  # non-default UP
-            suffixes.append(f"altu{s_opts.theta}")
-        elif s_opts.theta < 0:  # non-default DOWN
-            suffixes.append(f"altd{abs(s_opts.theta)}")
+        if self.options.angle.theta > 0:  # non-default UP
+            suffixes.append(f"altu{self.options.angle.theta}")
+        elif self.options.angle.theta < 0:  # non-default DOWN
+            suffixes.append(f"altd{abs(self.options.angle.theta)}")
 
-        if s_opts.fxz:
+        if self.options.flag.fxz:
             suffixes.append("fxz")
-        if s_opts.rev:
+        if self.options.flag.rev:
             suffixes.append("rev")
-        if s_opts.pin:
+        if s_opts.type.is_pinned:
             suffixes.append("pin")
-        if s_opts.alignz:  # aligning along OZ
+        if self.options.flag.alignz:  # aligning along OZ
             suffixes.append("az")
 
         if s_opts.origin is not ShapeOrigin.COG:  # non-default origin
@@ -245,7 +243,7 @@ class WriterHandler:
         # Remark / comment lines from the input file if any
         mol_setname = "-".join(self.options.molecule.names)
         self.rem = f"{pre_rem} coords for molecule set {mol_setname}"
-        if self.options.input.smiles:
+        if self.options.input.is_smiles:
             self.rem += " from SMILES"
 
     def write_output(self, mols_out: List[MoleculeSet], box: Box) -> None:
@@ -258,7 +256,12 @@ class WriterHandler:
 
 class ReaderHandler:
     def __init__(self, options: Options, rems_inp: Union[List, None] = None):
+        if not os.path.isfile(options.input.full_path):
+            raise RuntimeError(
+                f"input file not found: '{options.input.full_path}'"
+            )
         self.dfinp = options.input.full_path
+
         self.options = options
         if rems_inp is None:
             self.rems_inp = []
@@ -274,7 +277,7 @@ class ReaderHandler:
             self.mols_in,
             self.box.gbox,
             tuple(self.options.molecule.names),
-            tuple(self.options.molecule.molids),
+            tuple(self.options.molecule.ids),
         )
 
         hbox = 0.0
@@ -289,8 +292,7 @@ class ReaderHandler:
 
             self.box.cbox = np.array(self.box.gbox)
 
-            self.options.shape.inpbox = True
-            if not self.options.shape.inpbox:
+            if not self.box.gbox:
                 self.box.gbox[0] = 0.0
                 self.box.gbox[1] = 0.0
                 self.box.gbox[2] = 0.0
@@ -374,7 +376,7 @@ class ReaderHandler:
             self.mols_in,
             self.box.gbox,
             tuple(self.options.molecule.names),
-            tuple(self.options.molecule.molids),
+            tuple(self.options.molecule.ids),
             lenscale=0.1,
         )
         # AB: Now the coords are rescaled upon reading from PDB file
@@ -404,19 +406,19 @@ class ReaderHandler:
 
     def read_input(self, box: Box) -> List[MoleculeSet]:
         self.box = box
-        if self.options.input.file[-4:] == SGRO:
+        if self.options.input.is_gro:
             self._read_sgro()
-        elif self.options.input.file[-4:] == SXYZ:
+        elif self.options.input.is_xyz:
             self._read_sxyz()
         elif (
-            self.options.input.file[:6] == CONFIG_BASE
-            or self.options.input.file[-4:] == SDLP
-            or self.options.input.file[-4:] == SDLM
+            self.options.input.is_config
+            or self.options.input.is_dlp
+            or self.options.input.is_dlm
         ):
             self._read_config()
-        elif self.options.input.file[:5] == FIELD_BASE:
+        elif self.options.input.is_field:
             self._read_field()
-        elif self.options.input.file[-4:] == SPDB:
+        elif self.options.input.is_pdb:
             self._read_spdb()
         else:
             logger.error(
@@ -465,11 +467,11 @@ class StructurePlacer:
 
     def place(self) -> None:
         # AB: Rescale to nm and get Rcom & Rcog for the entire molecular system
-        if self.options.input.smiles:
+        if self.options.input.is_smiles:
             # MS: convert angstroms used for SMILES creation to appropriate lengthscale for
             #     required output file - nm for GRO files, DPD lengthscales for DL_MESO CONFIG
             #     (lenscale will retain angstroms for xyz, PDB and DL_POLY CONFIG)
-            if self.options.output.file[-4:] == SGRO:
+            if self.options.output.is_gro:
                 rcom, rcog = self.molsys.getRvecsScaled(
                     rscale=0.1, isupdate=True
                 )
@@ -479,7 +481,7 @@ class StructurePlacer:
                 rcom, rcog = self.molsys.getRvecsScaled(
                     rscale=0.1 * self.rlen, isupdate=True
                 )
-        elif self.options.output.file[-4:] != SGRO:
+        elif not self.options.output.is_gro:
             # MS: if not using GRO file as output, convert nm to angstroms
             #     (xyz, PDB, DL_POLY CONFIG) or DPD lengthscales (DL_MESO CONFIG)
             lenscale = self.options.shape.ldpd
@@ -606,6 +608,11 @@ class StructurePlacer:
 
 class Generator:
     def __init__(self, options: Options):
+        if not options.attributes_are_valid:
+            raise ValueError(
+                "Cannot use options with invalid attributes to "
+                "instantiate a Generator"
+            )
         self.writer_handler = WriterHandler(options)
         self.reader_handler = ReaderHandler(options)
         self.box = Box([], [])
@@ -618,17 +625,17 @@ class Generator:
         )
 
         if not options.shape.type.is_smiles:
-            for i in range(options.molecule.npick):
-                self.mols_out.append(
-                    MoleculeSet(
-                        i, 0, sname=options.molecule.names[i], stype="output"
-                    )
+            for idx, name in enumerate(options.molecule.names):
+                new_set = MoleculeSet(
+                    idx,
+                    0,
+                    sname=name,
+                    stype="output",
                 )
-                logger.info(
-                    f"Added {self.mols_out[i]} to the output list of species\n"
-                )
+                self.mols_out.append(new_set)
+                logger.info(f"Added {new_set} to the output list of species\n")
 
-    def __guess_bonds(self) -> None:
+    def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
         logger.info(
@@ -766,8 +773,10 @@ class Generator:
                 axyz_inc.append(axyz_inp[ia])
                 for isf in range(self.options.molecule.msurf):
                     mplace = 1
-                    if len(self.options.molecule.norm_fracs) > 0:
-                        mplace = len(self.options.molecule.norm_fracs[isf])
+                    if len(self.options.molecule.cumulative_fracs) > 0:
+                        mplace = len(
+                            self.options.molecule.cumulative_fracs[isf]
+                        )
                     if latms == 1:
                         logger.info(
                             f"\n... generating layer {isf} with mplace = {mplace} ..."
@@ -790,13 +799,15 @@ class Generator:
                     m = 0
                     if mplace > 1:
                         frnd = random.random()
-                        while frnd > self.options.molecule.norm_fracs[0][m]:
+                        while (
+                            frnd > self.options.molecule.cumulative_fracs[0][m]
+                        ):
                             m += 1
 
                     self.mols_in[m][0].alignBoneToVec(
                         tvec,
-                        is_flatxz=self.options.shape.fxz,
-                        is_invert=self.options.shape.rev,
+                        is_flatxz=self.options.flag.fxz,
+                        is_invert=self.options.flag.rev,
                         be_verbose=True,
                     )
                     self.options.molecule.mint = []
@@ -904,10 +915,10 @@ class Generator:
 
         self.box.cbox = np.array(self.box.gbox)
 
-    def _gen_ball(self, ovec: Vec3, isvesicle: bool = False) -> None:
+    def _gen_ball(self, ovec: Vec3) -> None:
         ballO = Ball(
-            isvesicle=isvesicle,
-            layers=self.options.shape.layers,
+            isvesicle=self.options.shape.type.is_vesicle,
+            layers=self.options.shape.layers.as_list,
             rint=self.options.shape.cavr,
             dmin=self.options.shape.dmin,
             ovec=ovec,
@@ -921,20 +932,20 @@ class Generator:
         ):
             ballO.makeRings(
                 nlring=self.options.shape.lring,
-                frcl=self.options.molecule.norm_fracs,
+                frcl=self.options.molecule.cumulative_fracs,
                 fill=self.options.shape.fill.name.lower(),
-                is_flatxz=self.options.shape.fxz,
-                is_invert=self.options.shape.rev,
-                is_pinned=self.options.shape.pin,
+                is_flatxz=self.options.flag.fxz,
+                is_invert=self.options.flag.rev,
+                # is_pinned=self.options.shape.type.is_pinned,
             )
 
         elif self.options.shape.fill is Fill.FIBO:
             ballO.makeFibo(
                 nmols=self.options.shape.nmols,
-                frcl=self.options.molecule.norm_fracs,
-                is_flatxz=self.options.shape.fxz,
-                is_invert=self.options.shape.rev,
-                is_pinned=self.options.shape.pin,
+                frcl=self.options.molecule.cumulative_fracs,
+                is_flatxz=self.options.flag.fxz,
+                is_invert=self.options.flag.rev,
+                # is_pinned=self.options.shape.type.is_pinned,
             )
 
         self._calc_mols_num()
@@ -949,6 +960,9 @@ class Generator:
                 f"\nInconsistent Nmols = {ballO.getNmols()} != "
                 f"{self.mol_total_count} !.."
             )
+
+        if not self.box.gbox:
+            self.box.gbox = [0.0, 0.0, 0.0]
 
         bmax = max(self.box.gbox[:3])
         for j in range(min(3, len(self.box.gbox))):
@@ -965,9 +979,9 @@ class Generator:
         )
         shape.makeNew(
             nlring=self.options.shape.lring,
-            frcs=self.options.molecule.norm_fracs,
-            is_flatxz=self.options.shape.fxz,
-            is_invert=self.options.shape.rev,
+            frcs=self.options.molecule.cumulative_fracs,
+            is_flatxz=self.options.flag.fxz,
+            is_invert=self.options.flag.rev,
         )
 
         self._calc_mols_num()
@@ -977,22 +991,24 @@ class Generator:
         shape = Bilayer(
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
-            nside=self.options.shape.nside,
+            nside=self.options.membrane.nside,
         )
-        shape.make(zsep=self.options.shape.zsep, dmin=self.options.shape.dmin)
+        shape.make(
+            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin
+        )
 
     def _gen_lattice(self) -> None:
         shape = Lattice(
-            nx=self.options.shape.nlatx,
-            ny=self.options.shape.nlaty,
-            nz=self.options.shape.nlatz,
+            nx=self.options.lattice.nlatx,
+            ny=self.options.lattice.nlaty,
+            nz=self.options.lattice.nlatz,
         )
         shape.make(
-            gbox=self.gbox,
+            gbox=self.box.gbox,
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
-            alpha=self.options.shape.alpha,
-            theta=self.options.shape.theta,
+            alpha=self.options.angle.alpha,
+            theta=self.options.angle.theta,
             hbuf=self.options.shape.slv_buff,
             ishape=self.options.shape.type.ishape,
         )
@@ -1007,12 +1023,12 @@ class Generator:
         )
 
         shape.makeNew(
-            alpha=self.options.shape.alpha,
-            theta=self.options.shape.theta,
+            alpha=self.options.angle.alpha,
+            theta=self.options.angle.theta,
             nmols=self.options.shape.lring,
-            frcs=self.options.molecule.norm_fracs,
-            is_flatxz=self.options.shape.fxz,
-            is_invert=self.options.shape.rev,
+            frcs=self.options.molecule.cumulative_fracs,
+            is_flatxz=self.options.flag.fxz,
+            is_invert=self.options.flag.rev,
         )
 
     def _backbone_director(self):
@@ -1084,7 +1100,7 @@ class Generator:
                 else:
                     mend = mol_opts.mint[m]
 
-                isBackOrder = self.options.shape.rev
+                isBackOrder = self.options.flag.rev
                 if mend < mbeg:
                     isBackOrder = not isBackOrder
                     mend = mol_opts.mext[m]
@@ -1095,14 +1111,10 @@ class Generator:
                     self.mols_in[m][n].setBoneEnd(mend)
                     self.mols_in[m][n].setBoneOrder(isBackOrder)
 
-            mpick = mol_opts.npick - 1
-            if self.options.shape.random:
-                mpick = -mpick
-            logger.info(
+            logger.debug(
                 f"Setting molecule 'bone' indices: {mol_opts.mint} ... {mol_opts.mext} ->  "
                 f"{str([mol.getBoneInt() for mols in self.mols_in for mol in mols])} ... "
-                f"{str([mol.getBoneExt() for mols in self.mols_in for mol in mols])} & "
-                f"({mol_opts.npick} / {mpick})\n"
+                f"{str([mol.getBoneExt() for mols in self.mols_in for mol in mols])} \n"
             )
 
     def _generate_from_molset(
@@ -1124,7 +1136,7 @@ class Generator:
             self._calc_mols_num()
 
         elif self.options.shape.type.is_vesicle:
-            self._gen_ball(ovec, isvesicle=True)
+            self._gen_ball(ovec)
 
         elif self.options.shape.type.is_ball:
             self._gen_ball(ovec)
@@ -1162,8 +1174,14 @@ class Generator:
 
     def generate_smiles(self):
         """Modifies mols_out"""
-        if not self.options.input.smiles:
-            logger.error("Can't generate smiles with non-smiles input")
+        if not self.options.input.is_smiles:
+            raise ValueError("Can't generate smiles with non-smiles input")
+        elif not self.options.shape.type.is_smiles:
+            raise ValueError(
+                f"Unsupported input file-name: '{self.options.input.file}' "
+                f"for shape '{self.options.shape.type}' - try "
+                "'-i smiles.sml -s smiles' ...\n"
+            )
         # SMILES style input for molecules to be generated from scratch
         smiles = []
         snames = []
@@ -1176,7 +1194,7 @@ class Generator:
             snames,
             self.box.gbox,
             self.options.molecule.names,
-            self.options.molecule.molids,
+            self.options.molecule.ids,
         )  # , verbose=True)
 
         # if options.output.ext == SGRO:
@@ -1223,7 +1241,7 @@ class Generator:
                             sdkinks=self.options.molecule.dbkinks,
                             putHatoms=True,
                             withTopology=False,  # True,
-                            alignZ=self.options.shape.alignz,
+                            alignZ=self.options.flag.alignz,
                             verbose=False,
                         )
                     )
@@ -1318,7 +1336,7 @@ class Generator:
                 f"(isMassElems = {molsys.isMassElems})"
             )
 
-        # if options.input.file[-4:] == SGRO:
+        # if options.input.is_gro:
         # rcom, rcog = molsys.getRvecs(isupdate=True)
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
@@ -1472,9 +1490,9 @@ class Generator:
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.box.cbox)
-        print(f"\nMolSys *PBC* Rcom = {rpbc} - total")
+        logger.info(f"\nMolSys *PBC* Rcom = {rpbc} - total")
         rpbc = molsys.getRcogPBC(self.box.cbox)
-        print(f"MolSys *PBC* Rcog = {rpbc} - total")
+        logger.info(f"MolSys *PBC* Rcog = {rpbc} - total")
 
         inpName = self.options.input.file[:-4]
         sframe = ""

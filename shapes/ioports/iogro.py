@@ -15,14 +15,14 @@ The module contains class groFile(ioFile)
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -81,9 +81,25 @@ class groFile(ioFile):
     # end of __init__()
 
     @timing
-    def readInMolsTot(self, rems=[], mols=[], box=[], lenscale=1.0):
+#    def readInMolsTot(self, rems=[], mols=[], box=[],
+    def readInMolsTot(self, rems: list = None, mols: list = None, box: list or Vec3 = None,
+                      lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMolsTot(): Ready for reading GRO file '{self._fname}' ...")
@@ -198,6 +214,8 @@ class groFile(ioFile):
                                                     arvec=lenscale*Vec3(float(latm[0]),
                                                                         float(latm[1]),
                                                                         float(latm[2]))))
+
+            # AB: the outputs below were mostly for testing purposes
             # if nmols <= nout:
             #     print(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -255,14 +273,31 @@ class groFile(ioFile):
                   f"natms = {natms} / {matms}, "
                   f"frame = {self._lfrm}\n",
                   flush=True)
-
+        if is_close:
+            self.close()
         return (ierr == 0)
     # end of readInMolsTot()
 
     @timing
-    def readInMols(self, rems=[], mols=[], box=[], resnames=(), resids=(), lenscale=1.0):
+#    def readInMols(self, rems=[], mols=[], box=[],
+    def readInMols(self, rems: list = None, mols: list = None, box: list = None,
+                   resnames=(), resids=(), lenscale=1.0, is_close=True):
         # AB: read in only the specified species (resnames) from the .gro file
         # AB: here the .gro file is read line by line
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): "
@@ -397,6 +432,8 @@ class groFile(ioFile):
                                                             arvec=lenscale*Vec3(float(latm[0]),
                                                                                 float(latm[1]),
                                                                                 float(latm[2]))))
+
+                    # AB: the outputs below were mostly for testing purposes
                     # if nmols <= nout:
                     #     print(f"{self.__class__.__name__}.readInMols(): "
                     #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
@@ -467,13 +504,30 @@ class groFile(ioFile):
             #       f"File '{self._fname}' successfully read: "
             #       f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
             #       flush=True)
-
+        if is_close:
+            self.close()
         return (ierr == 0)
     # end of readInMols()
 
     @timing
-    def writeOutMols(self, rem, gbox, mols, lenscale=1.0):
+#    def writeOutMols(self, rem, gbox, mols, lenscale=1.0):
+    def writeOutMols(self, rem: str = None, gbox: list or Vec3 or np.ndarray = None,
+                     mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
+
+        if rem is None:
+            rem = ""
+        elif not isinstance(rem, str):
+            raise TypeError(f"Invalid type for 'rem' list ; {type(rem)}")
+        if gbox is None:
+            gbox = []
+        elif not (isinstance(gbox, list) or isinstance(gbox, Vec3) or isinstance(gbox, np.ndarray)):
+            raise TypeError(f"Invalid type for 'gbox' list ; {type(gbox)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self._is_open:
             self.open(fmode='w')
             print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing GRO file '{self._fname}' ...")
@@ -495,7 +549,11 @@ class groFile(ioFile):
         # print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
         #       f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
-        gbox  = Vec3(*gbox[:3])*lenscale
+        if isinstance(gbox, Vec3):
+            gbox[:3] = gbox[:3]*lenscale
+        else:
+            gbox = Vec3(*gbox[:3])*lenscale
+
         hbox  = gbox*0.5
         ierr  = 0
         nlines = 0
@@ -548,6 +606,7 @@ class groFile(ioFile):
                   f"successfully written: lines = {nlines}, "
                   f"nmols = {resid}, "
                   f"natms = {natms} / {nout}\n")
+        self.close()
         return (ierr == 0)
     # end of writeOutMols()
 

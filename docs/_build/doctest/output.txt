@@ -1,4 +1,4 @@
-Results of doctest builder run on 2025-05-12 16:05:52
+Results of doctest builder run on 2025-05-12 16:41:11
 =====================================================
 
 Document: basics

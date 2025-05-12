@@ -247,8 +247,8 @@ def main():
     psf_file = args["--out"] or "output.psf"
 
     if not pdb_file:
-            print("ERROR: Cannot open/find PDB file")
-            return
+        print("ERROR: Cannot open/find PDB file")
+        return
 
     rtf_files = ["toppar/top_all36_lipid.rtf", "toppar/top_all36_water_ions.rtf"]
 

@@ -279,7 +279,7 @@ def main (pdb_file, topology):
     nmol = math.ceil(rho*volume)
     zmax_water_top = max_z + float(zlayer)
     zmin_water_bottom = min_z - float(zlayer)
-    L = np.asfarray([dimx, dimy, dimz], np.double)
+    L = np.asarray([dimx, dimy, dimz], np.double)
     box = L * np.eye(3)
     Ncell = (L // rcut).astype(int)
     lc = {}

@@ -318,30 +318,30 @@ class Smiles(object):
     """
 
     _features = ['bonds', #'sbonds',
-                  'dbonds',
-                  'tbonds',
-                  'qbonds',
-                  'nobond',
-                  'elements',
-                  'branches',
-                  'rings',
-                  'charges',
-                  'hccw',
-                  'hcw',
-                  'runits']
+                 'dbonds',
+                 'tbonds',
+                 'qbonds',
+                 'nobond',
+                 'elements',
+                 'branches',
+                 'rings',
+                 'charges',
+                 'hccw',
+                 'hcw',
+                 'runits']
     
-    _criteria = ["-\/:",
-                  '=',
-                  '#',
-                  '$',
-                  '.',
-                  '[]',
-                  '()',
-                  '0123456789',
-                  '@',
-                  '@@',
-                  '+-',
-                  '{}']
+    _criteria = [r"-\/:",
+                 '=',
+                 '#',
+                 '$',
+                 '.',
+                 '[]',
+                 '()',
+                 '0123456789',
+                 '@',
+                 '@@',
+                 '+-',
+                 '{}']
 
     def __init__(self, smile: str = '', name: str = ''):
         #self.natoms = natoms

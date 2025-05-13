@@ -842,7 +842,7 @@ def main():
     # link cells to check solvent particles are not assigned
     # too close to beads in structure
     
-    L = np.asfarray([dimx, dimy, dimz], np.double)
+    L = np.asarray([dimx, dimy, dimz], np.double)
     box = L * np.eye(3)
     Ncell = (L // rcut).astype(int)
     lc = {}
@@ -853,7 +853,7 @@ def main():
     # put particles from structure into cells
     
     xyz = [x[:][2:5] for x in particledata]
-    xyz = np.asfarray(xyz, np.double)
+    xyz = np.asarray(xyz, np.double)
     N = len(xyz)
     for i in range(N):
         num = (xyz[i] + 0.5*L) // Lx % Ncell

@@ -669,7 +669,7 @@ def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, nu
     
     return nsyst, nusyst, keytrj, speciesprop, moleculeprop, particleprop, framesize, headerpos
 
-@timing
+# @timing
 def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj):
     """Reads trajectory frame from DL_MESO_DPD HISTORY file"""
     
@@ -970,10 +970,12 @@ def main():
             # and print to screen for current timestep
             if pca:
                 so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
-                print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
+                if frame % 10 == 0:
+                    print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
             else:
                 so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
-                print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
+                if frame % 10 == 0:
+                    print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
             times.append(0.001*time*tscale)
             rg_all.append(rgyr)
             rg_x.append(rgx)

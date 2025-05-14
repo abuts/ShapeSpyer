@@ -374,8 +374,14 @@ class groFile(ioFile):
                                (resname == 'ANY' and resix in resids)
 
                     if is_molin:
+
                         if is_another:
                         # AB: a species with a name different from the previous one
+
+                            if nmols > 0:
+                                print(f"{self.__class__.__name__}.readInMols(): In total {nmols + 1} '{resnp}' "
+                                      f"molecule(s) of {natms} atom(s) found ... ")
+
                             if len(molnm) > 0 and resnm in molnm:
                                 # AB: a previously encountered molecular species
                                 mspec = molnm.index(resnm)
@@ -386,31 +392,32 @@ class groFile(ioFile):
                                       flush=True)
                             else:
                             # AB: another molecular species encountered
-                                print(f"{self.__class__.__name__}.readInMols(): "
-                                      f"Adding new molecular species "
-                                      f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}",
-                                      flush=True)
                                 molnm.append(resnm)
                                 if natms > 0:
                                     mnatm.append(natms)
+                                    natms = 0
                                 mnmol.append(nmols)
                                 nmols = 0
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
+                                print(f"{self.__class__.__name__}.readInMols(): "
+                                      f"Adding new molecular species "
+                                      f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}",
+                                      flush=True)
                         else:
                             nmols += 1
                         mols[mspec-1].addItem(Molecule(nmols, resnm, 'input'))
                         mlast  = len(mols[mspec-1].items)-1
                         mmols += 1
 
-                    if is_another and natms > 0:
-                        # AB: assuming that the species is finished when resname changes
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"In total {nmols + 1} '{resnp}' "
-                              f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
-                              flush=True)
-                        mnatm.append(natms)
-                        natms = 0
+                    # if is_another and natms > 0:
+                    #     # AB: assuming that the species is finished when resname changes
+                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #           f"In total {nmols + 1} '{resnp}' "
+                    #           f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
+                    #           flush=True)
+                    #     mnatm.append(natms)
+                    #     natms = 0
 
                 if is_molin:
                     natms += 1

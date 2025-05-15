@@ -7477,6 +7477,34 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6fe35ee-48c2-46f9-9f19-9390e137f316">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Installation-of-Shapespyer-from-the-Gitlab-repository:">Installation of Shapespyer from the Gitlab repository:<a class="anchor-link" href="#Installation-of-Shapespyer-from-the-Gitlab-repository:">¶</a></h2><hr/>
+<h4>In the browser navigate to <a href="https://gitlab.com/simnavi/shapespyer">https://gitlab.com/simnavi/shapespyer</a> and click on the <span style="background-color: #0070CC;"><font color="white">' code '</font></span> button.</h4>
+<h4 id="Under-the-drop-down-menu-Download-source-code-select-the-preferred-format-(e.g.-zip-or-tar.gz).-Upon-downloading,-unpack-the-archive-somewhere-conventient,-e.g.-in-your-user-$HOME-or-into-the-Desktop-folder-(use-'unzip'-or-'tar--xvf'-in-a-terminal).">Under the drop-down menu <strong>Download source code</strong> select the preferred format (e.g. <code>zip</code> or <code>tar.gz</code>). Upon downloading, unpack the archive somewhere conventient, e.g. in your user <code>$HOME</code> or into the <code>Desktop</code> folder (use <code>'unzip'</code> or <code>'tar -xvf'</code> in a terminal).<a class="anchor-link" href="#Under-the-drop-down-menu-Download-source-code-select-the-preferred-format-(e.g.-zip-or-tar.gz).-Upon-downloading,-unpack-the-archive-somewhere-conventient,-e.g.-in-your-user-$HOME-or-into-the-Desktop-folder-(use-'unzip'-or-'tar--xvf'-in-a-terminal).">¶</a></h4><ul>
+<li><h4 id="Alternatively,-you-can-clone-the-entire-git-repository-by-typing-in-the-command-line-(in-a-terminal):">Alternatively, you can clone the entire <code>git</code> repository by typing in the command line (in a terminal):<a class="anchor-link" href="#Alternatively,-you-can-clone-the-entire-git-repository-by-typing-in-the-command-line-(in-a-terminal):">¶</a></h4><h4 id="git-clone-https://gitlab.com/simnavi/shapespyer.git"><code>git clone https://gitlab.com/simnavi/shapespyer.git</code><a class="anchor-link" href="#git-clone-https://gitlab.com/simnavi/shapespyer.git">¶</a></h4></li>
+<li><h4 id="Do-the-cloning-from-within-the-folder-where-you-want-the-source-code-to-reside-($HOME-or-Desktop)!">Do the cloning from within the folder where you want the source code to reside (<code>$HOME</code> or <code>Desktop</code>)!<a class="anchor-link" href="#Do-the-cloning-from-within-the-folder-where-you-want-the-source-code-to-reside-($HOME-or-Desktop)!">¶</a></h4></li>
+</ul>
+<h4 id="Either-way-you-should-have-obtained-(created)-the-directory-'shapespyer'-with-the-entire-codebase-in-it.">Either way you should have obtained (created) the directory <code>'shapespyer'</code> with the entire codebase in it.<a class="anchor-link" href="#Either-way-you-should-have-obtained-(created)-the-directory-'shapespyer'-with-the-entire-codebase-in-it.">¶</a></h4><ul>
+<li><h4 id="You-need-to-create-a-virtual-environment-to-properly-install-the-package-with-all-its-dependencies-in-one-place:">You need to <strong>create a virtual environment</strong> to properly install the package with all its dependencies in one place:<a class="anchor-link" href="#You-need-to-create-a-virtual-environment-to-properly-install-the-package-with-all-its-dependencies-in-one-place:">¶</a></h4><h4 id="virtualenv-shenv"><code>virtualenv shenv</code><a class="anchor-link" href="#virtualenv-shenv">¶</a></h4><h4 id="or">or<a class="anchor-link" href="#or">¶</a></h4><h4 id="python3--m-venv-shenv"><code>python3 -m venv shenv</code><a class="anchor-link" href="#python3--m-venv-shenv">¶</a></h4><h4 id="Either-command-will-create-a-subdirectory-'shenv'-in-the-current-directory-(possibly-but-NOT-recommended-in-'shapespyer').">Either command will create a subdirectory <code>'shenv'</code> in the current directory (possibly <em>but NOT recommended</em> in <code>'shapespyer'</code>).<a class="anchor-link" href="#Either-command-will-create-a-subdirectory-'shenv'-in-the-current-directory-(possibly-but-NOT-recommended-in-'shapespyer').">¶</a></h4></li>
+<li><h4 id="Check-that-you-are-using-'shenv'-now:">Check that you are using <code>'shenv'</code> now:<a class="anchor-link" href="#Check-that-you-are-using-'shenv'-now:">¶</a></h4><h4 id="pip--V"><code>pip -V</code><a class="anchor-link" href="#pip--V">¶</a></h4></li>
+</ul>
+<h4 id="By-now-you-must-be-ready-to-install-the-package-itself.">By now you must be ready to install the package itself.<a class="anchor-link" href="#By-now-you-must-be-ready-to-install-the-package-itself.">¶</a></h4><ul>
+<li><h4 id="Change-to-'shapespyer'-directory-in-the-terminal-and-enter:">Change to <code>'shapespyer'</code> directory in the terminal and enter:<a class="anchor-link" href="#Change-to-'shapespyer'-directory-in-the-terminal-and-enter:">¶</a></h4><h4 id="source-./pip-install.bsh-$(pwd)"><code>source ./pip-install.bsh $(pwd)</code><a class="anchor-link" href="#source-./pip-install.bsh-$(pwd)">¶</a></h4></li>
+</ul>
+<h4 id="It-is-important-to-type-'$(pwd)'-(not-'.'-nor-'./'),-because-it-needs-to-expand-into-the-absolute-path-so-that-all-the-scritps-can-be-found-from-anywhere-within-your-workspace!"><strong>It is important to type <code>'$(pwd)'</code></strong> (not <code>'.'</code> nor <code>'./'</code>), because it needs to expand into the absolute path so that all the scritps can be found from anywhere within your workspace!<a class="anchor-link" href="#It-is-important-to-type-'$(pwd)'-(not-'.'-nor-'./'),-because-it-needs-to-expand-into-the-absolute-path-so-that-all-the-scritps-can-be-found-from-anywhere-within-your-workspace!">¶</a></h4><ul>
+<li><h4 id="Wait-for-the-installation-to-comlete...-it-may-take-a-few-minutes-due-to-downloading-and-installing-all-the-dependences-(additional-packages).">Wait for the installation to comlete... it may take a few minutes due to downloading and installing all the dependences (additional packages).<a class="anchor-link" href="#Wait-for-the-installation-to-comlete...-it-may-take-a-few-minutes-due-to-downloading-and-installing-all-the-dependences-(additional-packages).">¶</a></h4></li>
+<li><h4 id="When-the-command-line-becomes-available-again,-check-if-the-package-has-been-installed-correctly-by-entering:">When the command line becomes available again, check if the package has been installed correctly by entering:<a class="anchor-link" href="#When-the-command-line-becomes-available-again,-check-if-the-package-has-been-installed-correctly-by-entering:">¶</a></h4><h4 id="shape.py--h"><code>shape.py -h</code><a class="anchor-link" href="#shape.py--h">¶</a></h4><h4 id="The-full-help-screen-for-the-script-should-appear.">The full help screen for the script should appear.<a class="anchor-link" href="#The-full-help-screen-for-the-script-should-appear.">¶</a></h4></li>
+<li><h4 id="The-documentation-is-located-in-shapespyer/docs/_build/hmtl-(start-browsing-with-index.html),-but-also-in-Shapespyer_html.zip-which-can-be-extracted-and-unpacked-externally-(recommended).">The documentation is located in <code>shapespyer/docs/_build/hmtl</code> (start browsing with <code>index.html</code>), but also in <code>Shapespyer_html.zip</code> which can be extracted and unpacked externally (recommended).<a class="anchor-link" href="#The-documentation-is-located-in-shapespyer/docs/_build/hmtl-(start-browsing-with-index.html),-but-also-in-Shapespyer_html.zip-which-can-be-extracted-and-unpacked-externally-(recommended).">¶</a></h4></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=701af5d4-681a-42dd-8c00-f8870bb23442">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7528,7 +7556,7 @@ but also seeding coordinate files for ionic species (e.g. <code>single_ion*.gro<
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6fe35ee-48c2-46f9-9f19-9390e137f316">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3880cb5d-176e-4963-8bac-39dadd589ba2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7867,11 +7895,12 @@ Box
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>config_SDS_smiles.gro  ref-equil-ball	      SDS_Tutorials_nbooksW.tgz
-inp		       ref-equil-ball.tar.xz  shape_SDS_smiles.log
-input-dump.yaml        ref-out		      usr-ball
-jnbooks.tar.xz	       SDS_Tutorial_1w.ipynb  usr-out
-Jnbs0		       SDS_Tutorial_2w.ipynb
+<pre>config_SDS_smiles.gro  ref-equil-ball	      SDS_Tutorial_2w.ipynb
+inp		       ref-equil-ball.tar.xz  SDS_Tutorials_nbooksW.tgz
+input-dump.yaml        ref-out		      shape_SDS_smiles.log
+jnbooks.tar.xz	       SDS_Tutorial_1w.html   usr-ball
+Jnbs0		       SDS_Tutorial_1w.ipynb  usr-out
+JnbsW		       SDS_Tutorial_2w.html
 </pre>
 </div>
 </div>
@@ -8148,11 +8177,11 @@ groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMolsTot(): File 'inp/SDS-single1.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
-function:readInMols() took: 0.00035309791564941406 sec
+function:readInMols() took: 0.00028634071350097656 sec
 
 WARNING! utils.py._backbone_director:1039:: The number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
 WARNING! utils.py._backbone_director:1047:: The number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
-function:updateRvecs() took: 0.0016789436340332031 sec
+function:updateRvecs() took: 0.0012831687927246094 sec
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-2.58357573930394, -2.6161720549773837, -0.43632217115087] @ (340, 466, 25)
@@ -8160,12 +8189,12 @@ MolecularSystem.getDims(): min_xyz, min_ids = [2.634126834454591, 2.623221569107
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
 
-function:updateRvecs() took: 0.0051114559173583984 sec
+function:updateRvecs() took: 0.0055544376373291016 sec
 
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
 
-function:updateRvecs() took: 0.0052640438079833984 sec
+function:updateRvecs() took: 0.006093263626098633 sec
 
 groFile.writeOutMols(): Ready for writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): Writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' from line # 0 with 630 atoms in total ...
@@ -8182,7 +8211,7 @@ groFile.writeOutMols(): Appending molecule '10SDS' to file 'usr-out/config1_SDS_
 groFile.writeOutMols(): Appending molecule '15SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): File 'usr-out/config1_SDS_ring_lr15.gro' successfully written: lines = 633, nmols = 15, natms = 630 / 630
 
-function:writeOutMols() took: 0.007385969161987305 sec
+function:writeOutMols() took: 0.0031003952026367188 sec
 
 </pre>
 </div>

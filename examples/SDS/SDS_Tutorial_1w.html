@@ -7895,12 +7895,20 @@ Box
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<<<<<<< HEAD:examples/SDS/SDS_Tutorial_1w.html
 <pre>config_SDS_smiles.gro  ref-equil-ball	      SDS_Tutorial_2w.ipynb
 inp		       ref-equil-ball.tar.xz  SDS_Tutorials_nbooksW.tgz
 input-dump.yaml        ref-out		      shape_SDS_smiles.log
 jnbooks.tar.xz	       SDS_Tutorial_1w.html   usr-ball
 Jnbs0		       SDS_Tutorial_1w.ipynb  usr-out
 JnbsW		       SDS_Tutorial_2w.html
+=======
+<pre>config_SDS_smiles.gro  ref-equil-ball	      SDS_Tutorials_nbooksW.tgz
+inp		       ref-equil-ball.tar.xz  shape_SDS_smiles.log
+input-dump.yaml        ref-out		      usr-ball
+jnbooks.tar.xz	       SDS_Tutorial_1w.ipynb  usr-out
+Jnbs0		       SDS_Tutorial_2w.ipynb
+>>>>>>> main:examples/SDS/SDS_Tutorial_1.html
 </pre>
 </div>
 </div>
@@ -8177,17 +8185,26 @@ groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMolsTot(): File 'inp/SDS-single1.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
+<<<<<<< HEAD:examples/SDS/SDS_Tutorial_1w.html
 function:readInMols() took: 0.00028634071350097656 sec
 
 WARNING! utils.py._backbone_director:1039:: The number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
 WARNING! utils.py._backbone_director:1047:: The number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
 function:updateRvecs() took: 0.0012831687927246094 sec
+=======
+function:readInMols() took: 0.00035309791564941406 sec
+
+WARNING! utils.py._backbone_director:1039:: The number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1047:: The number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
+function:updateRvecs() took: 0.0016789436340332031 sec
+>>>>>>> main:examples/SDS/SDS_Tutorial_1.html
 
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-2.58357573930394, -2.6161720549773837, -0.43632217115087] @ (340, 466, 25)
 MolecularSystem.getDims(): min_xyz, min_ids = [2.634126834454591, 2.623221569107036, 0.07787779439873965] @ (4, 172, 3)
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
+<<<<<<< HEAD:examples/SDS/SDS_Tutorial_1w.html
 
 function:updateRvecs() took: 0.0055544376373291016 sec
 
@@ -8195,6 +8212,15 @@ function:updateRvecs() took: 0.0055544376373291016 sec
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
 
 function:updateRvecs() took: 0.006093263626098633 sec
+=======
+
+function:updateRvecs() took: 0.0051114559173583984 sec
+
+
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
+
+function:updateRvecs() took: 0.0052640438079833984 sec
+>>>>>>> main:examples/SDS/SDS_Tutorial_1.html
 
 groFile.writeOutMols(): Ready for writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): Writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' from line # 0 with 630 atoms in total ...
@@ -8211,7 +8237,11 @@ groFile.writeOutMols(): Appending molecule '10SDS' to file 'usr-out/config1_SDS_
 groFile.writeOutMols(): Appending molecule '15SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): File 'usr-out/config1_SDS_ring_lr15.gro' successfully written: lines = 633, nmols = 15, natms = 630 / 630
 
+<<<<<<< HEAD:examples/SDS/SDS_Tutorial_1w.html
 function:writeOutMols() took: 0.0031003952026367188 sec
+=======
+function:writeOutMols() took: 0.007385969161987305 sec
+>>>>>>> main:examples/SDS/SDS_Tutorial_1.html
 
 </pre>
 </div>

@@ -17,7 +17,7 @@ setup(name = 'Shapespyer',
       url = "https://gitlab.com/simnavi/shapespyer",
       license = "BSD-3-Clause",
       keywords = "soft matter simulation molecular biomolecular structure self-assembly cluster analysis gyration",
-      install_requires = ['numpy', 'matplotlib', 'pyyaml', 'docopt', 'pytest', 'pytest-mock', 'nglview', 'jupyter', 'ipywidgets'],
+      install_requires = ['numpy', 'matplotlib', 'pyyaml', 'docopt', 'pytest', 'pytest-mock', 'nglview', 'jupyter', 'ipywidgets', 'mdtraj', 'tqdm'],
       classifiers=[
         "Development Status :: 7 - Beta"
         "Intended Audience :: Science/Research"

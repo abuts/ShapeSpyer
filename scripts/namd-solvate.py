@@ -129,6 +129,8 @@ def calculate_n_ions(saltconc, volume):
 @timing
 def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutralise=False, cation='NA', anion='CL'):
     # Replace water molecules with the required ions, assigning them the water oxygen coordinates
+    if os.path.exists(output_filename):
+        os.remove(output_filename)
     dict_ion_string = {
                     'LI': "LIT LIT",
                     'NA': "SOD SOD",
@@ -239,7 +241,7 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 
     # Write or return new_lines as the updated PDB content
     # Write updated lines with new numbering
-    with open(output_filename, 'w') as file:
+    with open(output_filename, 'a') as file:
         for  line in new_lines:
             if line.startswith("ATOM"):
                 atom_index = int(line[6:11].strip())
@@ -283,6 +285,9 @@ def main (pdb_file, topology):
     box = L * np.eye(3)
     Ncell = (L // rcut).astype(int)
     lc = {}
+    # remove previous "solvated.pdb"
+    if os.path.exists(outfile):
+        os.remove(outfile)
     #  create initial grid
     for i in range(Ncell[0]*Ncell[1]*Ncell[2]):
         lc[i] = []

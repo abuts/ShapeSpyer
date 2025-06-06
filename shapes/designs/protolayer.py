@@ -5,7 +5,7 @@
 
 .. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk>
 
-The module contains class Bilayer(object)
+The module contains class Layer(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -20,7 +20,7 @@ The module contains class Bilayer(object)
 #                                                #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#          (Bilayer class and relevant tests)    #
+#          (Layer class and relevant tests)    #
 #                                                #
 ##################################################
 
@@ -47,9 +47,9 @@ from shapes.stage.protomolecule import Molecule
 # from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
 
 
-class Bilayer(object):
+class Layer(object):
     """
-    Class **Bilayer(object)** - generates a set of molecules arranged in a 'bilayer' configuration.
+    Class **Layer(object)** - generates a set of molecules arranged in a 'bilayer' or 'monolayer' configuration.
 
     If `zsep = 0` (default), the two leaflets are separated by distance `dmin` (nm)
     between the *interior* atoms defined by `mint` indices for each species.
@@ -68,6 +68,8 @@ class Bilayer(object):
         spacing in x-y between bilayer molecules
     nside : int
         Number of molecules on each side of the bilayer
+    layer_type: str
+        Layer type ('bilayer' or 'monolayer')
     mols_inp : MoleculeSet list
         A minimal set of *distinct* molecular species (input)
     mols_out : MoleculeSet list
@@ -79,12 +81,14 @@ class Bilayer(object):
         zsep: float = 0.0,
         dmin: float = 0.5,
         nside: int = 0,
+        layer_type: str = None,
         mols_inp: [] = None,
         mols_out: [] = None,
     ):
         self.zsep = zsep
         self.dmin = dmin
         self.nside = nside
+        self.layer_type = layer_type
         self.mols_inp = mols_inp
         self.mols_out = mols_out
         self.zsep = zsep
@@ -100,6 +104,7 @@ class Bilayer(object):
         self,
         zsep: float = 0.0,
         nside: int = 0,
+        layer_type: str = None,
         dmin: float = 0.0,
         mols_inp: [] = None,
         mols_out: [] = None,
@@ -107,12 +112,14 @@ class Bilayer(object):
     ):
         """
         Takes a minimal set of distinct molecules as input and populates
-        a Bilayer object (``self``) with molecules placed accordingly.
+        a Layer object (``self``) with molecules placed accordingly.
 
         :param zsep:
             Z separation within the bilayer to be generated
         :param nside:
             Number of molecules on each side of the XY square
+        :param layer_type:
+            Layer type ('bilayer' or 'monolayer')
         :param dmin:
             Minimum distance (spacing) between molecules in the XY plane
         :param mols_inp:
@@ -220,7 +227,10 @@ class Bilayer(object):
         z_axis = array([0.0, 0.0, 1.0])
         for m in range(len(mols_inp)):
             # AB: get reference atom index
-            mref = mols_inp[m][0].getBoneInt()
+            if layer_type == 'bilayer':
+                mref = mols_inp[m][0].getBoneInt()
+            elif layer_type == 'monolayer':
+                mref = mols_inp[m][0].getBoneExt()
             if isZext:
                 mref = mols_inp[m][0].getBoneExt()
             for n in range(len(mols_inp[m])):
@@ -228,7 +238,10 @@ class Bilayer(object):
                 # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneToVec(z_axis)
                 # AB: get the Z shift
-                z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
+                if layer_type == 'monolayer':
+                    z_mint = -1*zini - (mols_inp[m][n].items[mref].rvec[2])
+                else:
+                    z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
                 # AB: translate the molecule
                 mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
 
@@ -251,7 +264,6 @@ class Bilayer(object):
                     mols_inp_inv[m][n][i].rvec[2] = (
                         inv_vec[2] * mols_inp_inv[m][n][i].rvec[2]
                     )
-
         # create second layer
         self.create_monolayer(nside, dmin, mols_inp_inv, mols_out)
 

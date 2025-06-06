@@ -218,4 +218,59 @@ if [ -f inp/ionized.pdb ]; then
   fi
 fi
 
+
+
+
+############################################
+# TESTS MONOLAYER #
+
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
+
+if [ -f ref/config_POPC_monolayer_ns10_zsep2.pdb ]; then
+
+  echo
+  echo "> namd-setup-psf.py --inp inp/config_POPC_monolayer_ns10_zsep2.pdb --out POPC_monolayer.psf"
+
+  ${OTIME}namd-setup-psf.py --inp inp/config_POPC_monolayer_ns10_zsep2.pdb --out POPC_monolayer.psf
+
+  if [ -f POPC_monolayer.psf ] ; then
+    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep2.psf ]; then
+
+      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep2.psf POPC_monolayer.psf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/POPC-single_POPC_monolayer_ns10_zsep2.psf"
+        echo "./POPC_monolayer.psf"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *psf *diff ./fails/
+        exit 1
+      else
+        echo
+        echo "TEST PASSED"
+      fi
+      rm -v POPC_monolayer.psf
+    else
+      echo
+      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep2.psf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep2.psf
+    fi
+  else
+    echo
+    echo "Output file './POPC_monolayer.psf' not found! - TEST FAILED"
+    echo
+    exit 1
+  fi
+else
+  echo
+  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep2.pdb not found - TEST FAILED"
+  echo "Reference file ref/config_POPC_monolayer_ns10_zsep2.pdb not found - TEST FAILED"
+  echo
+  exit 1
+fi
+
+
 exit 0

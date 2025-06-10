@@ -111,7 +111,10 @@ class WriterHandler:
             pass
         elif (s_opts.type.is_bilayer or s_opts.type.is_monolayer):
             suffixes.append(f"ns{self.options.membrane.nside}")
-            suffixes.append(f"zsep{int(self.options.membrane.zsep)}")
+            sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
+            if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
+                sfx_zsep = str(int(self.options.membrane.zsep))+'A'
+            suffixes.append(f"zsep" + sfx_zsep)
 
         elif s_opts.type.is_lattice:
             suffixes.append(
@@ -515,6 +518,7 @@ class StructurePlacer:
         bmin, bmax = self.molsys.getDims()
 
         cbox = np.array(bmax) - np.array(bmin)
+
         logger.debug(f"MolSys cbox before solvbuffer = {cbox}\n")
 
         borg = (np.array(bmax) + np.array(bmin)) * 0.5
@@ -524,6 +528,9 @@ class StructurePlacer:
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
             if (self.options.shape.type.is_bilayer or self.options.shape.type.is_monolayer):
+                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside)
+                cbox[0] = cbox_xy
+                cbox[1] = cbox_xy
                 cbox[2] += sbuf * self.rlen
             else:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen

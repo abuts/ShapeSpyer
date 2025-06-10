@@ -486,7 +486,7 @@ class ShapeType(ValidatedAttrs):
         Is shape type `smiles`.
     is_bilayer : bool
         Is shape type `bilayer`.
-    is_bilayer : bool
+    is_monolayer : bool
         Is shape type `monolayer`.
     is_pinned : bool
         Is shape type `balp`, `vesp`, `lat2` or `waves`.
@@ -670,6 +670,7 @@ class ShapeType(ValidatedAttrs):
         """
         return self.name is ShapeName.BILAYER
 
+    @property
     def is_monolayer(self) -> bool:
         """Check if the shape type is `monolayer`.
 
@@ -1855,8 +1856,8 @@ class OptionsSerDes:
                 keys.Angle.THETA: opts.angle.theta,
             },
             keys.MEMBRANE: {
-                keys.Membrane.NSIDE: opts.membrane.nside,
-                keys.Membrane.ZSEP: int(opts.membrane.zsep),
+                keys.Membrane.NSIDE: int(opts.membrane.nside),
+                keys.Membrane.ZSEP: float(opts.membrane.zsep),
             },
             keys.OTHER: {
                 keys.Other.MIN_DIST: opts.shape.dmin,
@@ -1998,8 +1999,8 @@ class OptionsSerDes:
         opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
 
         membrane = options.get(keys.MEMBRANE, {})
-        opts.membrane.nside = membrane.get(
-            keys.Membrane.NSIDE, Defaults.Membrane.NSIDE
+        opts.membrane.nside = int(
+            membrane.get(keys.Membrane.NSIDE, Defaults.Membrane.NSIDE)
         )
         opts.membrane.zsep = float(
             membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)

@@ -680,7 +680,7 @@ def read_history_header(filename, bo, ri, rd, intsize, longintsize, realsize, nu
     return nsyst, nusyst, keytrj, speciesprop, moleculeprop, particleprop, framesize, headerpos
 # end of read_history_header()
 
-@timing
+# @timing
 def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj):
     """Reads trajectory frame from DL_MESO_DPD HISTORY file"""
     

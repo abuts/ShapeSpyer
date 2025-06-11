@@ -361,7 +361,7 @@ class Vec3(list):
 
     def arr3(self, *args, **keys):
         """
-        **Returns** numpy.array(`self`, \*args, \*\*keys)
+        **Returns** numpy.array(self)
         """
         return array(self, *args, **keys)
 

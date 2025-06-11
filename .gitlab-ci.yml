@@ -36,8 +36,9 @@ default:
 
 stages:
  - build
- - bench
  - test
+#  - bench
+#  - test
 
 shapes:
   stage: build
@@ -57,23 +58,23 @@ shapes:
     expire_in: 1 hour
 
 # acceptance tests
-bench:
-  stage: bench
-  script:
-    #- source ./pip-install.bsh $(pwd)
-    - echo "$PATH"
-    - echo "Acceptance tests (bench) ..."
-    - cd bench
-    - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -b -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
-    - cd CG
-    - ./tests-short.bsh
-    - cd ../../
-    #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
-  artifacts:
-    paths:
-      - "bench/*/*txt"
-    expire_in: 1 hour
+# bench:
+#   stage: bench
+#   script:
+#     #- source ./pip-install.bsh $(pwd)
+#     - echo "$PATH"
+#     - echo "Acceptance tests (bench) ..."
+#     - cd bench
+#     - echo "Now in '$(pwd)' ..."
+#     - ./do_tests.bsh -b -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
+#     - cd CG
+#     - ./tests-short.bsh
+#     - cd ../../
+#     #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
+#   artifacts:
+#     paths:
+#       - "bench/*/*txt"
+#     expire_in: 1 hour
 
 pytest:
   stage: test

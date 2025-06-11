@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SDS_Tutorial_1</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>SDS_Tutorial_1w</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7477,6 +7477,34 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6fe35ee-48c2-46f9-9f19-9390e137f316">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Installation-of-Shapespyer-from-the-Gitlab-repository:">Installation of Shapespyer from the Gitlab repository:<a class="anchor-link" href="#Installation-of-Shapespyer-from-the-Gitlab-repository:">¶</a></h2><hr/>
+<h4>In the browser navigate to <a href="https://gitlab.com/simnavi/shapespyer">https://gitlab.com/simnavi/shapespyer</a> and click on the <span style="background-color: #0070CC;"><font color="white">' code '</font></span> button.</h4>
+<h4 id="Under-the-drop-down-menu-Download-source-code-select-the-preferred-format-(e.g.-zip-or-tar.gz).-Upon-downloading,-unpack-the-archive-somewhere-conventient,-e.g.-in-your-user-$HOME-or-into-the-Desktop-folder-(use-'unzip'-or-'tar--xvf'-in-a-terminal).">Under the drop-down menu <strong>Download source code</strong> select the preferred format (e.g. <code>zip</code> or <code>tar.gz</code>). Upon downloading, unpack the archive somewhere conventient, e.g. in your user <code>$HOME</code> or into the <code>Desktop</code> folder (use <code>'unzip'</code> or <code>'tar -xvf'</code> in a terminal).<a class="anchor-link" href="#Under-the-drop-down-menu-Download-source-code-select-the-preferred-format-(e.g.-zip-or-tar.gz).-Upon-downloading,-unpack-the-archive-somewhere-conventient,-e.g.-in-your-user-$HOME-or-into-the-Desktop-folder-(use-'unzip'-or-'tar--xvf'-in-a-terminal).">¶</a></h4><ul>
+<li><h4 id="Alternatively,-you-can-clone-the-entire-git-repository-by-typing-in-the-command-line-(in-a-terminal):">Alternatively, you can clone the entire <code>git</code> repository by typing in the command line (in a terminal):<a class="anchor-link" href="#Alternatively,-you-can-clone-the-entire-git-repository-by-typing-in-the-command-line-(in-a-terminal):">¶</a></h4><h4 id="git-clone-https://gitlab.com/simnavi/shapespyer.git"><code>git clone https://gitlab.com/simnavi/shapespyer.git</code><a class="anchor-link" href="#git-clone-https://gitlab.com/simnavi/shapespyer.git">¶</a></h4></li>
+<li><h4 id="Do-the-cloning-from-within-the-folder-where-you-want-the-source-code-to-reside-($HOME-or-Desktop)!">Do the cloning from within the folder where you want the source code to reside (<code>$HOME</code> or <code>Desktop</code>)!<a class="anchor-link" href="#Do-the-cloning-from-within-the-folder-where-you-want-the-source-code-to-reside-($HOME-or-Desktop)!">¶</a></h4></li>
+</ul>
+<h4 id="Either-way-you-should-have-obtained-(created)-the-directory-'shapespyer'-with-the-entire-codebase-in-it.">Either way you should have obtained (created) the directory <code>'shapespyer'</code> with the entire codebase in it.<a class="anchor-link" href="#Either-way-you-should-have-obtained-(created)-the-directory-'shapespyer'-with-the-entire-codebase-in-it.">¶</a></h4><ul>
+<li><h4 id="You-need-to-create-a-virtual-environment-to-properly-install-the-package-with-all-its-dependencies-in-one-place:">You need to <strong>create a virtual environment</strong> to properly install the package with all its dependencies in one place:<a class="anchor-link" href="#You-need-to-create-a-virtual-environment-to-properly-install-the-package-with-all-its-dependencies-in-one-place:">¶</a></h4><h4 id="virtualenv-shenv"><code>virtualenv shenv</code><a class="anchor-link" href="#virtualenv-shenv">¶</a></h4><h4 id="or">or<a class="anchor-link" href="#or">¶</a></h4><h4 id="python3--m-venv-shenv"><code>python3 -m venv shenv</code><a class="anchor-link" href="#python3--m-venv-shenv">¶</a></h4><h4 id="Either-command-will-create-a-subdirectory-'shenv'-in-the-current-directory-(possibly-but-NOT-recommended-in-'shapespyer').">Either command will create a subdirectory <code>'shenv'</code> in the current directory (possibly <em>but NOT recommended</em> in <code>'shapespyer'</code>).<a class="anchor-link" href="#Either-command-will-create-a-subdirectory-'shenv'-in-the-current-directory-(possibly-but-NOT-recommended-in-'shapespyer').">¶</a></h4></li>
+<li><h4 id="Check-that-you-are-using-'shenv'-now:">Check that you are using <code>'shenv'</code> now:<a class="anchor-link" href="#Check-that-you-are-using-'shenv'-now:">¶</a></h4><h4 id="pip--V"><code>pip -V</code><a class="anchor-link" href="#pip--V">¶</a></h4></li>
+</ul>
+<h4 id="By-now-you-must-be-ready-to-install-the-package-itself.">By now you must be ready to install the package itself.<a class="anchor-link" href="#By-now-you-must-be-ready-to-install-the-package-itself.">¶</a></h4><ul>
+<li><h4 id="Change-to-'shapespyer'-directory-in-the-terminal-and-enter:">Change to <code>'shapespyer'</code> directory in the terminal and enter:<a class="anchor-link" href="#Change-to-'shapespyer'-directory-in-the-terminal-and-enter:">¶</a></h4><h4 id="source-./pip-install.bsh-$(pwd)"><code>source ./pip-install.bsh $(pwd)</code><a class="anchor-link" href="#source-./pip-install.bsh-$(pwd)">¶</a></h4></li>
+</ul>
+<h4 id="It-is-important-to-type-'$(pwd)'-(not-'.'-nor-'./'),-because-it-needs-to-expand-into-the-absolute-path-so-that-all-the-scritps-can-be-found-from-anywhere-within-your-workspace!"><strong>It is important to type <code>'$(pwd)'</code></strong> (not <code>'.'</code> nor <code>'./'</code>), because it needs to expand into the absolute path so that all the scritps can be found from anywhere within your workspace!<a class="anchor-link" href="#It-is-important-to-type-'$(pwd)'-(not-'.'-nor-'./'),-because-it-needs-to-expand-into-the-absolute-path-so-that-all-the-scritps-can-be-found-from-anywhere-within-your-workspace!">¶</a></h4><ul>
+<li><h4 id="Wait-for-the-installation-to-comlete...-it-may-take-a-few-minutes-due-to-downloading-and-installing-all-the-dependences-(additional-packages).">Wait for the installation to comlete... it may take a few minutes due to downloading and installing all the dependences (additional packages).<a class="anchor-link" href="#Wait-for-the-installation-to-comlete...-it-may-take-a-few-minutes-due-to-downloading-and-installing-all-the-dependences-(additional-packages).">¶</a></h4></li>
+<li><h4 id="When-the-command-line-becomes-available-again,-check-if-the-package-has-been-installed-correctly-by-entering:">When the command line becomes available again, check if the package has been installed correctly by entering:<a class="anchor-link" href="#When-the-command-line-becomes-available-again,-check-if-the-package-has-been-installed-correctly-by-entering:">¶</a></h4><h4 id="shape.py--h"><code>shape.py -h</code><a class="anchor-link" href="#shape.py--h">¶</a></h4><h4 id="The-full-help-screen-for-the-script-should-appear.">The full help screen for the script should appear.<a class="anchor-link" href="#The-full-help-screen-for-the-script-should-appear.">¶</a></h4></li>
+<li><h4 id="The-documentation-is-located-in-shapespyer/docs/_build/hmtl-(start-browsing-with-index.html),-but-also-in-Shapespyer_html.zip-which-can-be-extracted-and-unpacked-externally-(recommended).">The documentation is located in <code>shapespyer/docs/_build/hmtl</code> (start browsing with <code>index.html</code>), but also in <code>Shapespyer_html.zip</code> which can be extracted and unpacked externally (recommended).<a class="anchor-link" href="#The-documentation-is-located-in-shapespyer/docs/_build/hmtl-(start-browsing-with-index.html),-but-also-in-Shapespyer_html.zip-which-can-be-extracted-and-unpacked-externally-(recommended).">¶</a></h4></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=701af5d4-681a-42dd-8c00-f8870bb23442">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7496,7 +7524,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The directory (<code>shaperspyer/SDS</code>) contains exemplar inputs and outputs for the workflow
+<p>The directory (<code>examples/SDS</code>) contains exemplar inputs and outputs for the workflow
 in the case of pure SDS systems. The objective is to train users to perform the following tasks:</p>
 <ol start="0">
 <li><p>Generating 3D configuration for a chemical compound (molecule) based on its SMILES string</p>
@@ -7528,7 +7556,7 @@ but also seeding coordinate files for ionic species (e.g. <code>single_ion*.gro<
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6fe35ee-48c2-46f9-9f19-9390e137f316">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3880cb5d-176e-4963-8bac-39dadd589ba2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7604,10 +7632,14 @@ but also seeding coordinate files for ionic species (e.g. <code>single_ion*.gro<
 <span class="c1"># comment out the following command if `pwd` finishes with `SDS`</span>
 <span class="c1">#%cd ./SDS</span>
 <span class="c1">#</span>
-<span class="c1"># need to add 'shapespyer/scripts' to the user's PATH variable (do it only once!)</span>
-<span class="o">!</span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:<span class="nv">$HOME</span>/PycharmProjects/shapespyer/scripts
 <span class="c1"># list the contents of inp</span>
 <span class="o">!</span>ls<span class="w"> </span>inp
+
+<span class="c1"># need to add 'shapespyer/scripts' to the user's PATH variable (do it only once!)</span>
+<span class="c1">#!export PATH=$PATH:~/Desktop/shapespyer/scripts</span>
+
+<span class="c1"># If installation of the package was done correctly (with $(pwd)), nothing to do:</span>
+<span class="o">%</span><span class="k">env</span> PATH
 </pre></div>
 </div>
 </div>
@@ -7620,7 +7652,7 @@ but also seeding coordinate files for ionic species (e.g. <code>single_ion*.gro<
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>/home/andrey/PycharmProjects/shapespyer/examples/SDS
+<pre>/home/andrey/PycharmProjects/shapes-examples/SDS-tut
 
 config_C12SO4_smiles.gro     configS_SO4C12_smiles_az.pdb
 config_SDS_smiles.gro	     SDS-single1.gro
@@ -7628,6 +7660,12 @@ config_SO4C12_smiles_az.gro  SDS-single2.gro
 config_SO4C12_smiles.gro     SDS_VMD_CPK_SOminus.png
 config_SO4C12_smiles.pdb     smiles_SDS.sml
 </pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>'/home/andrey/votca-dev/bin:/usr/local/gromacs/bin:/opt/intel/oneapi/mkl/2024.0/bin/:/opt/intel/oneapi/compiler/2024.0/bin:/home/andrey/bin:/home/andrey/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/andrey/bin/dlm:/home/andrey/.local/bin:/home/andrey/PycharmProjects/shapespyer/scripts'</pre>
 </div>
 </div>
 </div>
@@ -7835,7 +7873,7 @@ Box
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17c31b36-6020-48e9-afea-a5739908b897">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=17c31b36-6020-48e9-afea-a5739908b897">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7844,8 +7882,26 @@ Box
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape.py<span class="w"> </span>-i<span class="w"> </span>inp/smiles_SDS.sml<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.gro<span class="w"> </span>--shape<span class="o">=</span><span class="s1">'smiles'</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'SDS'</span><span class="w"> </span>&gt;<span class="w"> </span>shape_SDS_smiles.log
-<span class="o">!</span>ls<span class="w"> </span>usr-out
+<span class="o">!</span>ls
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>config_SDS_smiles.gro  ref-equil-ball	      SDS_Tutorial_2w.ipynb
+inp		       ref-equil-ball.tar.xz  SDS_Tutorials_nbooksW.tgz
+input-dump.yaml        ref-out		      shape_SDS_smiles.log
+jnbooks.tar.xz	       SDS_Tutorial_1w.html   usr-ball
+Jnbs0		       SDS_Tutorial_1w.ipynb  usr-out
+JnbsW		       SDS_Tutorial_2w.html
+</pre>
 </div>
 </div>
 </div>
@@ -7926,11 +7982,11 @@ GRO coords for molecule set SDS from SMILES
 ==&gt; config_SO4C12_smiles.gro &lt;==
 GRO coords for molecule set SO4C12 from SMILES
 42
-    1SDS     S1    1   0.522   0.618   1.504
-    1SDS     O2    2   0.470   0.618   1.650
-    1SDS     O3    3   0.474   0.737   1.436
-    1SDS     O4    4   0.474   0.500   1.436
-    1SDS     O5    5   0.677   0.618   1.504
+    1SDS     S1    1   0.522   0.627   1.504
+    1SDS     O2    2   0.470   0.627   1.651
+    1SDS     O3    3   0.470   0.753   1.431
+    1SDS     O4    4   0.470   0.500   1.431
+    1SDS     O5    5   0.677   0.627   1.504
 </pre>
 </div>
 </div>
@@ -8015,7 +8071,7 @@ atoms starting from the other (head-group) end, like in 'SO4C12H25'.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="ch">#!mkdir -v usr-out</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>mkdir<span class="w"> </span>-v<span class="w"> </span>usr-out
 <span class="o">!</span>mv<span class="w"> </span>-v<span class="w"> </span>*smiles.gro<span class="w"> </span>*log<span class="w"> </span>usr-out/
 <span class="o">!</span>ls<span class="w"> </span>usr-out
 </pre></div>
@@ -8030,12 +8086,21 @@ atoms starting from the other (head-group) end, like in 'SO4C12H25'.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>renamed 'config_SDS_smiles.gro' -&gt; 'usr-out/config_SDS_smiles.gro'
+<pre>mkdir: cannot create directory ‘usr-out’: File exists
+renamed 'config_SDS_smiles.gro' -&gt; 'usr-out/config_SDS_smiles.gro'
 renamed 'config_SO4C12_smiles.gro' -&gt; 'usr-out/config_SO4C12_smiles.gro'
 renamed 'shape_SDS_smiles.log' -&gt; 'usr-out/shape_SDS_smiles.log'
 renamed 'shape_SO4C12_smiles.log' -&gt; 'usr-out/shape_SO4C12_smiles.log'
-config_SDS_smiles.gro	  shape_SDS_smiles.log
-config_SO4C12_smiles.gro  shape_SO4C12_smiles.log
+config1_SDS_ring_lr15_fxz.gro		   configS_SDS_rod_nmr208_lr15_nt10.gro
+config1_SDS_ring_lr15.gro		   shape1_SDS_ring_lr15_fxz.log
+config_SDS_smiles.gro			   shape_SDS_mi33_mx2_ring_lr15.log
+config_SO4C12_smiles.gro		   shape_SDS_mi41_ball_l16_dm4A.log
+configS_SDS_mi33_mx2_ring_lr15.gro	   shape_SDS_mi41_ball_l16.log
+configS_SDS_mi41_ball_nmf90_dm4A.gro	   shape_SDS_mi41_ring_lr15.log
+configS_SDS_mi41_ball_nmr80_lr16_dm4A.gro  shape_SDS_ring_lr15_rev.log
+configS_SDS_mi41_ring_lr15.gro		   shape_SDS_rod_l15_nt10.log
+configS_SDS_mi41_ves_nmr654_lr16.gro	   shape_SDS_smiles.log
+configS_SDS_ring_lr15_rev.gro		   shape_SO4C12_smiles.log
 </pre>
 </div>
 </div>
@@ -8092,200 +8157,47 @@ structure and store the output file with the coordinates in subdirectory <code>u
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2023     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
-
-shape.py::main(): Parsing input parameters (from CLI or YAML) ...
-
-InputParser.parseCLI(): Got inp_path = 'inp' and out_path = 'usr-out'
-
-InputParser.parseCLI(): Verbose mode is OFF
-
-shape.py::main(): Parsing input parameters - DONE
-
-shape.py::main(): Input cavity radius &lt; 0.5 nm - reset!
-
-shape.py::main(): Check globals &amp; defaults:
-Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
-BUFF = 1.0, DMIN = 0.5, RMIN = 0.5,
-
-shape.py::main(): Input file extension: '.gro'
-
-shape.py::main(): Requested molecule names and ids: ['SDS'] -&gt; SDS &amp; [1] -&gt; 1 (1)
-
-shape.py::main(): Requested molecule 'bone' indices: [] ... [] &amp; (1)
-
-shape.py::main(): Species' fractions from input = []
-shape.py::main(): Number of layers to generate msurf = 1 0 -&gt; [] ...
-
-shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames) ...
-shape.py::main(): Created [] - empty input list of species
-shape.py::main(): Created [] - empty (output) list of species
-
-shape.py::main(): Added MoleculeSet =&gt; { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
- rvec: None;
- rcog: None } to the output list of species
-
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'config1' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
-
-shape.py::main(): base name = 'config1_SDS_ring_lr15' =&gt; 'config1_SDS_ring_lr15.gro' (fout) ...
-
-shape.py::main(): input-based output file name = 'config1_SDS_ring_lr15.gro'
-shape.py::main(): Using Nmol = 15
-shape.py::main(): Using Nlay = 1
-shape.py::main(): Using Dmin = 0.5 for min separation between heavy atoms
-shape.py::main(): Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
-shape.py::main(): Using Rbuf = 1.0 for solvation buffer
-
-InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
-
-InputParser.dumpYaml(): : File 'input-dump.yaml' exists - overwriting!..
-shape.py::main(): Doing: input 'SDS-single1.gro' =&gt; output 'config1_SDS_ring_lr15.gro'
-
+INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+WARNING! options.py.dump_validated_yaml:1892:: dump Yaml file input-dump.yaml exists, overwriting!
 groFile.readInMols(): Ready for reading GRO file 'inp/SDS-single1.gro' ...
 groFile.readInMols(): Reading GRO file 'inp/SDS-single1.gro' from line # 0 (file is_open = True)...
 groFile.readInMols(): GRO title: 'SDS single molecule (sample 1)'
 
-groFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
-groFile.readInMols(): Atom =&gt; { index: 1, name: 'S', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 5.13 5.59 3.097 ] }
-groFile.readInMols(): Atom =&gt; { index: 2, name: 'OS1', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 5.004 5.494 3.077 ] }
-groFile.readInMols(): Atom =&gt; { index: 3, name: 'OS2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 5.23 5.495 3.139 ] }
-groFile.readInMols(): Atom =&gt; { index: 4, name: 'OS3', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 5.095 5.684 3.199 ] }
-groFile.readInMols(): Atom =&gt; { index: 5, name: 'OS4', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 5.162 5.653 2.967 ] }
-groFile.readInMols(): Atom =&gt; { index: 6, name: 'C1', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.89 5.493 3.165 ] }
-groFile.readInMols(): Atom =&gt; { index: 7, name: 'H11', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.798 5.497 3.101 ] }
-groFile.readInMols(): Atom =&gt; { index: 8, name: 'H12', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.885 5.582 3.229 ] }
-groFile.readInMols(): Atom =&gt; { index: 9, name: 'C2', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.873 5.366 3.257 ] }
-groFile.readInMols(): Atom =&gt; { index: 10, name: 'H21', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.877 5.275 3.193 ] }
-groFile.readInMols(): Atom =&gt; { index: 11, name: 'H22', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.958 5.36 3.326 ] }
-groFile.readInMols(): Atom =&gt; { index: 12, name: 'C3', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.74 5.37 3.341 ] }
-groFile.readInMols(): Atom =&gt; { index: 13, name: 'H31', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.656 5.377 3.27 ] }
-groFile.readInMols(): Atom =&gt; { index: 14, name: 'H32', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.741 5.465 3.399 ] }
-groFile.readInMols(): Atom =&gt; { index: 15, name: 'C4', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.703 5.256 3.443 ] }
-groFile.readInMols(): Atom =&gt; { index: 16, name: 'H41', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.734 5.157 3.404 ] }
-groFile.readInMols(): Atom =&gt; { index: 17, name: 'H42', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.756 5.273 3.539 ] }
-groFile.readInMols(): Atom =&gt; { index: 18, name: 'C5', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.55 5.251 3.473 ] }
-groFile.readInMols(): Atom =&gt; { index: 19, name: 'H51', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.494 5.257 3.377 ] }
-groFile.readInMols(): Atom =&gt; { index: 20, name: 'H52', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.525 5.344 3.528 ] }
-groFile.readInMols(): Atom =&gt; { index: 21, name: 'C6', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.488 5.131 3.55 ] }
-groFile.readInMols(): Atom =&gt; { index: 22, name: 'H61', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.496 5.147 3.66 ] }
-groFile.readInMols(): Atom =&gt; { index: 23, name: 'H62', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.378 5.133 3.532 ] }
-groFile.readInMols(): Atom =&gt; { index: 24, name: 'C7', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.538 4.988 3.516 ] }
-groFile.readInMols(): Atom =&gt; { index: 25, name: 'H71', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.581 4.984 3.414 ] }
-groFile.readInMols(): Atom =&gt; { index: 26, name: 'H72', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.447 4.923 3.515 ] }
-groFile.readInMols(): Atom =&gt; { index: 27, name: 'C8', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.636 4.929 3.62 ] }
-groFile.readInMols(): Atom =&gt; { index: 28, name: 'H81', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.737 4.969 3.6 ] }
-groFile.readInMols(): Atom =&gt; { index: 29, name: 'H82', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.6 4.968 3.716 ] }
-groFile.readInMols(): Atom =&gt; { index: 30, name: 'C9', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.638 4.777 3.64 ] }
-groFile.readInMols(): Atom =&gt; { index: 31, name: 'H91', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.555 4.736 3.58 ] }
-groFile.readInMols(): Atom =&gt; { index: 32, name: 'H92', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.732 4.735 3.599 ] }
-groFile.readInMols(): Atom =&gt; { index: 33, name: 'C10', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.616 4.722 3.784 ] }
-groFile.readInMols(): Atom =&gt; { index: 34, name: 'H101', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.514 4.752 3.813 ] }
-groFile.readInMols(): Atom =&gt; { index: 35, name: 'H102', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.613 4.612 3.781 ] }
-groFile.readInMols(): Atom =&gt; { index: 36, name: 'C11', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.706 4.766 3.902 ] }
-groFile.readInMols(): Atom =&gt; { index: 37, name: 'H111', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.752 4.863 3.883 ] }
-groFile.readInMols(): Atom =&gt; { index: 38, name: 'H112', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.633 4.785 3.983 ] }
-groFile.readInMols(): Atom =&gt; { index: 39, name: 'C12', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.811 4.672 3.963 ] }
-groFile.readInMols(): Atom =&gt; { index: 40, name: 'H121', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.8 4.567 3.935 ] }
-groFile.readInMols(): Atom =&gt; { index: 41, name: 'H122', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.806 4.677 4.073 ] }
-groFile.readInMols(): Atom =&gt; { index: 42, name: 'H123', type: 'SDS', mass: 1.0, charge: 0.0;
- rvec: Vec3 =&gt; [ 4.913 4.704 3.935 ] }
+groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
 groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
 
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
-groFile.readInMols(): File 'inp/SDS-single1.gro' successfully read: lines = 44 &amp; natms = 42
+groFile.readInMolsTot(): File 'inp/SDS-single1.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
-shape.py::main(): Read-in GRO box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
-shape.py::main(): Read-in INI box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+function:readInMols() took: 0.00028634071350097656 sec
 
-shape.py::main(): Read-in [MoleculeSet =&gt; { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Ordered [MoleculeSet =&gt; { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+WARNING! utils.py._backbone_director:1039:: The number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1047:: The number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
+function:updateRvecs() took: 0.0012831687927246094 sec
 
-shape.py::main(): WARNING! number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
-shape.py::main(): WARNING! number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
-shape.py::main(): Setting molecule 'bone' indices: [38] ... [0] -&gt;  [38] ... [0] &amp; (1 / 0)
-
-
-shape.py::main(): Total number of molecules = 15
-
-shape.py::main(): Molecule distribution = [15]
-
-
-shape.py::main(): MolSys resetting mass (a.u.) of all 630 atoms -&gt; 3980.8199999999993 (isMassElems = True)
-
-shape.py::main(): MolSys initial Rcom = Vec3 =&gt; [ -3.141451296310249e-16 -1.4279324074137491e-16 -0.13086458929369324 ]
-shape.py::main(): MolSys initial Rcog = Vec3 =&gt; [ -1.924386576016938e-16 -9.62193288008469e-17 -0.1757981706057737 ]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-2.58357573930394, -2.6161720549773837, -0.43632217115087] @ (340, 466, 25)
 MolecularSystem.getDims(): min_xyz, min_ids = [2.634126834454591, 2.623221569107036, 0.07787779439873965] @ (4, 172, 3)
 
-shape.py::main(): MolSys rcob = [0.025275547575325463, 0.003524757064826245, -0.17922218837606518]
-shape.py::main(): MolSys bbox = [5.21770257 5.23939362 0.51419997]
-shape.py::main(): MolSys sbox = [6.21770257 6.23939362 1.51419997] -&gt; [6.21770257 6.23939362 1.51419997]
-shape.py::main(): MolSys hbox = [3.10885129 3.11969681 0.75709998]
-shape.py::main(): MolSys orig = [3.10885129 3.11969681 0.75709998] + [0.0, 0.0, 0.0]
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
 
-shape.py::main(): MolSys placing structure COG at [3.10885129 3.11969681 0.75709998] ...
+function:updateRvecs() took: 0.0055544376373291016 sec
 
-shape.py::main(): MolSys final Rcob = Vec3 =&gt; [ 3.1341268344545914 3.123221569107036 0.7536759650045134 ]
-shape.py::main(): MolSys final Rcom = Vec3 =&gt; [ 3.1088512868792657 3.1196968120422097 0.8020335640868853 ]
-shape.py::main(): MolSys final Rcog = Vec3 =&gt; [ 3.1088512868792657 3.1196968120422097 0.7570999827748048 ]
+
+MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [6.21770257 6.23939362 1.51419997] &amp; isMolSetPBC = False &amp; isMolPBC = True
+
+function:updateRvecs() took: 0.006093263626098633 sec
 
 groFile.writeOutMols(): Ready for writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' ...
-groFile.writeOutMols(): Writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' from line # 0 ...
+groFile.writeOutMols(): Writing GRO file 'usr-out/config1_SDS_ring_lr15.gro' from line # 0 with 630 atoms in total ...
 groFile.writeOutMols(): Writing molecule '1SDS' into GRO file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): Appending molecule '2SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): Appending molecule '3SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
@@ -8297,7 +8209,9 @@ groFile.writeOutMols(): Appending molecule '8SDS' to file 'usr-out/config1_SDS_r
 groFile.writeOutMols(): Appending molecule '9SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): Appending molecule '10SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
 groFile.writeOutMols(): Appending molecule '15SDS' to file 'usr-out/config1_SDS_ring_lr15.gro' ...
-groFile.writeOutMols(): File 'usr-out/config1_SDS_ring_lr15.gro' successfully written: lines = 633 : n_mols = 15 &amp; n_atms = 630 / 630
+groFile.writeOutMols(): File 'usr-out/config1_SDS_ring_lr15.gro' successfully written: lines = 633, nmols = 15, natms = 630 / 630
+
+function:writeOutMols() took: 0.0031003952026367188 sec
 
 </pre>
 </div>
@@ -8354,6 +8268,7 @@ appending the command with <code>&amp;&gt; shape.log</code> instruction, in whic
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">show_structure_file</span><span class="p">(</span><span class="s1">'usr-out/config1_SDS_ring_lr15.gro'</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">view</span><span class="o">.</span><span class="n">gui_style</span> <span class="o">=</span> <span class="s2">"NGL"</span>
 <span class="c1">#view.control.spin([0, 0, 1], np.pi)</span>
 <span class="n">view</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">spin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.7071</span><span class="p">,</span> <span class="mf">0.7071</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
 <span class="n">view</span>
@@ -8369,7 +8284,13 @@ appending the command with <code>&amp;&gt; shape.log</code> instruction, in whic
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>NGLWidget()</pre>
+<pre>ThemeManager()</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>NGLWidget(gui_style='ngl')</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8381,7 +8302,7 @@ appending the command with <code>&amp;&gt; shape.log</code> instruction, in whic
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8187a6a4-0fc2-4056-a6ab-caf4b3e5c230">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ff48269-48b7-4f6d-9b56-0913e82760ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8391,16 +8312,6 @@ appending the command with <code>&amp;&gt; shape.log</code> instruction, in whic
 (add it as the second argument in <code>nv.show_structure_file()</code> call),
 the <strong>NGL Viewer GUI</strong> pops up, providing the user with handy controls
 to manipulate the visualisation properties!</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c3657d95-1176-4846-9cb6-deea5736369c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>NOTE:</strong> If the original molecular configuration is not straight,
 the resulting structure will bear its '<em>orientation footprint</em>'.</p>
 <p>There is, however, an option <code>--fxz</code> that allows for automatically

@@ -5,7 +5,7 @@
 
 .. moduleauthor:: Dr Valeria Losasso <valeria.losasso[@]stfc.ac.uk>
 
-The module contains class Bilayer(object)
+The module contains class Layer(object)
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -20,7 +20,7 @@ The module contains class Bilayer(object)
 #                                                #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
-#          (Bilayer class and relevant tests)    #
+#          (Layer class and relevant tests)    #
 #                                                #
 ##################################################
 
@@ -47,9 +47,9 @@ from shapes.stage.protomolecule import Molecule
 # from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
 
 
-class Bilayer(object):
+class Layer(object):
     """
-    Class **Bilayer(object)** - generates a set of molecules arranged in a 'bilayer' configuration.
+    Class **Layer(object)** - generates a set of molecules arranged in a 'bilayer' or 'monolayer' configuration.
 
     If `zsep = 0` (default), the two leaflets are separated by distance `dmin` (nm)
     between the *interior* atoms defined by `mint` indices for each species.
@@ -68,6 +68,8 @@ class Bilayer(object):
         spacing in x-y between bilayer molecules
     nside : int
         Number of molecules on each side of the bilayer
+    layer_type: str
+        Layer type ('bilayer' or 'monolayer')
     mols_inp : MoleculeSet list
         A minimal set of *distinct* molecular species (input)
     mols_out : MoleculeSet list
@@ -79,12 +81,14 @@ class Bilayer(object):
         zsep: float = 0.0,
         dmin: float = 0.5,
         nside: int = 0,
+        layer_type: str = None,
         mols_inp: [] = None,
         mols_out: [] = None,
     ):
         self.zsep = zsep
         self.dmin = dmin
         self.nside = nside
+        self.layer_type = layer_type
         self.mols_inp = mols_inp
         self.mols_out = mols_out
         self.zsep = zsep
@@ -100,6 +104,7 @@ class Bilayer(object):
         self,
         zsep: float = 0.0,
         nside: int = 0,
+        layer_type: str = None,
         dmin: float = 0.0,
         mols_inp: [] = None,
         mols_out: [] = None,
@@ -107,12 +112,14 @@ class Bilayer(object):
     ):
         """
         Takes a minimal set of distinct molecules as input and populates
-        a Bilayer object (``self``) with molecules placed accordingly.
+        a Layer object (``self``) with molecules placed accordingly.
 
         :param zsep:
             Z separation within the bilayer to be generated
         :param nside:
             Number of molecules on each side of the XY square
+        :param layer_type:
+            Layer type ('bilayer' or 'monolayer')
         :param dmin:
             Minimum distance (spacing) between molecules in the XY plane
         :param mols_inp:
@@ -220,44 +227,77 @@ class Bilayer(object):
         z_axis = array([0.0, 0.0, 1.0])
         for m in range(len(mols_inp)):
             # AB: get reference atom index
-            mref = mols_inp[m][0].getBoneInt()
+            if layer_type == 'bilayer':
+                mref = mols_inp[m][0].getBoneInt()
+            elif layer_type == 'monolayer':
+                mref = mols_inp[m][0].getBoneExt()
             if isZext:
                 mref = mols_inp[m][0].getBoneExt()
             for n in range(len(mols_inp[m])):
                 # align the molecule to the z axis
                 # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneToVec(z_axis)
+                print(f"Z-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
                 # AB: get the Z shift
-                z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
+                if layer_type == 'monolayer':
+                    z_mint = -zini - (mols_inp[m][n].items[mref].rvec[2])
+                else:
+                    z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
                 # AB: translate the molecule
-                mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
+                #mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
 
         # create upper monolayer from single molecule input
         # MS: converting all distances from angstroms to nm
-        self.create_monolayer(nside, dmin, mols_inp, mols_out)
+        self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out)
 
-        mols_inp_inv = mols_inp.copy()
-
-        for m in range(len(mols_inp_inv)):
-            for n in range(len(mols_inp_inv[m])):
+        for m in range(len(mols_inp)):
+            for n in range(len(mols_inp[m])):
                 # AB: apply coordinates inversion
-                for i in range(len(mols_inp_inv[m][n])):
-                    mols_inp_inv[m][n][i].rvec[0] = (
-                        inv_vec[0] * mols_inp_inv[m][n][i].rvec[0] - offset
+                for i in range(len(mols_inp[m][n])):
+                    mols_inp[m][n][i].rvec[0] = (
+                        inv_vec[0] * mols_inp[m][n][i].rvec[0] #+ offset
                     )
-                    mols_inp_inv[m][n][i].rvec[1] = (
-                        inv_vec[1] * mols_inp_inv[m][n][i].rvec[1] - offset
+                    mols_inp[m][n][i].rvec[1] = (
+                        inv_vec[1] * mols_inp[m][n][i].rvec[1] #+ offset
                     )
-                    mols_inp_inv[m][n][i].rvec[2] = (
-                        inv_vec[2] * mols_inp_inv[m][n][i].rvec[2]
+                    mols_inp[m][n][i].rvec[2] = (
+                        inv_vec[2] * mols_inp[m][n][i].rvec[2]
                     )
+                print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()} ")
 
         # create second layer
-        self.create_monolayer(nside, dmin, mols_inp_inv, mols_out)
+        # self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out)
+        self.create_monolayer(nside, dmin, offset, mols_inp, mols_out)
+
+        # mols_inp_inv = [] # mols_inp.copy()
+        #
+        # # offset the two monolayers with respect to each other
+        # # note: need to compensate for the initial offset (0.25*dmin) of the first layer
+        # # offset *= 2.0
+        # for m in range(len(mols_inp)):
+        #     mols_inp_inv.append([])
+        #     for n in range(len(mols_inp[m])):
+        #         mols_inp_inv[-1].append(mols_inp[m][n].copy())
+        #         print(f"New inverted  molecule' Rvec() = {mols_inp_inv[-1][-1].getRvec()} ")
+        #         # AB: apply coordinates inversion
+        #         for i in range(len(mols_inp[m][n])):
+        #             mols_inp_inv[-1][-1][i].rvec[0] = (
+        #                 inv_vec[0] * mols_inp[m][n][i].rvec[0] #+ offset
+        #             )
+        #             mols_inp_inv[-1][-1][i].rvec[1] = (
+        #                 inv_vec[1] * mols_inp[m][n][i].rvec[1] #+ offset
+        #             )
+        #             mols_inp_inv[-1][-1][i].rvec[2] = (
+        #                 inv_vec[2] * mols_inp[m][n][i].rvec[2]
+        #             )
+        #         print(f"Z-aligned molecule' Rvec() = {mols_inp_inv[m][n].getRvec()} ")
+
+        # create second layer
+        # self.create_monolayer(nside, dmin, -offset, mols_inp_inv, mols_out)
 
     # end of make()
 
-    def create_monolayer(self, nside, dmin, mols_inp, mols_out):
+    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out):
         natms = 0
         for m in range(len(mols_inp)):
             # AB: in general, all template molecules in list mols_inp[m] must be the same (except their positions)
@@ -267,13 +307,15 @@ class Bilayer(object):
                 # iterate over molecules on each side of the monolayer
                 mlast = mols_out[m].nitems
                 mols_out[m].addItem(
-                    Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")
+                    Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output")
                 )
                 for i in range(matms):
                     vec0 = mols_inp[m][0].items[i].getRvec()
                     # replicate over x
-                    vec1 = Vec3((k + 1) * dmin, 0.0, 0.0)
+                    vec1 = Vec3((k + 1) * dmin + offset, offset, 0.0)
                     vec2 = vec0 + vec1
+                    # AB: translate the molecule
+                    # mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
                     mols_out[m].items[mlast].addItem(
                         Atom(
                             aname=mols_inp[m][0].items[i].name,
@@ -287,12 +329,12 @@ class Bilayer(object):
                     # expand along y
                     mlast = mols_out[m].nitems  # len(mols_out[m].items)
                     mols_out[m].addItem(
-                        Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")
+                        Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output")
                     )
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].getRvec()
                         # replicate all the molecules in x over y
-                        vec1 = Vec3((k + 1) * dmin, (k1 + 1) * dmin, 0.0)
+                        vec1 = Vec3((k + 1) * dmin + offset, (k1 + 1) * dmin + offset, 0.0)
                         vec2 = vec0 + vec1
                         mols_out[m].items[mlast].addItem(
                             Atom(

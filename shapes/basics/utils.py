@@ -17,7 +17,7 @@ from shapes.basics.functions import pbc
 from shapes.basics.globals import HUGE, TINY
 from shapes.basics.options import Listener, Options
 from shapes.designs.protolattice import Lattice
-from shapes.designs.protolayer import Bilayer
+from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
@@ -109,9 +109,12 @@ class WriterHandler:
 
         if s_opts.type.is_smiles or s_opts.type.is_waves:
             pass
-        elif s_opts.type.is_bilayer:
+        elif (s_opts.type.is_bilayer or s_opts.type.is_monolayer):
             suffixes.append(f"ns{self.options.membrane.nside}")
-            suffixes.append(f"zsep{int(self.options.membrane.zsep)}")
+            sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
+            if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
+                sfx_zsep = str(int(self.options.membrane.zsep))+'A'
+            suffixes.append(f"zsep" + sfx_zsep)
 
         elif s_opts.type.is_lattice:
             suffixes.append(
@@ -515,6 +518,7 @@ class StructurePlacer:
         bmin, bmax = self.molsys.getDims()
 
         cbox = np.array(bmax) - np.array(bmin)
+
         logger.debug(f"MolSys cbox before solvbuffer = {cbox}\n")
 
         borg = (np.array(bmax) + np.array(bmin)) * 0.5
@@ -523,7 +527,10 @@ class StructurePlacer:
         # AB: allow for shape_options.abs_slv_buff=0.0 (exactly)
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
-            if self.options.shape.type.is_bilayer:
+            if (self.options.shape.type.is_bilayer or self.options.shape.type.is_monolayer):
+                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside)
+                cbox[0] = cbox_xy
+                cbox[1] = cbox_xy
                 cbox[2] += sbuf * self.rlen
             else:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
@@ -607,6 +614,7 @@ class StructurePlacer:
 
 
 class Generator:
+
     def __init__(self, options: Options):
         if not options.attributes_are_valid:
             raise ValueError(
@@ -634,7 +642,6 @@ class Generator:
                 )
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species\n")
-
     def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
@@ -988,14 +995,28 @@ class Generator:
         self.writer_handler.update_nmr_suffix(self.mol_total_count)
 
     def _gen_bilayer(self) -> None:
-        shape = Bilayer(
+        shape = Layer(
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
+            layer_type='bilayer'     
         )
         shape.make(
-            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin
+            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='bilayer'
         )
+
+    def _gen_monolayer(self) -> None:
+        shape = Layer(
+            mols_inp=self.mols_in,
+            mols_out=self.mols_out,
+            nside=self.options.membrane.nside,
+            layer_type='monolayer'    
+        )
+        shape.make(
+            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='monolayer'
+        )
+
+
 
     def _gen_lattice(self) -> None:
         shape = Lattice(
@@ -1146,6 +1167,10 @@ class Generator:
 
         elif self.options.shape.type.is_bilayer:
             self._gen_bilayer()
+            self._calc_mols_num()
+
+        elif self.options.shape.type.is_monolayer:
+            self._gen_monolayer()
             self._calc_mols_num()
 
         elif self.options.shape.type.is_lattice:

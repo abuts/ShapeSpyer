@@ -66,29 +66,31 @@ ${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10"
 
 #[[ $? -gt 0 ]] && exit 1
 
-#if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ]; then
-if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
+REF="YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb"
+
+if [ -f "ref/${REF}" ]; then
 
   #echo
   #cp -v ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb
+  [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
 
   echo
-  echo "> namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb --out POPC_bilayer.psf"
+  echo "> namd-setup-psf.py --yaml "inp/${REF}" --out POPC_bilayer.psf"
   #echo "> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
   #echo
 
   #${OTIME}namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
-  ${OTIME}namd-setup-psf.py --inp inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb --out POPC_bilayer.psf
+  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_bilayer.psf
 
   if [ -f POPC_bilayer.psf ] ; then
-    if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0.psf ]; then
+    if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf ]; then
 
-      DIFF="$(diff -q ref/POPC-single_POPC_bilayer_ns10_zsep0.psf POPC_bilayer.psf)"
+      DIFF="$(diff -q ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf POPC_bilayer.psf)"
 
       if [ "$DIFF" != "" ]; then
         echo
         echo "TEST FAILED - Files must not differ: "
-        echo "ref/POPC-single_POPC_bilayer_ns10_zsep0.psf"
+        echo "ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf"
         echo "./POPC_bilayer.psf"
         echo
         [[ ! -d ./fails ]] && mkdir ./fails
@@ -101,9 +103,9 @@ if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
       rm -v POPC_bilayer.psf
     else
       echo
-      echo "Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0.psf' not found! - NEW TEST CASE CREATED"
+      echo "Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf' not found! - NEW TEST CASE CREATED"
       echo
-      mv -v ./POPC_bilayer.psf ref/POPC-single_POPC_bilayer_ns10_zsep0.psf
+      mv -v ./POPC_bilayer.psf ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf
     fi
   else
     echo
@@ -113,8 +115,7 @@ if [ -f ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb ]; then
   fi
 else
   echo
-  #echo "Referebce file ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb not found - TEST FAILED"
-  echo "Referebce file ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0_cob.pdb not found - TEST FAILED"
+  echo "Reference file ref/${REF} not found - TEST FAILED"
   echo
   exit 1
 fi
@@ -217,5 +218,64 @@ if [ -f inp/ionized.pdb ]; then
     exit 1
   fi
 fi
+
+
+
+
+############################################
+# TESTS MONOLAYER #
+
+${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
+
+REF="YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb"
+
+if [ -f "ref/${REF}" ]; then
+
+  [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
+
+  echo
+  echo "> namd-setup-psf.py --inp inp/${REF} --out POPC_monolayer.psf"
+
+  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_monolayer.psf
+
+  if [ -f POPC_monolayer.psf ] ; then
+    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf ]; then
+
+      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf POPC_monolayer.psf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf"
+        echo "./POPC_monolayer.psf"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *psf *diff ./fails/
+        exit 1
+      else
+        echo
+        echo "TEST PASSED"
+      fi
+      rm -v POPC_monolayer.psf
+    else
+      echo
+      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf
+    fi
+  else
+    echo
+    echo "Output file './POPC_monolayer.psf' not found! - TEST FAILED"
+    echo
+    exit 1
+  fi
+else
+  echo
+  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep2.pdb not found - TEST FAILED"
+  echo "Reference file ref/${REF} not found - TEST FAILED"
+  echo
+  exit 1
+fi
+
 
 exit 0

@@ -17,6 +17,7 @@ class ShapeName(Enum):
     SMILES = auto()
     WAVES = auto()
     BILAYER = auto()
+    MONOLAYER = auto()
     DENS = auto()
     MIX = auto()
 

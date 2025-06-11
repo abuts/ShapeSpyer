@@ -1,40 +1,40 @@
 
 > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0.pdb
-SUFFIX = POPC_bilayer_ns10_zsep0
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb
+SUFFIX = POPC_bilayer_ns10_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
-> shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
+> shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns10_zsep0.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0.pdb --out POPC_bilayer.psf
-function:parse_pdb() took: 0.04672360420227051 sec
+> namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
+function:parse_pdb() took: 0.050406455993652344 sec
 
-function:parse_rtf() took: 0.008401155471801758 sec
+function:parse_rtf() took: 0.008137702941894531 sec
 
-function:write_psf() took: 0.761016845703125 sec
+function:write_psf() took: 0.6862366199493408 sec
 
-function:main() took: 0.8236157894134521 sec
+function:main() took: 0.7505884170532227 sec
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-function:write_constraintfile() took: 0.058470964431762695 sec
+function:write_constraintfile() took: 0.05418896675109863 sec
 
 
 TEST 1 PASSED - min.conf
@@ -45,3 +45,37 @@ removed 'equil.conf'
 
 TEST 3 PASSED - prod_1.conf
 removed 'prod_1.conf'
+
+> shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s monolayer -r POPC --nside=10 --zsep 2 > POPC-single.log
+Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
+CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zsep2A.pdb
+SUFFIX = POPC_monolayer_ns10_zsep2A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_monolayer_ns10_zsep2A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+'inp/input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml' -> './input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+
+> shape.py -v -y input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml > YAML_POPC-single_POPC_monolayer_ns10_zsep2A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep2A.log'
+removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep2A.pdb'
+removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+removed 'input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep2A.log'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb'
+removed 'CLI_YAML.diff'
+
+> namd-setup-psf.py --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb --out POPC_monolayer.psf
+function:parse_pdb() took: 0.043447017669677734 sec
+
+function:parse_rtf() took: 0.008215904235839844 sec
+
+function:write_psf() took: 0.6765761375427246 sec
+
+function:main() took: 0.7342729568481445 sec
+
+
+TEST PASSED
+removed 'POPC_monolayer.psf'

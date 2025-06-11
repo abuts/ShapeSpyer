@@ -7,17 +7,18 @@ be chosen.
 Usage:
     namd-solvate.py
     namd-solvate.py (-h | --help) 
-    namd-solvate.py [--inp <pdb_file,topology>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
+    namd-solvate.py [--inp <pdb_file,topology>] [--layer_type <layer_type>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
 
 Options:
     -h --help     Show this screen.
     --inp <pdb_file,topology>   Input pdb and its topology file, separated by a comma
-    --out <outfile>         Solvated pdb [default: solvated.pdb]
-    --zlayer <float>        Thickness of the z layer [default: 20.0]
-    --cation <cation>       Species of salt cations - options: LI, NA, MG, K, CA, RU, CS, BA, ZN, CD. [default: NA]
-    --anion <anion>         Species of salt anions  [default: CL]
-    --saltconc <saltconc>   Set concentration of salt in solution to <saltconc>
-                            mM/L (if set to 0.0 and system charge greater or lower than 0, neutralise) [default: 0.0]
+    --layer_type <layer_type>   Layer type ('bilayer' or 'monolayer')
+    --out <outfile>             Solvated pdb [default: solvated.pdb]
+    --zlayer <float>            Thickness of the z layer [default: 20.0]
+    --cation <cation>           Species of salt cations - options: LI, NA, MG, K, CA, RU, CS, BA, ZN, CD. [default: NA]
+    --anion <anion>             Species of salt anions  [default: CL]
+    --saltconc <saltconc>       Set concentration of salt in solution to <saltconc>
+                                mM/L (if set to 0.0 and system charge greater or lower than 0, neutralise) [default: 0.0]
 """
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
 # Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
@@ -51,7 +52,7 @@ from shapes.basics.functions import timing
 #@timing  # AB: uncomment for thorough benchmarking only
 def gridnum2id(n, Ncell):
     """Map 3d grid number to cell ID"""
-    return ((n[0] * Ncell[0] + n[1]) * Ncell[1] + n[2])
+    return (n[0] * Ncell[1] + n[1]) * Ncell[2] + n[2]
 
 #@timing  # AB: uncomment for thorough benchmarking only
 def get_charge(membrane_topology):
@@ -103,7 +104,7 @@ def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
 # end of append_water()
 
 #@timing  # AB: uncomment for thorough benchmarking only
-def get_pdb_bounds(pdb_file):
+def get_pdb_bounds(pdb_file, layer_type):
     #  Get the coordinates from the PDB file, their min and max, and the pdb length
     x_coords, y_coords, z_coords = [], [], []
     with open(pdb_file, 'r') as f:
@@ -112,7 +113,11 @@ def get_pdb_bounds(pdb_file):
                 coords = line[30:54].split()
                 x_coords.append(float(coords[0]))
                 y_coords.append(float(coords[1]))
-                z_coords.append(float(coords[2]))
+                if layer_type == 'bilayer':
+                    z_coords.append(float(coords[2]))
+                elif layer_type == 'monolayer':
+                    if ' P ' in line:
+                        z_coords.append(float(coords[2])) 
     len_pdb = len(x_coords)
     return min(x_coords), max(x_coords), min(y_coords), max(y_coords), min(z_coords), max(z_coords), x_coords, y_coords, z_coords, len_pdb
 
@@ -267,16 +272,21 @@ def main (pdb_file, topology):
     file_map = {ext: f for f in inp_files if (ext := f.split('.')[-1]) in ('pdb', 'psf')}
     pdb_file = file_map.get('pdb')
     topology = file_map.get('psf')
+    layer_type = args["--layer_type"]
     outfile = args["--out"]
     zlayer = args["--zlayer"]
     saltconc = float(args["--saltconc"])
     cation = args["--cation"]
     anion = args["--anion"]
-    min_x, max_x, min_y, max_y, min_z, max_z, x_coords, y_coords, z_coords, len_pdb = get_pdb_bounds(pdb_file)
+    min_x, max_x, min_y, max_y, min_z, max_z, x_coords, y_coords, z_coords, len_pdb = get_pdb_bounds(pdb_file, layer_type)
     dimx = max_x - min_x
     dimy = max_y - min_y
-    dimz = (max_z + float(zlayer)) - (min_z - float(zlayer))
-    volume = dimx * dimy * float(zlayer)
+    if layer_type == 'bilayer': 
+        dimz = (max_z + float(zlayer)) - (min_z - float(zlayer))
+        volume = dimx * dimy * float(zlayer)
+    elif layer_type == 'monolayer': 
+        dimz = max_z - min_z
+        volume = dimx * dimy * dimz
     rho = 0.0334
     nmol = math.ceil(rho*volume)
     zmax_water_top = max_z + float(zlayer)
@@ -299,27 +309,32 @@ def main (pdb_file, topology):
             with open (outfile, 'a') as g:
                 g.write(tmp_line + "  0.00  0.00      M   " + "\n" )
 
-    # solvate top layer
+    # solvate top layer or monolayer
     molecule_added = 0
     while molecule_added < nmol:
         xyz0 = np.random.random(3)  * L - 0.5*L
-        if (xyz0[2] > max_z) and (xyz0[2] < zmax_water_top) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
-            Ncell0 = (xyz0 + 0.5*L) // Lx % Ncell
+        if layer_type == 'bilayer':
+            zmax = zmax_water_top
+        elif layer_type == 'monolayer':
+            zmax = max_z 
+        if (xyz0[2] > min_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
+            Ncell0 = ((xyz0 + 0.5 * L) // Lx % Ncell).astype(int)
             gridnum = gridnum2id(Ncell0, Ncell)
             if len(lc[gridnum])==0:
                 molecule_added = molecule_added + 1
                 append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
 
-    # solvate bottom layer
-    molecule_added = nmol
-    while molecule_added < 2*nmol:
-        xyz0 = np.random.random(3)  * L - 0.5*L
-        if (xyz0[2] < min_z) and (xyz0[2] > zmin_water_bottom) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
-            Ncell0 = (xyz0 + 0.5*L) // Lx % Ncell
-            gridnum = gridnum2id(Ncell0, Ncell)
-            if len(lc[gridnum])==0:
-                molecule_added = molecule_added + 1
-                append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
+    # solvate bilayer's bottom layer
+    if layer_type == 'bilayer': 
+        molecule_added = nmol
+        while molecule_added < 2*nmol:
+            xyz0 = np.random.random(3)  * L - 0.5*L
+            if (xyz0[2] < min_z) and (xyz0[2] > zmin_water_bottom) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
+                Ncell0 = (xyz0 + 0.5*L) // Lx % Ncell
+                gridnum = gridnum2id(Ncell0, Ncell)
+                if len(lc[gridnum])==0:
+                    molecule_added = molecule_added + 1
+                    append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb)
 
     # add ions
     membrane_topology = topology

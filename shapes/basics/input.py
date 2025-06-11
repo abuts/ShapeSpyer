@@ -106,7 +106,9 @@ class InputParser(object):
         sname = os.path.basename(argv[0])
 
         if len(argv) - 1 < 1:
-            raise ValueError("At least one option is expected!\n")
+            # AB: print help page if no arguments are given
+            argv.append('-h')
+        #     raise ValueError("At least one option is expected!\n")
 
         hlp = help()
         tb = beauty()
@@ -211,7 +213,9 @@ class InputParser(object):
                 raise ValueError("No valid values in IO directory names")
 
             options.input.path = dio[0]
-            options.output.path = dio[-1]
+            options.output.path = options.input.path
+            if len(dio) > 1:
+                options.output.path = dio[1]
 
             logger.debug(
                 f"Got inp_path = '{options.input.path}'; out_path = '{options.output.path}'"

@@ -525,18 +525,18 @@ class Ring(object):
         """
 
         # check and reset molecule sets if necessary
-        if isinstance(mols_inp, list):
+        if mols_inp is not None and isinstance(mols_inp, list):
             self.mols_inp = mols_inp
-        elif isinstance(self.mols_inp, list):
+        elif self.mols_inp is not None and isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
         else:
             raise ValueError(
                 "ERROR: Incorrect input containerfor template molecules (not a list)!"
             )
 
-        if isinstance(mols_out, list):
+        if mols_out is not None and isinstance(mols_out, list):
             self.mols_out = mols_out
-        elif isinstance(self.mols_out, list):
+        elif self.mols_out is not None and isinstance(self.mols_out, list):
             mols_out = self.mols_out
         else:
             raise ValueError(
@@ -633,6 +633,7 @@ class Ring(object):
                 m = k % mpick
             ntot += 1
 
+            #print(f"Index m = {m} <? {len(mols_out)}; k = {k} % mpick = {mpick} => {k % mpick}")
             mlast = len(mols_out[m].items)
             mols_out[m].addItem(
                 Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")

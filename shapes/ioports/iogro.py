@@ -501,7 +501,7 @@ class groFile(ioFile):
 
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
-            print(f"{self.__class__.__name__}.readInMolsTot(): "
+            print(f"{self.__class__.__name__}.readInMols(): "
                   f"File '{self._fname}' successfully read: "
                   f"lines = {self._lnum}, "
                   f"natms = {natms} / {matms}, "

@@ -113,6 +113,11 @@ class Ring(object):
         mols_ins = [int(round(frcd[ms] * mtot)) for ms in range(mspc)]
         ntot = sum(mols_ins)
         nvar = ntot - mtot
+        # print(f"{self.__class__.__name__}.sortMolsInserts(0): \n"
+        #       f"{mols_order}\n"
+        #       f"{frcs}\n"
+        #       f"{frcd}\n"
+        #       f"{float(sum(mols_ins))}\n")
         ftotN = float(sum(mols_ins))
         frcdN = [float(mols_ins[ms]) / ftotN for ms in range(mspc)]
         print(

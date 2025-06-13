@@ -1028,7 +1028,7 @@ class Generator:
         )
         shape.makeNew(
             nlring=self.options.shape.lring,
-            frcs=self.options.molecule.cumulative_fracs,
+            frcl=self.options.molecule.cumulative_fracs,
             is_flatxz=self.options.flag.fxz,
             is_invert=self.options.flag.rev,
         )

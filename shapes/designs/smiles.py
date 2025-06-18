@@ -2523,7 +2523,11 @@ class Smiles(object):
                     if atype in {'O', 'S'}:  # -O- angle is 'tetrahedral'
                         rvecsT = [Vec3(-1.0/3.0, 0.0, zsign*2.0*sqrt(2.0)/3.0), Vec3(1.0, 0.0, 0.0) ]
                 elif mbonds == 1:  # terminal bond without hydrogens
-                    rvecsT = [Vec3(-1.0, 0.0, 0.0)]
+                    # rvecsT = [Vec3(-1.0, 0.0, 0.0)]
+                    if mi == 0:
+                        rvecsT = [Vec3(1.0, 0.0, 0.0)]
+                    else:
+                        rvecsT = [Vec3(-1.0, 0.0, 0.0)]
                 else:  # no bonds for this atom - ion?
                     pass
             # -> if len(rings) > 0: ... else:  # treatment of off-ring atoms
@@ -2539,11 +2543,9 @@ class Smiles(object):
                         print(f"\n{class_method}: Target rvecB = {rvecB} is not X-aligned! "
                               f"- FULL STOP!")
                         sys.exit(-10)
-                    rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
+                    rotM = rvecP.getMatrixAligningTo(-rvecB)  # rotation matrix to align rvecP || -rvecB
+                    vec2 = rotM.dot(rvecP)
                     vec1 = rvecP
-                    vec2 = rotM.dot(vec1)
-                    #print(f"\n{class_method}: Initial rvecP: {vec1} -> {rvecP} "
-                    #      f"(X-aligned?) ...")
                     rvecP = Vec3(*vec2)
                     if abs(rvecP[0])-1.0 > TINY:
                         print(f"\n{class_method}: Adjusted rvecP = {rvecP} is not X-aligned! "
@@ -2573,8 +2575,7 @@ class Smiles(object):
                 if iring < 0:
                     rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                     for ir in range(len(rvecsT)):
-                        vec1 = rvecsT[ir]
-                        vec2 = rotM.dot(vec1)
+                        vec2 = rotM.dot(rvecsT[ir])
                         rvecsT[ir] = Vec3(*vec2)
                         if verbose:  # check the norm of the rotated vector for consistency
                             diff = norm(vec1) - norm(vec2)
@@ -2903,7 +2904,11 @@ class Smiles(object):
                 if atype in {'O', 'S'} or btype in {'O', 'S'}:  # -O- bonds are 'tetrahedral'
                     rvecsT = [Vec3(-1.0/3.0, 0.0, zsign*2.0*sqrt(2.0)/3.0), Vec3(1.0, 0.0, 0.0) ]
             elif mbonds == 1:  # terminal bond without hydrogens
-                rvecsT = [Vec3(-1.0, 0.0, 0.0)]
+                # rvecsT = [Vec3(-1.0, 0.0, 0.0)]
+                if mi == 0:
+                    rvecsT = [Vec3(1.0, 0.0, 0.0)]
+                else:
+                    rvecsT = [Vec3(-1.0, 0.0, 0.0)]
             else:  # no bonds for this atom - ion?
                 pass
 
@@ -2918,9 +2923,9 @@ class Smiles(object):
                         print(f"\n{class_method}: Target rvecB = {rvecB} is not X-aligned! "
                               f"- FULL STOP!")
                         sys.exit(-10)
-                    rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
+                    rotM = rvecP.getMatrixAligningTo(-rvecB)  # rotation matrix to align rvecP || -rvecB
+                    vec2 = rotM.dot(rvecP)
                     vec1 = rvecP
-                    vec2 = rotM.dot(vec1)
                     rvecP = Vec3(*vec2)
                     if abs(rvecP[0])-1.0 > TINY:
                         print(f"\n{class_method}: Adjusted rvecP = {rvecP} is not X-aligned! "
@@ -2937,8 +2942,7 @@ class Smiles(object):
                 ic = 1
                 rotM = rvecB.getMatrixAligningTo(-rvecP)  # rotation matrix to align rvecB || -rvecP
                 for ir in range(len(rvecsT)):
-                    vec1 = rvecsT[ir]
-                    vec2 = rotM.dot(vec1)
+                    vec2 = rotM.dot(rvecsT[ir])
                     rvecsT[ir] = Vec3(*vec2)
                     if verbose:  # check the norm of the rotated vector for consistency
                         diff = norm(vec1) - norm(vec2)

@@ -29,7 +29,7 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-
+np.set_printoptions(legacy='1.25')
 
 class LogListener(Listener):
     """Dumps update messages to logger"""
@@ -569,12 +569,17 @@ class StructurePlacer:
             f"MolSys orig = {obox} + {list(shift)}"
         )
 
-        # AB: just a test
-        rcom_pbc, rcog_pbc = self.molsys.getRvecs(
-            isupdate=True, box=cbox, isMolPBC=True
-        )
-        logger.info(f"\nMolSys *PBC* Rcom = {rcom_pbc}")
-        logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
+        if not self.options.input.is_smiles:
+            # AB: just a test
+            rcom_pbc, rcog_pbc = self.molsys.getRvecs(
+                isupdate=True, box=cbox, isMolPBC=True
+            )
+            logger.info(f"\nMolSys *PBC* Rcom = {rcom_pbc}")
+            logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
+        else:
+            rcom, rcog = self.molsys.getRvecs(
+                isupdate=True
+            )
 
         if self.options.shape.origin is ShapeOrigin.COB:
             self.molsys.moveBy(shift - rcob)
@@ -598,9 +603,14 @@ class StructurePlacer:
             rcob += shift - rcom
             rcog += shift - rcom
 
-        rcom, rcog = self.molsys.getRvecs(
-            isupdate=True, box=cbox, isMolPBC=True
-        )
+        if not self.options.input.is_smiles:
+            rcom, rcog = self.molsys.getRvecs(
+                isupdate=True, box=cbox, isMolPBC=True
+            )
+        else:
+            rcom, rcog = self.molsys.getRvecs(
+                isupdate=True
+            )
 
         # AB: just a test
         logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
@@ -631,7 +641,6 @@ class Generator:
         logger.info(
             f"Created {self.mols_out} - empty (output) list of species\n"
         )
-
         if not options.shape.type.is_smiles:
             for idx, name in enumerate(options.molecule.names):
                 new_set = MoleculeSet(
@@ -642,6 +651,7 @@ class Generator:
                 )
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species\n")
+
     def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
@@ -661,31 +671,73 @@ class Generator:
     def order_species(self):
         ##### - Ordering species - START
         # AB: making sure the order of species is as specified in the input
+        if len(self.options.molecule.names) < 1:
+            raise RuntimeError(
+                f"\n Number of requested molecules {self.options.molecule.names} "
+                f"= {len(self.options.molecule.names)} (should be > 0)"
+            )
+        if len(self.mols_in) < 1:
+            mnames = [ mol.name for mol in self.mols_in]
+            raise RuntimeError(
+                f"\n Number of read-in molecules {mnames} = {len(self.mols_in)} "
+                f" (should be > 0)"
+            )
+
         slen = -1
         if self.options.output.ext == SPDB:
             slen = 4
 
-        mols_inp = []
-        for i in range(len(self.options.molecule.names)):
-            for j in range(len(self.mols_in)):
+        mols_inp  = []
+        names_upd = []
+        names_inp = [mol.name for mol in self.mols_in]
+        for j in range(len(self.mols_in)):
+            for i in range(len(self.options.molecule.names)):
+                is_name_new = self.options.molecule.names[i] not in names_inp
+                l = i
+                if is_name_new:
+                    l = j
+                    names_upd.append(self.mols_in[j][0].getName())
                 if slen == 4:
                     if (
-                        (self.options.molecule.names[i])[:slen]
-                        == (self.mols_in[j][0].getName())[:slen]
+                        is_name_new or
+                        self.options.molecule.names[i][:slen]
+                        == self.mols_in[j][0].getName()[:slen]
                     ):
-                        mols_inp.append(self.mols_in[j])
-                        mols_inp[-1].indx = i
-                        break
+                        mols_inp.append(self.mols_in[l])
+                        mols_inp[-1].indx = j
+                    break
                 elif (
+                    is_name_new or
                     self.options.molecule.names[i]
                     == self.mols_in[j][0].getName()
                 ):
-                    mols_inp.append(self.mols_in[j])
-                    mols_inp[-1].indx = i
+                    mols_inp.append(self.mols_in[l])
+                    mols_inp[-1].indx = j
                     break
+
+        if len(names_upd) > 0:
+            #AB: reset output file name (to update rnames suffix)
+            self.options.molecule.names = names_upd
+            if self.options.output.must_add_suffixes:
+                self.writer_handler = WriterHandler(self.options)
+
+            #AB: repopulate mols_out with the number of molecules found in input
+            self.mols_out = []
+            for idx, name in enumerate(self.options.molecule.names):
+                new_set = MoleculeSet(
+                    idx,
+                    0,
+                    sname=name,
+                    stype="output",
+                )
+                self.mols_out.append(new_set)
+                logger.info(f"Added {new_set} to the output list of species\n")
+
         if len(self.mols_in) != len(mols_inp):
+            names_inp = [mol.name for mol in self.mols_in]
             raise RuntimeError(
-                "\n Numbers of read-in and expected distinct molecules (species) differ"
+                f"\n Numbers of read-in {names_inp} and expected distinct molecules "
+                f"{self.options.molecule.names} differ: {len(self.mols_in)} =/= {len(mols_inp)}"
             )
 
         logger.debug(f"Read-in {self.mols_in}")
@@ -705,10 +757,10 @@ class Generator:
             )
 
     def _calc_mols_num(self):
-        self.mol_distr = [len(mols) for mols in self.mols_out]
-        self.mol_total_count = sum(self.mol_distr)
-        logger.info(f"\nTotal number of molecules = {self.mol_total_count}")
-        logger.info(f"Molecule distribution = {self.mol_distr}")
+        self.mols_distr = [len(mols) for mols in self.mols_out]
+        self.mols_total = sum(self.mols_distr)
+        logger.info(f"\nTotal number of molecules = {self.mols_total}")
+        logger.info(f"Molecule distribution = {self.mols_distr}")
 
     def _gen_waves(self) -> None:
         # surface placement
@@ -923,7 +975,7 @@ class Generator:
         self.box.cbox = np.array(self.box.gbox)
 
     def _gen_ball(self, ovec: Vec3) -> None:
-        ballO = Ball(
+        shape = Ball(
             isvesicle=self.options.shape.type.is_vesicle,
             layers=self.options.shape.layers.as_list,
             rint=self.options.shape.cavr,
@@ -937,7 +989,7 @@ class Generator:
             self.options.shape.fill is Fill.RINGS
             or self.options.shape.fill is Fill.RINGS0
         ):
-            ballO.makeRings(
+            shape.makeRings(
                 nlring=self.options.shape.lring,
                 frcl=self.options.molecule.cumulative_fracs,
                 fill=self.options.shape.fill.name.lower(),
@@ -947,7 +999,7 @@ class Generator:
             )
 
         elif self.options.shape.fill is Fill.FIBO:
-            ballO.makeFibo(
+            shape.makeFibo(
                 nmols=self.options.shape.nmols,
                 frcl=self.options.molecule.cumulative_fracs,
                 is_flatxz=self.options.flag.fxz,
@@ -957,15 +1009,15 @@ class Generator:
 
         self._calc_mols_num()
         self.writer_handler.update_cavr_suffix(
-            ballO.getRint(), self.options.shape.cavr
+            shape.getRint(), self.options.shape.cavr
         )
 
-        self.writer_handler.update_nmr_suffix(self.mol_total_count)
+        self.writer_handler.update_nmr_suffix(self.mols_total)
 
-        if ballO.getNmols() != self.mol_total_count:
+        if shape.getNmols() != self.mols_total:
             logger.info(
-                f"\nInconsistent Nmols = {ballO.getNmols()} != "
-                f"{self.mol_total_count} !.."
+                f"\nInconsistent Nmols = {shape.getNmols()} != "
+                f"{self.mols_total} !.."
             )
 
         if not self.box.gbox:
@@ -986,13 +1038,13 @@ class Generator:
         )
         shape.makeNew(
             nlring=self.options.shape.lring,
-            frcs=self.options.molecule.cumulative_fracs,
+            frcl=self.options.molecule.cumulative_fracs,
             is_flatxz=self.options.flag.fxz,
             is_invert=self.options.flag.rev,
         )
 
         self._calc_mols_num()
-        self.writer_handler.update_nmr_suffix(self.mol_total_count)
+        self.writer_handler.update_nmr_suffix(self.mols_total)
 
     def _gen_bilayer(self) -> None:
         shape = Layer(
@@ -1015,8 +1067,6 @@ class Generator:
         shape.make(
             zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='monolayer'
         )
-
-
 
     def _gen_lattice(self) -> None:
         shape = Lattice(
@@ -1252,9 +1302,9 @@ class Generator:
                         self.mols_out.append(
                             MoleculeSet(i, 0, sname=smlnm, stype="output")
                         )
-                        logger.debug(
-                            f"Added {self.mols_out[i]} to the output list of species"
-                        )
+                        # logger.debug(
+                        #     f"Added {self.mols_out[i]} to the output list of species"
+                        # )
 
                     logger.debug(
                         f"\nCalling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n"

@@ -1,29 +1,30 @@
-
 <!DOCTYPE html>
 
-<html>
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Example 2: CTAB &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3ee1c6c6" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
+    <script src="_static/documentation_options.js?v=0499e64e"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Example 3: mixed SDS-CTAB" href="example3.html" />
     <link rel="prev" title="Example 1: SDS" href="example1.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
         <li class="right" >
           <a href="example3.html" title="Example 3: mixed SDS-CTAB"
              accesskey="N">next</a> |</li>
@@ -41,7 +42,7 @@
           <div class="body" role="main">
             
   <section id="example-2-ctab">
-<span id="ctab"></span><h1><strong>Example 2: CTAB</strong><a class="headerlink" href="#example-2-ctab" title="Permalink to this headline">¶</a></h1>
+<span id="ctab"></span><h1><strong>Example 2: CTAB</strong><a class="headerlink" href="#example-2-ctab" title="Link to this heading">¶</a></h1>
 <p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/CTAB</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/CTAB
 $ ls inp
@@ -109,7 +110,7 @@ molecular structures (.gro, .xyz, .pdb) visually with the aid of a graphical
 visualisation software such as <strong>VMD</strong> (<a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">https://www.ks.uiuc.edu/Research/vmd/</a>).</p>
 </div>
 <section id="d-configuration-from-a-smiles-string">
-<h2>0. 3D configuration from a SMILES string<a class="headerlink" href="#d-configuration-from-a-smiles-string" title="Permalink to this headline">¶</a></h2>
+<h2>0. 3D configuration from a SMILES string<a class="headerlink" href="#d-configuration-from-a-smiles-string" title="Link to this heading">¶</a></h2>
 <p>In order to generate 3D chemical structure (coordinates) of a molecule,
 taking a particular SMILES string from an <code class="docutils literal notranslate"><span class="pre">.sml</span></code> file, user has to check
 the contents of the file (<code class="docutils literal notranslate"><span class="pre">smiles_CTA10.sml</span></code> in this case) and note the name
@@ -147,7 +148,7 @@ follow a different convention - indexing atoms starting with ‘N+’ atom.</p>
 </div>
 </section>
 <section id="generating-a-ring">
-<h2>1. Generating a ring<a class="headerlink" href="#generating-a-ring" title="Permalink to this headline">¶</a></h2>
+<h2>1. Generating a ring<a class="headerlink" href="#generating-a-ring" title="Link to this heading">¶</a></h2>
 <p><em>Ring</em> is the simplest molecular arrangement that <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> script can generate. Rings serve also as
 the main ‘<em>building blocks</em>’ when creating other assemblies, such as spheres, cylinders and vesicles.
 Therefore, it is important to master shaping up rings to perfection.</p>
@@ -177,11 +178,13 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N10.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N10.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N10.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N10.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N10-z.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N10-z.png" style="width: 300px;" />
+</a>
 <p>To reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10 --dmin=0.4  &gt; out/shape_CTA10_ring_n10-dmin04.log
 </pre></div>
@@ -189,7 +192,8 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-dmin04.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N10-dmin04.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N10-dmin04.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N10-dmin04.png" style="width: 300px;" />
+</a>
 <p>Generate a 15-membered ring of C(10)TAB:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15  &gt; out/shape_CTA10_ring_n15.log
 </pre></div>
@@ -197,11 +201,13 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N15.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/CTAB10-ring-N15.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N15-z.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N15-z.png" style="width: 300px;" />
+</a>
 <p>To flatten the ring and reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4 --fxz  &gt; out/shape_CTA10_ring_n15-fxz-dmin=04.log
 </pre></div>
@@ -209,11 +215,13 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N15-fxz.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N15-fxz.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz-z0.png"><img alt="CTAB ring configuration 2 viewed along Z axiz" src="_images/CTAB10-ring-N15-fxz-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz-z0.png"><img alt="CTAB ring configuration 2 viewed along Z axiz" src="_images/CTAB10-ring-N15-fxz-z0.png" style="width: 300px;" />
+</a>
 <p>Generate a 15-membered ring with ‘idealised’ (stretched out) CTAB molecules:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ringS_n15-dmin04.log
 </pre></div>
@@ -221,11 +229,13 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04.png"><img alt="CTAB ring configuration 3 - XY in plane view" src="_images/CTAB10-ringS-N15-dmin04.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04.png"><img alt="CTAB ring configuration 3 - XY in plane view" src="_images/CTAB10-ringS-N15-dmin04.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04-z.png"><img alt="CTAB ring configuration 3 viewed along Z axiz" src="_images/CTAB10-ringS-N15-dmin04-z.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ringS-N15-dmin04-z.png"><img alt="CTAB ring configuration 3 viewed along Z axiz" src="_images/CTAB10-ringS-N15-dmin04-z.png" style="width: 300px;" />
+</a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>By default, Shapespyer uses the following ‘backbone’ indices for CTAB: <code class="docutils literal notranslate"><span class="pre">--mint=40</span> <span class="pre">--mext=0</span></code>, starting with 0 for ‘N’
@@ -235,7 +245,7 @@ convention in the input files at hand and, if necessary, redefine the ‘bone’
 </div>
 </section>
 <section id="generating-a-ball">
-<h2>2. Generating a ball<a class="headerlink" href="#generating-a-ball" title="Permalink to this headline">¶</a></h2>
+<h2>2. Generating a ball<a class="headerlink" href="#generating-a-ball" title="Link to this heading">¶</a></h2>
 <p>To generate a spherical micelle, we simply replace the argument <code class="docutils literal notranslate"><span class="pre">ring</span></code> for <code class="docutils literal notranslate"><span class="pre">ball</span></code> and increase
 the number of molecules to 16. Note that this number corresponds to the <em>max number of molecules
 in the largest ring</em> fitting the required <em>ball arrangement</em>.</p>
@@ -250,11 +260,12 @@ so some trial and error might be necessary to obtain the micelle size close to t
 </pre></div>
 </div>
 <p>Upon checking the output file ‘out/configS_rod_CTA-15_ndte-8.gro’ (look for the index of the last molecule), the resulting structure contains 62 molecules.</p>
-<a class="reference internal image-reference" href="_images/CTAB10-ballS-N16-T62-z0.png"><img alt="CTAB ball configuration" src="_images/CTAB10-ballS-N16-T62-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-ballS-N16-T62-z0.png"><img alt="CTAB ball configuration" src="_images/CTAB10-ballS-N16-T62-z0.png" style="width: 300px;" />
+</a>
 <p>…</p>
 </section>
 <section id="generating-a-rod">
-<h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Permalink to this headline">¶</a></h2>
+<h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Link to this heading">¶</a></h2>
 <p>This time we use keyword <code class="docutils literal notranslate"><span class="pre">rod</span></code> (instead of <code class="docutils literal notranslate"><span class="pre">ring</span></code> or <code class="docutils literal notranslate"><span class="pre">ball</span></code>) and add the number of <em>turns</em>
 along its length by using an extra option ‘<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10</span></code>’. Note that the number of molecules necessary
 to form the caps is automatically adjusted to fit the arrangement.</p>
@@ -263,11 +274,12 @@ to form the caps is automatically adjusted to fit the arrangement.</p>
 </div>
 <p>Upon checking the output file <code class="docutils literal notranslate"><span class="pre">out/configS_rod_CTA-15_ndte-8.gro</span></code> (look for the index of the last molecule), the resulting structure contains 168 molecules.</p>
 <p>The resulting molecular structure is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/CTAB10-rodS-N15-T168-z0.png"><img alt="CTAB rod configuration" src="_images/CTAB10-rodS-N15-T168-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/CTAB10-rodS-N15-T168-z0.png"><img alt="CTAB rod configuration" src="_images/CTAB10-rodS-N15-T168-z0.png" style="width: 300px;" />
+</a>
 <p>…</p>
 </section>
 <section id="staged-equilibration-for-a-rod">
-<h2>4. Staged equilibration for a ‘rod’<a class="headerlink" href="#staged-equilibration-for-a-rod" title="Permalink to this headline">¶</a></h2>
+<h2>4. Staged equilibration for a ‘rod’<a class="headerlink" href="#staged-equilibration-for-a-rod" title="Link to this heading">¶</a></h2>
 <p>For this exercise it is more interesting (and physically sensible) to use a CTAB molecule with a longer,
 whence more hydrophobic, hydrocarbon tail of 16 ‘CH*’ groups. Therefore, we expect the user to repeat
 the above steps for ‘C(16)TAB’ for which the SMILES input is found in subdirectory ‘CTAB16/inp’, whereas
@@ -450,7 +462,7 @@ check for the presence of: &lt;BaseName&gt;-eq#-ini.gro &lt;BaseName&gt;-eq#.top
 for that stage if present.</p>
 </div>
 <section id="post-simulation-analyses">
-<h3>4.1 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Permalink to this headline">¶</a></h3>
+<h3>4.1 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Link to this heading">¶</a></h3>
 <p>The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which
 the user can utilise the script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration.bsh</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration.bsh -h
@@ -510,7 +522,8 @@ find the following two files generated in each of the subdirectories:</p>
 </div></blockquote>
 <p>Both files can be directly opened and processed in Grace (xmgrace) plotting software.</p>
 <p>The radius of gyration evolution through the final configurations from each of the equilibration stages is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/CTA178-BRA178-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" />
+</a>
 <p>We see that the size of the micelle appears to converge rather quickly within just under one nanosecond of equilibration.
 We also notice how the radius of gyration around the OX axis drops revealing the assymetry of the rod.</p>
 <p>…</p>
@@ -523,7 +536,7 @@ We also notice how the radius of gyration around the OX axis drops revealing the
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -559,7 +572,7 @@ We also notice how the radius of gyration around the OX axis drops revealing the
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -567,18 +580,21 @@ We also notice how the radius of gyration around the OX axis drops revealing the
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
-<script>$('#searchbox').show(0);</script>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
           <a href="genindex.html" title="General Index"
              >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
         <li class="right" >
           <a href="example3.html" title="Example 3: mixed SDS-CTAB"
              >next</a> |</li>
@@ -590,8 +606,8 @@ We also notice how the radius of gyration around the OX axis drops revealing the
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
+    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
   </body>
 </html>

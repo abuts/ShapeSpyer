@@ -1,24 +1,22 @@
-
 <!DOCTYPE html>
 
-<html>
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Example 1: SDS &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3ee1c6c6" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
+    <script src="_static/documentation_options.js?v=0499e64e"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Example 2: CTAB" href="example2.html" />
     <link rel="prev" title="Examples" href="examples.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -44,7 +42,7 @@
           <div class="body" role="main">
             
   <section id="example-1-sds">
-<span id="sds"></span><h1><strong>Example 1: SDS</strong><a class="headerlink" href="#example-1-sds" title="Permalink to this headline">¶</a></h1>
+<span id="sds"></span><h1><strong>Example 1: SDS</strong><a class="headerlink" href="#example-1-sds" title="Link to this heading">¶</a></h1>
 <p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/SDS</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/SDS
 $ ls inp
@@ -111,7 +109,7 @@ molecular structures (.gro, .xyz, .pdb) visually with the aid of a graphical
 visualisation software such as <strong>VMD</strong> (<a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">https://www.ks.uiuc.edu/Research/vmd/</a>).</p>
 </div>
 <section id="d-configuration-from-a-smiles-string">
-<h2>0. 3D configuration from a SMILES string<a class="headerlink" href="#d-configuration-from-a-smiles-string" title="Permalink to this headline">¶</a></h2>
+<h2>0. 3D configuration from a SMILES string<a class="headerlink" href="#d-configuration-from-a-smiles-string" title="Link to this heading">¶</a></h2>
 <p>In order to generate the 3D chemical structure (coordinates) of a molecule,
 taking a particular SMILES string from an <code class="docutils literal notranslate"><span class="pre">.sml</span></code> file, user has to check
 the contents of the file (<code class="docutils literal notranslate"><span class="pre">smiles_SDS.sml</span></code> in this case) and note the name
@@ -168,7 +166,7 @@ $ mv *smiles* outsml/
 </div>
 </section>
 <section id="generating-a-ring">
-<h2>1. Generating a ring<a class="headerlink" href="#generating-a-ring" title="Permalink to this headline">¶</a></h2>
+<h2>1. Generating a ring<a class="headerlink" href="#generating-a-ring" title="Link to this heading">¶</a></h2>
 <p><em>Ring</em> is the simplest molecular arrangement that <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> script can generate. Rings serve also as
 the main ‘<em>building blocks</em>’ when creating other assemblies, such as spheres, cylinders and vesicles.
 Therefore, it is important to master shaping up rings to perfection.</p>
@@ -198,11 +196,13 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring1-N16.png"><img alt="SDS ring configuration - XY in plane view" src="_images/SDS-ring1-N16.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ring1-N16.png"><img alt="SDS ring configuration - XY in plane view" src="_images/SDS-ring1-N16.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring1-N16-z0.png"><img alt="SDS ring configuration viewed along Z axiz" src="_images/SDS-ring1-N16-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ring1-N16-z0.png"><img alt="SDS ring configuration viewed along Z axiz" src="_images/SDS-ring1-N16-z0.png" style="width: 300px;" />
+</a>
 <p>Compare this configuration with the one generated for the second SDS sample input:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#39; -r SDS -l 16 &gt; shape_ring_for_SDS-single2_l16.log
 </pre></div>
@@ -210,11 +210,13 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring2-N16.png"><img alt="SDS ring configuration 2 - XY in plane view" src="_images/SDS-ring2-N16.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ring2-N16.png"><img alt="SDS ring configuration 2 - XY in plane view" src="_images/SDS-ring2-N16.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring2-N16-z0.png"><img alt="SDS ring configuration 2 viewed along Z axiz" src="_images/SDS-ring2-N16-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ring2-N16-z0.png"><img alt="SDS ring configuration 2 viewed along Z axiz" src="_images/SDS-ring2-N16-z0.png" style="width: 300px;" />
+</a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If the original molecular configuration is not straight, the resulting
@@ -229,11 +231,13 @@ $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring
 <ol class="loweralpha simple">
 <li><p>Sample 1 along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring1-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring1-N16-fxz-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ring1-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring1-N16-fxz-z0.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Sample2 along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring2-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring2-N16-fxz-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ring2-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring2-N16-fxz-z0.png" style="width: 300px;" />
+</a>
 <p>Compare the previous configurations with the outcome of the following command:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape=&#39;ring&#39; -r SDS -l 16 --mint=41 --mext=0 &gt; shape_ring_for_SO4C12-smiles_lr16_mint41.log
 </pre></div>
@@ -241,11 +245,13 @@ $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ringS-N16.png"><img alt="SDS ring configuration 3 - XY in plane view" src="_images/SDS-ringS-N16.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ringS-N16.png"><img alt="SDS ring configuration 3 - XY in plane view" src="_images/SDS-ringS-N16.png" style="width: 300px;" />
+</a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ringS-N16-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ringS-N16-z0.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-ringS-N16-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ringS-N16-z0.png" style="width: 300px;" />
+</a>
 <p>In the latter case we used the perfectly straight configuration generated
 from SMILES starting with the head S-atom (index 0) and finishing with
 the end H-atom (index 41), so that the vector connecting them is almost
@@ -268,7 +274,7 @@ at hand and, if necessary, redefine the ‘bone’ vector by specifying <code cl
 </div>
 </section>
 <section id="generating-a-ball">
-<h2>2. Generating a ball<a class="headerlink" href="#generating-a-ball" title="Permalink to this headline">¶</a></h2>
+<h2>2. Generating a ball<a class="headerlink" href="#generating-a-ball" title="Link to this heading">¶</a></h2>
 <p>To generate a spherical micelle, we simply replace the argument <code class="docutils literal notranslate"><span class="pre">ring</span></code> for <code class="docutils literal notranslate"><span class="pre">ball</span></code>.
 Noting that the straightened molecular configuration above allows for placing SDS molecules
 closer to each other around the center, we can use the <code class="docutils literal notranslate"><span class="pre">--dmin</span></code> option to reduce
@@ -281,10 +287,11 @@ Since the script does not take in the total number of molecules from the input, 
 to obtain the micelle size close to the desired one. The number of molecules that were generated can be found in
 the last line of the log file - it is 80 in this case.</p>
 <p>The resulting molecular structure <code class="docutils literal notranslate"><span class="pre">configS_SDS_ball_lr16_fxz.gro</span></code> is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-ini.png"><img alt="SDS ball configuration" src="_images/SDS62-NAT62-wTIP3-eq0-ini.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-ini.png"><img alt="SDS ball configuration" src="_images/SDS62-NAT62-wTIP3-eq0-ini.png" style="width: 300px;" />
+</a>
 </section>
 <section id="generating-a-rod">
-<h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Permalink to this headline">¶</a></h2>
+<h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Link to this heading">¶</a></h2>
 <p>Next we generate a <em>rod</em> structure - a cylindrically shaped micelle with semi-spherical caps.
 This time we use keyword <code class="docutils literal notranslate"><span class="pre">rod</span></code> (instead of <code class="docutils literal notranslate"><span class="pre">ring</span></code> or <code class="docutils literal notranslate"><span class="pre">ball</span></code>) and add the number of <em>turns</em>
 along its length by using an extra option ‘<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10</span></code>’. Note that the number of molecules necessary
@@ -293,16 +300,17 @@ to form the caps is automatically adjusted to fit the arrangement.</p>
 </pre></div>
 </div>
 <p>The resulting molecular structure <code class="docutils literal notranslate"><span class="pre">configS_SDS_rod_lr16_nt10_fxz.gro</span></code> is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/SDS-rodS-N16-dmin4A-fxz.png"><img alt="SDS rod configuration" src="_images/SDS-rodS-N16-dmin4A-fxz.png" style="width: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS-rodS-N16-dmin4A-fxz.png"><img alt="SDS rod configuration" src="_images/SDS-rodS-N16-dmin4A-fxz.png" style="width: 300px;" />
+</a>
 </section>
 <section id="staged-equilibration-for-a-ball">
-<h2>4. Staged equilibration for a ‘ball’<a class="headerlink" href="#staged-equilibration-for-a-ball" title="Permalink to this headline">¶</a></h2>
+<h2>4. Staged equilibration for a ‘ball’<a class="headerlink" href="#staged-equilibration-for-a-ball" title="Link to this heading">¶</a></h2>
 <p>In the following exercise we will briefly equilibrate a small SDS micelle (‘ball’) in aqueous solution and
 perform analyses of (i) the water content inside the micelle and (ii) the radius of gyration of the micelle.
 By doing so we will be able to judge about the efficiency of the equilibration process in terms of the molecular
 structure and the solvation patterns.</p>
 <section id="using-position-restraints-to-support-the-initial-structure">
-<h3>4.1 Using <em>position restraints</em> to ‘support’ the initial structure<a class="headerlink" href="#using-position-restraints-to-support-the-initial-structure" title="Permalink to this headline">¶</a></h3>
+<h3>4.1 Using <em>position restraints</em> to ‘support’ the initial structure<a class="headerlink" href="#using-position-restraints-to-support-the-initial-structure" title="Link to this heading">¶</a></h3>
 <p>Since the initial micelle structure obtained above is, evidently, far from optimum (being rather sparse
 and spread), one has to make sure that it does not get appart due to initially unbalanced internal forces
 and strong interactions with solvent (water) molecules which will be inserted in the system at randomised positions.
@@ -343,7 +351,7 @@ equil0/toppar/equil4.mdp:define                  = -DPOSRES -DPOSRES_FC_LIP=20.0
 </div>
 </section>
 <section id="setting-up-the-system">
-<h3>4.2 Setting up the system<a class="headerlink" href="#setting-up-the-system" title="Permalink to this headline">¶</a></h3>
+<h3>4.2 Setting up the system<a class="headerlink" href="#setting-up-the-system" title="Link to this heading">¶</a></h3>
 <p>To start with, copy the <code class="docutils literal notranslate"><span class="pre">ball</span></code> structure that was generated earlier to directory <code class="docutils literal notranslate"><span class="pre">equil</span></code> to seed
 an equilibration simulation.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ls out/configS*ball*
@@ -431,7 +439,7 @@ $ cp * initial
 </div>
 </section>
 <section id="launching-equilibration-plus-sanity-checks">
-<h3>4.3 Launching equilibration, plus sanity checks<a class="headerlink" href="#launching-equilibration-plus-sanity-checks" title="Permalink to this headline">¶</a></h3>
+<h3>4.3 Launching equilibration, plus sanity checks<a class="headerlink" href="#launching-equilibration-plus-sanity-checks" title="Link to this heading">¶</a></h3>
 <p>Check <code class="docutils literal notranslate"><span class="pre">help</span></code> for the equilibration script:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate.bsh -h
 
@@ -511,7 +519,7 @@ for that stage if present.</p>
 tree similar to the reference in <code class="docutils literal notranslate"><span class="pre">equil0</span></code>.</p>
 </section>
 <section id="post-simulation-analyses">
-<h3>4.4 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Permalink to this headline">¶</a></h3>
+<h3>4.4 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Link to this heading">¶</a></h3>
 <p>The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which
 the user can utilise the script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration.bsh</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration.bsh -h
@@ -572,7 +580,8 @@ all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?
 <p>Both files can be directly opened and processed in Grace (xmgrace) plotting software.</p>
 <p>The radius of gyration evolution through the final configurations from each of the equilibration
 stages is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" />
+</a>
 <p>We see that the size of the micelle appears to converge rather quickly within just under one
 nanosecond of equilibration.</p>
 <p>The question remains though: whether the micelle adopts its natural compact structure with very
@@ -640,7 +649,8 @@ File &#39;eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro&#39; successfully written:
 <p>As we see, the script created a new configuration file <code class="docutils literal notranslate"><span class="pre">SDS80-NAT80-wTIP3-eq0_TIP3_1.0-nm.gro</span></code>
 containing only the extracted water molecules. Below we visualise its contents overlayed on top
 of the cross-sectional view of SDS micelle:</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png" style="width: 400px;" />
+</a>
 <p>It is more convenient, however, to use another script, called <code class="docutils literal notranslate"><span class="pre">gmx-ana-solvation.bsh</span></code>,
 which automates the job by calling the above script in a few useful scenarios.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-solvation.bsh -h
@@ -763,17 +773,22 @@ $ cat eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
 </pre></div>
 </div>
 <p>The data collected over all the equilibration stages are illustarted in the following graph.</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png"><img alt="Water content witin SDS micelle (2 nm)" src="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png"><img alt="Water content witin SDS micelle (2 nm)" src="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png" style="width: 600px;" />
+</a>
 <p>We can also verify visually in VMD that all the water molecules that are initially present within the micelle interior
 at stages <code class="docutils literal notranslate"><span class="pre">eq0</span></code> and <code class="docutils literal notranslate"><span class="pre">eq1</span></code> are displaced towards its exterior in the final configurations from the later stages.</p>
 <p><strong>eq0:</strong> Water content within 2 nm of the SDS micelle</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq0" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq0" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+</a>
 <p><strong>eq1:</strong></p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq1" src="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq1" src="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+</a>
 <p><strong>eq2:</strong></p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq2" src="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq2" src="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+</a>
 <p><strong>eq3:</strong></p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq3" src="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq3" src="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+</a>
 </section>
 </section>
 </section>
@@ -783,7 +798,7 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -822,7 +837,7 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -830,13 +845,13 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
-<script>$('#searchbox').show(0);</script>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -856,8 +871,8 @@ at stages <code class="docutils literal notranslate"><span class="pre">eq0</span
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.4.0.
+    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
     </div>
   </body>
 </html>

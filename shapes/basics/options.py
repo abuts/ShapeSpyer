@@ -477,7 +477,7 @@ class ShapeType(ValidatedAttrs):
     is_vesicle : bool
         Is shape type `ves` or `vesp`.
     can_have_fracs : bool
-        Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`.
+        Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`, `bilayer`, `monolayer`.
     is_spherical : bool
         Is shape type `ball`, `balp`, `ves` or `vesp`.
     is_partially_spherical : bool
@@ -486,6 +486,8 @@ class ShapeType(ValidatedAttrs):
         Is shape type `smiles`.
     is_bilayer : bool
         Is shape type `bilayer`.
+    is_monolayer : bool
+        Is shape type `monolayer`.
     is_pinned : bool
         Is shape type `balp`, `vesp`, `lat2` or `waves`.
     is_lattice : bool
@@ -607,8 +609,8 @@ class ShapeType(ValidatedAttrs):
         Returns
         -------
         bool
-            Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3` or
-            `bilayer`.
+            Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`,
+            `bilayer` or `monolayer`.
         """
         return self.name not in (
             ShapeName.SMILES,
@@ -617,6 +619,7 @@ class ShapeType(ValidatedAttrs):
             ShapeName.LAT2,
             ShapeName.LAT3,
             ShapeName.BILAYER,
+            ShapeName.MONOLAYER
         )
 
     @property
@@ -666,6 +669,17 @@ class ShapeType(ValidatedAttrs):
             Is shape type `bilayer`.
         """
         return self.name is ShapeName.BILAYER
+
+    @property
+    def is_monolayer(self) -> bool:
+        """Check if the shape type is `monolayer`.
+
+        Returns
+        -------
+        bool
+            Is shape type `monolayer`.
+        """
+        return self.name is ShapeName.MONOLAYER
 
     @property
     def is_pinned(self) -> bool:
@@ -778,6 +792,7 @@ class ShapeType(ValidatedAttrs):
             ShapeName.WAVES: -2,
             ShapeName.SMILES: -1,
             ShapeName.BILAYER: 8,
+            ShapeName.MONOLAYER: -8,
         }
 
         return ishape_map[self.name]
@@ -1440,7 +1455,7 @@ class MembraneOptions:
     Attributes
     ----------
     nside : int
-        number of molecules on the side of a bilayer
+        number of molecules on the side of a bilayer/monolayer
     zsep : float
         Z distance between lipid heads
     """
@@ -1831,7 +1846,8 @@ class OptionsSerDes:
                 keys.Shape.LRING: opts.shape.lring,
                 keys.Shape.TURNS: opts.shape.turns,
                 keys.Shape.NMOLS: opts.shape.nmols,
-                keys.Shape.LAYERS: list(map(int, opts.shape.layers.as_list)),
+                keys.Shape.LAYERS: opts.shape.layers.as_list,
+                #keys.Shape.LAYERS: list(map(int, opts.shape.layers.as_list)),
                 keys.Shape.FILL: opts.shape.fill.name.lower(),
                 keys.Shape.ORIGIN: opts.shape.origin.name.lower(),
                 keys.Shape.OFFSET: opts.shape.offset,
@@ -1841,8 +1857,8 @@ class OptionsSerDes:
                 keys.Angle.THETA: opts.angle.theta,
             },
             keys.MEMBRANE: {
-                keys.Membrane.NSIDE: opts.membrane.nside,
-                keys.Membrane.ZSEP: int(opts.membrane.zsep),
+                keys.Membrane.NSIDE: int(opts.membrane.nside),
+                keys.Membrane.ZSEP: float(opts.membrane.zsep),
             },
             keys.OTHER: {
                 keys.Other.MIN_DIST: opts.shape.dmin,
@@ -1984,8 +2000,8 @@ class OptionsSerDes:
         opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
 
         membrane = options.get(keys.MEMBRANE, {})
-        opts.membrane.nside = membrane.get(
-            keys.Membrane.NSIDE, Defaults.Membrane.NSIDE
+        opts.membrane.nside = int(
+            membrane.get(keys.Membrane.NSIDE, Defaults.Membrane.NSIDE)
         )
         opts.membrane.zsep = float(
             membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)

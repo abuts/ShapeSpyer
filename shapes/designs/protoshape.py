@@ -113,6 +113,11 @@ class Ring(object):
         mols_ins = [int(round(frcd[ms] * mtot)) for ms in range(mspc)]
         ntot = sum(mols_ins)
         nvar = ntot - mtot
+        print(f"{self.__class__.__name__}.sortMolsInserts(0): \n"
+              f"{mols_order}\n"
+              f"{frcs}\n"
+              f"{frcd}\n"
+              f"{float(sum(mols_ins))}\n")
         ftotN = float(sum(mols_ins))
         frcdN = [float(mols_ins[ms]) / ftotN for ms in range(mspc)]
         print(
@@ -525,18 +530,18 @@ class Ring(object):
         """
 
         # check and reset molecule sets if necessary
-        if isinstance(mols_inp, list):
+        if mols_inp is not None and isinstance(mols_inp, list):
             self.mols_inp = mols_inp
-        elif isinstance(self.mols_inp, list):
+        elif self.mols_inp is not None and isinstance(self.mols_inp, list):
             mols_inp = self.mols_inp
         else:
             raise ValueError(
                 "ERROR: Incorrect input containerfor template molecules (not a list)!"
             )
 
-        if isinstance(mols_out, list):
+        if mols_out is not None and isinstance(mols_out, list):
             self.mols_out = mols_out
-        elif isinstance(self.mols_out, list):
+        elif self.mols_out is not None and isinstance(self.mols_out, list):
             mols_out = self.mols_out
         else:
             raise ValueError(
@@ -633,6 +638,7 @@ class Ring(object):
                 m = k % mpick
             ntot += 1
 
+            #print(f"Index m = {m} <? {len(mols_out)}; k = {k} % mpick = {mpick} => {k % mpick}")
             mlast = len(mols_out[m].items)
             mols_out[m].addItem(
                 Molecule(mindx=mlast, aname=mols_inp[m].name, atype="output")
@@ -883,9 +889,10 @@ class Ball(Ring):
                 self.lnring[0] = nlring
             self.nmols = 0
 
+        TwoPiOverDmin =  TwoPi / self.dmin
         if nlring < 2 and (rmin - self.dmin) > TINY:
             # nring0 = nlring
-            nlring = int(TINY + TwoPi * rmin / self.dmin)
+            nlring = int(TINY + TwoPiOverDmin * rmin )
             # print(f"{self.__class__.__name__}.makeNew(WARN): "
             #       f"Number of molecules on 'equator' lring = "
             #       f"{nring0} -> {nlring} based on Rmin = {rmin}")
@@ -971,9 +978,7 @@ class Ball(Ring):
             theta += dthet
             zsorg = rmin * sin(theta * Degs2Rad)
             rminc = rmin * cos(theta * Degs2Rad)
-            mmols = 1
-            if rminc > TINY:
-                mmols = int(TINY + TwoPi * rminc / self.dmin)
+            mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
 
         # add the outer layer in the case of vesicle
         if self.ilayer < self.getLayersN() - 1:
@@ -1001,7 +1006,7 @@ class Ball(Ring):
                 f"+ {rbmax} + {self.dmin} = {rmin + rbmax + self.dmin}"
             )
             rmin = rmin + rbmax + self.dmin
-            nlring = int(rmin * TwoPi / self.dmin)
+            nlring = int(rmin * TwoPiOverDmin) # / self.dmin)
             nturns = int(nlring / 2) + 1
 
             # initial rotation angles (azimuth/altitude)
@@ -1036,9 +1041,7 @@ class Ball(Ring):
                 theta += dthet
                 zsorg = rmin * sin(theta * Degs2Rad)
                 rminc = rmin * cos(theta * Degs2Rad)
-                mmols = 1
-                if rminc > TINY:
-                    mmols = int(TINY + TwoPi * rminc / self.dmin)
+                mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
 
     # end of Ball.make()
 
@@ -1137,9 +1140,10 @@ class Ball(Ring):
                 self.lnring[0] = nlring
             self.nmols = 0
 
+        TwoPiOverDmin =  TwoPi / self.dmin
         if nlring < 2 and (rmin - self.dmin) > TINY:
             # nring0 = nlring
-            nlring = int(TINY + TwoPi * rmin / self.dmin)
+            nlring = int(TINY + TwoPiOverDmin * rmin)
             # print(f"{self.__class__.__name__}.makeNew(WARN): "
             #       f"Number of molecules on 'equator' lring = "
             #       f"{nring0} -> {nlring} based on Rmin = {rmin}")
@@ -1207,10 +1211,8 @@ class Ball(Ring):
             dthet = Pi / float(nturns - 1)
             theta = -PiOver2
             for mt in range(nturns):
-                rmint = rmin * cos(theta)
-                mmols = 1
-                if rmint > TINY:
-                    mmols = int(TINY + TwoPi * rmint / self.dmin)
+                rminc = rmin * cos(theta)
+                mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
                 nmols += mmols
                 theta += dthet
         else:
@@ -1221,10 +1223,8 @@ class Ball(Ring):
             ins = True
             for mt in range(nturns + 1):
                 if ins:
-                    rmint = rmin * cos(theta)
-                    mmols = 1
-                    if rmint > TINY:
-                        mmols = int(TINY + TwoPi * rmint / self.dmin)
+                    rminc = rmin * cos(theta)
+                    mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
                     nmols += mmols
                 theta += dthet
                 ins = not ins
@@ -1264,9 +1264,7 @@ class Ball(Ring):
             for k in range(nturns):
                 zsorg = rmin * sin(theta * Degs2Rad)
                 rminc = rmin * cos(theta * Degs2Rad)
-                mmols = 1
-                if rminc > TINY:
-                    mmols = int(TINY + TwoPi * rminc / self.dmin)
+                mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
                 print(
                     f"{self.__class__.__name__}.makeNew(info): "
                     f"Placing {k}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}"
@@ -1292,9 +1290,7 @@ class Ball(Ring):
                 if ins:
                     zsorg = rmin * sin(theta * Degs2Rad)
                     rminc = rmin * cos(theta * Degs2Rad)
-                    mmols = 1
-                    if rminc > TINY:
-                        mmols = int(TINY + TwoPi * rminc / self.dmin)
+                    mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
                     print(
                         f"{self.__class__.__name__}.makeNew(info): "
                         f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}"
@@ -1682,7 +1678,7 @@ class Rod(Ring):
         nturns: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcs: [] = None,
+        frcl: [] = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
@@ -1708,19 +1704,19 @@ class Rod(Ring):
                 "for molecules to be generated (not a list)!"
             )
 
-        if isinstance(frcs, list):
-            self.frcs = frcs
-        elif isinstance(self.frcs, list):
-            frcs = self.frcs
+        if isinstance(frcl, list):
+            self.frcl = frcl
+        elif isinstance(self.frcl, list):
+            frcl = self.frcl
         # else:
         #     raise ValueError(
         #         "ERROR: Incorrect input"
         #         "for molecule fractions (not a list)!"
         #     )
         # flatten the fractions list if necessary
-        if isinstance(frcs, list) and len(frcs) > 0:
-            if isinstance(frcs[0], list):
-                frcs = frcs[0]
+        if isinstance(frcl, list) and len(frcl) > 0:
+            if isinstance(frcl[0], list):
+                frcl = frcl[0]
 
         # use the initial values of self in case the input is irrelevant
         if nlring < 10:
@@ -1774,6 +1770,8 @@ class Rod(Ring):
         # start from the bottom with just one molecule
         # and build up to the top symmetrically if possible
 
+        TwoPiOverDmin =  TwoPi / self.dmin
+
         # create a bottom semi-sphere cap
         # initial rotation angles (azimuth/altitude)
         alpha = 0.0
@@ -1796,17 +1794,14 @@ class Rod(Ring):
                 nmols=mmols,
                 mols_inp=mols_inp,
                 mols_out=mols_out,
-                frcs=frcs,
+                frcs=frcl,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
-            )  # , dzmove=dzorg)
+            )
             theta += dthet
             zsorg = zorg0 + dzorg  # zorg0 + rmin * sin(theta * Degs2Rad)
             rminc = rmin * cos(theta * Degs2Rad)
-            mmols = 1
-            if rminc > TINY:
-                mmols = int(TINY + TwoPi * rminc / self.dmin)
+            mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
 
         # create a cylinder in the middle
         for i in range(nturns):  # -1):
@@ -1821,7 +1816,7 @@ class Rod(Ring):
                 nmols=nlring,
                 mols_inp=mols_inp,
                 mols_out=mols_out,
-                frcs=frcs,
+                frcs=frcl,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
                 # is_pinned=is_pinned,
@@ -1834,9 +1829,7 @@ class Rod(Ring):
         zorg0 = self.dmin * (-0.5 + float(nturns) / 2.0)
         zsorg = zorg0 + rmin * sin(theta * Degs2Rad)
         rminc = rmin * cos(theta * Degs2Rad)
-        mmols = 1
-        if rminc > TINY:
-            mmols = int(TINY + TwoPi * rminc / self.dmin)
+        mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
         for i in range(int((ntcaps - 1) / 2)):  # -1):
             print(
                 f"{self.__class__.__name__}.make(cap2): "
@@ -1850,7 +1843,7 @@ class Rod(Ring):
                 nmols=mmols,
                 mols_inp=mols_inp,
                 mols_out=mols_out,
-                frcs=frcs,
+                frcs=frcl,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
                 # is_pinned=is_pinned,
@@ -1858,9 +1851,7 @@ class Rod(Ring):
             theta += dthet
             zsorg = zorg0 + dzorg  # rmin * sin(theta * Degs2Rad)
             rminc = rmin * cos(theta * Degs2Rad)
-            mmols = 1
-            if rminc > TINY:
-                mmols = int(TINY + TwoPi * rminc / self.dmin)
+            mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
 
     # end of Rod.make()
 
@@ -1875,12 +1866,14 @@ class Rod(Ring):
         nturns: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
-        frcs: [] = None,
+        frcl: [] = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
         be_verbose: bool = False,
     ):
+        import time
+
         # check and reset molecule sets if necessary
         if isinstance(mols_inp, list):
             self.mols_inp = mols_inp
@@ -1901,19 +1894,19 @@ class Rod(Ring):
                 "for molecules to be generated (not a list)!"
             )
 
-        if isinstance(frcs, list):
-            self.frcs = frcs
-        elif isinstance(self.frcs, list):
-            frcs = self.frcs
+        if isinstance(frcl, list):
+            self.frcl = frcl
+        elif isinstance(self.frcl, list):
+            frcl = self.frcl
         # else:
         #     raise ValueError(
         #         "ERROR: Incorrect input"
         #         "for molecule fractions (not a list)!"
         #     )
         # flatten the fractions list if necessary
-        if isinstance(frcs, list) and len(frcs) > 0:
-            if isinstance(frcs[0], list):
-                frcs = frcs[0]
+        if isinstance(frcl, list) and len(frcl) > 0:
+            if isinstance(frcl[0], list):
+                frcl = frcl[0]
 
         # use the initial values of self in case the input is irrelevant
         if nlring < 10:
@@ -1934,7 +1927,7 @@ class Rod(Ring):
                     ntcaps += 1  # ensure ntcaps is odd
                 print(
                     f"{self.__class__.__name__}.makeNew(warn): "
-                    f"Number of turns per cap in a rod {self.ntcaps} too small - reset to {ntcaps}"
+                    f"Number of turns in rod caps {self.ntcaps} too small - reset to {ntcaps-1}"
                 )
                 self.ntcaps = ntcaps
             else:
@@ -1966,6 +1959,43 @@ class Rod(Ring):
         # start from the bottom with just one molecule
         # and build up to the top symmetrically if possible
 
+        ntcap = int((ntcaps - 1) / 2)
+        TwoPiOverDmin = TwoPi / self.dmin
+
+        mols_order = None
+        fracs = frcl
+        nmols = 0
+        if isinstance(frcl, list):
+            dthet = Pi / float(ntcaps-1)  # increment of theta between turns
+            theta = PiOver2  # initial rotation angle of molecule bones from XY plane (altitude)
+
+            for i in range(int((ntcaps-1)/2)):
+                rmint = rmin * cos(theta)
+                mmols = 1 if rmint < TINY else int(TINY + TwoPiOverDmin * rmint)
+                nmols += mmols
+                #print(f"Ring {i} : theta = {theta/Degs2Rad}, rmin = {rmint}, mmols = {mmols}, nmols = {nmols}")
+                theta -= dthet
+
+            ntmol = 2*nmols
+            mmols = nturns * int(TINY + TwoPiOverDmin * rmin)
+            nmols += nmols + mmols
+            print(f"\n{self.__class__.__name__}.makeNew(info): "
+                  f"Estimated molecule number in the rod = {nmols} = {ntmol} + {mmols}")
+            self.nmols += nmols
+            # self.lnmols[-1] = nmols
+
+            lfrc = len(frcl)
+            # if lfrc > self.ilayer:
+            #     if isinstance(frcl[self.ilayer], list):
+            #         fracs = frcl[self.ilayer]
+            # elif lfrc > 0:
+            #     if isinstance(frcl[-1], list):
+            #         fracs = frcl[-1]
+
+        if len(fracs) > 0:
+            mols_order = [ -1 for m in range(nmols)]
+            self.sortMolsInserts(mols_order=mols_order, frcs=fracs)
+
         # create a bottom semi-sphere cap
         # initial rotation angles (azimuth/altitude)
         alpha = 0.0
@@ -1975,7 +2005,7 @@ class Rod(Ring):
         zsorg = zorg0 - rmin
         rminc = 0.0
         mmols = 1
-        for i in range(int((ntcaps - 1) / 2)):  # -1):
+        for i in range(ntcap):
             print(
                 f"{self.__class__.__name__}.makeNew(cap1): "
                 f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
@@ -1988,20 +2018,19 @@ class Rod(Ring):
                 nmols=mmols,
                 mols_inp=mols_inp,
                 mols_out=mols_out,
-                frcs=frcs,
+                frcs=fracs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
-            )  # , dzmove=dzorg)
+                mols_order=mols_order,
+            )
             theta += dthet
-            zsorg = zorg0 + dzorg  # zorg0 + rmin * sin(theta * Degs2Rad)
+            zsorg = zorg0 + dzorg
             rminc = rmin * cos(theta * Degs2Rad)
-            mmols = 1
-            if rminc > TINY:
-                mmols = int(TINY + TwoPi * rminc / self.dmin)
+            mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
 
+        mmols = int(TINY + TwoPiOverDmin * rmin)
         # create a cylinder in the middle
-        for i in range(nturns):  # -1):
+        for i in range(nturns):
             print(
                 f"{self.__class__.__name__}.makeNew(tube): "
                 f"Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
@@ -2013,11 +2042,11 @@ class Rod(Ring):
                 nmols=mmols,
                 mols_inp=mols_inp,
                 mols_out=mols_out,
-                frcs=frcs,
+                frcs=fracs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
-            )  # , dzmove=self.dmin)
+                mols_order=mols_order,
+            )
             zsorg = zsorg + self.dmin
 
         # create a top semi-sphere cap
@@ -2026,10 +2055,8 @@ class Rod(Ring):
         zorg0 = self.dmin * (-0.5 + float(nturns) / 2.0)
         zsorg = zorg0 + rmin * sin(theta * Degs2Rad)
         rminc = rmin * cos(theta * Degs2Rad)
-        mmols = 1
-        if rminc > TINY:
-            mmols = int(TINY + TwoPi * rminc / self.dmin)
-        for i in range(int((ntcaps - 1) / 2)):  # -1):
+        mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
+        for i in range(ntcap):
             print(
                 f"{self.__class__.__name__}.makeNew(cap2): "
                 f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
@@ -2042,17 +2069,15 @@ class Rod(Ring):
                 nmols=mmols,
                 mols_inp=mols_inp,
                 mols_out=mols_out,
-                frcs=frcs,
+                frcs=fracs,
                 is_flatxz=is_flatxz,
                 is_invert=is_invert,
-                # is_pinned=is_pinned,
-            )  # , dzmove=dzorg)
+                mols_order=mols_order,
+            )
             theta += dthet
-            zsorg = zorg0 + dzorg  # rmin * sin(theta * Degs2Rad)
+            zsorg = zorg0 + dzorg
             rminc = rmin * cos(theta * Degs2Rad)
-            mmols = 1
-            if rminc > TINY:
-                mmols = int(TINY + TwoPi * rminc / self.dmin)
+            mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
 
     # end of Rod.makeNew()
 

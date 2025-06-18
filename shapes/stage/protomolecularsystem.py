@@ -296,7 +296,7 @@ class MolecularSystem(object):
                   where(arvecs[1]==rvmaxs[1])[0][0],
                   where(arvecs[2]==rvmaxs[2])[0][0])
         print(f"\n{self.__class__.__name__}.getDims(): min_xyz, min_ids = {rvmins} @ {idsmin}")
-        print(f"{self.__class__.__name__}.getDims(): min_xyz, min_ids = {rvmaxs} @ {idsmax}")
+        print(f"{self.__class__.__name__}.getDims(): max_xyz, max_ids = {rvmaxs} @ {idsmax}")
         return rvmins, rvmaxs
 
     @timing

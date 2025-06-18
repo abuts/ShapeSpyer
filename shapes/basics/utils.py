@@ -29,7 +29,7 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-
+np.set_printoptions(legacy='1.25')
 
 class LogListener(Listener):
     """Dumps update messages to logger"""
@@ -569,12 +569,17 @@ class StructurePlacer:
             f"MolSys orig = {obox} + {list(shift)}"
         )
 
-        # AB: just a test
-        rcom_pbc, rcog_pbc = self.molsys.getRvecs(
-            isupdate=True, box=cbox, isMolPBC=True
-        )
-        logger.info(f"\nMolSys *PBC* Rcom = {rcom_pbc}")
-        logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
+        if not self.options.input.is_smiles:
+            # AB: just a test
+            rcom_pbc, rcog_pbc = self.molsys.getRvecs(
+                isupdate=True, box=cbox, isMolPBC=True
+            )
+            logger.info(f"\nMolSys *PBC* Rcom = {rcom_pbc}")
+            logger.info(f"MolSys *PBC* Rcog = {rcog_pbc}")
+        else:
+            rcom, rcog = self.molsys.getRvecs(
+                isupdate=True
+            )
 
         if self.options.shape.origin is ShapeOrigin.COB:
             self.molsys.moveBy(shift - rcob)
@@ -598,9 +603,14 @@ class StructurePlacer:
             rcob += shift - rcom
             rcog += shift - rcom
 
-        rcom, rcog = self.molsys.getRvecs(
-            isupdate=True, box=cbox, isMolPBC=True
-        )
+        if not self.options.input.is_smiles:
+            rcom, rcog = self.molsys.getRvecs(
+                isupdate=True, box=cbox, isMolPBC=True
+            )
+        else:
+            rcom, rcog = self.molsys.getRvecs(
+                isupdate=True
+            )
 
         # AB: just a test
         logger.debug(f"MolSys *PBC* Rcom = {self.molsys.getRcomPBC(cbox)}")
@@ -1292,9 +1302,9 @@ class Generator:
                         self.mols_out.append(
                             MoleculeSet(i, 0, sname=smlnm, stype="output")
                         )
-                        logger.debug(
-                            f"Added {self.mols_out[i]} to the output list of species"
-                        )
+                        # logger.debug(
+                        #     f"Added {self.mols_out[i]} to the output list of species"
+                        # )
 
                     logger.debug(
                         f"\nCalling  Smiles().getMolecule('{smile}', '{smlnm}') ...\n"

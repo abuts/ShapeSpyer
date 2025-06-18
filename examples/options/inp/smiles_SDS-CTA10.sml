@@ -1,0 +1,10 @@
+# SMILES for SDS and CTA10 molecules
+#
+SO4C12  SDS S([O-])(=O)(=O)OCCCCCCCCCCCC
+NC13H30 CTA [N+](C)(C)(C)CCCCCCCCCC
+#
+# END OF SMILES
+#
+Box
+2.0 2.0 2.0
+

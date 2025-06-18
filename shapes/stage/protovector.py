@@ -138,7 +138,7 @@ from math import sqrt, acos, pi
 from numpy import array, dot, cross, double
 from numpy.linalg import norm
 
-from shapes.basics.globals import TINY, UnitM, InvM0
+from shapes.basics.globals import TINY, UnitM, InvM0, InvM1
 
 
 class Vec3(list):
@@ -399,7 +399,8 @@ class Vec3(list):
 
     def getMatrixAligningTo(self, avec):
         """
-        **Returns** numpy.array(rotM) where `rotM` is the matrix aligning `self` parallel to another vector
+        **Returns** numpy.array(rotM) where `rotM` is the matrix
+        aligning `self` parallel to another vector
         """
         a3 = self.arr3(double)
         b3 = avec
@@ -408,13 +409,16 @@ class Vec3(list):
         f = a3 / norm(a3)
         t = b3 / norm(b3)
         c = dot(f, t)
-        if (1.0 - c) < 2.0 * TINY:
-            return array(UnitM)
-        if (1.0 + c) < 2.0 * TINY:
-            return array(InvM0)
+        c0 = c
+        if (1.0 - c0) < 2.0 * TINY:
+            c = 1.0 - TINY
+            #return array(UnitM)
+        if (1.0 + c0) < 2.0 * TINY:
+            c = TINY - 1.0
+            #return array(InvM)
         h = (1.0 - c) / (1.0 - c**2)
         v = cross(f, t)
-        u = v / norm(v)
+        #u = v / norm(v)
         vx, vy, vz = v
         rotM = [[c + h * vx ** 2, h * vx * vy - vz, h * vx * vz + vy],
                 [h * vx * vy + vz, c + h * vy ** 2, h * vy * vz - vx],

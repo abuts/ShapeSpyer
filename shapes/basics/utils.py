@@ -29,7 +29,8 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-np.set_printoptions(legacy='1.25')
+np.set_printoptions(legacy=True)
+#np.set_printoptions(legacy='1.25')
 
 class LogListener(Listener):
     """Dumps update messages to logger"""

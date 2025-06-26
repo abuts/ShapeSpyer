@@ -108,93 +108,99 @@ def write_constraintfile(struc):
         else:
             print(line.strip('\n'))
 
-args = docopt(__doc__, version='Naval Fate 2.0')
-outfile1 = args["--out_min"]
-outfile2 = args["--out_equil"]
-outfile3 = args["--out_prod"]
-struct = args["--struct"]
-temp = args["--temp"]
-steps1 = args["--steps_min"]
-steps2 = args["--steps_equil"]
-steps3 = args["--steps_prod"]
 
-# Generalisation to make the script look into subdirectories in test routines
-template_min = 'min_template.conf'
-template_min = find_file(template_min)
-shutil.copy(template_min, outfile1)
-write_constraintfile(struct)
+def main():
+    args = docopt(__doc__, version='Naval Fate 2.0')
+    outfile1 = args["--out_min"]
+    outfile2 = args["--out_equil"]
+    outfile3 = args["--out_prod"]
+    struct = args["--struct"]
+    temp = args["--temp"]
+    steps1 = args["--steps_min"]
+    steps2 = args["--steps_equil"]
+    steps3 = args["--steps_prod"]
 
-template_equil = 'equil_template.conf'
-template_equil = find_file(template_equil)
-shutil.copy(template_equil, outfile2)
+    # Generalisation to make the script look into subdirectories in test routines
+    template_min = 'min_template.conf'
+    template_min = find_file(template_min)
+    shutil.copy(template_min, outfile1)
+    write_constraintfile(struct)
 
-template_prod = 'prod_template.conf'
-template_prod = find_file(template_prod)
-shutil.copy(template_prod, outfile3)
+    template_equil = 'equil_template.conf'
+    template_equil = find_file(template_equil)
+    shutil.copy(template_equil, outfile2)
 
-# writing minimisation file
-for line in fileinput.input(outfile1, inplace=True):
-    if line.startswith('structure'):
-        structure = struct + ".psf"
-        print(line.split()[0], 11*" ", structure)
-    elif line.startswith('coordinates'):
-        coord = struct + ".pdb"
-        cell_x, cell_y, cell_z, center_x, center_y, center_z = calculate_box(coord)
-        print(line.split()[0], 9*" ", coord)
-    elif line.startswith('set'):
-        coord = struct + ".pdb"
-        print(line.split()[0], line.split()[1], 5*" ", temp)
-    elif line.startswith('cellBasisVector1'):
-        print(line.split()[0], 4*" ", str(cell_x), " 0.    0." )
-    elif line.startswith('cellBasisVector2'):
-        print(line.split()[0], 4*" ", "0.   ", str(cell_y), " 0." )
-    elif line.startswith('cellBasisVector3'):
-        print(line.split()[0], 4*" ", "0.    0.   ", str(cell_z))
-    elif line.startswith('cellOrigin'):
-        print(line.split()[0], 10*" ", str(center_x), str(center_y), str(center_z))
-    elif line.startswith('consref'):
-        print(line.split()[0], 13*" ", coord)
-    elif line.startswith('conskfile'):
-        conskfile = struct + ".fix"
-        print(line.split()[0], 11*" ", conskfile)
-    elif line.startswith('minimize'):
-        print(line.split()[0], 12*" ", steps1)
-    else:
-         print(line.strip('\n'))
+    template_prod = 'prod_template.conf'
+    template_prod = find_file(template_prod)
+    shutil.copy(template_prod, outfile3)
 
-# writing equilibration file
-for line in fileinput.input(outfile2, inplace=True):
-    if line.startswith('structure'):
-        structure = struct + ".psf"
-        print(line.split()[0], 11*" ", structure)
-    elif line.startswith('coordinates'):
-        coord = struct + ".pdb"
-        print(line.split()[0], 9*" ", coord)
-    elif line.startswith('set temp'):
-        coord = struct + ".pdb"
-        print(line.split()[0], line.split()[1], 5*" ", temp)
-    elif line.startswith('consref'):
-        print(line.split()[0], 13*" ", coord)
-    elif line.startswith('conskfile'):
-        conskfile = struct + ".fix"
-        print(line.split()[0], 11*" ", conskfile)
-    elif line.startswith('run'):
-        print(line.split()[0], 12*" ", steps2)
-    else:
-        print(line.strip('\n'))
+    # writing minimisation file
+    for line in fileinput.input(outfile1, inplace=True):
+        if line.startswith('structure'):
+            structure = struct + ".psf"
+            print(line.split()[0], 11*" ", structure)
+        elif line.startswith('coordinates'):
+            coord = struct + ".pdb"
+            cell_x, cell_y, cell_z, center_x, center_y, center_z = calculate_box(coord)
+            print(line.split()[0], 9*" ", coord)
+        elif line.startswith('set'):
+            coord = struct + ".pdb"
+            print(line.split()[0], line.split()[1], 5*" ", temp)
+        elif line.startswith('cellBasisVector1'):
+            print(line.split()[0], 4*" ", str(cell_x), " 0.    0." )
+        elif line.startswith('cellBasisVector2'):
+            print(line.split()[0], 4*" ", "0.   ", str(cell_y), " 0." )
+        elif line.startswith('cellBasisVector3'):
+            print(line.split()[0], 4*" ", "0.    0.   ", str(cell_z))
+        elif line.startswith('cellOrigin'):
+            print(line.split()[0], 10*" ", str(center_x), str(center_y), str(center_z))
+        elif line.startswith('consref'):
+            print(line.split()[0], 13*" ", coord)
+        elif line.startswith('conskfile'):
+            conskfile = struct + ".fix"
+            print(line.split()[0], 11*" ", conskfile)
+        elif line.startswith('minimize'):
+            print(line.split()[0], 12*" ", steps1)
+        else:
+            print(line.strip('\n'))
 
-# writing production file
-for line in fileinput.input(outfile3, inplace=True):
-    if line.startswith('structure'):
-        structure = struct + ".psf"
-        print(line.split()[0], 11*" ", structure)
-    elif line.startswith('coordinates'):
-        coord = struct + ".pdb"
-        print(line.split()[0], 9*" ", coord)
-    elif line.startswith('set'):
-        coord = struct + ".pdb"
-        print(line.split()[0], line.split()[1], 5*" ", temp)
-    elif line.startswith('run'):
-        print(line.split()[0], 12*" ", steps3)
-    else:
-        print(line.strip('\n'))
+    # writing equilibration file
+    for line in fileinput.input(outfile2, inplace=True):
+        if line.startswith('structure'):
+            structure = struct + ".psf"
+            print(line.split()[0], 11*" ", structure)
+        elif line.startswith('coordinates'):
+            coord = struct + ".pdb"
+            print(line.split()[0], 9*" ", coord)
+        elif line.startswith('set temp'):
+            coord = struct + ".pdb"
+            print(line.split()[0], line.split()[1], 5*" ", temp)
+        elif line.startswith('consref'):
+            print(line.split()[0], 13*" ", coord)
+        elif line.startswith('conskfile'):
+            conskfile = struct + ".fix"
+            print(line.split()[0], 11*" ", conskfile)
+        elif line.startswith('run'):
+            print(line.split()[0], 12*" ", steps2)
+        else:
+            print(line.strip('\n'))
+
+    # writing production file
+    for line in fileinput.input(outfile3, inplace=True):
+        if line.startswith('structure'):
+            structure = struct + ".psf"
+            print(line.split()[0], 11*" ", structure)
+        elif line.startswith('coordinates'):
+            coord = struct + ".pdb"
+            print(line.split()[0], 9*" ", coord)
+        elif line.startswith('set'):
+            coord = struct + ".pdb"
+            print(line.split()[0], line.split()[1], 5*" ", temp)
+        elif line.startswith('run'):
+            print(line.split()[0], 12*" ", steps3)
+        else:
+            print(line.strip('\n'))
+
+
+if __name__ == "__main__":
+    main()

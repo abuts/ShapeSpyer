@@ -262,7 +262,7 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 # end of replace_water_with_ions()
 
 @timing
-def main (pdb_file, topology):
+def main (pdb_file=None, topology=None):
     # main routine
     rcut = 2.5
     curr_dir = os.getcwd()
@@ -355,5 +355,5 @@ def main (pdb_file, topology):
 # end of main()
 
 if __name__ == '__main__':
-    main(pdb_file=None, topology=None)
+    main()
 

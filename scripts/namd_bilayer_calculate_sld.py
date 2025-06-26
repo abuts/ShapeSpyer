@@ -65,16 +65,18 @@ def calculate_sld(density_files):
     return z_bins, sld_profiles
 # end of calculate_sld()
 
+def main():
+    # Read .dat files for each component
+    density_files = {component: f"{component.lower()}.dat" for component in component_composition.keys()}
 
-# Read .dat files for each component
-density_files = {component: f"{component.lower()}.dat" for component in component_composition.keys()}
+    # Calculate SLD profiles
+    z_bins, sld_profiles = calculate_sld(density_files)
 
-# Calculate SLD profiles
-z_bins, sld_profiles = calculate_sld(density_files)
+    # Write SLD profiles to individual .dat files
+    for component, sld in sld_profiles.items():
+        output_file = f"{component.lower()}_sld.dat"
+        np.savetxt(output_file, np.column_stack((z_bins, sld)))
+        print(f"Saved SLD profile for {component} to {output_file}")
 
-# Write SLD profiles to individual .dat files
-for component, sld in sld_profiles.items():
-    output_file = f"{component.lower()}_sld.dat"
-    np.savetxt(output_file, np.column_stack((z_bins, sld)))
-    print(f"Saved SLD profile for {component} to {output_file}")
-
+if __name__ == "__main__":
+    main()

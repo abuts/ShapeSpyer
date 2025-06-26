@@ -14,7 +14,7 @@
 import os, sys, getopt, glob
 
 import numpy as np
-#from numpy import arange, exp, log, sin, cos, random,
+#from numpy import exp, log, sin, cos, random
 #import matplotlib.pyplot as plt
 
 print("\n##################################################")
@@ -33,16 +33,6 @@ TwoPi= 2.0*Pi
 TINY = 1.0e-8
 DMIN = 0.4 # nm - rescale for Angstroems!
 BUFF = 1.2 # nm - rescale for Angstroems!
-
-digits= {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
-elems = ('D', 'H', 'C', 'N', 'O', 'P', 'S')
-emass = dict(D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065)
-elems_csl = dict(D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847)
-elems_sld = dict(D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107)
-
-# print(f"\nCSL data for {elems}: \n", elems_csl, sep='\n')
-# print(f"\nSLD data for {elems}: \n", elems_sld, sep='\n')
-# print(f" ")
 
 sname = sys.argv[0]
 nargs = len(sys.argv)-1
@@ -93,7 +83,7 @@ def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid
       print("Oops! Could not open or write file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
-   except:
+   except: 
       ierr = 2
       print("Oops! Unknown error while writing file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
@@ -242,46 +232,20 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
 # end of read_mol_gro0()
 
 
-def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
-                 sname='SOL', molatms=3, rlist=[], cnames=[], anames=[], dlist=[]) :
-
-   def getMass(elem: str = ''):
-      mass = 1.0
-      if elem in emass:
-         mass = emass[elem]
-      return mass
+def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', molatms=3, rlist=[], cnames=[], anames=[]) :
 
    rint = 0.0
    rout = 1.0
-   dshl = 0.0
-   dbin = 0.1 #25
-   dbin2= 0.05 #125
+   dshl = 0.33
    if len(rlist) > 0 :
       rout = rlist[0]
       if len(rlist) > 1 :
          rint = rlist[1]
          if len(rlist) == 3 :
             dshl = rlist[2]
-            if len(anames) < 1 and len(dlist) > 0:
-               dbin  = dshl
-               dbin2 = dshl*0.5
-               dshl  = 0.0
    else:
       print(f"read_mol_gro(): List of radii is empty: {rlist} - cannot proceed!")
       sys.exit(11)
-
-   hwater = []
-   drange = []
-   ishist = False
-   if (dbin - rint) > TINY and len(dlist) > 0:
-      ishist = True
-      nbins  = round((rout-rint)/dbin)
-      drange = np.arange(0, nbins, dtype=float)*dbin + dbin2
-      dbinV = 4.0*Pi * drange**2 * dbin
-      dbinM = dbinV * 602.2
-      print(f"Will collect histogram for water: dbin = {dbin} -> {nbins} bins...\n")
-      hwater = np.zeros(nbins)
-
    ierr   = 0
    nlines = 0
    nrems  = 1
@@ -305,9 +269,6 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
    if is_boxin :
       hbox = np.array(box)*0.5
 
-   bname = fname[:-4]
-   bfext = fname[-4:]
-
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
 
@@ -315,12 +276,8 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
         print(f"Extracting solvent '{sname}' molecules of {molatms} atoms "
               f"within a spherical slice, R = [{rint}, {rout}] ...\n")
         if len(cnames) > 0:
-           if len(anames) > 0:
-              print(f"Also collecting a subset of those found within {dshl} nm "
-                    f"of atoms {anames} on {cnames} solutes (in a cluster)...\n")
-           elif len(rlist) == 3:
-              print(f"Also collecting histograms of atoms and COM groups "
-                    f"on {cnames} solutes (in a cluster)...\n")
+           print(f"Also collecting a subset of those found within {dshl} nm "
+                 f"of atoms {anames} on {cnames} solutes (in a cluster)...\n")
 
         line = finp.readline().lstrip().rstrip()
         #print("Title: '"+line+"'\n")
@@ -329,7 +286,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
         line = finp.readline().lstrip().rstrip()
         nlines += 2
 
-        # the first line contains number of atoms
+        # the first line contains number of atoms 
         # and possibly number of remarks (by my own convention)
         control = line.split()
         matms   = int(control[0])
@@ -339,7 +296,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
 
            for i in range(matms) :
               # do not lstrip here - relying on field widths in GRO files!
-              line = finp.readline().rstrip()
+              line = finp.readline().rstrip() 
               if not line : # or len(line.split())!=4 :
                  break
               nlines += 1
@@ -355,38 +312,26 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
                    catm   = []
                    cxyz   = []
                    ratms  = np.array([0.0, 0.0, 0.0])
-                   amass  = 0.0
 
                 latm = line[20:].split()
                 apos = np.array([float(latm[0]),float(latm[1]),float(latm[2])])
                 cxyz.append(apos)
+                catm.append(line[10:15].lstrip().rstrip())
 
-                aname =line[10:15].lstrip().rstrip()
-                catm.append(aname)  # (line[10:15].lstrip().rstrip())
-
-                mass = getMass(aname[0])
-                amass  += mass
-                ratms  += (apos-hbox)*mass
+                ratms  += apos-hbox
                 natmol += 1
 
                 if natmol == molatms :
-                   #rmol = np.linalg.norm(ratms/float(natmol))
-                   rmol = np.linalg.norm(ratms/amass)
+                   rmol = np.linalg.norm(ratms/float(natmol))
                    is_molin = False
                    if rint <= rmol <= rout :
-                      if ishist:
-                         # histogram
-                         ibin = int(rmol/dbin)
-                         #if -1 < ibin < nbins:
-                         hwater[ibin] += 1.0
-                      # atom collection
                       for j in range(molatms) :
                         natms += 1
                         atms.append(catm[j])
                         axyz.append(list(cxyz[j]))
                         if len(anames) > 0 :
                            for k in range(len(batm)) :
-                              if batm[k][0] in anames :
+                              if batm[k][0] in anames : 
                                  if batm[k][1] == cnames[anames.index(batm[k][0])] :
                                     datms = np.linalg.norm(cxyz[j] - bxyz[k]- hbox)
                                     is_molin = is_molin or (datms <= dshl)
@@ -406,15 +351,13 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
               elif resnm in cnames :
                  #if natms < 10: print("Read-in resix = " + str(resix) + ", resnm = " + resnm)
                  latm = line[20:].split()
-                 aname = line[10:15].lstrip().rstrip()
                  apos = np.array([float(latm[0]),float(latm[1]),float(latm[2])]) - hbox
                  rpos = np.linalg.norm(apos)
                  if rint <= rpos <= rout :
-                 #if rint <= rpos <= rout and aname[0] != 'H':
                     bxyz.append(apos)
                     bpos.append(rpos)
                     #bpos.append(np.linalg.norm(apos))
-                    #aname = line[10:15].lstrip().rstrip()
+                    aname = line[10:15].lstrip().rstrip()
                     batm.append((aname,resnm))
 
                     ratmb += apos
@@ -459,7 +402,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
       print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
-   except :
+   except : 
       ierr = 2
       print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
@@ -468,269 +411,9 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box,
       if ierr == 0 :
          print("File '"+fname+"' successfully read: nlines = "+str(nlines)+ \
                "; natms = "+str(natms)+" / "+str(molatms)+" = nmols = "+str(natms/molatms)+ \
-               ";\n Rc(rest) = "+str(np.linalg.norm(ratmb)/float(natmb))+ \
+               "; Rc(rest) = "+str(np.linalg.norm(ratmb)/float(natmb))+ \
                " =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
 
-   #####
-   if ishist:
-      print(f"Now collecting historgrams for {len(batm)} atoms on {cnames} solutes (in a cluster)...\n")
-
-      gprev  = ''
-      gmass  = 0.0
-      aother = []
-      nother = []
-      halst  = []
-      hlist  = []
-      rxyz   = np.array([0.0, 0.0, 0.0])
-      for ib, ba in enumerate(batm):
-         aname = ba[0]
-         rname = ba[1]
-
-         atmlist = [hatm[0][0] for hatm in halst]
-         if aname[0] in atmlist:
-            ia = atmlist.index(aname[0])
-            #ibin = int(np.linalg.norm(bxyz[ib])/dbin)
-            ibin = int(bpos[ib]/dbin)
-            if -1 < ibin < nbins:
-               halst[ia][0][0]  = aname[0]
-               halst[ia][0][1] += 1
-               halst[ia][1][ibin] += 1.0
-         else:
-            halst.append([[aname[0], 1, rname], np.zeros(nbins)])
-            ibin = int(bpos[ib]/dbin)
-            if -1 < ibin < nbins:
-               halst[-1][1][ibin] = 1.0
-
-         if aname[0] == 'H':  # add hydrogen to the COM group
-            if 'H' in aother:
-               nother[aother.index('H')] += 1
-            else:
-               aother.append('H')
-               nother.append(1)
-            mass = getMass(aname[0])
-            gmass += mass
-            rxyz += bxyz[ib]*mass
-         elif len(aname)>1 and len(gprev)>0 and aname[1] == gprev[0]:
-            # found another atom in the previous COM group
-            if aname[0] in aother:
-               nother[aother.index(aname[0])] += 1
-            else:
-               aother.append(aname[0])
-               nother.append(1)
-            mass = getMass(aname[0])
-            gmass += mass
-            rxyz += bxyz[ib]*mass
-         elif aname != gprev: # increment the count in histogram
-            # initiate Rvec for new COM group
-            atmlist = [hatm[0][0] for hatm in hlist]
-            if len(gprev) > 0:
-               agrp = gprev[0]
-               if len(aother) > 0:
-                  for io, ao in enumerate(aother):
-                     agrp = agrp + ao + str(nother[io])
-               #print(f"Counting for atom group {gprev} {ib}...")
-               if gprev in atmlist:
-                  ia = atmlist.index(gprev)
-                  ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
-                  if -1 < ibin < nbins:
-                     hlist[ia][0][1] = agrp
-                     hlist[ia][1][ibin] += 1.0
-            if aname not in atmlist:
-               print(f"Seeding a new atom group {aname} {ib}...")
-               hlist.append([[aname,aname,rname], np.zeros(nbins)])
-            gmass = getMass(aname[0])
-            rxyz  = bxyz[ib]*gmass
-            gprev = aname
-            aother = []
-            nother = []
-
-         if ib == len(batm)-1:  # increment the count in histogram
-            agrp = gprev[0]
-            if len(aother)>0:
-               for io, ao in enumerate(aother):
-                  agrp = agrp + ao + str(nother[io])
-            atmlist = [hatm[0][0] for hatm in hlist]
-            if gprev in atmlist:
-               ia = atmlist.index(gprev)
-               ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
-               if -1 < ibin < nbins:
-                  hlist[ia][0][1] = agrp
-                  hlist[ia][1][ibin] += 1.0
-
-      ntot = 0
-      gntot = []
-      hgtot = []
-      for ih, hist in enumerate(hlist):
-         if ih > 0:
-            if hist[0][1] == hlist[ih-1][0][1]:
-               hgtot[-1] += hist[1]
-            else:
-               gntot.append(hist[0][1])
-               hgtot.append(hist[1])
-         else:
-            gntot.append(hist[0][1])
-            hgtot.append(hist[1])
-         ntot += sum(hist[1])
-         print(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-               f"of {sum(hist[1])} counts:\n",
-               f"{hist[1].T}\n")
-
-      is_all = 'ALL' in dlist or 'All' in dlist or 'all' in dlist
-      checkA = [is_all]
-      checkA.extend([ aname[0] for aname in batm if aname[0] in dlist ])
-      countA = is_all or checkA.count(True) > 1
-      #print(f"\ncountA = {checkA} -> {countA}")
-      checkG = [is_all]
-      checkG.extend([ gname for gname in gntot if gname in dlist ])
-      countG = is_all or checkG.count(True) > 1
-      #print(f"\ncountG = {checkG} -> {countG}")
-      checkW = [is_all, 'H2O' in dlist, 'D2O' in dlist]
-      incH2O = is_all or 'H2O' in dlist
-      incD2O = is_all or 'D2O' in dlist
-
-      histSG = np.zeros(nbins)
-      histMG = np.zeros(nbins)
-      if any(checkG):  # AB: Group contributions
-         #dbinV = 4 * Pi * drange ** 2 * dbin
-         for ih, hist in enumerate(hgtot):
-            gchsl = 0.0
-            chsl  = 0.0
-            gmass = 0.0
-            mass  = 0.0
-            edigs = ''
-            elems = gntot[ih]
-            for ic in range(len(elems)):
-               if elems[ic] in digits:
-                  edigs += elems[ic]
-                  if ic == len(elems)-1:
-                     gchsl += chsl*float(edigs)
-                     gmass += mass*float(edigs)
-                  elif elems[ic+1] not in digits:
-                     gchsl += chsl*float(edigs)
-                     gmass += mass*float(edigs)
-                     edigs = ''
-               elif elems[ic] in emass.keys():
-                  if ic == len(elems)-1:
-                     gchsl += elems_csl[elems[ic]]
-                     gmass += emass[elems[ic]]
-                  elif elems[ic+1] not in digits:
-                     gchsl += elems_csl[elems[ic]]
-                     gmass += emass[elems[ic]]
-                  else:
-                     chsl = elems_csl[elems[ic]]
-                     mass = emass[elems[ic]]
-
-            print(f"\nHistogram for group '{gntot[ih]}' of {sum(hist)} counts, "
-                  f"mass = {gmass}, CSL = {gchsl}:\n",
-                  *np.column_stack((drange, hist)), sep='\n')
-
-            gname = gntot[ih]
-            if is_all or gname in dlist:
-               np.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
-                           np.column_stack((drange, hist)), fmt='%-0.3f %10.7f')
-               histN = hist / dbinV
-               np.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
-                           np.column_stack((drange, histN)), fmt='%-0.3f %10.7f')
-               histS   = histN * gchsl * 0.01  # * 10.0
-               histSG += histS
-               np.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
-                           np.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
-               histM   = hist * gmass / dbinM
-               histMG += histM
-               np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
-                           np.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
-               # histS = histN * gchsl * 6.022  / gmass
-               # np.savetxt(bname + '_msld_' + gntot[ih] + '.dat',
-               #             np.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
-         if countG:
-            np.savetxt(bname + '_nsld_GRP.dat',
-                        np.column_stack((drange, histSG)), fmt='%-0.3f %10.7f')
-            np.savetxt(bname + '_mden_GRP.dat',
-                        np.column_stack((drange, histMG)), fmt='%-0.3f %10.7f')
-         print(f"\nOverall number of groups = {ntot} \n")
-
-      histSA = np.zeros(nbins)
-      histMA = np.zeros(nbins)
-      if any(checkA):  # AB: Atom contributions
-         natot = 0
-         for ih, hist in enumerate(halst):
-            natot += sum(hist[1])
-            print(f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
-                  *np.column_stack((drange, hist[1])), sep='\n')
-
-            aname = hist[0][0]
-            if is_all or aname in dlist:
-               np.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
-                           np.column_stack((drange, hist[1])), fmt='%-0.3f %10.7f')
-               histN = hist[1] / dbinV
-               np.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
-                           np.column_stack((drange, histN)), fmt='%-0.3f %10.7f')
-               histS   = histN * elems_csl[hist[0][0]] * 0.01  # * 10.0
-               histSA += histS
-               np.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
-                           np.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
-               histM = hist[1] * emass[hist[0][0]] / dbinM
-               histMA += histM
-               np.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
-                           np.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
-         if countA:
-            np.savetxt(bname + '_nsld_ATM.dat',
-                        np.column_stack((drange, histSA)), fmt='%-0.3f %10.7f')
-            np.savetxt(bname + '_mden_ATM.dat',
-                        np.column_stack((drange, histMA)), fmt='%-0.3f %10.7f')
-         print(f"\nOverall number of atoms = {natot} \n")
-
-      # AB: Water (H2O or D2O) contributions & totals
-      if any(checkW):  # AB: Water contributions
-      #if is_all or 'H2O' in dlist or 'D2O' in dlist:
-         print(f"\nHistogram for waters of {sum(hwater)} counts:\n",
-               *np.column_stack((drange, hwater)), sep='\n')
-
-         histN = hwater / dbinV
-         np.savetxt(bname + '_hist_W.dat',
-                     np.column_stack((drange, hwater)), fmt='%-0.3f %10.7f')
-         np.savetxt(bname + '_nden_W.dat',
-                     np.column_stack((drange, histN)), fmt='%-0.3f %10.7f')
-
-         if incH2O:
-         #if is_all or 'H2O' in dlist:
-            histM = hwater * (2.0*emass['H'] + emass['O']) / dbinM
-            np.savetxt(bname+'_mden_H2O.dat',
-                        np.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
-            if any(checkG):
-               np.savetxt(bname + '_mden_GRP-H2O.dat',
-                           np.column_stack((drange, histMG+histM)), fmt='%-0.3f %10.7f')
-            if any(checkA):
-               np.savetxt(bname + '_mden_ATM-H2O.dat',
-                           np.column_stack((drange, histMA+histM)), fmt='%-0.3f %10.7f')
-            histS = histN * (2.0*elems_csl['H'] + elems_csl['O']) * 0.01  # * 10.0
-            np.savetxt(bname + '_nsld_H2O.dat',
-                        np.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
-            if any(checkG):
-               np.savetxt(bname + '_nsld_GRP-H2O.dat',
-                           np.column_stack((drange, histSG+histS)), fmt='%-0.3f %10.7f')
-            if any(checkA):
-               np.savetxt(bname + '_nsld_ATM-H2O.dat',
-                           np.column_stack((drange, histSA+histS)), fmt='%-0.3f %10.7f')
-
-         if incD2O:
-         #if is_all or 'D2O' in dlist:
-            histM = hwater * (2.0*emass['D'] + emass['O']) / dbinM
-            np.savetxt(bname+'_mden_D2O.dat',
-                        np.column_stack((drange, histM)), fmt='%-0.3f %10.7f')
-            histS = histN * (2.0*elems_csl['D'] + elems_csl['O']) * 0.01  # * 10.0
-            np.savetxt(bname + '_nsld_D2O.dat',
-                        np.column_stack((drange, histS)), fmt='%-0.3f %10.7f')
-            if any(checkG):
-               np.savetxt(bname + '_nsld_GRP-D2O.dat',
-                           np.column_stack((drange, histSG+histS)), fmt='%-0.3f %10.7f')
-            if any(checkA):
-               np.savetxt(bname + '_nsld_ATM-D2O.dat',
-                           np.column_stack((drange, histSA+histS)), fmt='%-0.3f %10.7f')
-
-         print(f"\nOverall number of water atoms = {3*sum(hwater)} \n")
-
-   #####
    return (ierr==0)
 
 # end of read_mol_gro()
@@ -784,7 +467,7 @@ def write_out_gro(dfout, rem, gbox, atms, axyz, nmols, matms, res='MOL') :
 
 ### MAIN ###
 
-def main(argv) :
+def main(argv=sys.argv) :
 
    dinp = '.'
    dout = '.'
@@ -800,7 +483,6 @@ def main(argv) :
    #fhst = 'HISTORY'
    #ftrj = 'TRAJOUT'
 
-   fbox = name+sbox
    finp = name+sgro
    fout = name
 
@@ -808,8 +490,7 @@ def main(argv) :
 
    try :
       opts, args = getopt.getopt(argv[1:],"h:d:b:i:o:x:s:c:a:n:r:", \
-                   ["help","box=","dio=","inp=","out=","ext=",
-                    "solvent=","nsatm=","cluster=","atoms=","dens=","rs="])
+                   ["help","box=","dio=","inp=","out=","ext=","solvent=","nsatm=","cluster=","atoms=","rs="])
    except getopt.GetoptError :
       print("Try: "+script+" --help\n")
       sys.exit(1)
@@ -823,7 +504,6 @@ def main(argv) :
    atoms = []
    clust = []
    radii = []
-   denslist = []
 
    shape = 'ball'
    #shape = 'disk'
@@ -866,19 +546,19 @@ def main(argv) :
          #print('\n')
          sys.exit(0)
       elif opt in ("-d", "--dio") :
-         dinp = arg.strip()
+         dinp = arg.rstrip()
          dout = dinp
       elif opt in ("-b", "--box") :
          is_box = True
-         fbox = arg.strip()
+         fbox = arg.rstrip()
       elif opt in ("-i", "--inp") :
-         finp = arg.strip()
+         finp = arg.rstrip()
       elif opt in ("-o", "--out") :
-         name = arg.strip()
+         name = arg.rstrip()
       elif opt in ("-x", "--ext") :
-         oext = arg.strip()
+         oext = arg.rstrip()
       elif opt in ("-s", "--solvent") :
-         resnm = arg.strip()
+         resnm = arg.rstrip()
 #         names = arg.split(',')
 #         if len(names) > 1:
 #            resnm = str(names[0].rstrip())
@@ -888,27 +568,21 @@ def main(argv) :
 #            resnm = str(arg.rstrip())
 #            lnames.append(resnm)
       elif opt in ("-c", "--cluster") :
-         clust = arg.strip().replace('[', '').replace(']', '').split(',')
+         clust = arg.split(',')
 #         if len(names) > 1:
 #            for nm in names:
 #               clust.append(str(nm.rstrip()))
 #         else:
 #            clust.append(str(arg.rstrip()))
       elif opt in ("-a", "--atoms") :
-         atoms = arg.strip().replace('[', '').replace(']', '').split(',')
+         atoms = arg.split(',')
 #         if len(names) > 1:
 #            for nm in names:
 #               clust.append(str(nm.rstrip()))
 #         else:
 #            clust.append(str(arg.rstrip()))
-      elif opt in ("--dens") :
-         #adens = arg.split(',')
-         denslist = arg.strip().replace('[', '').replace(']', '').split(',')
-         #adens = re.sub(r'[\[\]\(\)]', '', arg).split(',')
       elif opt in ("-r", "--rs") :
-         #sradii = arg.split(',')
-         #sradii = re.sub(r'[\[\]\(\)]', '', arg).split(',')
-         sradii = arg.strip().replace('[', '').replace(']', '').split(',')
+         sradii = arg.split(',')
          if len(sradii) > 1:
             radius = float(sradii[0].rstrip())
             for rs in sradii:
@@ -980,48 +654,28 @@ def main(argv) :
 
          print("Doing: input '"+finp+"' => output '"+fout+"'\n")
 
-         # Reading input
-         if finp[-4:]==sgro :
+         # Reading input for one molecule
 
-            if not is_box :
-               import subprocess
-               #subprocess.run(["ls -l", ""], shell=True)
-               #subprocess.run([f"ls -l {dfinp[:-4]+sbox}", ], shell=True)
-               #print(f"> ls {dfinp[:-4]+sbox}\n")
-               xcode = subprocess.call("ls "+dfinp[:-4]+sbox, shell=True)
-               if xcode == 0:
-                  print(f"\nFound & will use {dfinp[:-4] + sbox} as box input ...\n")
-                  dfbox = str(dinp+'/'+dfinp[:-4]+sbox)
-                  is_box = True
-               else:
-                  print(f"\nCreating {dfinp[:-4] + sbox} ...")
-                  rcode = subprocess.call(f"tail -n 1 {dfinp} > {dfinp[:-4]+sbox}", shell=True)
-                  if rcode == 0:
-                     print(f"\nCreated & will use {dfinp[:-4] + sbox} as box input ...\n")
-                     dfbox = str(dinp + '/' + dfinp[:-4] + sbox)
-                     is_box = True
-                  else:
-                     print(f"\nCould not create {dfinp[:-4] + sbox} as box input ...\n")
-                     sys.exit(1)
+         if finp[-4:]==sgro :
 
             if is_box :
                read_box_gro(dfbox, gbox)
 
-            if len(clust) > 0 and len(radii) > 2 :
-            #if len(atoms) > 0 : #or len(radii) > 1 :
+            #if len(clust) > 0 : #or len(radii) > 1 :
+            if len(atoms) > 0 : #or len(radii) > 1 :
 
                print(f"Solvation analysis for atoms {atoms} in molecular cluster of {clust} species\n")
 
-               # if len(atoms) != len(clust):
-               #    print(f"Insufficient input for atoms: {atoms} (refer to help) - FULL STOP!\n")
-               #    sys.exit(10)
+               if len(atoms) != len(clust):
+                  print(f"Insufficient input for atoms: {atoms} (refer to help) - FULL STOP!\n")
+                  sys.exit(10)
 
                if len(radii) < 3:
                   print(f"Insufficient input for radii: {radii} (refer to help) - FULL STOP!\n")
                   sys.exit(11)
 
                read_mol_gro(dfinp, rems_inp, atms_inp, axyz_inp, atms_out, axyz_out, gbox, \
-                            resnm, natmol, radii, clust, atoms, denslist)
+                            resnm, natmol, radii, clust, atoms)
             else :
                read_mol_gro0(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resnm, natmol, radii) #, radius)
 
@@ -1104,6 +758,5 @@ def main(argv) :
 
 
 if __name__ == "__main__":
-   main(sys.argv)
-
-sys.exit(0)
+   main()
+   sys.exit(0)

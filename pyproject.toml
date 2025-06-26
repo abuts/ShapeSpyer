@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "Shapespyer"
+authors = [{name = "Andrey Brukhno", email = "andrey.brukhno@stfc.ac.uk"}]
+description = "Python toolkit for generation and equilibration of complex soft matter systems"
+version = "0.3.0"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "docopt>=0.6.2",
+    "matplotlib>=3.10.3",
+    "numpy>=2.2.0",
+    "pandas>=2.3.0",
+    "psutil>=7.0.0",
+    "pyyaml>=6.0.2",
+    "tqdm>=4.67.1",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3 :: Only",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering"
+]
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage="https://gitlab.com/simnavi/shapespyer"
+Repository="https://gitlab.com/simnavi/shapespyer.git"
+
+[project.scripts]
+ana-solution = "scripts.ana_solution:main"
+ana-solvent = "scripts.ana_solvent:main"
+convert-aa2cg = "scripts.convert_aa2cg:main"
+dlm-ana-density = "scripts.dlm_ana_density:main"
+dlm-ana-gyration = "scripts.dlm_ana_gyration:main"
+dlm-ana-solvation = "scripts.dlm_ana_solvation:main"
+dlm-atoms2beads = "scripts.dlm_atoms2beads:main"
+dlm-equilibrate = "scripts.dlm_equilibrate:main"
+dlm-production-run = "scripts.dlm_production_run:main"
+dlm-solvate = "scripts.dlm_solvate:main"
+dlm-visualise-dcd = "scripts.dlm_visualise_dcd:main"
+dlm-visualise-vmd = "scripts.dlm_visualise_vmd:main"
+gmx-add-ions-solv = "scripts.bash_cli:gmx_add_ions_solv"
+gmx-ana-clusters-for = "scripts.bash_cli:gmx_ana_clusters_for"
+gmx-ana-clusters-prl = "scripts.bash_cli:gmx_ana_clusters_prl"
+gmx-ana-clusters = "scripts.bash_cli:gmx_ana_clusters"
+gmx-ana-gyration-dirs = "scripts.bash_cli:gmx_ana_gyration_dirs"
+gmx-ana-gyration-pieces = "scripts.bash_cli:gmx_ana_gyration_pieces"
+gmx-ana-gyration = "scripts.bash_cli:gmx_ana_gyration"
+gmx-ana-maxclust-for = "scripts.bash_cli:gmx_ana_maxclust_for"
+gmx-ana-solvation = "scripts.bash_cli:gmx_ana_solvation"
+gmx-center-cluster = "scripts.bash_cli:gmx_center_cluster"
+gmx-equilibrate = "scripts.bash_cli:gmx_equilibrate"
+gmx-posres-gro = "scripts.bash_cli:gmx_posres_gro"
+gmx-run-for = "scripts.bash_cli:gmx_run_for"
+gmx-setup-equil = "scripts.bash_cli:gmx_setup_equil"
+gmx-setup-multi = "scripts.bash_cli:gmx_setup_multi"
+namd-bilayer-calculate-ndens = "scripts.namd_bilayer_calculate_ndens:main"
+namd-bilayer-calculate-sld = "scripts.namd_bilayer_calculate_sld:main"
+namd-bilayer-postprocessing = "scripts.namd_bilayer_postprocessing:main"
+namd-setup-equil = "scripts.namd_setup_equil:main"
+namd-setup-psf = "scripts.namd_setup_psf:main"
+namd-solvate = "scripts.namd_solvate:main"
+shape = "scripts.shape:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shapes", "scripts"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "shapes",
+  "scripts",
+  "CITATION"
+]
+
+
+[tool.ruff]
+target-version = "py310"
+line-length = 89
+
+[tool.ruff.lint]
+extend-select = ["E501", "UP006", "F401"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[dependency-groups]
+dev = [
+    "ipywidgets>=8.1.7",
+    "jupyter>=1.1.1",
+    "nglview>=3.1.4",
+    "pytest>=8.4.1",
+    "pytest-mock>=3.14.1",
+]
+doc = [
+    "sphinx>=8.1.3",
+]
+
+
+

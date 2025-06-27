@@ -11,8 +11,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "docopt>=0.6.2",
-    "matplotlib>=3.10.3",
-    "numpy>=2.2.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.8",
+    "numpy>=2.0.2",
     "pandas>=2.3.0",
     "psutil>=7.0.0",
     "pyyaml>=6.0.2",
@@ -66,6 +67,8 @@ namd-setup-equil = "scripts.namd_setup_equil:main"
 namd-setup-psf = "scripts.namd_setup_psf:main"
 namd-solvate = "scripts.namd_solvate:main"
 shape = "scripts.shape:main"
+smiles = "scripts.smiles:main"
+densities = "scripts.densities:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["shapes", "scripts"]
@@ -84,9 +87,6 @@ line-length = 89
 
 [tool.ruff.lint]
 extend-select = ["E501", "UP006", "F401"]
-
-[tool.ruff.lint.isort]
-force-single-line = true
 
 [dependency-groups]
 dev = [

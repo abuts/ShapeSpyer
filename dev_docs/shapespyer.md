@@ -112,17 +112,26 @@ In order to make the tool usable system-wide reinstall the Shapespyer tools:
 uv tool install . -e --force
 ```
 
+### Upgrading python
+
+To update the python version for the project environment (for example 3.14) run:
+```console
+uv python pin 3.14
+```
+
+This may raise issues with dependencies, that do not support the specified python version.
+
+
 ### Other relevant information about uv
 
 - `uv tool install` installs only project dependencies for tools and ignores other groups.
 - `uv sync` creates a `uv.lock` file in case it is missing. Developers don't have to touch it, it is managed by `uv`.
 - users only have to run `uv tool install` on the repository / wheel file / local directory / pypi package to start using shapespyer CLI.
-- use `uv lock --upgrade-package <NAME>` to bump the version
-- use `uv version --bump <BUMP` to bump the project version manually before commit, or in the pipeline
+- use `uv lock --upgrade-package <NAME>` to bump the version of a dependency in a lock file.
+- use `uv version --bump <BUMP>` to bump the project version manually before commit, or in the pipeline
 - `uv run` ensures that the command runs within the python project environment. That means we can run tools without manually activating venv.
-That means the tool has to be a part of the [dev] or common dependencies from pyproject.toml and the env has to be synced `uv sync`
-uv run pytest
-uv run ruff check .
+That means the tool has to be a part of the [dev] or project dependencies from `pyproject.toml` and the env has to be synced `uv sync`.
+It can be used for example to run your tests `uv run pytest` or to use other tools `uv run ruff check .`.
 
 
 ## Modules documentation

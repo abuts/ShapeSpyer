@@ -2,7 +2,7 @@ import logging
 import os
 import random
 from dataclasses import dataclass
-from typing import List, Union
+from typing import Union
 
 import numpy as np
 
@@ -54,8 +54,8 @@ class LogListener(Listener):
 
 @dataclass
 class Box:
-    cbox: List[float]
-    gbox: List[float]
+    cbox: list[float]
+    gbox: list[float]
 
 
 class WriterHandler:
@@ -77,8 +77,8 @@ class WriterHandler:
 
         self.writer = None
 
-    def _construct_suffixes(self) -> List[str]:
-        suffixes: List[str] = []
+    def _construct_suffixes(self) -> list[str]:
+        suffixes: list[str] = []
         s_opts = self.options.shape
         m_opts = self.options.molecule
 
@@ -99,7 +99,7 @@ class WriterHandler:
             suffixes.append(f"mx{smext}")
 
         if m_opts.fracs:
-            frac_strs: List[str] = [
+            frac_strs: list[str] = [
                 "x".join(map(str, f)) for f in m_opts.norm_fracs
             ]
             frac_str: str = "-".join(frac_strs)
@@ -108,7 +108,7 @@ class WriterHandler:
         # AB: add shape type as a suffix to the output file name
         suffixes.append(str(s_opts.type))
 
-        if s_opts.type.is_smiles or s_opts.type.is_waves:
+        if s_opts.type.is_waves:
             pass
         elif (s_opts.type.is_bilayer or s_opts.type.is_monolayer):
             suffixes.append(f"ns{self.options.membrane.nside}")
@@ -252,7 +252,7 @@ class WriterHandler:
         if self.options.input.is_smiles:
             self.rem += " from SMILES"
 
-    def write_output(self, mols_out: List[MoleculeSet], box: Box) -> None:
+    def write_output(self, mols_out: list[MoleculeSet], box: Box) -> None:
         self._set_writer()
 
         if self.writer is not None:
@@ -261,7 +261,7 @@ class WriterHandler:
 
 
 class ReaderHandler:
-    def __init__(self, options: Options, rems_inp: Union[List, None] = None):
+    def __init__(self, options: Options, rems_inp: Union[list, None] = None):
         if not os.path.isfile(options.input.full_path):
             raise RuntimeError(
                 f"input file not found: '{options.input.full_path}'"
@@ -273,7 +273,7 @@ class ReaderHandler:
             self.rems_inp = []
         else:
             self.rems_inp = rems_inp
-        self.mols_in: List[MoleculeSet] = []
+        self.mols_in: list[MoleculeSet] = []
         logger.info(f"Created {self.mols_in} - empty input list of species")
 
     def _read_sgro(self):
@@ -410,7 +410,7 @@ class ReaderHandler:
         #             box.gbox[1] = 0.0
         #             box.gbox[2] = 0.0
 
-    def read_input(self, box: Box) -> List[MoleculeSet]:
+    def read_input(self, box: Box) -> list[MoleculeSet]:
         self.box = box
         if self.options.input.is_gro:
             self._read_sgro()
@@ -439,7 +439,7 @@ class ReaderHandler:
 class StructurePlacer:
     def __init__(
         self,
-        mols_out: List[MoleculeSet],
+        mols_out: list[MoleculeSet],
         box: Box,
         options: Options,
         rlen: float = 1.0,
@@ -639,21 +639,11 @@ class Generator:
         self.box = Box([], [])
         self.options = options
         self.cbox = None
-        self.mols_out: List[MoleculeSet] = []
-        self.mols_in: List[MoleculeSet] = []
+        self.mols_out: list[MoleculeSet] = []
+        self.mols_in: list[MoleculeSet] = []
         logger.info(
             f"Created {self.mols_out} - empty (output) list of species\n"
         )
-        if not options.shape.type.is_smiles:
-            for idx, name in enumerate(options.molecule.names):
-                new_set = MoleculeSet(
-                    idx,
-                    0,
-                    sname=name,
-                    stype="output",
-                )
-                self.mols_out.append(new_set)
-                logger.info(f"Added {new_set} to the output list of species\n")
 
     def _guess_bonds(self) -> None:
         raise NotImplementedError
@@ -1197,7 +1187,7 @@ class Generator:
     def _generate_from_molset(
         self,
         ovec: Union[Vec3, None] = None,
-    ) -> List[MoleculeSet]:
+    ) -> list[MoleculeSet]:
         """Changes the state of mols_out"""
 
         ##### - Backbone directors - START
@@ -1257,12 +1247,7 @@ class Generator:
         """Modifies mols_out"""
         if not self.options.input.is_smiles:
             raise ValueError("Can't generate smiles with non-smiles input")
-        elif not self.options.shape.type.is_smiles:
-            raise ValueError(
-                f"Unsupported input file-name: '{self.options.input.file}' "
-                f"for shape '{self.options.shape.type}' - try "
-                "'-i smiles.sml -s smiles' ...\n"
-            )
+
         # SMILES style input for molecules to be generated from scratch
         smiles = []
         snames = []
@@ -1284,7 +1269,8 @@ class Generator:
         if len(self.options.molecule.dbkinks) > 0:
             logger.info(
                 f"Will generate molecules from scratch with SMILES: {smiles} "
-                f"with double bond 'kinks' for atoms {self.options.molecule.dbkinks}\n"
+                "with double bond 'kinks' for atoms"
+                f" {self.options.molecule.dbkinks}\n"
             )
         else:
             logger.info(
@@ -1297,7 +1283,8 @@ class Generator:
             if isinstance(smiles[i], list):
                 # AB: in case of more than one SMILES string
                 for j in range(len(smiles[i])):
-                    # AB: in case of more than one isomer(s) with the same chemical formula
+                    # AB: in case of more than one isomer(s) 
+                    # with the same chemical formula
                     smile = smiles[i][j][0]
                     smlnm = smiles[i][j][1]
                     chemf = smiles[i][j][2]
@@ -1367,22 +1354,19 @@ class Generator:
         placer.place()
 
     def generate_shape(self):
-        if (
-            self.options.shape.type.is_dens
-            or self.options.shape.type.is_smiles
-        ):
-            logger.error("Wrong input to generate shape")
-            return
-
+        for idx, name in enumerate(self.options.molecule.names):
+            new_set = MoleculeSet(
+                idx,
+                0,
+                sname=name,
+                stype="output",
+            )
+            self.mols_out.append(new_set)
+            logger.info(f"Added {new_set} to the output list of species\n")
         self.order_species()
-
         self._generate_from_molset()
 
     def generate_densities(self):
-        if not self.options.shape.type.is_dens:
-            logger.error("Wrong input to generate densities")
-            return
-
         self.order_species()
 
         # and isinstance(options.shape.density_names, list) \

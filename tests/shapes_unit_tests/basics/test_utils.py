@@ -48,17 +48,6 @@ class TestWriterHandler:
 
         assert wh.dfout == os.path.join(def_options.output.path, test_file)
 
-    def test_smiles_suffixes(self) -> None:
-        sm_options = Options()
-        sm_options.shape.type = "smiles"
-        tbase = sm_options.output.base
-        tsfx = "_ANY_smiles"
-        text = sm_options.output.ext
-        test_file = f"{tbase}{tsfx}{text}"
-
-        wh = WriterHandler(sm_options)
-
-        assert wh.dfout == os.path.join(sm_options.output.path, test_file)
 
     def test_suffix_order(self, options: Options, wh: WriterHandler) -> None:
         tbase = options.output.base

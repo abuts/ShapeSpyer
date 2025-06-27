@@ -43,7 +43,7 @@ import os
 from math import isclose
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from typing import Any, Dict, List, Set, Tuple, Union
+from typing import Any, Union
 
 import numpy as np
 import yaml
@@ -228,7 +228,7 @@ class ValidatedAttrs:
         self._validation_listeners.add(listener)
 
     @property
-    def invalid_attributes(self) -> Dict[str, Exception]:
+    def invalid_attributes(self) -> dict[str, Exception]:
         """A map of properties which are currently in an invalid state.
 
         Provides a map between a property name to their respective exception
@@ -262,11 +262,11 @@ class Validator:
 
     def __init__(self) -> None:
         """Constructor method to instantiate default values for class attrs."""
-        self._dependency_map: Dict[str, Set[str]] = defaultdict(set)
-        self._object_refs: Dict[str, Any] = {}
+        self._dependency_map: dict[str, set[str]] = defaultdict(set)
+        self._object_refs: dict[str, Any] = {}
 
     def _check_cyclic(
-        self, key: str, path: List[str], visited: Set[str]
+        self, key: str, path: list[str], visited: set[str]
     ) -> bool:
         """Recursive DFS to check if `_dependency_map` contains cycles.
 
@@ -418,7 +418,7 @@ class Layers(ValidatedAttrs):
             If any of the first 3 provided values are negative.
         """
         super().__init__()
-        vals: List[Union[float, int]] = Defaults.Shape.LAYERS.copy()
+        vals: list[Union[float, int]] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             if arg < 0:
                 if idx > 0 and not ( isclose(arg,-1.0) ):
@@ -454,7 +454,7 @@ class Layers(ValidatedAttrs):
             )
 
     @property
-    def as_list(self) -> List[Union[int, float]]:
+    def as_list(self) -> list[Union[int, float]]:
         """Provides `Layers` attributes as a list for compatibility.
 
         Returns
@@ -484,8 +484,6 @@ class ShapeType(ValidatedAttrs):
         Is shape type `ball`, `balp`, `ves` or `vesp`.
     is_partially_spherical : bool
         Is shape type `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`.
-    is_smiles : bool
-        Is shape type `smiles`.
     is_bilayer : bool
         Is shape type `bilayer`.
     is_monolayer : bool
@@ -494,8 +492,6 @@ class ShapeType(ValidatedAttrs):
         Is shape type `balp`, `vesp`, `lat2` or `waves`.
     is_lattice : bool
         Is shape type `lat`, `lat2` or `lat3`.
-    is_dens : bool
-        Is shape type `dens`.
     is_backboned : bool
         Is shape type `lat`, `lat2`, `lat3` or `mix`.
     is_waves : bool
@@ -611,11 +607,10 @@ class ShapeType(ValidatedAttrs):
         Returns
         -------
         bool
-            Is shape type not `smiles`, `mix`, `lat`, `lat2`, `lat3`,
+            Is shape type not `mix`, `lat`, `lat2`, `lat3`,
             `bilayer` or `monolayer`.
         """
         return self.name not in (
-            ShapeName.SMILES,
             ShapeName.MIX,
             ShapeName.LAT,
             ShapeName.LAT2,
@@ -651,26 +646,15 @@ class ShapeType(ValidatedAttrs):
         )
 
     @property
-    def is_smiles(self) -> bool:
-        """Check if the shape type is `smiles` for the smiles workflow.
+    def is_monolayer(self) -> bool:
+        """Check if the shape type is `monolayer`.
 
         Returns
         -------
         bool
-            Is shape type `smiles`.
+            Is shape type `monolayer`.
         """
-        return self.name is ShapeName.SMILES
-
-    @property
-    def is_bilayer(self) -> bool:
-        """Check if the shape type is `bilayer`.
-
-        Returns
-        -------
-        bool
-            Is shape type `bilayer`.
-        """
-        return self.name is ShapeName.BILAYER
+        return self.name is ShapeName.MONOLAYER
 
     @property
     def is_monolayer(self) -> bool:
@@ -713,17 +697,6 @@ class ShapeType(ValidatedAttrs):
             or self.name is ShapeName.LAT2
             or self.name is ShapeName.LAT3
         )
-
-    @property
-    def is_dens(self) -> bool:
-        """Check if the shape type is `dens`.
-
-        Returns
-        -------
-        bool
-            Is shape `dens`.
-        """
-        return self.name is ShapeName.DENS
 
     @property
     def is_backboned(self) -> bool:
@@ -852,8 +825,8 @@ class ShapeOptions(ValidatedAttrs):
         self._dmin: List[float] = [Defaults.Other.MIN_DIST]
         self._fill: Fill = Defaults.Shape.FILL
         self._layers: Layers = Layers()
-        self._cavr: List[float] = [Defaults.Shape.CAVR]
-        self._density_names: List[str] = Defaults.Density.NAMES
+        self._cavr: list[float] = [Defaults.Shape.CAVR]
+        self._density_names: list[str] = Defaults.Density.NAMES
         self._turns: int = Defaults.Shape.TURNS
         self._offset = Defaults.Shape.OFFSET
         self.origin = Defaults.Shape.ORIGIN
@@ -1004,7 +977,7 @@ class ShapeOptions(ValidatedAttrs):
 
     @cavr.setter
     def cavr(
-        self, value: Union[float, List[float], Tuple[float, ...]]
+        self, value: Union[float, list[float], tuple[float, ...]]
     ) -> None:
         """Setter for the radius of internal cavity.
 
@@ -1230,7 +1203,7 @@ class ShapeOptions(ValidatedAttrs):
 
     @layers.setter
     def layers(
-        self, value: Union[Layers, int, List[Union[float, int]]]
+        self, value: Union[Layers, int, list[Union[float, int]]]
     ) -> None:
         """Setter for the parameters to create a layered structure.
 
@@ -1326,7 +1299,7 @@ class ShapeOptions(ValidatedAttrs):
         self._turns = value
 
     @property
-    def density_names(self) -> List[str]:
+    def density_names(self) -> list[str]:
         """A list of density names to calculate using `dens` `ShapeType`.
 
         Default value is {NONE*}. Example: '[CH2,C,H,O]'.
@@ -1339,8 +1312,8 @@ class ShapeOptions(ValidatedAttrs):
         return self._density_names
 
     @density_names.setter
-    def density_names(self, value: Union[List[str], str]) -> None:
-        """A list of density names to calculate using `dens` `ShapeType`.
+    def density_names(self, value: Union[list[str], str]) -> None:
+        """A list of density names to calculate.
 
         Parameters
         ----------
@@ -1352,7 +1325,7 @@ class ShapeOptions(ValidatedAttrs):
         self._density_names = value
 
     @property
-    def dens_range(self) -> List[float]:
+    def dens_range(self) -> list[float]:
         if len(self._cavr) > 2:
             return self._cavr[:3]
         elif len(self._cavr) == 2:
@@ -1361,15 +1334,15 @@ class ShapeOptions(ValidatedAttrs):
             return [self._cavr[0], 0.0, 0.1]
 
     @property
-    def offset(self) -> List[float]:
+    def offset(self) -> list[float]:
         return self._offset
 
     @offset.setter
-    def offset(self, value: List[float]) -> None:
+    def offset(self, value: list[float]) -> None:
         if value:
             while len(value) < 3:
                 value.append(0.0)
-        self._offset: List[float] = value[:3]
+        self._offset: list[float] = value[:3]
 
     @property
     def abs_slv_buff(self) -> float:
@@ -1381,14 +1354,14 @@ class MoleculeOptions(ValidatedAttrs):
         super().__init__()
         self._shape = shape
 
-        self.mint: List[int] = []
-        self.mext: List[int] = []
-        self._fracs: List[List[float]] = []
-        self._norm_fracs: List[List[int]] = []
-        self._cumulative_fracs: List[List[float]] = []
-        self._names: List[str] = [Defaults.Molecule.RESNM]
-        self._molids: List[int] = [Defaults.Molecule.MOLID]
-        self.dbkinks: List[str] = []
+        self.mint: list[int] = []
+        self.mext: list[int] = []
+        self._fracs: list[list[float]] = []
+        self._norm_fracs: list[list[int]] = []
+        self._cumulative_fracs: list[list[float]] = []
+        self._names: list[str] = [Defaults.Molecule.RESNM]
+        self._molids: list[int] = [Defaults.Molecule.MOLID]
+        self.dbkinks: list[str] = []
 
     @property
     def id(self) -> int:
@@ -1424,11 +1397,11 @@ class MoleculeOptions(ValidatedAttrs):
             self.names.append(value)
 
     @property
-    def ids(self) -> List[int]:
+    def ids(self) -> list[int]:
         return self._molids
 
     @ids.setter
-    def ids(self, value: List[int]) -> None:
+    def ids(self, value: list[int]) -> None:
         if (
             not self._shape.type.is_lattice
             and len(self.names) == 0
@@ -1438,12 +1411,12 @@ class MoleculeOptions(ValidatedAttrs):
         self._molids = value
 
     @property
-    def names(self) -> List[str]:
+    def names(self) -> list[str]:
         return self._names
 
     @names.setter
-    def names(self, value: List[str]) -> None:
-        unique: List[str] = []
+    def names(self, value: list[str]) -> None:
+        unique: list[str] = []
         for rnm in value:
             if rnm not in unique:
                 unique.append(rnm)
@@ -1452,11 +1425,11 @@ class MoleculeOptions(ValidatedAttrs):
         self._names = unique
 
     @property
-    def fracs(self) -> List[List[float]]:
+    def fracs(self) -> list[list[float]]:
         return self._fracs
 
     @fracs.setter
-    def fracs(self, value: List[List[float]]) -> None:
+    def fracs(self, value: list[list[float]]) -> None:
         if len(value) > self._shape.layers.quantity:
             raise ValueError(
                 f"Number of fraction sets {len(value)} > {self._shape.layers.quantity} "
@@ -1468,7 +1441,7 @@ class MoleculeOptions(ValidatedAttrs):
         self._norm_fracs = []
         self._cumulative_fracs = []
         for layer in self.fracs:
-            layer_norm_fracs: List[float] = list(
+            layer_norm_fracs: list[float] = list(
                 map(lambda frac: frac / sum(layer), layer)
             )
             layer_norm_fracs_pct = list(
@@ -1484,11 +1457,11 @@ class MoleculeOptions(ValidatedAttrs):
         )
 
     @property
-    def norm_fracs(self) -> List[List[int]]:
+    def norm_fracs(self) -> list[list[int]]:
         return self._norm_fracs
 
     @property
-    def cumulative_fracs(self) -> List[List[float]]:
+    def cumulative_fracs(self) -> list[list[float]]:
         return self._cumulative_fracs
 
     @property
@@ -1877,7 +1850,7 @@ class OptionsSerDes:
     @staticmethod
     def serialize(
         opts: Options,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Serialize options objects
 
         Parameters
@@ -1987,7 +1960,7 @@ class OptionsSerDes:
 
     @staticmethod
     def deserialize(
-        options: Dict[str, Any],
+        options: dict[str, Any],
     ) -> Options:
         """Deserialize a dict into different options objects
 
@@ -2036,7 +2009,7 @@ class OptionsSerDes:
                 keys.Output.IS_BASE, Defaults.Output.IS_BASE
             )
 
-        molecule: Dict[str, Any] = options.get(keys.MOLECULE, {})
+        molecule: dict[str, Any] = options.get(keys.MOLECULE, {})
         opts.molecule.names = molecule.get(
             keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
         )

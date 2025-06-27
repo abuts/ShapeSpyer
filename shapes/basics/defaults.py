@@ -14,11 +14,9 @@ class ShapeName(Enum):
     LAT = auto()
     LAT2 = auto()
     LAT3 = auto()
-    SMILES = auto()
     WAVES = auto()
     BILAYER = auto()
     MONOLAYER = auto()
-    DENS = auto()
     MIX = auto()
 
 

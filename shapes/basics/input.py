@@ -41,7 +41,7 @@ import argparse
 import logging
 import os
 import re
-from typing import List, Union
+from typing import Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -50,15 +50,10 @@ from shapes.basics.defaults import (
     SDLP,
     Defaults,
     Fill,
-    ShapeName,
     ShapeOrigin,
 )
 from shapes.basics.help import beauty, help
-from shapes.basics.options import (
-    Options,
-    OptionsSerDes,
-    ShapeType,
-)
+from shapes.basics.options import Options, OptionsSerDes, ShapeType
 
 logger = logging.getLogger("__main__")
 
@@ -69,11 +64,7 @@ class InputParser(object):
     """
 
     @staticmethod
-    # def list_of_strings(arg: str) -> List[str]:
-    #     split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
-    #     return [var.strip() for var in split]
-    def list_of_strings(arg: str) -> list[str] or None:
-        # from re import sub as re_sub
+    def list_of_strings(arg: str) -> list[str]:
         split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
         value = None
         if len(split) > 0:
@@ -83,19 +74,19 @@ class InputParser(object):
         return value
 
     @classmethod
-    def list_of_ints(cls, arg: str) -> List[int]:
+    def list_of_ints(cls, arg: str) -> list[int]:
         return [int(x) for x in cls.list_of_strings(arg)]
 
     @classmethod
-    def list_of_abs_ints(cls, arg: str) -> List[int]:
+    def list_of_abs_ints(cls, arg: str) -> list[int]:
         return [abs(int(x)) for x in cls.list_of_strings(arg)]
 
     @classmethod
-    def list_of_floats(cls, arg: str) -> List[float]:
+    def list_of_floats(cls, arg: str) -> list[float]:
         return [float(x) for x in cls.list_of_strings(arg)]
 
     @classmethod
-    def list_of_list_of_floats(cls, arg: str) -> List[List[float]]:
+    def list_of_list_of_floats(cls, arg: str) -> list[list[float]]:
         arg = arg.strip()
         if ":" in arg:
             flist = arg.split(":")
@@ -104,14 +95,14 @@ class InputParser(object):
         else:
             flist = [arg]
 
-        top_list: List[List[float]] = [
+        top_list: list[list[float]] = [
             cls.list_of_floats(inner) for inner in flist
         ]
 
         return top_list
 
     @staticmethod
-    def _make_parser(argv: List[str]) -> argparse.ArgumentParser:
+    def _make_parser(argv: list[str]) -> argparse.ArgumentParser:
         sname = os.path.basename(argv[0])
 
         if len(argv) - 1 < 1:
@@ -155,7 +146,6 @@ class InputParser(object):
         parser.add_argument("--zsep", help=hlp.ZSEP)
         parser.add_argument("-m", "--molids", help=hlp.MOLIDS)
         parser.add_argument("-r", "--rnames", help=hlp.RNAMES)
-        parser.add_argument("--dnames", help=hlp.DNAMES)
         parser.add_argument("-c", "--cavr", help=hlp.CAVR)
         parser.add_argument("--dmin", help=hlp.DMIN)
         parser.add_argument("--ldpd", help=hlp.LDPD)
@@ -185,7 +175,7 @@ class InputParser(object):
         return parser
 
     def parseCLI(
-        self, argv: List[str], options: Union[Options, None] = None
+        self, argv: list[str], options: Union[Options, None] = None
     ) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
@@ -294,9 +284,6 @@ class InputParser(object):
         if args.rnames:
             options.molecule.names = self.list_of_strings(args.rnames)
 
-        if args.dnames:
-            options.shape.density_names = self.list_of_strings(args.dnames)
-
         if args.cavr:
             options.shape.cavr = self.list_of_floats(args.cavr)
 
@@ -384,29 +371,5 @@ class InputParser(object):
             options.lattice.nlatz = abs(args.nz.strip())
 
         logger.debug(f"(parse_args):\n{args}\n")
-
-        # ARGUMENTS & HELP - END
-
-        if (
-            options.shape.type.name is ShapeName.BALL
-            and options.shape.fill is not Fill.RINGS0
-        ):
-            if options.shape.fill is Fill.RINGS:
-                logger.debug(
-                    f"Will generate 'ball' with {options.shape.lring} "
-                    "molecules projected on 'equator' ring - "
-                    f"option '--fill=rings' (second variant) ..."
-                )
-            else:
-                logger.debug(
-                    f"Will generate 'ball' of {options.shape.nmols} molecules "
-                    "covering its surface uniformly - option '--fill=fibo' "
-                    "(Fibonacci spiral) ..."
-                )
-            if options.shape.cavr < 0.5:
-                logger.debug(
-                    f"Generating a 'ball' of radius Rmin = {options.shape.cavr} "
-                    f" < 0.5 nm ..."
-                )
 
         return options

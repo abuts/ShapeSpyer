@@ -40,6 +40,7 @@ Creates an `*Options` container with values specified in a yaml file.
 
 import logging
 import os
+from math import isclose
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from typing import Any, Dict, List, Set, Tuple, Union
@@ -420,7 +421,8 @@ class Layers(ValidatedAttrs):
         vals: List[Union[float, int]] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             if arg < 0:
-                raise ValueError("Layers cannot have negative input")
+                if idx > 0 and not ( isclose(arg,-1.0) ):
+                    raise ValueError("Layers cannot have negative input")
             vals[idx] = arg
             if idx == 2:
                 break
@@ -847,7 +849,7 @@ class ShapeOptions(ValidatedAttrs):
         """Constructor method"""
         super().__init__()
         self._type: ShapeType = ShapeType()
-        self._dmin: float = Defaults.Other.MIN_DIST
+        self._dmin: List[float] = [Defaults.Other.MIN_DIST]
         self._fill: Fill = Defaults.Shape.FILL
         self._layers: Layers = Layers()
         self._cavr: List[float] = [Defaults.Shape.CAVR]
@@ -925,10 +927,21 @@ class ShapeOptions(ValidatedAttrs):
         float
             Minimum distance between 'bone' atoms in the generated structure.
         """
-        return self._dmin
+        return self._dmin[0]
+
+    @property
+    def dmin_list(self) -> List[float]:
+        return self._dmin[:]
+
+    @property
+    def dmin_item(self, i: int =0) -> float:
+        if -1 < i < len(self._dmin):
+            return self._dmin[i]
+        else:
+            raise IndexError(f"Dmin index out of range: {i} / {len(self._dmin)}")
 
     @dmin.setter
-    def dmin(self, value: float) -> None:
+    def dmin(self, value: Union[float, List[float], Tuple[float, ...]]) -> None:
         """Setter for the minimum distance between 'bone' atoms.
 
         Resets to 0.7 if shape is waves.
@@ -938,10 +951,34 @@ class ShapeOptions(ValidatedAttrs):
         value : float
             Minimum distance between 'bone' atoms in the generated structure.
         """
-        if self.type.is_waves:
-            self._dmin = 0.7
+        # if self.type.is_waves:
+        #     self._dmin = 0.7
+        # else:
+        #     self._dmin = value
+
+        update = False
+        if isinstance(value, list) or isinstance(value, tuple):
+            first_value = value[0]
+        elif self.type.is_waves:
+            first_value = 0.7
         else:
-            self._dmin = value
+            first_value = value
+
+        # if (len(value) != self._layers[0] and
+        #     isclose(self._layers[1], -1.0, abs_tol=TINY) and
+        #     isclose(self._layers[2], -1.0, abs_tol=TINY)
+        # ):
+        #     raise ValueError(f"Number of Dmin values does not match layers = {self._layers} ")
+
+        if isinstance(value, list) or isinstance(value, tuple):
+            self._dmin = list(value[:])
+        if self._dmin[0] != first_value:
+            self._dmin[0] = first_value
+
+        if update:
+            if self._type is ShapeName.VES and len(value) > 2:
+                self._notify_updated_attributes("layers")
+
 
     @property
     def cavr(self) -> float:
@@ -953,6 +990,17 @@ class ShapeOptions(ValidatedAttrs):
             Radius of internal cavity in the centre of the generated structure.
         """
         return self._cavr[0]
+
+    @property
+    def cavr_list(self) -> List[float]:
+        return self._cavr[:]
+
+    @property
+    def cavr_item(self, i: int =0) -> float:
+        if -1 < i < len(self._cavr):
+            return self._cavr[i]
+        else:
+            raise IndexError(f"CavR index out of range: {i} / {len(self._cavr)}")
 
     @cavr.setter
     def cavr(
@@ -989,17 +1037,20 @@ class ShapeOptions(ValidatedAttrs):
         ) and first_value < 0.5 * self.dmin:
             first_value = 0.5 * self.dmin
             logger.info(
-                f"Input cavity radius {self.cavr} < 0.5 dmin {self.dmin} nm "
-                "for RINGS / RINGS0 Fill - reset to 0.5dmin!"
+                f"Input cavity radius {self.cavr} < 0.5 dmin = {self.dmin} nm "
+                "for RINGS / RINGS0 Fill - reset to 0.5*dmin!"
             )
             update = True
 
         if isinstance(value, list) or isinstance(value, tuple):
-            self._cavr = list(value[:3])
+            #self._cavr = list(value[:3])
+            self._cavr = list(value[:])
         if self._cavr[0] != first_value:
             self._cavr[0] = first_value
 
         if update:
+            if self._type is ShapeName.VES and len(value) > 2:
+                self._notify_updated_attributes("layers")
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
                 self._notify_updated_attributes("lring")
             if self.fill is Fill.FIBO:
@@ -1218,6 +1269,28 @@ class ShapeOptions(ValidatedAttrs):
             and not self.type.is_pinned
         ):
             new_layers.quantity = 2
+
+        ldmin = len(self._dmin)
+        lcavr = len(self._cavr)
+        if ldmin == new_layers.quantity > 1:
+            new_layers.dmin_scaling = -1.0
+            print(f"Attribute layers -> {new_layers.as_list}")
+        if lcavr == new_layers.quantity > 1:
+            new_layers.cavr_scaling = -1.0
+            print(f"Attribute layers -> {new_layers.as_list}")
+        if new_layers.dmin_scaling < 0.0:
+            if ldmin != new_layers.quantity:
+                raise ValueError(f"Number of Dmin values does not match "
+                                 f"layers = {new_layers.as_list} ")
+        if new_layers.cavr_scaling < 0.0:
+            if lcavr != new_layers.quantity:
+                raise ValueError(f"Number of CavR values does not match "
+                                 f"layers = {new_layers.as_list} ")
+        # else:
+        #     if ldmin > 1:
+        #         raise ValueError(f"Number of Dmin values does not match layers = {new_layers} ")
+        #     if lcavr > 1:
+        #         raise ValueError(f"Number of CavR values does not match layers = {new_layers} ")
 
         self._layers = new_layers
 
@@ -1783,6 +1856,8 @@ class Options:
         val.set_dependency("type", "names", self.shape, self.molecule)
         val.set_dependency("type", "ids", self.shape, self.molecule)
         val.set_dependency("layers", "fracs", self.shape, self.molecule)
+        val.set_dependency("layers", "dmin", self.shape)
+        val.set_dependency("layers", "cavr", self.shape)
         val.set_dependency("fill", "cavr", self.shape)
         val.set_dependency("dmin", "cavr", self.shape)
         val.set_dependency("names", "ids", self.molecule)

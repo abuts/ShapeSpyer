@@ -29,8 +29,8 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-np.set_printoptions(legacy=True)
-#np.set_printoptions(legacy='1.25')
+#np.set_printoptions(legacy=True)
+np.set_printoptions(legacy='1.21')
 
 class LogListener(Listener):
     """Dumps update messages to logger"""
@@ -123,6 +123,8 @@ class WriterHandler:
                 f"x{self.options.lattice.nlaty}"
                 f"x{self.options.lattice.nlatz}"
             )
+        # elif s_opts.cavr:
+        #     suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
 
         elif s_opts.lring + s_opts.nmols > 1:
             if s_opts.lring > 1:
@@ -137,14 +139,14 @@ class WriterHandler:
         if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
             suffixes.append(f"nt{s_opts.turns}")
 
-        if self.options.angle.alpha > 0:  # non-default LEFT
+        if self.options.angle.alpha > 0.0:  # non-default LEFT
             suffixes.append(f"azml{self.options.angle.alpha}")
-        elif self.options.angle.alpha < 0:  # non-default RIGHT
+        elif self.options.angle.alpha < 0.0:  # non-default RIGHT
             suffixes.append(f"azmr{abs(self.options.angle.alpha)}")
 
-        if self.options.angle.theta > 0:  # non-default UP
+        if self.options.angle.theta > 0.0:  # non-default UP
             suffixes.append(f"altu{self.options.angle.theta}")
-        elif self.options.angle.theta < 0:  # non-default DOWN
+        elif self.options.angle.theta < 0.0:  # non-default DOWN
             suffixes.append(f"altd{abs(self.options.angle.theta)}")
 
         if self.options.flag.fxz:
@@ -884,7 +886,7 @@ class Generator:
 
                     vec0 -= tvec.arr3() * DMIN4 / tvec.norm()
                     latms2 = latms / 2
-                    if (latms2 - int(latms2)) > 0.0:
+                    if (latms2 - float(int(latms2))) > TINY:
                         vec0 -= tvec.arr3() * DMIN4 * 0.5 / tvec.norm()
 
                     mlast = len(self.mols_out[m].items)
@@ -979,8 +981,8 @@ class Generator:
         shape = Ball(
             isvesicle=self.options.shape.type.is_vesicle,
             layers=self.options.shape.layers.as_list,
-            rint=self.options.shape.cavr,
-            dmin=self.options.shape.dmin,
+            rint=self.options.shape.cavr_list,
+            dmin=self.options.shape.dmin_list,
             ovec=ovec,
             mols_inp=self.mols_in,
             mols_out=self.mols_out,

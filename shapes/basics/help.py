@@ -218,7 +218,7 @@ class help:
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
 
-   def show(self, script = "shape.py"):
+   def show(self, script = "shape"):
        tb = beauty()
        self.header()
        print("usage: " + tb.BOLD + script + " -i <IFILE> -o <ONAME> -s <SHAPE> [options]\n" + tb.END)
@@ -302,7 +302,7 @@ class help:
        print(">                                                               <")
        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n")
 
-   def header(self, script = "shape.py"):
+   def header(self, script = "shape"):
        self.disclaimer()
        tb = beauty()
        print("============")

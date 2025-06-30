@@ -39,9 +39,9 @@ fi
 # echo
 
 echo
-echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log"
+echo "> ${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log"
 
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
+${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.pdb 2>&1 > convert_aa2cg_pdb2pdb.log
 
 ./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.pdb" "convert_aa2cg_pdb2pdb.log"
 
@@ -49,9 +49,9 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log"
+echo "> ${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log"
 
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
+${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.pdb --out ./DPPC_CG_conf_pdb2.gro 2>&1 > convert_aa2cg_pdb2gro.log
 
 ./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_pdb2.gro" "convert_aa2cg_pdb2gro.log"
 
@@ -59,9 +59,9 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log"
+echo "> ${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log"
 
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
+${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.gro 2>&1 > convert_aa2cg_gro2gro.log
 
 ./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.gro" "convert_aa2cg_gro2gro.log"
 
@@ -69,9 +69,9 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log"
+echo "> ${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log"
 
-${OTIME}convert_aa2cg.py --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
+${OTIME}convert_aa2cg --map inp/DPPC_martini.map --itp inp/DPPC_martini.itp --inp inp/DPPC_AA_conf.gro --out ./DPPC_CG_conf_gro2.pdb 2>&1 > convert_aa2cg_gro2pdb.log
 
 ./check_output.bsh "inp/DPPC_martini_cgmap.json DPPC_CG_conf_gro2.pdb" "convert_aa2cg_gro2pdb.log"
 
@@ -81,9 +81,9 @@ ret=$?
 # Commenting out the below tests as too time-consuming (not to overflow GitLab runner's quota)
 #
 #echo
-#echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log"
+#echo "> ${OTIME}convert_aa2cg -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log"
 #
-#${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+#${OTIME}convert_aa2cg -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
 #
 #./check_output.bsh "DPPC_CG_traj.pdb DPPC_CG_traj.dcd" "convert_aa2cg_dcd.log"
 #
@@ -91,9 +91,9 @@ ret=$?
 #[[ $ret -ne 0 ]] && exit $ret
 #
 #echo
-#echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
+#echo "> ${OTIME}convert_aa2cg -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
 #
-#${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+#${OTIME}convert_aa2cg -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
 #
 #./check_output.bsh "DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log"
 #
@@ -101,9 +101,9 @@ ret=$?
 #[[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
+echo "> ${OTIME}namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
 
-${OTIME}namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+${OTIME}namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
 
 ./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log"
 
@@ -113,9 +113,9 @@ ret=$?
 # Comment out the below tests as too time-consuming (not to overflow GitLab runner's quota)
 #
 #echo
-#echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log"
+#echo "> ${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log"
 #
-#${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
+#${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
 #
 #./check_output.bsh "SDS80_3frames_cg.gro SDS80_3frames_cg.dcd" "convert_aa2cg_SDS80_3frames_dcd.log"
 #
@@ -124,9 +124,9 @@ ret=$?
 ## || exit 0
 
 #echo
-#echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
+#echo "> ${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
 
-#${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+#${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
 #
 #./check_output.bsh "SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
 
@@ -135,9 +135,9 @@ ret=$?
 
 # Commenting out the below tests as too time-consuming (not to overflow GitLab runner's quota)
 #echo
-#echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log"
+#echo "> ${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log"
 #
-#${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
+#${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
 #
 #./check_output.bsh "SDS80_3frames_cg.gro SDS80_3frames_cg.dcd" "convert_aa2cg_SDS80_3frames_dcd.log"
 #
@@ -146,9 +146,9 @@ ret=$?
 ## || exit 0
 #
 #echo
-#echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
+#echo "> ${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
 #
-#${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+#${OTIME}convert_aa2cg -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
 #
 #./check_output.bsh "SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd" "convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log"
 #

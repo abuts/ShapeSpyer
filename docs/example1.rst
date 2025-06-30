@@ -15,7 +15,7 @@ First, change to ``shapespyer/examples/SDS``. If starting from ``shapespyer`` di
 
 A few sample coordinate files are provided (in Gromacs format) as well as an ``*.sml`` file containing 
 a couple of alternative representations of SDS in SMILES format. The latter can be used as input for 
-``shape.py`` script to generate an *idealised* configuration of the molecule (see below).
+``shape`` script to generate an *idealised* configuration of the molecule (see below).
 
 To check the contents of, say, ``inp/SDS-single1.gro``:
 
@@ -94,7 +94,7 @@ command from within the current directory:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r SDS > shape_smiles_for_SDS.log
+  $ smiles --dio=inp,. -i smiles_SDS.sml -o config -x .gro -r SDS > shape_smiles_for_SDS.log
 
 In this case the fist SMILES string with name SDS is used, which corresponds to formula 'C12SO4'.
 
@@ -103,14 +103,14 @@ found in ``inp/smiles_SDS.sml``:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r 'C12SO4' > shape_smiles_for_C12SO4.log
-  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r 'SO4C12' > shape_smiles_for_SO4C12.log
+  $ smiles --dio=inp,. -i smiles_SDS.sml -o config -x .gro -r 'C12SO4' > shape_smiles_for_C12SO4.log
+  $ smiles --dio=inp,. -i smiles_SDS.sml -o config -x .gro -r 'SO4C12' > shape_smiles_for_SO4C12.log
 
 In order to align the generated molecule along the OZ axis, one can use option ``--alignz``:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,. -i smiles_SDS.sml -o config -x .gro --shape='smiles' -r SO4C12 --alignz > shape_smiles_for_SO4C12_az.log
+  $ smiles --dio=inp,. -i smiles_SDS.sml -o config -x .gro -r SO4C12 --alignz > shape_smiles_for_SO4C12_az.log
 
 In each case the resulting coordinate file is saved in the current directory (``./``):
 
@@ -148,7 +148,7 @@ It is advisable to store the newly created coordinate files in a separate direct
 1. Generating a ring
 --------------------
 
-*Ring* is the simplest molecular arrangement that ``shape.py`` script can generate. Rings serve also as 
+*Ring* is the simplest molecular arrangement that ``shape`` script can generate. Rings serve also as 
 the main '*building blocks*' when creating other assemblies, such as spheres, cylinders and vesicles.
 Therefore, it is important to master shaping up rings to perfection.
 
@@ -157,7 +157,7 @@ structure and store the output file with the coordinates in subdirectory ``out``
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -l 16 > shape_ring_for_SDS-single1_l16.log
+  $ shape --dio=inp,out -i SDS-single1.gro -o config1 -x .gro -s ring -r SDS -l 16 > shape_ring_for_SDS-single1_l16.log
 
 Here we use the following options:
 
@@ -202,7 +202,7 @@ Compare this configuration with the one generated for the second SDS sample inpu
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 > shape_ring_for_SDS-single2_l16.log
+  $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 > shape_ring_for_SDS-single2_l16.log
 
 a) In the XY plane (from above):
 
@@ -225,8 +225,8 @@ the molecules' thickness in Z dimension, even when the original molecular config
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single1_l16_fxz.log
-  $ shape.py --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single2_l16_fxz.log
+  $ shape --dio=inp,out -i SDS-single1.gro -o config1 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single1_l16_fxz.log
+  $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape='ring' -r SDS -l 16 --fxz > shape_ring_for_SDS-single2_l16_fxz.log
 
 a) Sample 1 along the Z axiz:
 
@@ -244,7 +244,7 @@ Compare the previous configurations with the outcome of the following command:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape='ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_lr16_mint41.log
+  $ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape='ring' -r SDS -l 16 --mint=41 --mext=0 > shape_ring_for_SO4C12-smiles_lr16_mint41.log
 
 a) In the XY plane (from above):
 
@@ -289,7 +289,7 @@ the minimal distance between the interior 'bone' atoms:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz > shapeS-SDS-ball-lr16-fxz.log
+  $ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s ball -r SDS -l 16 --fxz > shapeS-SDS-ball-lr16-fxz.log
 
 Note that here ``-l 16`` corresponds to the *max number of molecules on the equatorial ring* in the ball arrangement.
 Since the script does not take in the total number of molecules from the input, some trial and error might be necessary 
@@ -313,7 +313,7 @@ to form the caps is automatically adjusted to fit the arrangement.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz > shapeS-SDS-rod-lr16-nt10-fxz.log
+  $ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro -s rod -r SDS -l 16 -t 10 --fxz > shapeS-SDS-rod-lr16-nt10-fxz.log
 
 The resulting molecular structure ``configS_SDS_rod_lr16_nt10_fxz.gro`` is illustrated below.
 
@@ -415,7 +415,7 @@ Now we are ready to prepare the solvated SDS system. For guidance on the usage o
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh --help
+  $ gmx-setup-equil --help
 
   - The script generates Gromacs input based on an initial configuration file -
 
@@ -423,9 +423,9 @@ Now we are ready to prepare the solvated SDS system. For guidance on the usage o
    Main usage: 
   =============
 
-  > gmx-setup-equil.bsh -h
-  > gmx-setup-equil.bsh --help
-  > gmx-setup-equil.bsh <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+  > gmx-setup-equil -h
+  > gmx-setup-equil --help
+  > gmx-setup-equil <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
 
   -----------------------
    mandatory parameters:
@@ -448,7 +448,7 @@ can be done as follows (one can check the number of atoms per SDS molecule eithe
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh configS_SDS_ball_lr16_fxz.gro SDS 42 NAT
+  $ gmx-setup-equil configS_SDS_ball_lr16_fxz.gro SDS 42 NAT
 
 As a result of executing this command, a number of new files will be generated:
 
@@ -496,7 +496,7 @@ Check ``help`` for the equilibration script:
 
 .. code-block:: text
 
-  $ gmx-equilibrate.bsh -h
+  $ gmx-equilibrate -h
 
   - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
@@ -504,15 +504,15 @@ Check ``help`` for the equilibration script:
    Main usage: 
   =============
 
-  > gmx-equilibrate.bsh -h
-  > gmx-equilibrate.bsh --help
-  > gmx-equilibrate.bsh [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
+  > gmx-equilibrate -h
+  > gmx-equilibrate --help
+  > gmx-equilibrate [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
 
   -----------------------
    optional switch -nohup
   -----------------------
 
-   this is one way of launching terminal non-binding command 'nohup gmx-equilibrate.bsh <args> &'
+   this is one way of launching terminal non-binding command 'nohup gmx-equilibrate <args> &'
 
   -----------------------
    mandatory parameters:
@@ -532,7 +532,7 @@ the following command (which can take a while, depending on your computer power 
 
 .. code-block:: text
 
-  $ gmx-equilibrate.bsh -nohup 'SDS80-NAT80-wTIP3' 0 5 16 'eq'
+  $ gmx-equilibrate -nohup 'SDS80-NAT80-wTIP3' 0 5 16 'eq'
   nohup: appending output to 'nohup.out'
 
 To check if the simulation has started successfully, use command 'top':
@@ -583,11 +583,11 @@ tree similar to the reference in ``equil0``.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which 
-the user can utilise the script called ``gmx-ana-gyration.bsh``:
+the user can utilise the script called ``gmx-ana-gyration``:
 
 .. code-block:: text
 
-  $ gmx-ana-gyration.bsh -h
+  $ gmx-ana-gyration -h
 
   - Radius of gyration and its components for solute species based on .gro or .xtc files
 
@@ -595,11 +595,11 @@ the user can utilise the script called ``gmx-ana-gyration.bsh``:
    Main usage:
   =============
 
-  > gmx-ana-gyration.bsh -h
-  > gmx-ana-gyration.bsh --help
-  > gmx-ana-gyration.bsh <task_name> [<species_index> <config_extension>]
+  > gmx-ana-gyration -h
+  > gmx-ana-gyration --help
+  > gmx-ana-gyration <task_name> [<species_index> <config_extension>]
 
-  Example: gmx-ana-gyration.bsh SDS80-NAT80-wTIP3-eq1 2 gro
+  Example: gmx-ana-gyration SDS80-NAT80-wTIP3-eq1 2 gro
 
 In order to use it on the results from a particular simulation stage, one has to switch to the corresponding subdirectory, 
 for example:
@@ -607,7 +607,7 @@ for example:
 .. code-block:: text
 
   $ cd eq0
-  $ gmx-ana-gyration.bsh SDS80-NAT80-wTIP3-eq0 2 gro
+  $ gmx-ana-gyration SDS80-NAT80-wTIP3-eq0 2 gro
 
 .. note::
   The second argument for the script specifies the index of the species to be analysed as defined in the Gromacs index file (``.ndx``). 
@@ -617,11 +617,11 @@ for example:
   The third argument can be either ``gro``, ``xtc`` or ``trr``. Evidently, only one configuration is analysed with ``gro`` 
   format while the entire simulation trajectory is taken as input in the latter two cases.
 
-Another helper script called ``gmx-ana-gyration-dirs.bsh`` automates this analysis:
+Another helper script called ``gmx-ana-gyration-dirs`` automates this analysis:
 
 .. code-block:: text
 
-  $ gmx-ana-gyration-dirs.bsh -h
+  $ gmx-ana-gyration-dirs -h
 
   - Radius of gyration and its components for solute species based on .gro or .xtc files
   - Going through directories matching a pattern
@@ -630,14 +630,14 @@ Another helper script called ``gmx-ana-gyration-dirs.bsh`` automates this analys
    Main usage:
   =============
 
-  > gmx-ana-gyration-dirs.bsh -h
-  > gmx-ana-gyration-dirs.bsh --help
-  > gmx-ana-gyration-dirs.bsh <dir_pattern> <task_name> [<species_index> <config_extension>]
+  > gmx-ana-gyration-dirs -h
+  > gmx-ana-gyration-dirs --help
+  > gmx-ana-gyration-dirs <dir_pattern> <task_name> [<species_index> <config_extension>]
 
-  Example: gmx-ana-gyration-dirs.bsh eq? SDS80-NAT80-wTIP3-eq1 2 gro
+  Example: gmx-ana-gyration-dirs eq? SDS80-NAT80-wTIP3-eq1 2 gro
 
 As the help page suggests, the script will go through all subdirectories matching the given pattern
-and call for ``gmx-ana-gyration.bsh`` accordingly. As a result of running either of the scripts over
+and call for ``gmx-ana-gyration`` accordingly. As a result of running either of the scripts over
 all the subdirs ``eq?``, we find the following two files generated in each of the subdirectories:
 
   ``SDS80-NAT80-wTIP3-eq?-GyrRXYZ.xvg`` - the radius of gyration data
@@ -658,11 +658,11 @@ nanosecond of equilibration.
 
 The question remains though: whether the micelle adopts its natural compact structure with very
 little water content in its interior? - In order to check this we can employ the solvation analysis
-utility called ``ana-solvent.py3``:
+utility called ``ana-solvent``:
 
 .. code-block:: text
 
-  $ ana-solvent.py3 --help
+  $ ana-solvent --help
 
     Extracting solvent molecules bound to within a sphere or a spherical layer.
     Optionally, also extracting solvation shell subset for specific atomic species.
@@ -671,7 +671,7 @@ utility called ``ana-solvent.py3``:
     Usage:
     ======
 
-    ana-solvent.py3 [-d <dio>] -i <inp> -o <out> -x <ext> -s <solvent> -l <nsatm> -r <rs> [-c <cluster> -a <atoms>]
+    ana-solvent [-d <dio>] -i <inp> -o <out> -x <ext> -s <solvent> -l <nsatm> -r <rs> [-c <cluster> -a <atoms>]
 
     --dio=<dio> : in/out directory (optional) {.}
     --box=<box> : input  file with box dimensions: Lx Ly Lz {config.box}
@@ -704,7 +704,7 @@ very little from the box center:
 
 .. code-block:: text
 
-  $ ana-solvent.py3 -d eq0 -b SDS80-NAT80-wTIP3-eq0-box.gro -i SDS80-NAT80-wTIP3-eq0.gro -o SDS80-NAT80-wTIP3-eq0 -x .gro -s TIP3 -l 3 -r 1.0
+  $ ana-solvent -d eq0 -b SDS80-NAT80-wTIP3-eq0-box.gro -i SDS80-NAT80-wTIP3-eq0.gro -o SDS80-NAT80-wTIP3-eq0 -x .gro -s TIP3 -l 3 -r 1.0
 
   Input file extension: '.gro'
 
@@ -731,12 +731,12 @@ of the cross-sectional view of SDS micelle:
   :width: 400
   :alt: Water content in the 1 nm interior of SDS micelle
 
-It is more convenient, however, to use another script, called ``gmx-ana-solvation.bsh``,
+It is more convenient, however, to use another script, called ``gmx-ana-solvation``,
 which automates the job by calling the above script in a few useful scenarios.
 
 .. code-block:: text
 
-  $ gmx-ana-solvation.bsh -h
+  $ gmx-ana-solvation -h
 
     - Extracting solvent within a sphere at the origin, with input from .gro file
     - Prior the solvation analysis the input is processed to center the solute cluster
@@ -745,10 +745,10 @@ which automates the job by calling the above script in a few useful scenarios.
      Main usage
     ============
 
-    > gmx-ana-solvation.bsh -h
-    > gmx-ana-solvation.bsh --help
-    > gmx-ana-solvation.bsh <task_name> [<solvent> <natoms> <range>]
-    > gmx-ana-solvation.bsh <task_name> [<solvent> <natoms> <range> [<cluster> [<atoms>]]]
+    > gmx-ana-solvation -h
+    > gmx-ana-solvation --help
+    > gmx-ana-solvation <task_name> [<solvent> <natoms> <range>]
+    > gmx-ana-solvation <task_name> [<solvent> <natoms> <range> [<cluster> [<atoms>]]]
 
     ---------------------
      mandatory parameter
@@ -810,21 +810,21 @@ which automates the job by calling the above script in a few useful scenarios.
      Examples
     ----------
     1. Single round of extraction of water molecules bound by sphere of radius 3.0 nm:
-       gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq1 TIP3 3 3.0
+       gmx-ana-solvation SDS80-NAT80-wTIP3-eq1 TIP3 3 3.0
 
     2. Stepwise extraction of water molecules in spheres of radii in [1.0,3.0] with dR=0.5:
-       gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq1 TIP3 3 3,1,0.5
+       gmx-ana-solvation SDS80-NAT80-wTIP3-eq1 TIP3 3 3,1,0.5
 
     3. Single round of extraction of water in solvation shells within 0.5 nm by C17 atoms
        on SDS species within spherical layer between Rint=1.0 and Rext=3.0 nm:
-       gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq1 TIP3 3 3,1,0.5 SDS C17
+       gmx-ana-solvation SDS80-NAT80-wTIP3-eq1 TIP3 3 3,1,0.5 SDS C17
 
 One can automate this routine even further by running the script in a loop over all
 the subdirectories ``eq*``:
 
 .. code-block:: text
 
-  $ for i in {0..5}; do cd eq${i}; gmx-ana-solvation.bsh SDS80-NAT80-wTIP3-eq${i} TIP3 3  3.0,0.5,0.25; cd - ; done
+  $ for i in {0..5}; do cd eq${i}; gmx-ana-solvation SDS80-NAT80-wTIP3-eq${i} TIP3 3  3.0,0.5,0.25; cd - ; done
 
 This command results in a number of configuration files created in each of the subdirectories,
 corresponding to the given cavity sizes. Check it, for example, in ``eq0``:

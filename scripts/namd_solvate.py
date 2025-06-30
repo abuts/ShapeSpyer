@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-This script adds water and ions to the bilayer built by shape.py. The user can choose whether to not add
+This script adds water and ions to the bilayer built by shape. The user can choose whether to not add
 any ions, just neutralise the system or add a specific ionic strength in mM. The ion type can also
 be chosen.
 
 Usage:
-    namd-solvate.py
-    namd-solvate.py (-h | --help) 
-    namd-solvate.py [--inp <pdb_file,topology>] [--layer_type <layer_type>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
+    namd-solvate
+    namd-solvate (-h | --help) 
+    namd-solvate [--inp <pdb_file,topology>] [--layer_type <layer_type>] [--out <outfile>] [--zlayer <float>] [--cation <cation>] [--anion <anion>] [--saltconc <saltconc>]
 
 Options:
     -h --help     Show this screen.

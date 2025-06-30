@@ -9,6 +9,19 @@ in the case of mixed SDS-CTAB10 system:
 
 2. Replicating the rod and placing the replicas on a lattice
 
+======================
+Prerequisites
+======================
+
+We recommend using Shapespyer via [uv](https://docs.astral.sh/uv/). Read about [the uv installation here](https://docs.astral.sh/uv/getting-started/installation/).
+You can install Shapespyer scripts for the entire system by running:
+```console
+uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main
+```
+If you have a cloned repo run the following comand to start using the Shapespyer library:
+```console
+uv sync
+```
 
 Directory structure
 ===================
@@ -37,7 +50,7 @@ of indices starting from the central atom in the molecules' hydrophilic head gro
 
 Using this file as input we can generate a mixed molecular assembly with a specified composition:
 
-$ ../../shape.py -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+$ shape -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
 
 where the option '--frc=[50,50]' sets the average fractions of the two compounds in the resulting 
 structure, i.e. 50/50 in this case.
@@ -45,16 +58,16 @@ structure, i.e. 50/50 in this case.
 Check the actual numbers of SDS and CTA10 molecules in 'out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log':
 
 $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
-shape.py::main(): Molecule distribution = [88, 90]
+shape::main(): Molecule distribution = [88, 90]
 
 That is, the created 'rod' consists of 88 SDS and 90 CTA10 molecules. 
 
 Let's try to reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:
 
-$ ../../shape.py -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+$ shape -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
 $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
-shape.py::main(): Molecule distribution = [83, 85]
+shape::main(): Molecule distribution = [83, 85]
 
 
 2. Replicating the rod and placing the replicas on a lattice
@@ -62,6 +75,6 @@ shape.py::main(): Molecule distribution = [83, 85]
 
 Now we can place replicas of the latter rod assembly on a simple cubic lattice:
 
-$ ../../shape.py -g --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape='lat' -r 'SDS,CTA' --nl 2 > out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
+$ shape -g --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape='lat' -r 'SDS,CTA' --nl 2 > out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
 
 

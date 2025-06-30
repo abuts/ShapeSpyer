@@ -315,9 +315,9 @@ else
     fi
 
     echo
-    echo "Launching 'nohup gmx-ana-clusters-for.bsh $TNAME $i $BTIME $ETIME $RCUT'"
+    echo "Launching 'nohup gmx-ana-clusters-for $TNAME $i $BTIME $ETIME $RCUT'"
 
-    nohup gmx-ana-clusters-for.bsh $CMOL $TNAME $i $BTIME $ETIME $RCUT > nohup_cana_$i.out &
+    nohup gmx-ana-clusters-for $CMOL $TNAME $i $BTIME $ETIME $RCUT > nohup_cana_$i.out &
 
     BTIME="$(echo $BTIME + $STIME | bc)"
     ETIME="$(echo $ETIME + $STIME | bc)"

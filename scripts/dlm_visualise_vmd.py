@@ -4,7 +4,7 @@ The script converts a DL_MESO_DPD HISTORY, export or CONFIG file into a VMD traj
 (VTF) file.
 
 Usage:
-    dlm-visualise-vmd.py [--in <input>] [--field <field>] [--out <out>] 
+    dlm-visualise-vmd [--in <input>] [--field <field>] [--out <out>] 
                          [--mscale <mscale>] [--lscale <lscale>] 
                          [--water <water>]  [--first <first>] [--last <last>] 
                          [--step <step>]

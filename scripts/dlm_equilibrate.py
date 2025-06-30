@@ -7,7 +7,7 @@ to allow structure to relax into a stable state before carrying out
 a production run.
 
 Usage:
-    dlm-equilibrate.py [--in <solvate>] [--out <equil>]
+    dlm-equilibrate [--in <solvate>] [--out <equil>]
                        (--lscale <lscale> | --water <water>)
                        [--equiltime <equiltime> | --equilstep <equilstep>]
                        [--dlmeso <dpd>] [--numcore <numcore>] [--restart]

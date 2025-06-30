@@ -6,7 +6,7 @@ files) and run DL_MESO_DPD, visualising simulation and/or plotting system
 properties afterwards if requested.
 
 Usage:
-    dlm-production-run.py [--in <equil>] [--out <prod>] [--swapbit]
+    dlm-production-run [--in <equil>] [--out <prod>] [--swapbit]
                           (--lscale <lscale> | --water <water>)
                           [--time <time> | --step <steps>]
                           [--freq <freq> | --freqstep <freqstep>]

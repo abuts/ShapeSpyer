@@ -22,17 +22,17 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Helper script for CI/CD testing of shape.py - structure generation script   //
+//   Helper script for CI/CD testing of shape - structure generation script   //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
-Assuming the input file is found in './inp/', The script runs shape.py with the given
-arguments (see below) and does the following (provided a successful run of shape.py):
+Assuming the input file is found in './inp/', The script runs shape with the given
+arguments (see below) and does the following (provided a successful run of shape):
 
 0. Searches for the reference output(s) generated previously for the same arguments
 (i.e. the same output file names in './ref/').
 
-1. If no relevant output files are found in './ref/' and the current run of shape.py
+1. If no relevant output files are found in './ref/' and the current run of shape
 succeeded creating identical outputs for CLI and YAML inputs, the new outputs are
 considered the reference for a NEW TEST and stored in './ref/'.
 
@@ -53,13 +53,13 @@ In the case of failure all the produced output files are moved to './fails/' for
 > $SNAME <inp_file> <out_ext> <mol_name(s)> <shape> "<args>"
 
 -----------------------
- mandatory parameters: these are fed to shape.py
+ mandatory parameters: these are fed to shape
 -----------------------
  inp_file  - input file for structure generation, either .sml or .gro (must be found in './inp/')
  out_ext   - output file extension, use '.gro' (the output(s) will be found in './')
  mol_names - molecule (solute) names found in inp_file (e.g. "SDS,CTA" or [SDS,CTA])
  shape     - shape of the aggregate to generate
- args      - a double-quoted string of all the other arguments to be fed to shape.py
+ args      - a double-quoted string of all the other arguments to be fed to shape
 
 EOF
    exit 0
@@ -90,9 +90,9 @@ REFDIR="ref"
 if [ -f ${INPDIR}/${CONFINP} ]; then
 
   echo
-  echo "> shape.py -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+  echo "> shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
 
-  shape.py -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+  shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
       PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
@@ -165,9 +165,9 @@ else
 fi
 
 echo
-echo "> shape.py -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
+echo "> shape -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
 
-shape.py -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
+shape -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
 
 [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
 

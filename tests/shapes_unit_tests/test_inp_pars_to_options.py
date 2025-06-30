@@ -12,7 +12,7 @@ def inp_pars() -> InputParser:
 class TestCLItoOutputOptions:
     def test_inp_pars_base(self, inp_pars: InputParser) -> None:
         test_base = "nondefaultfile"
-        cli_opts = ["shape.py", f"-o={test_base}"]
+        cli_opts = ["shape", f"-o={test_base}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -23,7 +23,7 @@ class TestCLItoOutputOptions:
 
     def test_inp_pars_ext(self, inp_pars: InputParser) -> None:
         test_ext = ".pdb"
-        cli_opts = ["shape.py", f"-x={test_ext}"]
+        cli_opts = ["shape", f"-x={test_ext}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -35,7 +35,7 @@ class TestCLItoOutputOptions:
     def test_inp_pars_base_ext(self, inp_pars: InputParser) -> None:
         test_base = "nondefaultfile"
         test_ext = ".pdb"
-        cli_opts = ["shape.py", f"-o={test_base}", f"-x={test_ext}"]
+        cli_opts = ["shape", f"-o={test_base}", f"-x={test_ext}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -46,7 +46,7 @@ class TestCLItoOutputOptions:
 
     def test_inp_pars_file(self, inp_pars: InputParser) -> None:
         test_file = "nondefaultfile.pdb"
-        cli_opts = ["shape.py", f"-o={test_file}"]
+        cli_opts = ["shape", f"-o={test_file}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -58,7 +58,7 @@ class TestCLItoOutputOptions:
     def test_inp_pars_file_ext(self, inp_pars: InputParser) -> None:
         test_file = "nondefaultfile.xyz"
         test_ext = ".pdb"
-        cli_opts = ["shape.py", f"-o={test_file}", f"-x={test_ext}"]
+        cli_opts = ["shape", f"-o={test_file}", f"-x={test_ext}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -69,7 +69,7 @@ class TestCLItoOutputOptions:
 
     def test_inp_pars_config_ext(self, inp_pars: InputParser) -> None:
         test_ext = ".dlp"
-        cli_opts = ["shape.py", f"-x={test_ext}"]
+        cli_opts = ["shape", f"-x={test_ext}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -80,7 +80,7 @@ class TestCLItoOutputOptions:
 
     def test_inp_pars_config_file(self, inp_pars: InputParser) -> None:
         test_file = "CONFIGnondefaultfile.dlp"
-        cli_opts = ["shape.py", f"-o={test_file}"]
+        cli_opts = ["shape", f"-o={test_file}"]
 
         options = inp_pars.parseCLI(cli_opts)
 
@@ -92,7 +92,7 @@ class TestCLItoOutputOptions:
     def test_inp_pars_config_file_ext(self, inp_pars: InputParser) -> None:
         test_file = "CONFIGnondefaultfile"
         test_ext = ".dlp"
-        cli_opts = ["shape.py", f"-o={test_file}", f"-x={test_ext}"]
+        cli_opts = ["shape", f"-o={test_file}", f"-x={test_ext}"]
 
         options = inp_pars.parseCLI(cli_opts)
 

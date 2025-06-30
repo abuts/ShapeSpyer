@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 The script solvates configuration previously constructed using Shapespyer
-(shape.py) by adding solvent, counterion and salt beads to simulation
+(shape) by adding solvent, counterion and salt beads to simulation
 box at randomised locations at least a cutoff distance away from
 the beads in the original structure. Uses overall particle density
 to find total number of beads required, resizes simulation box (if
@@ -12,14 +12,14 @@ pairs if requested. writes resulting configuration and interaction
 data to new CONFIG and FIELD files to run with DL_MESO_DPD.
 
 Usage:
-    dlm-solvate.py [--yaml <yaml>] [--cin <confin>] [--fin <fieldin>] 
+    dlm-solvate [--yaml <yaml>] [--cin <confin>] [--fin <fieldin>] 
                    [--out <out>] [--lscale <lscale>] [--rho <rho>] 
                    [--rcut <rcut>] [--molconc <molconc>] 
                    [--saltconc <saltconc>] [--cation <cation>] 
                    [--anion <anion>] [--cion <cion>] [--solv <solv>]
 
 Options:
-    --yaml <yamlin>         Input YAML file used by shape.py to construct
+    --yaml <yamlin>         Input YAML file used by shape to construct
                             existing structure (to read in CONFIG file, FIELD
                             file and DPD length scale instead of options below)
     --cin <confin>          Input CONFIG file with existing structure,
@@ -581,7 +581,7 @@ def main():
     dpdlen = 0.0
 
     # if YAML file exists, read in CONFIG and FIELD file names
-    # (given as output and input to shape.py respectively) and
+    # (given as output and input to shape respectively) and
     # DPD length scale
     
     fieldin = None

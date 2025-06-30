@@ -6,7 +6,7 @@ from DL_MESO_DPD results - either equilibration or production runs - after
 finding its centre-of-mass for available configurations/trajectory frames.
 
 Usage:
-    dlm-ana-gyration.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
+    dlm-ana-gyration [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                         (--lscale <lscale> | --water <water>)
                         [--masses <masses>] [--pca] [--plot <plot>]
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-This script takes the output files of namd-bilayer-calculate-ndens.py
+This script takes the output files of namd-bilayer-calculate-ndens
 and groups them by atom type, water or groups relevant for NR.
 
 Usage:
-  namd-bilayer-postprocessing.py -m <molecule>
-  namd-bilayer-postprocessing.py (-h | --help)
+  namd-bilayer-postprocessing -m <molecule>
+  namd-bilayer-postprocessing (-h | --help)
 
 Options:
   -h --help                Show this screen.

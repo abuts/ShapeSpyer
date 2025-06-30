@@ -151,7 +151,7 @@ def ishapes():
 
 class TestShape:
     """Testing to validate the refactoring with code imported directly from
-    shape.py. Rows are numbered based on
+    shape. Rows are numbered based on
     commit #f2776c9b148dcb0c513932e268a996304288c313
     At row 242 ishapes -3 and -5 are modified to be 3 and 5, so, after 242
     what initially was 'balp' and 'vesp' are checked as ishapes 3 and 5
@@ -306,7 +306,7 @@ def options(listener: Mock) -> Options:
 
 class TestShapeOptions:
     """Testing to validate the refactoring with code imported directly from
-    shape.py. Rows are numbered based on
+    shape. Rows are numbered based on
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 

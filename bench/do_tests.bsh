@@ -21,7 +21,7 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 

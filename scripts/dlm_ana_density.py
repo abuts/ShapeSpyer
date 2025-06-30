@@ -6,7 +6,7 @@ radial distribution functions of species from centre-of-mass of molecular
 structure using provided configurations/trajectory frames.
 
 Usage:
-    dlm-ana-density.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
+    dlm-ana-density [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                        (--lscale <lscale> | --water <water>)
                        [--averaged] [--frame <frame>] [--dr <dr>] 
                        [--rmax <rmax>] [--masses <masses>] [--csl <csl>]

@@ -4,8 +4,8 @@ The script calculates the number densities for every atom found in the input
 topology file (.psf), by averaging over the input trajectory file (.dcd).
 
 Usage:
-  namd-bilayer-calculate-ndens.py -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>]
-  namd-bilayer-calculate-ndens.py (-h | --help)
+  namd-bilayer-calculate-ndens -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>]
+  namd-bilayer-calculate-ndens (-h | --help)
 
 Options:
   -h --help                Show this help page

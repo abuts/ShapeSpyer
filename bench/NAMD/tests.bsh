@@ -12,17 +12,17 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
- The script aggregates all the test runs of 'shape.py' via calls 
+ The script aggregates all the test runs of 'shape' via calls 
  of 'test_shape.bsh' from within the current directory. 
  In some cases extra comparisons of equivivalent outputs are done.
 
  Adding new tests must be done as follows:
 
- 1. Run shape.py with arguments not covered by the current set of tests.
+ 1. Run shape with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
  are correct to the best of their judgement, then run 'test_shape.bsh' 
@@ -110,12 +110,12 @@ if [ -f "ref/${REF}" ]; then
   [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
 
   echo
-  echo "> namd-setup-psf.py --yaml "inp/${REF}" --out POPC_bilayer.psf"
-  #echo "> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
+  echo "> namd_setup_psf --yaml "inp/${REF}" --out POPC_bilayer.psf"
+  #echo "> namd_setup_psf --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
   #echo
 
-  #${OTIME}namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
-  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_bilayer.psf
+  #${OTIME}namd_setup_psf --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+  ${OTIME}namd_setup_psf --inp "inp/${REF}" --out POPC_bilayer.psf
 
   if [ -f POPC_bilayer.psf ] ; then
     if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf ]; then
@@ -159,8 +159,8 @@ fi
 if [ -f inp/ionized.pdb ]; then
 
   echo
-  echo "> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
-  ${OTIME} namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+  echo "> namd_setup_equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
+  ${OTIME} namd_setup_equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
 
   if [ -f min.conf ]; then
     if [ -f ref/min.conf ]; then
@@ -270,9 +270,9 @@ if [ -f "ref/${REF}" ]; then
   [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
 
   echo
-  echo "> namd-setup-psf.py --inp inp/${REF} --out POPC_monolayer.psf"
+  echo "> namd_setup_psf --inp inp/${REF} --out POPC_monolayer.psf"
 
-  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_monolayer.psf
+  ${OTIME}namd_setup_psf --inp "inp/${REF}" --out POPC_monolayer.psf
 
   if [ -f POPC_monolayer.psf ] ; then
     if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf ]; then
@@ -324,7 +324,7 @@ REF="ref/${output_file}"
 # set -e
 
 # Run shape.py with randomised fractions
-shape.py -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
+shape -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
 
 # Check that PDB exists
 if [ ! -f "$output_file" ]; then
@@ -362,9 +362,9 @@ if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
   echo
   echo "TEST PASSED: Molecule ratio within tolerance"
   echo
-  echo "> namd-setup-psf.py --inp ${REF} --out POPC-DMPC_monolayer.psf"
+  echo "> namd_setup_psf --inp ${REF} --out POPC-DMPC_monolayer.psf"
 
-  ${OTIME}namd-setup-psf.py --inp ${REF} --out POPC-DMPC_monolayer.psf
+  ${OTIME}namd_setup_psf --inp ${REF} --out POPC-DMPC_monolayer.psf
 
   if [ -f POPC-DMPC_monolayer.psf ] ; then
 

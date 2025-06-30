@@ -3,10 +3,10 @@
 The script calculates the scattering length densities of lipid groups (PO4, choline etc), averaged over a DCD trajectory
 
 Usage:
-  namd-bilayer-calculate-sld.py
+  namd-bilayer-calculate-sld
 
 Required inputs:
-  number densities data files derived from namd-bilayer-postprocessing.py
+  number densities data files derived from namd-bilayer-postprocessing
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).

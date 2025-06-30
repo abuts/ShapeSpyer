@@ -50,7 +50,7 @@ TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
 removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
 removed 'convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log'
 
-> namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
+> namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
 Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat WCG_TIP3.dat
 Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log

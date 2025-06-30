@@ -1,7 +1,7 @@
 """
 .. module:: input
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction class for reading in input options and arguments in YAML format (for shape.py)
+   :synopsis: abstraction class for reading in input options and arguments in YAML format (for shape)
 
 .. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
 
@@ -156,7 +156,6 @@ class InputParser(object):
         parser.add_argument("--sbuff", help=hlp.SBUFF)
         parser.add_argument("--fxz", action="store_true", help=hlp.FLATTEN)
         parser.add_argument("--rev", action="store_true", help=hlp.REVERSE)
-        parser.add_argument("--alignz", action="store_true", help=hlp.ALIGNZ)
         parser.add_argument("--frc", help=hlp.FRC)
         parser.add_argument("--mint", help=hlp.MINT)
         parser.add_argument("--mext", help=hlp.MEXT)
@@ -181,7 +180,7 @@ class InputParser(object):
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
 
-        :param argv: a list of user-specified command-line arguments (ref ``shape.py --help``)
+        :param argv: a list of user-specified command-line arguments (ref ``shape --help``)
         :return: None
         """
         parser = self._make_parser(argv)
@@ -337,9 +336,6 @@ class InputParser(object):
 
         if args.fxz:
             options.flag.fxz = args.fxz
-
-        if args.alignz:
-            options.flag.alignz = args.alignz
 
         if args.rev:
             options.flag.rev = args.rev

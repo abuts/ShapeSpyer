@@ -39,6 +39,13 @@ shape --help
 ```
 An editable installation of shapespyer tools allows you to validate modified code by running the tools directly.
 
+### Tools installation for users
+
+In order to install shapespyer tools from GitLab repository, run the following command:
+```console
+uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main
+```
+
 ### Adding new dependencies
 
 You can add new dependencies (pandas in this example) to the project by running the following command:
@@ -107,10 +114,13 @@ following other functions as an example and use it as a tool entry point.
 
 Python scripts have to be named according to PEP8.
 
+After new scripts are added to `pyproject.toml` they can be called and tested via `uv run <NAME>`.
+
 In order to make the tool usable system-wide reinstall the Shapespyer tools:
 ```console
 uv tool install . -e --force
 ```
+
 
 ### Upgrading python
 
@@ -121,6 +131,14 @@ uv python pin 3.14
 
 This may raise issues with dependencies, that do not support the specified python version.
 
+
+### Testing new code
+
+In order to validate new code before it is pushed to the remote repository, make sure to install the tools.
+Reinstall the tools system-wide before running bench tests or any other bash scripts that call shapespyer tools by running:
+```console
+uv tool install . -e --force
+```
 
 ### Other relevant information about uv
 

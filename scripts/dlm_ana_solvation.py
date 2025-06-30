@@ -6,7 +6,7 @@ of various sizes centred about the centre-of-mass of molecular structure,
 using provided configurations/trajectory frames.
 
 Usage:
-    dlm-ana-solvation.py [--in <input>] [--fieldin <fieldin>] [--out <output>] 
+    dlm-ana-solvation [--in <input>] [--fieldin <fieldin>] [--out <output>] 
                          (--lscale <lscale> | --water <water>) 
                          [--solvent <solvent>] [--molsolv <molsolv>] 
                          [--averaged] [--frame <frame>] 

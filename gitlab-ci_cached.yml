@@ -90,9 +90,9 @@ shapes:
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
-    - ./shape.py -h 2>&1 > shape-help.log
+    - shape -h 2>&1 > shape-help.log
     - cat shape-help.log
-    - ana-solvent.py3 --help 2>&1 > ana-solvent-help.log
+    - ana-solvent --help 2>&1 > ana-solvent-help.log
     - cat ana-solvent-help.log
   artifacts:
     paths:

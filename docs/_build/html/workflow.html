@@ -13,7 +13,7 @@
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="shape.py" href="shape.html" />
+    <link rel="next" title="shape" href="shape.html" />
     <link rel="prev" title="Introduction" href="intro.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
@@ -26,7 +26,7 @@
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="shape.html" title="shape.py"
+          <a href="shape.html" title="shape"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="intro.html" title="Introduction"
@@ -74,13 +74,13 @@ the user! Most often they can be found in the databases supplied with general-pu
 or alternatively they can be generated with the aid of many other popular toolchains.</p>
 </div>
 <section id="generating-the-initial-structure-with-shape-py">
-<h3>Generating the initial structure with <strong>shape.py</strong><a class="headerlink" href="#generating-the-initial-structure-with-shape-py" title="Link to this heading">¶</a></h3>
+<h3>Generating the initial structure with <strong>shape</strong><a class="headerlink" href="#generating-the-initial-structure-with-shape-py" title="Link to this heading">¶</a></h3>
 <p>The <strong>Shapespyer</strong> workflow requires only one input file to start with - an input coordinate
 file. The data in this file should be ordered so that the distinct (i.e. different) molecules
 are either present only once or grouped together, which is a common formatting convention with
 MD and MC packages, e.g. Gromacs.</p>
 <p>Provided the initial configuration file (<em>.gro</em> or <em>.pdb</em>) containing coordinates of
-the species of interest, one can use the script called <strong>shape.py</strong> to generate
+the species of interest, one can use the script called <strong>shape</strong> to generate
 a molecular aggregate of a specified shape and size - for all the options and arguments
 of the script see the <a class="reference internal" href="shape.html"><span class="doc">Usage page</span></a>.</p>
 <p>The script takes the template molecules’ coordinates from the input file, say <code class="docutils literal notranslate"><span class="pre">config_inp.gro</span></code>,
@@ -117,23 +117,23 @@ bicontinuous phases etc).</p>
 (counterions/salt) and water molecules to fill in empty space in the simulation box.
 This can be done with the aid of the following scripts (found in the directory called <code class="docutils literal notranslate"><span class="pre">scripts</span></code>).</p>
 <ul class="simple">
-<li><p><strong>gmx-add-ions-solv.bsh</strong> : this helper script allows to add a specified number of ions of
+<li><p><strong>gmx-add-ions-solv</strong> : this helper script allows to add a specified number of ions of
 a particular type (by default specs are taken from file <code class="docutils literal notranslate"><span class="pre">single-ion.gro</span></code>) plus, optionally,
 the necessary amount of water; one has to run the script a few times if several different
 ionic species need to be added before the solvation step.
 Examples of its usage are given below (in the first case we add 1380 ions of a default type):</p></li>
 </ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-add-ions-solv.bsh config_out.gro 1380
-$ gmx-add-ions-solv.bsh config_out.gro 2130 NA-single-ion.gro
-$ gmx-add-ions-solv.bsh config_out.gro 2130 CL-single-ion.gro solvate
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-add-ions-solv config_out.gro 1380
+$ gmx-add-ions-solv config_out.gro 2130 NA-single-ion.gro
+$ gmx-add-ions-solv config_out.gro 2130 CL-single-ion.gro solvate
 </pre></div>
 </div>
 <ul class="simple">
-<li><p><strong>gmx-setup-equil.bsh</strong> : this is the more general script that uses <strong>gmx-add-ions-solv.bsh</strong>
+<li><p><strong>gmx-setup-equil</strong> : this is the more general script that uses <strong>gmx-add-ions-solv</strong>
 and can add both counterions and salt pairs in a single round, finishing by adding water into
 the system. Below we provide the help page for this script:</p></li>
 </ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-equil.bsh -h
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-equil -h
 
 - The script generates Gromacs input based on an initial configuration file -
 
@@ -141,9 +141,9 @@ the system. Below we provide the help page for this script:</p></li>
 Main usage:
 =============
 
-&gt; gmx-setup-equil.bsh -h
-&gt; gmx-setup-equil.bsh --help
-&gt; gmx-setup-equil.bsh &lt;config_name&gt; &lt;solute_name&gt; &lt;solute_atoms&gt; [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+&gt; gmx-setup-equil -h
+&gt; gmx-setup-equil --help
+&gt; gmx-setup-equil &lt;config_name&gt; &lt;solute_name&gt; &lt;solute_atoms&gt; [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
 
 -----------------------
 mandatory parameters:
@@ -175,12 +175,12 @@ user to provide the missing input files.</p>
 <section id="equilibration-stage">
 <h2>Equilibration stage<a class="headerlink" href="#equilibration-stage" title="Link to this heading">¶</a></h2>
 <p>When all the input files are ready, one can start an equilibration simulation by invoking the
-script called <strong>gmx-equilibrate.bsh</strong>. Note that for a successful launch all the necessary
+script called <strong>gmx-equilibrate</strong>. Note that for a successful launch all the necessary
 topology/force-field (<em>.itp</em>) files must be found in the directory called <code class="docutils literal notranslate"><span class="pre">tops</span></code>, whereas
 the configuration and simulation parameter files must be located in the current (working)
 directory from where the simulation is launched.</p>
 <p>Below is the help page for the script:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate.bsh -h
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate -h
 
 - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
@@ -188,15 +188,15 @@ directory from where the simulation is launched.</p>
 Main usage:
 =============
 
-&gt; gmx-equilibrate.bsh -h
-&gt; gmx-equilibrate.bsh --help
-&gt; gmx-equilibrate.bsh [-nohup] &lt;task_name&gt; &lt;stage#1&gt; [&lt;stage#2&gt; &lt;np_tot&gt; &lt;stage_name&gt;]
+&gt; gmx-equilibrate -h
+&gt; gmx-equilibrate --help
+&gt; gmx-equilibrate [-nohup] &lt;task_name&gt; &lt;stage#1&gt; [&lt;stage#2&gt; &lt;np_tot&gt; &lt;stage_name&gt;]
 
 -----------------------
 optional switch -nohup
 -----------------------
 
-launching terminal-non-binding command &#39;nohup gmx-equilibrate.bsh &lt;args&gt; &amp;&#39;
+launching terminal-non-binding command &#39;nohup gmx-equilibrate &lt;args&gt; &amp;&#39;
 
 -----------------------
 mandatory parameters:
@@ -227,11 +227,11 @@ parameters provided in the corresponding control files (<em>.mdp</em>).</p>
 <p>The following scripts are provided to aid the post-simulation analyses of the generated simulation
 trajectories (see the contents of subdirectory <code class="docutils literal notranslate"><span class="pre">scripts</span></code>).</p>
 <ul class="simple">
-<li><p><strong>ana-solvent.py3</strong></p></li>
-<li><p><strong>gmx-ana-solvation.bsh</strong></p></li>
-<li><p><strong>gmx-ana-gyration.bsh</strong></p></li>
-<li><p><strong>gmx-ana-clusters.bsh</strong></p></li>
-<li><p><strong>gmx-center-cluster.bsh</strong></p></li>
+<li><p><strong>ana-solvent</strong></p></li>
+<li><p><strong>gmx-ana-solvation</strong></p></li>
+<li><p><strong>gmx-ana-gyration</strong></p></li>
+<li><p><strong>gmx-ana-clusters</strong></p></li>
+<li><p><strong>gmx-center-cluster</strong></p></li>
 </ul>
 <p>To familiarise with the scripts, users are advised to check their help pages!</p>
 </section>
@@ -249,7 +249,7 @@ trajectories (see the contents of subdirectory <code class="docutils literal not
     <ul>
 <li><a class="reference internal" href="#"><strong>Workflow</strong></a><ul>
 <li><a class="reference internal" href="#simulation-setup">Simulation setup</a><ul>
-<li><a class="reference internal" href="#generating-the-initial-structure-with-shape-py">Generating the initial structure with <strong>shape.py</strong></a></li>
+<li><a class="reference internal" href="#generating-the-initial-structure-with-shape-py">Generating the initial structure with <strong>shape</strong></a></li>
 <li><a class="reference internal" href="#adding-small-ionic-species-and-water">Adding small ionic species and water</a></li>
 </ul>
 </li>
@@ -268,7 +268,7 @@ trajectories (see the contents of subdirectory <code class="docutils literal not
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="shape.html"
-                          title="next chapter"><strong>shape.py</strong></a></p>
+                          title="next chapter"><strong>shape</strong></a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -301,7 +301,7 @@ trajectories (see the contents of subdirectory <code class="docutils literal not
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="shape.html" title="shape.py"
+          <a href="shape.html" title="shape"
              >next</a> |</li>
         <li class="right" >
           <a href="intro.html" title="Introduction"

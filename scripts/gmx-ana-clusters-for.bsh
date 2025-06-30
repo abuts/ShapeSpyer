@@ -14,7 +14,7 @@ cat <<EOF
 ///////////////////////////////////////////////////////////////////////////////////
 
 - Parallel cluster analysis for solute species based on .gro and .xtc files
-- Helper script used by gmx-ana-clusters-prl.bsh (not supposed to be run separately)
+- Helper script used by gmx-ana-clusters-prl (not supposed to be run separately)
 
 EOF
    exit 0

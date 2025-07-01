@@ -44,19 +44,19 @@ excluded until the number of remaining beads in the list equals [N_w / 4].
 
 Usage:
 -----
-    convert_aa2cg.py  (-h | --help)
+    convert-aa2cg  (-h | --help)
 
-    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
 
-    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
 
-    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --json <json_file>
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --json <json_file>
 
-    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
 
-    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
 
-    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
 
 Options:
 -------

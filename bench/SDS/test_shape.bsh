@@ -90,9 +90,14 @@ REFDIR="ref"
 if [ -f ${INPDIR}/${CONFINP} ]; then
 
   echo
-  echo "> shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
 
-  shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+  if [ ${SHAPE} == "smiles" ]; then
+      echo "> smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+      smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
+  else
+      echo "> shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+      shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+  fi
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
       PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"

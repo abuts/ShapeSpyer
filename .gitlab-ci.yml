@@ -6,10 +6,9 @@ variables:
   # GitLab CI creates a separate mountpoint for the build directory,
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy
+  UV_CACHE_DIR: .uv-cache
 
-default:
-  variables:
-    UV_CACHE_DIR: .uv-cache
+default:   
   image: ghcr.io/astral-sh/uv:$UV_VERSION-python$PYTHON_VERSION-$BASE_LAYER
   cache:
     - key:

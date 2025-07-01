@@ -41,7 +41,7 @@ def parse_args(argv: list[str]):
         parser.print_help(sys.stderr)
         sys.exit(1)
 
-    args = parser.parse_args(argv)
+    args = parser.parse_args()
 
     if args.verbose:
         logger.setLevel(logging.DEBUG)

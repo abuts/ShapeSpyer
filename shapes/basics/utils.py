@@ -67,7 +67,13 @@ class WriterHandler:
         )
 
         if options.output.must_add_suffixes:
-            suffixes = "_".join(self._construct_suffixes())
+            shape_sfx = []
+            mol_sfx = []
+            if options.output.must_add_shape_sfx:
+                shape_sfx = self._construct_shape_suffixes()
+            if options.output.must_add_mol_sfx:
+                mol_sfx = self._construct_mol_suffixes()
+            suffixes = "_".join(mol_sfx + shape_sfx)
             file = f"{options.output.base}_{suffixes}{options.output.ext}"
             self.dfout = os.path.join(options.output.path, file)
         else:
@@ -77,9 +83,8 @@ class WriterHandler:
 
         self.writer = None
 
-    def _construct_suffixes(self) -> list[str]:
+    def _construct_mol_suffixes(self) -> list[str]:
         suffixes: list[str] = []
-        s_opts = self.options.shape
         m_opts = self.options.molecule
 
         # AB: add unique solute (residue) names as a suffix to the output file name
@@ -104,6 +109,13 @@ class WriterHandler:
             ]
             frac_str: str = "-".join(frac_strs)
             suffixes.append(f"frc{frac_str}")
+        return suffixes
+
+
+    def _construct_shape_suffixes(self) -> list[str]:
+        suffixes: list[str] = []
+        s_opts = self.options.shape
+
 
         # AB: add shape type as a suffix to the output file name
         suffixes.append(str(s_opts.type))

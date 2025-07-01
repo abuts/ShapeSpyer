@@ -50,7 +50,8 @@ class Defaults:
         BASE = "config_out"
         EXT = ".gro"
         IS_BASE = True
-        MUST_ADD_SUFFIXES = True
+        MUST_ADD_MOL_SUFFIXES = True
+        MUST_ADD_SHAPE_SUFFIXES = True
 
     class Molecule:
         RESNM = "ANY"

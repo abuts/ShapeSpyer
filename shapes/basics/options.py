@@ -1680,7 +1680,8 @@ class OutputOptions:
         self._ext: str = Defaults.Output.EXT
         self._base: str = Defaults.Output.BASE
         self._path: str = Defaults.Output.PATH
-        self.must_add_suffixes: bool = Defaults.Output.MUST_ADD_SUFFIXES
+        self.must_add_mol_sfx: bool = Defaults.Output.MUST_ADD_MOL_SUFFIXES
+        self.must_add_shape_sfx: bool = Defaults.Output.MUST_ADD_SHAPE_SUFFIXES
 
     @property
     def full_path(self) -> str:
@@ -1776,6 +1777,15 @@ class OutputOptions:
     @property
     def has_config_prefix(self) -> bool:
         return self.base[:6] == "CONFIG"
+    
+    @property
+    def must_add_suffixes(self) -> bool:
+        return self.must_add_mol_sfx or self.must_add_shape_sfx
+    
+    @must_add_suffixes.setter
+    def must_add_suffixes(self, value: bool):
+        self.must_add_mol_sfx = value
+        self.must_add_shape_sfx = value
 
     @property
     def is_gro(self) -> bool:

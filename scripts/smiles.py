@@ -41,7 +41,7 @@ def parse_args(argv: list[str]):
         parser.print_help(sys.stderr)
         sys.exit(1)
 
-    args = parser.parse_args(argv)
+    args = parser.parse_args()
 
     if args.verbose:
         logger.setLevel(logging.DEBUG)
@@ -84,7 +84,8 @@ def parse_args(argv: list[str]):
                 f"User-provided output file name base "
                 f"'{fout}' (given separately)"
             )
-        options.output.must_add_suffixes = False
+        options.output.must_add_mol_sfx = True
+        options.output.must_add_shape_sfx = False
 
     if args.xout:
         options.output.ext = args.xout.strip().lower()

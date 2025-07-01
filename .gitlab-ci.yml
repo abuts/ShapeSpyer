@@ -18,7 +18,6 @@ default:
         - $UV_CACHE_DIR
   before_script:
     - uv sync
-    - uv tool install .
     - uv cache prune --ci
 
 stages:
@@ -32,9 +31,9 @@ shapes:
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
-    - shape -h 2>&1 > shape-help.log
+    - uv run shape -h 2>&1 > shape-help.log
     - cat shape-help.log
-    - ana-solvent --help 2>&1 > ana-solvent-help.log
+    - uv run ana-solvent --help 2>&1 > ana-solvent-help.log
     - cat ana-solvent-help.log
     - uv build
     - uv cache prune --ci
@@ -72,8 +71,7 @@ pytest:
   stage: test
   script:
     - echo "Unit tests (pytest) ..."
-    - cd tests/
-    - pytest -v
+    - uv run pytest -v
 
 sast:
   stage: test

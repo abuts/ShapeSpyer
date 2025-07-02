@@ -28,6 +28,11 @@ classifiers = [
 ]
 license-files = ["LICENSE"]
 
+[project.optional-dependencies]
+cg = [
+  "mdtraj"
+]
+
 [project.urls]
 Homepage="https://gitlab.com/simnavi/shapespyer"
 Repository="https://gitlab.com/simnavi/shapespyer.git"

@@ -22,8 +22,8 @@ default:
 stages:
  - heartbeat
  - test
- - build
  - bench
+ - build
 
 shapes:
   stage: heartbeat
@@ -35,6 +35,7 @@ shapes:
     - cat shape-help.log
     - uv run ana-solvent --help 2>&1 > ana-solvent-help.log
     - cat ana-solvent-help.log
+    - uv cache prune --ci
   artifacts:
     paths:
       - "build.log"
@@ -67,6 +68,7 @@ pytest:
   script:
     - echo "Unit tests (pytest) ..."
     - uv run pytest -v
+    - uv cache prune --ci
 
 sast:
   stage: test
@@ -88,3 +90,5 @@ build:
     paths:
       - "dist"
     expire_in: 1 hour
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

@@ -13,6 +13,19 @@ in the case of mixed SDS-CTAB10 system:
 Prerequisites
 ======================
 
+ Installation of Shapespyer from the Gitlab repository:
+
+ In the browser navigate to https://gitlab.com/simnavi/shapespyer and click on the '  Code ▼  ' button. 
+
+ Under the drop-down menu **Download source code** select the preferred format (e.g. `zip` or `tar.gz`). Upon downloading, unpack the archive somewhere conventient, e.g. in your user `$HOME` or into the `Desktop` folder (use `'unzip'` or `'tar -xvf'` in a terminal). 
+
+-  Alternatively, you can clone the entire `git` repository by typing in the command line (in a terminal): 
+  `git clone https://gitlab.com/simnavi/shapespyer.git`
+-  Do the cloning from within the folder where you want the source code to reside (`$HOME` or `Desktop`)!
+
+ Either way you should have obtained (created) the directory `'shapespyer'` with the entire codebase in it.
+
+
 We recommend using Shapespyer via [uv](https://docs.astral.sh/uv/). Read about [the uv installation here](https://docs.astral.sh/uv/getting-started/installation/).
 You can install Shapespyer scripts for the entire system by running:
 ```console
@@ -22,6 +35,27 @@ If you have a cloned repo run the following comand to start using the Shapespyer
 ```console
 uv sync
 ```
+Run this command to use Shapespyer CLI tools from the local repo (where `.` is the path to the shapespyer repo):
+```console
+uv tool install . -e --force
+``` 
+
+If you want to install the project environment with optional dependencies (like `mdtraj`), use the following command:
+
+```console
+uv sync --extra cg
+```
+
+-  Wait for the installation to comlete... it may take a few minutes due to downloading and installing all the dependences (additional packages).
+  
+-  When the command line becomes available again, check if the package has been installed correctly by entering:
+
+   `shape -h`
+
+  The full help screen for the script should appear.
+
+- The documentation is located in `shapespyer/docs/_build/hmtl` (start browsing with `index.html`), but also in `Shapespyer_html.zip` which can be extracted and unpacked externally (recommended).
+  
 
 Directory structure
 ===================

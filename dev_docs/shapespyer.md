@@ -18,6 +18,13 @@ After cloning the Shapespyer repository and navigating to the repository directo
 uv sync
 ```
 
+If you want to install the project environment with optional dependencies (like `mdtraj`), use the following command:
+
+```console
+uv sync --extra cg
+```
+
+
 It creates a project environment using the python version from `.python-version` and dependencies (both dev and project) from `pyproject.toml`.
 If `.python-version` does not exist, it will create it based on `pyproject.toml`.
 `uv sync` enforces the venv to use the python version specified in `.python-version`.

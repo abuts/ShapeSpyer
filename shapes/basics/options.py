@@ -646,15 +646,15 @@ class ShapeType(ValidatedAttrs):
         )
 
     @property
-    def is_monolayer(self) -> bool:
-        """Check if the shape type is `monolayer`.
+    def is_bilayer(self) -> bool:
+        """Check if the shape type is `bilayer`.
 
         Returns
         -------
         bool
-            Is shape type `monolayer`.
+            Is shape type `bilayer`.
         """
-        return self.name is ShapeName.MONOLAYER
+        return self.name is ShapeName.BILAYER
 
     @property
     def is_monolayer(self) -> bool:

@@ -18,6 +18,8 @@ default:
         - $UV_CACHE_DIR
   before_script:
     - uv sync
+    - PATH=/root/.local/bin:$PATH
+    - uv tool install . --force
 
 stages:
  - heartbeat
@@ -31,6 +33,7 @@ shapes:
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
+    - time shape -h
     - uv run shape -h 2>&1 > shape-help.log
     - cat shape-help.log
     - uv run ana-solvent --help 2>&1 > ana-solvent-help.log
@@ -51,7 +54,7 @@ bench:
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -b -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
+    - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
     - cd CG
     - ./tests-short.bsh
     - cd ../../

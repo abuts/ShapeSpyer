@@ -1,0 +1,546 @@
+#!/usr/bin/env python3
+"""
+Analyse and/or coarse-grain trajectory (.dcd) frame by frame.
+"""
+
+# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#  Contrib: Dr Valeria Losasso (c) 2024          #
+#           BSc Saul Beck (c) 2024               #
+#                                                #
+##################################################
+
+##from __future__ import absolute_import
+
+__author__ = "Andrey Brukhno"
+__version__ = "0.2.0 (Beta)"
+
+import sys, os
+import argparse
+from pathlib import Path
+from numpy import arange, column_stack, savetxt
+
+from shapes.cgmap.coarse_grainer import CoarseGrainer
+# from shapes.basics.globals import TINY
+# from shapes.basics.functions import timing
+# from shapes.basics.mendeleyev import Chemistry
+
+from shapes.stage.protovector import Vec3
+# from shapes.stage.protoatom import Atom
+# from shapes.stage.protomolecule import Molecule
+from shapes.stage.protomoleculeset import MoleculeSet
+# from shapes.stage.protomolecularsystem import MolecularSystem
+
+from shapes.ioports.iotraj import DCDTrajectory
+# from shapes.ioports.ioframe import Frame, CellParameters
+# from shapes.ioports.iotop import ITPTopology
+# from shapes.ioports.iogro import groFile
+# from shapes.ioports.iopdb import pdbFile
+
+from shapes.basics.help import beauty #, help
+
+def ana_traj(
+        fpath_ref: str,
+        fpath_trj: str,
+        fpath_out: str,
+        scheme: dict,
+) -> None:
+    """
+    Calculate average densities of various types over a trajectory, which can be
+    atomistic (AA) or coarse-grain (CG). In the case of atomistic trajectory one
+    can convert it to coarse-grain representation and calculate CG densities in one go.
+
+    Parameters
+    ----------
+    fpath_ref : str
+        File path to the reference file (only .gro or .pdb formats)
+    fpath_trj : str
+        File path to the trajectory file (only .dcd format supported)
+    fpath_out : str
+        File path where the coarse-grained trajectory will be saved
+    scheme : dict
+        A dictionary specifying a set of options for the analysis
+
+    """
+    # ref_is_pdb = fpath_ref.lower().endswith(".pdb")
+    ref_is_gro = fpath_ref.lower().endswith(".gro")
+    ref_cg_ext = ".gro" if ref_is_gro else ".pdb"
+
+    scheme_keys = scheme.keys()
+    scheme_vals = scheme.values()
+
+    res_names = ["ALL"]
+    spc_names = ["ALL"]
+
+    cgobj = None
+    cgtrj = False
+    if "cgobj" in scheme_keys:
+        cgobj = scheme["cgobj"]
+    if cgobj:
+        res_names = list(cgobj.mapper.get_all_residues())
+        if "cgtrj" in scheme_keys:
+            cgtrj = scheme["cgtrj"]
+    elif "rnames" in scheme_keys:
+        res_names = scheme["rnames"]
+
+    bname = os.path.splitext(fpath_trj)[0]
+    ref_cg_out = bname + '_aa2cg' + ref_cg_ext
+    if cgobj and cgtrj:
+        if fpath_out:
+            ref_cg_out = os.path.splitext(fpath_out)[0] + ref_cg_ext
+
+    if "snames" in scheme_keys:
+        spc_names = scheme["snames"]
+    else:
+        spc_names = res_names.copy()
+
+    wname = ""
+    wpars = None
+    if "wname" in scheme_keys:
+        wname = scheme["wname"]
+        if "wpars" in scheme_keys:
+            wpars = scheme["wpars"]
+        if wname:
+            res_names.append(wname)
+
+    origin = Vec3()
+    if "origin" in scheme_keys:
+        origin = scheme["origin"]
+        if isinstance(origin, list):
+            origin = Vec3(*origin)
+        if isinstance(origin, tuple):
+            origin = Vec3(*list(origin))
+
+    print(f"Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+
+    rgrid = None
+    if "rgrid" in scheme_keys:
+        rgrid = scheme["rgrid"]
+
+    den_names = None
+    if "dnames" in scheme_keys:
+        den_names = scheme["dnames"]
+
+    print(f"Will calculate R-densities: {den_names} ...")
+
+    frames = []
+    histograms = []
+
+    if fpath_trj.endswith(".dcd"):
+
+        # AB: this is irrelevant for now
+        # ref_out = os.path.splitext(fpath_out)[0] + '_ref' + ref_cg_ext
+        # cgobj.coarse_grain_structure(fpath_ref, ref_out)
+
+        dcd_inp = DCDTrajectory(fpath=fpath_trj,
+                                fpath_ref=fpath_ref,
+                                mode="r",
+                                res_names = res_names,
+                                tryMassElems=True)
+
+        nframes = 0
+        for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
+            if ( iframe < scheme["ifirst"] or
+                (iframe - scheme["ifirst"]) % scheme["frqncy"] != 0):
+                continue
+            nframes += 1
+
+            print(f"\nProcessing frame {iframe} for {len(res_names)} "
+                  f"residues {res_names} ...\n")
+
+            box_out = [cell_params.a, cell_params.b, cell_params.c]
+            cg_molsys = None
+            if cgobj:
+                if cgtrj:
+                    molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
+                                                   is_MolPBC=True)
+                    cg_molsys = cgobj.create_cg_system(
+                        molsets=molsys.items,
+                        box=Vec3(*box_out[:3]),
+                        wpars=wpars,
+                    )
+                    molsys = cg_molsys.copy()
+                    if iframe == 0:
+                        print(f"Compare(0): {cg_molsys.items[0][0][0].getRvec()} =?= "
+                              f"{molsys.items[0][0][0].getRvec()}")
+                    molsys.refreshScaled(rscale=0.1)
+                    if iframe == 0:
+                        print(f"Compare(1): {cg_molsys.items[0][0][0].getRvec()} =?= "
+                              f"{molsys.items[0][0][0].getRvec()}")
+                else:
+                    molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
+                                                   is_MolPBC=True, lscale=0.1)
+                    for mset in molsys.items:
+                        for mol in mset.items:
+                            cgobj.set_cgmol_elems(mol)
+            else:
+                # AB: is_MolPBC=True puts whole molecules back into the primary cell
+                molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
+                                               is_MolPBC=False, lscale=0.1)
+
+            solutes = MoleculeSet(sname="Solutes")
+            for mset in molsys.items:
+                if mset.name in spc_names or "ALL" in spc_names:
+                    for mol in mset:
+                        solutes.addItem(mol)
+
+            if origin:
+                rcom, rcog = solutes.getRvecs(isupdate=True,
+                                              box=Vec3(*box_out[:3]),
+                                              dmax=15.0,
+                                              nmax=6)
+                shift = origin - rcom
+                molsys.moveBy(shift)
+
+            if den_names:
+                histograms.append(
+                    molsys.Densities(
+                        rorg=origin,
+                        rmin=rgrid[0],
+                        rmax=rgrid[1],
+                        dbin=rgrid[2],
+                        clist=res_names,
+                        dlist=den_names,
+                        #bname=bname + '_frm-' + str(iframe),
+                        is_cg=(cgobj is not None),
+                        #be_verbose=True,
+                    )
+                )
+
+            if cgtrj:
+                if iframe == 0:
+                    # Write initial structure
+                    out_is_gro = ref_cg_out.endswith(".gro")
+                    if out_is_gro:
+                        cgobj._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                    else:
+                        cgobj._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+
+                frame = cgobj._create_frame(cg_molsys, cell_params)
+                frames.append(frame)
+
+        dcd_inp.close()
+
+        if cgtrj:
+            if not frames:
+                raise RuntimeError("No frames processed - check input trajectory file")
+
+            dcd_out = DCDTrajectory(fpath=fpath_out, mode="w")
+            dcd_out.write(frames)
+            dcd_out.close()
+
+        if den_names and len(histograms) > 0:
+            htotals = {}
+            for ih, hist in enumerate(histograms):
+                if hist:
+                    # print(f"\nHistogram {ih} :\n{hist}")
+                    for hkey in hist.keys():
+                        if hkey not in htotals.keys():
+                            htotals.update({ hkey: hist[hkey] })
+                        else:
+                            htotals[hkey] += hist[hkey]
+                        print(f"\nHistogram {ih} '{hkey}'")
+                else:
+                    print(f"\nHistogram {ih} (None?) :{hist}")
+
+            rmin = rgrid[0]
+            rmax = rgrid[1]
+            dbin = rgrid[2]
+            dbin2 = dbin / 2.0
+            nbins = round((rmax - rmin) / dbin)
+            drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
+
+            if len(htotals.keys()) > 0:
+                for hkey in htotals.keys():
+                    htotals[hkey] /= float(nframes)  # float(len(dcd_inp.frames))
+                    savetxt(bname + '_' + hkey + '_avr.dat',
+                               column_stack((drange, htotals[hkey] + 0.0)),
+                               fmt='%-0.3f %10.7f')
+
+    else:
+        raise ValueError("Unsupported trajectory format. Use .dcd files.")
+# end of ana_traj()
+
+def list_of_strings(arg: str) -> list[str]:
+    from re import sub as re_sub
+    split = re_sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
+    return [var.strip() for var in split]
+
+def list_of_floats(arg: str) -> list[float]:
+    return [float(x) for x in list_of_strings(arg)]
+
+def main(argv: list[str]):
+    """
+    Main function to handle command-line arguments and execute coarse-graining.
+    """
+    sname = os.path.basename(argv[0])
+
+    if len(argv) - 1 < 1:
+        # AB: print help page if no arguments are given
+        argv.append('-h')
+    #     raise ValueError("At least one option is expected!\n")
+
+    tb = beauty()
+
+    # parser = argparse.ArgumentParser(
+    #     description="Calculate R-densities for a (coarse-grained) "
+    #                 "molecular system using either "
+    #                 ".map [+ .itp] or .json mapping file(s)."
+    # )
+
+    parser = argparse.ArgumentParser(
+        prog=sname,
+        usage=tb.BOLD
+              + sname
+              + " -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
+              + tb.END,
+        description="Calculate R-densities for a (coarse-grained) "
+                    "molecular system using either "
+                    ".map [+ .itp] or .json mapping file(s)",
+        epilog="End of help (nothing done)",
+    )
+
+    parser.add_argument(
+        "-i", "--inp",
+        help="Path to the input structure or trajectory file (*.gro|*.pdb or *.dcd)"
+    )
+    parser.add_argument(
+        "-r", "--ref",
+        help="Path to the reference structure file (*.gro|*.pdb) "
+             "for converting input AA trajectory (*.dcd)"
+    )
+    parser.add_argument(
+        "-o", "--out",
+        help="Path to the output CG structure or trajectory file (*.gro|*.pdb or *.dcd)",
+    )
+    parser.add_argument(
+        "-b", "--begin", default=0,
+        help="Index of first frame to take from trajectory {0*}"
+    )
+    parser.add_argument(
+        "-q", "--freq", default=1,
+        help="Frequency of frames taken from trajectory (stride) {1*}"
+    )
+    parser.add_argument(
+        "--rnames", default="ALL",
+        help="List of all residue names"
+    )
+    parser.add_argument(
+        "-s", "--snames", default="ALL",
+        help="List of solute residues to search for cluster(s)"
+    )
+    # AB: no scope for this yet
+    # parser.add_argument(
+    #     "-a", "--anames", default="",
+    #     help="List of density types"
+    # )
+    parser.add_argument(
+        "-d", "--dtypes", default="",
+        help="List of density types"
+    )
+    parser.add_argument(
+        "-g", "--grid", # default="",
+        help="List of floats for R-grid: [min,max,bin]"
+    )
+    parser.add_argument(
+        "--origin", # default="",
+        help="List of floats for origin: [X_o,Y_o,Z_o]"
+    )
+    parser.add_argument(
+        "-c", "--cg", action="store_true",
+        help="Flag to turn coarse-graining on"
+    )
+    parser.add_argument(
+        "-m", "--map",
+        help="Path to .map AA-CG mapping file"
+    )
+    parser.add_argument(
+        "-t", "--itp",
+        help="Path to .itp topology file (requires --map)"
+    )
+    parser.add_argument(
+        "-j", "--json",
+        help="Path to .json AA-CG mapping file"
+    )
+    parser.add_argument(
+        "-w", "--wname", default="",
+        help="Water residue name"
+    )
+    parser.add_argument(
+        "-p", "--wnmap", default=4,
+        help="Number of water molecules per CG bead"
+    )
+    parser.add_argument(
+        "-n", "--wnmax", default=8,
+        help="Upper cap for water neighbour search"
+    )
+    parser.add_argument(
+        "--wdmax", default=4.7,
+        help="Max distance for water neighbour search"
+    )
+    parser.add_argument(
+        "--wcl", action="store_true",
+        help="Minimise total bead clashes"
+    )
+    parser.add_argument(
+        "--nowcl", action="store_true",
+        help="Minimise clashing bead neighbours"
+    )
+
+    args = parser.parse_args()
+
+    if not args.inp or not args.ref:
+        sys.exit(f"\nYou need to provide both input and reference structure files - "
+                 f"use option '-h' for more details.\n")
+    else:
+        if args.inp and not args.inp[-4:] == ".dcd":
+            sys.exit(f"\nInput file name must end with '.dcd' - "
+                     f"use option '-h' for more details.\n")
+        if args.ref and not args.ref[-4:] in {".gro", ".pdb"}:
+            sys.exit(f"\nReference file name must end with '.gro' or '.pdb' - "
+                     f"use option '-h' for more details.\n")
+
+    if args.out and not args.out[-4:] == ".dcd":
+        sys.exit(f"\nOutput file name must end with '.dcd' - "
+                 f"use option '-h' for more details.\n")
+
+    # if not args.dtypes:
+    #     sys.exit(f"\nYou need to provide a list of density types from [mden,nden,nsld, hist] - "
+    #              f"use option '-h' for more details.\n")
+
+    # if not args.rnames:
+    #     sys.exit(f"\nYou need to provide a list of residues names - "
+    #              f"use option '-h' for more details.\n")
+
+    if args.cg:
+        if not args.json and not args.map:
+            sys.exit(f"\nYou need to provide either .json file or .map file - "
+                     f"use option '-h' for more details.\n")
+
+        if args.json and (args.map or args.itp):
+            raise Exception("ERROR: You cannot provide both .json file "
+                            "and .map files.")
+
+        if args.itp and not args.map:
+            raise Exception("ERROR: You must provide either .map file "
+                            "to be able to use .itp file.")
+
+        if args.map and not args.itp:
+            print("WARNING: Only .map file provided - "
+                  "bonds and angles details will be omitted.")
+
+    wname = ""
+    wpars = None
+    if args.wname:
+        wname = str(args.wname)
+        if args.cg and args.wnmap:
+            if int(args.wnmap) > 6 or int(args.wnmap) < 2:
+                raise Exception("ERROR: wnmap must be in the interval [2,6]")
+            if float(args.wdmax) < 2.5:
+                raise Exception("ERROR: wdmax cannot be set < 2.5 A")
+            if float(args.wdmax) > 6.0:
+                raise Exception("ERROR: wdmax cannot be set > 6.0 A")
+            if args.wcl and args.nowcl:
+                raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"
+                                "at the same time!")
+            wpars = {"name": str(args.wname),
+                     "nmap": int(args.wnmap),
+                     "nmax": int(args.wnmax),
+                     "dmax": float(args.wdmax),
+                     "min_clashes": bool(args.wcl)}
+            if args.nowcl:
+                wpars["min_clashes"] = False
+            print(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
+
+    # Initialise CoarseGrainer
+    cg = None
+    if args.cg:
+        if args.json:
+            cg = CoarseGrainer(args.json)
+        elif args.map:
+            if args.itp:
+                cg = CoarseGrainer(args.map, args.itp)
+            else:
+                cg = CoarseGrainer(args.map)
+        if not cg:
+            raise Exception("Failed to create CoarseGrainer object!")
+
+    orig = None
+    if args.origin:
+        orig = list_of_floats(args.origin)
+    else:
+        orig = [0.,0.,0.]
+
+    grid = None
+    if args.grid:
+        grid = list_of_floats(args.grid)
+        if grid[0] > grid[1]:
+            # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
+            grid1   = grid[0]
+            grid[0] = grid[1]
+            grid[1] = grid1
+    else:
+        grid = [0.0,10.0,0.2]
+        print(f"\n{sname::} Using default grid: {grid} ")
+
+    schema = dict(
+        ifirst = int(args.begin),
+        frqncy = int(args.freq),
+        dnames = list_of_strings(args.dtypes),
+        rnames = list_of_strings(args.rnames),
+        snames = list_of_strings(args.snames),
+        origin = orig,
+        rgrid = grid,
+        wname = wname,
+        cgobj = cg,
+        wpars = wpars,
+        cgtrj = (args.out is not None),
+    )
+
+    print(f"Will use R-grid: {schema['rgrid']} for densities in {schema['dnames']} "
+          f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
+
+    # is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and
+    #             Path(args.out).suffix.lower() in ['.gro', '.pdb'] )
+    # is_traj = ( Path(args.inp).suffix.lower() == '.dcd' and
+    #             Path(args.out).suffix.lower() == '.dcd' )
+
+    is_conf = Path(args.inp).suffix.lower() in ['.gro', '.pdb']
+    is_traj = Path(args.inp).suffix.lower() == '.dcd'
+
+    if is_conf:
+        raise Exception("Densities for single structure (.gro/.pdb) not supported!")
+    elif is_traj:
+        if args.ref:
+            if Path(args.ref).suffix.lower() in ['.gro', '.pdb']:
+                ana_traj(
+                    fpath_ref=args.ref,
+                    fpath_trj=args.inp,
+                    fpath_out=args.out,
+                    scheme=schema,
+                )
+            else:
+                raise Exception(f"Unsupported reference structure file name: "
+                                f"{args.ref}!")
+        else:
+            raise Exception(f"Please provide reference structure file name!"
+                            f"{args.ref}!")
+    else:
+        raise Exception("One cannot coarse-grain structure into trajectory, "
+                        "nor vice versa!")
+# end of main()
+
+if __name__ == "__main__":
+    # main()
+    try:
+        main(sys.argv)
+    except Exception as e:
+        raise Exception(f"Could not execute '{sys.argv}'")
+        sys.exit(2)

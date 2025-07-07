@@ -51,8 +51,16 @@ from shapes.stage.protomolecule import Molecule
 
 class MoleculeSet(object):
 
-    def __init__(self, sindx: int = 0, sitems: int = 0, sname='empty', stype='empty', mols=None, iscopy=True,
-                 *args, **keys) -> None:
+    def __init__(self,
+                 sindx  : int  = 0,
+                 sitems : int  = 0,
+                 sname  : str  = 'empty',
+                 stype  : str  = 'empty',
+                 mols   : list = None,
+                 # iscopy : bool = True,
+                 *args,
+                 **keys
+                 ) -> None:
         self.indx = sindx
         self.mass = 0.0
         self.chrg = 0.0
@@ -63,6 +71,7 @@ class MoleculeSet(object):
         self.sample = None
         self.neibs  = None
         self.clust  = None
+        self.isMassElems = False
         if mols is not None:
             try:
                 iterator = iter(mols)
@@ -78,12 +87,14 @@ class MoleculeSet(object):
             else:  # iterable
                 if isinstance(mols[0], Molecule): # use the given set of molecules
                     self.sample = mols[0].copy()
-                    if iscopy:
-                        mitems = min(sitems, len(mols))
-                        for i in range(mitems):
-                            self.items.append(mols[i].copy())
-                    else:
-                        self.items = mols[:min(sitems, len(mols))]
+                    # if iscopy:
+                    #     # mitems = min(sitems, len(mols))
+                    #     mitems = len(mols)
+                    #     for i in range(mitems):
+                    #         self.items.append(mols[i].copy())
+                    # else:
+                    #     self.items = mols[:min(sitems, len(mols))]
+                    self.items = mols[:]
                     self.nitems = len(self.items)
                     self.name = self.items[0].name
                     self.type = self.items[0].type
@@ -98,6 +109,34 @@ class MoleculeSet(object):
             self.name = sname  # 'empty'
             self.type = stype  # 'empty'
         self.refresh()
+
+    def copy(self, sindx: int = -1):
+        """
+        **Returns** a new MoleculeSet object with the same attributes as `self`
+        """
+        setIndex = sindx
+        if setIndex < 0:
+            setIndex = self.indx
+        new_items = []
+        for mol in self.items:
+            new_items.append(mol.copy())
+        new_set = MoleculeSet(setIndex,
+                              sitems=len(self.items),
+                              sname=self.name,
+                              stype=self.type,
+                              mols=new_items,
+                              )
+        # AB: it's all set upon refresh() in the init
+        # new_set.mass = self.mass,
+        # new_set.chrg = self.chrg,
+        # new_set.nitems = self.nitems
+        # new_set.rvec   = self.rvec
+        # new_set.rcog   = self.rcog
+        # new_set.sample = self.sample
+        new_set.neibs  = self.neibs
+        new_set.clust  = self.clust
+        new_set.isMassElems = self.isMassElems
+        return new_set
 
     def __del__(self) -> None:
         while len(self.items) > 0:
@@ -421,6 +460,13 @@ class MoleculeSet(object):
                 # print(f"\n{class_method}(): "
                 #       f"Check: box = {box} & isMolPBC = {is_MolPBC} "
                 #       f"=> isMolSetPBC = {is_MolSetPBC}\n", flush=True)
+            #
+            # AB: if box is not None: undoing PBC for molecules (making them whole again)
+            # AB: if isMolPBC: applying PBC to molecule COM's (upon making each molecule whole)
+            for mol in self.items:
+                mol.updateRvecs(box=box, isMolPBC=is_MolPBC)
+                # mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
+            #
             if is_MolSetPBC:  # AB: applying PBC to the molecular set
                 print(f"\n{class_method}(): "
                       f"Applying PBC to molecules in set '{self.name}': "
@@ -444,8 +490,9 @@ class MoleculeSet(object):
                 if 'nmax' in kwargs.keys():
                     mmax = kwargs['nmax']
                 #
-                for mol in self.items:
-                    mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
+                # for mol in self.items:
+                #     mol.updateRvecs(box=box, isMolPBC=True)
+                #     # mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
                 #
                 self.neibs = self.findNeighbours(box, dmax=dmax, nmax=mmax)
                 self.clust = self.findClusters(box)
@@ -461,13 +508,18 @@ class MoleculeSet(object):
             else:  # AB: possibly applying PBC to molecules (depending on kwargs)
                 if box is not None:
                     print(f"\n{class_method}(): "
-                          f"Applying PBC to molecules in set '{self.name}': "
+                          f"Undoing PBC for molecules in set '{self.name}': "
+                          f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
+                          f"isMolPBC = {is_MolPBC}\n")
+                else:
+                    print(f"\n{class_method}(): "
+                          f"Skipping 'undo PBC' for molecules in set '{self.name}': "
                           f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
                           f"isMolPBC = {is_MolPBC}\n")
                 self.mass = 0.0
                 self.rvec = Vec3()
                 for mol in self.items:
-                    mol.updateRvecs(**kwargs)
+                    # mol.updateRvecs(**kwargs)
                     self.mass += mol.mass
                     self.rvec += mol.rvec * mol.mass
                     self.rcog += mol.rcog
@@ -602,9 +654,12 @@ class MoleculeSet(object):
             return
 
         # emass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
-        emass = { elem:elem["mau"] for elem in Chemistry.etable }
-        elems_csl = Chemistry.ecsl # dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
-        elems_sld = Chemistry.esld # dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
+        # elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
+        # elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
+
+        emass = { elem : Chemistry.etable[elem]["mau"] for elem in Chemistry.etable.keys() }
+        elems_csl = Chemistry.ecsl
+        elems_sld = Chemistry.esld
 
         alist  = list(set(dlist))
         flist = [name.casefold() for name in alist]

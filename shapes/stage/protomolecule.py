@@ -55,7 +55,12 @@ from shapes.stage.protoatomset import AtomSet
 
 class Molecule(AtomSet):
 
-    def __init__(self, mindx: int = 0, *args, **keys):
+    def __init__(self,
+                 mindx : int = 0,
+                 *args,
+                 **keys
+                 ) -> None :
+
         super(Molecule, self).__init__(*args, **keys)
         # AB: molecule index (in a Molecule set)
         self.indx = mindx
@@ -86,10 +91,37 @@ class Molecule(AtomSet):
         #del self.rvec
 
     def copy(self, mindx: int = -1):
+        """
+        **Returns** a new Molecule object with the same attributes as `self`
+        """
         molIndex = mindx
         if molIndex < 0:
             molIndex = self.indx
-        return Molecule(molIndex, self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
+        new_items = []
+        for atom in self.items:
+            new_items.append(atom.copy())
+        new_mol = Molecule(molIndex,
+                           aname=self.name,
+                           atype=self.type,
+                           atoms=new_items,
+                           )
+        new_mol.isMassElems = self.isMassElems
+        new_mol.isElemCSL = self.isElemCSL
+        if new_mol.isElemCSL:
+            new_mol.ecsl = self.ecsl
+            for atom in self.items:
+                if not (atom.elem and atom.isElemCSL):
+                    new_mol.ecsl = 0.0
+                    new_mol.isElemCSL = False
+                    break
+            if not new_mol.isElemCSL:
+                isElemALL = all([atm.elem is not None for atm in self.items])
+                isElemCSL = all([atm.isElemCSL for atm in self.items])
+                raise RuntimeError(f"Molecule.copy(): "
+                                   f"inconsistent isElemCSL state "
+                                   f"({self.isElemCSL} -> {isElemALL} / {isElemCSL})!\n"
+                                   f"{[atm.isElemCSL for atm in self.items]}")
+        return new_mol
 
     def refresh(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
         """

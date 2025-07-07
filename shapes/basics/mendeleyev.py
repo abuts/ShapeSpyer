@@ -260,7 +260,7 @@ class Chemistry(object):
         # Add other components as needed
     }
 
-    def isElement(aname: str = '') -> bool:
+    def getElement(aname: str = '') -> str or None:
         """
         **Checks** if the input string `aname` corresponds to an element in the periodic table
         based on the first two letters in the atom name (see shapes.basics.mendeleyev.Chemistry)
@@ -271,9 +271,9 @@ class Chemistry(object):
             if atype not in Chemistry.etypes:
                 atype = atype[0]
         if atype in Chemistry.etypes:
-            return True, atype
+            return atype
         else:
-            return False, None
+            return None
     # end of isElement()
 
 # end of class Chemistry(object)

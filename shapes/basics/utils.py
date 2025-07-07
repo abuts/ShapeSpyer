@@ -1418,12 +1418,12 @@ class Generator:
         # rcom, rcog = molsys.getRvecs(isupdate=True)
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial Rcom[0] = {rcom}")
-        logger.debug(f"MolSys(inp) initial Rcog[0] = {rcog}")
+        logger.debug(f"\nMolSys(inp) initial Rcom[0] (mset sep.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial Rcog[0] (mset sep.calc) = {rcog}")
 
         rcom, rcog = molsys.getRvecs(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial Rcom[:] = {rcom}")
-        logger.debug(f"MolSys(inp) initial Rcog[:] = {rcog}")
+        logger.debug(f"\nMolSys(inp) initial Rcom[:] (msys all.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial Rcog[:] (msys all.calc) = {rcog}")
 
         # AB: center the system at the origin
         # bmin, bmax = molsys.getDims()
@@ -1436,81 +1436,67 @@ class Generator:
         hbox = Vec3(*self.box.gbox) * 0.5
 
         molsys.moveBy(-hbox)
+        print(f"\nMoved the box to the origin ...\n")
 
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial Rcom[0] = {rcom}")
-        logger.debug(f"MolSys(inp) initial Rcog[0] = {rcog}")
+        logger.debug(f"\nMolSys(inp) initial R'com[0] (mset sep.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial R'cog[0] (mset sep.calc) = {rcog}")
 
         rcom, rcog = molsys.getRvecs(isupdate=True)
-        logger.debug(f"\nMolSys(inp) initial Rcom[:] = {rcom}")
-        logger.debug(f"MolSys(inp) initial Rcog[:] = {rcog}")
+        logger.debug(f"\nMolSys(inp) initial R'com[:] (msys all.calc) = {rcom}")
+        logger.debug(f"MolSys(inp) initial R'cog[:] (msys all.calc) = {rcog}")
 
         if self.options.molecule.names[-1] == "TIP3":
             rcom_pbc = Vec3()
             rcog_pbc = Vec3()
-            mass_mset = 0.0
-            for im, molset in enumerate(molsys.items[:-1]):
+            rcom_pbc1= Vec3()
+            rcog_pbc1= Vec3()
+            mass_mset  = 0.0
+            mass_mset1 = 0.0
+            for im, molset in enumerate(molsys.items):  #[:-1]):
                 # AB: testing / debugging
-                # rcom_mset = Vec3()
-                # rcog_mset = Vec3()
-                # for mol in molset:
-                #     rcom_mol, rcog_mol = mol.getRvecs(isupdate=True, box=box.cbox)
-                #     rcom_mset += rcom_mol * mol.getMass()
-                #     rcog_mset += rcog_mol
-                # rcom_mset /= molset.getMass()
-                # rcog_mset /= float(len(molset.items))
-
-                rcom0, rcog0 = molset.items[0].getRvecs(
-                    isupdate=True, box=self.box.cbox, isMolPBC=True
-                )
-                rcom_mset = rcom0.copy() * molset.items[0].getMass()
-                rcog_mset = rcog0.copy()
-                for mol in molset[1:]:
-                    rcom, rcog = mol.getRvecs(
-                        isupdate=True, box=self.box.cbox, isMolPBC=True
-                    )
-                    rvec = rcom0 + pbc(rcom - rcom0, self.box.cbox)
-                    rcom0 = rcom.copy()
-                    mol.moveBy(rvec - rcom)
-                    rcom_mset += rcom * mol.getMass()
-                    rcog_mset += rcog
+                rcom_mset = Vec3()
+                rcog_mset = Vec3()
+                for mol in molset:
+                    rcom_mol, rcog_mol = mol.getRvecs(isupdate=True, box=self.box.cbox, isMolPBC=True)
+                    rcom_mset += rcom_mol * mol.getMass()
+                    rcog_mset += rcog_mol
                 rcom_mset /= molset.getMass()
                 rcog_mset /= float(len(molset.items))
+                if im < len(molsys.items)-1:
+                    rcom_pbc += rcom_mset * molset.getMass()
+                    rcog_pbc += rcog_mset
+                    mass_mset+= molset.getMass()
+                else:
+                    rcom_pbc1 += rcom_mset * molset.getMass()
+                    rcog_pbc1 += rcog_mset
+                    mass_mset1+= molset.getMass()
 
-                # rcom_mset, rcog_mset = molset.getRvecs(isupdate=True, box=box.cbox, isMolPBC=True)
-                logger.debug(
-                    f"\nMolSet *PBC* Rcom[{im}] = {rcom_mset} "
-                    f"for {molset.name} of {molset.getMass()} m.a.u.- initial"
-                )
-                logger.debug(
-                    f"MolSet *PBC* Rcog[{im}] = {rcog_mset} "
-                    f"for {molset.name} of {molset.nitems} atoms  - initial"
-                )
-
-                mass_mset += molset.getMass()
-                rcom_pbc += rcom_mset * molset.getMass()
-                rcog_pbc += rcog_mset
             rcom_pbc /= mass_mset
             rcog_pbc /= float(len(molsys.items[:-1]))
-            logger.debug(f"\nMolSet *PBC* Rcom[:] = {rcom_pbc} - initial")
-            logger.debug(f"MolSet *PBC* Rcog[:] = {rcog_pbc} - initial")
+            logger.debug(f"\nMolSet *PBC* Rcom[0] (msys tst.calc) = {rcom_pbc} - initial")
+            logger.debug(f"MolSet *PBC* Rcog[0] (msys tst.calc) = {rcog_pbc} - initial")
+            rcom_pbc1 /= mass_mset1
+            rcog_pbc1 /= float(len(molsys.items[-1]))
+            logger.debug(f"\nMolSet *PBC* Rcom[:] (msys tst.calc) = {rcom_pbc1} - initial")
+            logger.debug(f"MolSet *PBC* Rcog[:] (msys tst.calc) = {rcog_pbc1} - initial")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
                 isupdate=True, box=self.box.cbox
             )  # , isMolPBC=True)
-            logger.debug(f"\nMolSys *PBC* Rcom = {rcom_pbc} - initial")
-            logger.debug(f"MolSys *PBC* Rcog = {rcog_pbc} - initial")
+            logger.debug(f"\nMolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial")
+            logger.debug(f"MolSys *PBC* Rcog[1] (no water all.calc) = {rcog_pbc} - initial")
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.box.cbox)
         logger.info(
-            f"\nMolSys *PBC* Rcom = {rpbc} "
+            f"\nMolSys *PBC* RcomPBC (msys) = {rpbc} "
             f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} "
         )
         rpbc = molsys.getRcogPBC(self.box.cbox)
         logger.info(
-            f"MolSys *PBC* Rcog = {rpbc} "
+            f"MolSys *PBC* RcogPBC (msys) = {rpbc} "
             f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} "
         )
 
@@ -1522,6 +1508,7 @@ class Generator:
             org = rcog_pbc
 
         molsys.moveBy(-org)
+        print(f"\nMoved COM/COG to the origin by {org} ...\n")
         org = Vec3()
 
         # AB: just a test
@@ -1540,16 +1527,16 @@ class Generator:
             rcom_pbc = Vec3()
             rcog_pbc = Vec3()
             mass_mset = 0.0
-            for im, molset in enumerate(molsys.items[1:]):
+            for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
                     isupdate=True, box=self.box.cbox, isMolPBC=True
                 )
                 logger.debug(
-                    f"\nMolSet *PBC* Rcom[{im}] = {rcom_mset} "
+                    f"\nMolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
                     f"for {molset.name} of {molset.getMass()} m.a.u.- final"
                 )
                 logger.debug(
-                    f"MolSet *PBC* Rcog[{im}] = {rcog_mset} "
+                    f"MolSet *PBC* Rcog[{im}] (mset tst.calc) = {rcog_mset} "
                     f"for {molset.name} of {molset.nitems} atoms - final"
                 )
                 mass_mset += molset.getMass()
@@ -1557,20 +1544,20 @@ class Generator:
                 rcog_pbc += rcog_mset
             rcom_pbc /= mass_mset
             rcog_pbc /= float(len(molsys.items))
-            logger.info(f"\nMolSet *PBC* R'com[:] = {rcom_pbc} - final")
-            logger.info(f"MolSet *PBC* R'cog[:] = {rcog_pbc} - final")
+            logger.info(f"\nMolSet *PBC* R'com[:] (msys tst.calc) = {rcom_pbc} - final")
+            logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
                 isupdate=True, box=self.box.cbox, isMolPBC=True
             )
-            logger.info(f"\nMolSys *PBC* R'com = {rcom_pbc} - final")
-            logger.info(f"MolSys *PBC* R'cog = {rcog_pbc} - final")
+            logger.info(f"\nMolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
+            logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")
 
         # AB: just a test
         rpbc = molsys.getRcomPBC(self.box.cbox)
-        logger.info(f"\nMolSys *PBC* Rcom = {rpbc} - total")
+        logger.info(f"\nMolSys *PBC* RcomPBC (msys) = {rpbc} - total")
         rpbc = molsys.getRcogPBC(self.box.cbox)
-        logger.info(f"MolSys *PBC* Rcog = {rpbc} - total")
+        logger.info(f"MolSys *PBC* RcogPBC (msys) = {rpbc} - total")
 
         inpName = self.options.input.file[:-4]
         sframe = ""

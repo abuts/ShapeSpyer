@@ -362,6 +362,7 @@ class CoarseGrainer(object):
             if molset[0].name == wname:
                 continue
             mcount = 0
+            ncount = 0
             cg_molset = MoleculeSet(0, name=f"CG_{molset.name}", type="output")
             for molecule in molset:
                 if self.mapper.is_valid_residue(molecule.name):
@@ -369,7 +370,22 @@ class CoarseGrainer(object):
                     if cg_mol.isMassElems and mcount < 1:
                         mcount += 1
                         print(f"All bead masses in {cg_mol.name} "
-                              f"were set based on element masses...")
+                              f"were set based on elements...")
+                    if cg_mol.isElemCSL and ncount < 1:
+                        ncount += 1
+                        print(f"All bead CSL in {cg_mol.name} "
+                              f"were set based on elements...")
+                        isElemALL = all([ atm.elem is not None for atm in cg_mol.items])
+                        if not isElemALL:
+                            raise RuntimeError(f"create_cg_system(): "
+                                               f"inconsistent isElemALL state!"
+                                               f"({self.isElemCSL} -> {isElemALL})!")
+                        isElemCSL = all([atm.isElemCSL for atm in cg_mol.items])
+                        if not isElemCSL:
+                            raise RuntimeError(f"create_cg_system(): "
+                                               f"inconsistent isElemCSL state!"
+                                               f"({self.isElemCSL} -> {isElemCSL})!")
+
                     cg_mol.updateRvecs(box=box, isMolPBC=True)
                     cg_molset.addItem(cg_mol)
             if len(cg_molset) > 0:
@@ -468,10 +484,61 @@ class CoarseGrainer(object):
         writer.close()
     # end of _write_output()
 
+    def set_cgmol_elems(self, cg_mol: Molecule) -> None:
+        """
+        The method attempts to assign elements and their respective properties,
+        masses and CSL) to the set of atoms constituting a CG bead according to
+        the CG map contained in `self.mapper` (instance of `class MoleculeMapper`).
+
+        Parameters
+        ----------
+        cg_mol: Molecule
+            A molecule in CG representation (coarse-grained beforehand)
+
+        **NOTE**: This method only needs to be called for molecules in a CG system
+        that has been read from a previously coarse-grained configuration or trajectory frame.
+
+        """
+        beads  = self.mapper.get_beads_for_residue(cg_mol.name)
+        bnames, batoms, bwghts = zip(*[ (bead["name"], bead["atoms"], bead["weights"])
+                                        for bead in beads ])
+        nset = 0
+        for bead in cg_mol.items:
+            if bead.name not in bnames:
+                raise ValueError(f"Bead '{bead.name}' not found in CG map: {bnames}!")
+            ib = bnames.index(bead.name)
+            if bead.setElems(batoms[ib]) and bead.setElemCSL(bwghts[ib]):
+                bmass = 0.0
+                for iw, elem in enumerate(bead.getElems()):
+                    bmass += Chemistry.etable[elem]['mau']*bwghts[ib][iw]
+                bead.setMass(bmass)
+                bead.isMassElems = True
+                nset += 1
+        cg_mol.isMassElem = ( nset == cg_mol.nitems )
+
     def _coarse_grain_molecule(self, molecule: Molecule,
                                residue_name: str) -> Molecule:
-        molecule.setMassElems()
-        # AB: all molecules COM's & COG's should have been updated upon reading
+        """
+        The method assigns beads to groups of atoms (if possible, based on their
+        respective elements' masses and CSL) according to the CG map contained in
+        `self.mapper` (instance of `class MoleculeMapper`).
+
+        Parameters
+        ----------
+        molecule: Molecule
+            A molecule in atomistic (AA) representation
+
+        Returns
+        -------
+        Molecule
+            The corresponding CG molecule
+
+        **NOTE** This is a core method which performs coarse-graining molecule-wise.
+
+        """
+        # AB: attempt to assign elements' masses to the atoms in `molecule`
+        canSetElemCSL = molecule.setMassElems()
+        # AB: all molecules COM's & COG's should have been updated beforehand
         molecule.updateRvecs() # isupdate=True)
         # print(f"\nCoarse-graining {molecule}\n")
 
@@ -481,11 +548,12 @@ class CoarseGrainer(object):
         beads = self.mapper.get_beads_for_residue(residue_name)
 
         n_mass_itp = 0
+        n_elem_csl = 0
         for i, bead in enumerate(beads):
-            bead_name = bead["name"]
+            bead_name  = bead["name"]
             bead_atoms = bead["atoms"]
             bead_weights = bead["weights"]
-            bead_charge = bead["charge"]
+            bead_charge  = bead["charge"]
 
             # AB: what if the calculated bead mass differs from the one set here?
             bead_mass = bead["mass"]
@@ -507,8 +575,10 @@ class CoarseGrainer(object):
             bead_type = bead["type"]
             if len(bead_type) < 1:
                 bead_type = "CG_bead"
-                is_elem, elem = Chemistry.isElement(bead_name)
-                if is_elem:
+                # is_elem, elem = Chemistry.isElement(bead_name)
+                # if is_elem:
+                elem = Chemistry.getElement(bead_name)
+                if elem:
                     bead_type = elem+'_CG'
 
             bead_mol = Molecule(i, aname=bead_name, atype=bead_type)
@@ -520,12 +590,13 @@ class CoarseGrainer(object):
                     ia += 1
                     # need to get a copy of the original atom as we are going to reweigh it!
                     batom = atom.copy()
+
                     if not is_mass_itp:
                         is_bead_elems = (atom.isMassElem and is_bead_elems)
                         if is_bead_elems:
                             belem = "None"
-                            is_elem, elem = Chemistry.isElement(batom.name)
-                            if is_elem:
+                            elem = Chemistry.getElement(batom.name)
+                            if elem:
                                 belem = elem
                             atom_index = bead_atoms.index(atom.name)
                             # atom's weight within the bead according to CG map
@@ -567,6 +638,25 @@ class CoarseGrainer(object):
             bead_rvec = bead_mol.getRvec(isupdate=True)
             bead_mass = bead_mol.getMass()
             cg_atom = Atom(bead_name, bead_type, bead_mass, bead_charge, i, bead_rvec)
+
+            # AB: set elements and CSL for the bead
+            if canSetElemCSL and cg_atom.setElems(bead["atoms"]):
+            # if cg_atom.setElems(bead["atoms"]):
+                cg_atom.setElemCSL(bead["weights"])
+                if not cg_atom.isElemCSL:
+                    print(f"\nWARNING: Failed to set ElemCSL {bead_name} : "
+                          f"{cg_atom.getElemCSL()} ...")
+                else:
+                    n_elem_csl += 1
+                #     bead_csl = [ Chemistry.ecsl[Chemistry.getElement(atm)] for atm in bead['atoms'] ]
+                #     print(f"\ncoarse_grain_molecule(): Setting ElemCSL {bead_name} :\n"
+                #           f"{cg_atom.getElemCSL()} : \n "
+                #           f"{bead['atoms']} \n "
+                #           f"{bead_csl} -> {sum(bead_csl)}\n "
+                #           f"{bead['weights']} -> {sum(bead['weights'])}")
+            else:
+                print(f"\nWARNING: Failed to set atom Elems {bead_name} : "
+                      f"{bead_atoms} ...")
             cg_mol.addItem(cg_atom)
             # print(f"\nAdded CG {cg_atom}")
             #print(f"\nAdded CG {cg_atom} with calculated mass {bead_mass}")
@@ -576,9 +666,18 @@ class CoarseGrainer(object):
                             f"only {n_mass_itp} / {len(beads)} "
                             f"were set in .itp file)")
         elif n_mass_itp == 0 :
-            cg_mol.isMassElems = True
+            cg_mol.isMassElems = molecule.isMassElems
             # print(f"All bead masses in {cg_mol.name} "
-            #       f"were set based on element masses...")
+            #       f"were set based on elements...")
+
+        if n_elem_csl == len(beads) :
+            cg_mol.isElemCSL = True
+            # print(f"All bead CSL in {cg_mol.name} "
+            #       f"were set based on elements...")
+        elif 0 < n_elem_csl < len(beads):
+            raise Exception(f"Bead CSL are inconsistent: "
+                            f"only { n_elem_csl} / {len(beads)} "
+                            f"were set based on elements)")
 
         # cg_mol.getRvecs(isupdate=True)
         # print(f"\nCreated CG {cg_mol}\n")

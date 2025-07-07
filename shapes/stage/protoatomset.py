@@ -106,8 +106,17 @@ class AtomSet(Atom):
             flag to toggle output verbosity [**TODO: check for consistency**]
     """
 
-    def __init__(self, aname='none', atype='none', amass=0.0, achrg=0.0, nitems=0,
-                 atoms=None, arvecs=None, aindx: int = -1, be_verbose=False):
+    def __init__(self,
+                 aname  : str   = 'empty',
+                 atype  : str   = 'empty',
+                 amass  : float = 0.0,
+                 achrg  : float = 0.0,
+                 nitems : int   = 0,
+                 atoms  : list  = None,
+                 arvecs : list  = None,
+                 aindx  : int   = -1,
+                 be_verbose : bool = False
+                 ) -> None:
         self.name = aname
         self.type = atype
         self.mass = 0.0
@@ -215,7 +224,32 @@ class AtomSet(Atom):
         """
         **Returns** a new AtomSet object with the same attributes as `self`
         """
-        return AtomSet(self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
+        new_items = []
+        for atom in self.items:
+            new_items.append(atom.copy())
+        new_set = AtomSet(aname=self.name,
+                          atype=self.type,
+                          amass=self.mass,
+                          achrg=self.chrg,
+                          atoms=new_items,
+                          )
+        new_set.isMassElems = self.isMassElems
+        new_set.isElemCSL = self.isElemCSL
+        if new_set.isElemCSL:
+            new_set.ecsl = self.ecsl
+            for atom in self.items:
+                if not (atom.elem and atom.isElemCSL):
+                    new_set.ecsl = 0.0
+                    new_set.isElemCSL = False
+                    break
+            if not new_set.isElemCSL:
+                isElemALL = all([atm.elem is not None for atm in self.items])
+                isElemCSL = all([atm.isElemCSL for atm in self.items])
+                raise RuntimeError(f"AtomSet.copy(): "
+                                   f"inconsistent isElemCSL state!"
+                                   f"({self.isElemCSL} -> {isElemALL} / {isElemCSL})!\n"
+                                   f"{[atm.isElemCSL for atm in self.items]}")
+        return new_set
 
     def addItem(self, atom: Atom, do_refresh=False) -> None:
         """
@@ -254,6 +288,39 @@ class AtomSet(Atom):
             self.rcog /= self.nitems-1
         self.nitems -= 1
         return self.items.pop(indx)  # (*args, **keys)
+
+    def setElemCSL(self,
+                   sanames: [list[str] or tuple[str]] or (list[str] or tuple[str]) = None,
+                   weights: [list or tuple] or (list or tuple) = None
+                   ) -> bool:
+        if not self.isElemCSL:
+            if self.nitems > 0:
+                subatom_names = None
+                if isinstance(sanames, list) or isinstance(sanames, tuple):
+                    if len(sanames) == self.nitems:
+                        subatom_names = sanames
+                    else:
+                        subatom_names = [None] * self.nitems
+                else:
+                    subatom_names = [None] * self.nitems
+                subatom_weights = None
+                if isinstance(weights, list) or isinstance(weights, tuple):
+                    if len(weights) == self.nitems:
+                        subatom_weights = weights
+                    else:
+                        subatom_weights = [None]*self.nitems
+                else:
+                    subatom_weights = [None] * self.nitems
+                isElemCSL = True
+                for ia, atom in enumerate(self.items):
+                    if not atom.isElemCSL:
+                        if not atom.elem:
+                            atom.setElems(subatom_names[ia])
+                        isElemCSL = isElemCSL and atom.setElemCSL(subatom_weights[ia])
+                    if not isElemCSL:
+                        break
+            self.isElemCSL = isElemCSL
+        return self.isElemCSL
 
     def setBoneBeg(self, ib : int = 0) -> None:
         """

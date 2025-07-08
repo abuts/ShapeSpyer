@@ -167,7 +167,6 @@ class Atom(object):
                 else:
                     self.ecsl = 0.0
                     break
-            self.ecsl /= sum(weights)
             self.isElemCSL = (self.ecsl != 0.0)
         if self.elem is None:
             elem = Chemistry.getElement(self.name[:2])

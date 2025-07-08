@@ -28,7 +28,7 @@ from pathlib import Path
 from numpy import arange, column_stack, savetxt
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
-# from shapes.basics.globals import TINY
+from shapes.basics.globals import TINY
 # from shapes.basics.functions import timing
 # from shapes.basics.mendeleyev import Chemistry
 
@@ -120,15 +120,21 @@ def ana_traj(
 
     print(f"Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
 
-    rgrid = None
-    if "rgrid" in scheme_keys:
-        rgrid = scheme["rgrid"]
+    grid = None
+    if "grid" in scheme_keys:
+        grid = scheme["grid"]
 
     den_names = None
     if "dnames" in scheme_keys:
-        den_names = scheme["dnames"]
-
-    print(f"Will calculate R-densities: {den_names} ...")
+        if (isinstance(scheme["dnames"],tuple) or
+            isinstance(scheme["dnames"],list)):
+            if scheme["dnames"][0] is not None:
+                den_names = scheme["dnames"]
+        if den_names:
+            if scheme["zbin"] > TINY:
+                print(f"Will calculate Z-densities: {den_names} ...")
+            else:
+                print(f"Will calculate R-densities: {den_names} ...")
 
     frames = []
     histograms = []
@@ -144,6 +150,25 @@ def ana_traj(
                                 mode="r",
                                 res_names = res_names,
                                 tryMassElems=True)
+
+        areas = None
+        zdims = None
+        z_min = 0.0
+        z_max = 0.0
+        z_mid = 0.0
+        z_bin = scheme["zbin"]
+        n_bin = 0
+        if den_names and z_bin > TINY:
+            areas, zdims = zip(*[(frame.cell_params.a * frame.cell_params.b * 0.01,
+                                  frame.cell_params.c * 0.1) for frame in dcd_inp.frames])
+            # Total number of bins based on z_max and bin_size
+            z_min = min(zdims)
+            z_max = max(zdims)
+            n_bin = int(z_max / z_bin)
+            if n_bin & 1:  # % 2 > 0:
+                n_bin += 1
+            z_max = z_bin * float(n_bin)  # produce nice output!
+            z_mid = z_max * 0.5
 
         nframes = 0
         for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
@@ -183,7 +208,7 @@ def ana_traj(
             else:
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
-                                               is_MolPBC=False, lscale=0.1)
+                                               is_MolPBC=True, lscale=0.1)
 
             solutes = MoleculeSet(sname="Solutes")
             for mset in molsys.items:
@@ -199,17 +224,25 @@ def ana_traj(
                 shift = origin - rcom
                 molsys.moveBy(shift)
 
+            area = 0.0
             if den_names:
+                if z_bin > TINY:
+                    grid[0] =-z_mid
+                    grid[1] = z_mid
+                    grid[2] = z_bin
+                    area = areas[iframe]
+
                 histograms.append(
                     molsys.Densities(
                         rorg=origin,
-                        rmin=rgrid[0],
-                        rmax=rgrid[1],
-                        dbin=rgrid[2],
+                        rmin=grid[0],
+                        rmax=grid[1],
+                        dbin=grid[2],
                         clist=res_names,
                         dlist=den_names,
                         #bname=bname + '_frm-' + str(iframe),
                         is_cg=(cgobj is not None),
+                        xy_area = area
                         #be_verbose=True,
                     )
                 )
@@ -240,19 +273,18 @@ def ana_traj(
             htotals = {}
             for ih, hist in enumerate(histograms):
                 if hist:
-                    # print(f"\nHistogram {ih} :\n{hist}")
                     for hkey in hist.keys():
                         if hkey not in htotals.keys():
                             htotals.update({ hkey: hist[hkey] })
                         else:
                             htotals[hkey] += hist[hkey]
-                        print(f"\nHistogram {ih} '{hkey}'")
+                    #print(f"\nHistograms {ih} '{hist.keys()}'")
                 else:
                     print(f"\nHistogram {ih} (None?) :{hist}")
 
-            rmin = rgrid[0]
-            rmax = rgrid[1]
-            dbin = rgrid[2]
+            rmin = grid[0]
+            rmax = grid[1]
+            dbin = grid[2]
             dbin2 = dbin / 2.0
             nbins = round((rmax - rmin) / dbin)
             drange = arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
@@ -268,10 +300,13 @@ def ana_traj(
         raise ValueError("Unsupported trajectory format. Use .dcd files.")
 # end of ana_traj()
 
-def list_of_strings(arg: str) -> list[str]:
+def list_of_strings(arg: str) -> list[str] or None:
     from re import sub as re_sub
     split = re_sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
-    return [var.strip() for var in split]
+    value = None
+    if len(split) > 0:
+        value = [var.strip() for var in split]
+    return value
 
 def list_of_floats(arg: str) -> list[float]:
     return [float(x) for x in list_of_strings(arg)]
@@ -301,24 +336,23 @@ def main(argv: list[str]):
               + sname
               + " -i <INP> -r <REF> [-o <OUT>] -d <DNAMES> [-r <RNAMES>] [-s <SNAMES>] [extra options]"
               + tb.END,
-        description="Calculate R-densities for a (coarse-grained) "
-                    "molecular system using either "
-                    ".map [+ .itp] or .json mapping file(s)",
+        description="Calculate densities for an atomistic or coarse-grain "
+                    "molecular system",
         epilog="End of help (nothing done)",
     )
 
     parser.add_argument(
         "-i", "--inp",
-        help="Path to the input structure or trajectory file (*.gro|*.pdb or *.dcd)"
+        help="Path to the input trajectory file (*.dcd)"
     )
     parser.add_argument(
         "-r", "--ref",
         help="Path to the reference structure file (*.gro|*.pdb) "
-             "for converting input AA trajectory (*.dcd)"
+             "if coarse-graining input trajectory (option --cg)"
     )
     parser.add_argument(
         "-o", "--out",
-        help="Path to the output CG structure or trajectory file (*.gro|*.pdb or *.dcd)",
+        help="Path to the output CG trajectory file (*.dcd)",
     )
     parser.add_argument(
         "-b", "--begin", default=0,
@@ -344,6 +378,10 @@ def main(argv: list[str]):
     parser.add_argument(
         "-d", "--dtypes", default="",
         help="List of density types"
+    )
+    parser.add_argument(
+        "-z", "--zbin", default=-1.0,  #, action="store_true",
+        help="Z-bin size {-1*}, if greater than zero then Z-densities are calculated"
     )
     parser.add_argument(
         "-g", "--grid", # default="",
@@ -488,23 +526,28 @@ def main(argv: list[str]):
             grid[1] = grid1
     else:
         grid = [0.0,10.0,0.2]
-        print(f"\n{sname::} Using default grid: {grid} ")
+        print(f"\n{sname}:: Using default grid: {grid}")
+
+    dnames = None,
+    if args.dtypes:
+        dnames = list_of_strings(args.dtypes)
 
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = list_of_strings(args.dtypes),
+        dnames = dnames,
         rnames = list_of_strings(args.rnames),
         snames = list_of_strings(args.snames),
         origin = orig,
-        rgrid = grid,
+        grid  = grid,
+        zbin  = float(args.zbin),
         wname = wname,
         cgobj = cg,
         wpars = wpars,
         cgtrj = (args.out is not None),
     )
 
-    print(f"Will use R-grid: {schema['rgrid']} for densities in {schema['dnames']} "
+    print(f"Will use Grid: {schema['grid']} for densities in {schema['dnames']} "
           f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
 
     # is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and

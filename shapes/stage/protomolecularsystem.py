@@ -327,19 +327,35 @@ class MolecularSystem(object):
         return rvmins, rvmaxs
 
     @timing
-    def Densities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=[],
-                  dlist=[], bname = None, is_collect=True,
-                  is_cg=False, be_verbose=False) -> dict or None:
+    def Densities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=None,
+                  dlist=None, bname = None, is_collect=True,
+                  is_cg=False, xy_area: float = 0.0, be_verbose=False) -> dict or None:
 
         import time
         import numpy as np
 
-        if len(dlist) < 1:
+        def i_bin(rvec = Vec3(), dbin = 0.1, is_zden: bool = False):
+            idx_bin = int(rvec[2]/dbin) if is_zden else int(np.linalg.norm(rvec)/dbin)
+            return idx_bin
+
+        if not dlist or len(dlist) < 1:
             print(f"\n{self.__class__.__name__}.Densities(): WARNING: "
                   f"no density type specified - skipping!")
+            return None
         elif 'all' not in dlist:
             dlist.extend(['all'])
             # print(f"\n{self.__class__.__name__}.Densities(): Added 'all' to dlist = {dlist}")
+
+        n_zbin = 0
+        is_zden = (rmin < -TINY)
+        if is_zden:
+            z_bin = dbin
+            z_mid = rmax
+            n_zbin = 2*int(z_mid / z_bin)
+            z_max = float(n_zbin) * z_bin
+            print(f"{self.__class__.__name__}.Densities(): z_bin * n_zbin = "
+                  f"{z_bin} * {n_zbin} = {z_bin * n_zbin} =?= {z_max} =?= {2.0*z_mid}")
+            # exit(0)
 
         if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
             print(f"{self.__class__.__name__}.Densities(): ill-defined range "
@@ -478,6 +494,8 @@ class MolecularSystem(object):
         dbin2 = dbin/2.0
         drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin
+        if is_zden:
+            dbinV = xy_area * dbin
         dbinM = dbinV * 602.2
         print(f"Densities(): Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
               f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
@@ -486,6 +504,8 @@ class MolecularSystem(object):
         atms = [a for molset in self.items for mol in molset.items for a in mol.items if mol.name in clist]
         anms = [a.getName() for a in atms]
         axyz = [ (a.getRvec()-rorg).arr3() for a in atms]
+        if is_zden:
+            axyz += Vec3(0., 0., rmax).arr3()
 
         etime = time.time()
         print(f"\nDensities(): Elapsed time after atom search: {etime - stime}")
@@ -508,7 +528,7 @@ class MolecularSystem(object):
                 atmlist = [hatm[0][0] for hatm in halst]
                 if aname in atmlist:
                     la = atmlist.index(aname)
-                    ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                    ibin = i_bin(axyz[ia], dbin, is_zden)  # int(np.linalg.norm(axyz[ia])/dbin)
                     if -1 < ibin < nbins:
                         halst[la][0][0]  = aname
                         halst[la][0][1] += 1
@@ -517,7 +537,7 @@ class MolecularSystem(object):
                     if be_verbose:
                         print(f"Densities(): New histogram for atoms {aname} {ia} ...")
                     halst.append([[aname, 1], np.zeros(nbins)])
-                    ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                    ibin = i_bin(axyz[ia], dbin, is_zden)  # int(np.linalg.norm(axyz[ia])/dbin)
                     if -1 < ibin < nbins:
                         halst[-1][1][ibin] = 1.0
         else:
@@ -525,7 +545,7 @@ class MolecularSystem(object):
                 atmlist = [hatm[0][0] for hatm in halst]
                 if aname[0] in atmlist:
                     la = atmlist.index(aname[0])
-                    ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                    ibin = i_bin(axyz[ia], dbin, is_zden)  # int(np.linalg.norm(axyz[ia])/dbin)
                     #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                     if -1 < ibin < nbins:
                         halst[la][0][0]  = aname[0]
@@ -533,7 +553,7 @@ class MolecularSystem(object):
                         halst[la][1][ibin] += 1.0
                 else:
                     halst.append([[aname[0], 1], np.zeros(nbins)])
-                    ibin = int(np.linalg.norm(axyz[ia])/dbin)
+                    ibin = i_bin(axyz[ia], dbin, is_zden)  # int(np.linalg.norm(axyz[ia])/dbin)
                     #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                     if -1 < ibin < nbins:
                         halst[-1][1][ibin] = 1.0
@@ -569,7 +589,7 @@ class MolecularSystem(object):
                         #print(f"Densities(): Counting for atom group {gprev} {ia}...")
                         if gprev in atmlist:
                             la = atmlist.index(gprev)
-                            ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
+                            ibin = i_bin(rxyz/gmass, dbin, is_zden)  # int(np.linalg.norm(rxyz/gmass)/dbin)
                             #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                             if -1 < ibin < nbins:
                                 hlist[la][0][1] = agrp
@@ -592,7 +612,7 @@ class MolecularSystem(object):
                     atmlist = [hatm[0][0] for hatm in hlist]
                     if gprev in atmlist:
                         la = atmlist.index(gprev)
-                        ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
+                        ibin = i_bin(rxyz/gmass, dbin, is_zden)  # int(np.linalg.norm(rxyz/gmass)/dbin)
                         #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                         if -1 < ibin < nbins:
                             hlist[la][0][1] = agrp
@@ -663,6 +683,8 @@ class MolecularSystem(object):
         histALL = {}
         histSG = np.zeros(nbins)
         histMG = np.zeros(nbins)
+        sz = 'z' if is_zden else ''
+
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):
                 gchsl = 0.0
@@ -699,38 +721,38 @@ class MolecularSystem(object):
                 if is_collect:
                     gname = gntot[ih]
                     if is_all or gname in dlist:
-                        if accumH: histALL.update({ 'hist_' + gntot[ih] : hist })
+                        if accumH: histALL.update({ sz+'hist_' + gntot[ih] : hist })
                         if printH:
-                            np.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
+                            np.savetxt(bname+'_'+sz+'hist_'+gntot[ih]+'.dat',
                                         np.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
                         histN = hist / dbinV
-                        if accumN: histALL.update({'nden_' + gntot[ih] : histN})
+                        if accumN: histALL.update({sz+'nden_' + gntot[ih] : histN})
                         if printN:
-                            np.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
+                            np.savetxt(bname + '_'+sz+'nden_' + gntot[ih] + '.dat',
                                         np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
                         histS   = histN * gchsl * 0.01
                         histSG += histS
-                        if accumS: histALL.update({'nsld_' + gntot[ih]: histS})
+                        if accumS: histALL.update({sz+'nsld_' + gntot[ih]: histS})
                         if printS:
-                            np.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
+                            np.savetxt(bname + '_'+sz+'nsld_' + gntot[ih] + '.dat',
                                         np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
                         histM   = hist * gmass / dbinM
                         histMG += histM
-                        if accumM: histALL.update({'mden_' + gntot[ih]: histM})
+                        if accumM: histALL.update({sz+'mden_' + gntot[ih]: histM})
                         if printM:
-                            np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
+                            np.savetxt(bname + '_'+sz+'mden_' + gntot[ih] + '.dat',
                                         np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
             print(f"\nDensities(): Overall number of groups = {ntot} \n")
 
         if is_collect:
             if countG:  # AB: Groups totals
-                if accumS: histALL.update({'nsld_GRP' : histSG})
+                if accumS: histALL.update({sz+'nsld_GRP' : histSG})
                 if printS:
-                    np.savetxt(bname + '_nsld_GRP.dat',
+                    np.savetxt(bname + '_'+sz+'nsld_GRP.dat',
                               np.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
-                if accumM: histALL.update({'mden_GRP' : histMG})
+                if accumM: histALL.update({sz+'mden_GRP' : histMG})
                 if printM:
-                    np.savetxt(bname + '_mden_GRP.dat',
+                    np.savetxt(bname + '_'+sz+'mden_GRP.dat',
                                 np.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
 
             # print(f"Densities(): Store histograms for atoms {halst[0]} ({checkA}) ...")
@@ -745,39 +767,39 @@ class MolecularSystem(object):
                               *np.column_stack((drange, hist[1]+0.0)), sep='\n')
                     aname = hist[0][0]
                     if is_all or aname in dlist:
-                        if accumH: histALL.update({ 'hist_' + hist[0][0] : hist })
+                        if accumH: histALL.update({ sz+'hist_' + hist[0][0] : hist })
                         if printH:
-                            np.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
+                            np.savetxt(bname+'_'+sz+'hist_'+hist[0][0]+'.dat',
                                         np.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
 
                         histN = hist[1] / dbinV
-                        if accumN: histALL.update({ 'nden_' + hist[0][0] : histN })
+                        if accumN: histALL.update({ sz+'nden_' + hist[0][0] : histN })
                         if printN:
-                            np.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
+                            np.savetxt(bname+'_'+sz+'nden_' + hist[0][0] + '.dat',
                                         np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
 
                         histS   = histN * elems_csl[hist[0][0]] * 0.01
                         histSA += histS
-                        if accumS: histALL.update({'nsld_' + hist[0][0] : histS })
+                        if accumS: histALL.update({sz+'nsld_' + hist[0][0] : histS })
                         if printS:
-                            np.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
+                            np.savetxt(bname + '_'+sz+'nsld_' + hist[0][0] + '.dat',
                                     np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
 
                         histM   = hist[1] * elem_mass[hist[0][0]] / dbinM
                         histMA += histM
-                        if accumM: histALL.update({'mden_' + hist[0][0] : histM})
+                        if accumM: histALL.update({sz+'mden_' + hist[0][0] : histM})
                         if printM:
-                            np.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
+                            np.savetxt(bname + '_'+sz+'mden_' + hist[0][0] + '.dat',
                                         np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
 
                 if countA:  # Atoms totals
-                    if accumS: histALL.update({'nsld_ATM': histSA})
+                    if accumS: histALL.update({sz+'nsld_ATM': histSA})
                     if printS:
-                        np.savetxt(bname + '_nsld_ATM.dat',
+                        np.savetxt(bname + '_'+sz+'nsld_ATM.dat',
                                     np.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
-                    if accumM: histALL.update({'mden_ATM': histMA})
+                    if accumM: histALL.update({sz+'mden_ATM': histMA})
                     if printM:
-                        np.savetxt(bname + '_mden_ATM.dat',
+                        np.savetxt(bname + '_'+sz+'mden_ATM.dat',
                                     np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
                 print(f"\nDensities(): Overall number of atoms in (sub-)system {self.name} = {natot} \n")
 

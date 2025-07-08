@@ -641,7 +641,6 @@ class CoarseGrainer(object):
 
             # AB: set elements and CSL for the bead
             if canSetElemCSL and cg_atom.setElems(bead["atoms"]):
-            # if cg_atom.setElems(bead["atoms"]):
                 cg_atom.setElemCSL(bead["weights"])
                 if not cg_atom.isElemCSL:
                     print(f"\nWARNING: Failed to set ElemCSL {bead_name} : "

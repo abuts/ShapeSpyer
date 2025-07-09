@@ -1,5 +1,5 @@
 HEADER    PDB coords for molecule set POPC
-CRYST1   57.034   68.625   67.615  90.00  90.00  90.00 P 1           1
+CRYST1   50.000   50.000   67.615  90.00  90.00  90.00 P 1           1
 ATOM      1    N POPC    1     -24.818 -22.500   2.500
 ATOM      2  C12 POPC    1     -26.153 -23.318   2.740
 ATOM      3 H12A POPC    1     -26.686 -23.337   1.801

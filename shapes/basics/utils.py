@@ -528,6 +528,9 @@ class StructurePlacer:
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
             if (self.options.shape.type.is_bilayer or self.options.shape.type.is_monolayer):
+                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside) * 10
+                cbox[0] = cbox_xy
+                cbox[1] = cbox_xy
                 cbox[2] += sbuf * self.rlen
             else:
                 cbox += np.array([sbuf, sbuf, sbuf]) * self.rlen
@@ -703,7 +706,7 @@ class Generator:
                     ):
                         mols_inp.append(self.mols_in[l])
                         mols_inp[-1].indx = j
-        #            break
+        #           break
                 elif (
                     is_name_new or
                     self.options.molecule.names[i]

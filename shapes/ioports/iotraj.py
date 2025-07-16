@@ -664,7 +664,8 @@ class DCDTrajectory(Trajectory):
         molsets: List[MolSet] = []
         box: List[float] = []
         res_names = self.res_names if self.res_names else ['ALL']
-        print(f"Preparing to read species {res_names} from file {fpath_ref} ...\n")
+        print(f"\nDCDTrajectory(): "
+              f"Preparing to read species {res_names} from file {fpath_ref} ...\n")
 
         success = ref_input.readInMols(
             remarks, molsets, box,

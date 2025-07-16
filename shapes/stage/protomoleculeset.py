@@ -37,15 +37,28 @@ __version__ = "0.2.0 (Beta)"
 
 import sys
 
+import time
+import numpy as np
 from math import sin, cos, atan2, sqrt #, acos,
-from numpy import sum, zeros #, array, dot, cross, random, double
+# import scipy.spatial.distance as sd
+# from numpy import sum, zeros #, array, dot, cross, random, double
+
 from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc, timing #, pbc_rect, pbc_cube
+from shapes.basics.functions import pbc, timing, sec2hms, distSSD #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 #from shapes.stage.protoatom import Atom
 #from shapes.stage.protoatomset import AtomSet
 from shapes.stage.protomolecule import Molecule
+
+import scipy.spatial.distance as sd
+
+def distArr(xyz, XYZ, **kwargs):
+    """
+    Returns distances between items of xyz against XYZ
+    """
+    dist = sd.cdist(xyz.reshape(1,-1), XYZ, **kwargs).flatten()
+    return dist
 
 #MAXR = 990 # max recursion depth
 
@@ -317,22 +330,293 @@ class MoleculeSet(object):
         self.rvec = Vec3(com_x, com_y, com_z)
         return self.rvec
 
+    def getMolRcoms(self) -> list[Vec3]:
+        return [ mol.getRcom() for mol in self.items ]
+
+    def getMolRcomsArr3(self) -> list[np.ndarray]:
+        return [ mol.getRcom().arr3() for mol in self.items ]
+
+    @timing
+    def findNeighboursKDT(self,
+                          box: Vec3 = None,
+                          dmax: float = 1.5,
+                          nmax = 14
+                          ) -> list[list[int]]:
+        """
+        Collect `nmax` nearest neighbours for each molecule in the molecule set.
+        This method uses the KD-tree algorithm with periodic boundary conditions,
+        which appears to be the most efficient for the purpose.
+
+        Parameters
+        ----------
+        box: Vec3 (3D vector with positive components)
+            Simulation box dimensions
+
+        dmax: float (must be positive)
+            Cutoff distance for including neighbours
+
+        nmax: int (must be positive)
+            Maximum number of neighbours to include
+
+        Returns
+        -------
+        self.neibs : list[list[int]]
+
+        """
+        #from scipy.spatial import KDTree
+        from scipy.spatial import cKDTree as KDTree
+        # stime = time.time()
+        mmax = nmax+1
+        norg = self.nitems
+        vecs = [ mol.getRvec().arr3() for mol in self.items ]
+        boxl = (box * 0.5 - Vec3(dmax-TINY, dmax-TINY, dmax-TINY)).arr3()
+        nvec = len(vecs)
+        # create a map of additional indices pointing to the original ones
+        vmap = dict()
+        imap = 0
+        for iv in range(nvec):
+            vec = Vec3(*vecs[iv]).arr3()
+            # extend the system by adding the nearest images of
+            # molecules (their COM's) within dmax from the box lower boundaries
+            isPBC = False
+            if vec[0] < -boxl[0]:
+                vec[0] += box[0]
+                isPBC = True
+            elif vec[0] > boxl[0]:
+                vec[0] -= box[0]
+                isPBC = True
+            if vec[1] < -boxl[1]:
+                vec[1] += box[1]
+                isPBC = True
+            elif vec[1] > boxl[1]:
+                vec[1] -= box[1]
+                isPBC = True
+            if vec[2] < -boxl[2]:
+                vec[2] += box[2]
+                isPBC = True
+            elif vec[2] > boxl[2]:
+                vec[2] -= box[2]
+                isPBC = True
+            if isPBC:
+                vecs.append(vec)
+                vmap.update({str(nvec+imap): iv})
+                imap += 1
+        vecs = np.array(vecs)
+        self.Vecs = vecs  # np.array(vecs)
+        self.Vmap = vmap
+        tree = KDTree(vecs)
+        # AB: uncomment the next line to collect pairwise distances
+        # ssd_dnnb = []
+        kdt_rnnb = []
+        mnbrs = []
+        # split the main loop into molecule batches
+        # to be able to report the progress in the terminal.
+        # if redirecting into a log file, remove `\r` at the end of lines
+        # as follows: `sed -i 's/\r/\n/g' log_file`
+        nrep = 100
+        loop = int(norg / nrep) + 1
+        ltime = time.time()
+        il = 0
+        #for i in range(loop):
+        while il < loop:
+            if il == 10:
+                il = 1
+                nrep *= 10
+                loop = int(norg / nrep) + 1
+            jrem = norg - il * nrep
+            if jrem > nrep:
+                jrem = nrep
+            for j in range(jrem):
+                k = il * nrep + j
+                rnnb = tree.query_ball_point(vecs[k], dmax)
+                kdt_rnnb.append(rnnb)
+                mnbrs.append(rnnb.copy().pop(rnnb.index(k)))
+                # AB: the next 3 lines collect pairwise distances
+                # dnnb = distArr(vecs[k], vecs)
+                # dnnb = np.take(dnnb, rnnb, axis=0)
+                # ssd_dnnb.append(dnnb)
+                # AB: the next 2 lines collect pairwise distances within rnnb
+                # vref = vecs[rnnb]
+                # dnnb = distArr(vecs[k], vref)
+                # AB: sorting by distances
+                # rnnb = [ val[0] for val in
+                #          sorted(zip(rnnb, dnnb),
+                #                 key=lambda pair: pair[1])[:mmax] ]
+                # kdt_rnnb.append(rnnb)
+                # if k < 6 or k > norg - 6:
+                #     print(f"\nrnnb: {rnnb}")
+                #     # print(f"dnnb: {dnnb}")
+            secs = time.time() - ltime
+            esec = secs * float(norg) / float(k + 1)
+            sret = '\n'
+            if k+1 == norg:
+                sret = '\n'
+            print(f"findNeighboursKDT(): {k + 1} / {norg} "
+                  f"= {100.0 * float(k + 1) / float(norg):.3f} "
+                  f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}          ",
+                  end=sret, flush=True)
+            il += 1
+        # AB: kdt_rnnb neighbours include self!
+        self.neibs = mnbrs  # proper neighbour-lists (excluding self!)
+        # AB: uncomment the next line to collect pairwise distances
+        # self.dnnbs = ssd_dnnb
+        # AB: uncomment the next 3 lines for benchmarking
+        # etime = time.time()
+        # print(f"\nfindNeighboursKDT(): Elapsed time for ssd_dist {sec2hms(etime-stime)}\n\n"
+        #       f"{kdt_rnnb[:10]}")
+        return kdt_rnnb
+    # end of findNeighboursKDT()
+
+    @timing
+    def findNeighboursSSD(self, box: Vec3 = Vec3(), dmax: float = 1.5, nmax = 14):
+        # collect molecule neighbour-lists
+        # internally within the molecule set
+        from shapes.basics.functions import rnn, knn
+        stime = time.time()
+        norg = self.nitems
+        vecs = [ mol.getRvec().arr3() for mol in self.items ]
+        nvec = len(vecs)
+        boxl = (box * 0.5 - Vec3(dmax-TINY, dmax-TINY, dmax-TINY)).arr3()
+        # create a map of additional indices pointing to the original ones
+        vmap = dict()
+        imap = 0
+        for iv in range(nvec):
+            vec = Vec3(*vecs[iv]).arr3()
+            # extend the system by adding the nearest images of
+            # molecules (their COM's) within dmax from the box lower boundaries
+            isPBC = False
+            if vec[0] < -boxl[0]:
+                vec[0] += box[0]
+                isPBC = True
+            elif vec[0] > boxl[0]:
+                vec[0] -= box[0]
+                isPBC = True
+            if vec[1] < -boxl[1]:
+                vec[1] += box[1]
+                isPBC = True
+            elif vec[1] > boxl[1]:
+                vec[1] -= box[1]
+                isPBC = True
+            if vec[2] < -boxl[2]:
+                vec[2] += box[2]
+                isPBC = True
+            elif vec[2] > boxl[2]:
+                vec[2] -= box[2]
+                isPBC = True
+            if isPBC:
+                vecs.append(vec)
+                vmap.update({str(nvec+imap): iv})
+                imap += 1
+        #self.Vecs = np.array(vecs)
+        vecs = np.array(vecs)
+        self.Vecs = vecs  # np.array(vecs)
+        self.Vmap = vmap
+
+        mmax = 15 #int(self.nitems/2) # nmax + 1
+        # ssd_dnnb = []
+        ssd_rnnb = []
+        mnbrs = []
+        nrep = 100
+        loop = int(norg / nrep) + 1
+        ltime = time.time()
+        il = 0
+        while il < loop:
+            if il == 10:
+                il = 1
+                nrep *= 10
+                loop = int(norg / nrep) + 1
+            jrem = norg - il * nrep
+            if jrem > nrep:
+                jrem = nrep
+            for j in range(jrem):
+                k = il * nrep + j
+                # all neighbours sorted by distance
+                dnnb = distArr(vecs[k], vecs)
+                # first nmax nearest-neighbours:
+                # mnnb = np.argpartition(dnnb, mmax)[1:mmax]
+                # ssd_knnb.append(mnnb)
+                # all nearest neighbours within cutoff
+                rnnb = list(np.where(dnnb < dmax)[0][:mmax])
+                ssd_rnnb.append(rnnb)
+                mnbrs.append(rnnb[1:])
+                # mnbrs.append(rnnb.copy().pop(rnnb.index(k)))
+                # ssd_dnnb.append(dnnb)
+                if k < 6:
+                    # print(f"\nmnnb: {mnnb}")
+                    print(f"\nrnnb: {rnnb}")
+                    print(f"dnnb: {dnnb[rnnb]}")
+                # ssd_knnb.append(knn(vecs[k], vecs, mmax)[1:mmax])
+                # ssd_rnnb.append(rnn(vecs[k], vecs, dmax)[0][1:mmax])
+            secs = time.time() - ltime
+            esec = secs * float(norg) / float(k + 1)
+            sret = '\n'
+            if k+1 == norg:
+                sret = '\n'
+            print(f"findNeighboursSSD(): {k + 1} / {norg} "
+                  f"= {100.0 * float(k + 1) / float(norg):.3f} "
+                  f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}          ",
+                  end=sret, flush=True)
+            il += 1
+        nnbrs = [len(nbr) for nbr in mnbrs]
+        nnbrs0 = [len(nbr) for nbr in mnbrs if len(nbr)==0]
+        minnbs = min(nnbrs)
+        maxnbs = max(nnbrs)
+        # counts = []
+        # for nc in range(minnbs, maxnbs+1):
+        #     num = nnbrs.count(nc)
+        #     if num > 0:
+        #         counts.append((nc,num))
+        print(f"\nfindNeighbours():"
+              f"\n min = {min(nnbrs)} ({len(nnbrs0)}), "
+              f"max = {max(nnbrs)}, avr = {np.sum(nnbrs)/len(mnbrs)}; "
+              f"dmax = {dmax}, nmax = {nmax}")
+              # f"\n counts = {counts}\n")
+
+        # AB: ssd_rnnb neighbours include self!
+        self.neibs = mnbrs  # proper neighbour-lists (excluding self!)
+        # self.dnnbs = ssd_dnnb
+        # etime = time.time()
+        # print(f"\nfindNeighboursSSD(): Elapsed time for ssd_dist {sec2hms(etime-stime)}\n\n"
+        #       f"{ssd_rnnb[:10]}")
+        return ssd_rnnb
+    # end of findNeighboursSSD()
+
     @timing
     def findNeighbours(self, box, dmax: float = 1.5, nmax = 14):
         # collect molecule neighbour-lists
-        # internally within the same molecule set
-        mmax = nmax+1
+        # internally within the molecule set
+        ltime = time.time()
         dmax2 = dmax*dmax
+        mmax = nmax+1
         mnbr = [ [] for i in range(self.nitems) ]
-        for k in range(self.nitems-1):
-            if len(mnbr[k]) < mmax:
-                kvec = self.items[k].getRvec()
-                for l in range(k+1, self.nitems):
-                    if len(mnbr[l]) < mmax:
-                        dv = pbc(kvec - self.items[l].getRvec(), box)
-                        if dv[0]*dv[0]+dv[1]*dv[1]+dv[2]*dv[2] < dmax2:
-                            mnbr[k].append(l)
-                            mnbr[l].append(k)
+        norg = self.nitems
+        loop = int((self.nitems-1) / 100)+1
+        for i in range(loop):
+            jrem = self.nitems-1 - i * 100
+            if jrem > 100:
+                jrem = 100
+            for j in range(jrem):
+                k = i*100 + j
+                if len(mnbr[k]) < mmax:
+                    kvec = self.items[k].getRvec()
+                    for l in range(k+1, self.nitems):
+                        if len(mnbr[l]) < mmax:
+                            dv = pbc(kvec - self.items[l].getRvec(), box)
+                            if dv[0]*dv[0]+dv[1]*dv[1]+dv[2]*dv[2] < dmax2:
+                                mnbr[k].append(l)
+                                mnbr[l].append(k)
+            secs = time.time() - ltime
+            esec = secs * float(norg) / float(k + 1)
+            sret = '\n'
+            if k+1 == norg:
+                sret = '\n'
+            print(f"findNeighbours(): {k + 1} / {norg} "
+                  f"= {100.0 * float(k + 1) / float(norg):.3f} "
+                  f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}          ",
+                  end=sret, flush=True)
+            # print(f"findNeighbours(): {k+1} / {self.nitems-1} "
+            #       f"= {100.0 * float(k+1) / float(self.nitems-1):.3f} "
+            #       f"% done", end='\r', flush=True)
         nnbrs = [len(nbr) for nbr in mnbr]
         nnbrs0 = [len(nbr) for nbr in mnbr if len(nbr)==0]
         minnbs = min(nnbrs)
@@ -342,11 +626,12 @@ class MoleculeSet(object):
             num = nnbrs.count(nc)
             if num > 0:
                 counts.append((nc,num))
-        # print(f"\nfindNeighbours(): nnbrs = {nnbrs} / {len(nnbrs)} ({sum(nnbrs)})\n")
         print(f"\nfindNeighbours():"
               f"\n min = {min(nnbrs)} ({len(nnbrs0)}), "
-              f"max = {max(nnbrs)}, avr = {sum(nnbrs)/len(mnbr)}; dmax = {dmax}"
-              f"\n counts = {counts}\n")
+              f"max = {max(nnbrs)}, avr = {np.sum(nnbrs)/len(mnbr)}; "
+              f"dmax = {dmax}, nmax = {nmax}")
+              # f"\n counts = {counts}\n")
+        self.neibs = mnbr
         return mnbr  # list of neighbour-lists for each molecule in self (MolSet)
     # end of findNeighbours()
 
@@ -382,7 +667,7 @@ class MoleculeSet(object):
                 counts.append((nc,numcls))
         print(f"\nfindClusters(): Found {len(clusters)} clusters of sizes:"
               f"\n counts = {counts} ->"
-              f"\n {nclust} => {sum(nclust)} =?= {self.nitems} molecules in total\n")
+              f"\n {nclust} => {np.sum(nclust)} =?= {self.nitems} molecules in total\n")
         #print(f"\nfindClusters(): self = {self}\n")
 
         # reconstruct clusters and apply PBC to COMs
@@ -486,7 +771,7 @@ class MoleculeSet(object):
                     dmax = kwargs['dmax']
                 #
                 #mmax = 5
-                mmax = 3
+                mmax = 8
                 if 'nmax' in kwargs.keys():
                     mmax = kwargs['nmax']
                 #
@@ -495,6 +780,7 @@ class MoleculeSet(object):
                 #     # mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
                 #
                 self.neibs = self.findNeighbours(box, dmax=dmax, nmax=mmax)
+                #self.findNeighboursSSD(box, dmax=dmax, nmax=mmax)
                 self.clust = self.findClusters(box)
                 #
                 self.mass = 0.0
@@ -691,7 +977,7 @@ class MoleculeSet(object):
                       f"in requested atom list {dlist} - skipping calculation ...")
                 return
 
-        import numpy as np
+        # import numpy as np
         dbin2 = dbin/2.0
         drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin # * 1.e3
@@ -808,9 +1094,9 @@ class MoleculeSet(object):
             else:
                 gntot.append(hist[0][1])
                 hgtot.append(hist[1])
-            ntot += sum(hist[1])
+            ntot += np.sum(hist[1])
             print(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                  f"on species {self.name} => {sum(hist[1])} counts:\n",
+                  f"on species {self.name} => {np.sum(hist[1])} counts:\n",
                   f"{hist[1].T}\n")
 
         is_all = 'ALL'  in dlist or 'All' in dlist or 'all' in dlist
@@ -857,7 +1143,7 @@ class MoleculeSet(object):
                         else:
                             chsl = elems_csl[elems[ic]]
                             mass = emass[elems[ic]]
-                print(f"\nHistogram for group '{gntot[ih]}' of {sum(hist)} counts, "
+                print(f"\nHistogram for group '{gntot[ih]}' of {np.sum(hist)} counts, "
                       f"mass = {gmass}, CSL = {gchsl}:\n",
                       *np.column_stack((drange, hist+0.0)), sep='\n')
 
@@ -897,8 +1183,8 @@ class MoleculeSet(object):
                 histSA = np.zeros(nbins)
                 histMA = np.zeros(nbins)
                 for ih, hist in enumerate(halst):
-                    natot += sum(hist[1])
-                    print(f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
+                    natot += np.sum(hist[1])
+                    print(f"\nHistogram for atoms '{hist[0]}' of {np.sum(hist[1])} counts:\n",
                           *np.column_stack((drange, hist[1]+0.0)), sep='\n')
                     aname = hist[0][0]
                     if is_all or aname in dlist:

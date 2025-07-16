@@ -25,7 +25,8 @@ __version__ = "0.2.0 (Beta)"
 import sys, os
 import argparse
 from pathlib import Path
-from numpy import arange, column_stack, savetxt
+from numpy import arange, column_stack, sqrt, savetxt
+from numpy import array as npy_array
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
@@ -118,12 +119,13 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    print(f"Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    # print(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
 
     grid = None
     if "grid" in scheme_keys:
         grid = scheme["grid"]
 
+    den_error = False
     den_names = None
     if "dnames" in scheme_keys:
         if (isinstance(scheme["dnames"],tuple) or
@@ -132,9 +134,12 @@ def ana_traj(
                 den_names = scheme["dnames"]
         if den_names:
             if scheme["zbin"] > TINY:
-                print(f"Will calculate Z-densities: {den_names} ...")
+                print(f"\nana_traj(): Will calculate Z-densities: {den_names} ...")
             else:
-                print(f"Will calculate R-densities: {den_names} ...")
+                print(f"\nana_traj(): Will calculate R-densities: {den_names} ...")
+            den_error = 'nerr' in den_names
+            if den_error:
+                den_names.pop(den_names.index('nerr'))
 
     frames = []
     histograms = []
@@ -192,13 +197,13 @@ def ana_traj(
                         wpars=wpars,
                     )
                     molsys = cg_molsys.copy()
-                    if iframe == 0:
-                        print(f"Compare(0): {cg_molsys.items[0][0][0].getRvec()} =?= "
-                              f"{molsys.items[0][0][0].getRvec()}")
+                    # if iframe == 0:
+                    #     print(f"Compare(0): {cg_molsys.items[0][0][0].getRvec()} =?= "
+                    #           f"{molsys.items[0][0][0].getRvec()}")
                     molsys.refreshScaled(rscale=0.1)
-                    if iframe == 0:
-                        print(f"Compare(1): {cg_molsys.items[0][0][0].getRvec()} =?= "
-                              f"{molsys.items[0][0][0].getRvec()}")
+                    # if iframe == 0:
+                    #     print(f"Compare(1): {cg_molsys.items[0][0][0].getRvec()} =?= "
+                    #           f"{molsys.items[0][0][0].getRvec()}")
                 else:
                     molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
                                                    is_MolPBC=True, lscale=0.1)
@@ -219,8 +224,8 @@ def ana_traj(
             if origin:
                 rcom, rcog = solutes.getRvecs(isupdate=True,
                                               box=Vec3(*box_out[:3]),
-                                              dmax=15.0,
-                                              nmax=6)
+                                              dmax=1.5,
+                                              nmax=8)
                 shift = origin - rcom
                 molsys.moveBy(shift)
 
@@ -234,15 +239,13 @@ def ana_traj(
 
                 histograms.append(
                     molsys.Densities(
-                        rorg=origin,
-                        rmin=grid[0],
-                        rmax=grid[1],
-                        dbin=grid[2],
-                        clist=res_names,
-                        dlist=den_names,
-                        #bname=bname + '_frm-' + str(iframe),
-                        is_cg=(cgobj is not None),
+                        rorg = origin,
+                        grid = grid,
+                        clist = res_names,
+                        dlist = den_names,
+                        is_cg = (cgobj is not None),
                         xy_area = area
+                        #bname=bname + '_frm-' + str(iframe),
                         #be_verbose=True,
                     )
                 )
@@ -271,13 +274,16 @@ def ana_traj(
 
         if den_names and len(histograms) > 0:
             htotals = {}
+            hsquare = {}
             for ih, hist in enumerate(histograms):
                 if hist:
                     for hkey in hist.keys():
                         if hkey not in htotals.keys():
                             htotals.update({ hkey: hist[hkey] })
+                            hsquare.update({ hkey: hist[hkey]**2 })
                         else:
                             htotals[hkey] += hist[hkey]
+                            hsquare[hkey] += hist[hkey]**2
                     #print(f"\nHistograms {ih} '{hist.keys()}'")
                 else:
                     print(f"\nHistogram {ih} (None?) :{hist}")
@@ -291,13 +297,28 @@ def ana_traj(
 
             if len(htotals.keys()) > 0:
                 for hkey in htotals.keys():
-                    htotals[hkey] /= float(nframes)  # float(len(dcd_inp.frames))
-                    savetxt(bname + '_' + hkey + '_avr.dat',
-                               column_stack((drange, htotals[hkey] + 0.0)),
-                               fmt='%-0.3f %10.7f')
-
+                    nframes =  float(nframes)
+                    htotals[hkey] /= nframes
+                    if den_error:
+                        hsquare[hkey] /= nframes
+                        hsquare[hkey] = sqrt(abs(hsquare[hkey] - htotals[hkey] ** 2))
+                        fmtkey = "{:<9}".format(hkey)
+                        header = '# bin  ' + fmtkey + '  std.error  std.deviation\n'
+                        with open(bname + '_' + hkey + '_avr.dat', 'wb') as fout:
+                            fout.write(bytes(header,"ASCII"))
+                            savetxt(fout,
+                                    column_stack((drange,
+                                                  htotals[hkey] +0.0,
+                                                  hsquare[hkey]/sqrt(nframes) + 0.0,
+                                                  hsquare[hkey] +0.0)),
+                                    fmt='%-0.3f %10.7f %10.7f %10.7f')
+                    else:
+                        savetxt(bname + '_' + hkey + '_avr.dat',
+                                column_stack((drange,
+                                              htotals[hkey] + 0.0)),
+                                fmt='%-0.3f %10.7f')
     else:
-        raise ValueError("Unsupported trajectory format. Use .dcd files.")
+        raise ValueError("Unsupported trajectory format (not a .dcd trajectory)!")
 # end of ana_traj()
 
 def list_of_strings(arg: str) -> list[str] or None:
@@ -376,7 +397,7 @@ def main(argv: list[str]):
     #     help="List of density types"
     # )
     parser.add_argument(
-        "-d", "--dtypes", default="",
+        "-d", "--dtypes", # default="",
         help="List of density types"
     )
     parser.add_argument(
@@ -384,7 +405,7 @@ def main(argv: list[str]):
         help="Z-bin size {-1*}, if greater than zero then Z-densities are calculated"
     )
     parser.add_argument(
-        "-g", "--grid", # default="",
+        "-g", "--grid", default=None,
         help="List of floats for R-grid: [min,max,bin]"
     )
     parser.add_argument(
@@ -459,19 +480,19 @@ def main(argv: list[str]):
 
     if args.cg:
         if not args.json and not args.map:
-            sys.exit(f"\nYou need to provide either .json file or .map file - "
+            sys.exit(f"\nNeed to provide either .json file or .map file - "
                      f"use option '-h' for more details.\n")
 
         if args.json and (args.map or args.itp):
-            raise Exception("ERROR: You cannot provide both .json file "
+            raise Exception("\nERROR: You cannot provide both .json file "
                             "and .map files.")
 
         if args.itp and not args.map:
-            raise Exception("ERROR: You must provide either .map file "
+            raise Exception("\nERROR: You must provide either .map file "
                             "to be able to use .itp file.")
 
         if args.map and not args.itp:
-            print("WARNING: Only .map file provided - "
+            print("\nWARNING: Only .map file provided - "
                   "bonds and angles details will be omitted.")
 
     wname = ""
@@ -480,13 +501,13 @@ def main(argv: list[str]):
         wname = str(args.wname)
         if args.cg and args.wnmap:
             if int(args.wnmap) > 6 or int(args.wnmap) < 2:
-                raise Exception("ERROR: wnmap must be in the interval [2,6]")
-            if float(args.wdmax) < 2.5:
-                raise Exception("ERROR: wdmax cannot be set < 2.5 A")
+                raise Exception("\nERROR: wnmap must be in the interval [2,6]")
+            if float(args.wdmax) < 0.25:
+                raise Exception("\nERROR: wdmax cannot be set < 2.5 A")
             if float(args.wdmax) > 6.0:
-                raise Exception("ERROR: wdmax cannot be set > 6.0 A")
+                raise Exception("\nERROR: wdmax cannot be set > 6.0 A")
             if args.wcl and args.nowcl:
-                raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"
+                raise Exception("\nERROR: You cannot use both options '--wcl' and '--nowcl'"
                                 "at the same time!")
             wpars = {"name": str(args.wname),
                      "nmap": int(args.wnmap),
@@ -495,7 +516,8 @@ def main(argv: list[str]):
                      "min_clashes": bool(args.wcl)}
             if args.nowcl:
                 wpars["min_clashes"] = False
-            print(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
+            print(f"{sname}:: Extra options for CG water:\n{wpars}\n")
+                 # f" is_cg = {args.cg} / is_wnmap = {args.wnmap}")
 
     # Initialise CoarseGrainer
     cg = None
@@ -510,35 +532,54 @@ def main(argv: list[str]):
         if not cg:
             raise Exception("Failed to create CoarseGrainer object!")
 
-    orig = None
+    origin = None
     if args.origin:
-        orig = list_of_floats(args.origin)
+        origin = list_of_floats(args.origin)
     else:
-        orig = [0.,0.,0.]
-
-    grid = None
-    if args.grid:
-        grid = list_of_floats(args.grid)
-        if grid[0] > grid[1]:
-            # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
-            grid1   = grid[0]
-            grid[0] = grid[1]
-            grid[1] = grid1
-    else:
-        grid = [0.0,10.0,0.2]
-        print(f"\n{sname}:: Using default grid: {grid}")
+        origin = [0.,0.,0.]
 
     dnames = None,
-    if args.dtypes:
+    if not args.dtypes:
+        print(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
+    else:
         dnames = list_of_strings(args.dtypes)
+        print(f"\n{sname}:: Specified density types: {dnames}\n")
+
+        grid = None
+        if float(args.zbin) > TINY:
+            grid = ['-zmid', '+zmid', args.zbin]
+            # grid[0] = '-zmid'
+            # grid[1] = '+zmid'
+            # grid[2] = args.zbin
+            print(f"\n{sname}:: Will use Z-grid: {grid}\n")
+        elif args.grid:
+            grid = list_of_floats(args.grid)
+            if grid[0] > grid[1]:
+                # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
+                grid1   = grid[0]
+                grid[0] = grid[1]
+                grid[1] = grid1
+            print(f"\n{sname}:: Will use R-grid: {grid}\n")
+        elif dnames:  # and not args.zbin:
+            raise ValueError(f"\n{sname}:: "
+                             f"Need to specify --grid or --zbin for density calculations!")
+        #     grid = [0.0,10.0,0.2]
+        #     print(f"\n{sname}:: Using default grid: {grid}")
+
+    if not args.dtypes:
+        raise ValueError(f"\n{sname}:: "
+                         f"Either specify --dtypes for density calculations "
+                         f"or do not use --grid nor --zbin options.")
+        grid = None
+        args.zbin = None
 
     schema = dict(
         ifirst = int(args.begin),
         frqncy = int(args.freq),
-        dnames = dnames,
+        dnames = dnames, #list_of_strings(args.dtypes),
         rnames = list_of_strings(args.rnames),
         snames = list_of_strings(args.snames),
-        origin = orig,
+        origin = origin,
         grid  = grid,
         zbin  = float(args.zbin),
         wname = wname,
@@ -547,8 +588,8 @@ def main(argv: list[str]):
         cgtrj = (args.out is not None),
     )
 
-    print(f"Will use Grid: {schema['grid']} for densities in {schema['dnames']} "
-          f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
+    # print(f"Will use Grid: {schema['grid']} for densities in {schema['dnames']} "
+    #       f"for atoms on {schema['rnames']} (clustering {schema['snames']} & CG = {schema['cgobj']})")
 
     # is_conf = ( Path(args.inp).suffix.lower() in ['.gro', '.pdb'] and
     #             Path(args.out).suffix.lower() in ['.gro', '.pdb'] )

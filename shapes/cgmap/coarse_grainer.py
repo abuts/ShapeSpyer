@@ -159,6 +159,8 @@ class CoarseGrainer(object):
             wname = water_pars["name"]  # .get('name', 'TIP3')
             if wname:
                 res_names.append(wname)
+                water_pars["dmax"] *= 10.0
+
         print(f"Reading residues {res_names} from file {fpath_ref}...")
 
         frames: List[Frame] = []
@@ -235,9 +237,11 @@ class CoarseGrainer(object):
         """
 
         ref_is_gro = False
+        lscale_inp = 1.0
         if fpath_inp:
             ref_is_gro = fpath_inp.lower().endswith(".gro")
-            if fpath_inp.endswith(".gro"):
+            if ref_is_gro:
+                lscale_inp = 10.0
                 reader = groFile(fpath_inp)
             elif fpath_inp.endswith(".pdb"):
                 reader = pdbFile(fpath_inp)
@@ -260,56 +264,41 @@ class CoarseGrainer(object):
             wname = water_pars["name"]  # .get('name', 'TIP3')
             if wname:
                 res_names.append(wname)
+                water_pars["dmax"] *= 10.0
+
         print(f"Reading residues {res_names} from file {fpath_inp}...")
 
         success = reader.readInMols(
             remarks, molsets, box,
             resnames=res_names, # list(self.mapper.get_all_residues()),
             resids=(0,),
+            lenscale=lscale_inp,
         ) if reader else False
 
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
 
-        # get index of water species if it is present in molsets
-        # it seems not being needed here, so commended out
-        # windx = -1
-        # if wname:
-        #     mol_names = [mols[0].name for mols in molsets]
-        #     if wname in mol_names:
-        #         windx = mol_names.index(wname)
-        #     else:
-        #         raise ValueError(f"Input resname for water '{wname}' "
-        #                          f"not found in the input file '{fpath_inp}'!")
-
+        vbox = Vec3(*box[:3])
         molsys = MolecularSystem(molsets=molsets)
-        molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
+        print(f"coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
+        molsys.refresh(box=vbox, isMolPBC=True)
         if ref_is_gro:
-            # AB: here 'box' only contains 3 items (cell dimensions)
-            box_half = Vec3(*box[:3]) * 0.5
+            box_half = vbox*0.5  # Vec3(*box[:3]) * 0.5
             molsys.moveBy(-box_half)
-            molsys.getRvecsScaled(10.0)
-            # box = Vec3(*box[:3])*10.0
-        #     molsys.refresh(box=box, isMolPBC=True)
-        # else:
-        #     # AB: here 'box' can contain more than 3 items (cell dimensions)
-        #     # AB: e.g. 'CRYST' record in PDB file also contains 3 angles
-        #     # AB: but it does not matter for the next call (at least for now)
-        #     molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
 
         cg_molsys = self.create_cg_system(
-            # molsets=molsets,
             molsets=molsys.items,
-            box=Vec3(*box[:3]),
+            box=vbox,  # Vec3(*box[:3]),
             wpars=water_pars,
         )
 
         if fpath_out:
             out_is_gro = fpath_out.lower().endswith(".gro")
-            if ref_is_gro:
-                lscale_out = 10.0 if not out_is_gro else 1.0
-            else:
-                lscale_out = 0.1 if out_is_gro else 1.0
+            lscale_out = 0.1 if out_is_gro else 1.0
+            # if ref_is_gro:
+            #     lscale_out = 0.1 if out_is_gro else 1.0
+            # else:
+            #     lscale_out = 0.1 if out_is_gro else 1.0
             self._write_output(cg_molsys, box, fpath_out, lscale_out)
 
         return cg_molsys
@@ -357,6 +346,8 @@ class CoarseGrainer(object):
                     raise ValueError(f"Resname for water '{wname}' "
                                      f"not found amongst input names!")
 
+        box = Vec3(*box)
+
         cg_molsets: List[MoleculeSet] = []
         for molset in molsets:
             if molset[0].name == wname:
@@ -390,6 +381,18 @@ class CoarseGrainer(object):
                     cg_molset.addItem(cg_mol)
             if len(cg_molset) > 0:
                 cg_molsets.append(cg_molset)
+
+        # outFile = groFile(fname="DOPC_CG_system.gro", fmode='w')
+        # outFile.writeOutMols(rem=f"CG system {cg_molsets[0].items[0].name} {cg_molsets[0].nitems}",
+        #                      gbox=list(box),
+        #                      mols=cg_molsets, lenscale=0.1)
+
+        # fpath_out = "DOPC_CG_system.gro"
+        # if ref_is_gro:
+        #     lscale_out = 10.0 if not out_is_gro else 1.0
+        # else:
+        #     lscale_out = 0.1 if out_is_gro else 1.0
+        # self._write_output(cg_molsets, box, fpath_out, lscale_out)
 
         if wname:
             box_out = [box[0], box[1], box[2]]

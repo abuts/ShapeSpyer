@@ -58,14 +58,26 @@ class Molecule(AtomSet):
     def __init__(self,
                  mindx : int = 0,
                  *args,
-                 **keys
+                 **kwargs
                  ) -> None :
 
-        super(Molecule, self).__init__(*args, **keys)
+        box = None
+        isMolPBC = False
+        if 'box' in kwargs.keys():
+            box = kwargs['box']
+            kwargs.pop('box')
+            if 'isMolPBC' in kwargs.keys():
+                isMolPBC = kwargs['isMolPBC']
+                kwargs.pop('isMolPBC')
+
+        super(Molecule, self).__init__(*args, **kwargs)
         # AB: molecule index (in a Molecule set)
         self.indx = mindx
         self.bone_int = self.bone_end
         self.bone_ext = self.bone_beg
+
+        if box:
+            self.refresh(box=box, isMolPBC=isMolPBC)
 
         # AB: backbone topology
         self.smileTop = None

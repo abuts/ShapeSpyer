@@ -358,7 +358,8 @@ class pdbFile(ioFile):
                 resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
                 resid += 1
                 if resid == 1:
-                    print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule '{str(resid)+resnm}' "
+                    print(f"{self.__class__.__name__}.writeOutMols(): "
+                          f"Writing molecule '{str(resid)+resnm}' "
                           f"into PDB file '{self._fname}' ...")
                     if isinstance(rems, list):
                         if len(rems) > 0:
@@ -392,10 +393,14 @@ class pdbFile(ioFile):
                             #print(f"CRYST for {box} : lend = {lend}")
                         nlines += 1
                     rems = None
-                elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
-                    (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
-                    print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
-                          f"to file '" + self._fname + "' ...")
+                elif (resid < 10 or (resid < 100 and resid % 10 == 0) or
+                     (resid < 1000 and resid % 100 == 0) or
+                     (resid < 10000 and resid % 1000 == 0) or
+                     (resid < 100000 and resid % 10000 == 0) or
+                     (resid % 100000 == 0) or resid == mmols):
+                     print(f"{self.__class__.__name__}.writeOutMols(): "
+                           f"Appending molecule '{str(resid)+resnm}' "
+                           f"to file '" + self._fname + "' ...")
 
                 matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
 

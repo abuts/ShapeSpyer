@@ -1,4 +1,10 @@
-#import sys
+# import sys
+
+import time
+import numpy as np
+from shapes.basics.functions import sec2hms
+from itertools import combinations
+
 from shapes.basics.functions import pbc  #, timing
 from shapes.stage.protovector import Vec3
 from shapes.stage.protomolecule import Molecule
@@ -6,194 +12,84 @@ from shapes.stage.protomoleculeset import MoleculeSet
 
 def cluster_molset(box, wmolset: MoleculeSet = None, wpars: dict = None):
 
-    def nbrs4_clust(nmin, dmax, box, counted, bcenters, clusters, rest, wmolset):  #, beadset):
-        print(f"\ncluster_molset.nbrs_clust(): "
-              f"Searching for 4-membered clusters "
-              f"seeded at molecules with at least {nmin+1} neighbours ...")
-        for im in rest:
-            if im in counted:
-            #if im in bcenters:
-                continue
-            if len(wmolset.neibs[im]) > nmin:
-                bcenters.append(im)
-                counted.append(im)
-                nblist = []
-                nbdist = []
-                for imn in wmolset.neibs[im]:
-                    if imn not in counted:
-                    #if imn not in bcenters:
-                        drv = pbc(wmolset.items[im].getRvec() -
-                                  wmolset.items[imn].getRvec(), box)
-                        nblist.append(imn)
-                        nbdist.append(drv.norm())
-                        if nbdist[-1] > 0.5 * min(box):
-                            print(f"\ncluster_molset(): "
-                                  f"WARNING: Dist = {nbdist[-1]} >? {0.5 * min(box)} ...")
-                if len(nblist) > 2:
-                    nbsort = [im]
-                    nbsort.extend([x for _, x in
-                                   sorted(zip(nbdist, nblist),
-                                       key=lambda pair: pair[0])]
-                                  )
-                    if (nbsort[1] in wmolset.neibs[nbsort[2]] and
-                        nbsort[2] in wmolset.neibs[nbsort[3]] and
-                        nbsort[3] in wmolset.neibs[nbsort[1]]):
-                        counted.extend(nbsort[:4])
-                        clusters.append(nbsort[:4])
-                        print(f"Found new bead cluster {len(clusters)} "
-                              f"@ {im} water molecule: {clusters[-1]} : {sorted(nbdist)[:3]}")
-                    else:
-                        counted.pop()
-                        bcenters.pop()
-                else:
-                    counted.pop()
-                    bcenters.pop()
+    def unique_groups(all_groups, n_points):
+        """
+        Given a list of all valid molecule groups,
+        select a subset where no point repeats.
+        Greedy approach: linear in number of groups.
 
-    def nbrs_clust(nmap1, nmin, dmax, box,
-                   counted, bcenters, clusters, rest, wmolset, beadset):
-        print(f"\ncluster_molset.nbrs_clust(): "
-              f"Searching for {nmap1+1}-membered clusters "
-              f"seeded at molecules with exactly {nmin} neighbours ...")
-        nmap11 = nmap1 - 1
-        # npairs_count = [0, 0, 0, 0]
-        # npairs_count = [ 0 for _ in range(nmap1+1)]
-        for im in rest:
-            if im in counted:
-            #if im in bcenters:
-                continue
-            if len(wmolset.neibs[im]) == nmin:
-                bcenters.append(im)
-                counted.append(im)
-                nblist = []
-                nbdist = []
-                for imn in wmolset.neibs[im]:
-                    #if imn not in counted:
-                    if imn not in bcenters:
-                        drv = pbc(wmolset.items[im].getRvec() -
-                                  wmolset.items[imn].getRvec(), box)
-                        nblist.append(imn)
-                        nbdist.append(drv.norm())
-                        if nbdist[-1] > 0.5 * min(box):
-                            print(f"\ncluster_molset(): "
-                                  f"WARNING: Dist = {nbdist[-1]} >? {0.5 * min(box)} ...")
-                if len(nblist) > nmap11: # > 2:
-                    nbsort = [im]
-                    nbsort.extend([x for _, x in
-                                    sorted(zip(nbdist, nblist),
-                                        key=lambda pair: pair[0])]
-                                  )
-                    counted.extend(nbsort[:4])
-                    clusters.append(nbsort[:4])
+        Parameters
+        ----------
+        all_groups: array-like[array-like[int]]
+            Valid groups of molecule indices obtained by neighbour-list search
+        n_points: int
+            Total number of points (molecule COM's)
 
-                    # AB: the following code is unnecessary (only for 4:1 testing)
-                    # neib_pairs = [nbsort[1] in wmolset.neibs[nbsort[2]],
-                    #               nbsort[2] in wmolset.neibs[nbsort[3]],
-                    #               nbsort[3] in wmolset.neibs[nbsort[1]]]
-                    # npairs = neib_pairs.count(True)
-                    # if npairs > 0:
-                    #     npairs_count[npairs] += 1
-                    # npairs_count[0] += 3
+        Returns
+        -------
+        selected_groups: array-like[array-like]
+            List of unique non-overlapping groups
+        """
+        selected_groups = []
+        used = [False] * n_points
+        for group in all_groups:
+            if all(not used[i] for i in group):
+                selected_groups.append(group)
+                for i in group:
+                    used[i] = True
+        return selected_groups
+    # end of unique_groups()
 
-                    # print(f"Found new bead cluster {len(clusters)} "
-                    #       f"@ {im} water molecule: {clusters[-1]} : {sorted(nbdist)[:3]}")
-                    #       #f" : {neib_pairs}")
+    def compact_unique_groups(all_groups, points, box, mode='avr'):
+        """
+        Collect unique molecule groups, sorted out by their compactness,
+        where the selection criterion is based on either average (default)
+        or maximum distance between the molecules in a group.
 
-                    indx = len(beadset) - 1
-                    beadmol = Molecule(aindx=indx, aname='W', atype='W')
-                    for ic in clusters[-1]:
-                        beadmol.addItem(wmolset[ic])
-                    beadmol.setMassElem()
-                    beadmol.getRvecs(isupdate=True, box=box, isMolPBC=True)
+        Parameters
+        ----------
+        all_groups: array-like[array-like[int]]
+            Valid groups of molecule indices obtained by neighbour-list search
+        points: array-like[array-like[float]]
+            The total list of points (N x 3-vectors)
+        mode: str
+            'avr' or 'max' - scoring mode for group selection
 
-                    beadnbr = []
-                    for ib, molbead in enumerate(beadset):
-                        drv = pbc(beadmol.getRvec() - molbead[0].getRvec(), box)
-                        rvn = drv.norm()
-                        if rvn < dmax:
-                            beadnbr.append((ib, rvn))
-                            molbead[1].append((indx, rvn))
-                    beadset.append((beadmol, beadnbr))
-                else:
-                    counted.pop()
-                    bcenters.pop()
-        # npc = npairs_count[0]/3
-        # navr_pairs = [ float(np)/float(npc) for np in npairs_count ]
-        # print(f"\n:cluster_molset(): Mutual neighbour pairs = {npairs_count} -> "
-        #       f"{navr_pairs}")
-    # end of nbrs_clust()
+        Returns
+        -------
+        selected_groups: array-like[array-like[int]]
+            List of unique groups overlapping by one member at most
+        """
 
-    def nbrs_clust2(nmap1, nmin, dmax, box,
-                    counted, bcenters, clusters, rest, wmolset, beadset):
-        print(f"\ncluster_molset.nbrs_clust(): "
-              f"Searching for {nmap1+1}-membered clusters "
-              f"seeded at molecules with at least {nmin+1} neighbours ...")
-        nmap11 = nmap1 - 1
-        #npairs_count = [0, 0, 0, 0]
-        #npairs_count = [ 0 for _ in range(nmap1+1)]
-        for im in rest:
-            if im in counted:
-            #if im in bcenters:
-                continue
-            if len(wmolset.neibs[im]) > nmin:
-                bcenters.append(im)
-                counted.append(im)
-                nblist = []
-                nbdist = []
-                for imn in wmolset.neibs[im]:
-                    #if imn not in counted:
-                    if imn not in bcenters:
-                        drv = pbc(wmolset.items[im].getRvec() -
-                                  wmolset.items[imn].getRvec(), box)
-                        nblist.append(imn)
-                        nbdist.append(drv.norm())
-                        if nbdist[-1] > 0.5 * min(box):
-                            print(f"\ncluster_molset(): "
-                                  f"WARNING: Dist = {nbdist[-1]} >? {0.5 * min(box)} ...")
-                if len(nblist) > nmap11: # > 2:
-                    nbsort = [im]
-                    nbsort.extend([x for _, x in
-                                    sorted(zip(nbdist, nblist),
-                                        key=lambda pair: pair[0])]
-                                  )
-                    counted.extend(nbsort[:4])
-                    clusters.append(nbsort[:4])
+        def score_group(points, group, box, mode='avr'):
+            """
+            Score a molecule group by average or maximum pairwise distance.
+            """
+            dists = [np.linalg.norm(pbc(points[i] - points[j], box))
+                     for i, j in combinations(group, 2)]
+            return sum(dists) / len(dists) if mode == 'avr' else max(dists)
+            #return max(dists) if mode == 'max' else sum(dists) / len(dists)
 
-                    # AB: the following code is unnecessary (only for 4:1 testing)
-                    # neib_pairs = [nbsort[1] in wmolset.neibs[nbsort[2]],
-                    #               nbsort[2] in wmolset.neibs[nbsort[3]],
-                    #               nbsort[3] in wmolset.neibs[nbsort[1]]]
-                    # npairs = neib_pairs.count(True)
-                    # if npairs > 0:
-                    #     npairs_count[npairs] += 1
-                    # npairs_count[0] += 3
+        scored_groups = [(group, score_group(points, group, box, mode))
+                         for group in all_groups]
+        scored_groups.sort(key=lambda x: x[1])  # sort by score (lower = tighter)
 
-                    # print(f"Found new bead cluster {len(clusters)} "
-                    #       f"@ {im} water molecule: {clusters[-1]} : {sorted(nbdist)[:3]}")
-                    #       #f" : {neib_pairs}")
+        selected_groups = []
+        selected_scores = []
+        used = [False] * len(points)
+        for group, score in scored_groups:
+            num_used = [ used[i] for i in group ].count(True)
+            # AB: do not allow overlaps by shared neighbours
+            # if all(not used[i] for i in group):
+            # AB: allow for 'overlaps' by less than 2 shared neighbours
+            if num_used < 2:
+                selected_groups.append(group)
+                selected_scores.append(score)
+                for i in group:
+                    used[i] = True
 
-                    indx = len(beadset) - 1
-                    beadmol = Molecule(aindx=indx, aname='W', atype='W')
-                    for ic in clusters[-1]:
-                        beadmol.addItem(wmolset[ic])
-                    beadmol.setMassElem()
-                    beadmol.getRvecs(isupdate=True, box=box, isMolPBC=True)
-
-                    beadnbr = []
-                    for ib, molbead in enumerate(beadset):
-                        drv = pbc(beadmol.getRvec() - molbead[0].getRvec(), box)
-                        rvn = drv.norm()
-                        if rvn < dmax:
-                            beadnbr.append((ib, rvn))
-                            molbead[1].append((indx, rvn))
-                    beadset.append((beadmol, beadnbr))
-                else:
-                    counted.pop()
-                    bcenters.pop()
-        # npc = npairs_count[0]/3
-        # navr_pairs = [ float(np)/float(npc) for np in npairs_count ]
-        # print(f"\n:cluster_molset(): Mutual neighbour pairs = {npairs_count} -> "
-        #       f"{navr_pairs}")
-    # end of nbrs_clust2()
+        return selected_groups, selected_scores
+    # end of compact_unique_groups()
 
     if wmolset is None:
         raise ValueError("Invalid input for water MoleculeSet: {wmolset}")
@@ -212,255 +108,141 @@ def cluster_molset(box, wmolset: MoleculeSet = None, wpars: dict = None):
     # AB: restore whole molecules and put their COMs back into the cell
     wmolset.updateRvecs(box=box, isMolPBC=True)
 
+    # AB: output for debugging
+    # from shapes.ioports.iogro import groFile
+    # outFile = groFile(fname="Water_MolPBC.gro", fmode='w')
+    # outFile.writeOutMols(rem=f"Water upon MolPBC {wresname} {wmolset.nitems}",
+    #                      gbox=list(box),
+    #                      mols=[wmolset], lenscale=0.1)
+    # # sys.exit(0)
+
+    print(f"\ncluster_molset(): Searching for neighbours "
+          f"in molset {wresname}: wdmax = {wdmax}, nbmax = {nbmax} ...", flush=True)
+
     # AB: collect neighbour-list for each water molecule (within distance wdmax)
-    wmolset.neibs = wmolset.findNeighbours(box, dmax=wdmax, nmax=nbmax)
+    # wmolset.findNeighboursSSD(box, dmax=wdmax, nmax=nbmax)
+    # wmolset.findNeighboursKDT(box, dmax=wdmax, nmax=nbmax)
 
-    outliers = []
-    bcenters = []
-    clusters = []
-    counted = []
-    beadset = []
-
-    mnbr = wmolset.neibs
-    nnbrs = [ len(nbr) for nbr in mnbr ]
+    #mnbrs = wmolset.findNeighboursKDT(box, dmax=wdmax, nmax=nbmax)  # wmolset.neibs
+    mnbrs = wmolset.findNeighboursSSD(box, dmax=wdmax, nmax=50)  # wmolset.neibs
+    nnbrs = [ len(nbr) for nbr in mnbrs ]
     minnbs = min(nnbrs)
+    nminnb = nnbrs.count(minnbs)
     maxnbs = max(nnbrs)
-    counts = []
-    for nc in range(minnbs, maxnbs + 1):
-        num = nnbrs.count(nc)
-        if num > 0:
-            counts.append((nc, num))
-    # print(f"\n:cluster_molset(): Neighbours' stats for wmolset:"
-    #       f"\n min = {minnbs}, max = {maxnbs}, avr = {sum(nnbrs)/len(mnbr)}; "
-    #       f"dmax = {wdmax}\n counts = {counts}\n")
+    nmaxnb = nnbrs.count(maxnbs)
+    # counts = []
+    # for nc in range(minnbs, maxnbs + 1):
+    #     #num = min(nnbrs.count(nc),21)
+    #     num = nnbrs.count(nc)
+    #     if num > 0:
+    #         counts.append((nc, num))
+    print(f"\ncluster_molset(): Neighbours' stats for wmolset:"
+          f"\n min = {minnbs} ({nminnb}), "
+          f"max = {maxnbs} ({nmaxnb}), "
+          f"avr = {sum(nnbrs)/len(mnbrs)}; "
+          f"dmax = {wdmax}\n", flush=True)  # counts = {counts}\n", flush=True)
 
-    lcnt = len(counts)
-    for icnt in range(2, lcnt):
-        nbr_count = counts[icnt]
-        if nbr_count[0] > nmap1-1:
-            nnbr = nbr_count[0]
-            ncnt = nbr_count[1]
-            rest = [ im for im, nbrs in enumerate(mnbr) if len(nbrs) == nnbr]
-            rest = [ im for im in rest if im not in counted ]
-            #rest = [ im for im in rest if im not in bcenters] # counted ]
-            if len(rest) > 0:
-                nbrs_clust(nmap1, nnbr, wdmax, box,
-                           counted, bcenters, clusters, rest, wmolset, beadset)
-                counted = list(set(counted))
-        else:
-            nnbr = nbr_count[0]
-            ncnt = nbr_count[1]
-            rest = [im for im, nbrs in enumerate(mnbr) if len(nbrs) == nnbr]
-            rest3 = []
-            for ir in rest:
-                for im in mnbr[ir]:
-                    if len(mnbr[im]) > nmap1-1:
-                        rest3.append(im)
-            rest = [im for im in rest3 if im not in counted]
-            # rest = [ im for im in rest3 if im not in bcenters] # counted ]
-            if len(rest) > 0:
-                nbrs_clust2(nmap1, nnbr, wdmax, box,
-                            counted, bcenters, clusters, rest, wmolset, beadset)
-                counted = list(set(counted))
+    stime= time.time()
+    nnbs = [ list(annb) for annb in mnbrs ]  # wmolset.neibs ]
+    Vecs = wmolset.getMolRcomsArr3()
+    Vmap = wmolset.Vmap
+    Vkeys = Vmap.keys()
 
-    counted = list(set(counted))
-    outliers = [iout for iout, otl in enumerate(wmolset) if iout not in counted]
-    strout = " ".join([str(iout+200) for iout in outliers])
-    print(f"cluster_molset(): Outliers # "
-          f"{len(wmolset) - len(counted)} =?= "
-          f"{len(outliers)} / {len(beadset)}\n {strout}", flush=True)
+    print(f"\nAdded {len(Vmap)} PBC-halo vectors "
+          f"to {wmolset.nitems} original ones")
 
-    onnbrs = [len(nbr) for inbr, nbr in enumerate(mnbr) if inbr in outliers]
-    minnbs = min(onnbrs)
-    maxnbs = max(onnbrs)
-    counts = []
-    for nc in range(minnbs, maxnbs + 1):
-        num = onnbrs.count(nc)
-        if num > 0:
-            counts.append((nc, num))
-    print(f"\n:cluster_molset(): Neighbours' stats for outliers:"
-          f"\n min = {minnbs}, max = {maxnbs}, avr = {sum(onnbrs)/len(mnbr)}; "
-          f"dmax = {wdmax}\n counts = {counts}\n")
+    groups = []
+    skipped = []
+    # kd_nnbs = []
+    # ics= 0
+    ic = 0
+    for i in range(len(Vecs)):
+        vnnb = nnbs[i]
+        for ix, indx in enumerate(vnnb):
+            if indx >= wmolset.nitems:
+                if str(indx) in Vkeys:
+                    vnnb[ix] = Vmap[str(indx)]
+                elif ic < 6:
+                    ic += 1
+                    print(f"Index {indx} not found in Vmap!")
+
+        # skip (peripheral) molecules with less than 2 neighbours
+        # they can still be included as neighbours in larger clusters
+        if len(vnnb) < 2:
+            skipped.append(i)
+            continue
+
+        groups.append(vnnb)
+
+        # kd_nnbs.append(vnnb)
+        # if i < 6 or i > len(Vecs) - 6:
+        #     print(f"\nAdded NN list {i} : {sorted(vnnb)}")
+        # if list(vnnb) not in nnbs:
+        #     print(f"NN list {i} not found: {sorted(vnnb)}")
+
+        # AB: the below filter is too strict
+        # For every 3-combination of these neighbours
+        # for j, k, l in combinations(kd_nnbs[-1], 3):
+        #     # Check all pairwise distances in (i, j, k, l)
+        #     quadruplet = [i, j, k, l]
+        #     all_within_cutoff = True
+        #     if i < 6:
+        #         print(f"\nQuadruplet {quadruplet} -> {combinations(quadruplet, 2)}")
+        #     for a, b in combinations(quadruplet, 2):
+        #         if np.linalg.norm(Vecs[a] - Vecs[b]) > wdmax:
+        #             all_within_cutoff = False
+        #             break
+        #     if all_within_cutoff:
+        #         groups.append(tuple(quadruplet))
+
+    #print(f"Elapsed time for KD-tree neigbour search: {sec2hms(time.time()-stime)}")
+    print(f"Found {len(groups)} molecule groups overall ({len(skipped)} excluded) "
+          f"in {sec2hms(time.time()-stime)}")
+
+    stime = time.time()
+    unique_groups = unique_groups(groups, wmolset.nitems)
+    print(f"Found {len(unique_groups)} unique non-overlapping molecule groups "
+          f"in {sec2hms(time.time()-stime)}")
+
+    stime = time.time()
+    compact_groups, group_scores = compact_unique_groups(groups, Vecs, box, mode='avr')
+    print(f"Found {len(compact_groups)} unique compact molecule groups "
+          f"with min/max scores = {min(group_scores)} / {max(group_scores)} "
+          f"in {sec2hms(time.time()-stime)}")
 
     bead_number = wmolset.nitems // wnmap
+    if bead_number > len(compact_groups):
+        print(f"\nWARNING: number of molecule groups found "
+              f"{len(compact_groups)} < {bead_number} "
+              f"(the expected CG bead number)!\n")
+    max_score_indx = group_scores.index(max(group_scores))
+    if max(group_scores) > wdmax:
+        max_score_indx = min(group_scores.index(max(group_scores)),
+                             bead_number-1)
+        print(f"Group {max_score_indx} with the max score: "
+              f"{compact_groups[max_score_indx]} "
+              f"-> {group_scores[max_score_indx]}", flush=True)
+        # if max_score_indx > bead_number:
+        #     print(f"Group {bead_number} with the max score: {compact_groups[bead_number-1]}"
+        #           f" {group_scores[bead_number-1]}")
 
-    bdnbrs = [ len(bmol[1]) for bmol in beadset ]
-    minnbs = min(bdnbrs)
-    maxnbs = max(bdnbrs)
-    counts = []
-    mbeads = 0
-    mcount = 0
-    for nc in range(minnbs, maxnbs + 1):
-        num = bdnbrs.count(nc)
-        if num > 0:
-            counts.append((nc, num))
-            if mbeads < bead_number:
-                mbeads += num
-                mcount = nc
+    bead_groups = compact_groups[:min(bead_number, len(compact_groups))]
+    water_molset = MoleculeSet(sname="WCG", stype="WCG")
 
-    print(f"\n:cluster_molset(): Neighbours' stats for beadset:"
-          f"\n min = {minnbs}, max = {maxnbs}, avr = {sum(bdnbrs)/len(beadset)}; "
-          f"dmax = {wdmax}\n counts = {counts}\n")
+    bead_coords = []
+    for bgrp in bead_groups:
+        bead_atoms = []
+        for bidx in bgrp:
+            for atom in wmolset.items[bidx]:
+                bead_atoms.append(atom)
+        water_molset.addItem(
+            Molecule(aname="WCG",
+                     atype="WCG",
+                     atoms=bead_atoms,
+                     box=box,
+                     isMolPBC=True)
+        )
+        bead_coords.append(water_molset.items[-1].getRvec())
 
-    # AB: just a reference:
-    # beadnbr = []
-    # for ib, molbead in enumerate(beadset):
-    #     drv = pbc(beadmol.getRvec() - molbead[0].getRvec(), box)
-    #     rvn = drv.norm()
-    #     if rvn < wdmax:
-    #         beadnbr.append((ib, rvn))
-    #         molbead[1].append((indx, rvn))
-    # beadset.append((beadmol, beadnbr))
-
-    # AB: get bead list sorted by number of their neighbours closer than wdmax
-    beads_sorted = sorted(zip(bdnbrs, beadset),
-                          key=lambda pair: pair[0]) #[:bead_number]
-
-    water_beads = []
-    beads_clash = []
-    beads_rest = []
-
-    # ---
-    # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
-    for ib, bead in enumerate(beadset):
-        bdist = 0.0
-        if len(bead[1]) > 0:
-            for bnbr in bead[1]:
-                if bnbr[1] <= wdmax:
-                    bdist += wdmax - bnbr[1]
-                else:
-                    print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
-            bdist /= float(len(bead[1]))
-            beads_clash.append(bdist)
-    clash_avr = sum(beads_clash) / float(len(beadset))
-    # ---
-
-    if isMinClash:
-        # OVERALL CLASH CRITERION <<<
-        # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
-        # for ib, bead in enumerate(beadset):
-        #     bdist = 0.0
-        #     if len(bead[1]) > 0:
-        #         for bnbr in bead[1]:
-        #             if bnbr[1] <= wdmax:
-        #                 bdist += wdmax - bnbr[1]
-        #             else:
-        #                 print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
-        #         bdist /= float(len(bead[1]))
-        #         beads_clash.append(bdist)
-        #
-        # clash_avr = sum(beads_clash)/float(len(beadset))
-
-        # AB: sort the beads wit 'clash' estimates and keep only the first (N/4) beads
-        # AB: thereby minimising the overall 'clash' estimate for the required number of beads
-        water_beads = [x for _, x in
-                       sorted(zip(beads_clash, beadset),
-                           key=lambda pair: pair[0])[:bead_number]]
-
-        # beads_clash = []
-        # for ib, bead in enumerate(water_beads):
-        #     bdist = 0.0
-        #     if len(bead[1]) > 0:
-        #         for bnbr in bead[1]:
-        #             if bnbr[1] <= wdmax:
-        #                 bdist += wdmax - bnbr[1]
-        #             else:
-        #                 print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
-        #         bdist /= float(len(bead[1]))
-        #         beads_clash.append(bdist)
-        #
-        # clash_min = sum(beads_clash)/float(len(water_beads))
-        # print(f"Beads <clash>: tot = {clash_avr} -> min = {clash_min}\n")
-
-        # OVERALL CLASH CRITERION >>>
-    else:
-        nbeads = 0
-        for bead in beads_sorted:
-            if bead[0] < mcount:
-                water_beads.append(bead[1])
-            elif bead[0] == mcount:
-                beads_rest.append(bead[1])
-
-        print(f"Initially collected {len(water_beads)} beads with up to {mcount-1} neighbours")
-
-        if len(water_beads) < bead_number:
-            bnum_rest = bead_number - len(water_beads)
-
-            beads_clash = []
-            # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
-            for ib, bead in enumerate(beads_rest):
-                bdist = 0.0
-                if len(bead[1]) > 0:
-                    for bnbr in bead[1]:
-                        # bdist += wdmax - bnbr[1]
-                        if bnbr[1] <= wdmax:
-                            bdist += wdmax - bnbr[1]
-                        else:
-                            print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
-                    bdist /= float(len(bead[1]))
-                    beads_clash.append(bdist)
-
-            # AB: sort the beads with 'clash' estimates and keep only the first [N/wnmap] beads
-            # AB: thereby minimising the overall 'clash' estimate for the required number of beads
-            brest_sort = [x for _, x in
-                            sorted(zip(beads_clash, beads_rest),
-                                key=lambda pair: pair[0])[:bnum_rest]]
-
-            print(f"Extended with extra {len(brest_sort)} beads with exactly {mcount} neighbours")
-
-            water_beads.extend(brest_sort)
-            if len(water_beads) != bead_number:
-                #print(f"\n:cluster_molset(): incorrect number of beads collected: "
-                raise RuntimeError(f"\n:cluster_molset(): incorrect number of beads collected: "
-                                   f"{len(water_beads)} != {bead_number}")
-                #sys.exit()
-        elif len(water_beads) > bead_number:
-            # print(f"\n:cluster_molset(): too many beads collected: "
-            raise RuntimeError(f"\n:cluster_molset(): too many beads collected: "
-                               f"{len(water_beads)} > {bead_number}")
-            #sys.exit()
-
-    if len(water_beads) != bead_number:
-        print(f"\n:cluster_molset(): incorrect number of beads collected: "
-        #raise RuntimeError(f"\n:cluster_molset(): incorrect number of beads collected: "
-                           f"{len(water_beads)} =/= {bead_number}\n")
-
-    # ---
-    # AB: calculate average (wdmax - bnbr_dist) as an estimate of 'clash' degree
-    beads_clash = []
-    for ib, bead in enumerate(water_beads):
-        bdist = 0.0
-        if len(bead[1]) > 0:
-            for bnbr in bead[1]:
-                if bnbr[1] <= wdmax:
-                    bdist += wdmax - bnbr[1]
-                else:
-                    print(f"Bead pair distance {bnbr[1]} > {wdmax} A {ib}-{bnbr[0]}")
-            bdist /= float(len(bead[1]))
-            beads_clash.append(bdist)
-    clash_min = sum(beads_clash)/float(len(water_beads))
-    print(f"Beads <clash>: tot = {clash_avr} ({len(beadset)}) -> min = {clash_min} "
-          f"(for {len(water_beads)} beads)\n")
-    # ---
-
-    bdnbrs = [ len(bmol[1]) for bmol in water_beads ]
-    minnbs = min(bdnbrs)
-    maxnbs = max(bdnbrs)
-    counts = []
-    for nc in range(minnbs, maxnbs + 1):
-        num = bdnbrs.count(nc)
-        if num > 0:
-            counts.append((nc, num))
-    print(f"\n:cluster_molset(): Neighbours' stats for water_beads:"
-          f"\n min = {minnbs}, max = {maxnbs}, avr = {sum(bdnbrs)/len(beadset)}; "
-          f"dmax = {wdmax}\n counts = {counts}\n", flush=True)
-
-    beads_index = [ wb[0].indx for wb in water_beads ]
-    water_beads = [x for _, x in
-                   sorted(zip(beads_index, water_beads),
-                       key=lambda pair: pair[0])]
-
-    bead_coords = [ wb[0].getRvec() for wb in water_beads ]
-
-    return bead_coords
+    return  bead_coords
 # end of cluster_molset()

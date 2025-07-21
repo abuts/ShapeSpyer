@@ -33,7 +33,7 @@ import struct
 import numpy as np
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import IO, Dict, Iterator, Union, List, Type, Tuple, Optional
+from typing import IO, Dict, Iterator, Union, List, Type, Tuple
 
 from shapes.basics.globals import TINY
 from shapes.basics.functions import timing, pbc, pbc_rect, pbc_cube, nint
@@ -795,7 +795,7 @@ class DCDTrajectory(Trajectory):
         else:
             raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
 
-        # try to assing atom masses to their elements' masses
+        # try to assign atom masses to their elements' masses
         if self.tryMassElems:
             self._molsys.setMassElems()
 
@@ -813,8 +813,8 @@ class DCDTrajectory(Trajectory):
                             atom_idx += 1
                         # make molecule whole, update COM & COG
                         # and re-apply PBC molecule-wise
-                        mol.updateRvecs(box=scaledBox, isMolPBC=is_MolPBC)
-                        #mol.refresh(box=Vec3(*cbox), isMolPBC=is_MolPBC)
+                        mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
+            # self._molsys.refresh()
         else:
             print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
                   f"box shift = {hbox}")
@@ -827,9 +827,9 @@ class DCDTrajectory(Trajectory):
                         for atom in mol:
                             atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx]) - hbox))
                             atom_idx += 1
-                        # AB: keep original (atom-wise?) PBC intact
-                        mol.updateRvecs() #box=scaledBox)
-                        #mol.refresh(box=lscale*(Vec3(*cbox)))
+                        # AB: keep original atom-wise PBC intact
+                        mol.refresh()  # box=scaledBox)
+            # self._molsys.refresh()
 
         return self._molsys
     # end of update_molsys()

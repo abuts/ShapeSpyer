@@ -39,32 +39,21 @@ TEST PASSED for output file 'DPPC_CG_conf_gro2.pdb'
 removed 'DPPC_CG_conf_gro2.pdb'
 removed 'convert_aa2cg_gro2pdb.log'
 
-> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
-Out-files to check: DPPC_CG_traj.pdb DPPC_CG_traj.dcd
-Log-file  to check: convert_aa2cg_dcd.log
+Out-files to check: DPPC-wTIP3_3frames_cg4-dmax3.5.pdb DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
+Log-file  to check: convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
-TEST PASSED for output file 'DPPC_CG_traj.pdb'
-removed 'DPPC_CG_traj.pdb'
-TEST PASSED for output file 'DPPC_CG_traj.dcd'
-removed 'DPPC_CG_traj.dcd'
-removed 'convert_aa2cg_dcd.log'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
+removed 'convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log'
 
-> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+> namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
-Out-files to check: DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd
-Log-file  to check: convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
-
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb'
-removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb'
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd'
-removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd'
-removed 'convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log'
-
-> namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
-
-Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat W_WCG.dat
-Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat WCG_TIP3.dat
+Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
 TEST PASSED for output file 'C1A_DPPC.dat'
 removed 'C1A_DPPC.dat'
@@ -82,8 +71,8 @@ TEST PASSED for output file 'C4A_DPPC.dat'
 removed 'C4A_DPPC.dat'
 TEST PASSED for output file 'C4B_DPPC.dat'
 removed 'C4B_DPPC.dat'
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat'
-removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
 TEST PASSED for output file 'GL1_DPPC.dat'
 removed 'GL1_DPPC.dat'
 TEST PASSED for output file 'GL2_DPPC.dat'
@@ -92,9 +81,9 @@ TEST PASSED for output file 'NC3_DPPC.dat'
 removed 'NC3_DPPC.dat'
 TEST PASSED for output file 'PO4_DPPC.dat'
 removed 'PO4_DPPC.dat'
-TEST PASSED for output file 'W_WCG.dat'
-removed 'W_WCG.dat'
-removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log'
+TEST PASSED for output file 'WCG_TIP3.dat'
+removed 'WCG_TIP3.dat'
+removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log'
 
 > convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
 
@@ -107,13 +96,13 @@ TEST PASSED for output file 'SDS80_3frames_cg.dcd'
 removed 'SDS80_3frames_cg.dcd'
 removed 'convert_aa2cg_SDS80_3frames_dcd.log'
 
-> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
-Out-files to check: SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd
-Log-file  to check: convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+Out-files to check: SDS80-wM_3frames_cg4.gro SDS80-wM_3frames_cg4.dcd
+Log-file  to check: convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
-TEST PASSED for output file 'SDS80-wM_3frames_cg46_nowcl.gro'
-removed 'SDS80-wM_3frames_cg46_nowcl.gro'
-TEST PASSED for output file 'SDS80-wM_3frames_cg46_nowcl.dcd'
-removed 'SDS80-wM_3frames_cg46_nowcl.dcd'
-removed 'convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log'
+TEST PASSED for output file 'SDS80-wM_3frames_cg4.gro'
+removed 'SDS80-wM_3frames_cg4.gro'
+TEST PASSED for output file 'SDS80-wM_3frames_cg4.dcd'
+removed 'SDS80-wM_3frames_cg4.dcd'
+removed 'convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log'

@@ -381,6 +381,9 @@ class MolecularSystem(object):
         # elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
         # elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
 
+        cgw_ecsl = dict(WCG=-6.708, O4H8=-6.708)
+        cgw_mass = dict(WCG=72.0, O4H8=72.0)
+
         elems_csl = Chemistry.ecsl
         elems_sld = Chemistry.esld
         elem_mass = { elem : Chemistry.etable[elem]["mau"]
@@ -403,8 +406,13 @@ class MolecularSystem(object):
                     for atm in mol.items:
                         sys_anames.append(atm.getName())
                         if is_cg:
-                            atoms_mass.update({atm.getName() : atm.getMass()})
-                            atoms_ecsl.update({atm.getName() : atm.getElemCSL()})
+                            if atm.getName() in cgw_mass.keys():
+                                atoms_mass.update({atm.getName() : cgw_mass[atm.getName()]})
+                                if atm.getName() in cgw_ecsl.keys():
+                                    atoms_ecsl.update({atm.getName() : cgw_ecsl[atm.getName()]})
+                            else:
+                                atoms_mass.update({atm.getName() : atm.getMass()})
+                                atoms_ecsl.update({atm.getName() : atm.getElemCSL()})
                         else:
                             atoms_mass.update({atm.getElems()[0] : atm.getMass()})
                             atoms_ecsl.update({atm.getElems()[0] : atm.getElemCSL()})
@@ -494,7 +502,7 @@ class MolecularSystem(object):
         if len(mol_not_found) > 0:
             print(f"{self.__class__.__name__}.Densities(): "
                   f"Unrecognised molecules "
-                  f"{mol_not_found} in requested molecule list {clist} "
+                  f"{mol_not_found} in requested molecule list {clist} / {sys_mnames}"
                   f"- skipping calculation ...")
             return None
 

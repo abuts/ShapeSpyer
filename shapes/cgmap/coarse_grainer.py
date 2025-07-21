@@ -38,13 +38,15 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 import sys, os
+import time
+from itertools import combinations
+
 #import json
-from pathlib import Path
+#from pathlib import Path
 import numpy as np
-from typing import List, Optional, Dict, Any, Tuple
 
 from shapes.basics.globals import TINY
-from shapes.basics.functions import timing #, pbc, pbc_rect, pbc_cube
+from shapes.basics.functions import timing, sec2hms, pbc  # , pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -58,7 +60,8 @@ from shapes.cgmap.martini_converter import MartiniMapConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
 from shapes.ioports.ioframe import Frame, CellParameters
-from shapes.cgmap.watercg import cluster_molset #, get_water_atom_indices_global,
+# from shapes.cgmap.watercg import water_cg_molset  # water_beads
+
 
 class CoarseGrainer(object):
     """
@@ -72,7 +75,7 @@ class CoarseGrainer(object):
         Optional: Path to .itp file containing bond and angle specs to supplement .map file.
     """
 
-    def __init__(self, fpath_map: str, fpath_itp: Optional[str] = None) -> None:
+    def __init__(self, fpath_map: str, fpath_itp: str = None) -> None:
         if len(fpath_map) < 5:
             sys.exit(
                 f"CoarseGrainer:: ERROR: "
@@ -159,11 +162,13 @@ class CoarseGrainer(object):
             wname = water_pars["name"]  # .get('name', 'TIP3')
             if wname:
                 res_names.append(wname)
-                water_pars["dmax"] *= 10.0
+                if water_pars["dmax"] < 1.0:
+                    # convert to Angstroms since CG-ing is done on original DCD coordinates
+                    water_pars["dmax"] *= 10.0
 
         print(f"Reading residues {res_names} from file {fpath_ref}...")
 
-        frames: List[Frame] = []
+        frames = []
 
         if fpath_trj.endswith(".dcd"):
 
@@ -254,17 +259,19 @@ class CoarseGrainer(object):
                 f"Empty name of structure file - use either .gro or .pdb file!"
             )
 
-        remarks: List[str] = []
-        molsets: List[MoleculeSet] = []
+        remarks = []
+        molsets = []
         box = []
-        res_names: List[str] = list(self.mapper.get_all_residues())
+        res_names = list(self.mapper.get_all_residues())
 
         wname = ""
         if water_pars:
             wname = water_pars["name"]  # .get('name', 'TIP3')
             if wname:
                 res_names.append(wname)
-                water_pars["dmax"] *= 10.0
+                if water_pars["dmax"] < 1.0:
+                    # convert to Angstroms since CG-ing is done on original DCD coordinates
+                    water_pars["dmax"] *= 10.0
 
         print(f"Reading residues {res_names} from file {fpath_inp}...")
 
@@ -306,8 +313,8 @@ class CoarseGrainer(object):
 
     @timing
     def create_cg_system(self,
-                         molsets: List[MoleculeSet],
-                         box: Vec3,
+                         molsets: list = None,
+                         box: Vec3 = None,
                          wpars: dict = None,
                          ) -> MolecularSystem:
         """
@@ -348,13 +355,13 @@ class CoarseGrainer(object):
 
         box = Vec3(*box)
 
-        cg_molsets: List[MoleculeSet] = []
+        cg_molsets = []
         for molset in molsets:
             if molset[0].name == wname:
                 continue
             mcount = 0
             ncount = 0
-            cg_molset = MoleculeSet(0, name=f"CG_{molset.name}", type="output")
+            cg_molset = MoleculeSet(0, name=f"{molset.name}_CG", type="output")
             for molecule in molset:
                 if self.mapper.is_valid_residue(molecule.name):
                     cg_mol = self._coarse_grain_molecule(molecule, molecule.name)
@@ -377,7 +384,7 @@ class CoarseGrainer(object):
                                                f"inconsistent isElemCSL state!"
                                                f"({self.isElemCSL} -> {isElemCSL})!")
 
-                    cg_mol.updateRvecs(box=box, isMolPBC=True)
+                    cg_mol.refresh(box=box, isMolPBC=True)
                     cg_molset.addItem(cg_mol)
             if len(cg_molset) > 0:
                 cg_molsets.append(cg_molset)
@@ -394,33 +401,14 @@ class CoarseGrainer(object):
         #     lscale_out = 0.1 if out_is_gro else 1.0
         # self._write_output(cg_molsets, box, fpath_out, lscale_out)
 
-        if wname:
-            box_out = [box[0], box[1], box[2]]
-            wbeads_coords = cluster_molset(
-                box_out,
-                wmolset=molsets[windx],
-                wpars=wpars, 
-            )
-
+        if wname and windx > -1:
             # Create CG water molset to write the reference structure
-            wbeads_molset = MoleculeSet(name="CG_Water", type="output")
-
-            # Create water molecules and add them to the wbeads_molset
-            for i, wbead_coord in enumerate(wbeads_coords):
-                wbead_atom = Atom(
-                    aname="W",
-                    atype="W",
-                    aindx=i,
-                    arvec=wbead_coord,
-                )
-                water_bead = Molecule(
-                    aindx=i,
-                    aname="WCG",
-                    atype="WCG",
-                )
-                water_bead.addItem(wbead_atom)
-                water_bead.updateRvecs()
-                wbeads_molset.addItem(water_bead)
+            # wbeads_molset = MoleculeSet(name="Water_CG", type="WCG")
+            wbeads_molset = self.water_cg_molset(
+                wmolset=molsets[windx],
+                wpars=wpars,
+                box=box,
+            )
 
             # Append water molset to CG system
             cg_molsets.append(wbeads_molset)
@@ -430,8 +418,8 @@ class CoarseGrainer(object):
         )
     # end of CoarseGrainer.create_cg_system()
 
-    def _update_coordinates(self, molsets: List[MoleculeSet],
-                            coordinates: np.ndarray) -> None:
+    def _update_coordinates(self, molsets: list = None,
+                            coordinates: np.ndarray = None) -> None:
         atom_idx = 0
         for molset in molsets:
             for mol in molset:
@@ -445,12 +433,11 @@ class CoarseGrainer(object):
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
         box = Vec3(*cell_params.get_dimensions())  # list(cell_params.get_dimensions())
-        cg_coords: List[List[float]] = []
+        cg_coords = []
         for molset in cg_molsys.items:
             for mol in molset:
-                #mol.getRvecs(isupdate=True)
-                mol.applyPBC(box)
                 for atom in mol:
+                    atom.setRvec(atom.getRvecPBC(Vec3(*box)))
                     coords = atom.getRvec().arr3()
                     cg_coords.append(coords)
 
@@ -464,7 +451,7 @@ class CoarseGrainer(object):
     # end of CoarseGrainer._create_frame()
 
     def _write_output(self, cg_molsys: MolecularSystem,
-                      box: List, fpath_out: str, lscale_out: float) -> None:
+                      box: list, fpath_out: str, lscale_out: float) -> None:
         box_out = box.copy()
         if fpath_out.endswith(".gro"):
             writer  = groFile(fpath_out, fmode="w")
@@ -638,8 +625,10 @@ class CoarseGrainer(object):
 
             # Molecule.getRvec(isupdate=True) updates Molecule's mass
             # while updating its COM and COG
-            bead_rvec = bead_mol.getRvec(isupdate=True)
+            bead_mol.refresh()
+            bead_rvec = bead_mol.getRvec() #isupdate=True)
             bead_mass = bead_mol.getMass()
+            # bead_charge = bead_mol.getCharge() # the charge comes from mapping!
             cg_atom = Atom(bead_name, bead_type, bead_mass, bead_charge, i, bead_rvec)
 
             # AB: set elements and CSL for the bead
@@ -685,6 +674,220 @@ class CoarseGrainer(object):
         # print(f"\nCreated CG {cg_mol}\n")
         return cg_mol
     # end of coarse_grain_molecule()
+
+    def water_cg_molset(self,
+                        wmolset: MoleculeSet = None,
+                        wpars: dict = None,
+                        box: list or Vec3 = None
+                        ) -> MoleculeSet:  # (list[float], list[Vec3]):
+
+        def unique_groups(all_groups, n_points):
+            """
+            Given a list of all valid molecule groups (indices),
+            select a subset where no molecule repeats.
+            Greedy approach: linear in number of groups.
+
+            Parameters
+            ----------
+            all_groups: array-like[array-like[int]]
+                Valid groups of molecule indices obtained by neighbour-list search
+            n_points: int
+                Total number of points (molecule COM's)
+
+            Returns
+            -------
+            selected_groups: array-like[array-like]
+                List of unique non-overlapping groups
+            """
+            selected_groups = []
+            used = [False] * n_points
+            for group in all_groups:
+                if all(not used[i] for i in group):
+                    selected_groups.append(group)
+                    for i in group:
+                        used[i] = True
+            return selected_groups
+        # end of unique_groups()
+
+        def compact_unique_groups(all_groups, points, box, nmax=3, mode='avr'):
+            """
+            Collect unique molecule groups, sorted out by their compactness,
+            where the selection criterion is based on either average (default)
+            or maximum distance between the molecules in a group.
+
+            Parameters
+            ----------
+            all_groups: array-like[array-like[int]]
+                Valid groups of molecule indices obtained by neighbour-list search
+            points: array-like[array-like[float]]
+                The total list of points (N x 3-vectors)
+            mode: str
+                'avr' or 'max' - scoring mode for group selection
+
+            Returns
+            -------
+            selected_groups: array-like[array-like[int]]
+                List of unique groups overlapping by one member at most
+            """
+
+            def score_group(points, group, box, mode='avr'):
+                """
+                Score a molecule group by average or maximum pairwise distance.
+                """
+                dists = [np.linalg.norm(pbc(points[i] - points[j], box))
+                         for i, j in combinations(group, 2)]
+                return sum(dists) / len(dists) if mode == 'avr' else max(dists)
+                # return max(dists) if mode == 'max' else sum(dists) / len(dists)
+
+            scored_groups = [(group, score_group(points, group, box, mode))
+                             for group in all_groups]
+            scored_groups.sort(key=lambda x: x[1])  # sort by score (lower = tighter)
+
+            selected_groups = []
+            selected_scores = []
+            used = [False] * len(points)
+            for group, score in scored_groups:
+                num_used = [used[i] for i in group].count(True)
+                # AB: do not allow overlaps by shared neighbours
+                # if all(not used[i] for i in group):
+                # AB: allow for 'overlaps' by less than nmax shared neighbours
+                if num_used < nmax:
+                    selected_groups.append(group)
+                    selected_scores.append(score)
+                    for i in group:
+                        used[i] = True
+
+            return selected_groups, selected_scores
+        # end of compact_unique_groups()
+
+        if wmolset is None:
+            raise ValueError("Invalid input for water MoleculeSet: {wmolset}")
+        if wpars is None:
+            raise ValueError("Invalid input for water parameters: {wpars}")
+
+        wresname = wpars["name"]
+        wnmap = wpars["nmap"]
+        nmap1 = wpars["nmap"] - 1
+        wdmax = wpars["dmax"]
+        nbmax = wpars["nmax"]
+
+        box = Vec3(*box)
+
+        # AB: restore whole water molecules and put their COMs back into the cell
+        wmolset.refresh(box=box, isMolPBC=True)
+
+        print(f"\nwater_beads_coords(): Searching for neighbours "
+              f"in molset {wresname}: wdmax = {wdmax}, nbmax = {nbmax} ...", flush=True)
+
+        # AB: collect neighbour-list for each water molecule (within cutoff = wdmax)
+        # mnbrs = wmolset.findNeighbours(box, dmax=wdmax, nmax=50)  # ultimate test for debugging!
+        # mnbrs = wmolset.findNeighboursSSD(box, dmax=wdmax, nmax=50)
+        mnbrs = wmolset.findNeighboursKDT(box, dmax=wdmax, nmax=nbmax)
+        nnbrs = [len(nbr) for nbr in mnbrs]
+        minnbs = min(nnbrs)
+        nminnb = nnbrs.count(minnbs)
+        maxnbs = max(nnbrs)
+        nmaxnb = nnbrs.count(maxnbs)
+        # counts = []
+        # for nc in range(minnbs, maxnbs + 1):
+        #     #num = min(nnbrs.count(nc),21)
+        #     num = nnbrs.count(nc)
+        #     if num > 0:
+        #         counts.append((nc, num))
+        print(f"\nwater_beads_coords(): Neighbours' stats for wmolset:"
+              f"\n min = {minnbs} ({nminnb}), "
+              f"max = {maxnbs} ({nmaxnb}), "
+              f"avr = {sum(nnbrs) / len(mnbrs)}; "
+              f"dmax = {wdmax}\n", flush=True)  # counts = {counts}\n", flush=True)
+
+        stime = time.time()
+        nnbs = [list(annb) for annb in mnbrs]
+        Vecs = wmolset.getMolRcomsArr3()
+        Vmap = wmolset.Vmap
+        Vkeys = Vmap.keys()
+
+        print(f"\nAdded {len(Vmap)} PBC-halo vectors "
+              f"to {wmolset.nitems} original ones")
+
+        groups = []
+        skipped = []
+        ic = 0
+        for i in range(len(Vecs)):
+            vnnb = nnbs[i]
+            for ix, indx in enumerate(vnnb):
+                if indx >= wmolset.nitems:
+                    if str(indx) in Vkeys:
+                        vnnb[ix] = Vmap[str(indx)]
+                    elif ic < 6:
+                        ic += 1
+                        print(f"Index {indx} not found in Vmap!")
+            # skip (peripheral) molecules with less than (nbmax - 1) neighbours
+            # they can still be included as neighbours in clusters seeded on other molecules
+            if len(vnnb) < nbmax - 1:
+                skipped.append(i)
+                continue
+
+            groups.append(vnnb)
+
+        print(f"Found {len(groups)} molecule groups overall ({len(skipped)} excluded) "
+              f"in {sec2hms(time.time() - stime)}")
+
+        stime = time.time()
+        unique_groups = unique_groups(groups, wmolset.nitems)
+        print(f"Found {len(unique_groups)} unique non-overlapping molecule groups "
+              f"in {sec2hms(time.time() - stime)}")
+
+        stime = time.time()
+        compact_groups, group_scores = compact_unique_groups(groups, Vecs, box, nbmax - 1, mode='avr')
+        print(f"Found {len(compact_groups)} unique compact molecule groups "
+              f"with min/max scores = {min(group_scores)} / {max(group_scores)} "
+              f"in {sec2hms(time.time() - stime)}")
+
+        bead_number = wmolset.nitems // wnmap
+        if bead_number > len(compact_groups):
+            print(f"\nWARNING: number of molecule groups found "
+                  f"{len(compact_groups)} < {bead_number} "
+                  f"(the expected CG bead number)!\n")
+        max_score_indx = group_scores.index(max(group_scores))
+        if max(group_scores) > wdmax:
+            max_score_indx = min(group_scores.index(max(group_scores)),
+                                 bead_number - 1)
+            print(f"Group {max_score_indx} with the max score: "
+                  f"{compact_groups[max_score_indx]} "
+                  f"-> {group_scores[max_score_indx]}", flush=True)
+
+        bead_groups = compact_groups[:min(bead_number, len(compact_groups))]
+
+        # Create CG water MoleculeSet based on bead_groups
+        wbeads_molset = MoleculeSet(name=wresname + "_WCG", type="WCG")
+
+        for bgrp in bead_groups:
+            bead_atoms = [atom for bidx in bgrp[:wnmap] for atom in wmolset.items[bidx]]
+            aacg_mol = Molecule(aname='WCG',
+                                atype='WCG',
+                                atoms=bead_atoms,
+                                box=box,
+                                isMolPBC=True
+                                )
+            wbead_atom = Atom(
+                aname="WCG",
+                atype="WCG",
+                aindx=i,
+                amass=aacg_mol.getMass(),
+                achrg=0.0,
+                arvec=aacg_mol.getRvec(),
+            )
+            water_bead = Molecule(
+                aindx=i,
+                aname=wresname,
+                atype=wresname + '_CG',
+            )
+            water_bead.addItem(wbead_atom)
+            water_bead.refresh()
+            wbeads_molset.addItem(water_bead)
+
+        return wbeads_molset
+    # end of CoarseGrainer.water_cg_molset()
 
     # def make_cg_system(self, fpath_inp: str, fpath_out: str) -> MolecularSystem:
     #     """

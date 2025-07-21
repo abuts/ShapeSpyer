@@ -81,8 +81,6 @@ Options:
     -n --wnmax <nmax>          Upper cap for water neighbour search
 
     -d --wdmax <dmax>          Cut-off distance for water neighbour search
-
-    --[no]wcl                  Switch [off] minimising total bead clashes
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -153,12 +151,13 @@ def main():
     parser.add_argument(
         "-d", "--wdmax", default=4.7, help="Max distance for water neighbour search"
     )
-    parser.add_argument(
-        "--wcl", action="store_true", help="Minimise total bead clashes"
-    )
-    parser.add_argument(
-        "--nowcl", action="store_true", help="Minimise clashing bead neighbours"
-    )
+    # AB: the options below has been deprecated since the update of the water-CG procedure!
+    # parser.add_argument(
+    #     "--wcl", action="store_true", help="Minimise total bead clashes"
+    # )
+    # parser.add_argument(
+    #     "--nowcl", action="store_true", help="Minimise clashing bead neighbours"
+    # )
 
     args = parser.parse_args()
 
@@ -186,16 +185,11 @@ def main():
             raise Exception("ERROR: wdmax cannot be set < 2.5 A")
         if float(args.wdmax) > 6.0:
             raise Exception("ERROR: wdmax cannot be set > 6.0 A")
-        if args.wcl and args.nowcl:
-            raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"
-                            "at the same time!")
         wpars = {"name": str(args.wname),
                  "nmap": int(args.wnmap),
                  "nmax": int(args.wnmax),
                  "dmax": float(args.wdmax),
-                 "min_clashes": bool(args.wcl)}
-        if args.nowcl:
-            wpars["min_clashes"] = False
+                }
         print(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
 
     # Initialise CoarseGrainer

@@ -26,11 +26,11 @@ import sys, os
 import argparse
 from pathlib import Path
 from numpy import arange, column_stack, sqrt, savetxt
-from numpy import array as npy_array
+from time import time
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
-# from shapes.basics.functions import timing
+from shapes.basics.functions import sec2hms  # timing
 # from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
@@ -110,6 +110,9 @@ def ana_traj(
             wpars = scheme["wpars"]
         if wname:
             res_names.append(wname)
+            if wpars and wpars["dmax"] < 1.0:
+                # convert to Angstroms since CG-ing is done on original DCD coordinates
+                wpars["dmax"] *= 10.0
 
     origin = Vec3()
     if "origin" in scheme_keys:
@@ -181,9 +184,10 @@ def ana_traj(
                 (iframe - scheme["ifirst"]) % scheme["frqncy"] != 0):
                 continue
             nframes += 1
+            stime = time()
 
             print(f"\nProcessing frame {iframe} for {len(res_names)} "
-                  f"residues {res_names} ...\n")
+                  f"residues {res_names} ...\n", flush= True)
 
             box_out = [cell_params.a, cell_params.b, cell_params.c]
             cg_molsys = None
@@ -208,8 +212,9 @@ def ana_traj(
                     molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
                                                    is_MolPBC=True, lscale=0.1)
                     for mset in molsys.items:
-                        for mol in mset.items:
-                            cgobj.set_cgmol_elems(mol)
+                        if wname not in mset.name:
+                            for mol in mset.items:
+                                cgobj.set_cgmol_elems(mol)
             else:
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe],
@@ -222,12 +227,18 @@ def ana_traj(
                         solutes.addItem(mol)
 
             if origin:
+                sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
                                               box=Vec3(*box_out[:3]),
-                                              dmax=1.5,
+                                              dmax=1.5,  # nm
                                               nmax=8)
                 shift = origin - rcom
                 molsys.moveBy(shift)
+                print(f"\nElapsed time moving solutes to the origin: "
+                      f"{sec2hms(time()-sstime)}\n")
+
+            print(f"\nElapsed time preparing the frame for analysis: "
+                  f"{sec2hms(time()-stime)}\n")
 
             area = 0.0
             if den_names:
@@ -236,6 +247,9 @@ def ana_traj(
                     grid[1] = z_mid
                     grid[2] = z_bin
                     area = areas[iframe]
+
+                # if wname:
+                #     res_names.append("WCG")
 
                 histograms.append(
                     molsys.Densities(
@@ -261,6 +275,9 @@ def ana_traj(
 
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
+
+            print(f"\nTotal time working on the frame: "
+                  f"{sec2hms(time()-stime)}\n")
 
         dcd_inp.close()
 
@@ -444,14 +461,6 @@ def main(argv: list[str]):
         "--wdmax", default=4.7,
         help="Max distance for water neighbour search"
     )
-    parser.add_argument(
-        "--wcl", action="store_true",
-        help="Minimise total bead clashes"
-    )
-    parser.add_argument(
-        "--nowcl", action="store_true",
-        help="Minimise clashing bead neighbours"
-    )
 
     args = parser.parse_args()
 
@@ -506,16 +515,11 @@ def main(argv: list[str]):
                 raise Exception("\nERROR: wdmax cannot be set < 2.5 A")
             if float(args.wdmax) > 6.0:
                 raise Exception("\nERROR: wdmax cannot be set > 6.0 A")
-            if args.wcl and args.nowcl:
-                raise Exception("\nERROR: You cannot use both options '--wcl' and '--nowcl'"
-                                "at the same time!")
             wpars = {"name": str(args.wname),
                      "nmap": int(args.wnmap),
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),
-                     "min_clashes": bool(args.wcl)}
-            if args.nowcl:
-                wpars["min_clashes"] = False
+                    }
             print(f"{sname}:: Extra options for CG water:\n{wpars}\n")
                  # f" is_cg = {args.cg} / is_wnmap = {args.wnmap}")
 
@@ -538,14 +542,21 @@ def main(argv: list[str]):
     else:
         origin = [0.,0.,0.]
 
+    grid = None
     dnames = None,
     if not args.dtypes:
         print(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
+        args.grid = None
+        #args.zbin = 0.0
+        # if args.zbin or args.grid:
+        #     raise ValueError(f"\n{sname}:: "
+        #                      f"Either specify --dtypes for density calculations "
+        #                      f"or do not use --grid nor --zbin options.")
     else:
         dnames = list_of_strings(args.dtypes)
         print(f"\n{sname}:: Specified density types: {dnames}\n")
 
-        grid = None
+        # grid = None
         if float(args.zbin) > TINY:
             grid = ['-zmid', '+zmid', args.zbin]
             # grid[0] = '-zmid'
@@ -565,13 +576,6 @@ def main(argv: list[str]):
                              f"Need to specify --grid or --zbin for density calculations!")
         #     grid = [0.0,10.0,0.2]
         #     print(f"\n{sname}:: Using default grid: {grid}")
-
-    if not args.dtypes:
-        raise ValueError(f"\n{sname}:: "
-                         f"Either specify --dtypes for density calculations "
-                         f"or do not use --grid nor --zbin options.")
-        grid = None
-        args.zbin = None
 
     schema = dict(
         ifirst = int(args.begin),

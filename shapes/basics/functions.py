@@ -61,7 +61,7 @@ def timing(func):
         ts = time()
         result = func(*args, **kwargs)
         te = time()
-        print(f"function:{func.__name__}() took: {sec2hms(te-ts)}\n")
+        print(f"function {func.__name__}() took: {sec2hms(te-ts)}\n")
         return result
     return wrap
 

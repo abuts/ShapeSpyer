@@ -2323,7 +2323,7 @@ wheels = [
 
 [[package]]
 name = "shapespyer"
-version = "0.3.0"
+version = "0.2.0.dev1"
 source = { editable = "." }
 dependencies = [
     { name = "docopt" },
@@ -2338,7 +2338,7 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-extra = [
+cg = [
     { name = "mdtraj", version = "1.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "mdtraj", version = "1.11.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
@@ -2361,14 +2361,14 @@ requires-dist = [
     { name = "docopt", specifier = ">=0.6.2" },
     { name = "jupyter", specifier = ">=1.1.1" },
     { name = "matplotlib", specifier = ">=3.8" },
-    { name = "mdtraj", marker = "extra == 'extra'" },
+    { name = "mdtraj", marker = "extra == 'cg'" },
     { name = "numpy", specifier = ">=2.0.2" },
     { name = "pandas", specifier = ">=2.3.0" },
     { name = "psutil", specifier = ">=7.0.0" },
     { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "tqdm", specifier = ">=4.67.1" },
 ]
-provides-extras = ["extra"]
+provides-extras = ["cg"]
 
 [package.metadata.requires-dev]
 dev = [

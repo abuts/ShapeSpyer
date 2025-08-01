@@ -41,7 +41,8 @@ import argparse
 import logging
 import os
 import re
-from typing import Union
+import sys
+from typing import Union, Any
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -60,8 +61,61 @@ logger = logging.getLogger("__main__")
 
 class InputParser(object):
     """
-    Class **InputParser()** - parses and stores the input (arguments and flags) from CLI or Yaml file
+    Class **InputParser()** - parses and stores the input (arguments and flags)
+    from CLI or Yaml file.
     """
+
+    ARGUMENTS: dict[tuple[str, ...], dict[str, Any]] = {
+        ("-y", "--yaml"): {"help": help.YAML},
+        ("-v", "--verbose"): {"action": "store_true", "help": help.VERBOSE,},
+        ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO,},
+        ("-b", "--box"): {"metavar": "IBOX", "help": help.BOXINP,},
+        ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
+        ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
+        ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
+        ("-s", "--shape"): {"help": help.SHAPE},
+        ("-f", "--fill"): {"help": help.FILL},
+        ("-l", "--lring"): {"help": help.LRING},
+        ("-t", "--turns"): {"help": help.TURNS},
+        ("-n", "--nmols"): {"help": help.NMOLS},
+        ("--layers",): {"help": help.LAYERS},
+        ("--nside",): {"help": help.NSIDE},
+        ("--zsep",): {"help": help.ZSEP},
+        ("-m", "--molids"): {"help": help.MOLIDS},
+        ("-r", "--rnames"): {"help": help.RNAMES},
+        ("-c", "--cavr"): {"help": help.CAVR},
+        ("--dmin",): {"help": help.DMIN},
+        ("--ldpd",): {"help": help.LDPD},
+        ("--origin",): {"help": help.ORIGIN},
+        ("--offset",): {"help": help.OFFSET},
+        ("--alpha",): {"help": help.ALPHA},
+        ("--theta",): {"help": help.THETA},
+        ("--sbuff",): {"help": help.SBUFF},
+        ("--fxz",): {"action": "store_true", "help": help.FLATTEN,},
+        ("--rev",): {"action": "store_true", "help": help.REVERSE,},
+        ("--frc",): {"help": help.FRC},
+        ("--mint",): {"help": help.MINT},
+        ("--mext",): {"help": help.MEXT},
+        ("--nl",): {"help": help.NL},
+        ("--nx",): {"help": help.NX},
+        ("--ny",): {"help": help.NY},
+        ("--nz",): {"help": help.NZ},
+        ("--dbkinks",): {"help": help.DBKINKS},
+        ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
+        ("--dnames",): {"help": help.DNAMES},
+    }
+    SHAPE_ARGS = [
+        "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--shape", 
+        "--fill", "--lring", "--turns", "--nmols", "--layers", "--nside", "--zsep", 
+        "--molids", "--rnames", "--cavr", "--dmin", "--ldpd", "--origin", "--offset", 
+        "--alpha", "--theta", "--sbuff", "--fxz", "--rev", "--frc", "--mint", "--mext", 
+        "--nl", "--nx", "--ny", "--nz",] # fmt: skip
+    SMILES_ARGS = [
+        "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
+        "--rnames", "--dbkinks", "--origin", "--alignz",] # fmt: skip
+    DENSITIES_ARGS = [
+        "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
+        "--rnames", "--dnames", "--cavr",] # fmt: skip
 
     @staticmethod
     def list_of_strings(arg: str) -> list[str]:
@@ -101,13 +155,12 @@ class InputParser(object):
 
         return top_list
 
-    @staticmethod
-    def _make_parser(argv: list[str]) -> argparse.ArgumentParser:
+    def _make_parser(self, argv: list[str]) -> argparse.ArgumentParser:
         sname = os.path.basename(argv[0])
 
         if len(argv) - 1 < 1:
             # AB: print help page if no arguments are given
-            argv.append('-h')
+            argv.append("-h")
         #     raise ValueError("At least one option is expected!\n")
 
         hlp = help()
@@ -127,49 +180,20 @@ class InputParser(object):
         )
 
         parser.add_argument("sname")
-        parser.add_argument("-y", "--yaml", help=hlp.YAML)
-        parser.add_argument(
-            "-v", "--verbose", action="store_true", help=hlp.VERBOSE
-        )
-        parser.add_argument("-d", "--dio", metavar="IODIR", help=hlp.DIRIO)
-        parser.add_argument("-b", "--box", metavar="IBOX", help=hlp.BOXINP)
-        parser.add_argument("-i", "--inp", metavar="IFILE", help=hlp.FINAME)
-        parser.add_argument("-o", "--out", metavar="ONAME", help=hlp.FONAME)
-        parser.add_argument("-x", "--xout", metavar="OEXT", help=hlp.FOEXT)
-        parser.add_argument("-s", "--shape", help=hlp.SHAPE)
-        parser.add_argument("-f", "--fill", help=hlp.FILL)
-        parser.add_argument("-l", "--lring", help=hlp.LRING)
-        parser.add_argument("-t", "--turns", help=hlp.TURNS)
-        parser.add_argument("-n", "--nmols", help=hlp.NMOLS)
-        parser.add_argument("--layers", help=hlp.LAYERS)
-        parser.add_argument("--nside", help=hlp.NSIDE)
-        parser.add_argument("--zsep", help=hlp.ZSEP)
-        parser.add_argument("-m", "--molids", help=hlp.MOLIDS)
-        parser.add_argument("-r", "--rnames", help=hlp.RNAMES)
-        parser.add_argument("-c", "--cavr", help=hlp.CAVR)
-        parser.add_argument("--dmin", help=hlp.DMIN)
-        parser.add_argument("--ldpd", help=hlp.LDPD)
-        parser.add_argument("--origin", help=hlp.ORIGIN)
-        parser.add_argument("--offset", help=hlp.OFFSET)
-        parser.add_argument("--alpha", help=hlp.ALPHA)
-        parser.add_argument("--theta", help=hlp.THETA)
-        parser.add_argument("--sbuff", help=hlp.SBUFF)
-        parser.add_argument("--fxz", action="store_true", help=hlp.FLATTEN)
-        parser.add_argument("--rev", action="store_true", help=hlp.REVERSE)
-        parser.add_argument("--frc", help=hlp.FRC)
-        parser.add_argument("--mint", help=hlp.MINT)
-        parser.add_argument("--mext", help=hlp.MEXT)
-        parser.add_argument("--nl", help=hlp.NL)
-        parser.add_argument("--nx", help=hlp.NX)
-        parser.add_argument("--ny", help=hlp.NY)
-        parser.add_argument("--nz", help=hlp.NZ)
 
-        # parser.add_argument("--shift", type=str, default="",
-        #                     help=hlp.OFFSET) #"initial azimuth for each molecule in degrees {0.0*}")
+        selected_args = {}
+        if sname == "shape_structure.py" or sname == "shape":
+            selected_args = self.SHAPE_ARGS
+        elif sname == "smiles.py" or sname == "smiles":
+            selected_args = self.SMILES_ARGS
+        elif sname == "densities.py" or sname == "densities":
+            selected_args = self.DENSITIES_ARGS
 
-        # AB: deprecated - pitched 'band' = rod with a spiral pitch between turns
-        # parser.add_argument("--tstep", type=int, default=1,
-        #                    help=hlp.TSTEP) #"number of 'steps' (open rings) per 'turn' in a 'rod' or a pitched 'band' {1*}")
+        for arg in selected_args:
+            for name_or_flags, kwargs in self.ARGUMENTS.items():
+                if arg in name_or_flags:
+                    parser.add_argument(*name_or_flags, **kwargs)
+                    continue
 
         return parser
 
@@ -185,6 +209,10 @@ class InputParser(object):
         """
         parser = self._make_parser(argv)
         args = parser.parse_args(argv)
+        # AK: args may contain different sets of attributes depending on the script that
+        # was called, so we have to check args via getattr(obj, attr_name, default) 
+        # instead of the usual obj.attr_name to ensure parseCLI working if the attribute
+        # was not created. Use obj.attr_name if option is required for all scripts.
 
         if args.verbose:
             logger.setLevel(logging.DEBUG)
@@ -216,15 +244,9 @@ class InputParser(object):
                 options.output.path = dio[1]
 
             logger.debug(
-                f"Got inp_path = '{options.input.path}'; out_path = '{options.output.path}'"
+                f"Got inp_path = '{options.input.path}';"
+                f" out_path = '{options.output.path}'"
             )
-
-        if args.box:
-            raise NotImplementedError(
-                "Box attribute of InputOptions is not used anywhere"
-            )
-            options.shape.inpbox = True
-            options.input.box = args.box.strip()
 
         if args.inp:
             options.input.file = args.inp.strip()
@@ -262,10 +284,17 @@ class InputParser(object):
             options.output.ext = args.xout.strip().lower()
             options.output.must_add_suffixes = True
 
-        if args.shape:
+        if getattr(args, "box", False):
+            raise NotImplementedError(
+                "Box attribute of InputOptions is not used anywhere"
+            )
+            options.shape.inpbox = True
+            options.input.box = args.box.strip()
+
+        if getattr(args, "shape", False):
             options.shape.type = ShapeType(args.shape.rstrip())
 
-        if args.fill:
+        if getattr(args, "fill", False):
             try:
                 options.shape.fill = Fill[args.fill.rstrip().upper()]
             except KeyError:
@@ -274,41 +303,40 @@ class InputParser(object):
                     "(shape filling algo) - using default"
                 )
 
-        if args.turns:
+        if getattr(args, "turns", False):
             options.shape.turns = int(args.turns.strip())
 
-        if args.molids:
+        if getattr(args, "molids", False):
             options.molecule.ids = self.list_of_abs_ints(args.molids)
 
-        if args.rnames:
+        if getattr(args, "rnames", False):
             options.molecule.names = self.list_of_strings(args.rnames)
 
-        if args.cavr:
+        if getattr(args, "cavr", False):
             options.shape.cavr = self.list_of_floats(args.cavr)
 
-        if args.dmin:
+        if getattr(args, "dmin", False):
             options.shape.dmin = self.list_of_floats(args.dmin)
-            # options.shape.dmin = float(args.dmin)
 
-        if args.lring:
+        if getattr(args, "lring", False):
             options.shape.lring = int(args.lring.strip())
 
-        if args.nmols:
+        if getattr(args, "nmols", False):
             options.shape.nmols = int(args.nmols.strip())
 
-        if args.nside:
+        if getattr(args, "nside", False):
             options.membrane.nside = abs(int(args.nside))
 
-        if args.zsep:
+        if getattr(args, "zsep", False):
             options.membrane.zsep = abs(float(args.zsep))
 
-        if args.layers:
+        if getattr(args, "layers", False):
             options.shape.layers = self.list_of_floats(args.layers)
 
-        if args.ldpd:
+        if getattr(args, "ldpd", False):
             options.shape.ldpd = float(args.ldpd)
 
-        if args.origin:
+        if getattr(args, "origin", False):
             value = args.origin.strip()
 
             try:
@@ -319,52 +347,61 @@ class InputParser(object):
                     f"the structure origin) - using default: '{Defaults.Shape.ORIGIN}' ..."
                 )
 
-        if args.offset:
+        if getattr(args, "offset", False):
             options.shape.offset = self.list_of_floats(args.offset)
             logger.debug(
                 f"Read-in offset = {args.offset} ({options.shape.offset})"
             )
 
-        if args.alpha:
+        if getattr(args, "alpha", False):
             options.angle.alpha = float(args.alpha.strip())
 
-        if args.theta:
+        if getattr(args, "theta", False):
             options.angle.theta = float(args.theta.strip())
 
-        if args.sbuff:
+        if getattr(args, "sbuff", False):
             options.shape.slv_buff = float(args.sbuff.strip())
 
-        if args.fxz:
+        if getattr(args, "fxz", False):
             options.flag.fxz = args.fxz
 
-        if args.rev:
+        if getattr(args, "rev", False):
             options.flag.rev = args.rev
 
-        if args.frc:
+        if getattr(args, "frc", False):
             options.molecule.fracs = self.list_of_list_of_floats(args.frc)
             logger.info(f"Species' fractions = {options.molecule.fracs}")
 
-        if args.mint:
+        if getattr(args, "mint", False):
             options.molecule.mint = self.list_of_abs_ints(args.mint)
 
-        if args.mext:
+        if getattr(args, "mext", False):
             options.molecule.mext = self.list_of_abs_ints(args.mext)
 
-        if args.nl:
+        if getattr(args, "nl", False):
             nlatt = abs(args.nl.strip())
             options.lattice.nlatx = nlatt
             options.lattice.nlaty = nlatt
             options.lattice.nlatz = nlatt
             logger.warning(f"Nlatt ('{args.nl}') overrides options nx, ny, nz")
 
-        if args.nx and not args.nl:
+        if getattr(args, "nx", False) and not getattr(args, "nl", False):
             options.lattice.nlatx = abs(args.nx.strip())
 
-        if args.ny and not args.nl:
+        if getattr(args, "ny", False) and not getattr(args, "nl", False):
             options.lattice.nlaty = abs(args.ny.strip())
 
-        if args.nz and not args.nl:
+        if getattr(args, "nz", False) and not getattr(args, "nl", False):
             options.lattice.nlatz = abs(args.nz.strip())
+
+        if getattr(args, "dnames", False): 
+            options.shape.density_names = self.list_of_strings(args.dnames)
+
+        if getattr(args, "alignz", False):
+            options.flag.alignz = bool(args.alignz)
+
+        if getattr(args, "dbkinks", False):
+            options.molecule.dbkinks = self.list_of_strings(args.dbkinks)
 
         logger.debug(f"(parse_args):\n{args}\n")
 

@@ -33,12 +33,15 @@ versioning:
     - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_patch/'
       variables:
         VERSION_KEY: 'patch'
+  script:
+    - echo "Detected version bump $VERSION_KEY"
 
 stages:
  - heartbeat
  - test
  - bench
  - build
+ - release
 
 shapes:
   stage: heartbeat
@@ -111,10 +114,15 @@ build:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 release_job:
+  stage: release
   needs: ["build"]
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
   rules:
-    - if: $VERSION_KEY != dev
+    - if: $VERSION_KEY != "dev"
+  script:
+    - echo "running release_job"
   release:
     tag_name: $(uv version --short)
     name: $(uv version)
+    description: $(uv version)
     ref: '$CI_COMMIT_SHA'

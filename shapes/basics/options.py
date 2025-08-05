@@ -765,7 +765,6 @@ class ShapeType(ValidatedAttrs):
             ShapeName.LAT2: -6,
             ShapeName.LAT3: 7,
             ShapeName.WAVES: -2,
-            ShapeName.SMILES: -1,
             ShapeName.BILAYER: 8,
             ShapeName.MONOLAYER: -8,
         }

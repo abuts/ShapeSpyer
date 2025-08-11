@@ -176,6 +176,13 @@ class MoleculeSet(object):
                 self.name = mol.name
             if self.type == 'empty':
                 self.type = mol.type
+            if self.rvec is None:
+                self.rvec = Vec3()
+                self.rcog = Vec3()
+            self.rvec += mol.getRvec()
+            self.rcog += mol.getRcog()
+            self.mass += mol.getMass()
+            self.chrg += mol.getCharge()
         elif be_verbose:
             print(f"{self.__class__.__name__}.addItem(): Input {mol} does not qualify as "
                   f"Molecule(AtomSet) - skipped (item not added)!")

@@ -82,6 +82,7 @@ class MolecularSystem(object):
             print(f"{self.__class__.__name__}.init(): Input {vbox} for box "
                   f"does not qualify as Vec3() - skipping (box not set)!")
 
+    @timing
     def copy(self):
         """
         **Returns** a new MolecularSet object with the same attributes as `self`
@@ -139,6 +140,7 @@ class MolecularSystem(object):
             self.chrg = sum([ mol.getCharge() for mol in self.items ])
         return self.chrg
 
+    @timing
     def refresh(self, **kwargs) -> None:
         if self.rcog is not None:
             del self.rcog
@@ -159,6 +161,7 @@ class MolecularSystem(object):
             self.rvec /= self.mass
             self.rcog /= float(self.nitems)
 
+    @timing
     def refreshScaled(self, rscale: float = 1.0, **kwargs) -> None:
         if self.rcog is not None:
             del self.rcog
@@ -189,6 +192,7 @@ class MolecularSystem(object):
             self.rvec /= self.mass
             self.rcog /= self.nitems #float(ntot)
 
+    @timing
     def updateRcom(self, **kwargs) -> None:
         if self.rvec is not None:
             del self.rvec
@@ -202,6 +206,7 @@ class MolecularSystem(object):
                 self.rvec += molset.getRcom() * molset.getMass()
             self.rvec /= self.mass
 
+    @timing
     def updateRcomScaled(self, rscale: float = 1.0, **kwargs) -> None:
         if self.rvec is not None:
             del self.rvec
@@ -231,6 +236,7 @@ class MolecularSystem(object):
             self.updateRcomScaled(rscale, **kwargs)
         return self.rvec
 
+    @timing
     def updateRcog(self, **kwargs) -> None:
         if self.rcog is not None:
             del self.rcog
@@ -242,6 +248,7 @@ class MolecularSystem(object):
                 self.rcog += molset.getRcog()
             self.rcog /= float(self.nitems)
 
+    @timing
     def updateRcogScaled(self, rscale: float = 1.0, **kwargs) -> None:
         if self.rcog is not None:
             del self.rcog
@@ -271,6 +278,7 @@ class MolecularSystem(object):
             self.updateRcogScaled(rscale, **kwargs)
         return self.rcog
 
+    @timing
     def updateRvecs(self, **kwargs) -> None: # center of mass
         if self.rvec is not None:
             del self.rvec
@@ -381,8 +389,8 @@ class MolecularSystem(object):
         # elems_csl = dict( D=6.674, H=-3.741, C=6.648, N=9.360, O=5.805, P=5.130, S=2.847 )
         # elems_sld = dict( D=2.823, H=-1.582, C=7.000, N=3.252, O=2.491, P=1.815, S=1.107 )
 
-        cgw_ecsl = dict(WCG=-6.708, O4H8=-6.708)
-        cgw_mass = dict(WCG=72.0, O4H8=72.0)
+        cgw_ecsl = dict(W=-6.708, WF=-6.708, WCG=-6.708, O4H8=-6.708)
+        cgw_mass = dict(W=72.0, WF=72.0, WCG=72.0, O4H8=72.0)
 
         elems_csl = Chemistry.ecsl
         elems_sld = Chemistry.esld
@@ -407,6 +415,12 @@ class MolecularSystem(object):
                         sys_anames.append(atm.getName())
                         if is_cg:
                             if atm.getName() in cgw_mass.keys():
+                                # aname = 'WCG'
+                                # if atm.getName() == 'WF':
+                                #     aname = 'WAF'
+                                # atoms_mass.update({aname : cgw_mass[atm.getName()]})
+                                # if aname in cgw_ecsl.keys():
+                                #     atoms_ecsl.update({aname : cgw_ecsl[atm.getName()]})
                                 atoms_mass.update({atm.getName() : cgw_mass[atm.getName()]})
                                 if atm.getName() in cgw_ecsl.keys():
                                     atoms_ecsl.update({atm.getName() : cgw_ecsl[atm.getName()]})
@@ -500,11 +514,12 @@ class MolecularSystem(object):
 
         mol_not_found = [ mname for mname in clist if mname not in sys_mnames ]
         if len(mol_not_found) > 0:
-            print(f"{self.__class__.__name__}.Densities(): "
-                  f"Unrecognised molecules "
-                  f"{mol_not_found} in requested molecule list {clist} / {sys_mnames}"
-                  f"- skipping calculation ...")
-            return None
+            clist = sys_mnames
+            # print(f"{self.__class__.__name__}.Densities(): "
+            #       f"Unrecognised molecules "
+            #       f"{mol_not_found} in requested molecule list {clist} / {sys_mnames}"
+            #       f"- skipping calculation ...")
+            # return None
 
         # AB: refactor in a better way! - For now just go for 'all'
         # if is_cg:

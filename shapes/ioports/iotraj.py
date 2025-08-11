@@ -799,6 +799,10 @@ class DCDTrajectory(Trajectory):
         if self.tryMassElems:
             self._molsys.setMassElems()
 
+        # is_update_all  = ('ALL' in self.res_names or
+        #                   'All' in self.res_names or
+        #                   'all' in self.res_names )
+
         if is_MolPBC:
             print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
                   f"box shift = {hbox}")
@@ -806,6 +810,7 @@ class DCDTrajectory(Trajectory):
             scaledBox = lscale*(Vec3(*cbox))
             for molset in self._molsys.items:
                 # AB: Only keep a subset of molecules
+                # if is_update_all or molset.items[0].name in self.res_names:
                 if molset.items[0].name in self.res_names:
                     for mol in molset:
                         for atom in mol:
@@ -814,6 +819,10 @@ class DCDTrajectory(Trajectory):
                         # make molecule whole, update COM & COG
                         # and re-apply PBC molecule-wise
                         mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
+                else:
+                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                          f"not in {self.res_names}")
+
             # self._molsys.refresh()
         else:
             print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
@@ -822,6 +831,7 @@ class DCDTrajectory(Trajectory):
             scaledBox = lscale*(Vec3(*cbox))
             for molset in self._molsys.items:
                 # AB: Only keep a subset of molecules
+                # if is_update_all or molset.items[0].name in self.res_names:
                 if molset.items[0].name in self.res_names:
                     for mol in molset:
                         for atom in mol:
@@ -829,6 +839,9 @@ class DCDTrajectory(Trajectory):
                             atom_idx += 1
                         # AB: keep original atom-wise PBC intact
                         mol.refresh()  # box=scaledBox)
+                else:
+                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                          f"not in {self.res_names}")
             # self._molsys.refresh()
 
         return self._molsys

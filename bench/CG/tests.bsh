@@ -89,9 +89,9 @@ ret=$?
 #[[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log"
+echo "> ${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log"
 
-${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
+${OTIME}convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
 ./check_output.bsh "DPPC-wTIP3_3frames_cg4-dmax3.5.pdb DPPC-wTIP3_3frames_cg4-dmax3.5.dcd" "convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log"
 
@@ -123,9 +123,9 @@ ret=$?
 # || exit 0
 
 echo
-echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log"
+echo "> ${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log"
 
-${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
+${OTIME}convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
 ./check_output.bsh "SDS80-wM_3frames_cg4.gro SDS80-wM_3frames_cg4.dcd" "convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log"
 

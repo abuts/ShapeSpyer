@@ -36,12 +36,11 @@ __version__ = "0.2.0 (Beta)"
 
 # from shapes.stage.protovector import Vec3
 from shapes.basics.globals import *
-from math import copysign
-import scipy.spatial.distance as ssd
-
 from functools import wraps
 from time import time
-
+import numpy as np
+import scipy.spatial.distance as ssd
+# from math import copysign
 
 def sec2hms(secs: float = 0.0, is_num: bool = False) -> str or tuple[float]:
     m, s = divmod(secs, 60)
@@ -65,8 +64,14 @@ def timing(func):
         return result
     return wrap
 
-def nint(x: float) -> int :
-    return round(x+copysign(TNST,x))
+def nint(x):
+    return np.rint(x)
+    # return round(x+copysign(TNST,x))
+    # return np.round(x+np.copysign(TNST,x))
+
+def arr3pbc(dvec, box):
+    dvec[:] -= box[:] * np.rint(dvec[:]/box[:])
+    return dvec[:] # - box[:] * np.rint(dvec[:]/box[:])
 
 def pbc_rect(dvec, box):
     dvec[0] -= box[0] * float(nint(dvec[0]/box[0]))

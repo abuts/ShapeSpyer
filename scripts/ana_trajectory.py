@@ -30,6 +30,7 @@ from time import time
 
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
+from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
 # from shapes.basics.mendeleyev import Chemistry
 
@@ -122,7 +123,7 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    # print(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    print(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
 
     grid = None
     if "grid" in scheme_keys:
@@ -221,20 +222,30 @@ def ana_traj(
                                                is_MolPBC=True, lscale=0.1)
 
             solutes = MoleculeSet(sname="Solutes")
+            solnames= ""
             for mset in molsys.items:
-                if mset.name in spc_names or "ALL" in spc_names:
-                    for mol in mset:
-                        solutes.addItem(mol)
+                if (mset.name in spc_names or
+                    "ALL" in spc_names or
+                    "All" in spc_names or
+                    "all" in spc_names):
+                        solnames += "_mset.name"
+                        for mol in mset:
+                            solutes.addItem(mol)
 
             if origin:
+                print(f"\nElapsed time before moving solutes of length {len(solutes.items)} "
+                      f"to the origin = {origin}: "
+                      f"{sec2hms(time()-stime)}\n")
                 sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
-                                              box=Vec3(*box_out[:3]),
+                                              box=Vec3(*box_out[:3]), #*0.1,
+                                              #isMolPBC = False,
                                               dmax=1.5,  # nm
                                               nmax=8)
+                print(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                print(f"\nElapsed time moving solutes to the origin: "
+                print(f"\nElapsed time moving solutes to the origin = {origin}: "
                       f"{sec2hms(time()-sstime)}\n")
 
             print(f"\nElapsed time preparing the frame for analysis: "
@@ -338,16 +349,18 @@ def ana_traj(
         raise ValueError("Unsupported trajectory format (not a .dcd trajectory)!")
 # end of ana_traj()
 
-def list_of_strings(arg: str) -> list[str] or None:
-    from re import sub as re_sub
-    split = re_sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
-    value = None
-    if len(split) > 0:
-        value = [var.strip() for var in split]
-    return value
+# def list_of_strings(arg: str) -> list[str] or None:
+#     from re import sub as re_sub
+#     split = re_sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
+#     value = None
+#     if len(split) > 0:
+#         value = [var.strip() for var in split]
+#     elif isinstance(arg, str):
+#         value = [arg]
+#     return value
 
-def list_of_floats(arg: str) -> list[float]:
-    return [float(x) for x in list_of_strings(arg)]
+# def list_of_floats(arg: str) -> list[float]:
+#     return [float(x) for x in InputParser.list_of_strings(arg)]
 
 def main(argv: list[str]):
     """
@@ -507,7 +520,8 @@ def main(argv: list[str]):
     wname = ""
     wpars = None
     if args.wname:
-        wname = str(args.wname)
+        wname = InputParser.list_of_strings(args.wname)
+        #wname = str(args.wname)
         if args.cg and args.wnmap:
             if int(args.wnmap) > 6 or int(args.wnmap) < 2:
                 raise Exception("\nERROR: wnmap must be in the interval [2,6]")
@@ -515,7 +529,8 @@ def main(argv: list[str]):
                 raise Exception("\nERROR: wdmax cannot be set < 2.5 A")
             if float(args.wdmax) > 6.0:
                 raise Exception("\nERROR: wdmax cannot be set > 6.0 A")
-            wpars = {"name": str(args.wname),
+            # wpars = {"name": str(args.wname),
+            wpars = {"name": wname,  # InputParser.list_of_strings(args.wname),
                      "nmap": int(args.wnmap),
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),
@@ -537,8 +552,8 @@ def main(argv: list[str]):
             raise Exception("Failed to create CoarseGrainer object!")
 
     origin = None
-    if args.origin:
-        origin = list_of_floats(args.origin)
+    if args.origin is not None:
+        origin = InputParser.list_of_floats(args.origin)
     else:
         origin = [0.,0.,0.]
 
@@ -553,7 +568,7 @@ def main(argv: list[str]):
         #                      f"Either specify --dtypes for density calculations "
         #                      f"or do not use --grid nor --zbin options.")
     else:
-        dnames = list_of_strings(args.dtypes)
+        dnames = InputParser.list_of_strings(args.dtypes)
         print(f"\n{sname}:: Specified density types: {dnames}\n")
 
         # grid = None
@@ -564,7 +579,7 @@ def main(argv: list[str]):
             # grid[2] = args.zbin
             print(f"\n{sname}:: Will use Z-grid: {grid}\n")
         elif args.grid:
-            grid = list_of_floats(args.grid)
+            grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
                 # print(f"\n{sname}:: Swapping grid bounds: {grid[0]} <-> {grid[1]} ")
                 grid1   = grid[0]
@@ -581,12 +596,12 @@ def main(argv: list[str]):
         ifirst = int(args.begin),
         frqncy = int(args.freq),
         dnames = dnames, #list_of_strings(args.dtypes),
-        rnames = list_of_strings(args.rnames),
-        snames = list_of_strings(args.snames),
+        rnames = InputParser.list_of_strings(args.rnames),
+        snames = InputParser.list_of_strings(args.snames),
         origin = origin,
         grid  = grid,
         zbin  = float(args.zbin),
-        wname = wname,
+        wname = wname[0],
         cgobj = cg,
         wpars = wpars,
         cgtrj = (args.out is not None),

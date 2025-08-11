@@ -69,9 +69,18 @@ class InputParser(object):
     """
 
     @staticmethod
-    def list_of_strings(arg: str) -> List[str]:
+    # def list_of_strings(arg: str) -> List[str]:
+    #     split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
+    #     return [var.strip() for var in split]
+    def list_of_strings(arg: str) -> list[str] or None:
+        # from re import sub as re_sub
         split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
-        return [var.strip() for var in split]
+        value = None
+        if len(split) > 0:
+            value = [var.strip() for var in split]
+        elif isinstance(arg, str):
+            value = [arg]
+        return value
 
     @classmethod
     def list_of_ints(cls, arg: str) -> List[int]:

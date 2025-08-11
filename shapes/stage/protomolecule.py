@@ -47,7 +47,7 @@ from numpy import array, dot, sum #, cross, random, double
 from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, Pi #, InvM1
-from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
+from shapes.basics.functions import pbc_rect, pbc, arr3pbc #, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatomset import AtomSet
@@ -139,6 +139,7 @@ class Molecule(AtomSet):
         if box is not None:  # AB: restore molecule by 'undoing PBC'
             # dRvecs = [ pbc(self.items[ia+1].getRvec() - self.items[ia].getRvec(), box)
             #              for ia in range(self.nitems-1) ]
+            self.mass = self.items[0].getMass()
             self.rcog = self.items[0].getRvec().copy()
             self.rvec = self.rcog.copy() * self.items[0].getMass()
             acom = self.rcog.copy()
@@ -148,16 +149,11 @@ class Molecule(AtomSet):
             for atom in self.items[1:]:
                 acom += pbc(atom.getRvec()- acom, box)
                 atom.setRvec(acom.copy())
+                self.mass += atom.getMass()
                 self.rcog += atom.getRvec()
                 self.rvec += atom.getRvec() * atom.getMass()
             self.rvec /= self.mass
             self.rcog /= float(self.nitems)
-
-            # mol_mass = sum([atom.mass for atom in self.items])
-            # if (self.mass - mol_mass) > TINY:
-            #     print(f"Molecule.refresh.makeWhole('{self.name}#{self.indx}'): "
-            #           f"Descrepancy in refreshed mass = "
-            #           f"{self.mass} =?= {mol_mass} ")
 
             if isMolPBC:  # AB: put molecule COM back into box if necessary
                 dcom = pbc(self.rvec.copy(), box) - self.rvec
@@ -168,6 +164,33 @@ class Molecule(AtomSet):
                           f"|dRcom-dRcog| = {abs(dcom - dcog)} > {TINY} - FULL STOP!")
         else:
             raise ValueError(f"{self.__class__.__name__}.makeWhole(): ERROR! "
+                             f"box {box} does not qualify as Vec3 - FULL STOP!")
+
+    def unwrapPBC(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
+        if box is not None:  # AB: restore molecule by 'undoing PBC'
+            self.mass = self.items[0].getMass()
+            self.rcog = self.items[0].getRvec().copy()
+            self.rvec = self.rcog.copy() * self.items[0].getMass()
+            acom = self.rcog.copy()
+            for atom in self.items[1:]:
+                # acom += pbc_rect(atom.getRvec()- acom, box)
+                acom += pbc(atom.getRvec()- acom, box)
+                atom.setRvec(acom.copy())
+                self.mass += atom.getMass()
+                self.rcog += atom.getRvec()
+                self.rvec += atom.getRvec() * atom.getMass()
+            self.rvec /= self.mass
+            self.rcog /= float(self.nitems)
+
+            if isMolPBC:  # AB: put molecule COM back into box if necessary
+                dcom = pbc(self.rvec.copy(), box) - self.rvec
+                dcog = pbc(self.rcog.copy(), box) - self.rcog
+                self.moveBy(dcom)
+                if abs(pbc(dcom - dcog, box)) > TINY:
+                    raise ValueError(f"{self.__class__.__name__}.unwrapPBC(): ERROR! "
+                          f"|dRcom-dRcog| = {abs(dcom - dcog)} > {TINY} - FULL STOP!")
+        else:
+            raise ValueError(f"{self.__class__.__name__}.unwrapPBC(): ERROR! "
                              f"box {box} does not qualify as Vec3 - FULL STOP!")
 
     def refresh(self, box: Vec3 = None, isMolPBC: bool = False) -> None:
@@ -184,7 +207,7 @@ class Molecule(AtomSet):
             if box is not None:  # AB: restore molecule by 'undoing PBC'
                 self.mass = sum([ atom.mass for atom in self.items ])
                 self.chrg = sum([ atom.chrg for atom in self.items ])
-                self.makeWhole(box, isMolPBC)
+                self.unwrapPBC(box, isMolPBC)
             else:
                 for atom in self.items:
                     self.mass += atom.getMass()
@@ -198,14 +221,16 @@ class Molecule(AtomSet):
         """
         **Updates two Vec3 objects:** `self.rvec` (COM) and `self.rcog` (COG) in one go.
         """
+        self.mass = 0.0
         self.rvec = Vec3()
         self.rcog = Vec3()
         self.nitems = len(self.items)
         if self.nitems > 0:
             if box is not None:  # AB: restore molecule by 'undoing PBC'
-                self.makeWhole(box, isMolPBC)
+                self.unwrapPBC(box, isMolPBC)
             else:
                 for atom in self.items:
+                    self.mass += atom.getMass()
                     self.rcog += atom.getRvec()
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass

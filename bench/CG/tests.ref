@@ -39,7 +39,7 @@ TEST PASSED for output file 'DPPC_CG_conf_gro2.pdb'
 removed 'DPPC_CG_conf_gro2.pdb'
 removed 'convert_aa2cg_gro2pdb.log'
 
-> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
+> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
 Out-files to check: DPPC-wTIP3_3frames_cg4-dmax3.5.pdb DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
 Log-file  to check: convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
@@ -96,7 +96,7 @@ TEST PASSED for output file 'SDS80_3frames_cg.dcd'
 removed 'SDS80_3frames_cg.dcd'
 removed 'convert_aa2cg_SDS80_3frames_dcd.log'
 
-> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname TIP3 --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
+> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
 Out-files to check: SDS80-wM_3frames_cg4.gro SDS80-wM_3frames_cg4.dcd
 Log-file  to check: convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log

@@ -106,6 +106,7 @@ import sys
 import argparse
 
 from pathlib import Path
+from shapes.basics.input import InputParser
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 
 
@@ -185,7 +186,7 @@ def main():
             raise Exception("ERROR: wdmax cannot be set < 2.5 A")
         if float(args.wdmax) > 6.0:
             raise Exception("ERROR: wdmax cannot be set > 6.0 A")
-        wpars = {"name": str(args.wname),
+        wpars = {"name": InputParser.list_of_strings(args.wname), # str(args.wname),
                  "nmap": int(args.wnmap),
                  "nmax": int(args.wnmax),
                  "dmax": float(args.wdmax),

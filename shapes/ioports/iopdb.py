@@ -375,22 +375,23 @@ class pdbFile(ioFile):
                         self._fio.write("HEADER    " + rems + "\n")
                         nlines += 1
 
-                    if isinstance(box, Vec3) or isinstance(box, list) or isinstance(box, np.ndarray):
+                    obox = box[:]
+                    if isinstance(obox, Vec3) or isinstance(obox, list) or isinstance(obox, np.ndarray):
                         self._fio.write('CRYST1')
                         for i in range(3):
-                            box[i] *= lenscale
-                        if len(box) == 3:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box)) # + "\n")
+                            obox[i] *= lenscale
+                        if len(obox) == 3:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*obox)) # + "\n")
                             self._fio.write("  90.00  90.00  90.00 P 1           1\n")
-                        elif len(box) == 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
-                        elif len(box) > 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
-                            lend = ' '.join(box[6:])
+                        elif len(obox) == 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*obox[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*obox[3:6]))
+                        elif len(obox) > 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*obox[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*obox[3:6]))
+                            lend = ' '.join(obox[6:])
                             self._fio.write(lend + "\n")
-                            #print(f"CRYST for {box} : lend = {lend}")
+                            #print(f"CRYST for {obox} : lend = {lend}")
                         nlines += 1
                     rems = None
                 elif (resid < 10 or (resid < 100 and resid % 10 == 0) or
@@ -411,9 +412,11 @@ class pdbFile(ioFile):
 
                     avec = mols[m][k][i].rvec*lenscale
                     # round tiny negative coordinates up to zero and avoid printing -0.0
-                    rvec = [0.0 if abs(rv) < TINY else rv for rv in avec]
-                    line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),  mols[m][k][i].name) + \
-                    '{:>5} {:>4}'.format(resnm, (resid % 100000)) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]
+                    line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),
+                           mols[m][k][i].name) + \
+                           '{:>5} {:>4}'.format(resnm, (resid % 100000)) + \
+                           ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
 

@@ -159,7 +159,7 @@ class CoarseGrainer(object):
 
         wname = ""
         if water_pars:
-            wname = water_pars["name"]  # .get('name', 'TIP3')
+            wname = water_pars["name"][0]  # .get('name', 'TIP3')
             if wname:
                 res_names.append(wname)
                 if water_pars["dmax"] < 1.0:
@@ -175,7 +175,12 @@ class CoarseGrainer(object):
             # ref_out = os.path.splitext(fpath_out)[0] + '_ref' + ref_cg_ext
             # self.coarse_grain_structure(fpath_ref, ref_out)
 
-            dcd_inp = DCDTrajectory(fpath=fpath_trj, fpath_ref=fpath_ref, mode="r")
+            # dcd_inp = DCDTrajectory(fpath=fpath_trj, fpath_ref=fpath_ref, mode="r")
+            dcd_inp = DCDTrajectory(fpath=fpath_trj,
+                                    fpath_ref=fpath_ref,
+                                    mode="r",
+                                    res_names=res_names,
+                                    tryMassElems=True)
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
                 # print(f"Processing frame {iframe} with {len(molsets)} molsets...")
@@ -266,7 +271,7 @@ class CoarseGrainer(object):
 
         wname = ""
         if water_pars:
-            wname = water_pars["name"]  # .get('name', 'TIP3')
+            wname = water_pars["name"][0]  # .get('name', 'TIP3')
             if wname:
                 res_names.append(wname)
                 if water_pars["dmax"] < 1.0:
@@ -344,7 +349,7 @@ class CoarseGrainer(object):
         windx = -1
         wname = ""
         if wpars:
-            wname = wpars["name"]
+            wname = wpars["name"][0]
             if wname:
                 mol_names = [mols[0].name for mols in molsets]
                 if wname in mol_names:
@@ -765,7 +770,8 @@ class CoarseGrainer(object):
         if wpars is None:
             raise ValueError("Invalid input for water parameters: {wpars}")
 
-        wresname = wpars["name"]
+        wresname = wpars["name"][1]
+        watmname = wpars["name"][-1]
         wnmap = wpars["nmap"]
         nmap1 = wpars["nmap"] - 1
         wdmax = wpars["dmax"]
@@ -863,6 +869,8 @@ class CoarseGrainer(object):
 
         for bgrp in bead_groups:
             bead_atoms = [atom for bidx in bgrp[:wnmap] for atom in wmolset.items[bidx]]
+            # aacg_mol = Molecule(aname='WMP4',
+            #                     atype='WMP4',
             aacg_mol = Molecule(aname='WCG',
                                 atype='WCG',
                                 atoms=bead_atoms,
@@ -870,8 +878,10 @@ class CoarseGrainer(object):
                                 isMolPBC=True
                                 )
             wbead_atom = Atom(
-                aname="WCG",
-                atype="WCG",
+                # aname="W",
+                # atype="P4",
+                aname= watmname, # "WCG",
+                atype= watmname, # "WCG",
                 aindx=i,
                 amass=aacg_mol.getMass(),
                 achrg=0.0,
@@ -880,7 +890,9 @@ class CoarseGrainer(object):
             water_bead = Molecule(
                 aindx=i,
                 aname=wresname,
-                atype=wresname + '_CG',
+                atype=wresname, # + '_CG',
+                # aname='WMP4',  # wresname,
+                # atype='WMP4',  # wresname + '_CG',
             )
             water_bead.addItem(wbead_atom)
             water_bead.refresh()

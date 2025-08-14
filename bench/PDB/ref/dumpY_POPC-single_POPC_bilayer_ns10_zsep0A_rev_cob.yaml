@@ -48,8 +48,8 @@ shape:
   fill: rings0
   layers:
   - 1
-  - 1
-  - 1
+  - 1.0
+  - 1.0
   lring: 3
   nmols: 0
   offset: []

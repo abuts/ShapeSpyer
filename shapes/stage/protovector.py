@@ -168,7 +168,7 @@ class Vec3(list):
         """
         **Returns** a copy (another instance) of the vector with the same coordinates as `self`
         """
-        return Vec3(self[0], self[1], self[2])
+        return Vec3(*self[:])
 
     #def pop(self, __index: int = ...):
     def pop(self, *arg, **kwarg):

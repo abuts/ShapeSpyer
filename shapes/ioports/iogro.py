@@ -556,12 +556,13 @@ class groFile(ioFile):
         # print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
         #       f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
+        obox = Vec3()
         if isinstance(gbox, Vec3):
-            gbox[:3] = gbox[:3]*lenscale
+            obox[:3] = gbox[:3]*lenscale
         else:
-            gbox = Vec3(*gbox[:3])*lenscale
+            obox = Vec3(*gbox[:3])*lenscale
 
-        hbox  = gbox*0.5
+        hbox  = obox*0.5
         ierr  = 0
         nlines = 0
         natms  = 0
@@ -573,16 +574,21 @@ class groFile(ioFile):
                 resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
                 resid += 1
                 if resid == 1:
-                    print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule '{str(resid)+resnm}' "
+                    print(f"{self.__class__.__name__}.writeOutMols(): "
+                          f"Writing molecule '{str(resid)+resnm}' "
                           f"into GRO file '{self._fname}' ...")
                     self._fio.write(rem + "\n")
                     self._fio.write(str(nout) + "\n")
                     nlines += 2
                     rem = None
-                elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
-                    (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
-                    print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
-                          f"to file '" + self._fname + "' ...")
+                elif (resid < 10 or (resid < 100 and resid % 10 == 0) or
+                     (resid < 1000 and resid % 100 == 0) or
+                     (resid < 10000 and resid % 1000 == 0) or
+                     (resid < 100000 and resid % 10000 == 0) or
+                     (resid % 100000 == 0) or resid == mmols):
+                     print(f"{self.__class__.__name__}.writeOutMols(): "
+                           f"Appending molecule '{str(resid)+resnm}' "
+                           f"to file '" + self._fname + "' ...")
 
                 matms = len(mols[m][k])
                 for i in range(matms):
@@ -590,10 +596,10 @@ class groFile(ioFile):
                     natms += 1
                     #iprn = natms % 100000
 
-                    rvec = mols[m][k][i].rvec*lenscale + hbox
+                    # rvec = mols[m][k][i].rvec*lenscale + hbox
                     # round tiny negative coordinates up to zero and avoid printing -0.0
-                    # avec = mols[m][k][i].rvec*lenscale + hbox
-                    # rvec = [0.0 if abs(rv*lenscale) < TINY else rv*lenscale for rv in avec]
+                    avec = mols[m][k][i].rvec*lenscale + hbox
+                    rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]
                     line = '{:>5}{:<5}{:>5}{:>5}'.format((resid % 100000), resnm,
                             mols[m][k][i].name, (natms % 100000)) + \
                             ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
@@ -604,7 +610,7 @@ class groFile(ioFile):
                     #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
 
                 if resid == mmols:
-                    self._fio.write('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*gbox) + "\n")
+                    self._fio.write('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*obox) + "\n")
                     nlines += 1
                     is_fin = True
 

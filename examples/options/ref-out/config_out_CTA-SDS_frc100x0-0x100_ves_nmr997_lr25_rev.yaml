@@ -1,0 +1,68 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  rev: true
+  smiles: false
+  wav: false
+input:
+  base: ../SDS-CTAB/inp/config_smiles_SDS-C10TAB
+  ext: .gro
+  file: ../SDS-CTAB/inp/config_smiles_SDS-C10TAB.gro
+  path: .
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs:
+  - - 100.0
+    - 0.0
+  - - 0.0
+    - 100.0
+  mext:
+  - 0
+  - 0
+  mint:
+  - 40
+  - 38
+  molid: 1
+  molids:
+  - 1
+  names:
+  - CTA
+  - SDS
+  resnm: CTA
+other:
+  ldpd: 0.1
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: config_out
+  ext: .gro
+  file: null
+  isbase: true
+  path: ./out
+shape:
+  fill: rings0
+  layers:
+  - 2
+  - 1.0
+  - 1.0
+  lring: 25
+  nmols: 0
+  offset: []
+  origin: cog
+  radius: 2.0
+  turns: 0
+  type: ves

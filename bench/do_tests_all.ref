@@ -10,6 +10,72 @@ CTA
 
 In NAMD : running tests...
 
+> shape.py -v --dio=inp,. -i GRO_SO4C12_smiles_az.gro -o CLI_GRO_SO4C12_smiles_az -x .gro -s bilayer -r SDS --nside=10 > GRO_SO4C12_smiles_az.log
+Looking for pattern: 'CLI_GRO_SO4C12_smiles_az_SDS*.gro' -> CLI_GRO_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro
+SUFFIX = SDS_bilayer_ns10_zsep0A
+renamed 'GRO_SO4C12_smiles_az.log' -> 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+'inp/input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml' -> './input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+
+> shape.py -v -y input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+
+TEST PASSED
+removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
+removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
+removed 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+removed 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+removed 'input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
+removed 'CLI_YAML.diff'
+
+> shape.py -v --dio=inp,. -i GRO_SO4C12_smiles_az.gro -o CLI_GRO_SO4C12_smiles_az -x .pdb -s monolayer -r SDS --nside=10 > GRO_SO4C12_smiles_az.log
+Looking for pattern: 'CLI_GRO_SO4C12_smiles_az_SDS*.pdb' -> CLI_GRO_SO4C12_smiles_az_SDS*.pdb ...
+CONFOUT = CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb
+SUFFIX = SDS_monolayer_ns10_zsep0A
+renamed 'GRO_SO4C12_smiles_az.log' -> 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+'inp/input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml' -> './input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+
+> shape.py -v -y input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+
+Output file 'ref/YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' not found! - NEW YAML TEST PENDING
+
+
+TEST PASSED
+removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
+removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
+removed 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+removed 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+removed 'input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
+removed 'CLI_YAML.diff'
+
+> shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .gro -s bilayer -r POPC --nside=10 --dmin=0.6 --zsep=4.0 > POPC-single.log
+Looking for pattern: 'CLI_POPC-single_POPC*.gro' -> CLI_POPC-single_POPC*.gro ...
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro
+SUFFIX = POPC_bilayer_ns10_zsep40A_dm6A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+
+> shape.py -v -y input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+
+TEST PASSED
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
+removed 'CLI_YAML.diff'
+
 > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=10 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
 CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb
@@ -32,20 +98,20 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
-function:parse_pdb() took: 0.0538172721862793 sec
+function parse_pdb() took: 0.04946 seconds
 
-function:parse_rtf() took: 0.008205175399780273 sec
+function parse_rtf() took: 0.00829 seconds
 
-function:write_psf() took: 0.6927950382232666 sec
+function write_psf() took: 0.68960 seconds
 
-function:main() took: 0.7609755992889404 sec
+function main() took: 0.75258 seconds
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-function:write_constraintfile() took: 0.05492258071899414 sec
+function write_constraintfile() took: 0.04694 seconds
 
 
 TEST 1 PASSED - min.conf
@@ -59,33 +125,33 @@ removed 'prod_1.conf'
 
 > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s monolayer -r POPC --nside=10 --zsep 2 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zsep2A.pdb
-SUFFIX = POPC_monolayer_ns10_zsep2A
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_monolayer_ns10_zsep2A.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
-'inp/input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml' -> './input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+CONFOUT = CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb
+SUFFIX = POPC_monolayer_ns10_zsep20A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+'inp/input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml' -> './input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
 
-> shape.py -v -y input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml > YAML_POPC-single_POPC_monolayer_ns10_zsep2A.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
+> shape.py -v -y input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml > YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep2A.log'
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep2A.pdb'
-removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
-removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
-removed 'input_POPC-single_POPC_monolayer_ns10_zsep2A.yaml'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep2A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb'
+removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.log'
+removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
+removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+removed 'input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'CLI_YAML.diff'
 
-> namd-setup-psf.py --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb --out POPC_monolayer.psf
-function:parse_pdb() took: 0.04293227195739746 sec
+> namd-setup-psf.py --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb --out POPC_monolayer.psf
+function parse_pdb() took: 0.05752 seconds
 
-function:parse_rtf() took: 0.008162975311279297 sec
+function parse_rtf() took: 0.00845 seconds
 
-function:write_psf() took: 0.6435501575469971 sec
+function write_psf() took: 0.68323 seconds
 
-function:main() took: 0.7000863552093506 sec
+function main() took: 0.75457 seconds
 
 
 TEST PASSED
@@ -1090,23 +1156,23 @@ removed 'CLI_YAML.diff'
 
 > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --zsep=4 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep4A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zsep4A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep4A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb
+SUFFIX = POPC_bilayer_ns12_zsep40A_cob
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
 
-> shape.py -v -y input_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep4A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml'
+> shape.py -v -y input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep4A_cob.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep4A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns12_zsep4A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep4A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep4A_cob.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape.py -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -s bilayer -r POPC --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
@@ -1782,32 +1848,21 @@ TEST PASSED for output file 'DPPC_CG_conf_gro2.pdb'
 removed 'DPPC_CG_conf_gro2.pdb'
 removed 'convert_aa2cg_gro2pdb.log'
 
-> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC_AA_conf.pdb --inp inp/DPPC_AA_traj.dcd --out ./DPPC_CG_traj.dcd  2>&1 > convert_aa2cg_dcd.log
+> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg4-dmax3.5.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
-Out-files to check: DPPC_CG_traj.pdb DPPC_CG_traj.dcd
-Log-file  to check: convert_aa2cg_dcd.log
+Out-files to check: DPPC-wTIP3_3frames_cg4-dmax3.5.pdb DPPC-wTIP3_3frames_cg4-dmax3.5.dcd
+Log-file  to check: convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log
 
-TEST PASSED for output file 'DPPC_CG_traj.pdb'
-removed 'DPPC_CG_traj.pdb'
-TEST PASSED for output file 'DPPC_CG_traj.dcd'
-removed 'DPPC_CG_traj.dcd'
-removed 'convert_aa2cg_dcd.log'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.pdb'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5.dcd'
+removed 'convert_aa2cg4-dmax3.5_DPPC-wTIP3_3frames_dcd.log'
 
-> convert_aa2cg.py -j inp/DPPC_martini_cgmap.json --ref inp/DPPC-wTIP3.pdb --inp inp/DPPC-wTIP3_3frames.dcd --out DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
+> namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
-Out-files to check: DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd
-Log-file  to check: convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log
-
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb'
-removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb'
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd'
-removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd'
-removed 'convert_aa2cg46-dmax3.5_nowcl_DPPC-wTIP3_3frames_dcd.log'
-
-> namd-bilayer-calculate-ndens.py -r ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.pdb -d ref/DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.dcd -s DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
-
-Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat W_WCG.dat
-Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log
+Out-files to check: C1A_DPPC.dat C1B_DPPC.dat C2A_DPPC.dat C2B_DPPC.dat C3A_DPPC.dat C3B_DPPC.dat C4A_DPPC.dat C4B_DPPC.dat DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat GL1_DPPC.dat GL2_DPPC.dat NC3_DPPC.dat PO4_DPPC.dat WCG_TIP3.dat
+Log-file  to check: namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
 TEST PASSED for output file 'C1A_DPPC.dat'
 removed 'C1A_DPPC.dat'
@@ -1825,8 +1880,8 @@ TEST PASSED for output file 'C4A_DPPC.dat'
 removed 'C4A_DPPC.dat'
 TEST PASSED for output file 'C4B_DPPC.dat'
 removed 'C4B_DPPC.dat'
-TEST PASSED for output file 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat'
-removed 'DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl_cell.dat'
+TEST PASSED for output file 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
+removed 'DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat'
 TEST PASSED for output file 'GL1_DPPC.dat'
 removed 'GL1_DPPC.dat'
 TEST PASSED for output file 'GL2_DPPC.dat'
@@ -1835,9 +1890,9 @@ TEST PASSED for output file 'NC3_DPPC.dat'
 removed 'NC3_DPPC.dat'
 TEST PASSED for output file 'PO4_DPPC.dat'
 removed 'PO4_DPPC.dat'
-TEST PASSED for output file 'W_WCG.dat'
-removed 'W_WCG.dat'
-removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg46-dmax3.5_nowcl.log'
+TEST PASSED for output file 'WCG_TIP3.dat'
+removed 'WCG_TIP3.dat'
+removed 'namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log'
 
 > convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80_3frames_cg.dcd 2>&1 > convert_aa2cg_SDS80_3frames_dcd.log
 
@@ -1850,16 +1905,16 @@ TEST PASSED for output file 'SDS80_3frames_cg.dcd'
 removed 'SDS80_3frames_cg.dcd'
 removed 'convert_aa2cg_SDS80_3frames_dcd.log'
 
-> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg46_nowcl.dcd --wname TIP3 --wnmax=6 --wdmax=3.5 --nowcl 2>&1 > convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+> convert_aa2cg.py -j inp/SDS-charm36-martini_cgmap.json --ref inp/SDS80-NAT80-wTIP3.gro --inp inp/SDS80-NAT80-wTIP3_3frames.dcd --out ./SDS80-wM_3frames_cg4.dcd --wname [TIP3,TIP3,WCG] --wnmax=4 --wdmax=3.5 2>&1 > convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
-Out-files to check: SDS80-wM_3frames_cg46_nowcl.gro SDS80-wM_3frames_cg46_nowcl.dcd
-Log-file  to check: convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log
+Out-files to check: SDS80-wM_3frames_cg4.gro SDS80-wM_3frames_cg4.dcd
+Log-file  to check: convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log
 
-TEST PASSED for output file 'SDS80-wM_3frames_cg46_nowcl.gro'
-removed 'SDS80-wM_3frames_cg46_nowcl.gro'
-TEST PASSED for output file 'SDS80-wM_3frames_cg46_nowcl.dcd'
-removed 'SDS80-wM_3frames_cg46_nowcl.dcd'
-removed 'convert_aa2cg46-dmax3.5_nowcl_SDS80_wM_3frames_dcd.log'
+TEST PASSED for output file 'SDS80-wM_3frames_cg4.gro'
+removed 'SDS80-wM_3frames_cg4.gro'
+TEST PASSED for output file 'SDS80-wM_3frames_cg4.dcd'
+removed 'SDS80-wM_3frames_cg4.dcd'
+removed 'convert_aa2cg4-dmax3.5_SDS80_wM_3frames_dcd.log'
 DONE in CG - PASSED...
 
 In CONFIG-dlp : running tests...

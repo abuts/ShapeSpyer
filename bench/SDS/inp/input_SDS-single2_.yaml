@@ -19,7 +19,7 @@ input:
   path: inp
 membrane:
   nside: 10
-  zsep: 0
+  zsep: 0.0
 molecule:
   fracs: []
   mext: []
@@ -48,12 +48,12 @@ shape:
   fill: rings0
   layers:
   - 1
-  - 1
-  - 1
+  - 1.0
+  - 1.0
   lring: 15
   nmols: 0
   offset: []
   origin: cog
   radius: 1.1936620731892151
   turns: 0
-  type: ball
+  type: ring

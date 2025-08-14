@@ -33,7 +33,7 @@ import struct
 import numpy as np
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import IO, Dict, Iterator, Union, List, Type, Tuple, Optional
+from typing import IO, Dict, Iterator, Union, List, Type, Tuple
 
 from shapes.basics.globals import TINY
 from shapes.basics.functions import timing, pbc, pbc_rect, pbc_cube, nint
@@ -380,16 +380,25 @@ class DCDTrajectory(Trajectory):
     def __init__(self,
                  fpath: Union[str, Path] = None,
                  fpath_ref: Union[str, Path] = None,
-                 mode: str = "h"):
+                 mode: str = "h",
+                 res_names: list[str] = None,
+                 tryMassElems: bool = False
+                 ):
         """
-        Initialise the DCD trajectory with filepath and file mode.
+        Initialise the DCD trajectory object.
 
         Parameters
         ----------
         fpath : Union[str, Path]
-            Path to the DCD file
+            Path to the trajectory file to open (.dcd)
+        fpath_ref : Union[str, Path]
+            Path to the reference file to use (.gro or .pdb)
         mode : str
             File mode ('r' for read, 'w' for write)
+        res_names : str
+            Names of molecules (residues) to keep in the reference system
+        tryMassElems: bool
+            Flag to attempt setting known atom masses from the periodic table
 
         Raises
         ------
@@ -397,23 +406,31 @@ class DCDTrajectory(Trajectory):
             If file extension is not .dcd or mode is invalid
         """
         super().__init__()  # Initialize base class
-        self._initialize(fpath, fpath_ref, mode)
+        self._initialize(fpath, fpath_ref, mode, res_names, tryMassElems)
     # end of __init__()
 
     def _initialize(self,
                     fpath: Union[str, Path] = None,
                     fpath_ref: Union[str, Path] = None,
-                    mode: str = "h"):
-        # fpath: Union[str, Path], mode: str) -> None:
+                    mode: str = "h",
+                    res_names: list[str] = None,
+                    tryMassElems: bool = False,
+                    ):
         """
         Initialise DCD-specific attributes.
 
         Parameters
         ----------
         fpath : Union[str, Path]
-            Path to the DCD file
+            Path to the trajectory file to open (.dcd)
+        fpath_ref : Union[str, Path]
+            Path to the reference file to use (.gro or .pdb)
         mode : str
             File mode ('r' for read, 'w' for write)
+        res_names : str
+            Names of molecules (residues) to keep in the reference system
+        tryMassElems: bool
+            Flag to attempt setting known atom masses from the periodic table
         """
         self._fpath = Path(fpath)
         self._fmode = mode
@@ -438,6 +455,8 @@ class DCDTrajectory(Trajectory):
         # AB: MolecularSystem container in case reference file will be read
         self._molsys = None
         self._molsys_shift_flag = 0
+        self.tryMassElems = tryMassElems
+        self.res_names = res_names if res_names else ['ALL']
 
         if self._fpath.suffix.lower() != ".dcd":
             raise ValueError(f"Unsupported file extension: {self._fpath.suffix}")
@@ -618,7 +637,11 @@ class DCDTrajectory(Trajectory):
         return self._molsys
 
     @timing
-    def _read_ref_config(self, fpath_ref: str = None) -> None:
+    def _read_ref_config(self,
+                         fpath_ref: str = None,
+                         # tryMassElems = False,
+                        ) -> None:
+        import time
         """Read reference configuration file (*.gro or *.pdb)
 
         Parameters
@@ -640,11 +663,13 @@ class DCDTrajectory(Trajectory):
         remarks: List[str] = []
         molsets: List[MolSet] = []
         box: List[float] = []
-        res_names = ['ALL']
+        res_names = self.res_names if self.res_names else ['ALL']
+        print(f"\nDCDTrajectory(): "
+              f"Preparing to read species {res_names} from file {fpath_ref} ...\n")
 
         success = ref_input.readInMols(
             remarks, molsets, box,
-            resnames=res_names,
+            resnames=tuple(res_names),
             resids=(0,),
         ) if ref_input else False
 
@@ -652,26 +677,47 @@ class DCDTrajectory(Trajectory):
             raise IOError(f"Failed to read reference configuration: {fpath_ref}")
 
         self._molsys = MolSys(molsets=molsets)
+
+        stime = time.time()
+        # try to assing atom masses to their elements' masses
+        if self.tryMassElems:
+            self._molsys.setMassElems()
+        etime = time.time()
+        print(f"Elapsed time in setMassElems(): {etime-stime}\n")
+
+        stime = etime
         if ref_is_gro:
             # AB: here 'box' only contains 3 items (cell dimensions)
             box_half = Vec3(*box[:3]) * 0.5
             self._molsys.moveBy(-box_half)
-            self._molsys.getRvecsScaled(10.0)
+            #self._molsys.getRvecsScaled(10.0)
             box = Vec3(*box[:3]) * 10.0
             self.cell_params = box
-            self._molsys.refresh(box=box, isMolPBC=True)
+            self._molsys.vbox = box.copy()
+            self._molsys.refreshScaled(rscale=10.0, box=box, isMolPBC=True)
         else:
             # AB: here 'box' can contain more than 3 items (cell dimensions)
             # AB: e.g. 'CRYST' record in PDB file also contains 3 angles
             self.cell_params = box
+            self._molsys.vbox = Vec3(*box[:3])
             self._molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
+        etime = time.time()
+        print(f"Elapsed time upon refreshing system: {etime-stime}\n")
 
-        print(f"Read-in cell_params = {self._cell_params}")
-        print(f"\nSuccessfully loaded reference config from {fpath_ref}", flush=True)
+        print(f"Read-in cell_params = {self._cell_params}\n")
+        print(f"Successfully loaded reference config from {fpath_ref}\n", flush=True)
     # end of  _read_ref_config()
 
     @timing
-    def update_molsys(self, frame: Frame = None, is_MolPBC: bool = False) -> MolSys:
+    # def update_molsys(self, frame: Frame = None,
+    #                   is_MolPBC: bool = False,
+    #                   lscale: float = 1.0) -> MolSys:
+    def update_molsys(self,
+                      frame: Frame = None,
+                      is_MolPBC: bool = False,
+                      # tryMassElems = False,
+                      lscale: float = 1.0
+                      ) -> MolSys:
         """Repopulate coordinates in `self.molsys` from those found in `frame`,
         while possibly shifting the whole system by half the cell dimensions
         (if all coordinates are initially positive).
@@ -699,6 +745,7 @@ class DCDTrajectory(Trajectory):
                                  f"{frame.cell_params}")
             cbox = frame.cell_params.get_dimensions()
             bmax = max(cbox)
+            self._molsys.vbox = Vec3(*cbox)
 
             # AB: set the flag for centering (or not) the system at the origin
             # (in case it was not initially; do it only once!)
@@ -748,31 +795,54 @@ class DCDTrajectory(Trajectory):
         else:
             raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
 
+        # try to assign atom masses to their elements' masses
+        if self.tryMassElems:
+            self._molsys.setMassElems()
+
+        # is_update_all  = ('ALL' in self.res_names or
+        #                   'All' in self.res_names or
+        #                   'all' in self.res_names )
+
         if is_MolPBC:
             print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
                   f"box shift = {hbox}")
-            atom_idx = 0
+            atom_idx  = 0
+            scaledBox = lscale*(Vec3(*cbox))
             for molset in self._molsys.items:
-                for mol in molset:
-                    for atom in mol:
-                        atom.setRvec(Vec3(*frame.coordinates[atom_idx])-hbox)
-                        atom_idx += 1
-                    # make molecule whole, update COM & COG
-                    # and re-apply PBC molecule-wise
-                    mol.updateRvecs(box=Vec3(*cbox), isMolPBC=is_MolPBC)
-                    #mol.refresh(box=Vec3(*cbox), isMolPBC=is_MolPBC)
+                # AB: Only keep a subset of molecules
+                # if is_update_all or molset.items[0].name in self.res_names:
+                if molset.items[0].name in self.res_names:
+                    for mol in molset:
+                        for atom in mol:
+                            atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx])-hbox))
+                            atom_idx += 1
+                        # make molecule whole, update COM & COG
+                        # and re-apply PBC molecule-wise
+                        mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
+                else:
+                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                          f"not in {self.res_names}")
+
+            # self._molsys.refresh()
         else:
             print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
                   f"box shift = {hbox}")
-            atom_idx = 0
+            atom_idx  = 0
+            scaledBox = lscale*(Vec3(*cbox))
             for molset in self._molsys.items:
-                for mol in molset:
-                    for atom in mol:
-                        atom.setRvec(Vec3(*frame.coordinates[atom_idx]) - hbox)
-                        atom_idx += 1
-                    # AB: keep original (atom-wise?) PBC intact
-                    # mol.updateRvecs()
-                    # mol.refresh()
+                # AB: Only keep a subset of molecules
+                # if is_update_all or molset.items[0].name in self.res_names:
+                if molset.items[0].name in self.res_names:
+                    for mol in molset:
+                        for atom in mol:
+                            atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx]) - hbox))
+                            atom_idx += 1
+                        # AB: keep original atom-wise PBC intact
+                        mol.refresh()  # box=scaledBox)
+                else:
+                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                          f"not in {self.res_names}")
+            # self._molsys.refresh()
 
         return self._molsys
     # end of update_molsys()

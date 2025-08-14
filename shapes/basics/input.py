@@ -69,9 +69,18 @@ class InputParser(object):
     """
 
     @staticmethod
-    def list_of_strings(arg: str) -> List[str]:
+    # def list_of_strings(arg: str) -> List[str]:
+    #     split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
+    #     return [var.strip() for var in split]
+    def list_of_strings(arg: str) -> list[str] or None:
+        # from re import sub as re_sub
         split = re.sub(r"[\[\]\(\)]", "", arg.strip()).split(",")
-        return [var.strip() for var in split]
+        value = None
+        if len(split) > 0:
+            value = [var.strip() for var in split]
+        elif isinstance(arg, str):
+            value = [arg]
+        return value
 
     @classmethod
     def list_of_ints(cls, arg: str) -> List[int]:
@@ -279,15 +288,6 @@ class InputParser(object):
         if args.turns:
             options.shape.turns = int(args.turns.strip())
 
-        if args.layers:
-            options.shape.layers = self.list_of_floats(args.layers)
-
-        if args.nside:
-            options.membrane.nside = abs(int(args.nside))
-
-        if args.zsep:
-            options.membrane.zsep = abs(float(args.zsep))
-
         if args.molids:
             options.molecule.ids = self.list_of_abs_ints(args.molids)
 
@@ -301,13 +301,23 @@ class InputParser(object):
             options.shape.cavr = self.list_of_floats(args.cavr)
 
         if args.dmin:
-            options.shape.dmin = float(args.dmin)
+            options.shape.dmin = self.list_of_floats(args.dmin)
+            # options.shape.dmin = float(args.dmin)
 
         if args.lring:
             options.shape.lring = int(args.lring.strip())
 
         if args.nmols:
             options.shape.nmols = int(args.nmols.strip())
+
+        if args.nside:
+            options.membrane.nside = abs(int(args.nside))
+
+        if args.zsep:
+            options.membrane.zsep = abs(float(args.zsep))
+
+        if args.layers:
+            options.shape.layers = self.list_of_floats(args.layers)
 
         if args.ldpd:
             options.shape.ldpd = float(args.ldpd)

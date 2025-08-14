@@ -62,7 +62,42 @@ fi
 ###########################
 
 #./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".gro" SDS bilayer "--nside=10"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+#${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".pdb" SDS bilayer "--nside=10"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+#${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".gro" SDS monolayer "--nside=10"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+${OTIME}./test_shape.bsh GRO_SO4C12_smiles_az.gro ".pdb" SDS monolayer "--nside=10"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+${OTIME}./test_shape.bsh POPC-single.pdb ".gro" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+#${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --dmin=0.6 --zsep=4.0"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
 ${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10"
+
+#[[ $? -gt 0 ]] && exit 1
+
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+#${OTIME}./test_shape.bsh POPC-single.pdb ".gro" POPC bilayer "--nside=10"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -220,14 +255,17 @@ if [ -f inp/ionized.pdb ]; then
 fi
 
 
-
-
 ############################################
 # TESTS MONOLAYER #
 
+#./test_shape.bsh POPC-single.pdb ".pdb" POPC bilayer "--nside=10 --origin=cob"
+#${OTIME}./test_shape.bsh POPC-single.pdb ".gro" POPC monolayer "--nside=10 --zsep=2"
+
+#[[ $? -gt 0 ]] && exit 1
+
 ${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
 
-REF="YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb"
+REF="YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb"
 
 if [ -f "ref/${REF}" ]; then
 
@@ -239,14 +277,14 @@ if [ -f "ref/${REF}" ]; then
   ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_monolayer.psf
 
   if [ -f POPC_monolayer.psf ] ; then
-    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf ]; then
+    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf ]; then
 
-      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf POPC_monolayer.psf)"
+      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf POPC_monolayer.psf)"
 
       if [ "$DIFF" != "" ]; then
         echo
         echo "TEST FAILED - Files must not differ: "
-        echo "ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf"
+        echo "ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf"
         echo "./POPC_monolayer.psf"
         echo
         [[ ! -d ./fails ]] && mkdir ./fails
@@ -259,9 +297,9 @@ if [ -f "ref/${REF}" ]; then
       rm -v POPC_monolayer.psf
     else
       echo
-      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf' not found! - NEW TEST CASE CREATED"
+      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf' not found! - NEW TEST CASE CREATED"
       echo
-      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf
+      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf
     fi
   else
     echo

@@ -1,0 +1,151 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:202:: Verbose mode is ON
+DEBUG! input.py.parseCLI:229:: Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1623:: User-provided input file name 'POPC-single.pdb'
+DEBUG! options.py.file:1625:: Input file extension: '.pdb'
+DEBUG! input.py.parseCLI:267:: User-provided output file name base 'CLI_POPC-single' (given separately)
+INFO! options.py.ext:1796:: User-provided output file extension '.gro' (given separately or by default)
+DEBUG! input.py.parseCLI:386:: (parse_args):
+Namespace(sname='/home/avb7119/PycharmProjects/shapespyer/scripts/shape.py', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.gro', shape='monolayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep='2', molids=None, rnames='POPC', dnames=None, cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, alignz=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+
+INFO! shape.py.main:86:: Parsing input parameters - DONE
+INFO! shape.py.main:93:: Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 0.25,
+
+INFO! shape.py.main:99:: Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
+
+INFO! shape.py.main:104:: Requested shape 'bone' indices: [] ... []
+
+INFO! shape.py.main:108:: Using Nmol = 3
+INFO! shape.py.main:111:: Using Nlay = 1
+INFO! shape.py.main:112:: Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape.py.main:115:: Using Rmin = 0.25 for target internal radius (if applicable)
+INFO! shape.py.main:118:: Using Rbuf = 1.0 for solvation buffer
+
+INFO! shape.py.main:121:: Doing: input 'POPC-single.pdb' => output 'CLI_POPC-single.gro'
+
+INFO! utils.py.__init__:65:: Initial user-provided output name = CLI_POPC-single.gro
+INFO! utils.py._construct_suffixes:87:: res-names suffix = 'POPC'  based on unique names '['POPC']' ...
+INFO! utils.py.__init__:76:: input-based output file name = './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro'
+INFO! utils.py.__init__:277:: Created [] - empty input list of species
+INFO! utils.py.__init__:644:: Created [] - empty (output) list of species
+
+INFO! utils.py.__init__:656:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+pdbFile.readInMols(): Ready for reading PDB file 'inp/POPC-single.pdb' ...
+pdbFile.readInMols(): Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
+pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates '
+
+pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates  '
+
+pdbFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
+pdbFile.readInMols(): In total 1 'POPC' of 134 atom(s) found ... 
+
+pdbFile.readInMols(): Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
+pdbFile.readInMols(): File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
+
+DEBUG! utils.py.order_species:746:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:751:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:754:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+
+WARNING! utils.py._backbone_director:1113:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1121:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1188:: Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
+
+Z-aligned molecule Rvec() = Vec3[-0.67619267, -0.76975881, 4.34500513] 
+Z-aligned molecule' Rvec() = Vec3[-0.80119267, -0.89475881, 0.78400067] 
+INFO! utils.py._calc_mols_num:765:: 
+Total number of molecules = 200
+INFO! utils.py._calc_mols_num:766:: Molecule distribution = [200]
+function refresh() took: 0.05497 seconds
+
+MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
+
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
+
+function updateRvecs() took: 0.05106 seconds
+
+function updateRvecs() took: 0.05107 seconds
+
+INFO! utils.py.place:514:: 
+MolSys initial Rcom = Vec3[2.75, 2.25, -0.0]
+INFO! utils.py.place:515:: MolSys initial Rcog = Vec3[2.75, 2.25, 0.0]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-0.5334920258372158, -0.5072020694978444, -3.630760329480308] @ (13489, 13465, 133)
+MolecularSystem.getDims(): max_xyz, max_ids = [6.033492025837216, 5.007202069497844, 3.630760329480308] @ (12149, 1271, 13533)
+DEBUG! utils.py._move_structure:525:: MolSys cbox before solvbuffer = [6.56698405 5.51440414 7.26152066]
+
+DEBUG! utils.py._move_structure:551:: MolSys cbox after solvbuffer = [5.         5.         8.26152066]
+
+DEBUG! utils.py._move_structure:569:: MolSys rcob = [2.75, 2.25, 0.0]
+MolSys hbox = [2.5        2.5        4.13076033]
+MolSys orig = [2.5        2.5        4.13076033] + [0.0, 0.0, 0.0]
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [5.         5.         8.26152066] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.20432 seconds
+
+function updateRvecs() took: 0.20434 seconds
+
+INFO! utils.py._move_structure:580:: 
+MolSys *PBC* Rcom = Vec3[0.0, 0.0, -0.0]
+INFO! utils.py._move_structure:581:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
+INFO! utils.py._move_structure:596:: MolSys placing structure COG at [2.5        2.5        4.13076033] ...
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [5.         5.         8.26152066] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.20456 seconds
+
+function updateRvecs() took: 0.20458 seconds
+
+DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:622:: MolSys final Rcob = Vec3[2.5, 2.5, 4.13076033]
+DEBUG! utils.py._move_structure:623:: MolSys final Rcom = Vec3[2.5, 2.5, 4.13076033]
+DEBUG! utils.py._move_structure:624:: MolSys final Rcog = Vec3[2.5, 2.5, 4.13076033]
+
+groFile.writeOutMols(): Ready for writing GRO file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Writing GRO file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' from line # 0 with 26800 atoms in total ...
+groFile.writeOutMols(): Writing molecule '1POPC' into GRO file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '2POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '3POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '4POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '5POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '6POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '7POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '8POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '9POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '10POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '20POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '30POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '40POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '50POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '60POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '70POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '80POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '90POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '100POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): Appending molecule '200POPC' to file './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' ...
+groFile.writeOutMols(): File './CLI_POPC-single_POPC_monolayer_ns10_zsep20A.gro' successfully written: lines = 26803, nmols = 200, natms = 26800 / 26800
+
+function writeOutMols() took: 0.50171 seconds
+

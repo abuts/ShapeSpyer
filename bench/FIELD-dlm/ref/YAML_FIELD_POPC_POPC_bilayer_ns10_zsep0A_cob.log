@@ -10,12 +10,12 @@
 ##################################################
 
 INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:191:: Verbose mode is ON
-INFO! options.py.ext:1574:: User provided an empty extension
-INFO! options.py.file:1550:: User-provided input file name 'FIELD_POPC'
-INFO! options.py.ext:1574:: User provided an empty extension
-INFO! options.py.fracs:1392:: Species' fractions from input = []
-DEBUG! options.py.fracs:1408:: Number of layers to generate mol_msurf = 1 0 -> [] ...
+INFO! input.py.parseCLI:202:: Verbose mode is ON
+INFO! options.py.ext:1647:: User provided an empty extension
+INFO! options.py.file:1623:: User-provided input file name 'FIELD_POPC'
+INFO! options.py.ext:1647:: User provided an empty extension
+INFO! options.py.fracs:1465:: Species' fractions from input = []
+DEBUG! options.py.fracs:1481:: Number of layers to generate mol_msurf = 1 0 -> [] ...
 INFO! shape.py.main:86:: Parsing input parameters - DONE
 INFO! shape.py.main:93:: Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
@@ -33,13 +33,13 @@ INFO! shape.py.main:118:: Using Rbuf = 1.0 for solvation buffer
 
 INFO! shape.py.main:121:: Doing: input 'FIELD_POPC' => output 'CONFIG_YAML_FIELD_POPC'
 
-INFO! utils.py.__init__:64:: Initial user-provided output name = CONFIG_YAML_FIELD_POPC
-INFO! utils.py._construct_suffixes:86:: res-names suffix = 'POPC'  based on unique names '['POPC']' ...
-INFO! utils.py.__init__:75:: input-based output file name = './CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
-INFO! utils.py.__init__:274:: Created [] - empty input list of species
-INFO! utils.py.__init__:631:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:65:: Initial user-provided output name = CONFIG_YAML_FIELD_POPC
+INFO! utils.py._construct_suffixes:87:: res-names suffix = 'POPC'  based on unique names '['POPC']' ...
+INFO! utils.py.__init__:76:: input-based output file name = './CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
+INFO! utils.py.__init__:277:: Created [] - empty input list of species
+INFO! utils.py.__init__:644:: Created [] - empty (output) list of species
 
-INFO! utils.py.__init__:644:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.__init__:656:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
@@ -77,56 +77,64 @@ FIELDFile.readInMols(): Atom => { index: 12, name: 'C4', type: 'POPC', mass: 1.0
 FIELDFile.readInMols(): Molecule type 'POPC' with 12 particle(s) found ... 
 FIELDFile.readInMols(): File 'inp/FIELD_POPC' successfully read: lines = 66 & mspec = 1
 
-DEBUG! utils.py.order_species:691:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-DEBUG! utils.py.order_species:696:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-INFO! utils.py.order_species:699:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [12], M_atms = 12
+DEBUG! utils.py.order_species:746:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:751:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:754:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [12], M_atms = 12
 
-WARNING! utils.py._backbone_director:1060:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1068:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1135:: Setting molecule 'bone' indices: [11] ... [0] ->  [11] ... [0] 
+WARNING! utils.py._backbone_director:1113:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1121:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1188:: Setting molecule 'bone' indices: [11] ... [0] ->  [11] ... [0] 
 
-Z-aligned molecule Rvec() = Vec3[0.0, 0.0, 0.0] 
-Z-aligned molecule' Rvec() = Vec3[0.0, 0.0, 0.0] 
-INFO! utils.py._calc_mols_num:710:: 
+Z-aligned molecule Rvec() = Vec3[-0.28457943, -0.13429738, 1.56241722] 
+Z-aligned molecule' Rvec() = Vec3[-0.40957943, -0.25929738, 1.81241722] 
+INFO! utils.py._calc_mols_num:765:: 
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:711:: Molecule distribution = [200]
-INFO! utils.py.__init__:463:: MolSys resetting mass (a.u.) of all 2400 atoms -> 34613.3999999999 (isMassElems = True)
-INFO! utils.py.place:511:: 
-MolSys initial Rcom = Vec3[np.float64(4.06950389), np.float64(3.16263981), np.float64(0.0)]
-INFO! utils.py.place:512:: MolSys initial Rcog = Vec3[np.float64(4.16366453), np.float64(3.16263981), np.float64(0.0)]
+INFO! utils.py._calc_mols_num:766:: Molecule distribution = [200]
+function refresh() took: 0.00584 seconds
 
-MolecularSystem.getDims(): min_xyz, min_ids = [np.float64(0.08769207431833766), np.float64(-0.5023353995192281), np.float64(-3.409469230276173)] @ (np.int64(1), np.int64(1205), np.int64(1200))
-MolecularSystem.getDims(): min_xyz, min_ids = [np.float64(8.548445979173803), np.float64(6.827615012018543), np.float64(3.409469230276173)] @ (np.int64(2286), np.int64(113), np.int64(0))
-DEBUG! utils.py._move_structure:522:: MolSys cbox before solvbuffer = [8.4607539  7.32995041 6.81893846]
+INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 2400 atoms -> 34613.3999999999 (isMassElems = True)
+function refreshScaled() took: 0.00894 seconds
 
-DEBUG! utils.py._move_structure:548:: MolSys cbox after solvbuffer = [5.         5.         8.22455615]
+INFO! utils.py.place:514:: 
+MolSys initial Rcom = Vec3[3.86544865, 3.16263981, 0.0]
+INFO! utils.py.place:515:: MolSys initial Rcog = Vec3[3.86544865, 3.16263981, 0.0]
 
-DEBUG! utils.py._move_structure:566:: MolSys rcob = [np.float64(4.31806902674607), np.float64(3.1626398062496577), np.float64(0.0)]
-MolSys hbox = [2.5        2.5        4.11227808]
+MolecularSystem.getDims(): min_xyz, min_ids = [-0.4661442520913442, -0.5023353995192281, -3.7608736531928018] @ (1206, 1205, 1200)
+MolecularSystem.getDims(): max_xyz, max_ids = [8.197041556257174, 6.827615012018543, 3.7608736531928018] @ (1086, 113, 0)
+DEBUG! utils.py._move_structure:525:: MolSys cbox before solvbuffer = [8.66318581 7.32995041 7.52174731]
+
+DEBUG! utils.py._move_structure:551:: MolSys cbox after solvbuffer = [7.02808846 7.02808846 8.927365  ]
+
+DEBUG! utils.py._move_structure:569:: MolSys rcob = [3.865448652082915, 3.1626398062496577, 0.0]
+MolSys hbox = [3.51404423 3.51404423 4.4636825 ]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'POPC': box = [5.         5.         8.22455615] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [7.02808846 7.02808846 8.927365  ] & isMolSetPBC = False & isMolPBC = True
 
-function:updateRvecs() took: 0.02340245246887207 sec
+function updateRvecs() took: 0.02109 seconds
 
-INFO! utils.py._move_structure:576:: 
-MolSys *PBC* Rcom = Vec3[np.float64(0.56950389), np.float64(0.16263981), np.float64(0.0)]
-INFO! utils.py._move_structure:577:: MolSys *PBC* Rcog = Vec3[np.float64(0.66366453), np.float64(0.16263981), np.float64(0.0)]
-INFO! utils.py._move_structure:581:: MolSys placing bounding box at [0. 0. 0.] ...
+function updateRvecs() took: 0.02110 seconds
 
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'POPC': box = [5.         5.         8.22455615] & isMolSetPBC = False & isMolPBC = True
+INFO! utils.py._move_structure:580:: 
+MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
+INFO! utils.py._move_structure:581:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+INFO! utils.py._move_structure:589:: MolSys placing bounding box at [0. 0. 0.] ...
 
-function:updateRvecs() took: 0.023476600646972656 sec
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [7.02808846 7.02808846 8.927365  ] & isMolSetPBC = False & isMolPBC = True
 
-DEBUG! utils.py._move_structure:606:: MolSys *PBC* Rcom = Vec3[np.float64(0.25143487), np.float64(-0.0), np.float64(0.0)]
-DEBUG! utils.py._move_structure:607:: MolSys *PBC* Rcog = Vec3[np.float64(0.3455955), np.float64(-0.0), np.float64(0.0)]
-DEBUG! utils.py._move_structure:609:: MolSys final Rcob = Vec3[np.float64(4.31806903), np.float64(3.16263981), np.float64(0.0)]
-DEBUG! utils.py._move_structure:610:: MolSys final Rcom = Vec3[np.float64(0.25143487), np.float64(-0.0), np.float64(0.0)]
-DEBUG! utils.py._move_structure:611:: MolSys final Rcog = Vec3[np.float64(0.3455955), np.float64(-0.0), np.float64(0.0)]
+function updateRvecs() took: 0.02125 seconds
+
+function updateRvecs() took: 0.02126 seconds
+
+DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:622:: MolSys final Rcob = Vec3[3.86544865, 3.16263981, 0.0]
+DEBUG! utils.py._move_structure:623:: MolSys final Rcom = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:624:: MolSys final Rcog = Vec3[-0.0, -0.0, 0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' ...

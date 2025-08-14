@@ -112,9 +112,9 @@ class WriterHandler:
             pass
         elif (s_opts.type.is_bilayer or s_opts.type.is_monolayer):
             suffixes.append(f"ns{self.options.membrane.nside}")
-            sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
+            sfx_zsep = str(f"{self.options.membrane.zsep * 10 :.2g}A")
             if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
-                sfx_zsep = str(int(self.options.membrane.zsep))+'A'
+                sfx_zsep = str(f"{int(self.options.membrane.zsep) * 10}A")
             suffixes.append(f"zsep" + sfx_zsep)
 
         elif s_opts.type.is_lattice:
@@ -124,7 +124,7 @@ class WriterHandler:
                 f"x{self.options.lattice.nlatz}"
             )
         # elif s_opts.cavr:
-        #     suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
+        #     suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
 
         elif s_opts.lring + s_opts.nmols > 1:
             if s_opts.lring > 1:
@@ -134,7 +134,7 @@ class WriterHandler:
             elif not s_opts.type.is_vesicle and s_opts.layers.quantity > 1:
                 suffixes.append(f"ml{s_opts.layers.quantity}")
         else:
-            suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
+            suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
 
         if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
             suffixes.append(f"nt{s_opts.turns}")
@@ -169,11 +169,11 @@ class WriterHandler:
 
         # non-default s_opts.dmin
         if abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
-            suffixes.append(f"dm{s_opts.dmin * 10:.2g}A")
+            suffixes.append(f"dm{s_opts.dmin * 10 :.2g}A")
 
         # non-default s_opts.abs_slv_buff
         if abs(s_opts.abs_slv_buff - Defaults.Other.SLV_BUFF) > TINY:
-            suffixes.append(f"sb{s_opts.abs_slv_buff * 10:.2g}A")
+            suffixes.append(f"sb{s_opts.abs_slv_buff * 10 :.2g}A")
 
         return suffixes
 
@@ -531,7 +531,7 @@ class StructurePlacer:
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
             if (self.options.shape.type.is_bilayer or self.options.shape.type.is_monolayer):
-                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside)
+                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside) * self.rlen
                 cbox[0] = cbox_xy
                 cbox[1] = cbox_xy
                 cbox[2] += sbuf * self.rlen

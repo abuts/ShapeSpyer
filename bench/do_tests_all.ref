@@ -98,20 +98,20 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
-function parse_pdb() took: 0.04946 seconds
+function parse_pdb() took: 0.05718 seconds
 
-function parse_rtf() took: 0.00829 seconds
+function parse_rtf() took: 0.00823 seconds
 
-function write_psf() took: 0.68960 seconds
+function write_psf() took: 0.68076 seconds
 
-function main() took: 0.75258 seconds
+function main() took: 0.75138 seconds
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-function write_constraintfile() took: 0.04694 seconds
+function write_constraintfile() took: 0.05808 seconds
 
 
 TEST 1 PASSED - min.conf
@@ -145,13 +145,13 @@ removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf.py --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb --out POPC_monolayer.psf
-function parse_pdb() took: 0.05752 seconds
+function parse_pdb() took: 0.05611 seconds
 
-function parse_rtf() took: 0.00845 seconds
+function parse_rtf() took: 0.00832 seconds
 
-function write_psf() took: 0.68323 seconds
+function write_psf() took: 0.67954 seconds
 
-function main() took: 0.75457 seconds
+function main() took: 0.74933 seconds
 
 
 TEST PASSED

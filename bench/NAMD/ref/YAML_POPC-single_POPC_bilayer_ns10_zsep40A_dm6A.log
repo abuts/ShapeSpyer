@@ -55,33 +55,33 @@ pdbFile.readInMols(): In total 1 'POPC' of 134 atom(s) found ...
 pdbFile.readInMols(): Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
 pdbFile.readInMols(): File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
 
-DEBUG! utils.py.order_species:746:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:747:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:751:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:752:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:754:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+INFO! utils.py.order_species:755:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
 
-WARNING! utils.py._backbone_director:1113:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1121:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1188:: Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
+WARNING! utils.py._backbone_director:1116:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1124:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1191:: Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
 
 Z-aligned molecule Rvec() = Vec3[-0.67619267, -0.76975881, 4.34500513] 
 Z-aligned molecule' Rvec() = Vec3[-0.82619267, -0.91975881, 3.78400067] 
-INFO! utils.py._calc_mols_num:765:: 
+INFO! utils.py._calc_mols_num:766:: 
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:766:: Molecule distribution = [200]
-function refresh() took: 0.05410 seconds
+INFO! utils.py._calc_mols_num:767:: Molecule distribution = [200]
+function refresh() took: 0.05361 seconds
 
 MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
 INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
 
 MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.05082 seconds
+function updateRvecs() took: 0.04996 seconds
 
-function updateRvecs() took: 0.05083 seconds
+function updateRvecs() took: 0.04998 seconds
 
 INFO! utils.py.place:514:: 
 MolSys initial Rcom = Vec3[3.3, 2.7, 0.0]
@@ -99,9 +99,9 @@ MolSys orig = [3.         3.         2.70876651] + [0.0, 0.0, 0.0]
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.21051 seconds
+function updateRvecs() took: 0.20208 seconds
 
-function updateRvecs() took: 0.21053 seconds
+function updateRvecs() took: 0.20210 seconds
 
 INFO! utils.py._move_structure:580:: 
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
@@ -110,9 +110,9 @@ INFO! utils.py._move_structure:596:: MolSys placing structure COG at [3.        
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.20632 seconds
+function updateRvecs() took: 0.20293 seconds
 
-function updateRvecs() took: 0.20634 seconds
+function updateRvecs() took: 0.20294 seconds
 
 DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
 DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
@@ -144,5 +144,5 @@ groFile.writeOutMols(): Appending molecule '100POPC' to file './YAML_POPC-single
 groFile.writeOutMols(): Appending molecule '200POPC' to file './YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' ...
 groFile.writeOutMols(): File './YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' successfully written: lines = 26803, nmols = 200, natms = 26800 / 26800
 
-function writeOutMols() took: 0.47488 seconds
+function writeOutMols() took: 0.49541 seconds
 

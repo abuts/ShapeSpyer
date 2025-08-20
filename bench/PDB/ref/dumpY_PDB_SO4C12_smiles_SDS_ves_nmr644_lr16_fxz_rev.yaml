@@ -9,20 +9,17 @@ flags:
   fxz: true
   inpbox: false
   pin: false
-  random: false
   rev: true
   smiles: false
   wav: false
 input:
-  base: null
-  box: null
-  ext: null
+  base: PDB_SO4C12_smiles
+  ext: .pdb
   file: PDB_SO4C12_smiles.pdb
-  isbase: false
   path: inp
 membrane:
   nside: 10
-  zsep: 0
+  zsep: 0.0
 molecule:
   fracs: []
   mext: []
@@ -32,7 +29,6 @@ molecule:
   - 1
   names:
   - SDS
-  npick: 1
   resnm: SDS
 other:
   ldpd: 0.1
@@ -46,7 +42,7 @@ output:
   base: YAML_PDB_SO4C12_smiles_SDS_ves_lr16_fxz_rev
   ext: .gro
   file: YAML_PDB_SO4C12_smiles_SDS_ves_lr16_fxz_rev.gro
-  isbase: true
+  isbase: false
   path: .
 shape:
   fill: rings0
@@ -56,7 +52,6 @@ shape:
   - 1.0
   lring: 16
   nmols: 0
-  nstep: 0
   offset: []
   origin: cog
   radius: 1.2732395447351628

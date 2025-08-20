@@ -696,6 +696,7 @@ class Generator:
         for j in range(len(self.mols_in)):
             for i in range(len(self.options.molecule.names)):
                 is_name_new = self.options.molecule.names[i] not in names_inp
+
                 l = i
                 if is_name_new:
                     l = j
@@ -708,7 +709,7 @@ class Generator:
                     ):
                         mols_inp.append(self.mols_in[l])
                         mols_inp[-1].indx = j
-                    break
+        #           break
                 elif (
                     is_name_new or
                     self.options.molecule.names[i]
@@ -735,7 +736,7 @@ class Generator:
                 )
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species\n")
-
+   
         if len(self.mols_in) != len(mols_inp):
             names_inp = [mol.name for mol in self.mols_in]
             raise RuntimeError(
@@ -1054,10 +1055,11 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
-            layer_type='bilayer'     
+            layer_type='bilayer',
+            frcs=self.options.molecule.fracs 
         )
         shape.make(
-            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='bilayer'
+            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='bilayer', frcs=self.options.molecule.fracs
         )
 
     def _gen_monolayer(self) -> None:
@@ -1065,10 +1067,11 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
-            layer_type='monolayer'    
+            layer_type='monolayer',
+            frcs=self.options.molecule.fracs,
         )
         shape.make(
-            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='monolayer'
+            zsep=self.options.membrane.zsep, dmin=self.options.shape.dmin, layer_type='monolayer', frcs=self.options.molecule.fracs
         )
 
     def _gen_lattice(self) -> None:

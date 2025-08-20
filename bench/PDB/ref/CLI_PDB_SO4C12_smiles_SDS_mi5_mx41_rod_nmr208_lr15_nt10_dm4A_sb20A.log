@@ -2,169 +2,77 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.1.7 (beta)                #
+#               ver. 0.2.0 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
+INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:202:: Verbose mode is ON
+DEBUG! input.py.parseCLI:229:: Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1623:: User-provided input file name 'PDB_SO4C12_smiles.pdb'
+DEBUG! options.py.file:1625:: Input file extension: '.pdb'
+DEBUG! input.py.parseCLI:267:: User-provided output file name base 'CLI_PDB_SO4C12_smiles' (given separately)
+INFO! options.py.ext:1796:: User-provided output file extension '.gro' (given separately or by default)
+WARNING! utils.py.update:45:: Attribute dmin was auto-updated to 0.4 due to the changes in one of it's prime attributes
+WARNING! utils.py.update:45:: Attribute cavr was auto-updated to 0.954929658551372 due to the changes in one of it's prime attributes
+DEBUG! input.py.parseCLI:386:: (parse_args):
+Namespace(sname='/home/avb7119/PycharmProjects/shapespyer/scripts/shape.py', yaml=None, verbose=True, dio='inp,.', box=None, inp='PDB_SO4C12_smiles.pdb', out='CLI_PDB_SO4C12_smiles', xout='.gro', shape='rod', fill=None, lring='15', turns='10', nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='SDS', dnames=None, cavr=None, dmin='0.4', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff='2.0', fxz=False, rev=False, alignz=False, frc=None, mint='5', mext='41', nl=None, nx=None, ny=None, nz=None)
 
-shape.py::main(): Parsing input parameters (from CLI or YAML) ...
-
-InputParser.parseCLI(): Got inp_path = 'inp' and out_path = '.'
-
-InputParser.parseCLI(): Verbose mode is OFF
-
-shape.py::main(): Parsing input parameters - DONE
-
-shape.py::main(): Input cavity radius < 0.4 nm - reset!
-
-shape.py::main(): Check globals & defaults:
+INFO! shape.py.main:86:: Parsing input parameters - DONE
+INFO! shape.py.main:93:: Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
-BUFF = 2.0, DMIN = 0.4, RMIN = 0.4,
+BUFF = 2.0, DMIN = 0.4, RMIN = 0.954929658551372,
 
-shape.py::main(): Input file extension: '.pdb'
+INFO! shape.py.main:99:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
 
-shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+INFO! shape.py.main:104:: Requested shape 'bone' indices: [5] ... [41]
 
-shape.py::main(): Requested molecule 'bone' indices: [5] ... [41] & (1)
+INFO! shape.py.main:108:: Using Nmol = 15
+INFO! shape.py.main:111:: Using Nlay = 1
+INFO! shape.py.main:112:: Using Dmin = 0.4 for min separation between heavy atoms
+INFO! shape.py.main:115:: Using Rmin = 0.954929658551372 for target internal radius (if applicable)
+INFO! shape.py.main:118:: Using Rbuf = 2.0 for solvation buffer
 
-shape.py::main(): Species' fractions from input = []
-shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+INFO! shape.py.main:121:: Doing: input 'PDB_SO4C12_smiles.pdb' => output 'CLI_PDB_SO4C12_smiles.gro'
 
-shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames)  based on unique names '['SDS']' ...
-shape.py::main(): Created [] - empty input list of species
-shape.py::main(): Created [] - empty (output) list of species
+INFO! utils.py.__init__:65:: Initial user-provided output name = CLI_PDB_SO4C12_smiles.gro
+INFO! utils.py._construct_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:76:: input-based output file name = './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro'
+INFO! utils.py.__init__:277:: Created [] - empty input list of species
+INFO! utils.py.__init__:644:: Created [] - empty (output) list of species
 
-shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.__init__:656:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
-
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'CLI_PDB_SO4C12_smiles' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
-
-shape.py::main(): base name = 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A' => 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro' (fout) ...
-
-shape.py::main(): input-based output file name = 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro'
-shape.py::main(): Using Nmol = 15
-shape.py::main(): Using Nlay = 1
-shape.py::main(): Using Dmin = 0.4 for min separation between heavy atoms
-shape.py::main(): Using Rmin = 0.954929658551372 for target internal radius (if applicable)
-shape.py::main(): Using Rbuf = 2.0 for solvation buffer
-
-InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
-shape.py::main(): Doing: input 'PDB_SO4C12_smiles.pdb' => output 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_lr15_nt10_dm4A_sb20A.gro'
 
 pdbFile.readInMols(): Ready for reading PDB file 'inp/PDB_SO4C12_smiles.pdb' ...
 pdbFile.readInMols(): Reading PDB file 'inp/PDB_SO4C12_smiles.pdb' from line # 0 (file is_open = True)...
 pdbFile.readInMols(): PDB title: 'Coords for molecule set SO4C12 from SMILES '
 
-pdbFile.readInMols(): PDB CRYST (box): '[2.4713000000000003, 1.2368000000000001, 2.1097, 90.0, 90.0, 90.0, '90.00 P 1           1']'
+pdbFile.readInMols(): PDB CRYST (box): '[2.4713000000000003, 1.2368000000000001, 2.1097, 90.0, 90.0, 90.0, ' P 1           1']'
 
-pdbFile.readInMols(): Adding new molecular species - 0, mspec = 0, nmols = 0
-pdbFile.readInMols(): Atom => { index: 1, name: 'S1', type: 'S1', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.7137, 0.0, 0.4494] }
-pdbFile.readInMols(): Atom => { index: 2, name: 'O2', type: 'O2', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.7653, 0.0, 0.5955] }
-pdbFile.readInMols(): Atom => { index: 3, name: 'O3', type: 'O3', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.762, 0.1184, 0.3811] }
-pdbFile.readInMols(): Atom => { index: 4, name: 'O4', type: 'O4', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.762, -0.1184, 0.3811] }
-pdbFile.readInMols(): Atom => { index: 5, name: 'O5', type: 'O5', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.5587, 0.0, 0.4494] }
-pdbFile.readInMols(): Atom => { index: 6, name: 'C6', type: 'C6', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.511, 0.0, 0.3146] }
-pdbFile.readInMols(): Atom => { index: 7, name: 'H61', type: 'H61', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.5473, 0.089, 0.2632] }
-pdbFile.readInMols(): Atom => { index: 8, name: 'H62', type: 'H62', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.5473, -0.089, 0.2632] }
-pdbFile.readInMols(): Atom => { index: 9, name: 'C7', type: 'C7', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.357, 0.0, 0.3146] }
-pdbFile.readInMols(): Atom => { index: 10, name: 'H71', type: 'H71', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.3207, -0.089, 0.366] }
-pdbFile.readInMols(): Atom => { index: 11, name: 'H72', type: 'H72', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.3207, 0.089, 0.366] }
-pdbFile.readInMols(): Atom => { index: 12, name: 'C8', type: 'C8', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.3057, 0.0, 0.1694] }
-pdbFile.readInMols(): Atom => { index: 13, name: 'H81', type: 'H81', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.342, 0.089, 0.118] }
-pdbFile.readInMols(): Atom => { index: 14, name: 'H82', type: 'H82', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.342, -0.089, 0.118] }
-pdbFile.readInMols(): Atom => { index: 15, name: 'C9', type: 'C9', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.1517, 0.0, 0.1694] }
-pdbFile.readInMols(): Atom => { index: 16, name: 'H91', type: 'H91', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.1153, -0.089, 0.2208] }
-pdbFile.readInMols(): Atom => { index: 17, name: 'H92', type: 'H92', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.1153, 0.089, 0.2208] }
-pdbFile.readInMols(): Atom => { index: 18, name: 'C10', type: 'C10', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.1003, 0.0, 0.0242] }
-pdbFile.readInMols(): Atom => { index: 19, name: 'H101', type: 'H101', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.1367, 0.089, -0.0272] }
-pdbFile.readInMols(): Atom => { index: 20, name: 'H102', type: 'H102', mass: 1.0, charge: 0.0;
- rvec: Vec3[-0.1367, -0.089, -0.0272] }
-pdbFile.readInMols(): Atom => { index: 21, name: 'C11', type: 'C11', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.0537, 0.0, 0.0242] }
-pdbFile.readInMols(): Atom => { index: 22, name: 'H111', type: 'H111', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.09, -0.089, 0.0756] }
-pdbFile.readInMols(): Atom => { index: 23, name: 'H112', type: 'H112', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.09, 0.089, 0.0756] }
-pdbFile.readInMols(): Atom => { index: 24, name: 'C12', type: 'C12', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.105, 0.0, -0.121] }
-pdbFile.readInMols(): Atom => { index: 25, name: 'H121', type: 'H121', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.0687, 0.089, -0.1724] }
-pdbFile.readInMols(): Atom => { index: 26, name: 'H122', type: 'H122', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.0687, -0.089, -0.1724] }
-pdbFile.readInMols(): Atom => { index: 27, name: 'C13', type: 'C13', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.259, 0.0, -0.121] }
-pdbFile.readInMols(): Atom => { index: 28, name: 'H131', type: 'H131', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.2953, -0.089, -0.0696] }
-pdbFile.readInMols(): Atom => { index: 29, name: 'H132', type: 'H132', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.2953, 0.089, -0.0696] }
-pdbFile.readInMols(): Atom => { index: 30, name: 'C14', type: 'C14', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.3103, 0.0, -0.2662] }
-pdbFile.readInMols(): Atom => { index: 31, name: 'H141', type: 'H141', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.274, 0.089, -0.3176] }
-pdbFile.readInMols(): Atom => { index: 32, name: 'H142', type: 'H142', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.274, -0.089, -0.3176] }
-pdbFile.readInMols(): Atom => { index: 33, name: 'C15', type: 'C15', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.4643, 0.0, -0.2662] }
-pdbFile.readInMols(): Atom => { index: 34, name: 'H151', type: 'H151', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.5007, -0.089, -0.2148] }
-pdbFile.readInMols(): Atom => { index: 35, name: 'H152', type: 'H152', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.5007, 0.089, -0.2148] }
-pdbFile.readInMols(): Atom => { index: 36, name: 'C16', type: 'C16', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.5157, 0.0, -0.4114] }
-pdbFile.readInMols(): Atom => { index: 37, name: 'H161', type: 'H161', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.4793, 0.089, -0.4628] }
-pdbFile.readInMols(): Atom => { index: 38, name: 'H162', type: 'H162', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.4793, -0.089, -0.4628] }
-pdbFile.readInMols(): Atom => { index: 39, name: 'C17', type: 'C17', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.6697, 0.0, -0.4114] }
-pdbFile.readInMols(): Atom => { index: 40, name: 'H171', type: 'H171', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.706, -0.089, -0.36] }
-pdbFile.readInMols(): Atom => { index: 41, name: 'H172', type: 'H172', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.706, 0.089, -0.36] }
-pdbFile.readInMols(): Atom => { index: 42, name: 'H173', type: 'H173', mass: 1.0, charge: 0.0;
- rvec: Vec3[0.706, 0.0, -0.5141] }
+pdbFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
 pdbFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
 
 pdbFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 pdbFile.readInMols(): File 'inp/PDB_SO4C12_smiles.pdb' successfully read: lines = 44 & natms = 42
 
-shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+DEBUG! utils.py.order_species:747:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:752:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:755:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
-shape.py::main(): Setting molecule 'bone' indices: [5] ... [41] ->  [5] ... [41] & (1 / 0)
+DEBUG! utils.py._backbone_director:1191:: Setting molecule 'bone' indices: [5] ... [41] ->  [5] ... [41] 
 
-Rod.makeNew(warn): Number of turns per cap in a rod 0 too small - reset to 9
+Rod.makeNew(warn): Number of turns in rod caps 0 too small - reset to 8
+
+Rod.makeNew(info): Estimated molecule number in the rod = 208 = 58 + 150
 Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -2.7549296585513723, theta = -90.0, rmin = 0.0
 Rod.makeNew(cap1): Placing 1-th ring of 5 mols at zorg = -2.6822399665236043, theta = -67.5, rmin = 0.3654357594016623
 Rod.makeNew(cap1): Placing 2-th ring of 10 mols at zorg = -2.4752372371178293, theta = -45.0, rmin = 0.6752372371178296
@@ -183,63 +91,58 @@ Rod.makeNew(cap2): Placing 0-th ring of 13 mols at zorg = 2.1654357594016624, th
 Rod.makeNew(cap2): Placing 1-th ring of 10 mols at zorg = 2.4752372371178293, theta = 45.0, rmin = 0.6752372371178296
 Rod.makeNew(cap2): Placing 2-th ring of 5 mols at zorg = 2.6822399665236043, theta = 67.5, rmin = 0.3654357594016623
 Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 2.7549296585513723, theta = 90.0, rmin = 5.847257748779064e-17
+INFO! utils.py._calc_mols_num:766:: 
+Total number of molecules = 208
+INFO! utils.py._calc_mols_num:767:: Molecule distribution = [208]
+INFO! utils.py.update_nmr_suffix:190:: 
+Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+function refresh() took: 0.01875 seconds
 
-shape.py::main(): Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+MolecularSystem.init(): Input [2.4713000000000003, 1.2368000000000001, 2.1097, 90.0, 90.0, 90.0, ' P 1           1'] for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
 
-shape.py::main(): Total number of molecules = 208
-shape.py::main(): Molecule distribution = [208]
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
-MolecularSystem.init(): Input [2.4713000000000003, 1.2368000000000001, 2.1097, 90.0, 90.0, 90.0, '90.00 P 1           1'] for box does not qualify as Vec3() - skipping (box not set)!
+function updateRvecs() took: 0.01772 seconds
 
-shape.py::main(): MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
-function:updateRvecs() took: 0.017498493194580078 sec
+function updateRvecs() took: 0.01773 seconds
 
-
-shape.py::main(): MolSys initial Rcom = Vec3[-0.0, 0.0, 0.01862085]
-shape.py::main(): MolSys initial Rcog = Vec3[-0.0, 0.0, 0.0254545]
+INFO! utils.py.place:514:: 
+MolSys initial Rcom = Vec3[0.0, 0.0, 0.01862085]
+INFO! utils.py.place:515:: MolSys initial Rcog = Vec3[0.0, -0.0, 0.0254545]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-2.374243809048557, -2.41398890235989, -4.2272858280973145] @ (1553, 1721, 41)
-MolecularSystem.getDims(): min_xyz, min_ids = [2.4272858280973146, 2.4139889023598906, 4.227285828097315] @ (1259, 1427, 8735)
+MolecularSystem.getDims(): max_xyz, max_ids = [2.4272858280973146, 2.4139889023598906, 4.227285828084064] @ (1259, 1427, 8735)
+DEBUG! utils.py._move_structure:525:: MolSys cbox before solvbuffer = [4.80152964 4.8279778  8.45457166]
 
-shape.py::main(): MolSys rcob = [0.026521009524378858, 2.220446049250313e-16, 4.440892098500626e-16]
-shape.py::main(): MolSys bbox = [4.80152964 4.8279778  8.45457166]
-shape.py::main(): MolSys sbox = [ 6.80152964  6.8279778  10.45457166] -> [ 6.80152964  6.8279778  10.45457166]
-shape.py::main(): MolSys hbox = [3.40076482 3.4139889  5.22728583]
-shape.py::main(): MolSys orig = [3.40076482 3.4139889  5.22728583] + [0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:551:: MolSys cbox after solvbuffer = [ 6.80152964  6.8279778  10.45457166]
 
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [ 6.80152964  6.8279778  10.45457166] & isMolSetPBC = False & isMolPBC = True
+DEBUG! utils.py._move_structure:569:: MolSys rcob = [0.026521009524378858, 2.220446049250313e-16, -6.625366921753084e-12]
+MolSys hbox = [3.40076482 3.4139889  5.22728583]
+MolSys orig = [3.40076482 3.4139889  5.22728583] + [0.0, 0.0, 0.0]
 
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
-function:updateRvecs() took: 0.07257723808288574 sec
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 6.80152964  6.8279778  10.45457166] & isMolSetPBC = False & isMolPBC = True
 
+function updateRvecs() took: 0.06929 seconds
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.0, 0.0, 0.01862085]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0254545]
+function updateRvecs() took: 0.06930 seconds
 
-shape.py::main(): MolSys placing structure COG at [3.40076482 3.4139889  5.22728583] ...
+INFO! utils.py._move_structure:580:: 
+MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.01862085]
+INFO! utils.py._move_structure:581:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0254545]
+INFO! utils.py._move_structure:596:: MolSys placing structure COG at [3.40076482 3.4139889  5.22728583] ...
 
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [ 6.80152964  6.8279778  10.45457166] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 6.80152964  6.8279778  10.45457166] & isMolSetPBC = False & isMolPBC = True
 
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
-function:updateRvecs() took: 0.07270240783691406 sec
+function updateRvecs() took: 0.06952 seconds
 
+function updateRvecs() took: 0.06953 seconds
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.0, 0.0, -0.00683365]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
-
-shape.py::main(): MolSys final Rcob = Vec3[3.42728583, 3.4139889, 5.20183132]
-shape.py::main(): MolSys final Rcom = Vec3[3.40076482, 3.4139889, 5.22045218]
-shape.py::main(): MolSys final Rcog = Vec3[3.40076482, 3.4139889, 5.22728583]
+DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[-0.0, 0.0, -0.00683365]
+DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:622:: MolSys final Rcob = Vec3[3.42728583, 3.4139889, 5.20183132]
+DEBUG! utils.py._move_structure:623:: MolSys final Rcom = Vec3[3.40076482, 3.4139889, 5.22045218]
+DEBUG! utils.py._move_structure:624:: MolSys final Rcog = Vec3[3.40076482, 3.4139889, 5.22728583]
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' from line # 0 with 8736 atoms in total ...
@@ -266,5 +169,5 @@ groFile.writeOutMols(): Appending molecule '200SDS' to file './CLI_PDB_SO4C12_sm
 groFile.writeOutMols(): Appending molecule '208SDS' to file './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' ...
 groFile.writeOutMols(): File './CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro' successfully written: lines = 8739, nmols = 208, natms = 8736 / 8736
 
-function:writeOutMols() took: 0.04098176956176758 sec
+function writeOutMols() took: 0.14777 seconds
 

@@ -40,7 +40,7 @@ other:
   slvBuff: 1.0
 output:
   base: YAML_GRO_SO4C12_smiles_az
-  ext: .gro
+  ext: .pdb
   file: null
   isbase: true
   path: .

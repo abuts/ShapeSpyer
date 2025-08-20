@@ -80,27 +80,27 @@ FIELDFile.readInMols(): Atom => { index: 12, name: 'C4', type: 'POPC', mass: 1.0
 FIELDFile.readInMols(): Molecule type 'POPC' with 12 particle(s) found ... 
 FIELDFile.readInMols(): File 'inp/FIELD_POPC' successfully read: lines = 66 & mspec = 1
 
-DEBUG! utils.py.order_species:746:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:747:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:751:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:752:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:754:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [12], M_atms = 12
+INFO! utils.py.order_species:755:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [12], M_atms = 12
 
-WARNING! utils.py._backbone_director:1113:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1121:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1188:: Setting molecule 'bone' indices: [11] ... [0] ->  [11] ... [0] 
+WARNING! utils.py._backbone_director:1116:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1124:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1191:: Setting molecule 'bone' indices: [11] ... [0] ->  [11] ... [0] 
 
 Z-aligned molecule Rvec() = Vec3[-0.28457943, -0.13429738, 1.56241722] 
 Z-aligned molecule' Rvec() = Vec3[-0.40957943, -0.25929738, 1.81241722] 
-INFO! utils.py._calc_mols_num:765:: 
+INFO! utils.py._calc_mols_num:766:: 
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:766:: Molecule distribution = [200]
-function refresh() took: 0.00616 seconds
+INFO! utils.py._calc_mols_num:767:: Molecule distribution = [200]
+function refresh() took: 0.00604 seconds
 
 INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 2400 atoms -> 34613.3999999999 (isMassElems = True)
-function refreshScaled() took: 0.00886 seconds
+function refreshScaled() took: 0.00888 seconds
 
 INFO! utils.py.place:514:: 
 MolSys initial Rcom = Vec3[3.86544865, 3.16263981, 0.0]
@@ -118,9 +118,9 @@ MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [7.02808846 7.02808846 8.927365  ] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.02114 seconds
+function updateRvecs() took: 0.02119 seconds
 
-function updateRvecs() took: 0.02115 seconds
+function updateRvecs() took: 0.02121 seconds
 
 INFO! utils.py._move_structure:580:: 
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
@@ -129,9 +129,9 @@ INFO! utils.py._move_structure:589:: MolSys placing bounding box at [0. 0. 0.] .
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [7.02808846 7.02808846 8.927365  ] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.02127 seconds
+function updateRvecs() took: 0.02120 seconds
 
-function updateRvecs() took: 0.02128 seconds
+function updateRvecs() took: 0.02121 seconds
 
 DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
 DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]

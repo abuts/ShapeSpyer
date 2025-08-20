@@ -18,14 +18,12 @@ input:
   file: POPC-single.pdb
   path: inp
 membrane:
-  nside: 12
+  nside: 10
   zsep: 0.0
 molecule:
   fracs: []
-  mext:
-  - 0
-  mint:
-  - 87
+  mext: []
+  mint: []
   molid: 1
   molids:
   - 1
@@ -50,12 +48,12 @@ shape:
   fill: rings0
   layers:
   - 1
-  - 1
-  - 1
+  - 1.0
+  - 1.0
   lring: 3
   nmols: 0
   offset: []
-  origin: cob
+  origin: cog
   radius: 0.25
   turns: 0
   type: bilayer

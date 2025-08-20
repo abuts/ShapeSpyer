@@ -56,32 +56,32 @@ groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMols(): File 'inp/GRO_SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
-function readInMols() took: 0.00045 seconds
+function readInMols() took: 0.00053 seconds
 
 DEBUG! utils.py._read_sgro:292:: Read-in GRO box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
 DEBUG! utils.py._read_sgro:306:: Read-in INI box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
 
-DEBUG! utils.py.order_species:746:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:747:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:751:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:752:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:754:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+INFO! utils.py.order_species:755:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
-WARNING! utils.py._backbone_director:1113:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1121:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1188:: Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] 
+WARNING! utils.py._backbone_director:1116:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1124:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1191:: Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] 
 
 Z-aligned molecule Rvec() = Vec3[2.62230532, 2.68514532, 8.37553123] 
 Z-aligned molecule' Rvec() = Vec3[2.49730532, 2.56014532, 6.49623415] 
-INFO! utils.py._calc_mols_num:765:: 
+INFO! utils.py._calc_mols_num:766:: 
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:766:: Molecule distribution = [200]
-function refresh() took: 0.01744 seconds
+INFO! utils.py._calc_mols_num:767:: Molecule distribution = [200]
+function refresh() took: 0.01765 seconds
 
 INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 8400 atoms -> 53077.59999999989 (isMassElems = True)
-function refreshScaled() took: 0.02868 seconds
+function refreshScaled() took: 0.02883 seconds
 
 INFO! utils.py.place:514:: 
 MolSys initial Rcom = Vec3[27.5, 22.5, 0.0]
@@ -99,9 +99,9 @@ MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.06653 seconds
+function updateRvecs() took: 0.06675 seconds
 
-function updateRvecs() took: 0.06654 seconds
+function updateRvecs() took: 0.06677 seconds
 
 INFO! utils.py._move_structure:580:: 
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
@@ -110,9 +110,9 @@ INFO! utils.py._move_structure:596:: MolSys placing structure COG at [0. 0. 0.] 
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.06654 seconds
+function updateRvecs() took: 0.06692 seconds
 
-function updateRvecs() took: 0.06655 seconds
+function updateRvecs() took: 0.06693 seconds
 
 DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
 DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]

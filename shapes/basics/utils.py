@@ -709,7 +709,7 @@ class Generator:
                     ):
                         mols_inp.append(self.mols_in[l])
                         mols_inp[-1].indx = j
-        #           break
+                        break
                 elif (
                     is_name_new or
                     self.options.molecule.names[i]

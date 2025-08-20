@@ -113,7 +113,7 @@ class Layer(object):
         mols_inp: [] = None,
         mols_out: [] = None,
         frcs: [] = None,
-        inv_vec: [] = [1.0, -1.0, -1.0],
+        inv_vec: [] = [-1.0, -1.0, -1.0],
     ):
         """
         Takes a minimal set of distinct molecules as input and populates
@@ -225,7 +225,7 @@ class Layer(object):
             if isinstance(inv_vec, list):
                 inv_vec = array(inv_vec)
         else:
-            inv_vec = array([1.0, -1.0, -1.0])
+            inv_vec = array([-1.0, -1.0, -1.0])
 
         isZext = False
         zini = 0.0
@@ -258,26 +258,38 @@ class Layer(object):
                 else:
                     z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
                 # AB: translate the molecule
-                mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
-        # create upper monolayer from single molecule input
-        # MS: converting all distances from angstroms to nm
-        self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
+                mols_inp[m][n].moveBy(Vec3(-offset, -offset, z_mint))
+                # AB: this works in general:
+                # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
 
-        for m in range(len(mols_inp)):
-            for n in range(len(mols_inp[m])):
-                # AB: apply coordinates inversion
-                for i in range(len(mols_inp[m][n])):
-                    mols_inp[m][n][i].rvec[0] = (
-                        inv_vec[0] * mols_inp[m][n][i].rvec[0] #+ offset
-                    )
-                    mols_inp[m][n][i].rvec[1] = (
-                        inv_vec[1] * mols_inp[m][n][i].rvec[1] #+ offset
-                    )
-                    mols_inp[m][n][i].rvec[2] = (
-                        inv_vec[2] * mols_inp[m][n][i].rvec[2]
-                    )
-        # create second layer
-        self.create_monolayer(nside, dmin, offset, mols_inp, mols_out, frcs)
+            # create upper monolayer from single molecule input
+            # this relies on full inversion:
+            self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+            # AB: this works in general:
+            # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
+
+            for m in range(len(mols_inp)):
+                for n in range(len(mols_inp[m])):
+                    # AB: apply coordinates inversion
+                    # AB: full inversion doubles the offsets in XYZ
+                    for i in range(len(mols_inp[m][n])):
+                        mols_inp[m][n][i].rvec[0] = (
+                                inv_vec[0] * mols_inp[m][n][i].rvec[0]
+                        )
+                        mols_inp[m][n][i].rvec[1] = (
+                                inv_vec[1] * mols_inp[m][n][i].rvec[1]
+                        )
+                        mols_inp[m][n][i].rvec[2] = (
+                                inv_vec[2] * mols_inp[m][n][i].rvec[2]
+                        )
+                    print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()} ")
+
+            # create second layer
+            # AB: this relies on full inversion:
+            self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+
+            # AB: this works in general:
+            # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
     # end of make()
 
@@ -370,8 +382,6 @@ class Layer(object):
                             )
                             natms += 1
 
-
     # end of create_monolayer()
-
 
 # end of class Layer(object)

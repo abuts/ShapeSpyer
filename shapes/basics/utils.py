@@ -113,7 +113,7 @@ class WriterHandler:
             suffixes.append(f"ns{self.options.membrane.nside}")
             sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
             if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
-                sfx_zsep = str(int(self.options.membrane.zsep))+'A'
+                sfx_zsep = str(f"{int(self.options.membrane.zsep) * 10}A")
             suffixes.append(f"zsep" + sfx_zsep)
 
         elif s_opts.type.is_lattice:
@@ -528,7 +528,7 @@ class StructurePlacer:
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
         if sbuf > 0.00001:
             if (self.options.shape.type.is_bilayer or self.options.shape.type.is_monolayer):
-                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside) * 10
+                cbox_xy = self.options.shape.dmin * float(self.options.membrane.nside) * self.rlen
                 cbox[0] = cbox_xy
                 cbox[1] = cbox_xy
                 cbox[2] += sbuf * self.rlen

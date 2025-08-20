@@ -19,7 +19,7 @@ input:
   path: inp
 membrane:
   nside: 10
-  zsep: 2.0
+  zsep: 0.0
 molecule:
   fracs: []
   mext: []
@@ -39,8 +39,8 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: YAML_POPC-single
-  ext: .pdb
+  base: CONFIG_YAML_POPC-single
+  ext: ''
   file: null
   isbase: true
   path: .
@@ -53,7 +53,7 @@ shape:
   lring: 3
   nmols: 0
   offset: []
-  origin: cog
+  origin: cob
   radius: 0.25
   turns: 0
-  type: monolayer
+  type: bilayer

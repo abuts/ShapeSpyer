@@ -18,8 +18,8 @@ input:
   file: POPC-single.pdb
   path: inp
 membrane:
-  nside: 10
-  zsep: 2.0
+  nside: 12
+  zsep: 4.0
 molecule:
   fracs: []
   mext: []
@@ -39,7 +39,7 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: CLI_POPC-single
+  base: YAML_POPC-single
   ext: .pdb
   file: null
   isbase: true
@@ -48,12 +48,12 @@ shape:
   fill: rings0
   layers:
   - 1
-  - 1
-  - 1
+  - 1.0
+  - 1.0
   lring: 3
   nmols: 0
   offset: []
-  origin: cog
+  origin: cob
   radius: 0.25
   turns: 0
-  type: monolayer
+  type: bilayer

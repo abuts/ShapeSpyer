@@ -219,15 +219,12 @@ if [ -f inp/ionized.pdb ]; then
   fi
 fi
 
-
-
-
 ############################################
 # TESTS MONOLAYER #
 
 ${OTIME}./test_shape.bsh POPC-single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
 
-REF="YAML_POPC-single_POPC_monolayer_ns10_zsep2A.pdb"
+REF="YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb"
 
 if [ -f "ref/${REF}" ]; then
 
@@ -239,14 +236,14 @@ if [ -f "ref/${REF}" ]; then
   ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_monolayer.psf
 
   if [ -f POPC_monolayer.psf ] ; then
-    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf ]; then
+    if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf ]; then
 
-      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf POPC_monolayer.psf)"
+      DIFF="$(diff -q ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf POPC_monolayer.psf)"
 
       if [ "$DIFF" != "" ]; then
         echo
         echo "TEST FAILED - Files must not differ: "
-        echo "ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf"
+        echo "ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf"
         echo "./POPC_monolayer.psf"
         echo
         [[ ! -d ./fails ]] && mkdir ./fails
@@ -259,9 +256,9 @@ if [ -f "ref/${REF}" ]; then
       rm -v POPC_monolayer.psf
     else
       echo
-      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf' not found! - NEW TEST CASE CREATED"
+      echo "Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf' not found! - NEW TEST CASE CREATED"
       echo
-      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep2A.psf
+      mv -v ./POPC_monolayer.psf ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf
     fi
   else
     echo
@@ -271,7 +268,7 @@ if [ -f "ref/${REF}" ]; then
   fi
 else
   echo
-  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep2.pdb not found - TEST FAILED"
+  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep20A.pdb not found - TEST FAILED"
   echo "Reference file ref/${REF} not found - TEST FAILED"
   echo
   exit 1
@@ -279,22 +276,22 @@ fi
 
 # Test on multicomponent (mono)layer
 
-REF="config_out_POPC-DMPC_frc70x30_monolayer_ns10_zsep2A.pdb"
-set -e
-
 # Define input
 input_pdb="input.pdb"
 output_prefix="random_mix"
-output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zsep2A.pdb"
+output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb"
+
+REF="ref/${output_file}"
+# set -e
 
 # Run shape.py with randomised fractions
 shape.py -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
 
-echo "DONE"
-
 # Check that PDB exists
 if [ ! -f "$output_file" ]; then
-    echo "FAIL: Output PDB file not found: $output_file"
+    echo "TEST FAILED: Output PDB file not found: $output_file"
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *pdb *psf *diff *log *yaml ./fails/
     exit 1
 fi
 
@@ -304,9 +301,13 @@ n_dmpc=$(grep ' DMPC' "$output_file" | wc -l)
 total=$((n_popc + n_dmpc))
 
 if [ "$total" -eq 0 ]; then
-    echo "FAIL: No POPC or DMPC found in $output_file"
+    echo "TEST FAILED: No POPC or DMPC found in $output_file"
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *psf *pdb *diff *log *yaml ./fails/
     exit 1
 fi
+
+mv ${output_file} ${REF}
 
 actual_ratio=$(echo "$n_popc / $total" | bc -l)
 target_ratio=0.7
@@ -317,11 +318,12 @@ abs_diff=$(awk -v a="$actual_ratio" -v b="$target_ratio" 'BEGIN { print (a > b) 
 echo "> POPC count: $n_popc, DMPC count: $n_dmpc, POPC ratio: $actual_ratio"
 
 if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
-  echo "PASS: Molecule ratio within tolerance"
+  echo
+  echo "TEST PASSED: Molecule ratio within tolerance"
+  echo
+  echo "> namd-setup-psf.py --inp ${REF} --out POPC-DMPC_monolayer.psf"
 
-  echo "> namd-setup-psf.py --inp inp/${REF} --out POPC-DMPC_monolayer.psf"
-
-  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC-DMPC_monolayer.psf
+  ${OTIME}namd-setup-psf.py --inp ${REF} --out POPC-DMPC_monolayer.psf
 
   if [ -f POPC-DMPC_monolayer.psf ] ; then
 
@@ -336,14 +338,15 @@ if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
         echo "./POPC-DMPC_monolayer.psf"
         echo
         [[ ! -d ./fails ]] && mkdir ./fails
-        mv -fv *psf *diff ./fails/
+        mv -fv *pdb *psf *diff *log *yaml ./fails/
         exit 1
       else
         echo
         echo "TEST PASSED"
-
-
-
+        rm random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb
+        rm input-dump.yaml
+        rm shape.log
+        rm POPC-DMPC_monolayer.psf
       fi
     else
       echo
@@ -355,27 +358,16 @@ if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
     echo
     echo "Output file 'POPC-DMPC_monolayer.psf' not found! - TEST FAILED"
     echo
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *pdb *psf *diff *log *yaml ./fails/
     exit 1
   fi
 else
   echo
-  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep2.pdb not found - TEST FAILED"
-  echo "Reference file ref/${REF} not found - TEST FAILED"
-  echo
+  echo "FAIL: Molecule ratio ($actual_ratio) not within ±$tolerance of $target_ratio"
+  [[ ! -d ./fails ]] && mkdir ./fails
+  mv -fv *pdb *psf *diff *log *yaml ./fails/
   exit 1
-fi
-
-rm random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep2A.pdb
-rm input-dump.yaml
-rm shape.log
-rm POPC-DMPC_monolayer.psf
-
-
-
-    exit 0
-else
-    echo "FAIL: Molecule ratio ($actual_ratio) not within ±$tolerance of $target_ratio"
-    exit 1
 fi
 
 exit 0

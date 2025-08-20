@@ -166,14 +166,15 @@ class Layer(object):
                 f"Incorrect type of 'mols_out' - must be non-empty list"
             )
 
-        if isinstance(frcs, list):
-            self.frcs = frcs
-        elif isinstance(self.frcs, list):
-            frcs = self.frcs
-        # If frcs is nested, flatten it
-        if frcs and isinstance(frcs[0], list):
-            frcs = frcs[0]
-
+        if frcs is not None:
+            random.seed(121314131)
+            if isinstance(frcs, list):
+                self.frcs = frcs
+            elif isinstance(self.frcs, list):
+                frcs = self.frcs
+            # If frcs is nested, flatten it
+            if frcs and isinstance(frcs[0], list):
+                frcs = frcs[0]
 
         # zsep == 0 => default (dmin) separation between 'interior' atoms
         # zsep > 0  => separation between 'exterior' atoms (exposed to solution)

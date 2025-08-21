@@ -320,8 +320,6 @@ class Layer(object):
                 mol_choices.extend([idx] * count)
 
             # Per-leaflet shuffling
-            # random_generator = random.Random()
-            # random_generator.shuffle(mol_choices)
             random.shuffle(mol_choices)
 
             # Place molecules on a 2D grid using the shuffled flat indices

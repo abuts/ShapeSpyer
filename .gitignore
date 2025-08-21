@@ -9,7 +9,6 @@ venv
 dlmp
 prod
 extras
-*log
 *backup*
 *back
 *bak

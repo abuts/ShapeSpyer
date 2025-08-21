@@ -335,8 +335,10 @@ if [ ! -f "$output_file" ]; then
 fi
 
 # Count POPC/DMPC
-n_popc=$(grep ' POPC' "$output_file" | wc -l)
-n_dmpc=$(grep ' DMPC' "$output_file" | wc -l)
+# n_popc=$(grep ' POPC' "$output_file" | wc -l)
+# n_dmpc=$(grep ' DMPC' "$output_file" | wc -l)
+n_popc=$(grep -c 'N POPC' "$output_file")
+n_dmpc=$(grep -c 'N DMPC' "$output_file")
 total=$((n_popc + n_dmpc))
 
 if [ "$total" -eq 0 ]; then

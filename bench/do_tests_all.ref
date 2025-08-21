@@ -8,7 +8,6 @@ CG
 CONFIG-dlp
 CTA
 
-removed './tests_diff.log'
 In NAMD : running tests...
 
 > shape.py -v --dio=inp,. -i GRO_SO4C12_smiles_az.gro -o CLI_GRO_SO4C12_smiles_az -x .gro -s bilayer -r SDS --nside=10 > GRO_SO4C12_smiles_az.log
@@ -42,9 +41,6 @@ renamed 'input-dump.yaml' -> 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep
 
 > shape.py -v -y input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log
 renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
-
-Output file 'ref/YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' not found! - NEW YAML TEST PENDING
-
 
 TEST PASSED
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
@@ -99,34 +95,20 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf.py --yaml inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
-<<<<<<< HEAD
-function parse_pdb() took: 0.04946 seconds
+function parse_pdb() took: 0.05928 seconds
 
-function parse_rtf() took: 0.00829 seconds
+function parse_rtf() took: 0.00820 seconds
 
-function write_psf() took: 0.68960 seconds
+function write_psf() took: 0.65435 seconds
 
-function main() took: 0.75258 seconds
-=======
-function:parse_pdb() took: 0.04335308074951172 sec
-
-function:parse_rtf() took: 0.008079051971435547 sec
-
-function:write_psf() took: 0.6583952903747559 sec
-
-function:main() took: 0.7153732776641846 sec
->>>>>>> multicomponent_layers
+function main() took: 0.72692 seconds
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-<<<<<<< HEAD
-function write_constraintfile() took: 0.04694 seconds
-=======
-function:write_constraintfile() took: 0.04468560218811035 sec
->>>>>>> multicomponent_layers
+function write_constraintfile() took: 0.04546 seconds
 
 
 TEST 1 PASSED - min.conf
@@ -160,39 +142,29 @@ removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf.py --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb --out POPC_monolayer.psf
-<<<<<<< HEAD
-function parse_pdb() took: 0.05752 seconds
+function parse_pdb() took: 0.05071 seconds
 
-function parse_rtf() took: 0.00845 seconds
+function parse_rtf() took: 0.00836 seconds
 
-function write_psf() took: 0.68323 seconds
+function write_psf() took: 0.66378 seconds
 
-function main() took: 0.75457 seconds
-=======
-function:parse_pdb() took: 0.04318046569824219 sec
-
-function:parse_rtf() took: 0.008112192153930664 sec
-
-function:write_psf() took: 0.6517975330352783 sec
-
-function:main() took: 0.7084758281707764 sec
->>>>>>> multicomponent_layers
+function main() took: 0.72795 seconds
 
 
 TEST PASSED
 removed 'POPC_monolayer.psf'
-> POPC count: 37241, DMPC count: 14160, POPC ratio: .72451897822999552537
+> POPC count: 140, DMPC count: 60, POPC ratio: .70000000000000000000
 
 TEST PASSED: Molecule ratio within tolerance
 
 > namd-setup-psf.py --inp ref/random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb --out POPC-DMPC_monolayer.psf
-function:parse_pdb() took: 0.0821084976196289 sec
+function parse_pdb() took: 0.05592 seconds
 
-function:parse_rtf() took: 0.011725664138793945 sec
+function parse_rtf() took: 0.00829 seconds
 
-function:write_psf() took: 1.3273797035217285 sec
+function write_psf() took: 0.65106 seconds
 
-function:main() took: 1.4325969219207764 sec
+function main() took: 0.72043 seconds
 
 
 TEST PASSED
@@ -1845,8 +1817,7 @@ removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
 removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
 removed 'CLI_YAML.diff'
-DIFF in PDB - checking for failures...
-DONE in PDB - PASSED... but log files differ!
+DONE in PDB - PASSED...
 
 In CG : running tests...
 

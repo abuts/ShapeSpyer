@@ -40,9 +40,9 @@ Creates an `*Options` container with values specified in a yaml file.
 
 import logging
 import os
-from math import isclose
 from abc import ABC, abstractmethod
 from collections import defaultdict
+from math import isclose
 from typing import Any, Union
 
 import numpy as np
@@ -265,9 +265,7 @@ class Validator:
         self._dependency_map: dict[str, set[str]] = defaultdict(set)
         self._object_refs: dict[str, Any] = {}
 
-    def _check_cyclic(
-        self, key: str, path: list[str], visited: set[str]
-    ) -> bool:
+    def _check_cyclic(self, key: str, path: list[str], visited: set[str]) -> bool:
         """Recursive DFS to check if `_dependency_map` contains cycles.
 
         Parameters
@@ -421,7 +419,7 @@ class Layers(ValidatedAttrs):
         vals: list[Union[float, int]] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             if arg < 0:
-                if idx > 0 and not ( isclose(arg,-1.0) ):
+                if idx > 0 and not (isclose(arg, -1.0)):
                     raise ValueError("Layers cannot have negative input")
             vals[idx] = arg
             if idx == 2:
@@ -616,7 +614,7 @@ class ShapeType(ValidatedAttrs):
             ShapeName.LAT2,
             ShapeName.LAT3,
             ShapeName.BILAYER,
-            ShapeName.MONOLAYER
+            ShapeName.MONOLAYER,
         )
 
     @property
@@ -821,7 +819,7 @@ class ShapeOptions(ValidatedAttrs):
         """Constructor method"""
         super().__init__()
         self._type: ShapeType = ShapeType()
-        self._dmin: List[float] = [Defaults.Other.MIN_DIST]
+        self._dmin: list[float] = [Defaults.Other.MIN_DIST]
         self._fill: Fill = Defaults.Shape.FILL
         self._layers: Layers = Layers()
         self._cavr: list[float] = [Defaults.Shape.CAVR]
@@ -902,18 +900,18 @@ class ShapeOptions(ValidatedAttrs):
         return self._dmin[0]
 
     @property
-    def dmin_list(self) -> List[float]:
+    def dmin_list(self) -> list[float]:
         return self._dmin[:]
 
     @property
-    def dmin_item(self, i: int =0) -> float:
+    def dmin_item(self, i: int = 0) -> float:
         if -1 < i < len(self._dmin):
             return self._dmin[i]
         else:
             raise IndexError(f"Dmin index out of range: {i} / {len(self._dmin)}")
 
     @dmin.setter
-    def dmin(self, value: Union[float, List[float], Tuple[float, ...]]) -> None:
+    def dmin(self, value: Union[float, list[float], tuple[float, ...]]) -> None:
         """Setter for the minimum distance between 'bone' atoms.
 
         Resets to 0.7 if shape is waves.
@@ -923,10 +921,6 @@ class ShapeOptions(ValidatedAttrs):
         value : float
             Minimum distance between 'bone' atoms in the generated structure.
         """
-        # if self.type.is_waves:
-        #     self._dmin = 0.7
-        # else:
-        #     self._dmin = value
 
         update = False
         if isinstance(value, list) or isinstance(value, tuple):
@@ -940,7 +934,9 @@ class ShapeOptions(ValidatedAttrs):
         #     isclose(self._layers[1], -1.0, abs_tol=TINY) and
         #     isclose(self._layers[2], -1.0, abs_tol=TINY)
         # ):
-        #     raise ValueError(f"Number of Dmin values does not match layers = {self._layers} ")
+        #     raise ValueError(
+        #   f"Number of Dmin values does not match layers = {self._layers} "
+        #)
 
         if isinstance(value, list) or isinstance(value, tuple):
             self._dmin = list(value[:])
@@ -950,7 +946,6 @@ class ShapeOptions(ValidatedAttrs):
         if update:
             if self._type is ShapeName.VES and len(value) > 2:
                 self._notify_updated_attributes("layers")
-
 
     @property
     def cavr(self) -> float:
@@ -964,20 +959,18 @@ class ShapeOptions(ValidatedAttrs):
         return self._cavr[0]
 
     @property
-    def cavr_list(self) -> List[float]:
+    def cavr_list(self) -> list[float]:
         return self._cavr[:]
 
     @property
-    def cavr_item(self, i: int =0) -> float:
+    def cavr_item(self, i: int = 0) -> float:
         if -1 < i < len(self._cavr):
             return self._cavr[i]
         else:
             raise IndexError(f"CavR index out of range: {i} / {len(self._cavr)}")
 
     @cavr.setter
-    def cavr(
-        self, value: Union[float, list[float], tuple[float, ...]]
-    ) -> None:
+    def cavr(self, value: Union[float, list[float], tuple[float, ...]]) -> None:
         """Setter for the radius of internal cavity.
 
         The cavity is in the centre of the generated structure. Can't be less
@@ -1015,7 +1008,7 @@ class ShapeOptions(ValidatedAttrs):
             update = True
 
         if isinstance(value, list) or isinstance(value, tuple):
-            #self._cavr = list(value[:3])
+            # self._cavr = list(value[:3])
             self._cavr = list(value[:])
         if self._cavr[0] != first_value:
             self._cavr[0] = first_value
@@ -1113,14 +1106,11 @@ class ShapeOptions(ValidatedAttrs):
             )
 
         if self.fill is not Fill.FIBO:
-            raise ValueError(
-                "Nmols cannot be set for Fill values other than FIBO."
-            )
+            raise ValueError("Nmols cannot be set for Fill values other than FIBO.")
 
         if not self.type.is_partially_spherical:
             raise ValueError(
-                "Nmols can only be set for a spherical or a partially "
-                "spherical shape."
+                "Nmols can only be set for a spherical or a partially spherical shape."
             )
 
         new_cavr = np.sqrt(self.dmin**2 * value / (3.04 * np.pi))
@@ -1170,14 +1160,12 @@ class ShapeOptions(ValidatedAttrs):
 
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
             raise ValueError(
-                "Lring cannot be set for Fill values other than Rings or "
-                "Rings0."
+                "Lring cannot be set for Fill values other than Rings or Rings0."
             )
 
         if not self.type.is_partially_spherical:
             raise ValueError(
-                "Lring can only be set for a spherical or a partially "
-                "spherical shape."
+                "Lring can only be set for a spherical or a partially spherical shape."
             )
 
         new_cavr = self.dmin * value / (2 * np.pi)
@@ -1201,9 +1189,7 @@ class ShapeOptions(ValidatedAttrs):
         return self._layers
 
     @layers.setter
-    def layers(
-        self, value: Union[Layers, int, list[Union[float, int]]]
-    ) -> None:
+    def layers(self, value: Union[Layers, int, list[Union[float, int]]]) -> None:
         """Setter for the parameters to create a layered structure.
 
         Anumber of (mono-)`layer`s in the output `ves` structure and scaling
@@ -1236,9 +1222,7 @@ class ShapeOptions(ValidatedAttrs):
         ):
             new_layers.quantity = 1
         elif (
-            new_layers.quantity <= 1
-            and self.type.is_vesicle
-            and not self.type.is_pinned
+            new_layers.quantity <= 1 and self.type.is_vesicle and not self.type.is_pinned
         ):
             new_layers.quantity = 2
 
@@ -1252,17 +1236,16 @@ class ShapeOptions(ValidatedAttrs):
             print(f"Attribute layers -> {new_layers.as_list}")
         if new_layers.dmin_scaling < 0.0:
             if ldmin != new_layers.quantity:
-                raise ValueError(f"Number of Dmin values does not match "
-                                 f"layers = {new_layers.as_list} ")
+                raise ValueError(
+                    f"Number of Dmin values does not match "
+                    f"layers = {new_layers.as_list} "
+                )
         if new_layers.cavr_scaling < 0.0:
             if lcavr != new_layers.quantity:
-                raise ValueError(f"Number of CavR values does not match "
-                                 f"layers = {new_layers.as_list} ")
-        # else:
-        #     if ldmin > 1:
-        #         raise ValueError(f"Number of Dmin values does not match layers = {new_layers} ")
-        #     if lcavr > 1:
-        #         raise ValueError(f"Number of CavR values does not match layers = {new_layers} ")
+                raise ValueError(
+                    f"Number of CavR values does not match "
+                    f"layers = {new_layers.as_list} "
+                )
 
         self._layers = new_layers
 
@@ -1378,17 +1361,13 @@ class MoleculeOptions(ValidatedAttrs):
     @property
     def resnm(self) -> str:
         if not self.names:
-            raise RuntimeError(
-                "The list of names is empty, no resnm to return"
-            )
+            raise RuntimeError("The list of names is empty, no resnm to return")
         return self.names[0]
 
     @resnm.setter
     def resnm(self, value: str) -> None:
         if value == "":
-            logger.warning(
-                "Empty value provided for resnm, nothing was changed"
-            )
+            logger.warning("Empty value provided for resnm, nothing was changed")
             return
         if self.names:
             self.names[0] = value
@@ -1443,9 +1422,7 @@ class MoleculeOptions(ValidatedAttrs):
             layer_norm_fracs: list[float] = list(
                 map(lambda frac: frac / sum(layer), layer)
             )
-            layer_norm_fracs_pct = list(
-                map(lambda x: int(100 * x), layer_norm_fracs)
-            )
+            layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
             self._norm_fracs.append(layer_norm_fracs_pct)
             self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
 
@@ -1625,11 +1602,7 @@ class InputOptions:
 
         value = value.lower()
 
-        if (
-            (value not in INPUT_EXTENTIONS)
-            and not self.is_config
-            and not self.is_field
-        ):
+        if (value not in INPUT_EXTENTIONS) and not self.is_config and not self.is_field:
             raise ValueError(
                 f"Unsupported input extension: '{value}' [.xyz/.pdb/.gro; "
                 "optional .dlp/.dlm for DL_POLY/DL_MESO"
@@ -1716,8 +1689,7 @@ class OutputOptions:
         self.base, self.ext = os.path.splitext(value)
 
         logger.info(
-            f"User-provided output file name '{self.file}' => extension"
-            f" '{self._ext}'\n"
+            f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
         )
 
     @property
@@ -1754,9 +1726,7 @@ class OutputOptions:
         value = value.lower()
 
         if value not in OUTPUT_EXTENTIONS:
-            raise ValueError(
-                f"Output file extension `{value}` is not supported"
-            )
+            raise ValueError(f"Output file extension `{value}` is not supported")
 
         if value == SDLP or value == SDLM:
             logger.info(
@@ -1776,11 +1746,11 @@ class OutputOptions:
     @property
     def has_config_prefix(self) -> bool:
         return self.base[:6] == "CONFIG"
-    
+
     @property
     def must_add_suffixes(self) -> bool:
         return self.must_add_mol_sfx or self.must_add_shape_sfx
-    
+
     @must_add_suffixes.setter
     def must_add_suffixes(self, value: bool):
         self.must_add_mol_sfx = value
@@ -1827,12 +1797,8 @@ class Options:
         val.set_dependency("type", "dmin", self.shape)
         val.set_dependency("type", "cavr", self.shape)
         val.set_dependency("quantity", "layers", self.shape.layers, self.shape)
-        val.set_dependency(
-            "cavr_scaling", "layers", self.shape.layers, self.shape
-        )
-        val.set_dependency(
-            "dmin_scaling", "layers", self.shape.layers, self.shape
-        )
+        val.set_dependency("cavr_scaling", "layers", self.shape.layers, self.shape)
+        val.set_dependency("dmin_scaling", "layers", self.shape.layers, self.shape)
         val.set_dependency("type", "layers", self.shape)
         val.set_dependency("type", "fill", self.shape)
         val.set_dependency("type", "names", self.shape, self.molecule)
@@ -1904,7 +1870,7 @@ class OptionsSerDes:
                 keys.Shape.TURNS: opts.shape.turns,
                 keys.Shape.NMOLS: opts.shape.nmols,
                 keys.Shape.LAYERS: opts.shape.layers.as_list,
-                #keys.Shape.LAYERS: list(map(int, opts.shape.layers.as_list)),
+                # keys.Shape.LAYERS: list(map(int, opts.shape.layers.as_list)),
                 keys.Shape.FILL: opts.shape.fill.name.lower(),
                 keys.Shape.ORIGIN: opts.shape.origin.name.lower(),
                 keys.Shape.OFFSET: opts.shape.offset,
@@ -1921,11 +1887,7 @@ class OptionsSerDes:
                 keys.Other.MIN_DIST: opts.shape.dmin,
                 keys.Other.SLV_BUFF: opts.shape.slv_buff,
                 keys.Other.NLATT: opts.lattice.nlatx
-                if (
-                    opts.lattice.nlatx
-                    == opts.lattice.nlaty
-                    == opts.lattice.nlatz
-                )
+                if (opts.lattice.nlatx == opts.lattice.nlaty == opts.lattice.nlatz)
                 else Defaults.Other.NLATT,
                 keys.Other.NLATX: opts.lattice.nlatx,
                 keys.Other.NLATY: opts.lattice.nlaty,
@@ -2022,18 +1984,10 @@ class OptionsSerDes:
         opts.molecule.names = molecule.get(
             keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
         )
-        opts.molecule.mint = molecule.get(
-            keys.Molecule.MINT, Defaults.Molecule.MINT
-        )
-        opts.molecule.mext = molecule.get(
-            keys.Molecule.MEXT, Defaults.Molecule.MEXT
-        )
-        opts.molecule.fracs = molecule.get(
-            keys.Molecule.FRACS, Defaults.Molecule.FRACS
-        )
-        opts.molecule.ids = molecule.get(
-            keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID]
-        )
+        opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
+        opts.molecule.mext = molecule.get(keys.Molecule.MEXT, Defaults.Molecule.MEXT)
+        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
+        opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.TYPE):
@@ -2047,9 +2001,7 @@ class OptionsSerDes:
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
         if shape.get(keys.Shape.ORIGIN):
-            opts.shape.origin = ShapeOrigin[
-                shape.get(keys.Shape.ORIGIN).upper()
-            ]
+            opts.shape.origin = ShapeOrigin[shape.get(keys.Shape.ORIGIN).upper()]
         opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)
 
         angle = options.get(keys.ANGLE, {})
@@ -2065,26 +2017,16 @@ class OptionsSerDes:
         )
 
         other = options.get(keys.OTHER, {})
-        opts.shape.dmin = other.get(
-            keys.Other.MIN_DIST, Defaults.Other.MIN_DIST
-        )
-        opts.shape.slv_buff = other.get(
-            keys.Other.SLV_BUFF, Defaults.Other.SLV_BUFF
-        )
+        opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
+        opts.shape.slv_buff = other.get(keys.Other.SLV_BUFF, Defaults.Other.SLV_BUFF)
         if (nl := other.get(keys.Other.NLATT, Defaults.Other.NLATT)) > 0:
             opts.lattice.nlatx = nl
             opts.lattice.nlaty = nl
             opts.lattice.nlatz = nl
         else:
-            opts.lattice.nlatx = other.get(
-                keys.Other.NLATX, Defaults.Other.NLATX
-            )
-            opts.lattice.nlaty = other.get(
-                keys.Other.NLATY, Defaults.Other.NLATY
-            )
-            opts.lattice.nlatz = other.get(
-                keys.Other.NLATZ, Defaults.Other.NLATZ
-            )
+            opts.lattice.nlatx = other.get(keys.Other.NLATX, Defaults.Other.NLATX)
+            opts.lattice.nlaty = other.get(keys.Other.NLATY, Defaults.Other.NLATY)
+            opts.lattice.nlatz = other.get(keys.Other.NLATZ, Defaults.Other.NLATZ)
         opts.shape.ldpd = other.get(keys.Other.LDPD, Defaults.Other.LDPD)
 
         flags = options.get(keys.FLAGS, {})

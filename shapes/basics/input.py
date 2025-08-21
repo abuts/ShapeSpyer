@@ -41,8 +41,7 @@ import argparse
 import logging
 import os
 import re
-import sys
-from typing import Union, Any
+from typing import Any, Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -67,12 +66,30 @@ class InputParser(object):
 
     ARGUMENTS: dict[tuple[str, ...], dict[str, Any]] = {
         ("-y", "--yaml"): {"help": help.YAML},
-        ("-v", "--verbose"): {"action": "store_true", "help": help.VERBOSE,},
-        ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO,},
-        ("-b", "--box"): {"metavar": "IBOX", "help": help.BOXINP,},
-        ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
-        ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
-        ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
+        ("-v", "--verbose"): {
+            "action": "store_true",
+            "help": help.VERBOSE,
+        },
+        ("-d", "--dio"): {
+            "metavar": "IODIR",
+            "help": help.DIRIO,
+        },
+        ("-b", "--box"): {
+            "metavar": "IBOX",
+            "help": help.BOXINP,
+        },
+        ("-i", "--inp"): {
+            "metavar": "IFILE",
+            "help": help.FINAME,
+        },
+        ("-o", "--out"): {
+            "metavar": "ONAME",
+            "help": help.FONAME,
+        },
+        ("-x", "--xout"): {
+            "metavar": "OEXT",
+            "help": help.FOEXT,
+        },
         ("-s", "--shape"): {"help": help.SHAPE},
         ("-f", "--fill"): {"help": help.FILL},
         ("-l", "--lring"): {"help": help.LRING},
@@ -91,8 +108,14 @@ class InputParser(object):
         ("--alpha",): {"help": help.ALPHA},
         ("--theta",): {"help": help.THETA},
         ("--sbuff",): {"help": help.SBUFF},
-        ("--fxz",): {"action": "store_true", "help": help.FLATTEN,},
-        ("--rev",): {"action": "store_true", "help": help.REVERSE,},
+        ("--fxz",): {
+            "action": "store_true",
+            "help": help.FLATTEN,
+        },
+        ("--rev",): {
+            "action": "store_true",
+            "help": help.REVERSE,
+        },
         ("--frc",): {"help": help.FRC},
         ("--mint",): {"help": help.MINT},
         ("--mext",): {"help": help.MEXT},
@@ -109,13 +132,13 @@ class InputParser(object):
         "--fill", "--lring", "--turns", "--nmols", "--layers", "--nside", "--zsep", 
         "--molids", "--rnames", "--cavr", "--dmin", "--ldpd", "--origin", "--offset", 
         "--alpha", "--theta", "--sbuff", "--fxz", "--rev", "--frc", "--mint", "--mext", 
-        "--nl", "--nx", "--ny", "--nz",] # fmt: skip
+        "--nl", "--nx", "--ny", "--nz",]  # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--dbkinks", "--origin", "--alignz",] # fmt: skip
+        "--rnames", "--dbkinks", "--origin", "--alignz",]  # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--dnames", "--cavr",] # fmt: skip
+        "--rnames", "--dnames", "--cavr",]  # fmt: skip
 
     @staticmethod
     def list_of_strings(arg: str) -> list[str]:
@@ -149,9 +172,7 @@ class InputParser(object):
         else:
             flist = [arg]
 
-        top_list: list[list[float]] = [
-            cls.list_of_floats(inner) for inner in flist
-        ]
+        top_list: list[list[float]] = [cls.list_of_floats(inner) for inner in flist]
 
         return top_list
 
@@ -171,10 +192,7 @@ class InputParser(object):
 
         parser = argparse.ArgumentParser(
             prog=sname,
-            usage=tb.BOLD
-            + sname
-            + " -i <INP> -o <OUT> -s <SHAPE> [options]"
-            + tb.END,
+            usage=tb.BOLD + sname + " -i <INP> -o <OUT> -s <SHAPE> [options]" + tb.END,
             description=None,
             epilog="End of help (nothing done)",
         )
@@ -197,9 +215,7 @@ class InputParser(object):
 
         return parser
 
-    def parseCLI(
-        self, argv: list[str], options: Union[Options, None] = None
-    ) -> Options:
+    def parseCLI(self, argv: list[str], options: Union[Options, None] = None) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
@@ -210,7 +226,7 @@ class InputParser(object):
         parser = self._make_parser(argv)
         args = parser.parse_args(argv)
         # AK: args may contain different sets of attributes depending on the script that
-        # was called, so we have to check args via getattr(obj, attr_name, default) 
+        # was called, so we have to check args via getattr(obj, attr_name, default)
         # instead of the usual obj.attr_name to ensure parseCLI working if the attribute
         # was not created. Use obj.attr_name if option is required for all scripts.
 
@@ -256,8 +272,7 @@ class InputParser(object):
             if fout[:6] == CONFIG_BASE:
                 # MS: user provided CONFIG as (full) file name for DL_POLY/DL_MESO
                 logger.info(
-                    f"User-provided output file name '{fout}' => "
-                    "DL_POLY/DL_MESO format"
+                    f"User-provided output file name '{fout}' => DL_POLY/DL_MESO format"
                 )
 
                 if fout[-4:] == SDLP or fout[-4:] == SDLM:
@@ -276,8 +291,7 @@ class InputParser(object):
                 options.output.base = fout  # OutBase + OutExt = OutFile
                 options.output.must_add_suffixes = True
                 logger.debug(
-                    f"User-provided output file name base "
-                    f"'{fout}' (given separately)"
+                    f"User-provided output file name base '{fout}' (given separately)"
                 )
 
         if args.xout:
@@ -349,9 +363,7 @@ class InputParser(object):
 
         if getattr(args, "offset", False):
             options.shape.offset = self.list_of_floats(args.offset)
-            logger.debug(
-                f"Read-in offset = {args.offset} ({options.shape.offset})"
-            )
+            logger.debug(f"Read-in offset = {args.offset} ({options.shape.offset})")
 
         if getattr(args, "alpha", False):
             options.angle.alpha = float(args.alpha.strip())
@@ -394,7 +406,7 @@ class InputParser(object):
         if getattr(args, "nz", False) and not getattr(args, "nl", False):
             options.lattice.nlatz = abs(args.nz.strip())
 
-        if getattr(args, "dnames", False): 
+        if getattr(args, "dnames", False):
             options.shape.density_names = self.list_of_strings(args.dnames)
 
         if getattr(args, "alignz", False):

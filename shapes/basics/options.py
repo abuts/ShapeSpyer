@@ -506,6 +506,7 @@ class ShapeType(ValidatedAttrs):
         super().__init__()
         """Initializes the object with the default values."""
 
+        #self.name = name if name is not None else ShapeName.SMILES
         self.name = name if name is not None else ShapeName.RING
 
     def __eq__(self, other: Any) -> bool:
@@ -577,6 +578,17 @@ class ShapeType(ValidatedAttrs):
         return self.name.name.lower()
 
     @property
+    def is_smiles(self) -> bool:
+        """Check if the shape type is `ball` or `balp`.
+
+        Returns
+        -------
+        bool
+            Is shape type `smiles`.
+        """
+        return self.name is ShapeName.SMILES
+
+    @property
     def is_ball(self) -> bool:
         """Check if the shape type is `ball` or `balp`.
 
@@ -609,12 +621,13 @@ class ShapeType(ValidatedAttrs):
             `bilayer` or `monolayer`.
         """
         return self.name not in (
+            ShapeName.SMILES,
             ShapeName.MIX,
             ShapeName.LAT,
             ShapeName.LAT2,
             ShapeName.LAT3,
-            ShapeName.BILAYER,
-            ShapeName.MONOLAYER,
+            # ShapeName.BILAYER,
+            # ShapeName.MONOLAYER,
         )
 
     @property
@@ -752,6 +765,7 @@ class ShapeType(ValidatedAttrs):
             Numerical value of the shape type.
         """
         ishape_map = {
+            ShapeName.SMILES: 0,
             ShapeName.ROD: 2,
             ShapeName.BALL: 3,
             ShapeName.BALP: -3,

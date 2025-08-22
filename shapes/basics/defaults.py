@@ -5,6 +5,7 @@ from typing import Union
 class ShapeName(Enum):
     """For internal use in :class:`shapes.basics.options.Shape` class."""
 
+    SMILES = auto()
     RING = auto()
     ROD = auto()
     BALL = auto()
@@ -64,7 +65,7 @@ class Defaults:
         NPICK = 1
 
     class Shape:
-        TYPE = ShapeName.RING
+        TYPE = ShapeName.SMILES
         CAVR = 0.25
         LRING = 0
         TURNS = 0

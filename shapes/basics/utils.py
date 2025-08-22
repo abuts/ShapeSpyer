@@ -106,56 +106,80 @@ class WriterHandler:
         suffixes: list[str] = []
         s_opts = self.options.shape
 
-        # AB: add shape type as a suffix to the output file name
-        suffixes.append(str(s_opts.type))
+        # print(f"\n_construct_shape_suffixes():: s_opts.type = {s_opts.type} "
+        #       f"({s_opts.type.is_smiles}) \n")
 
-        if s_opts.type.is_waves:
-            pass
-        elif s_opts.type.is_bilayer or s_opts.type.is_monolayer:
-            suffixes.append(f"ns{self.options.membrane.nside}")
-            sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
-            if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
-                sfx_zsep = str(f"{int(self.options.membrane.zsep) * 10}A")
-            suffixes.append("zsep" + sfx_zsep)
-
-        elif s_opts.type.is_lattice:
-            suffixes.append(
-                f"lat{self.options.lattice.nlatx}"
-                f"x{self.options.lattice.nlaty}"
-                f"x{self.options.lattice.nlatz}"
-            )
-        # elif s_opts.cavr:
-        #     suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
-
-        elif s_opts.lring + s_opts.nmols > 1:
-            if s_opts.lring > 1:
-                suffixes.append(f"lr{s_opts.lring}")
-            if s_opts.layers.quantity > 2:
-                suffixes.append(f"ml{s_opts.layers.quantity}")
-            elif not s_opts.type.is_vesicle and s_opts.layers.quantity > 1:
-                suffixes.append(f"ml{s_opts.layers.quantity}")
+        if s_opts.type.is_smiles:
+        # if (s_opts.lring + s_opts.nmols <
+        #       s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
+        #    ):
+            suffixes = ['smiles'] # suffixes.append(str(s_opts.type))
         else:
-            suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
+            # AB: add shape type as a suffix to the output file name
+            suffixes.append(str(s_opts.type))
 
-        if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
-            suffixes.append(f"nt{s_opts.turns}")
+        # AB: shifting everything below by 4 scapes
+            if s_opts.type.is_waves:
+                pass
+            elif s_opts.type.is_bilayer or s_opts.type.is_monolayer:
+                suffixes.append(f"ns{self.options.membrane.nside}")
+                sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
+                if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
+                    sfx_zsep = str(f"{int(self.options.membrane.zsep) * 10}A")
+                suffixes.append("zsep" + sfx_zsep)
 
-        if self.options.angle.alpha > 0.0:  # non-default LEFT
-            suffixes.append(f"azml{self.options.angle.alpha}")
-        elif self.options.angle.alpha < 0.0:  # non-default RIGHT
-            suffixes.append(f"azmr{abs(self.options.angle.alpha)}")
+                if self.options.flag.rev:
+                    suffixes.append("rev")
 
-        if self.options.angle.theta > 0.0:  # non-default UP
-            suffixes.append(f"altu{self.options.angle.theta}")
-        elif self.options.angle.theta < 0.0:  # non-default DOWN
-            suffixes.append(f"altd{abs(self.options.angle.theta)}")
+            elif s_opts.type.is_lattice:
+                suffixes.append(
+                    f"lat{self.options.lattice.nlatx}"
+                    f"x{self.options.lattice.nlaty}"
+                    f"x{self.options.lattice.nlatz}"
+                )
+            # elif s_opts.cavr:
+            #     suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
 
-        if self.options.flag.fxz:
-            suffixes.append("fxz")
-        if self.options.flag.rev:
-            suffixes.append("rev")
-        if s_opts.type.is_pinned:
-            suffixes.append("pin")
+            # elif(s_opts.lring + s_opts.nmols >=
+            #       s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
+            #     ):
+            #     suffixes = ['smiles']
+            else:
+                if s_opts.lring > s_opts.MINIMUM_LRING:
+                    suffixes.append(f"lr{s_opts.lring}")
+                elif s_opts.cavr:
+                    suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
+
+                if s_opts.layers.quantity > 2:
+                    suffixes.append(f"ml{s_opts.layers.quantity}")
+                elif not s_opts.type.is_vesicle and s_opts.layers.quantity > 1:
+                    suffixes.append(f"ml{s_opts.layers.quantity}")
+                # else:
+                #     suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
+
+            # AB: shifting everything below by 4 scapes
+                if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
+                    suffixes.append(f"nt{s_opts.turns}")
+
+                if self.options.angle.alpha > 0.0:  # non-default LEFT
+                    suffixes.append(f"azml{self.options.angle.alpha}")
+                elif self.options.angle.alpha < 0.0:  # non-default RIGHT
+                    suffixes.append(f"azmr{abs(self.options.angle.alpha)}")
+
+                if self.options.angle.theta > 0.0:  # non-default UP
+                    suffixes.append(f"altu{self.options.angle.theta}")
+                elif self.options.angle.theta < 0.0:  # non-default DOWN
+                    suffixes.append(f"altd{abs(self.options.angle.theta)}")
+
+                if self.options.flag.fxz:
+                    suffixes.append("fxz")
+                if self.options.flag.rev:
+                    suffixes.append("rev")
+                if s_opts.type.is_pinned:
+                    suffixes.append("pin")
+
+        # AB: NOT shifting everything below by 4 scapes
+
         if self.options.flag.alignz:  # aligning along OZ
             suffixes.append("az")
 

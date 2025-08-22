@@ -5,6 +5,7 @@ import sys
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options
 from shapes.basics.utils import Generator, LogListener
+from shapes.basics.options import Options, OptionsSerDes
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,7 @@ def main(argv: list[str] = sys.argv):
 
     try:
         gen = Generator(options)
+        OptionsSerDes.dump_validated_yaml(options)
         gen.generate_smiles()
         gen.dump_file()
 

@@ -134,18 +134,20 @@ class TestValidatedAttrs:
 def ishapes():
     # 193 - 205
     return {
+        ShapeType("waves"): -2,
+        ShapeType("smiles"): 0,
+        ShapeType("ring"): 1,
         ShapeType("rod"): 2,
         ShapeType("ball"): 3,
         ShapeType("balp"): -3,
-        ShapeType("ring"): 1,
         ShapeType("mix"): 4,
         ShapeType("ves"): 5,
         ShapeType("vesp"): -5,
         ShapeType("lat"): 6,
         ShapeType("lat2"): -6,
         ShapeType("lat3"): 7,
-        ShapeType("waves"): -2,
         ShapeType("bilayer"): 8,
+        ShapeType("monolayer"): -8,
     }
 
 
@@ -191,7 +193,8 @@ class TestShape:
     def test_can_have_fracs(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 207 NOT if abs(ishape) > 5 or ishape in {4, -1}:
-            if abs(ishape) > 5 or ishape in {4, -1}:
+            #if abs(ishape) > 5 or ishape in {4, -1}:
+            if abs(ishape) in {-1, 0, 4, 6, 7}:
                 assert not shape.can_have_fracs
             else:
                 assert shape.can_have_fracs
@@ -223,11 +226,21 @@ class TestShape:
             else:
                 assert not shape.is_bilayer
 
+    def test_is_monolayer(self, ishapes: dict[ShapeType, int]):
+        for shape, ishape in ishapes.items():
+            # 479 elif ishape == 8:
+            # 1482 elif ishape == 8:
+            # 1583 if ishape == 8:
+            if ishape == -8:
+                assert shape.is_monolayer
+            else:
+                assert not shape.is_monolayer
+
     def test_is_pinned(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 242 inpPars.setFlagPin(ishape < 0)
-            # removed smiles from pinned, doesn't make sense
-            if ishape < -1:
+            # removed 'smiles' and 'monolayer' from pinned, doesn't make sense
+            if ishape < 0 and not ishape == -8: #-1:
                 assert shape.is_pinned
             else:
                 assert not shape.is_pinned
@@ -237,12 +250,15 @@ class TestShape:
         for shape, ishape in ishapes.items():
             # 481 elif abs(ishape) > 5: # and (ishape != 8):
             # 1487 elif abs(ishape) > 5: #and (ishape != 8):
-            if abs(ishape) > 5 and (ishape != 8):
+            # if abs(ishape) > 5 and (abs(ishape) != 8):
+            # AB: ensure 'bilayer' and 'monolayer' are not counted!
+            if 8 > abs(ishape) > 5:
                 assert shape.is_lattice
             else:
                 assert not shape.is_lattice
             # 1517 NOT if abs(ishape) < 6 or ishape == 8:
-            if abs(ishape) < 6 or ishape == 8:
+            # AB: how is the below check different from the above assertions?
+            if abs(ishape) < 6 or abs(ishape) == 8:
                 assert not shape.is_lattice
             else:
                 assert shape.is_lattice
@@ -251,7 +267,8 @@ class TestShape:
     def test_is_backboned(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1069 if (ishape != 4 and abs(ishape) < 6) or (ishape == 8):
-            if (ishape != 4 and abs(ishape) < 6) or (ishape == 8):
+            #if (ishape != 4 and abs(ishape) < 6) or (abs(ishape) == 8):
+            if (ishape != 4 and abs(ishape) < 6) or (abs(ishape) == 8):
                 assert shape.is_backboned
             else:
                 assert not shape.is_backboned
@@ -658,11 +675,20 @@ class TestShapeOptions:
     @pytest.mark.parametrize(
         "layers,expected,ves,pin,bal",
         [
-            (2, 1, True, True, False),
+            (2, 1, False, True, False),
+            (2, 1, False, False, False),
             (2, 1, False, True, False),
             (2, 1, False, False, False),
             (0, 2, True, False, True),
             (0, 2, True, False, False),
+            (0, 2, True, True, True),
+            (0, 2, True, True, False),
+            # AB: pinned or not should not affect layers!
+            # (2, 1, True, True, False),
+            # (2, 1, False, True, False),
+            # (2, 1, False, False, False),
+            # (0, 2, True, False, True),
+            # (0, 2, True, False, False),
         ],
     )
     def test_layers_validations(

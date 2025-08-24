@@ -40,7 +40,8 @@ class TestWriterHandler:
     def test_default_suffixes(self) -> None:
         def_options = Options()
         tbase = def_options.output.base
-        tsfx = "_ANY_ring_lr3"
+        #tsfx = "_ANY_ring_lr3"
+        tsfx = "_ANY_ring_cr2.5A"
         text = def_options.output.ext
         test_file = f"{tbase}{tsfx}{text}"
 

@@ -711,14 +711,15 @@ class ShapeType(ValidatedAttrs):
 
     @property
     def is_backboned(self) -> bool:
-        """Check if the shape type is `lat`, `lat2`, `lat3` or `mix`.
+        """Check if the shape type is not `lat`, `lat2`, `lat3` or `mix`.
 
         Returns
         -------
         bool
             Is shape type `lat`, `lat2`, `lat3` or `mix`.
         """
-        return not (self.name is ShapeName.MIX or self.is_lattice)
+        return not (self.name is ShapeName.MIX
+                    or self.is_lattice)
 
     @property
     def is_waves(self) -> bool:
@@ -765,18 +766,18 @@ class ShapeType(ValidatedAttrs):
             Numerical value of the shape type.
         """
         ishape_map = {
+            ShapeName.WAVES: -2,
             ShapeName.SMILES: 0,
+            ShapeName.RING: 1,
             ShapeName.ROD: 2,
             ShapeName.BALL: 3,
             ShapeName.BALP: -3,
-            ShapeName.RING: 1,
             ShapeName.MIX: 4,
             ShapeName.VES: 5,
             ShapeName.VESP: -5,
             ShapeName.LAT: 6,
             ShapeName.LAT2: -6,
             ShapeName.LAT3: 7,
-            ShapeName.WAVES: -2,
             ShapeName.BILAYER: 8,
             ShapeName.MONOLAYER: -8,
         }
@@ -1231,12 +1232,14 @@ class ShapeOptions(ValidatedAttrs):
         else:
             new_layers: Layers = value
 
-        if new_layers.quantity > 1 and not (
-            self.type.is_vesicle and not self.type.is_pinned
+        if (new_layers.quantity > 1 and not self.type.is_vesicle
+            # not (self.type.is_vesicle and not self.type.is_pinned)
+            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
-        elif (
-            new_layers.quantity <= 1 and self.type.is_vesicle and not self.type.is_pinned
+        elif (new_layers.quantity <= 1 and self.type.is_vesicle
+            # self.type.is_vesicle and not self.type.is_pinned
+            # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 2
 
@@ -1440,7 +1443,7 @@ class MoleculeOptions(ValidatedAttrs):
             self._norm_fracs.append(layer_norm_fracs_pct)
             self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
 
-        self._notify_updated_attributes("mol_msurf")
+        self._notify_updated_attributes("msurf")
         logger.debug(
             f"Number of layers to generate mol_msurf = {self.msurf} "
             f"{len(self.fracs)} -> {self.fracs} ..."
@@ -1884,7 +1887,6 @@ class OptionsSerDes:
                 keys.Shape.TURNS: opts.shape.turns,
                 keys.Shape.NMOLS: opts.shape.nmols,
                 keys.Shape.LAYERS: opts.shape.layers.as_list,
-                # keys.Shape.LAYERS: list(map(int, opts.shape.layers.as_list)),
                 keys.Shape.FILL: opts.shape.fill.name.lower(),
                 keys.Shape.ORIGIN: opts.shape.origin.name.lower(),
                 keys.Shape.OFFSET: opts.shape.offset,

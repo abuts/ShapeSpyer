@@ -7,7 +7,7 @@ import pytest
 from pytest_mock import MockerFixture
 
 from shapes.basics.defaults import (
-    OUTPUT_EXTENTIONS,
+    OUTPUT_EXTENSIONS,
     SDLM,
     SDLP,
     Fill,
@@ -956,7 +956,7 @@ class TestOutputOptions:
 
     @pytest.mark.parametrize(
         "allowed_ext",
-        OUTPUT_EXTENTIONS,
+        OUTPUT_EXTENSIONS,
     )
     def test_supported_ext(
         self, output_options: OutputOptions, allowed_ext: str

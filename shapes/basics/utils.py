@@ -1,8 +1,7 @@
 import logging
 import os
 import random
-from dataclasses import dataclass
-from typing import Union
+from typing import List, Union, Optional
 
 import numpy as np
 
@@ -15,7 +14,7 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.globals import HUGE, TINY
 from shapes.basics.functions import sfx_rval
-from shapes.basics.options import Listener, Options
+from shapes.basics.options import Listener, Options, InputOptions
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
@@ -29,9 +28,7 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-# np.set_printoptions(legacy=True)
 np.set_printoptions(legacy="1.21")
-
 
 class LogListener(Listener):
     """Dumps update messages to logger"""
@@ -49,10 +46,29 @@ class LogListener(Listener):
             logger.error(f"While validating {name} an error has occured: {error}")
 
 
-@dataclass
 class Box:
-    cbox: list[float]
-    gbox: list[float]
+    def __init__(self) -> None:
+        self.cbox: np.ndarray = np.array([0.0, 0.0, 0.0])
+        self.gbox: Vec3 = Vec3(0.0, 0.0, 0.0)
+
+    @property
+    def hbox(self) -> Vec3:
+        return self.gbox * 0.5
+    
+    def __repr__(self) -> str:
+        return (
+            "<BOX> cbox;gbox;hbox"
+            + "({:>8.3f}{:>8.3f}{:>8.3f}); ".format(*self.cbox)
+            + "({:>8.3f}{:>8.3f}{:>8.3f}); ".format(*self.gbox)
+            + "({:>8.3f}{:>8.3f}{:>8.3f}).\n".format(*self.hbox)
+        )
+    
+    def expand_gbox(self):
+        bmax = max(self.gbox)
+        
+        self.gbox[0] = bmax
+        self.gbox[1] = bmax
+        self.gbox[2] = bmax
 
 
 class WriterHandler:
@@ -326,55 +342,28 @@ class WriterHandler:
 
 
 class ReaderHandler:
-    def __init__(self, options: Options, rems_inp: Union[list, None] = None):
-        if not os.path.isfile(options.input.full_path):
-            raise RuntimeError(f"input file not found: '{options.input.full_path}'")
-        self.dfinp = options.input.full_path
-
-        self.options = options
-        if rems_inp is None:
-            self.rems_inp = []
-        else:
-            self.rems_inp = rems_inp
+    def __init__(self):
         self.mols_in: list[MoleculeSet] = []
-        logger.info(f"Created {self.mols_in} - empty input list of species")
+        logger.debug(f"Created {self.mols_in} - empty input list of species")
 
-    def _read_sgro(self):
-        fgro = iogro.groFile(self.dfinp)
+    def _read_sgro(
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...],
+        ) -> None:
+        fgro = iogro.groFile(dfinp)
         fgro.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            tuple(self.options.molecule.names),
-            tuple(self.options.molecule.ids),
+            mols=self.mols_in,
+            box=self.box.gbox,
+            resnames=mol_names,
+            resids=mol_ids,
         )
 
-        hbox = 0.0
-        if len(self.box.gbox) > 0:
-            hbox = np.array(self.box.gbox) * 0.5
-            logger.debug(
-                "Read-in GRO box: "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*self.box.gbox)
-                + "; "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*hbox)
-            )  # +"\n")
+        logger.debug(f"Read-in GRO box:\n{self.box}") 
+        self.box.cbox = self.box.gbox.arr3()
 
-            self.box.cbox = np.array(self.box.gbox)
-
-            if not self.box.gbox:
-                self.box.gbox[0] = 0.0
-                self.box.gbox[1] = 0.0
-                self.box.gbox[2] = 0.0
-
-            logger.debug(
-                "Read-in INI box: "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*self.box.gbox)
-                + "; "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*hbox)
-                + "\n"
-            )
-
-    def _read_sxyz(self):
+    def _read_sxyz(self, dfinp: str):
         # TODO: REFACTOR in new style:
         # TODO: object lists to replace arrays
         # TODO: reading template molecules for each species from separate files
@@ -397,57 +386,76 @@ class ReaderHandler:
             "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}\n"
         )
 
-        read_mol_xyz(self.dfinp, self.rems_inp, atms_inp, axyz_inp)
+        read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
-    def _read_config(self):
+    def _read_config(
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            lenscale: float
+        ) -> None:
         # MS: currently assumes entire CONFIG file contains a single template molecule
         # MS: molecule name either taken from user input (if provided) or given default name
         # TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
-        fconf = ioconfig.CONFIGFile(self.dfinp)
+        fconf = ioconfig.CONFIGFile(dfinp)
         mol_name = (
-            tuple(self.options.molecule.names)
-            if len(self.options.molecule.names) > 0
+            mol_names
+            if len(mol_names) > 0
             else ("MOLECULE")
         )
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
         fconf.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            mol_name,
-            self.options.shape.ldpd,
+            mols=self.mols_in,
+            box=self.box.gbox,
+            mol_name=mol_name,
+            lenscale=lenscale,
         )
 
-    def _read_field(self):
+    def _read_field(
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            lenscale: float
+        ) -> None:
         # MS: reads DL_MESO FIELD file to find template molecule
         # MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
         # TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
 
-        ffld = iofield.FIELDFile(self.dfinp)
+        ffld = iofield.FIELDFile(dfinp)
 
         # rescale positions to nm according to user input
         ffld.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            tuple(self.options.molecule.names),
-            self.options.shape.ldpd,
+            mols=self.mols_in,
+            box=self.box.gbox,
+            resnames=mol_names,
+            lenscale=lenscale,
         )
 
-    def _read_spdb(self):
-        fpdb = iopdb.pdbFile(self.dfinp)
+    def _read_spdb(
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale=0.1
+        ) -> None:
+        fpdb = iopdb.pdbFile(dfinp)
 
+        read_in_box = []
         fpdb.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            tuple(self.options.molecule.names),
-            tuple(self.options.molecule.ids),
-            lenscale=0.1,
+            mols=self.mols_in,
+            box=read_in_box,
+            resnames=mol_names,
+            resids=mol_ids,
+            lenscale=lenscale,
         )
+        if read_in_box:
+            self.box.gbox[0] = read_in_box[0]
+            self.box.gbox[1] = read_in_box[1]
+            self.box.gbox[2] = read_in_box[2]
+
         # AB: Now the coords are rescaled upon reading from PDB file
         # AB: no further rescaling is necessary!
 
@@ -473,25 +481,55 @@ class ReaderHandler:
         #             box.gbox[1] = 0.0
         #             box.gbox[2] = 0.0
 
-    def read_input(self, box: Box) -> list[MoleculeSet]:
+    def read_input(
+            self, 
+            box: Box, 
+            input_options: InputOptions, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale: float
+        ) -> list[MoleculeSet]:
+
+        if not os.path.isfile(input_options.full_path):
+            raise FileNotFoundError(
+                f"input file not found: '{input_options.full_path}'"
+            )
+        
         self.box = box
-        if self.options.input.is_gro:
-            self._read_sgro()
-        elif self.options.input.is_xyz:
-            self._read_sxyz()
+
+        if input_options.is_gro:
+            self._read_sgro(
+                input_options.full_path, 
+                mol_names, 
+                mol_ids
+            )
+        elif input_options.is_xyz:
+            self._read_sxyz(input_options.full_path)
         elif (
-            self.options.input.is_config
-            or self.options.input.is_dlp
-            or self.options.input.is_dlm
+            input_options.is_config
+            or input_options.is_dlp
+            or input_options.is_dlm
         ):
-            self._read_config()
-        elif self.options.input.is_field:
-            self._read_field()
-        elif self.options.input.is_pdb:
-            self._read_spdb()
+            self._read_config(
+                input_options.full_path, 
+                mol_names, 
+                lenscale
+            )
+        elif input_options.is_field:
+            self._read_field(
+                input_options.full_path, 
+                mol_names, 
+                lenscale
+            )
+        elif input_options.is_pdb:
+            self._read_spdb(
+                input_options.full_path, 
+                mol_names, 
+                mol_ids
+            )
         else:
             logger.error(
-                f"Unrecongnised input format: '{self.options.input.file}"
+                f"Unrecongnised input format: '{input_options.file}"
                 f"' [no extension => DL_POLY/DL_MESO CONFIG]\n"
             )
             raise RuntimeError
@@ -687,13 +725,14 @@ class Generator:
                 "Cannot use options with invalid attributes to instantiate a Generator"
             )
         self.writer_handler = WriterHandler(options)
-        self.reader_handler = ReaderHandler(options)
-        self.box = Box([], [])
+        self.reader_handler = ReaderHandler()
+        self.box = Box()
         self.options = options
         self.cbox = None
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
         logger.info(f"Created {self.mols_out} - empty (output) list of species\n")
+
 
     def _guess_bonds(self) -> None:
         raise NotImplementedError
@@ -818,7 +857,7 @@ class Generator:
         )
 
         dfinp = f"{self.options.input.path}/{FWAV}"
-        read_mol_xyz(dfinp, self.reader_handler.rems_inp, atms_inp, axyz_inp)
+        read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
         matms = len(atms_inp)
         natms = len(axyz_inp)
@@ -1004,7 +1043,7 @@ class Generator:
         self.box.gbox[1] = ymax - ymin
         self.box.gbox[2] = zmax - zmin
 
-        self.box.cbox = np.array(self.box.gbox)
+        self.box.cbox = self.box.gbox.arr3()
 
     def _gen_ball(self, ovec: Vec3) -> None:
         shape = Ball(
@@ -1049,12 +1088,7 @@ class Generator:
                 f"\nInconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
             )
 
-        if not self.box.gbox:
-            self.box.gbox = [0.0, 0.0, 0.0]
-
-        bmax = max(self.box.gbox[:3])
-        for j in range(min(3, len(self.box.gbox))):
-            self.box.gbox[j] = bmax
+        self.box.expand_gbox()
 
     def _gen_rod(self, ovec: Vec3) -> None:
         shape = Rod(
@@ -1281,8 +1315,30 @@ class Generator:
 
         return self.mols_out
 
-    def read_input(self):
-        self.mols_in = self.reader_handler.read_input(self.box)
+    def read_input(
+            self, 
+            input_options: Optional[InputOptions] = None, 
+            mol_names: Optional[tuple[str, ...]] = None, 
+            mol_ids: Optional[tuple[int, ...]] = None, 
+            lenscale: Optional[float] = None
+        ) -> None:
+        if input_options is None:
+            input_options = self.options.input
+        if mol_names is None:
+            mol_names = tuple(self.options.molecule.names)
+        if mol_ids is None:
+            mol_ids = tuple(self.options.molecule.ids)
+        if lenscale is None:
+            lenscale = self.options.shape.ldpd
+
+        self.mols_in = self.reader_handler.read_input(
+            self.box, 
+            input_options, 
+            mol_names, 
+            mol_ids, 
+            lenscale
+        )
+
 
     def generate_smiles(self):
         """Modifies mols_out"""
@@ -1417,7 +1473,7 @@ class Generator:
             sname="mols_inp",
             stype="input",
             molsets=self.mols_in,
-            vbox=list(self.box.gbox[:3]),
+            vbox=self.box.gbox,
         )
 
         mtot = molsys.getMass()
@@ -1454,9 +1510,8 @@ class Generator:
 
         # box.cbox = bbox.copy()
         # box0 = box.cbox.copy()
-        hbox = Vec3(*self.box.gbox) * 0.5
 
-        molsys.moveBy(-hbox)
+        molsys.moveBy(-self.box.hbox)
         print("\nMoved the box to the origin ...\n")
 
         rcom = molsys.items[0].getRcom(isupdate=True)

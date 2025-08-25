@@ -40,7 +40,7 @@ __version__ = "0.1.4 (Beta)"
 from shapes.basics.globals import *
 
 
-def read_mol_xyz(fname: str, rems, atms, axyz, lenscale=0.1):
+def read_mol_xyz(fname: str, atms, axyz, lenscale=0.1):
     # MS: Added optional lengthscale parameter to rescale angstroms to nm
     #     (temporary measure before refactoring module along lines of shapes.ioports/iogro.py)
      
@@ -48,6 +48,7 @@ def read_mol_xyz(fname: str, rems, atms, axyz, lenscale=0.1):
     nlines = 0
     nrems = 1
     natms = 1
+    rems = []
 
     try:
         with open(fname, mode='r', encoding='utf-8') as finp:

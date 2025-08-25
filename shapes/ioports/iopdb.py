@@ -148,7 +148,7 @@ class pdbFile(ioFile):
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = 0
+        mspec = len(mols)
         resip = 0
         resix = 0
         resnp = "none"

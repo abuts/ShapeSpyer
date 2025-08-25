@@ -45,7 +45,7 @@ from typing import Any, Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
-    OUTPUT_EXTENTIONS,
+    OUTPUT_EXTENSIONS,
     SDLM,
     SDLP,
     Defaults,
@@ -281,7 +281,7 @@ class InputParser(object):
                     options.output.base = fout
                 options.output.must_add_suffixes = False
 
-            elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
+            elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENSIONS:
                 # # AB: user provided the full file name
 
                 options.output.file = fout

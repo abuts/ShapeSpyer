@@ -169,7 +169,7 @@ class FIELDFile(ioFile):
         ierr  = 0
         resname = resnames[0]
         mres   = len(resnames)
-        mspec = 0
+        mspec = len(mols)
 
         is_molin = False
         for i in range(len(content)):
@@ -274,9 +274,9 @@ class FIELDFile(ioFile):
 
         # put in largest available box size for molecules
                 
-        box.append(2.0*xbox)
-        box.append(2.0*ybox)
-        box.append(2.0*zbox)
+        box[0] = 2.0 * xbox
+        box[1] = 2.0 * ybox
+        box[2] = 2.0 * zbox
 
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "

@@ -137,15 +137,15 @@ class CONFIGFile(ioFile):
         if incom !=0:
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[0])*lenscale)
+            box[0] = float(words[0])*lenscale
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[1])*lenscale)
+            box[1] = float(words[1])*lenscale
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[2])*lenscale)
+            box[2] = float(words[2])*lenscale
             self._lnum +=1
   
         # read in particle data: name (type) based on input (first name only), 
@@ -155,8 +155,9 @@ class CONFIGFile(ioFile):
 
         print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
              f"- {len(mols)}, mspec = 0, nmols = 0")
-        mols.append(MolSet(1, 0, sname=mol_name[0], stype='input'))
-        mols[0].addItem(Molecule(1, mol_name[0], 'input'))
+        mol_set = MolSet(1, 0, sname=mol_name[0], stype='input')
+        mols.append(mol_set)
+        mol_set.addItem(Molecule(1, mol_name[0], 'input'))
 
         min_x = max_x = min_y = max_y = min_z = max_z = 0.0
         matms = 0
@@ -179,9 +180,9 @@ class CONFIGFile(ioFile):
             max_y = max(max_y, float(words[1])*lenscale) 
             min_z = min(min_z, float(words[2])*lenscale)
             max_z = max(max_z, float(words[2])*lenscale) 
-            mols[0].items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
+            mol_set.items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
             print(f"{self.__class__.__name__}.readInMols(): "
-                              f"{mols[0].items[0].items[len(mols[0].items[0].items)-1]}")
+                              f"{mol_set.items[0].items[len(mol_set.items[0].items)-1]}")
             matms +=1
             # skip past velocities and forces if supplied in CONFIG file
             if levcfg>0:
@@ -207,9 +208,9 @@ class CONFIGFile(ioFile):
         # if boundary condition = 0, set box dimensions using maximum particle position extents
         
         if incom==0:
-            box.append(2.0*max(max_x, abs(min_x)))
-            box.append(2.0*max(max_y, abs(min_y)))
-            box.append(2.0*max(max_z, abs(min_z)))
+            box[0] = 2.0*max(max_x, abs(min_x))
+            box[1] = 2.0*max(max_y, abs(min_y))
+            box[2] = 2.0*max(max_z, abs(min_z))
             
         # error checking and message if completed successfully
 

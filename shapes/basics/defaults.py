@@ -202,7 +202,7 @@ SDLM = ".dlm"
 SGRO = ".gro"
 SSML = ".sml"
 
-INPUT_EXTENTIONS = [
+INPUT_EXTENSIONS = [
     SXYZ,
     SPDB,
     SDLP,
@@ -210,7 +210,8 @@ INPUT_EXTENTIONS = [
     SGRO,
     SSML,
 ]  # , spdb, sdpd]  # supported file extensions so far
-OUTPUT_EXTENTIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO]
+OUTPUT_EXTENSIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO]
+STRUCTURE_EXTENSIONS = [SXYZ, SPDB, SDLP, SDLM, SGRO]
 
 # AB: default surface XYZ file
 FWAV = "config_wav.xyz"

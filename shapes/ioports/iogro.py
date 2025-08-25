@@ -334,7 +334,7 @@ class groFile(ioFile):
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = 0
+        mspec = len(mols)
         resip = 0
         resix = 0
         resnp = "none"
@@ -472,9 +472,9 @@ class groFile(ioFile):
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
-            box.append(float(lbox[0])*lenscale)
-            box.append(float(lbox[1])*lenscale)
-            box.append(float(lbox[2])*lenscale)
+            box[0] = float(lbox[0])*lenscale
+            box[1] = float(lbox[1])*lenscale
+            box[2] = float(lbox[2])*lenscale
 
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:

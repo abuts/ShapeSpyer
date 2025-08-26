@@ -70,10 +70,8 @@ bench:
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
-    - cd CG
-    - ./tests-short.bsh
-    - cd ../../
+    - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm:CG'
+    - cd ../
   artifacts:
     paths:
       - "bench/*/*txt"

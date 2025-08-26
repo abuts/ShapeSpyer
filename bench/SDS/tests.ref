@@ -1,5 +1,5 @@
 
-> shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r C12SO4 --alignz > SDS.log
+> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -r C12SO4 --alignz > SDS.log
 Looking for pattern: 'CLI_SDS_C12SO4*.gro' -> CLI_SDS_C12SO4*.gro ...
 CONFOUT = CLI_SDS_C12SO4_smiles_az.gro
 SUFFIX = C12SO4_smiles_az
@@ -7,7 +7,7 @@ renamed 'SDS.log' -> 'CLI_SDS_C12SO4_smiles_az.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
 'inp/input_SDS_C12SO4_smiles_az.yaml' -> './input_SDS_C12SO4_smiles_az.yaml'
 
-> shape.py -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+> smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
 
 TEST PASSED
@@ -20,7 +20,7 @@ removed 'YAML_SDS_C12SO4_smiles_az.gro'
 removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -s smiles -r SO4C12 --alignz > SDS.log
+> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -r SO4C12 --alignz > SDS.log
 Looking for pattern: 'CLI_SDS_SO4C12*.gro' -> CLI_SDS_SO4C12*.gro ...
 CONFOUT = CLI_SDS_SO4C12_smiles_az.gro
 SUFFIX = SO4C12_smiles_az
@@ -28,7 +28,7 @@ renamed 'SDS.log' -> 'CLI_SDS_SO4C12_smiles_az.log'
 renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
 'inp/input_SDS_SO4C12_smiles_az.yaml' -> './input_SDS_SO4C12_smiles_az.yaml'
 
-> shape.py -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+> smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
 
 TEST PASSED
@@ -41,548 +41,821 @@ removed 'YAML_SDS_SO4C12_smiles_az.gro'
 removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ring -r SDS -l 15 --fxz > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ring -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
-CONFOUT = CLI_SDS-single2_SDS_ring_lr15_fxz.gro
-SUFFIX = SDS_ring_lr15_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ring_lr15_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml'
-'inp/input_SDS-single2_SDS_ring_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ring_lr15_fxz.yaml'
+CONFOUT = CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.gro
+SUFFIX = SDS_ring_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+'inp/input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 
-> shape.py -v -y input_SDS-single2_SDS_ring_lr15_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
+> shape -v -y input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SDS-single2_SDS_ring_lr15_fxz.gro'
-removed 'CLI_SDS-single2_SDS_ring_lr15_fxz.log'
-removed 'dumpC_SDS-single2_SDS_ring_lr15_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_ring_lr15_fxz.yaml'
-removed 'input_SDS-single2_SDS_ring_lr15_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.gro'
-removed 'YAML_SDS-single2_SDS_ring_lr15_fxz.log'
+removed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.gro'
+removed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.gro'
+removed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ball -r SDS -l 15 --fxz > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ball -l 15 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
-CONFOUT = CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.gro
-SUFFIX = SDS_ball_nmr64_lr15_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
-'inp/input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+CONFOUT = CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.gro
+SUFFIX = SDS_ball_nmr64_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+'inp/input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 
-> shape.py -v -y input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
+> shape -v -y input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.gro'
-removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
-removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
-removed 'input_SDS-single2_SDS_ball_nmr64_lr15_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.gro'
-removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_fxz.log'
+removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.gro'
+removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.gro'
+removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s rod -r SDS -l 15 -t 10 --fxz > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ball -l 15 --fxz --fill rings > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
-CONFOUT = CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.gro
-SUFFIX = SDS_rod_nmr208_lr15_nt10_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
-'inp/input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml' -> './input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+CONFOUT = CLI_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.gro
+SUFFIX = SDS_ball_nmx69_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml'
+'inp/input_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml' -> './input_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml'
 
-> shape.py -v -y input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
+> shape -v -y input_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.gro'
-removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
-removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
-removed 'input_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.gro'
-removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_nt10_fxz.log'
+removed 'CLI_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.gro'
+removed 'CLI_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.gro'
+removed 'YAML_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ball --cavr 1.275 --fxz --fill fibo > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
-CONFOUT = CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.gro
-SUFFIX = SDS_ves_nmr532_lr15_fxz
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
-'inp/input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml' -> './input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+CONFOUT = CLI_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.gro
+SUFFIX = SDS_ball_nmf62_cr12.75A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml'
+'inp/input_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml' -> './input_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml'
 
-> shape.py -v -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
+> shape -v -y input_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml > YAML_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.gro'
-removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
-removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
-removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.gro'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz.log'
+removed 'CLI_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.gro'
+removed 'CLI_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.gro'
+removed 'YAML_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -s ves -r SDS -l 15 --fxz --rev > SDS-single2.log
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s rod -l 15 -t 10 --fxz > SDS-single2.log
 Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
-CONFOUT = CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.gro
-SUFFIX = SDS_ves_nmr532_lr15_fxz_rev
-renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
-'inp/input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml' -> './input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
+CONFOUT = CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro
+SUFFIX = SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+'inp/input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 
-> shape.py -v -y input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
+> shape -v -y input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.gro'
-removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log'
-removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
-removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
-removed 'input_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.yaml'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.gro'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_fxz_rev.log'
+removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro'
+removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro'
+removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 > SO4C12_smiles_az.log
-Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ring_lr15.gro
-SUFFIX = SDS_ring_lr15
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ring_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ring_lr15.yaml' -> './input_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+CONFOUT = CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.gro
+SUFFIX = SDS_ves_nmr532_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+'inp/input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ring_lr15.yaml'
+> shape -v -y input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ring_lr15.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ring_lr15.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ring_lr15.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15.log'
+removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.gro'
+removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.gro'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --rev > SO4C12_smiles_az.log
-Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ring_lr15_rev.gro
-SUFFIX = SDS_ring_lr15_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ring_lr15_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves -l 15 --fxz --rev > SDS-single2.log
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+CONFOUT = CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.gro
+SUFFIX = SDS_ves_nmr532_lr15_cr11.94A_fxz_rev
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml'
+'inp/input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml' -> './input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
+> shape -v -y input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ring_lr15_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.log'
+removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.gro'
+removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.log'
+removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml'
+removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml'
+removed 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.yaml'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.gro'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0  --rev > SO4C12_smiles_az.log
-Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro
-SUFFIX = SDS_mi38_mx0_ring_lr15_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves -l 15 --fxz --rev --fill rings > SDS-single2.log
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+CONFOUT = CLI_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro
+SUFFIX = SDS_ves_nmx551_lr15_cr11.94A_fxz_rev
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml'
+'inp/input_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml' -> './input_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
+> shape -v -y input_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml > YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.log'
+removed 'CLI_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro'
+removed 'CLI_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.log'
+removed 'dumpC_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml'
+removed 'dumpY_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml'
+removed 'input_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.yaml'
+removed 'YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.gro'
+removed 'YAML_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=38 --mext=0 > SO4C12_smiles_az.log
-Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro
-SUFFIX = SDS_mi38_mx0_ring_lr15
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .gro -r SDS -s ves --cavr 1.275 --fxz --fill fibo > SDS-single2.log
+Looking for pattern: 'CLI_SDS-single2_SDS*.gro' -> CLI_SDS-single2_SDS*.gro ...
+CONFOUT = CLI_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro
+SUFFIX = SDS_ves_nmf456_cr12.75A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml'
+'inp/input_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml' -> './input_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
+> shape -v -y input_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml > YAML_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.log'
+removed 'CLI_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro'
+removed 'CLI_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml'
+removed 'YAML_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.gro'
+removed 'YAML_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro
-SUFFIX = SDS_mi0_mx38_ring_lr15
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro
+SUFFIX = SDS_ring_lr15_cr11.94A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro
-SUFFIX = SDS_mi0_mx38_ring_lr15_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro
+SUFFIX = SDS_ring_lr15_cr11.94A_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ring -r SDS -l 15 --dmin=0.4 --sbuff=1.2 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 --mint=38 --mext=0  --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.gro
-SUFFIX = SDS_ring_lr15_dm4A_sb12A
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml' -> './input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.gro
+SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_dm4A_sb12A.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 --mint=38 --mext=0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro
-SUFFIX = SDS_ball_nmr80_lr16_fxz
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.gro
+SUFFIX = SDS_mi38_mx0_ring_lr15_cr11.94A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 --mint=0 --mext=38 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro
-SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_fxz
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.gro
+SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro
-SUFFIX = SDS_ball_nmr80_lr16_fxz_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.gro
+SUFFIX = SDS_mi0_mx38_ring_lr15_cr11.94A_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ring -l 15 --dmin=0.4 --sbuff=1.2 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro
-SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_fxz
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.gro
+SUFFIX = SDS_ring_lr15_cr9.55A_dm4A_sb12A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './input_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml > YAML_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball -l 16 --fxz > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro
-SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro
+SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ball -r SDS -l 16 --fxz --mint=38 --mext=0 --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro
-SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.gro
+SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball -l 16 --fxz --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro
-SUFFIX = SDS_ves_nmr644_lr16_fxz_rev
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro
+SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro
-SUFFIX = SDS_mi0_mx38_ves_nmr644_lr16_fxz
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.gro
+SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro
-SUFFIX = SDS_ves_nmr644_lr16_fxz
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
-'inp/input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.gro
+SUFFIX = SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
-removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s ves -r SDS -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro
-SUFFIX = SDS_mi38_mx0_ves_nmr644_lr16_fxz
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.gro
+SUFFIX = SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz --rev > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro
-SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro
+SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz --mint=0 --mext=38 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro
-SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro
+SUFFIX = SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro
-SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro
+SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.log'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
-> shape.py -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -s rod -r SDS -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves -l 16 --fxz --mint=38 --mext=0 > SO4C12_smiles_az.log
 Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
-CONFOUT = CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro
-SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A
-renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
-renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-'inp/input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro
+SUFFIX = SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
-> shape.py -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log
-renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
+> shape -v -y input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
-removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
-removed 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-removed 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.yaml'
-removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro'
-removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.log'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
+SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
+SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro
+SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro
+SUFFIX = SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s rod --cavr 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0 > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.gro
+SUFFIX = SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml'
+'inp/input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml' -> './input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml > YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml'
+removed 'input_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr13_cr10A_nt10_sb20A.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball --cavr 1.0 --fxz > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro
+SUFFIX = SDS_ball_nmr46_lr13_cr10A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr 1.274 --fxz > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro
+SUFFIX = SDS_ves_nmr644_lr16_cr12.74A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74A_fxz.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro
+SUFFIX = SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74-34.03A_dm5-6A_fxz_rev.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro
+SUFFIX = SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5-6A_fxz_rev.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers [2,1.25,0.975] --cavr 1.275 --fxz --rev > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro
+SUFFIX = SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ball --layers [2,1.25,0.975] --cavr 1.275 --fxz --rev > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro
+SUFFIX = SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --cavr 1.274 --dmin [0.5,0.55,0.6] --fxz > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro
+SUFFIX = SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74A_dm5-5.5-6A_fxz.log'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i SO4C12_smiles_az.gro -o CLI_SO4C12_smiles_az -x .gro -r SDS -s ves --layers 3 --cavr [1.274,3.033,5.5326] --fxz --rev > SO4C12_smiles_az.log
+Looking for pattern: 'CLI_SO4C12_smiles_az_SDS*.gro' -> CLI_SO4C12_smiles_az_SDS*.gro ...
+CONFOUT = CLI_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro
+SUFFIX = SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev
+renamed 'SO4C12_smiles_az.log' -> 'CLI_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml'
+'inp/input_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml' -> './input_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml'
+
+> shape -v -y input_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml > YAML_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro'
+removed 'CLI_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.log'
+removed 'dumpC_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml'
+removed 'dumpY_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml'
+removed 'input_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.yaml'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.gro'
+removed 'YAML_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74-30.33-55.33A_fxz_rev.log'
 removed 'CLI_YAML.diff'

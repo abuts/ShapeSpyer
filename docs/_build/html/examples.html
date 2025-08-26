@@ -14,7 +14,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Example 1: SDS" href="example1.html" />
-    <link rel="prev" title="shape.py" href="shape.html" /> 
+    <link rel="prev" title="shape" href="shape.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
@@ -29,7 +29,7 @@
           <a href="example1.html" title="Example 1: SDS"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="shape.html" title="shape.py"
+          <a href="shape.html" title="shape"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>Examples</strong></a></li> 
@@ -53,7 +53,7 @@ the user need to ensure that</p>
 <li><p>Sufficient computational resources are available on the system:
 at least 8 logical CPU threads and RAM of at least 8 GB.</p></li>
 <li><p>Alternatively, the user might want to run simulations on a remote HPC cluster (perhaps, after
-the system preparation done on a local workstation), in which case the script <code class="docutils literal notranslate"><span class="pre">gmx-equilibrate.bsh</span></code>
+the system preparation done on a local workstation), in which case the script <code class="docutils literal notranslate"><span class="pre">gmx-equilibrate</span></code>
 needs to be either called from the HPC queue submission script(s) or modified by the user accordingly.</p></li>
 <li><p>Upon downloading and unpacking the package, the user is advised to add the <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code> directory
 to user’s environment variable called <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so that all the scripts can be automatically found
@@ -104,8 +104,8 @@ but also seeding coordinate files for ionic species (<code class="docutils liter
 <h2>Usage patterns<a class="headerlink" href="#usage-patterns" title="Link to this heading">¶</a></h2>
 <p>The main script <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> accepts a number of options (or flags) and variable arguments
 which determine its function, inputs and outputs. The user is advised to refer to the
-<span class="xref std std-doc">Usage page &lt;shape&gt; or check the output of ``shape.py –help`</span> command.</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> is invoked from the command line (i.e. in a terminal window) it takes
+<span class="xref std std-doc">Usage page &lt;shape&gt; or check the output of ``shape –help`</span> command.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">shape</span></code> is invoked from the command line (i.e. in a terminal window) it takes
 exactly one input file (see below) and produces a single output file with a generated
 molecular configuration. The script allows for three main usage patterns:</p>
 <ol class="arabic simple">
@@ -125,7 +125,7 @@ experimental). The available output formats are as above.</p></li>
 <h2>File naming convention<a class="headerlink" href="#file-naming-convention" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">shape.py</span></code> provides default values for most of its options and input parameters which
 are designated by the asterisk (*) symbol next to the default values in the output of
-<code class="docutils literal notranslate"><span class="pre">shape.py</span> <span class="pre">--help</span></code>. In relation to the non-default parameter values, <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> adopts
+<code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">--help</span></code>. In relation to the non-default parameter values, <code class="docutils literal notranslate"><span class="pre">shape</span></code> adopts
 the following file naming convention:</p>
 <ul class="simple">
 <li><p>Default values, where available, are never reflected in the output file names!</p></li>
@@ -166,7 +166,7 @@ by a number of suffixes, reflecting any non-default parameter values used.</p></
   <div>
     <h4>Previous topic</h4>
     <p class="topless"><a href="shape.html"
-                          title="previous chapter"><strong>shape.py</strong></a></p>
+                          title="previous chapter"><strong>shape</strong></a></p>
   </div>
   <div>
     <h4>Next topic</h4>
@@ -207,7 +207,7 @@ by a number of suffixes, reflecting any non-default parameter values used.</p></
           <a href="example1.html" title="Example 1: SDS"
              >next</a> |</li>
         <li class="right" >
-          <a href="shape.html" title="shape.py"
+          <a href="shape.html" title="shape"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href=""><strong>Examples</strong></a></li> 

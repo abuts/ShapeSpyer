@@ -12,17 +12,17 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
- The script aggregates all the test runs of 'shape.py' via calls 
+ The script aggregates all the test runs of 'shape' via calls 
  of 'test_shape.bsh' from within the current directory. 
  In some cases extra comparisons of equivivalent outputs are done.
 
  Adding new tests must be done as follows:
 
- 1. Run shape.py with arguments not covered by the current set of tests.
+ 1. Run shape with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
  are correct to the best of their judgement, then run 'test_shape.bsh' with the 
@@ -76,6 +76,14 @@ ${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
 
+${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "-l 15 --fxz --fill rings"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ball "--cavr 1.275 --fxz --fill fibo"
+
+#[[ $? -gt 0 ]] && exit 1
+
 ${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS rod "-l 15 -t 10 --fxz"
 
 #[[ $? -gt 0 ]] && exit 1
@@ -85,6 +93,14 @@ ${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz"
 #[[ $? -gt 0 ]] && exit 1
 
 ${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "-l 15 --fxz --rev --fill rings"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SDS-single2.gro ".gro" SDS ves "--cavr 1.275 --fxz --fill fibo"
 
 #[[ $? -gt 0 ]] && exit 1
 
@@ -100,13 +116,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 -
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.gro"
   #echo
   #exit 1
 fi
@@ -115,13 +131,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=38 -
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.gro"
   #echo
   #exit 1
 fi
@@ -130,13 +146,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.gro"
   #echo
   #exit 1
 fi
@@ -145,13 +161,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro ".gro" SDS ring "-l 15 --mint=0 --
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.gro"
   #echo
   #exit 1
 fi
@@ -168,13 +184,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro"
   #echo
   #exit 1
 fi
@@ -187,13 +203,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro"
   #echo
   #exit 1
 fi
@@ -202,13 +218,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_fxz_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.gro"
   #echo
   #exit 1
 fi
@@ -217,13 +233,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "-l 16 --fxz --mint=
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_fxz_rev.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_fxz_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.gro"
   #echo
   #exit 1
 fi
@@ -236,13 +252,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=0
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz_rev.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro"
   #echo
   #exit 1
 fi
@@ -255,13 +271,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "-l 16 --fxz --mint=3
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_fxz.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_fxz.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro"
   #echo
   #exit 1
 fi
@@ -278,13 +294,13 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_dm4A_sb20A.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro"
   #echo
   #exit 1
 fi
@@ -293,16 +309,63 @@ ${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "-l 15 -t 10 --mint=5
 
 #[[ $? -gt 0 ]] && exit 1
 
-DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro)"
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro ref/CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro)"
 
-if [ "$DIFF" != "" ]; then 
+if [ "$DIFF" != "" ]; then
   echo
   echo "TEST FAILED! - Files must not differ: "
-  echo "ref/YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A.gro"
-  echo "ref/CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_nt10_rev_dm4A_sb20A.gro"
+  echo "ref/YAML_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro"
   #echo
   #exit 1
 fi
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS rod "--cavr 1.0 -t 10 --mint=5 --mext=41 --sbuff=2.0"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--cavr 1.0 --fxz"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--cavr 1.274 --fxz"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--cavr=[1.274,3.4033] --dmin=[0.5,0.6] --fxz --rev --fill=fibo"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers [2,1.25,0.975] --cavr 1.275 --fxz --rev"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ball "--layers [2,1.25,0.975] --cavr 1.275 --fxz --rev"
+
+#[[ $? -gt 0 ]] && exit 1
+
+DIFF="$(diff -q ref/YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro ref/CLI_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro)"
+
+if [ "$DIFF" != "" ]; then
+  echo
+  echo "TEST FAILED! - Files must not differ: "
+  echo "ref/YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro"
+  echo "ref/CLI_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro"
+  #echo
+  #exit 1
+fi
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --cavr 1.274 --dmin [0.5,0.55,0.6] --fxz"
+
+#[[ $? -gt 0 ]] && exit 1
+
+${OTIME}./test_shape.bsh SO4C12_smiles_az.gro .gro SDS ves "--layers 3 --cavr [1.274,3.033,5.5326] --fxz --rev"
+
+#[[ $? -gt 0 ]] && exit 1
 
 exit 0
 

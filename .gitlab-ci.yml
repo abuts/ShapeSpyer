@@ -1,54 +1,60 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
-# Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/#customizing-settings
-# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
-# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
-
-# Use Alpine Linux image
-#image: alpine
-
-# Use Debian Buster image with Python 3.8 installed.
-#image: python:3.8-buster
-#image: python:3.10-buster
-
-# pip's cache directory must be inside the project because local items are cacheable.
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  #CI_DEBUG_SERVICES: "True"
+  UV_VERSION: "0.5"
+  PYTHON_VERSION: "3.10"
+  BASE_LAYER: bookworm-slim
+  # GitLab CI creates a separate mountpoint for the build directory,
+  # so we need to copy instead of using hard links.
+  UV_LINK_MODE: copy
+  UV_CACHE_DIR: .uv-cache
+  VERSION_KEY: dev
 
-default:
-  #image: python:3.8-buster
-  image: python:3.10-buster
-  #image: python:latest
-  cache:                      # Pip's cache doesn't store the python packages
-    paths:                    # https://pip.pypa.io/en/stable/topics/caching/
-      - .cache/pip
+default:   
+  image: ghcr.io/astral-sh/uv:$UV_VERSION-python$PYTHON_VERSION-$BASE_LAYER
+  cache:
+    - key:
+        files:
+          - uv.lock
+      paths:
+        - $UV_CACHE_DIR
   before_script:
-    - apt-get update -qy
-    - apt-get install -y python-dev python-pip time
-    - python -V ; pip --version
-    - pip install virtualenv
-    - virtualenv venv
-    - source venv/bin/activate
-    - source ./pip-install.bsh $(pwd)
+    - uv sync
+    - PATH=/root/.local/bin:$PATH
+    - uv tool install . --force
+
+versioning:
+  rules:
+    - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_major/'
+      variables:
+        VERSION_KEY: 'major'
+    - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_minor/'
+      variables:
+        VERSION_KEY: 'minor'
+    - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_patch/'
+      variables:
+        VERSION_KEY: 'patch'
+  script:
+    - echo "Detected version bump $VERSION_KEY"
 
 stages:
- - build
- - bench
+ - heartbeat
  - test
+ - bench
+ - build
+ - release
 
 shapes:
-  stage: build
+  stage: heartbeat
   script:
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
-    - ./shape.py -h 2>&1 > shape-help.log
+    - time shape -h
+    - uv run shape -h 2>&1 > shape-help.log
     - cat shape-help.log
-    - ana-solvent.py3 --help 2>&1 > ana-solvent-help.log
+    - uv run ana-solvent --help 2>&1 > ana-solvent-help.log
     - cat ana-solvent-help.log
+    - uv cache prune --ci
   artifacts:
     paths:
       - "build.log"
@@ -60,16 +66,14 @@ shapes:
 bench:
   stage: bench
   script:
-    #- source ./pip-install.bsh $(pwd)
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
-    - ./do_tests.bsh -b -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
+    - ./do_tests.bsh -d 'NAMD:SDS:CTA:PDB:CONFIG-dlp:FIELD-dlm'
     - cd CG
     - ./tests-short.bsh
     - cd ../../
-    #- ./do_tests.bsh -d 'SDS:CTA:PDB:NAMD:CONFIG-dlp:FIELD-dlm'
   artifacts:
     paths:
       - "bench/*/*txt"
@@ -81,13 +85,10 @@ bench:
 pytest:
   stage: test
   script:
-    #- pip install pytest
-    #- source ./pip-install.bsh $(pwd)
     - echo "Unit tests (pytest) ..."
-    - cd tests/
-    - pytest -v
+    - uv run pytest -v
+    - uv cache prune --ci
 
-# default Static Application Security Tests
 sast:
   stage: test
   image: gitlab/gitlab-runner:latest
@@ -99,3 +100,29 @@ sast:
 include:
 - template: Security/SAST.gitlab-ci.yml
 
+build:
+  stage: build
+  needs: ["versioning"]
+  script:
+    - uv version --bump $VERSION_KEY
+    - uv build
+    - uv cache prune --ci
+  artifacts:
+    paths:
+      - "dist"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+release_job:
+  stage: release
+  needs: ["build"]
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $VERSION_KEY != "dev"
+  script:
+    - echo "running release_job"
+  release:
+    tag_name: $(uv version --short)
+    name: $(uv version)
+    description: $(uv version)
+    ref: '$CI_COMMIT_SHA'

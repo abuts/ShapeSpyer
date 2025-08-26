@@ -709,9 +709,9 @@ def _format_warning_message() -> str:
     BEFORE using in production, please validate your 
     (DL_MESO_DPD) HISTORY file:
 
-    1. Run either the dlm-visualise-dcd.py script to convert
+    1. Run either the dlm-visualise-dcd script to convert
        to a DCD trajectory file and PSF topology file:
-       python -m scripts/dlm-visualise-dcd.py --in your_HISTORY
+       uv run dlm-visualise-dcd --in your_HISTORY
 
     2. Open the resulting traject.dcd and traject.psf
        files in your visualiser (e.g. VMD) to check the

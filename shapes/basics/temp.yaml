@@ -32,7 +32,7 @@ molecule :
 
 # SHAPE specs
 shape :
-    type  : "ball"  # {'ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'smiles', 'waves'}
+    type  : "ball"  # {'ring', 'rod', 'ball', 'ves', 'balp', 'vesp', 'lat', 'lat2', 'lat3', 'waves'}
 #    radius: 0.25    #  0.5*DMIN
 #    turns : 1
 #    nstep : 0

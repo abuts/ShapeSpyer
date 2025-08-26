@@ -34,7 +34,7 @@ Using this file as input we can generate a mixed molecular assembly with a speci
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -l 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+  $ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -l 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
 
 where the option ``--frc=[50,50]`` sets the average fractions of the two compounds in the resulting 
 structure, i.e. 50/50 in this case.
@@ -44,7 +44,7 @@ The actual numbers of SDS and CTA10 molecules can be found in ``out/shape_SDS-CT
 .. code-block:: text
 
   $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
-  shape.py::main(): Molecule distribution = [88, 90]
+  shape::main(): Molecule distribution = [88, 90]
 
 That is, the created 'rod' consists of 88 SDS and 90 CTA10 molecules. 
 
@@ -66,10 +66,10 @@ Let's reduce its inner cavity by alowing for smaller distance between the termin
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -l 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+  $ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -l 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
   $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
-  shape.py::main(): Molecule distribution = [83, 85]
+  shape::main(): Molecule distribution = [83, 85]
 
 The final compact 'rod' structure is illustrated below.
 
@@ -93,7 +93,7 @@ Now we can place replicas of the latter rod assembly on a simple cubic lattice:
 
 .. code-block:: text
 
-  $ shape.py --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape='lat' -r 'SDS,CTA' --nl 2 > out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
+  $ shape --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape='lat' -r 'SDS,CTA' --nl 2 > out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
 
 Check the new structure in VMD:
 

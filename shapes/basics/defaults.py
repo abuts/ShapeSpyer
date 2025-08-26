@@ -1,10 +1,11 @@
 from enum import Enum, auto
-from typing import List, Union
+from typing import Union
 
 
 class ShapeName(Enum):
     """For internal use in :class:`shapes.basics.options.Shape` class."""
 
+    SMILES = auto()
     RING = auto()
     ROD = auto()
     BALL = auto()
@@ -14,11 +15,9 @@ class ShapeName(Enum):
     LAT = auto()
     LAT2 = auto()
     LAT3 = auto()
-    SMILES = auto()
     WAVES = auto()
     BILAYER = auto()
     MONOLAYER = auto()
-    DENS = auto()
     MIX = auto()
 
 
@@ -52,29 +51,30 @@ class Defaults:
         BASE = "config_out"
         EXT = ".gro"
         IS_BASE = True
-        MUST_ADD_SUFFIXES = True
+        MUST_ADD_MOL_SUFFIXES = True
+        MUST_ADD_SHAPE_SUFFIXES = True
 
     class Molecule:
         RESNM = "ANY"
-        NAMES: List[str] = []
-        MINT: List[int] = []
-        MEXT: List[int] = []
-        FRACS: List[List[float]] = []
-        MOLIDS: List[int] = []
+        NAMES: list[str] = []
+        MINT: list[int] = []
+        MEXT: list[int] = []
+        FRACS: list[list[float]] = []
+        MOLIDS: list[int] = []
         MOLID = 1
         NPICK = 1
 
     class Shape:
-        TYPE = ShapeName.RING
+        TYPE = ShapeName.SMILES
         CAVR = 0.25
         LRING = 0
         TURNS = 0
         NMOLS = 0
-        LAYERS: List[Union[int, float]] = [1, 1.0, 1.0]
+        LAYERS: list[Union[int, float]] = [1, 1.0, 1.0]
         NSTEP = 0
         FILL = Fill.RINGS0
         ORIGIN = ShapeOrigin.COG
-        OFFSET: List[float] = []
+        OFFSET: list[float] = []
 
     class Angle:
         ALPHA = 0.0

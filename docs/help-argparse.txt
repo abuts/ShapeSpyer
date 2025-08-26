@@ -21,7 +21,7 @@ VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
 {*}         - no default value assumed
 ============
 [0m
-usage: shape.py [-h] [-g] [-d DIO] [-b BOX] [-i INP] [-o OUT] [-x XOUT]
+usage: shape [-h] [-g] [-d DIO] [-b BOX] [-i INP] [-o OUT] [-x XOUT]
                 [-s SHAPE] [-p NPICK] [-m MOLIDS] [-r RNAMES] [-n NMOLS]
                 [-c CAVR] [-t TURNS] [--alpha ALPHA] [--theta THETA]
                 [--sbuff SBUFF] [--mint MINT] [--mext MEXT] [--nl NL]
@@ -86,5 +86,3 @@ optional arguments:
                         holes on its sides
   --fxz                 use 'XZ-flattened' initial molecule orientation to
                         minimise its 'spread' along Y axis
-  --alignz              align initial molecule configuration along Z axis
-                        (only valid with 'smiles' input)

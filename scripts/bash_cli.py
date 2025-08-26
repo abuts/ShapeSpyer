@@ -1,0 +1,60 @@
+"""This Module holds entry points for Shapespyer bash scripts.
+"""
+import os
+import subprocess
+import sys
+
+
+def call_script(script_name: str):
+    if sys.platform == "win32":
+        print("The script is not available on Windows")
+        return
+    
+    sys.argv[0] = os.path.join("scripts", script_name)
+    subprocess.run(sys.argv)
+
+
+def gmx_add_ions_solv():
+    call_script("gmx-add-ions-solv.bsh")
+
+def gmx_ana_clusters_for():
+    call_script("gmx-ana-clusters-for.bsh")
+
+def gmx_ana_clusters_prl():
+    call_script("gmx-ana-clusters-prl.bsh")
+
+def gmx_ana_clusters():
+    call_script("gmx-ana-clusters.bsh")
+
+def gmx_ana_gyration_dirs():
+    call_script("gmx-ana-gyration-dirs.bsh")
+
+def gmx_ana_gyration_pieces():
+    call_script("gmx-ana-gyration-pieces.bsh")
+
+def gmx_ana_gyration():
+    call_script("gmx-ana-gyration.bsh")
+
+def gmx_ana_maxclust_for():
+    call_script("gmx-ana-maxclust-for.bsh")
+
+def gmx_ana_solvation():
+    call_script("gmx-ana-solvation.bsh")
+
+def gmx_center_cluster():
+    call_script("gmx-center-cluster.bsh")
+
+def gmx_equilibrate():
+    call_script("gmx-equilibrate.bsh")
+
+def gmx_posres_gro():
+    call_script("gmx-posres-gro.bsh")
+
+def gmx_run_for():
+    call_script("gmx-run-for.bsh")
+
+def gmx_setup_equil():
+    call_script("gmx-setup-equil.bsh")
+
+def gmx_setup_multi():
+    call_script("gmx-setup-multi.bsh")

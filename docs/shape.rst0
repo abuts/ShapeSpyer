@@ -1,6 +1,6 @@
 .. _shape.py:
 
-**shape.py**
+**shape**
 ============
 
 The script generates a molecular structure of the requested shape.
@@ -30,7 +30,7 @@ the form of short or long arguments supplied with the relevant values where nece
 Usage
 -----
 
-**shape.py [options]**
+**shape [options]**
 
 *Notation*
 ++++++++++++
@@ -109,8 +109,6 @@ Usage
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--fxz``             | use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis                         |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  n\/a              | ``--alignz``          | align initial molecule configuration along Z axis (only valid with 'smiles' input)                            |
-+--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 
 Help
 ----
@@ -119,7 +117,7 @@ In order to see the help page, type the following command and press 'Enter'.
 
 .. code-block:: text
 
-    $ shape.py -g -h
+    $ shape -g -h
 
     ##################################################
     #                                                #
@@ -143,7 +141,7 @@ In order to see the help page, type the following command and press 'Enter'.
     {*}         - no default value assumed
     ============
 
-    usage: shape.py [options]
+    usage: shape [options]
 
     ============
      options :
@@ -177,7 +175,6 @@ In order to see the help page, type the following command and press 'Enter'.
         n/a     | --rev             : reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
         n/a     | --pin             : create a 'pinned-through' ball or vesicle, i.e. with holes on its sides (ad hoc)
         n/a     | --fxz             : use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
-        n/a     | --alignz          : align initial molecule configuration along Z axis (only valid with 'smiles' input)
     ============
 
 ..

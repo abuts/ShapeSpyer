@@ -1,0 +1,11 @@
+#
+# SMILES for DTA[B]=C{12}TA[B] molecule
+#
+C15H34N    DTA CCCCCCCCCCCC[N+](C)(C)C
+NC15H34    DTA [N+](C)(C)(C)CCCCCCCCCCCC
+#
+# END OF SMILES
+#
+Box
+2.0 2.0 2.0
+

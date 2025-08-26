@@ -42,6 +42,10 @@ import numpy as np
 import scipy.spatial.distance as ssd
 # from math import copysign
 
+def sfx_rval(arg: float, ndgt: int = 2) -> str:
+    sfmt = "{:." + f"{ndgt}" + "f}"
+    return sfmt.format(np.round(arg, ndgt)).strip().rstrip("0").rstrip(".")
+
 def sec2hms(secs: float = 0.0, is_num: bool = False) -> str or tuple[float]:
     m, s = divmod(secs, 60)
     h, m = divmod(m, 60)

@@ -7721,7 +7721,7 @@ CONFIG_SDS_DPD_SMILES  FIELD_SDS_DPD_SMILES
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The <code>inp</code> folder includes DL_MESO_DPD FIELD files that include prototype molecules for SDS at our required coarse-graining level (2 H$_2$O molecules per water bead) and the required interaction data to carry out DPD calculations.</p>
-<p>We have previously used one of these files with <code>shape.py</code> to construct an <em>idealised</em> spherical micelle (a 'ball') of SDS molecules. We will now add sodium counterions and water to solvate this structure before equilibrating it by running DL_MESO_DPD for a short time: this will allow the micelle to relax into a more 'realistic' configuration that we can then use for our production run.</p>
+<p>We have previously used one of these files with <code>shape</code> to construct an <em>idealised</em> spherical micelle (a 'ball') of SDS molecules. We will now add sodium counterions and water to solvate this structure before equilibrating it by running DL_MESO_DPD for a short time: this will allow the micelle to relax into a more 'realistic' configuration that we can then use for our production run.</p>
 </div>
 </div>
 </div>
@@ -7755,14 +7755,14 @@ CONFIG_SDS_DPD_SMILES  FIELD_SDS_DPD_SMILES
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.1-Solvating-the-idealised-structure">5.1 Solvating the idealised structure<a class="anchor-link" href="#5.1-Solvating-the-idealised-structure">¶</a></h3><p>The initial micelle structure obtained using <code>shape.py</code> in the previous notebook is not yet ready to use in a DPD calculation. Two components are currently missing:</p>
+<h3 id="5.1-Solvating-the-idealised-structure">5.1 Solvating the idealised structure<a class="anchor-link" href="#5.1-Solvating-the-idealised-structure">¶</a></h3><p>The initial micelle structure obtained using <code>shape</code> in the previous notebook is not yet ready to use in a DPD calculation. Two components are currently missing:</p>
 <ul>
 <li>Counterions (cations) for the negatively charged SDS molecules</li>
 <li>Solvent (water) beads</li>
 </ul>
 <p>Specifications for both types of bead are available in the FIELD file used to construct the micelle structure: <code>inp/FIELD_SDS_DPD_SMILES</code>. The number of counterions - sodium ions - will depend on the number of SDS molecules in the structure, since we generally want our calculation to be charge neutral overall. We also want an overall bead density of $\rho = 3 r_c^{-3}$ to ensure thermodynamics are correctly predicted by our selected parameterisation: this density and the system volume determine the total number of beads for our calculation, and specifically the required number of water beads. (The box volume also effectively determines the concentration of SDS, which controls the shape and structure of the micelle.)</p>
 <p>To solvate our structure, we need to add water and sodium beads to the configuration of the idealised SDS micelle. We can do so by randomly determining the position for each bead in the box, albeit limiting those positions to ensure each bead does not get too close to the beads in the structure. While beads can technically overlap in DPD calculations due to the softness of interactions, we do not really want to see any water or counterions inside the micelle. (Overlapping water and counterion beads will not present any problems for our equilibration calculation.)</p>
-<p>We have a script available to carry this out, <code>dlm-solvate.py</code>, which takes the CONFIG file of the idealised structure and the FIELD file with the prototype molecule and interaction data (including information about solvent and counterions) as inputs, along with the DPD length scale and the species of the solvent and counterions. It can optionally change the simulation volume to give a required concentration of molecules (<strong>--molconc</strong>, given in mM/L) and add salt to the solution. For this exercise, we will not try adding salt as we have not included anions in the FIELD file, but we could try changing the SDS concentration later on to observe the effect on the micelle structure.</p>
+<p>We have a script available to carry this out, <code>dlm-solvate</code>, which takes the CONFIG file of the idealised structure and the FIELD file with the prototype molecule and interaction data (including information about solvent and counterions) as inputs, along with the DPD length scale and the species of the solvent and counterions. It can optionally change the simulation volume to give a required concentration of molecules (<strong>--molconc</strong>, given in mM/L) and add salt to the solution. For this exercise, we will not try adding salt as we have not included anions in the FIELD file, but we could try changing the SDS concentration later on to observe the effect on the micelle structure.</p>
 <p>To solvate our SDS spherical micelle from the previous notebook (exercise 2):</p>
 </div>
 </div>
@@ -7775,7 +7775,7 @@ CONFIG_SDS_DPD_SMILES  FIELD_SDS_DPD_SMILES
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-solvate.py<span class="w"> </span>--cin<span class="w"> </span>ref-out/CONFIG_configS_SDS_ball_nmr80_lr16_dm4A<span class="w"> </span>--fin<span class="w"> </span>inp/FIELD_SDS_DPD_SMILES<span class="w"> </span>--out<span class="w"> </span>usr-solv<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622<span class="w"> </span>--cion<span class="w"> </span>NA<span class="w"> </span>--solv<span class="w"> </span>H2O
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-solvate<span class="w"> </span>--cin<span class="w"> </span>ref-out/CONFIG_configS_SDS_ball_nmr80_lr16_dm4A<span class="w"> </span>--fin<span class="w"> </span>inp/FIELD_SDS_DPD_SMILES<span class="w"> </span>--out<span class="w"> </span>usr-solv<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622<span class="w"> </span>--cion<span class="w"> </span>NA<span class="w"> </span>--solv<span class="w"> </span>H2O
 </pre></div>
 </div>
 </div>
@@ -7860,16 +7860,16 @@ function:main() took: 0.7048904895782471 sec
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>This script creates a new CONFIG file with the added water (solvent) and sodium (counterion) beads in a newly-created <code>usr-solv</code> folder. It also creates a FIELD file in the same folder with species and interaction data (including bond connectivities for molecules) copied from the original FIELD file, updating the numbers of SDS molecules and beads not otherwise included in any molecules (i.e. water and sodium). Both of these files will subsequently be used in our equilibration calculation.</p>
-<p>The main command-line options for the <code>dlm-solvate.py</code> script (not all used in the above command) include:</p>
-<p><strong>--cin</strong>: The location of the DL_MESO_DPD CONFIG file with the idealised structure to solvate, previously generated using <code>shape.py</code>.</p>
+<p>The main command-line options for the <code>dlm-solvate</code> script (not all used in the above command) include:</p>
+<p><strong>--cin</strong>: The location of the DL_MESO_DPD CONFIG file with the idealised structure to solvate, previously generated using <code>shape</code>.</p>
 <p><strong>--fin</strong>: The location of the DL_MESO_DPD FIELD file with information about all available bead species for the intended calculation and information about the molecules used in the idealised structure. (This <em>must</em> include bead types for the required solvent and counterions, and may include beads for salt anions and cations if this option is to be used.)</p>
-<p><strong>--lscale</strong>: The DPD length scale $r_c$ given in nanometres (nm) for the calculation, also previously used by <code>shape.py</code> to construct the idealised structure.</p>
+<p><strong>--lscale</strong>: The DPD length scale $r_c$ given in nanometres (nm) for the calculation, also previously used by <code>shape</code> to construct the idealised structure.</p>
 <p><strong>--out</strong>: The folder to put the CONFIG and FIELD files for the solvated system.</p>
 <p><strong>--rcut</strong>: The minimum (cutoff) distance between randomly added solvent/counterion/salt beads and the idealised structure, given relative to the DPD length scale $r_c$ (set to 1.0, i.e. $r_c$, by default).</p>
 <p><strong>--cion</strong>: The name of bead species to be used as counterions for the molecular structure, only needed if the structure has an overall charge and should be opposite in sign to that for the structure.</p>
 <p><strong>--solv</strong>: The name of bead species use as the solvent.</p>
-<p>We can also set the required bead density for the DPD calculation (<strong>--rho</strong>) instead of using the default value of $3.0 r_c^{-3}$, use the YAML file originally generated or used by <code>shape.py</code> (<strong>--yaml</strong>) to specify the DPD length scale and the locations of the CONFIG and FIELD files, and (optionally) the bead species for the cation (<strong>--cation</strong>) and anion (<strong>--anion</strong>) of a salt we want to add and its concentration (<strong>--saltconc</strong>) in mM/L (millimoles per litre). <code>dlm-solvate.py</code> can also resize the simulation box from the default value given in the CONFIG file to give a specific concentration of molecules in the structure (<strong>--molconc</strong>) provided in mM/L.</p>
-<p>If you want to visualise the solvated system, either open the CONFIG file in VMD or run our <code>dlm-visualise-dcd.py</code> script before opening up the resulting <code>.dcd</code> and <code>.psf</code> files in NGL Viewer:</p>
+<p>We can also set the required bead density for the DPD calculation (<strong>--rho</strong>) instead of using the default value of $3.0 r_c^{-3}$, use the YAML file originally generated or used by <code>shape</code> (<strong>--yaml</strong>) to specify the DPD length scale and the locations of the CONFIG and FIELD files, and (optionally) the bead species for the cation (<strong>--cation</strong>) and anion (<strong>--anion</strong>) of a salt we want to add and its concentration (<strong>--saltconc</strong>) in mM/L (millimoles per litre). <code>dlm-solvate</code> can also resize the simulation box from the default value given in the CONFIG file to give a specific concentration of molecules in the structure (<strong>--molconc</strong>) provided in mM/L.</p>
+<p>If you want to visualise the solvated system, either open the CONFIG file in VMD or run our <code>dlm-visualise-dcd</code> script before opening up the resulting <code>.dcd</code> and <code>.psf</code> files in NGL Viewer:</p>
 </div>
 </div>
 </div>
@@ -7881,7 +7881,7 @@ function:main() took: 0.7048904895782471 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-visualise-dcd.py<span class="w"> </span>--in<span class="w"> </span>usr-solv/CONFIG<span class="w"> </span>--field<span class="w"> </span>usr-solv/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-solv/config_solvated<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-visualise-dcd<span class="w"> </span>--in<span class="w"> </span>usr-solv/CONFIG<span class="w"> </span>--field<span class="w"> </span>usr-solv/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-solv/config_solvated<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
 <span class="n">traj</span> <span class="o">=</span> <span class="n">md</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'usr-solv/config_solvated.dcd'</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="s1">'usr-solv/config_solvated.psf'</span><span class="p">)</span>
 <span class="n">t</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">MDTrajTrajectory</span><span class="p">(</span><span class="n">traj</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">nv</span><span class="o">.</span><span class="n">NGLWidget</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">gui</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -7938,7 +7938,7 @@ function:main() took: 0.10481882095336914 sec
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>You may notice - if you use the clipping options - that a small number of water (green in NGL Viewer) or sodium (orange) beads may end up inside our micelle, depending on how the script runs. Our process of randomly adding solvent and counterion beads even with the distance-based restriction is not perfect, especially since <code>shape.py</code> did leave quite a large gap between the ends of the SDS molecules inside the ball, and there might be room between the molecules for the occasional solvent or counterion bead. However, we predict that the equilibration process should cause these beads to leave fairly quickly as the molecules contract into the 'real' shape of the micelle. (Using a larger cutoff distance might reduce the number of these beads, but equilibration might also take longer.)</p>
+<p>You may notice - if you use the clipping options - that a small number of water (green in NGL Viewer) or sodium (orange) beads may end up inside our micelle, depending on how the script runs. Our process of randomly adding solvent and counterion beads even with the distance-based restriction is not perfect, especially since <code>shape</code> did leave quite a large gap between the ends of the SDS molecules inside the ball, and there might be room between the molecules for the occasional solvent or counterion bead. However, we predict that the equilibration process should cause these beads to leave fairly quickly as the molecules contract into the 'real' shape of the micelle. (Using a larger cutoff distance might reduce the number of these beads, but equilibration might also take longer.)</p>
 </div>
 </div>
 </div>
@@ -7951,7 +7951,7 @@ function:main() took: 0.10481882095336914 sec
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="5.2-Equilibrating-the-system">5.2 Equilibrating the system<a class="anchor-link" href="#5.2-Equilibrating-the-system">¶</a></h3><p><strong>NOTE:</strong> It is possible to jump straight to our production run and include some additional timesteps for equilibration before we start sampling trajectories, but we are doing this separately to check that the structure has indeed equilibrated.</p>
 <h4 id="IMPORTANT:"><strong>IMPORTANT:</strong><a class="anchor-link" href="#IMPORTANT:">¶</a></h4><h4 id="During-in-person-tutorial-sessions,-if-there-is-not-enough-time-to-run-this-calculation,-we-can-use-the-unpacked-reference-data-in-the-ref-equil-folder-instead.-In-this-case-replace-all-the-files-in-'usr-equil'-with-those-from-'ref-equil'-before-doing-the-analyses-in-the-code-blocks-below!">During in-person tutorial sessions, if there is not enough time to run this calculation, we can use the unpacked reference data in the <code>ref-equil</code> folder instead. In this case replace all the files in 'usr-equil' with those from 'ref-equil' before doing the analyses in the code blocks below!<a class="anchor-link" href="#During-in-person-tutorial-sessions,-if-there-is-not-enough-time-to-run-this-calculation,-we-can-use-the-unpacked-reference-data-in-the-ref-equil-folder-instead.-In-this-case-replace-all-the-files-in-'usr-equil'-with-those-from-'ref-equil'-before-doing-the-analyses-in-the-code-blocks-below!">¶</a></h4><p>To equilibrate our newly solvated structure, run the following script:</p>
-<p><code>!dlm-equilibrate.py --in usr-solv --out usr-equil --water 2.0 --dlmeso ~/bin/dpd.exe --numcore 4 --plot --equilstep 10000</code></p>
+<p><code>!dlm-equilibrate --in usr-solv --out usr-equil --water 2.0 --dlmeso ~/bin/dpd.exe --numcore 4 --plot --equilstep 10000</code></p>
 </div>
 </div>
 </div>
@@ -7970,7 +7970,7 @@ function:main() took: 0.10481882095336914 sec
 <p><strong>--numcore</strong> gives the number of processor cores on which to run DL_MESO_DPD. The best number to choose here will depend on the machine running this notebook, although the script will check and print out how many cores and threads are available. (Depending on your available installation of MPI, it might be possible to <em>hyperthread</em> the calculation by making DL_MESO_DPD run on threads as though they are cores: this might increase calculation speed a bit more than just using processor cores, but probably not by very much!)</p>
 <p><strong>--plot</strong> produces PDF graphs of how the system potential energy, temperature and pressure vary over time during the calculation, which can be examined to check how well the equilibration has occurred.</p>
 <p>Other options to set the number of timesteps for this equilibration calculation (<strong>--equilstep</strong>) and to resume a previously stopped calculation (<strong>--restart</strong>) are available, but the default number of timesteps should normally give enough time for the SDS ball structure to relax into a reasonable starting state for our production run well within an hour (usually in a few minutes). There is also an option to automatically convert the endstate of the calculation to a <code>.vtf</code> file for visualisation in VMD (<strong>--visual</strong>).</p>
-<p>To visualise the equilibrated structure, either run <code>dlm-visualise-vmd.py</code> to create a <code>.vtf</code> file to open in VMD, or run <code>dlm-visualise-dcd.py</code> as before to create <code>.dcd</code> and <code>.psf</code> files to open in NGL Viewer below:</p>
+<p>To visualise the equilibrated structure, either run <code>dlm-visualise-vmd</code> to create a <code>.vtf</code> file to open in VMD, or run <code>dlm-visualise-dcd</code> as before to create <code>.dcd</code> and <code>.psf</code> files to open in NGL Viewer below:</p>
 </div>
 </div>
 </div>
@@ -7986,7 +7986,7 @@ function:main() took: 0.10481882095336914 sec
 <span class="o">!</span>mkdir<span class="w"> </span>usr-equil
 <span class="o">!</span>cp<span class="w"> </span>ref-equil/*<span class="w"> </span>usr-equil/
 
-<span class="o">!</span>dlm-visualise-dcd.py<span class="w"> </span>--in<span class="w"> </span>usr-equil/export<span class="w"> </span>--field<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/config_equilibrated<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
+<span class="o">!</span>dlm-visualise-dcd<span class="w"> </span>--in<span class="w"> </span>usr-equil/export<span class="w"> </span>--field<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/config_equilibrated<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
 <span class="n">traj</span> <span class="o">=</span> <span class="n">md</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'usr-equil/config_equilibrated.dcd'</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="s1">'usr-equil/config_equilibrated.psf'</span><span class="p">)</span>
 <span class="n">anchor_molecules</span> <span class="o">=</span> <span class="p">[</span><span class="nb">set</span><span class="p">(</span><span class="n">traj</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">residue</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">atoms</span><span class="p">)]</span>
 <span class="n">traj</span><span class="o">.</span><span class="n">image_molecules</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">anchor_molecules</span><span class="o">=</span><span class="n">anchor_molecules</span><span class="p">)</span>
@@ -8097,9 +8097,9 @@ density-initial.dat	 potentialenergy.pdf	temperature.pdf
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The <a href="usr-equil/OUTPUT">OUTPUT</a> file includes a summary of the calculation we have just run, including system-wide properties (energies per particle, temperatures, pressures) at each recorded timestep. Note that these are all expressed in DPD units and that <code>dlm-equilibrate.py</code> works out the equivalent values for those DPD units based on the coarse-graining level and the assumed required system temperature (298.15 K, room temperature). The same script also uses this file to keep track of the calculation as it runs and to produce a progress bar.</p>
-<p>The export and REVIVE files are DL_MESO_DPD's restart capability. The export file includes the configuration of the system (bead positions, velocities and forces), which is sampled every 1000 timesteps and when the calculation comes to an end: this can be read in when a calculation is restarted, used as a new simulation's starting configuration or visualised to see the current simulation state (as we have done above). The REVIVE file includes statistical accumulators for the system-wide properties it reports on in the OUTPUT file and the states of random number generators used during DPD calculations. If the equilibration calculation was cut short because it ran out of time (set in the CONTROL file as an hour) or it otherwise needs extending, these two files can be used to restart the calculation from the point at which it stopped. (The <strong>--restart</strong> option for the <code>dlm-equilibrate.py</code> script will do just that.)</p>
-<p>Sanity checks we can make for our equilibration calculation - apart from visualisation - include looking at the potential energies, temperatures and pressure reported by <code>dlm-equilibrate.py</code>, both on screen (shown in the code block after the calculation has finished) and the generated plots (the PDF files, which we will display below). The potential energy should drop down to a minimum value and fluctuate around it at the end of the calculation, while the temperature should also settle around the specified value after peaking shortly after the simulation starts.</p>
+<p>The <a href="usr-equil/OUTPUT">OUTPUT</a> file includes a summary of the calculation we have just run, including system-wide properties (energies per particle, temperatures, pressures) at each recorded timestep. Note that these are all expressed in DPD units and that <code>dlm-equilibrate</code> works out the equivalent values for those DPD units based on the coarse-graining level and the assumed required system temperature (298.15 K, room temperature). The same script also uses this file to keep track of the calculation as it runs and to produce a progress bar.</p>
+<p>The export and REVIVE files are DL_MESO_DPD's restart capability. The export file includes the configuration of the system (bead positions, velocities and forces), which is sampled every 1000 timesteps and when the calculation comes to an end: this can be read in when a calculation is restarted, used as a new simulation's starting configuration or visualised to see the current simulation state (as we have done above). The REVIVE file includes statistical accumulators for the system-wide properties it reports on in the OUTPUT file and the states of random number generators used during DPD calculations. If the equilibration calculation was cut short because it ran out of time (set in the CONTROL file as an hour) or it otherwise needs extending, these two files can be used to restart the calculation from the point at which it stopped. (The <strong>--restart</strong> option for the <code>dlm-equilibrate</code> script will do just that.)</p>
+<p>Sanity checks we can make for our equilibration calculation - apart from visualisation - include looking at the potential energies, temperatures and pressure reported by <code>dlm-equilibrate</code>, both on screen (shown in the code block after the calculation has finished) and the generated plots (the PDF files, which we will display below). The potential energy should drop down to a minimum value and fluctuate around it at the end of the calculation, while the temperature should also settle around the specified value after peaking shortly after the simulation starts.</p>
 <p>The pressure will also descend to and fluctuate around a minimum value: this is generally the last property to settle upon equilibration, as it most strongly depends on the system's configuration. Due to the form of interactions between beads in DPD calculations and the <a href="https://dl-sdg.github.io/RESOURCES/DOCUMENTS/DPDTheory.html">equation of state that results</a>, the pressure is unlikely to be a realistic value, so we will only treat it here as an indicator that the system has equilibrated.</p>
 </div>
 </div>
@@ -8190,7 +8190,7 @@ density-initial.dat	 potentialenergy.pdf	temperature.pdf
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="5.3-Production-run">5.3 Production run<a class="anchor-link" href="#5.3-Production-run">¶</a></h3><h4 id="IMPORTANT:"><strong>IMPORTANT:</strong><a class="anchor-link" href="#IMPORTANT:">¶</a></h4><h4 id="During-in-person-tutorial-sessions,-if-there-is-not-enough-time-to-run-this-calculation,-we-can-use-the-unpacked-reference-data-in-the-ref-prod-folder-instead.-In-this-case-replace-all-the-files-in-'usr-prod'-with-those-from-'ref-prod'-before-doing-the-analyses-in-the-code-blocks-below!">During in-person tutorial sessions, if there is not enough time to run this calculation, we can use the unpacked reference data in the <code>ref-prod</code> folder instead. In this case replace all the files in 'usr-prod' with those from 'ref-prod' before doing the analyses in the code blocks below!<a class="anchor-link" href="#During-in-person-tutorial-sessions,-if-there-is-not-enough-time-to-run-this-calculation,-we-can-use-the-unpacked-reference-data-in-the-ref-prod-folder-instead.-In-this-case-replace-all-the-files-in-'usr-prod'-with-those-from-'ref-prod'-before-doing-the-analyses-in-the-code-blocks-below!">¶</a></h4><p>Assuming our previous calculation has successfully reached an equilibrated state, we can now carry out a 'production run' over a longer period of time to collect trajectory data for more detailed analyses. Run the following script:</p>
-<p><code>!dlm-production-run.py --in usr-equil --out usr-prod --water 2.0 --dlmeso ~/bin/dpd.exe --numcore 6 --plot</code></p>
+<p><code>!dlm-production-run --in usr-equil --out usr-prod --water 2.0 --dlmeso ~/bin/dpd.exe --numcore 6 --plot</code></p>
 </div>
 </div>
 </div>
@@ -8201,7 +8201,7 @@ density-initial.dat	 potentialenergy.pdf	temperature.pdf
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>This script will copy over the FIELD file from the equilibration run, create a CONFIG file from the previous simulation's restart configuration (given in its export file) and create a new CONTROL file based on the one used for the equilibration run with a larger number of timesteps and an instruction to write trajectory data and statistical properties to additional output files, before launching DL_MESO_DPD. It has similar command-line options to <code>dlm-equilibrate.py</code>:</p>
+<p>This script will copy over the FIELD file from the equilibration run, create a CONFIG file from the previous simulation's restart configuration (given in its export file) and create a new CONTROL file based on the one used for the equilibration run with a larger number of timesteps and an instruction to write trajectory data and statistical properties to additional output files, before launching DL_MESO_DPD. It has similar command-line options to <code>dlm-equilibrate</code>:</p>
 <p><strong>--in</strong> gives the directory where the equilibration calculation was run and its CONTROL, FIELD and export files can be found: note that all of these <em>must</em> be in the same directory!</p>
 <p><strong>--out</strong> gives the directory where we will launch our production run calculation.</p>
 <p><strong>--water</strong> gives the coarse-graining level in terms of the number of H$_2$O molecules per water bead, saving us having to give the required length scale (<strong>--lscale</strong>, in nm) and works out the mass scale for our calculations.</p>
@@ -8209,7 +8209,7 @@ density-initial.dat	 potentialenergy.pdf	temperature.pdf
 <p><strong>--numcore</strong> gives the number of processor cores on which to run DL_MESO_DPD.</p>
 <p><strong>--plot</strong> produces PDF graphs of how the system potential energy, temperature and pressure vary over time during the calculation, which can be examined to check how well the equilibration has occurred.</p>
 <p>Other options for this script include the number of timesteps for this calculation (<strong>--step</strong>) or the period of time in nanoseconds (<strong>--time</strong>), the intervals between trajectory frames in the resulting HISTORY file (given either in timesteps, <strong>--freqstep</strong>, or in nanoseconds, <strong>--freq</strong>), resuming a previously stopped calculation (<strong>--restart</strong>), or setting the total calculation time in minutes (<strong>--walltime</strong>). The default values for the number of timesteps, intervals between trajectory frames and total calculation time will be sufficient for our purposes, providing us with around 2.15 ns within an hour of calculation (depending on the number of cores used). There is also an option to automatically convert the calculation trajectory to a <code>.vtf</code> file for visualisation in VMD (<strong>--visual</strong>).</p>
-<p>To visualise the equilibrated structure, either run <code>dlm-visualise-vmd.py</code> to create a <code>.vtf</code> file to open in VMD, or run <code>dlm-visualise-dcd.py</code> as before (but note that we only need to specify the HISTORY file as an input file, which includes all of the data required) to create <code>.dcd</code> and <code>.psf</code> files to open in NGL Viewer below:</p>
+<p>To visualise the equilibrated structure, either run <code>dlm-visualise-vmd</code> to create a <code>.vtf</code> file to open in VMD, or run <code>dlm-visualise-dcd</code> as before (but note that we only need to specify the HISTORY file as an input file, which includes all of the data required) to create <code>.dcd</code> and <code>.psf</code> files to open in NGL Viewer below:</p>
 </div>
 </div>
 </div>
@@ -8225,7 +8225,7 @@ density-initial.dat	 potentialenergy.pdf	temperature.pdf
 <span class="o">!</span>mkdir<span class="w"> </span>usr-prod
 <span class="o">!</span>cp<span class="w"> </span>ref-prod/*<span class="w"> </span>usr-prod/
 
-<span class="o">!</span>dlm-visualise-dcd.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/production-trajectory<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
+<span class="o">!</span>dlm-visualise-dcd<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/production-trajectory<span class="w"> </span>--mscale<span class="w"> </span><span class="m">36</span>.030560<span class="w"> </span>--lscale<span class="w"> </span><span class="m">0</span>.564622
 <span class="n">traj</span> <span class="o">=</span> <span class="n">md</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'usr-prod/production-trajectory.dcd'</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="s1">'usr-prod/production-trajectory.psf'</span><span class="p">)</span>
 <span class="n">anchor_molecules</span> <span class="o">=</span> <span class="p">[</span><span class="nb">set</span><span class="p">(</span><span class="n">traj</span><span class="o">.</span><span class="n">topology</span><span class="o">.</span><span class="n">residue</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">atoms</span><span class="p">)]</span>
 <span class="n">traj</span><span class="o">.</span><span class="n">image_molecules</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">anchor_molecules</span><span class="o">=</span><span class="n">anchor_molecules</span><span class="p">)</span>
@@ -8331,8 +8331,8 @@ FIELD		      production-trajectory.psf  temperature.pdf
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The HISTORY file contains our trajectory data, essentially successive configurations (or 'frames') at selected points in time. For the default values of the total number of timesteps and intervals between trajectory frames, around 21.5ps passes between subsequent trajectory frames. The format of this file is unique to DL_MESO_DPD, which means we have to use scripts (e.g. <code>dlm-visualise-dcd.py</code>) or post-processing utilities supplied with DL_MESO to visualise our simulations or carry out analyses on them.</p>
-<p>The CORREL file is a text file with tabulated values of system-wide properties (energies per particle, pressure, stress tensor, temperature, mean bond lengths etc.) at different points in time during the calculation. As with the OUTPUT file, these properties are expressed in DPD units: our <code>dlm-production-run.py</code> script provides use with the quantities of these units so we can convert the properties into 'real' units. The format of this file makes it straightforward to read in and plot or analyse the results.</p>
+<p>The HISTORY file contains our trajectory data, essentially successive configurations (or 'frames') at selected points in time. For the default values of the total number of timesteps and intervals between trajectory frames, around 21.5ps passes between subsequent trajectory frames. The format of this file is unique to DL_MESO_DPD, which means we have to use scripts (e.g. <code>dlm-visualise-dcd</code>) or post-processing utilities supplied with DL_MESO to visualise our simulations or carry out analyses on them.</p>
+<p>The CORREL file is a text file with tabulated values of system-wide properties (energies per particle, pressure, stress tensor, temperature, mean bond lengths etc.) at different points in time during the calculation. As with the OUTPUT file, these properties are expressed in DPD units: our <code>dlm-production-run</code> script provides use with the quantities of these units so we can convert the properties into 'real' units. The format of this file makes it straightforward to read in and plot or analyse the results.</p>
 <p>We can carry out final sanity checks on our production run by looking at the potential energies, temperatures and pressures, both reported by the script and in the PDF files with time-based plots. In this case, since we started from an equilibrated state and the micelle has not split into smaller ones, these values should not change very much during the calculation. DL_MESO_DPD records both instantaneous and rolling average (time-blocked) values for these properties: the instantaneous values will fluctuate more widely than the rolling average values, but both sets should indicate that our micelle system is stable.</p>
 </div>
 </div>
@@ -8425,7 +8425,7 @@ FIELD		      production-trajectory.psf  temperature.pdf
 <h3 id="5.4-Post-simulation-analyses">5.4 Post-simulation analyses<a class="anchor-link" href="#5.4-Post-simulation-analyses">¶</a></h3><p>The first type of structural analysis we can carry out on our simulations is to see how the radii of gyration of the micelle and its components vary over time. The radius of gyration $R_g$ is the distance from the centre-of-mass of the micelle where its total mass is assumed to be concentrated, and is related to the micelle's moment of inertia. The radius of gyration for a micelle can also be related to its overall radius:</p>
 <p>$ R = \sqrt{\frac{5}{3}} R_g $</p>
 <p>and we can split the radius of gyration into components, either purely Cartesian (X, Y and Z components) or along the micelle's principal axes (taking rotations into account), which help indicate its overall shape.</p>
-<p>We have a script available (<code>dlm-ana-gyration.py</code>) to calculate these values and write the results to a text file that we can read in and plot later. It works by finding the centre-of-mass for the micelle (at each available trajectory frame or configuration) while taking periodic boundaries into account, and then using the distance between this centre-of-mass and every bead in the micelle (again adjusted for any periodic boundaries) along with the bead masses to find the radii of gyration.</p>
+<p>We have a script available (<code>dlm-ana-gyration</code>) to calculate these values and write the results to a text file that we can read in and plot later. It works by finding the centre-of-mass for the micelle (at each available trajectory frame or configuration) while taking periodic boundaries into account, and then using the distance between this centre-of-mass and every bead in the micelle (again adjusted for any periodic boundaries) along with the bead masses to find the radii of gyration.</p>
 </div>
 </div>
 </div>
@@ -8437,7 +8437,7 @@ FIELD		      production-trajectory.psf  temperature.pdf
 <div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-gyration.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/gyration.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-gyration<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/gyration.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0
 </pre></div>
 </div>
 </div>
@@ -8655,7 +8655,7 @@ function:main() took: 7.298004388809204 sec
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Now we will run this same analysis but with respect to the <code>principal component axes</code> (PCA). This just requires us to add the <strong>--pca</strong> option to the command for <code>dlm-ana-gyration.py</code>, although we will also use a different output file name.</p>
+<p>Now we will run this same analysis but with respect to the <code>principal component axes</code> (PCA). This just requires us to add the <strong>--pca</strong> option to the command for <code>dlm-ana-gyration</code>, although we will also use a different output file name.</p>
 </div>
 </div>
 </div>
@@ -8667,7 +8667,7 @@ function:main() took: 7.298004388809204 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-gyration.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/gyration-pca.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--pca
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-gyration<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/gyration-pca.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--pca
 </pre></div>
 </div>
 </div>
@@ -8892,7 +8892,7 @@ function:main() took: 6.8870556354522705 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-gyration.py<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/gyration-solvated.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--pca
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-gyration<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/gyration-solvated.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--pca
 </pre></div>
 </div>
 </div>
@@ -8959,7 +8959,7 @@ function:main() took: 0.049622535705566406 sec
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Comparing the values here with those obtained during the production run, we can see that the idealised micelle structure did shrink in size during around 0.5ns of equilibration by about 14% in volume (using the radii of gyration before and after equilibration to estimate this change), and was closer to being spherical than spheroidal.</p>
-<p>A question remains, however: did the micelle adopt a naturally compact structure with very little water inside it? To check this, we can employ another script, <code>dlm-ana-solvation.py</code>, which calculates the number of solvent (water) beads in spheres of increasing radii centred about the micelle's centre-of-mass.</p>
+<p>A question remains, however: did the micelle adopt a naturally compact structure with very little water inside it? To check this, we can employ another script, <code>dlm-ana-solvation</code>, which calculates the number of solvent (water) beads in spheres of increasing radii centred about the micelle's centre-of-mass.</p>
 </div>
 </div>
 </div>
@@ -8971,7 +8971,7 @@ function:main() took: 0.049622535705566406 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/solvation-final.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/solvation-final.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9051,7 +9051,7 @@ function:main() took: 0.2842140197753906 sec
 <p><strong>--averaged</strong>: Calculates time-averaged solvation profiles by using all available trajectory frames.</p>
 <p><strong>--frame</strong>: Selects a single trajectory frame from the HISTORY file to use for the solvation profile - if this value is not given, the last frame is used by default.</p>
 <p><strong>--dr</strong>: Specifies the increment in sphere radii, given in nanometres (set to 0.25nm by default).</p>
-<p><strong>--rmin</strong> and <strong>--rmax</strong>: Specify the minimum and maximum sphere radii for the solvation profile, both given in nanometres (set to 0nm and 4nm by default). Note that the maximum radius should be less than or equal to half of the minimum box dimension (about 5.665nm for our calculations according to our <code>dlm-visualise-dcd.py</code> script) due to the use of periodic boundary conditions.</p>
+<p><strong>--rmin</strong> and <strong>--rmax</strong>: Specify the minimum and maximum sphere radii for the solvation profile, both given in nanometres (set to 0nm and 4nm by default). Note that the maximum radius should be less than or equal to half of the minimum box dimension (about 5.665nm for our calculations according to our <code>dlm-visualise-dcd</code> script) due to the use of periodic boundary conditions.</p>
 <p><strong>--masses</strong>: Overrides the bead masses provided in the HISTORY or FIELD file (i.e. those used in the DL_MESO_DPD calculation) with values given in unified atomic mass units or Daltons. These need to be given as a list of numbers separated by commas, with the bead species order given in the FIELD file for the calculation.</p>
 <p><strong>--plot</strong>: Plots the resulting solvation profile as a PDF file.</p>
 <p>We can also run this utility using the same input files to find the solvation profile after equilibration (given as the first trajectory frame in the HISTORY file generated during the production run).</p>
@@ -9066,7 +9066,7 @@ function:main() took: 0.2842140197753906 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/solvation-equil.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w">  </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/solvation-equil.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w">  </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9148,7 +9148,7 @@ function:main() took: 0.27932238578796387 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation.py<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/solvation-initial.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w">  </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/solvation-initial.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w">  </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9219,7 +9219,7 @@ function:main() took: 0.07681536674499512 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/solvation-averaged.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--averaged<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-solvation<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/solvation-averaged.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--averaged<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9353,7 +9353,7 @@ function:main() took: 10.055229663848877 sec
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Linking-to-SANS-analyses"><strong>Linking to SANS analyses</strong><a class="anchor-link" href="#Linking-to-SANS-analyses">¶</a></h3><p>The analysis we can do to link our simulations to small-angle neutron scattering (SANS) experiments is to calculate the <strong>mass densities</strong> and <strong>scattering length densities (SLD)</strong> for various simulation stages: solvation, equilibration and the production run.</p>
-<p>We supply a script to calculate both mass density and SLD profiles, <code>dlm-ana-density.py</code>. This works out the centre-of-mass for the molecular structure (i.e. the SDS micelle) in each available trajectory frame or configuration, and then calculates the numbers of beads of each type in spherical shells of a set thickness at different distances from the centre-of-mass. These numbers and the volumes of the spherical shells enable calculations of the densities for each bead type, which can then be scaled with either the bead masses or coherent scattering lengths based on the contents of each bead.</p>
+<p>We supply a script to calculate both mass density and SLD profiles, <code>dlm-ana-density</code>. This works out the centre-of-mass for the molecular structure (i.e. the SDS micelle) in each available trajectory frame or configuration, and then calculates the numbers of beads of each type in spherical shells of a set thickness at different distances from the centre-of-mass. These numbers and the volumes of the spherical shells enable calculations of the densities for each bead type, which can then be scaled with either the bead masses or coherent scattering lengths based on the contents of each bead.</p>
 <p>To obtain the mass density profile at the final trajectory frame for the production run, we can run this script as follows and plot the result by reading in the written file using Matplotlib.</p>
 </div>
 </div>
@@ -9366,7 +9366,7 @@ function:main() took: 10.055229663848877 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/density-final.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/density-final.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9473,7 +9473,7 @@ function:main() took: 0.29139161109924316 sec
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The <code>dlm-ana-density.py</code> script takes similar command-line options to <code>dlm-ana-solvation.py</code>, apart from <strong>--solvent</strong> and <strong>--molsolv</strong> (which are not relevant here) and:</p>
+<p>The <code>dlm-ana-density</code> script takes similar command-line options to <code>dlm-ana-solvation</code>, apart from <strong>--solvent</strong> and <strong>--molsolv</strong> (which are not relevant here) and:</p>
 <p><strong>--csl</strong>: This provides coherent scattering lengths (CSL) for each bead type, supplied as a comma-separated list with values given in femtometres (fm) in the order given in the FIELD file used for DL_MESO_DPD calculations. If this option is used, the scattering length density (SLD) profile is calculated instead of the mass density profile.</p>
 <p>Before we get round to SLD profiles, we can also calculate and plot the time-averaged mass density profile for the entire production run, as well as mass density profiles for the newly equilibrated structure and the solvated idealised structure (at the start of the equilibration simulation).</p>
 </div>
@@ -9487,7 +9487,7 @@ function:main() took: 0.29139161109924316 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/density-averaged.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--averaged<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/density-averaged.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--averaged<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9595,7 +9595,7 @@ function:main() took: 9.833596229553223 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/density-equil.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/density-equil.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9703,7 +9703,7 @@ function:main() took: 0.8960604667663574 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/density-initial.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/density-initial.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9853,7 +9853,7 @@ function:main() took: 0.6403839588165283 sec
 </tr>
 </tbody>
 </table>
-<p>Assuming we are using standard water (i.e. hydrogen-1), we can calculate the SLD profile for the end of the production run using the following call to <code>dlm-ana-density.py</code> and the above CSL values, and plot the result.</p>
+<p>Assuming we are using standard water (i.e. hydrogen-1), we can calculate the SLD profile for the end of the production run using the following call to <code>dlm-ana-density</code> and the above CSL values, and plot the result.</p>
 </div>
 </div>
 </div>
@@ -9865,7 +9865,7 @@ function:main() took: 0.6403839588165283 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/sld-final.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/sld-final.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -9991,7 +9991,7 @@ function:main() took: 0.2850346565246582 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/sld-averaged.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--averaged<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/sld-averaged.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--averaged<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -10105,7 +10105,7 @@ function:main() took: 9.99772310256958 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/sld-equil.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-prod/HISTORY<span class="w"> </span>--out<span class="w"> </span>usr-prod/sld-equil.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -10220,7 +10220,7 @@ function:main() took: 0.2791104316711426 sec
 <div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density.py<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/sld-initial.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>dlm-ana-density<span class="w"> </span>--in<span class="w"> </span>usr-equil/CONFIG<span class="w"> </span>--fieldin<span class="w"> </span>usr-equil/FIELD<span class="w"> </span>--out<span class="w"> </span>usr-equil/sld-initial.dat<span class="w"> </span>--water<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--csl<span class="w"> </span>-3.354,-1.668,-4.575,25.233,0.276<span class="w"> </span>--frame<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dr<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span>--rmax<span class="w"> </span><span class="m">2</span>.75
 </pre></div>
 </div>
 </div>
@@ -10345,7 +10345,7 @@ The positions of the SDS molecules relative to the centre-of-mass for the
 micelle means we cannot see much water within the maximum distance we can
 search, so its SLD level is not yet close to the expected value of $-0.56 \times 10^{-6}$ Å$^{-2}$ for pure water. There is also
 some water inside the micelle (visible in both the mass density and SLD
-profiles) resulting from <code>shape.py</code> leaving a gap before the CH$_3$ terminal
+profiles) resulting from <code>shape</code> leaving a gap before the CH$_3$ terminal
 beads, while the effect of sodium ions is barely visible.</p>
 <p>The SLD profiles after <em>equilibration</em>, during and at the end of the <em>production run</em>
 are somewhat more mixed, but the structure of the micelle is still quite clear.
@@ -10375,7 +10375,7 @@ under the <strong>Sphere</strong> category.</p>
 <h3 id="5.5-Optional-extensions">5.5 Optional extensions<a class="anchor-link" href="#5.5-Optional-extensions">¶</a></h3><p>If you have time to explore our SDS micelle further, there are a couple of additional things you could try with the ball structure. (No reference data for the following simulations or analyses are available.)</p>
 <ol>
 <li>Try re-calculating the SLD profiles from the previous DPD calculations but replace hydrogen-1 with hydrogen-2. How do these look? Can you predict a suitable ratio for these isotopes (particularly between H$_2$O and D$_2$O) to provide a <em>match point</em> for SDS, i.e. when the scatter from SDS equals that from the water and counterions so you cannot detect the micelle?</li>
-<li>Try using the <code>--molconc</code> option in <code>dlm-equilibrate.py</code> to re-size the simulation box so it gives a molecular concentration less than the sphere-to-rod transition for SDS (e.g. 200 mM/L), and then at least equilibrate this system. Does the micelle end up being more spherical than before?</li>
+<li>Try using the <code>--molconc</code> option in <code>dlm-equilibrate</code> to re-size the simulation box so it gives a molecular concentration less than the sphere-to-rod transition for SDS (e.g. 200 mM/L), and then at least equilibrate this system. Does the micelle end up being more spherical than before?</li>
 <li>If you have already gone through the MD/atomistic tutorial notebooks working on SDS using Gromacs (particularly the second notebook, <code>../SDS/SDS_Tutorial_2.ipynb</code>), compare the analyses of the equilibrated micelle with the DPD representations shown here. How closely do the mass density and SLD profiles align (bearing in mind that the sulphate group in DPD simulations also includes a alkyl group)?</li>
 </ol>
 </div>

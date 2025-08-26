@@ -348,17 +348,20 @@ fi
 
 mv ${output_file} ${REF}
 
-actual_ratio=$(echo "$n_popc / $total" | bc -l)
-target_ratio=0.7
-tolerance=0.05
+#actual_ratio=$(echo "$n_popc / $total" | bc -l)
+#target_ratio=0.7
+#tolerance=0.05
+#
+#abs_diff=$(awk -v a="$actual_ratio" -v b="$target_ratio" 'BEGIN { print (a > b) ? (a - b) : (b - a) }')
+#echo "> POPC count: $n_popc, DMPC count: $n_dmpc, POPC ratio: $actual_ratio"
 
-abs_diff=$(awk -v a="$actual_ratio" -v b="$target_ratio" 'BEGIN { print (a > b) ? (a - b) : (b - a) }')
+echo "POPC count: $n_popc, DMPC count: $n_dmpc"
 
-echo "> POPC count: $n_popc, DMPC count: $n_dmpc, POPC ratio: $actual_ratio"
-
-if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
+if [ "$n_popc" -eq 140 ] && [ "$n_dmpc" -eq 60 ]; then
+#if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
   echo
-  echo "TEST PASSED: Molecule ratio within tolerance"
+  #echo "TEST PASSED: Molecule ratio within tolerance"
+  echo "TEST PASSED: Molecule numbers are correct"
   echo
   echo "> namd-setup-psf --inp ${REF} --out POPC-DMPC_monolayer.psf"
 
@@ -403,7 +406,8 @@ if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
   fi
 else
   echo
-  echo "FAIL: Molecule ratio ($actual_ratio) not within ±$tolerance of $target_ratio"
+  echo "POPC count: $n_popc =?= 140, DMPC count: $n_dmpc =?= 60 - TEST FAILED "
+  #echo "FAIL: Molecule ratio ($actual_ratio) not within ±$tolerance of $target_ratio"
   [[ ! -d ./fails ]] && mkdir ./fails
   mv -fv *pdb *psf *diff *log *yaml ./fails/
   exit 1

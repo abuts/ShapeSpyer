@@ -418,12 +418,19 @@ class Layers(ValidatedAttrs):
         super().__init__()
         vals: list[Union[float, int]] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
-            if arg < 0:
-                if idx > 0 and not (isclose(arg, -1.0)):
+            # if arg < 0:
+            #     if idx > 0 and not (isclose(arg, -1.0)):
+            # AB: The above checks do not make sense and do not work!
+            if idx > 0:
+                if float(arg) < 0.0 and abs(float(arg) + 1.0) > TINY:
                     raise ValueError("Layers cannot have negative input")
-            vals[idx] = arg
-            if idx == 2:
-                break
+                else:
+                    print(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
+                    vals[idx] = float(arg)
+                    if idx == 2:
+                        break
+            else:
+                vals[idx] = int(arg)
 
         self.quantity: int = int(vals[0])
         self.dmin_scaling: float = float(vals[1])
@@ -1008,8 +1015,8 @@ class ShapeOptions(ValidatedAttrs):
         if self.fill is Fill.FIBO and first_value < self.dmin:
             first_value = self.dmin
             logger.info(
-                f"Input cavity radius {self.cavr} < dmin {self.dmin} nm for "
-                "FIBO Fill - reset to dmin!"
+                f"WARNING: Input cavity radius {self.cavr} < dmin {self.dmin} nm "
+                f"for fill FIBO - reset to dmin!"
             )
             update = True
         elif (
@@ -1217,7 +1224,6 @@ class ShapeOptions(ValidatedAttrs):
             other values in the following order: number of `layer`s, scaling
             factor for `dmin`, scaling factor for `cavr`.
 
-
         Raises
         ------
         ValueError
@@ -1232,12 +1238,13 @@ class ShapeOptions(ValidatedAttrs):
         else:
             new_layers: Layers = value
 
-        if (new_layers.quantity > 1 and not self.type.is_vesicle
+        if (new_layers.quantity > 1 and
+            not ( self.type.is_vesicle or self.type.is_ball)
             # not (self.type.is_vesicle and not self.type.is_pinned)
             # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
-        elif (new_layers.quantity <= 1 and self.type.is_vesicle
+        elif (new_layers.quantity < 2 and self.type.is_vesicle
             # self.type.is_vesicle and not self.type.is_pinned
             # AB: the above condition does not make sense!
         ):
@@ -1247,20 +1254,22 @@ class ShapeOptions(ValidatedAttrs):
         lcavr = len(self._cavr)
         if ldmin == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
-            print(f"Attribute layers -> {new_layers.as_list}")
+            print(f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                  f"(due to dmin = {self._dmin} given explicitly)")
         if lcavr == new_layers.quantity > 1:
             new_layers.cavr_scaling = -1.0
-            print(f"Attribute layers -> {new_layers.as_list}")
+            print(f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                  f"(due to cavr = {self._cavr} given explicitly)")
         if new_layers.dmin_scaling < 0.0:
             if ldmin != new_layers.quantity:
                 raise ValueError(
-                    f"Number of Dmin values does not match "
+                    f"Number of Dmin values {self._dmin} does not match "
                     f"layers = {new_layers.as_list} "
                 )
         if new_layers.cavr_scaling < 0.0:
             if lcavr != new_layers.quantity:
                 raise ValueError(
-                    f"Number of CavR values does not match "
+                    f"Number of CavR values {self._cavr} does not match "
                     f"layers = {new_layers.as_list} "
                 )
 
@@ -1855,6 +1864,7 @@ class OptionsSerDes:
         Dict
             Serealized data from options objects
         """
+        #if opts.shape.cavr
         return {
             keys.INPUT: {
                 keys.Input.PATH: opts.input.path,
@@ -1882,7 +1892,9 @@ class OptionsSerDes:
             },
             keys.SHAPE: {
                 keys.Shape.TYPE: str(opts.shape.type).lower(),
-                keys.Shape.CAVR: opts.shape.cavr,
+                keys.Shape.CAVR: opts.shape.cavr_list
+                if len(opts.shape.cavr_list) < 2
+                else opts.shape.cavr_list,
                 keys.Shape.LRING: opts.shape.lring,
                 keys.Shape.TURNS: opts.shape.turns,
                 keys.Shape.NMOLS: opts.shape.nmols,
@@ -1900,7 +1912,9 @@ class OptionsSerDes:
                 keys.Membrane.ZSEP: float(opts.membrane.zsep),
             },
             keys.OTHER: {
-                keys.Other.MIN_DIST: opts.shape.dmin,
+                keys.Other.MIN_DIST: opts.shape.dmin
+                if len(opts.shape.dmin_list) < 2
+                else opts.shape.dmin_list,
                 keys.Other.SLV_BUFF: opts.shape.slv_buff,
                 keys.Other.NLATT: opts.lattice.nlatx
                 if (opts.lattice.nlatx == opts.lattice.nlaty == opts.lattice.nlatz)
@@ -2005,14 +2019,21 @@ class OptionsSerDes:
         opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
         opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
 
+        # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
+        # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
+        other = options.get(keys.OTHER, {})
+        # print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
+
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.TYPE):
             opts.shape.type = ShapeType(shape.get(keys.Shape.TYPE))
+        opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
         opts.shape.cavr = shape.get(keys.Shape.CAVR, Defaults.Shape.CAVR)
         opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
+        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
         opts.shape.layers = layers
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
@@ -2032,8 +2053,9 @@ class OptionsSerDes:
             membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)
         )
 
-        other = options.get(keys.OTHER, {})
-        opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
+        # AB: here it is laready tto late to set 'dmin'
+        #other = options.get(keys.OTHER, {})
+        #opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
         opts.shape.slv_buff = other.get(keys.Other.SLV_BUFF, Defaults.Other.SLV_BUFF)
         if (nl := other.get(keys.Other.NLATT, Defaults.Other.NLATT)) > 0:
             opts.lattice.nlatx = nl

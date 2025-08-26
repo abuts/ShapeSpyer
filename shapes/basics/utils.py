@@ -14,6 +14,7 @@ from shapes.basics.defaults import (
     ShapeOrigin,
 )
 from shapes.basics.globals import HUGE, TINY
+from shapes.basics.functions import sfx_rval
 from shapes.basics.options import Listener, Options
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
@@ -103,6 +104,7 @@ class WriterHandler:
         return suffixes
 
     def _construct_shape_suffixes(self) -> list[str]:
+
         suffixes: list[str] = []
         s_opts = self.options.shape
 
@@ -123,13 +125,23 @@ class WriterHandler:
                 pass
             elif s_opts.type.is_bilayer or s_opts.type.is_monolayer:
                 suffixes.append(f"ns{self.options.membrane.nside}")
-                sfx_zsep = str(f"{self.options.membrane.zsep * 10:.2g}A")
+                sfx_zsep = str(f"{sfx_rval(self.options.membrane.zsep * 10)}A")
                 if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
                     sfx_zsep = str(f"{int(self.options.membrane.zsep) * 10}A")
                 suffixes.append("zsep" + sfx_zsep)
 
-                if self.options.flag.rev:
-                    suffixes.append("rev")
+                # non-default s_opts.dmin
+                # if len(s_opts.dmin_list) > 1:
+                #     sdmins = ''
+                #     for dmin in s_opts.dmin_list:
+                #         sdmins += str(f"-{sfx_rval(dmin * 10.0)}")
+                #     suffixes.append(f"dm{sdmins[1:]}A")
+                # elif abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
+                if abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
+                    suffixes.append(f"dm{sfx_rval(s_opts.dmin * 10.0)}A")
+
+                # if self.options.flag.rev:
+                #     suffixes.append("rev")
 
             elif s_opts.type.is_lattice:
                 suffixes.append(
@@ -137,25 +149,51 @@ class WriterHandler:
                     f"x{self.options.lattice.nlaty}"
                     f"x{self.options.lattice.nlatz}"
                 )
-            # elif s_opts.cavr:
-            #     suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
 
             # elif(s_opts.lring + s_opts.nmols >=
             #       s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
             #     ):
             #     suffixes = ['smiles']
             else:
-                if s_opts.lring > s_opts.MINIMUM_LRING:
-                    suffixes.append(f"lr{s_opts.lring}")
-                elif s_opts.cavr:
-                    suffixes.append(f"cr{s_opts.cavr * 10 :.2g}A")
+                # AB: no need to use extra suffix for the fill method
+                # AB: since it's encoded in nmr/nmx/nmf suffix
 
-                if s_opts.layers.quantity > 2:
-                    suffixes.append(f"ml{s_opts.layers.quantity}")
+                sscales = ''
+                if (abs(abs(s_opts.layers.dmin_scaling) - 1.0) > TINY or
+                    abs(abs(s_opts.layers.cavr_scaling) - 1.0) > TINY
+                ):
+                    sscales = str(f"x{abs(s_opts.layers.dmin_scaling)}"
+                                  f"x{abs(s_opts.layers.cavr_scaling)}")
+
+                if sscales or s_opts.layers.quantity > 2:
+                    suffixes.append(f"ml{s_opts.layers.quantity}{sscales}")
                 elif not s_opts.type.is_vesicle and s_opts.layers.quantity > 1:
-                    suffixes.append(f"ml{s_opts.layers.quantity}")
-                # else:
-                #     suffixes.append(f"cr{s_opts.cavr * 10:.2g}A")
+                    suffixes.append(f"ml{s_opts.layers.quantity}{sscales}")
+
+                elif (s_opts.lring >= s_opts.MINIMUM_LRING):
+                # if (s_opts.lring + s_opts.nmols > s_opts.MINIMUM_LRING + s_opts.nmols >
+                #     s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
+                # ):
+                    suffixes.append(f"lr{s_opts.lring}")
+
+                if s_opts.cavr:  # non-default s_opts.cavr
+                #if abs(s_opts.cavr - Defaults.Shape.CAVR) > TINY:  # non-default s_opts.cavr
+                    if len(s_opts.cavr_list) > 1:
+                        scavrs = ''
+                        for cavr in s_opts.cavr_list:
+                            scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
+                        suffixes.append(f"cr{scavrs[1:]}A")
+                    else:
+                        suffixes.append(f"cr{sfx_rval(s_opts.cavr * 10.0)}A")
+
+                # non-default s_opts.dmin
+                if len(s_opts.dmin_list) > 1:
+                    sdmins = ''
+                    for dmin in s_opts.dmin_list:
+                        sdmins += str(f"-{sfx_rval(dmin * 10.0)}")
+                    suffixes.append(f"dm{sdmins[1:]}A")
+                elif abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
+                    suffixes.append(f"dm{sfx_rval(s_opts.dmin * 10.0)}A")
 
             # AB: shifting everything below by 4 scapes
                 if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
@@ -171,14 +209,16 @@ class WriterHandler:
                 elif self.options.angle.theta < 0.0:  # non-default DOWN
                     suffixes.append(f"altd{abs(self.options.angle.theta)}")
 
-                if self.options.flag.fxz:
-                    suffixes.append("fxz")
-                if self.options.flag.rev:
-                    suffixes.append("rev")
-                if s_opts.type.is_pinned:
-                    suffixes.append("pin")
+        # AB: NOT shifting anything below by 4 scapes
 
-        # AB: NOT shifting everything below by 4 scapes
+        if self.options.flag.fxz:
+            suffixes.append("fxz")
+        if self.options.flag.rev:
+            suffixes.append("rev")
+        if s_opts.type.is_pinned:
+            suffixes.append("pin")
+
+        # AB: NOT shifting anything below by 4 scapes
 
         if self.options.flag.alignz:  # aligning along OZ
             suffixes.append("az")
@@ -189,24 +229,25 @@ class WriterHandler:
         if len(s_opts.offset) > 1:
             logger.info(f"Required origin offset = {s_opts.offset}\n")
 
-            soff = "-".join([f"{ofs:.4g}" for ofs in s_opts.offset])
+            # soff = "-".join([f"{ofs:.4g}" for ofs in s_opts.offset])
+            soff = "-".join([f"{sfx_rval(ofs,3)}" for ofs in s_opts.offset])
             suffixes.append(f"off{soff}")
-
-        # non-default s_opts.dmin
-        if abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
-            suffixes.append(f"dm{s_opts.dmin * 10:.2g}A")
 
         # non-default s_opts.abs_slv_buff
         if abs(s_opts.abs_slv_buff - Defaults.Other.SLV_BUFF) > TINY:
-            suffixes.append(f"sb{s_opts.abs_slv_buff * 10:.2g}A")
+            suffixes.append(f"sb{sfx_rval(s_opts.abs_slv_buff * 10)}A")
 
         return suffixes
 
     def update_nmr_suffix(self, mols: int):
-        if self.options.shape.fill is Fill.FIBO:
+        # AB: no need to use extra suffix for the fill method
+        # AB: since it's encoded in nmr/nmx/nmf suffix
+        # if self.options.shape.fill is Fill.RINGS0:
+        sfx = "nmr"  # filling with latitudinal rings - symmetric w.r.t. XY plane
+        if self.options.shape.fill is Fill.RINGS:
+            sfx = "nmx"  # filling with latitudinal rings - possibly asymmetric and denser
+        elif self.options.shape.fill is Fill.FIBO:
             sfx = "nmf"
-        else:
-            sfx = "nmr"
 
         sub: str = "_" + str(self.options.shape.type)  # +'_'
         sfx += str(mols)
@@ -217,12 +258,13 @@ class WriterHandler:
         )
 
     def update_cavr_suffix(self, new_rmin: float, rmin0: float):
-        if abs(new_rmin - rmin0) > TINY and self.options.shape.lring < 2:
+        if (abs(new_rmin - rmin0) > TINY and
+            self.options.shape.lring < self.options.shape.MINIMUM_LRING
+        ):
             # AB: in case '--cavr' option was provided and rmin changed
             subr = "_" + str(self.options.shape.type) + "_cr"
             if subr in self.dfout:
-                rm = round(new_rmin * 10.0, 2)
-                srm = "{:<5}".format(rm).strip().rstrip("0")
+                srm = sfx_rval(new_rmin * 10.0)
                 if srm[-1:] == ".":
                     srm = srm[:-1]
 

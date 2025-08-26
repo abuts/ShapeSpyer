@@ -132,6 +132,10 @@ def main(argv: list[str] = sys.argv):
         f"Using Nmol = {max(options.shape.lring, options.shape.nmols)}"
     )
     logger.info(f"Using Nlay = {options.shape.layers.quantity}")
+    if options.shape.layers.quantity > 1:
+        logger.info(f"Dmin scale = {options.shape.layers.dmin_scaling}")
+        logger.info(f"Rcav scale = {options.shape.layers.cavr_scaling}")
+    logger.info(f"Using Nlay = {options.shape.layers.quantity}")
     logger.info(
         f"Using Dmin = {options.shape.dmin} for min separation between heavy atoms"
     )

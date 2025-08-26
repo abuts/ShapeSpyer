@@ -39,10 +39,10 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: CONFIG_YAML_DTA_C15H34N_smiles_az
+  base: CONFIG_YAML_DTA
   ext: ''
-  file: CONFIG_YAML_DTA_C15H34N_smiles_az
-  isbase: false
+  file: null
+  isbase: true
   path: .
 shape:
   fill: rings0
@@ -50,10 +50,11 @@ shape:
   - 1
   - 1.0
   - 1.0
-  lring: 6
+  lring: 3
   nmols: 0
   offset: []
   origin: cog
-  radius: 0.5
+  radius:
+  - 0.25
   turns: 0
   type: smiles

@@ -9,46 +9,43 @@
 #                                                #
 ##################################################
 
-INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:202:: Verbose mode is ON
-DEBUG! input.py.parseCLI:229:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1623:: User-provided input file name 'POPC-single.pdb'
-DEBUG! options.py.file:1625:: Input file extension: '.pdb'
-DEBUG! input.py.parseCLI:267:: User-provided output file name base 'CLI_POPC-single' (given separately)
-INFO! options.py.ext:1796:: User-provided output file extension '.gro' (given separately or by default)
-WARNING! utils.py.update:45:: Attribute dmin was auto-updated to 0.6 due to the changes in one of it's prime attributes
-INFO! options.py.cavr:1039:: Input cavity radius 0.25 < 0.5 dmin = 0.6 nm for RINGS / RINGS0 Fill - reset to 0.5*dmin!
-WARNING! utils.py.update:45:: Attribute lring was auto-updated to 3 due to the changes in one of it's prime attributes
-WARNING! utils.py.update:45:: Attribute cavr was auto-updated to 0.3 due to the changes in one of it's prime attributes
-DEBUG! input.py.parseCLI:386:: (parse_args):
-Namespace(sname='/home/avb7119/PycharmProjects/shapespyer/scripts/shape.py', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.gro', shape='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep='4.0', molids=None, rnames='POPC', dnames=None, cavr=None, dmin='0.6', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, alignz=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:235:: Verbose mode is ON
+DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1598:: User-provided input file name 'POPC-single.pdb'
+DEBUG! options.py.file:1600:: Input file extension: '.pdb'
+DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_POPC-single' (given separately)
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
+WARNING! utils.py.update:44:: Attribute dmin was auto-updated to 0.6 due to the changes in one of it's prime attributes
+INFO! options.py.cavr:1026:: Input cavity radius 0.25 < 0.5 dmin = 0.6 nm for RINGS / RINGS0 Fill - reset to 0.5*dmin!
+WARNING! utils.py.update:44:: Attribute lring was auto-updated to 3 due to the changes in one of it's prime attributes
+WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 0.3 due to the changes in one of it's prime attributes
+DEBUG! input.py.parseCLI:419:: (parse_args):
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.gro', shape='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep='4.0', molids=None, rnames='POPC', cavr=None, dmin='0.6', ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
-INFO! shape.py.main:86:: Parsing input parameters - DONE
-INFO! shape.py.main:93:: Check globals & defaults:
+INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
+INFO! shape_structure.py.main:116:: Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.6, RMIN = 0.3,
 
-INFO! shape.py.main:99:: Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
+INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
 
-INFO! shape.py.main:104:: Requested shape 'bone' indices: [] ... []
+INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
 
-INFO! shape.py.main:108:: Using Nmol = 3
-INFO! shape.py.main:111:: Using Nlay = 1
-INFO! shape.py.main:112:: Using Dmin = 0.6 for min separation between heavy atoms
-INFO! shape.py.main:115:: Using Rmin = 0.3 for target internal radius (if applicable)
-INFO! shape.py.main:118:: Using Rbuf = 1.0 for solvation buffer
+INFO! shape_structure.py.main:131:: Using Nmol = 3
+INFO! shape_structure.py.main:134:: Using Nlay = 1
+INFO! shape_structure.py.main:138:: Using Nlay = 1
+INFO! shape_structure.py.main:139:: Using Dmin = 0.6 for min separation between heavy atoms
+INFO! shape_structure.py.main:142:: Using Rmin = 0.3 for target internal radius (if applicable)
+INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
 
-INFO! shape.py.main:121:: Doing: input 'POPC-single.pdb' => output 'CLI_POPC-single.gro'
+INFO! shape_structure.py.main:148:: Doing: input 'POPC-single.pdb' => output 'CLI_POPC-single.gro'
 
-INFO! utils.py.__init__:65:: Initial user-provided output name = CLI_POPC-single.gro
-INFO! utils.py._construct_suffixes:87:: res-names suffix = 'POPC'  based on unique names '['POPC']' ...
-INFO! utils.py.__init__:76:: input-based output file name = './CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
-INFO! utils.py.__init__:277:: Created [] - empty input list of species
-INFO! utils.py.__init__:644:: Created [] - empty (output) list of species
-
-INFO! utils.py.__init__:656:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
- rvec: None;
- rcog: None } to the output list of species
+INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_POPC-single.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'POPC'  based on unique names '['POPC']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
+INFO! utils.py.__init__:331:: Created [] - empty input list of species
+INFO! utils.py.__init__:687:: Created [] - empty (output) list of species
 
 pdbFile.readInMols(): Ready for reading PDB file 'inp/POPC-single.pdb' ...
 pdbFile.readInMols(): Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
@@ -62,70 +59,74 @@ pdbFile.readInMols(): In total 1 'POPC' of 134 atom(s) found ...
 pdbFile.readInMols(): Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
 pdbFile.readInMols(): File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
 
-DEBUG! utils.py.order_species:747:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: Vec3[0.0, 0.0, 0.0];
- rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:752:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: Vec3[0.0, 0.0, 0.0];
- rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:755:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+INFO! utils.py.generate_shape:1391:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
 
-WARNING! utils.py._backbone_director:1116:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1124:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1191:: Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
+DEBUG! utils.py.order_species:777:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:782:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:785:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+
+WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
 
 Z-aligned molecule Rvec() = Vec3[-0.67619267, -0.76975881, 4.34500513] 
 Z-aligned molecule' Rvec() = Vec3[-0.82619267, -0.91975881, 3.78400067] 
-INFO! utils.py._calc_mols_num:766:: 
+INFO! utils.py._calc_mols_num:796:: 
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:767:: Molecule distribution = [200]
-function refresh() took: 0.05377 seconds
+INFO! utils.py._calc_mols_num:797:: Molecule distribution = [200]
+function refresh() took: 0.05027 seconds
 
 MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
+INFO! utils.py.__init__:520:: MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
 
 MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.05043 seconds
+function updateRvecs() took: 0.04688 seconds
 
-function updateRvecs() took: 0.05044 seconds
+function updateRvecs() took: 0.04690 seconds
 
-INFO! utils.py.place:514:: 
+INFO! utils.py.place:564:: 
 MolSys initial Rcom = Vec3[3.3, 2.7, 0.0]
-INFO! utils.py.place:515:: MolSys initial Rcog = Vec3[3.3, 2.7, 0.0]
+INFO! utils.py.place:565:: MolSys initial Rcog = Vec3[3.3, 2.7, 0.0]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-0.4084920258372159, -0.5101842649886887, -2.208766508653855] @ (13489, 102, 13414)
 MolecularSystem.getDims(): max_xyz, max_ids = [7.008492025837215, 5.910184264988688, 2.208766508653855] @ (12149, 14708, 14)
-DEBUG! utils.py._move_structure:525:: MolSys cbox before solvbuffer = [7.41698405 6.42036853 4.41753302]
+DEBUG! utils.py._move_structure:575:: MolSys cbox before solvbuffer = [7.41698405 6.42036853 4.41753302]
 
-DEBUG! utils.py._move_structure:551:: MolSys cbox after solvbuffer = [6.         6.         5.41753302]
+DEBUG! utils.py._move_structure:608:: MolSys cbox after solvbuffer = [6.         6.         5.41753302]
 
-DEBUG! utils.py._move_structure:569:: MolSys rcob = [3.3, 2.6999999999999997, 0.0]
+DEBUG! utils.py._move_structure:626:: MolSys rcob = [3.3, 2.6999999999999997, 0.0]
 MolSys hbox = [3.         3.         2.70876651]
 MolSys orig = [3.         3.         2.70876651] + [0.0, 0.0, 0.0]
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.22080 seconds
+function updateRvecs() took: 0.18023 seconds
 
-function updateRvecs() took: 0.22082 seconds
+function updateRvecs() took: 0.18025 seconds
 
-INFO! utils.py._move_structure:580:: 
+INFO! utils.py._move_structure:637:: 
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
-INFO! utils.py._move_structure:581:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
-INFO! utils.py._move_structure:596:: MolSys placing structure COG at [3.         3.         2.70876651] ...
+INFO! utils.py._move_structure:638:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+INFO! utils.py._move_structure:649:: MolSys placing structure COG at [3.         3.         2.70876651] ...
 
 MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.22968 seconds
+function updateRvecs() took: 0.18412 seconds
 
-function updateRvecs() took: 0.22969 seconds
+function updateRvecs() took: 0.18414 seconds
 
-DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
-DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
-DEBUG! utils.py._move_structure:622:: MolSys final Rcob = Vec3[3.0, 3.0, 2.70876651]
-DEBUG! utils.py._move_structure:623:: MolSys final Rcom = Vec3[3.0, 3.0, 2.70876651]
-DEBUG! utils.py._move_structure:624:: MolSys final Rcog = Vec3[3.0, 3.0, 2.70876651]
+DEBUG! utils.py._move_structure:664:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:665:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:667:: MolSys final Rcob = Vec3[3.0, 3.0, 2.70876651]
+DEBUG! utils.py._move_structure:668:: MolSys final Rcom = Vec3[3.0, 3.0, 2.70876651]
+DEBUG! utils.py._move_structure:669:: MolSys final Rcog = Vec3[3.0, 3.0, 2.70876651]
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' from line # 0 with 26800 atoms in total ...
@@ -151,5 +152,5 @@ groFile.writeOutMols(): Appending molecule '100POPC' to file './CLI_POPC-single_
 groFile.writeOutMols(): Appending molecule '200POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' ...
 groFile.writeOutMols(): File './CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' successfully written: lines = 26803, nmols = 200, natms = 26800 / 26800
 
-function writeOutMols() took: 0.51612 seconds
+function writeOutMols() took: 0.39123 seconds
 

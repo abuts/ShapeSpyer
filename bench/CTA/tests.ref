@@ -295,252 +295,252 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_ring_lr15.gro
-SUFFIX = DTA_ring_lr15
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ring_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ring_lr15.yaml'
-'inp/input_NC15H34_smiles_az_DTA_ring_lr15.yaml' -> './input_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro
+SUFFIX = DTA_ring_lr15_cr11.94A
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ring_lr15.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ring_lr15.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15.yaml'
-removed 'input_NC15H34_smiles_az_DTA_ring_lr15.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15.log'
+removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro
-SUFFIX = DTA_ring_lr15_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
-'inp/input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml' -> './input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro
+SUFFIX = DTA_ring_lr15_cr11.94A_rev
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml > YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_rev.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
-removed 'input_NC15H34_smiles_az_DTA_ring_lr15_rev.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_rev.log'
+removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ring -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro
-SUFFIX = DTA_mi0_mx46_ring_lr15
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
-'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro
+SUFFIX = DTA_mi0_mx46_ring_lr15_cr11.94A
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15.log'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro
-SUFFIX = DTA_ball_nmr64_lr15
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
-'inp/input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml' -> './input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro
+SUFFIX = DTA_ball_nmr64_lr15_cr11.94A
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
-removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15.log'
+removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro
-SUFFIX = DTA_ball_nmr64_lr15_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
-'inp/input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml' -> './input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro
+SUFFIX = DTA_ball_nmr64_lr15_cr11.94A_rev
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml > YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
-removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_rev.log'
+removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ball -l 15 --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro
-SUFFIX = DTA_mi0_mx46_ball_nmr64_lr15
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
-'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro
+SUFFIX = DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15.log'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro
-SUFFIX = DTA_rod_nmr80_lr16_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
-'inp/input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro
+SUFFIX = DTA_rod_nmr80_lr16_cr12.73A_fxz
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+'inp/input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
-removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz.log'
+removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro
-SUFFIX = DTA_rod_nmr80_lr16_fxz_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
-'inp/input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml' -> './input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro
+SUFFIX = DTA_rod_nmr80_lr16_cr12.73A_fxz_rev
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+'inp/input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
-removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_fxz_rev.log'
+removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s rod -l 16 --fxz  --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro
-SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
-'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro
+SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_fxz.log'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro
-SUFFIX = DTA_ves_nmr588_lr16_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
-'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro
+SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
-removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz.log'
+removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --rev > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro
-SUFFIX = DTA_ves_nmr588_lr16_fxz_rev
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
-'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml' -> './input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro
+SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz_rev
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
-removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_fxz_rev.log'
+removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .gro -r DTA -s ves -l 16 --fxz --mint=0 --mext=46 > NC15H34_smiles_az.log
 Looking for pattern: 'CLI_NC15H34_smiles_az_DTA*.gro' -> CLI_NC15H34_smiles_az_DTA*.gro ...
-CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro
-SUFFIX = DTA_mi0_mx46_ves_nmr588_lr16_fxz
-renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log'
-renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
-'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
+CONFOUT = CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro
+SUFFIX = DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+'inp/input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
-> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log
-renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
+> shape -v -y input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
 TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro'
-removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
-removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.gro'
-removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_fxz.log'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro'
+removed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro'
+removed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'

@@ -84,20 +84,20 @@ removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
-function parse_pdb() took: 0.05379 seconds
+function parse_pdb() took: 0.07845 seconds
 
-function parse_rtf() took: 0.00824 seconds
+function parse_rtf() took: 0.01438 seconds
 
-function write_psf() took: 0.67817 seconds
+function write_psf() took: 1.26418 seconds
 
-function main() took: 0.74457 seconds
+function main() took: 1.36345 seconds
 
 
 TEST PASSED
 removed 'POPC_bilayer.psf'
 
 > namd-setup-equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
-function write_constraintfile() took: 0.05040 seconds
+function write_constraintfile() took: 0.10033 seconds
 
 
 TEST 1 PASSED - min.conf
@@ -131,13 +131,13 @@ removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb --out POPC_monolayer.psf
-function parse_pdb() took: 0.05327 seconds
+function parse_pdb() took: 0.04952 seconds
 
-function parse_rtf() took: 0.01222 seconds
+function parse_rtf() took: 0.00818 seconds
 
-function write_psf() took: 1.20465 seconds
+function write_psf() took: 0.68126 seconds
 
-function main() took: 1.27704 seconds
+function main() took: 0.74349 seconds
 
 
 TEST PASSED
@@ -147,13 +147,13 @@ removed 'POPC_monolayer.psf'
 TEST PASSED: Molecule ratio within tolerance
 
 > namd-setup-psf --inp ref/random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb --out POPC-DMPC_monolayer.psf
-function parse_pdb() took: 0.05289 seconds
+function parse_pdb() took: 0.04822 seconds
 
-function parse_rtf() took: 0.00826 seconds
+function parse_rtf() took: 0.00824 seconds
 
-function write_psf() took: 0.68614 seconds
+function write_psf() took: 0.65287 seconds
 
-function main() took: 0.75148 seconds
+function main() took: 0.71366 seconds
 
 
 TEST PASSED

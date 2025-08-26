@@ -327,11 +327,14 @@ class InputParser(object):
         if getattr(args, "rnames", False):
             options.molecule.names = self.list_of_strings(args.rnames)
 
+        if getattr(args, "dmin", False):
+            options.shape.dmin = self.list_of_floats(args.dmin)
+
         if getattr(args, "cavr", False):
             options.shape.cavr = self.list_of_floats(args.cavr)
 
-        if getattr(args, "dmin", False):
-            options.shape.dmin = self.list_of_floats(args.dmin)
+        if getattr(args, "layers", False):
+            options.shape.layers = self.list_of_floats(args.layers)
 
         if getattr(args, "lring", False):
             options.shape.lring = int(args.lring.strip())
@@ -344,9 +347,6 @@ class InputParser(object):
 
         if getattr(args, "zsep", False):
             options.membrane.zsep = abs(float(args.zsep))
-
-        if getattr(args, "layers", False):
-            options.shape.layers = self.list_of_floats(args.layers)
 
         if getattr(args, "ldpd", False):
             options.shape.ldpd = float(args.ldpd)

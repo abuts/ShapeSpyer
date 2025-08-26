@@ -54,6 +54,7 @@ shape:
   nmols: 0
   offset: []
   origin: cog
-  radius: 0.3
+  radius:
+  - 0.3
   turns: 0
   type: bilayer

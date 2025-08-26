@@ -799,14 +799,16 @@ def input_params_options() -> dict[str, Any]:  # -> dict[str, Any]:
         # SHAPE specs
         "shape": {
             "type": "ring",  # default (see _shapes above)
-            "radius": 0.25,  # internal radius of the shape / nm
+            "radius": [ # 0.25,  # internal radius of the shape / nm
+                0.25,
+            ],
             "lring": 0,  # number of molecules in the largest (equatorial) ring
             "turns": 0,  # number of turns (rings) in ball and rod shapes
             "nmols": 0,  # number of molecules in (inner) ball shape
             "layers": [
                 1,
-                1,
-                1,
+                1.0,
+                1.0,
             ],  # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
             # "nstep": 0,
             "fill": "rings0",  # type of molecules' placement on the surface ['rings','area','fibo','mesh']
@@ -816,7 +818,7 @@ def input_params_options() -> dict[str, Any]:  # -> dict[str, Any]:
         # PITCH ANGLES for molecules or other subunits within the shape
         "angle": {"alpha": 0.0, "theta": 0.0},
         # MEMBRANE parameters
-        "membrane": {"nside": 10, "zsep": 0},
+        "membrane": {"nside": 10, "zsep": 0.0},
         # AUXILARY parameters
         "other": {
             "minDist": 0.5,  # default min distance between bone atoms / nm

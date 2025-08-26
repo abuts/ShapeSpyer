@@ -254,6 +254,7 @@ for d in $TDIRS; do
   cd $d
   #pwd
   echo "In $d : running tests..."
+  echo "> ${OTIME}./tests.bsh ${BENCH} > ./tests.txt 2>&1"
 
   ${OTIME}./tests.bsh ${BENCH} > ./tests.txt 2>&1
 
@@ -262,6 +263,8 @@ for d in $TDIRS; do
     echo
     echo "In $d : TEST FAILED (the last command exit status: $ret)"
     echo
+    echo "> cat ./tests.txt"
+    cat ./tests.txt
     exit $ret
   fi
 

@@ -10,7 +10,9 @@ def call_script(script_name: str):
         print("The script is not available on Windows")
         return
     
-    sys.argv[0] = os.path.join("scripts", script_name)
+    scripts_dir = os.path.dirname(os.path.realpath(__file__))
+    sys.argv[0] = os.path.join(scripts_dir, script_name)
+
     subprocess.run(sys.argv)
 
 

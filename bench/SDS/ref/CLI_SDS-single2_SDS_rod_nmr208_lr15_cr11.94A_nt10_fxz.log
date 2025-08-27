@@ -1,0 +1,177 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:235:: Verbose mode is ON
+DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1598:: User-provided input file name 'SDS-single2.gro'
+DEBUG! options.py.file:1600:: Input file extension: '.gro'
+DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_SDS-single2' (given separately)
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
+WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+DEBUG! input.py.parseCLI:419:: (parse_args):
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SDS-single2.gro', out='CLI_SDS-single2', xout='.gro', shape='rod', fill=None, lring='15', turns='10', nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='SDS', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+
+INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
+INFO! shape_structure.py.main:116:: Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151,
+
+INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+
+INFO! shape_structure.py.main:131:: Using Nmol = 15
+INFO! shape_structure.py.main:134:: Using Nlay = 1
+INFO! shape_structure.py.main:138:: Using Nlay = 1
+INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:142:: Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+
+INFO! shape_structure.py.main:148:: Doing: input 'SDS-single2.gro' => output 'CLI_SDS-single2.gro'
+
+INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_SDS-single2.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CLI_SDS-single2_SDS_rod_lr15_cr11.94A_nt10_fxz.gro'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+
+groFile.readInMols(): Ready for reading GRO file 'inp/SDS-single2.gro' ...
+groFile.readInMols(): Reading GRO file 'inp/SDS-single2.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'SDS single molecule (sample 2)'
+
+groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
+groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+groFile.readInMols(): File 'inp/SDS-single2.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+function readInMols() took: 0.00062 seconds
+
+DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] 
+
+Rod.makeNew(warn): Number of turns in rod caps 0 too small - reset to 8
+
+Rod.makeNew(info): Estimated molecule number in the rod = 208 = 58 + 150
+Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -3.4436620731892154, theta = -90.0, rmin = 0.0
+Rod.makeNew(cap1): Placing 1-th ring of 5 mols at zorg = -3.352799958154505, theta = -67.5, rmin = 0.45679469925207794
+Rod.makeNew(cap1): Placing 2-th ring of 10 mols at zorg = -3.094046546397287, theta = -45.0, rmin = 0.844046546397287
+Rod.makeNew(cap1): Placing 3-th ring of 13 mols at zorg = -2.706794699252078, theta = -22.5, rmin = 1.1027999581545054
+Rod.makeNew(tube): Placing 0-th ring of 15 mols at zorg = -2.25, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 1-th ring of 15 mols at zorg = -1.75, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 2-th ring of 15 mols at zorg = -1.25, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 3-th ring of 15 mols at zorg = -0.75, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 4-th ring of 15 mols at zorg = -0.25, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 5-th ring of 15 mols at zorg = 0.25, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 6-th ring of 15 mols at zorg = 0.75, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 7-th ring of 15 mols at zorg = 1.25, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 8-th ring of 15 mols at zorg = 1.75, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(tube): Placing 9-th ring of 15 mols at zorg = 2.25, theta = 0.0, rmin = 1.1936620731892151
+Rod.makeNew(cap2): Placing 0-th ring of 13 mols at zorg = 2.706794699252078, theta = 22.5, rmin = 1.1027999581545054
+Rod.makeNew(cap2): Placing 1-th ring of 10 mols at zorg = 3.094046546397287, theta = 45.0, rmin = 0.844046546397287
+Rod.makeNew(cap2): Placing 2-th ring of 5 mols at zorg = 3.352799958154505, theta = 67.5, rmin = 0.45679469925207794
+Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 3.4436620731892154, theta = 90.0, rmin = 7.30907218597383e-17
+INFO! utils.py._calc_mols_num:792:: 
+Total number of molecules = 208
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [208]
+INFO! utils.py.update_nmr_suffix:240:: 
+Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+function refresh() took: 0.01702 seconds
+
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
+
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+function updateRvecs() took: 0.01600 seconds
+
+function updateRvecs() took: 0.01601 seconds
+
+INFO! utils.py.place:560:: 
+MolSys initial Rcom = Vec3[0.00021963, 6.385e-05, -0.02902392]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.00035364, 0.00012828, -0.05130277]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.7198686310509173, -2.760762568674562, -5.0214090138691] @ (1515, 1683, 3)
+MolecularSystem.getDims(): max_xyz, max_ids = [2.771409013869099, 2.7607625686729884, 5.0214090138549015] @ (1221, 2019, 8697)
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [ 5.49127764  5.52152514 10.04281803]
+
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [ 6.49127764  6.52152514 11.04281803]
+
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.02577019140909087, -7.867040352493859e-13, -7.099210108663101e-12]
+MolSys hbox = [3.24563882 3.26076257 5.52140901]
+MolSys orig = [3.24563882 3.26076257 5.52140901] + [0.0, 0.0, 0.0]
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 6.49127764  6.52152514 11.04281803] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.06146 seconds
+
+function updateRvecs() took: 0.06148 seconds
+
+INFO! utils.py._move_structure:633:: 
+MolSys *PBC* Rcom = Vec3[0.00021963, 6.385e-05, -0.02902392]
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[0.00035364, 0.00012828, -0.05130277]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [3.24563882 3.26076257 5.52140901] ...
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 6.49127764  6.52152514 11.04281803] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.06060 seconds
+
+function updateRvecs() took: 0.06061 seconds
+
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[-0.00013401, -6.442e-05, 0.02227885]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[3.27105538, 3.26063429, 5.57271178]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[3.24550481, 3.26069814, 5.54368787]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[3.24563882, 3.26076257, 5.52140901]
+
+groFile.writeOutMols(): Ready for writing GRO file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Writing GRO file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' from line # 0 with 8736 atoms in total ...
+groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '2SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '3SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '4SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '5SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '6SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '7SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '8SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '9SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '10SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '20SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '30SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '40SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '50SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '60SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '70SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '80SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '90SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '100SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '200SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '208SDS' to file './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' ...
+groFile.writeOutMols(): File './CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.gro' successfully written: lines = 8739, nmols = 208, natms = 8736 / 8736
+
+function writeOutMols() took: 0.13587 seconds
+

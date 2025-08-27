@@ -416,9 +416,9 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
   if [ ${#NAMES[@]} -gt 0 ]; then
 
     echo
-    echo "Doing: ana-solvent.py3 -i ${TNAME}-CC-PBC.gro -o ${TNAME}-CC-PBC -x .gro -s $SOLVT -c $CLUST0 -a $ATOMS -r ${RANGE} -b ${TNAME}.box -n ${NATMS}"
+    echo "Doing: ana-solvent -i ${TNAME}-CC-PBC.gro -o ${TNAME}-CC-PBC -x .gro -s $SOLVT -c $CLUST0 -a $ATOMS -r ${RANGE} -b ${TNAME}.box -n ${NATMS}"
 
-    ana-solvent.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -x ".gro" -s "$SOLVT" -c "$CLUST0" -a "$ATOMS" -r ${RANGE} -b "${TNAME}.box" -n ${NATMS}
+    ana-solvent -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -x ".gro" -s "$SOLVT" -c "$CLUST0" -a "$ATOMS" -r ${RANGE} -b "${TNAME}.box" -n ${NATMS}
 
     for f in ${TNAME}*Rsh*.gro; do
 
@@ -467,9 +467,9 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
 
       RCUR=$(echo "scale=3; ${RCUR} + ${DRAD}" | bc)
       echo
-      echo "Doing: ana-solvent.py3 -i ${TNAME}-CC-PBC.gro -o ${TNAME}-CC-PBC -x .gro -s $SOLVT -r ${RCUR} -b ${TNAME}.box -n ${NATMS}"
+      echo "Doing: ana-solvent -i ${TNAME}-CC-PBC.gro -o ${TNAME}-CC-PBC -x .gro -s $SOLVT -r ${RCUR} -b ${TNAME}.box -n ${NATMS}"
 
-      ana-solvent.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -x ".gro" -s "$SOLVT" -r ${RCUR} -b "${TNAME}.box" -n ${NATMS}
+      ana-solvent -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -x ".gro" -s "$SOLVT" -r ${RCUR} -b "${TNAME}.box" -n ${NATMS}
 
       echo "${RCUR}" >> Rcavity.dat
 
@@ -500,9 +500,9 @@ if [ -f ${TNAME}-CC-PBC.gro ]; then
   elif [ ${#RADII[@]} -eq 2 ]; then
 
     echo
-    echo "Doing: ana-solvent.py3 -i ${TNAME}-CC-PBC.gro -o ${TNAME}-CC-PBC -x .gro -s $SOLVT -r ${RANGE} -b ${TNAME}.box -n ${NATMS}"
+    echo "Doing: ana-solvent -i ${TNAME}-CC-PBC.gro -o ${TNAME}-CC-PBC -x .gro -s $SOLVT -r ${RANGE} -b ${TNAME}.box -n ${NATMS}"
 
-    ana-solvent.py3 -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -x ".gro" -s "$SOLVT" -r ${RANGE} -b "${TNAME}.box" -n ${NATMS}
+    ana-solvent -i "${TNAME}-CC-PBC.gro" -o "${TNAME}-CC-PBC" -x ".gro" -s "$SOLVT" -r ${RANGE} -b "${TNAME}.box" -n ${NATMS}
 
     RNAME='Rc'
     if (( $(echo "$RINT > 0.0" | bc -l) )); then

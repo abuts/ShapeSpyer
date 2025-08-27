@@ -1,0 +1,202 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:235:: Verbose mode is ON
+INFO! options.py.file:1598:: User-provided input file name 'NC15H34_smiles_az.gro'
+DEBUG! options.py.file:1600:: Input file extension: '.gro'
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.fracs:1442:: Species' fractions from input = []
+DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
+NOTE: Setting Layers[1] -> 1.0
+NOTE: Setting Layers[2] -> 1.0
+INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
+INFO! shape_structure.py.main:116:: Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.2732395447351628,
+
+INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1
+
+INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+
+INFO! shape_structure.py.main:131:: Using Nmol = 16
+INFO! shape_structure.py.main:134:: Using Nlay = 2
+INFO! shape_structure.py.main:136:: Dmin scale = 1.0
+INFO! shape_structure.py.main:137:: Rcav scale = 1.0
+INFO! shape_structure.py.main:138:: Using Nlay = 2
+INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:142:: Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
+INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+
+INFO! shape_structure.py.main:148:: Doing: input 'NC15H34_smiles_az.gro' => output 'YAML_NC15H34_smiles_az.gro'
+
+INFO! utils.py.__init__:62:: Initial user-provided output name = YAML_NC15H34_smiles_az.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'DTA'  based on unique names '['DTA']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './YAML_NC15H34_smiles_az_DTA_ves_lr16_cr12.73A_fxz.gro'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+
+groFile.readInMols(): Ready for reading GRO file 'inp/NC15H34_smiles_az.gro' ...
+groFile.readInMols(): Reading GRO file 'inp/NC15H34_smiles_az.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'GRO coords for molecule set NC15H34 from SMILES'
+
+groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
+groFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
+groFile.readInMols(): File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52, natms = 50 / 50, frame = 1
+
+function readInMols() took: 0.00047 seconds
+
+DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+
+WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0] 
+
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
+Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
+Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 0 / 2
+
+Ball.makeNew(info): Estimated molecule number = 80
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 7.796343665038751e-17
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
+Ball.makeNew(info): Placing 2-th ring of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
+Ball.makeNew(info): Placing 3-th ring of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
+Ball.makeNew(info): Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
+Ball.makeNew(info): Placing 5-th ring of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
+Ball.makeNew(info): Placing 6-th ring of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
+Ball.makeNew(info): Placing 7-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
+Ball.makeNew(info): Placing 8-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
+
+Ball.makeRings(info): Outer layer (1) rmin -> (1.2732395447351628 + 1.4651887250453435 + 0.5) * 1.0 = 3.2384282697805062
+
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 40 <-> Rmin = 3.2384282697805062
+Ball.makeNew(info): Number of rings (turns) in a ball: turns = 21
+Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
+
+Ball.makeNew(info): Estimated molecule number = 508
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.2384282697805062, theta = -90.0, rmin = 1.982965407427499e-16
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.1985578439158915, theta = -81.0, rmin = 0.5066017939542741
+Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.07992830852919, theta = -72.0, rmin = 1.0007293704264335
+Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -2.8854607164904786, theta = -63.0, rmin = 1.4702156685683279
+Ball.makeNew(info): Placing 4-th ring of 23 mols at zorg = -2.6199435053166864, theta = -54.0, rmin = 1.903500377584012
+Ball.makeNew(info): Placing 5-th ring of 28 mols at zorg = -2.289914589948014, theta = -45.0, rmin = 2.2899145899480144
+Ball.makeNew(info): Placing 6-th ring of 32 mols at zorg = -1.903500377584012, theta = -36.0, rmin = 2.6199435053166864
+Ball.makeNew(info): Placing 7-th ring of 36 mols at zorg = -1.4702156685683276, theta = -27.0, rmin = 2.885460716490479
+Ball.makeNew(info): Placing 8-th ring of 38 mols at zorg = -1.0007293704264333, theta = -18.0, rmin = 3.07992830852919
+Ball.makeNew(info): Placing 9-th ring of 40 mols at zorg = -0.506601793954274, theta = -9.0, rmin = 3.1985578439158915
+Ball.makeNew(info): Placing 10-th ring of 40 mols at zorg = 0.0, theta = 0.0, rmin = 3.2384282697805062
+Ball.makeNew(info): Placing 11-th ring of 40 mols at zorg = 0.506601793954274, theta = 9.0, rmin = 3.1985578439158915
+Ball.makeNew(info): Placing 12-th ring of 38 mols at zorg = 1.0007293704264333, theta = 18.0, rmin = 3.07992830852919
+Ball.makeNew(info): Placing 13-th ring of 36 mols at zorg = 1.4702156685683276, theta = 27.0, rmin = 2.885460716490479
+Ball.makeNew(info): Placing 14-th ring of 32 mols at zorg = 1.903500377584012, theta = 36.0, rmin = 2.6199435053166864
+Ball.makeNew(info): Placing 15-th ring of 28 mols at zorg = 2.289914589948014, theta = 45.0, rmin = 2.2899145899480144
+Ball.makeNew(info): Placing 16-th ring of 23 mols at zorg = 2.6199435053166864, theta = 54.0, rmin = 1.903500377584012
+Ball.makeNew(info): Placing 17-th ring of 18 mols at zorg = 2.8854607164904786, theta = 63.0, rmin = 1.4702156685683279
+Ball.makeNew(info): Placing 18-th ring of 12 mols at zorg = 3.07992830852919, theta = 72.0, rmin = 1.0007293704264335
+Ball.makeNew(info): Placing 19-th ring of 6 mols at zorg = 3.1985578439158915, theta = 81.0, rmin = 0.5066017939542741
+Ball.makeNew(info): Placing 20-th ring of 1 mols at zorg = 3.2384282697805062, theta = 90.0, rmin = 1.982965407427499e-16
+INFO! utils.py._calc_mols_num:792:: 
+Total number of molecules = 588
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [588]
+INFO! utils.py.update_nmr_suffix:240:: 
+Replacing '_ves' -> '_ves_nmr588' in the output file name ...
+function refresh() took: 0.05601 seconds
+
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 29400 atoms -> 134321.07359999995 (isMassElems = True)
+
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+
+function updateRvecs() took: 0.05319 seconds
+
+function updateRvecs() took: 0.05321 seconds
+
+INFO! utils.py.place:560:: 
+MolSys initial Rcom = Vec3[0.00011263, 4.581e-05, -0.02802278]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.00011226, 4.431e-05, -0.02781795]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-4.7931658684657705, -4.7931658684657705, -4.7931658684657705] @ (16749, 17249, 4049)
+MolecularSystem.getDims(): max_xyz, max_ids = [4.7931658684657705, 4.7931658684657705, 4.793165868465771] @ (15749, 16249, 29399)
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [9.58633174 9.58633174 9.58633174]
+
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [10.58633174 10.58633174 10.58633174]
+
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.0, 0.0, 4.440892098500626e-16]
+MolSys hbox = [5.29316587 5.29316587 5.29316587]
+MolSys orig = [5.29316587 5.29316587 5.29316587] + [0.0, 0.0, 0.0]
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA': box = [10.58633174 10.58633174 10.58633174] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.20843 seconds
+
+function updateRvecs() took: 0.20845 seconds
+
+INFO! utils.py._move_structure:633:: 
+MolSys *PBC* Rcom = Vec3[0.00011263, 4.581e-05, -0.02802278]
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[0.00011226, 4.431e-05, -0.02781795]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [5.29316587 5.29316587 5.29316587] ...
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA': box = [10.58633174 10.58633174 10.58633174] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.20817 seconds
+
+function updateRvecs() took: 0.20819 seconds
+
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[3.7e-07, 1.5e-06, -0.00020484]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[5.29305361, 5.29312156, 5.32098381]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[5.29316624, 5.29316737, 5.29296103]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[5.29316587, 5.29316587, 5.29316587]
+
+groFile.writeOutMols(): Ready for writing GRO file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Writing GRO file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' from line # 0 with 29400 atoms in total ...
+groFile.writeOutMols(): Writing molecule '1DTA' into GRO file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '2DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '3DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '4DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '5DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '6DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '7DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '8DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '9DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '10DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '20DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '30DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '40DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '50DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '60DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '70DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '80DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '90DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '100DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '200DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '300DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '400DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '500DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '588DTA' to file './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
+groFile.writeOutMols(): File './YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' successfully written: lines = 29403, nmols = 588, natms = 29400 / 29400
+
+function writeOutMols() took: 0.46371 seconds
+

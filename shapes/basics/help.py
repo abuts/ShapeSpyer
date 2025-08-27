@@ -217,8 +217,10 @@ class help:
    ALIGNZ     = "align initial molecule configuration along Z axis (only valid with 'smiles' input)"
    opt_verb   = "-v          | --verbose         : "
    VERBOSE    = "switch to verbose output with additional info"
+   opt_dbkinks = "    n/a     | --dbkinks        : "
+   DBKINKS = "double bond 'kinks' for atoms"
 
-   def show(self, script = "shape.py"):
+   def show(self, script = "shape"):
        tb = beauty()
        self.header()
        print("usage: " + tb.BOLD + script + " -i <IFILE> -o <ONAME> -s <SHAPE> [options]\n" + tb.END)
@@ -264,7 +266,6 @@ class help:
        print(self.opt_nlaty + self.NY)
        print(self.opt_nlatz + self.NZ)
        print(self.opt_rev + self.REVERSE)
-       print(self.opt_pin + self.PINNED)
        print(self.opt_fxz + self.FLATTEN)
        print(self.opt_alignz + self.ALIGNZ)
        print("============\n")
@@ -302,7 +303,7 @@ class help:
        print(">                                                               <")
        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n")
 
-   def header(self, script = "shape.py"):
+   def header(self, script = "shape"):
        self.disclaimer()
        tb = beauty()
        print("============")

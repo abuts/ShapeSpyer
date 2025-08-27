@@ -36,7 +36,7 @@ Preparing a molecular system for MD or MC simulation requires three types of inp
     the user! Most often they can be found in the databases supplied with general-purpose MD packages,
     or alternatively they can be generated with the aid of many other popular toolchains.
 
-Generating the initial structure with **shape.py**
+Generating the initial structure with **shape**
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The **Shapespyer** workflow requires only one input file to start with - an input coordinate
@@ -45,7 +45,7 @@ are either present only once or grouped together, which is a common formatting c
 MD and MC packages, e.g. Gromacs.
 
 Provided the initial configuration file (*.gro* or *.pdb*) containing coordinates of
-the species of interest, one can use the script called **shape.py** to generate
+the species of interest, one can use the script called **shape** to generate
 a molecular aggregate of a specified shape and size - for all the options and arguments
 of the script see the :doc:`Usage page <shape>`.
 
@@ -89,7 +89,7 @@ After the initial structure has been prepared, it is usually necessary to add fr
 (counterions/salt) and water molecules to fill in empty space in the simulation box.
 This can be done with the aid of the following scripts (found in the directory called ``scripts``).
 
-- **gmx-add-ions-solv.bsh** : this helper script allows to add a specified number of ions of
+- **gmx-add-ions-solv** : this helper script allows to add a specified number of ions of
   a particular type (by default specs are taken from file ``single-ion.gro``) plus, optionally,
   the necessary amount of water; one has to run the script a few times if several different
   ionic species need to be added before the solvation step.
@@ -97,17 +97,17 @@ This can be done with the aid of the following scripts (found in the directory c
 
 .. code-block:: text
 
-    $ gmx-add-ions-solv.bsh config_out.gro 1380
-    $ gmx-add-ions-solv.bsh config_out.gro 2130 NA-single-ion.gro
-    $ gmx-add-ions-solv.bsh config_out.gro 2130 CL-single-ion.gro solvate
+    $ gmx-add-ions-solv config_out.gro 1380
+    $ gmx-add-ions-solv config_out.gro 2130 NA-single-ion.gro
+    $ gmx-add-ions-solv config_out.gro 2130 CL-single-ion.gro solvate
 
-- **gmx-setup-equil.bsh** : this is the more general script that uses **gmx-add-ions-solv.bsh**
+- **gmx-setup-equil** : this is the more general script that uses **gmx-add-ions-solv**
   and can add both counterions and salt pairs in a single round, finishing by adding water into
   the system. Below we provide the help page for this script:
 
 .. code-block:: text
 
-    $ gmx-setup-equil.bsh -h
+    $ gmx-setup-equil -h
 
     - The script generates Gromacs input based on an initial configuration file -
 
@@ -115,9 +115,9 @@ This can be done with the aid of the following scripts (found in the directory c
     Main usage:
     =============
 
-    > gmx-setup-equil.bsh -h
-    > gmx-setup-equil.bsh --help
-    > gmx-setup-equil.bsh <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+    > gmx-setup-equil -h
+    > gmx-setup-equil --help
+    > gmx-setup-equil <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
 
     -----------------------
     mandatory parameters:
@@ -147,7 +147,7 @@ Equilibration stage
 -------------------
 
 When all the input files are ready, one can start an equilibration simulation by invoking the
-script called **gmx-equilibrate.bsh**. Note that for a successful launch all the necessary
+script called **gmx-equilibrate**. Note that for a successful launch all the necessary
 topology/force-field (*.itp*) files must be found in the directory called ``tops``, whereas
 the configuration and simulation parameter files must be located in the current (working)
 directory from where the simulation is launched.
@@ -156,7 +156,7 @@ Below is the help page for the script:
 
 .. code-block:: text
 
-    $ gmx-equilibrate.bsh -h
+    $ gmx-equilibrate -h
 
     - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
@@ -164,15 +164,15 @@ Below is the help page for the script:
     Main usage:
     =============
 
-    > gmx-equilibrate.bsh -h
-    > gmx-equilibrate.bsh --help
-    > gmx-equilibrate.bsh [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
+    > gmx-equilibrate -h
+    > gmx-equilibrate --help
+    > gmx-equilibrate [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
 
     -----------------------
     optional switch -nohup
     -----------------------
 
-    launching terminal-non-binding command 'nohup gmx-equilibrate.bsh <args> &'
+    launching terminal-non-binding command 'nohup gmx-equilibrate <args> &'
 
     -----------------------
     mandatory parameters:
@@ -202,14 +202,14 @@ Post-processing / analyses
 The following scripts are provided to aid the post-simulation analyses of the generated simulation
 trajectories (see the contents of subdirectory ``scripts``).
 
-- **ana-solvent.py3**
+- **ana-solvent**
 
-- **gmx-ana-solvation.bsh**
+- **gmx-ana-solvation**
 
-- **gmx-ana-gyration.bsh**
+- **gmx-ana-gyration**
 
-- **gmx-ana-clusters.bsh**
+- **gmx-ana-clusters**
 
-- **gmx-center-cluster.bsh**
+- **gmx-center-cluster**
 
 To familiarise with the scripts, users are advised to check their help pages!

@@ -22,17 +22,17 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Helper script for CI/CD testing of shape.py - structure generation script   //
+//   Helper script for CI/CD testing of shape - structure generation script   //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
-Assuming the input file is found in './inp/', The script runs shape.py with the given
-arguments (see below) and does the following (provided a successful run of shape.py):
+Assuming the input file is found in './inp/', The script runs shape with the given
+arguments (see below) and does the following (provided a successful run of shape):
 
 0. Searches for the reference output(s) generated previously for the same arguments
 (i.e. the same output file names in './ref/').
 
-1. If no relevant output files are found in './ref/' and the current run of shape.py
+1. If no relevant output files are found in './ref/' and the current run of shape
 succeeded creating identical outputs for CLI and YAML inputs, the new outputs are
 considered the reference for a NEW TEST and stored in './ref/'.
 
@@ -53,13 +53,13 @@ In the case of failure all the produced output files are moved to './fails/' for
 > $SNAME <inp_file> <out_ext> <mol_name(s)> <shape> "<args>"
 
 -----------------------
- mandatory parameters: these are fed to shape.py
+ mandatory parameters: these are fed to shape
 -----------------------
  inp_file  - input file for structure generation, either .sml or .gro (must be found in './inp/')
  out_ext   - output file extension, use '.gro' (the output(s) will be found in './')
  mol_names - molecule (solute) names found in inp_file (e.g. "SDS,CTA" or [SDS,CTA])
  shape     - shape of the aggregate to generate
- args      - a double-quoted string of all the other arguments to be fed to shape.py
+ args      - a double-quoted string of all the other arguments to be fed to shape
 
 EOF
    exit 0
@@ -87,12 +87,26 @@ BNAME="${FNAME%.*}"
 INPDIR="inp"
 REFDIR="ref"
 
+DOJOB="smiles"
+if [ ${SHAPE} != "smiles" ]; then
+  DOJOB="shape"
+  OTHER="-s $SHAPE $OTHER"
+fi
+
+
 if [ -f ${INPDIR}/${CONFINP} ]; then
 
   echo
-  echo "> shape.py -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+  echo "> ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+  ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
 
-  shape.py -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+#  if [ ${SHAPE} == "smiles" ]; then
+#      echo "> smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+#      smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
+#  else
+#      echo "> shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+#      shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+#  fi
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
       PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
@@ -111,7 +125,15 @@ if [ -f ${INPDIR}/${CONFINP} ]; then
   SUFFIX="${SUFFIX:1:${#SUFFIX}}"
   echo "SUFFIX = ${SUFFIX}"
   mv -v ${BNAME}.log CLI_${BNAME}_${SUFFIX}.log
-  [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
+  # [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
+  if [[ -f ./input-dump.yaml ]]; then
+      mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
+  else
+      echo
+      echo "WARNING: YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
+      # echo "YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
+      # exit 0
+  fi
 
 else
     echo
@@ -164,21 +186,34 @@ else
     fi
 fi
 
-echo
-echo "> shape.py -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
-
-shape.py -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
-
-[[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
-
-diff dumpC_${BNAME}_${SUFFIX}.yaml dumpY_${BNAME}_${SUFFIX}.yaml > CLI_YAML.diff
-
-if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
-  CLIOUT="CONFIG_CLI_${BNAME}_${SUFFIX}"
-  YAMLOUT="CONFIG_YAML_${BNAME}_${SUFFIX}"
+if [  ! -f inp/input_${BNAME}_${SUFFIX}.yaml ]; then
+  echo
+  echo "ERROR: YAML file 'inp/input_${BNAME}_${SUFFIX}.yaml' is missing! - TEST FAILED"
+  exit 1
 else
-  CLIOUT="CLI_${BNAME}_${SUFFIX}${OFEXT}"
-  YAMLOUT="YAML_${BNAME}_${SUFFIX}${OFEXT}"
+  echo
+  echo "> ${DOJOB} -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
+  ${DOJOB} -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
+
+  #[[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
+  if [[ -f ./input-dump.yaml ]]; then
+      mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
+  else
+      echo
+      echo "WARNING: YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
+      # echo "YAML file './input-dump.yaml' is missing! - TEST FAILED"
+      #exit 0
+  fi
+
+  diff dumpC_${BNAME}_${SUFFIX}.yaml dumpY_${BNAME}_${SUFFIX}.yaml > CLI_YAML.diff
+
+  if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
+    CLIOUT="CONFIG_CLI_${BNAME}_${SUFFIX}"
+    YAMLOUT="CONFIG_YAML_${BNAME}_${SUFFIX}"
+  else
+    CLIOUT="CLI_${BNAME}_${SUFFIX}${OFEXT}"
+    YAMLOUT="YAML_${BNAME}_${SUFFIX}${OFEXT}"
+  fi
 fi
 
 if [ -f ./${CLIOUT} ] && [ -f ./${YAMLOUT} ]; then

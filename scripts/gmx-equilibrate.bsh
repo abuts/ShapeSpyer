@@ -218,9 +218,9 @@ while [ ${iter} -le ${itermax} ]; do
                         exit 1
                     else
                         echo
-                        echo "Doing: gmx-posres-gro.bsh ${SNAME}.gro '${MNAMES}'"
+                        echo "Doing: gmx-posres-gro ${SNAME}.gro '${MNAMES}'"
 
-                        gmx-posres-gro.bsh ${SNAME}.gro "${MNAMES}"
+                        gmx-posres-gro ${SNAME}.gro "${MNAMES}"
 
                         let "status = $?"
                     fi

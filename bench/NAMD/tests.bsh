@@ -12,17 +12,17 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
- The script aggregates all the test runs of 'shape.py' via calls 
+ The script aggregates all the test runs of 'shape' via calls 
  of 'test_shape.bsh' from within the current directory. 
  In some cases extra comparisons of equivivalent outputs are done.
 
  Adding new tests must be done as follows:
 
- 1. Run shape.py with arguments not covered by the current set of tests.
+ 1. Run shape with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
  are correct to the best of their judgement, then run 'test_shape.bsh' 
@@ -110,12 +110,12 @@ if [ -f "ref/${REF}" ]; then
   [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
 
   echo
-  echo "> namd-setup-psf.py --yaml "inp/${REF}" --out POPC_bilayer.psf"
-  #echo "> namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
+  echo "> namd-setup-psf --inp "inp/${REF}" --out POPC_bilayer.psf"
+  #echo "> namd-setup-psf --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf"
   #echo
 
-  #${OTIME}namd-setup-psf.py --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
-  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_bilayer.psf
+  #${OTIME}namd-setup-psf --yaml inp/input_POPC-single_POPC_bilayer_ns10_zsep0.yaml --out POPC_bilayer.psf
+  ${OTIME}namd-setup-psf --inp "inp/${REF}" --out POPC_bilayer.psf
 
   if [ -f POPC_bilayer.psf ] ; then
     if [ -f ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf ]; then
@@ -159,8 +159,8 @@ fi
 if [ -f inp/ionized.pdb ]; then
 
   echo
-  echo "> namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
-  ${OTIME} namd-setup-equil.py --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
+  echo "> namd-setup-equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10"
+  ${OTIME} namd-setup-equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
 
   if [ -f min.conf ]; then
     if [ -f ref/min.conf ]; then
@@ -253,8 +253,6 @@ if [ -f inp/ionized.pdb ]; then
     exit 1
   fi
 fi
-
-
 ############################################
 # TESTS MONOLAYER #
 
@@ -272,9 +270,9 @@ if [ -f "ref/${REF}" ]; then
   [[ ! -f "inp/${REF}" ]] && cp -v "ref/${REF}" "inp/${REF}"
 
   echo
-  echo "> namd-setup-psf.py --inp inp/${REF} --out POPC_monolayer.psf"
+  echo "> namd-setup-psf --inp inp/${REF} --out POPC_monolayer.psf"
 
-  ${OTIME}namd-setup-psf.py --inp "inp/${REF}" --out POPC_monolayer.psf
+  ${OTIME}namd-setup-psf --inp "inp/${REF}" --out POPC_monolayer.psf
 
   if [ -f POPC_monolayer.psf ] ; then
     if [ -f ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf ]; then
@@ -309,11 +307,110 @@ if [ -f "ref/${REF}" ]; then
   fi
 else
   echo
-  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep2.pdb not found - TEST FAILED"
+  #echo "Reference file ref/config_POPC_monolayer_ns10_zsep20A.pdb not found - TEST FAILED"
   echo "Reference file ref/${REF} not found - TEST FAILED"
   echo
   exit 1
 fi
 
+# Test on multicomponent (mono)layer
+# AB: commenting it out to be able to finish the merge/rebase for 'packaging' branch
+
+# Define input
+input_pdb="input.pdb"
+output_prefix="random_mix"
+output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb"
+
+REF="ref/${output_file}"
+
+# Run shape with randomised fractions
+shape -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
+
+# Check that PDB exists
+if [ ! -f "$output_file" ]; then
+    echo "TEST FAILED: Output PDB file not found: $output_file"
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *pdb *psf *diff *log *yaml ./fails/
+    exit 1
+fi
+
+# Count POPC/DMPC
+n_popc=$(grep -c 'N POPC' "$output_file")
+n_dmpc=$(grep -c 'N DMPC' "$output_file")
+total=$((n_popc + n_dmpc))
+
+if [ "$total" -eq 0 ]; then
+    echo "TEST FAILED: No POPC or DMPC found in $output_file"
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *psf *pdb *diff *log *yaml ./fails/
+    exit 1
+fi
+
+mv ${output_file} ${REF}
+
+#actual_ratio=$(echo "$n_popc / $total" | bc -l)
+#target_ratio=0.7
+#tolerance=0.05
+#
+#abs_diff=$(awk -v a="$actual_ratio" -v b="$target_ratio" 'BEGIN { print (a > b) ? (a - b) : (b - a) }')
+#echo "> POPC count: $n_popc, DMPC count: $n_dmpc, POPC ratio: $actual_ratio"
+
+echo "POPC count: $n_popc, DMPC count: $n_dmpc"
+
+if [ "$n_popc" -eq 140 ] && [ "$n_dmpc" -eq 60 ]; then
+#if (( $(echo "$abs_diff <= $tolerance" | bc -l) )); then
+  echo
+  #echo "TEST PASSED: Molecule ratio within tolerance"
+  echo "TEST PASSED: Molecule numbers are correct"
+  echo
+  echo "> namd-setup-psf --inp ${REF} --out POPC-DMPC_monolayer.psf"
+
+  ${OTIME}namd-setup-psf --inp ${REF} --out POPC-DMPC_monolayer.psf
+
+  if [ -f POPC-DMPC_monolayer.psf ] ; then
+
+    if [ -f ref/POPC-DMPC_monolayer.psf ]; then
+
+      DIFF="$(diff -q ref/POPC-DMPC_monolayer.psf POPC-DMPC_monolayer.psf)"
+
+      if [ "$DIFF" != "" ]; then
+        echo
+        echo "TEST FAILED - Files must not differ: "
+        echo "ref/POPC-DMPC_monolayer.psf"
+        echo "./POPC-DMPC_monolayer.psf"
+        echo
+        [[ ! -d ./fails ]] && mkdir ./fails
+        mv -fv *pdb *psf *diff *log *yaml ./fails/
+        exit 1
+      else
+        echo
+        echo "TEST PASSED"
+        rm random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb
+        rm input-dump.yaml
+        rm shape.log
+        rm POPC-DMPC_monolayer.psf
+      fi
+    else
+      echo
+      echo "Output file 'ref/POPC-DMPC_monolayer.psf' not found! - NEW TEST CASE CREATED"
+      echo
+      mv -v ./POPC-DMPC_monolayer.psf ref/POPC-DMPC_monolayer.psf
+    fi
+  else
+    echo
+    echo "Output file 'POPC-DMPC_monolayer.psf' not found! - TEST FAILED"
+    echo
+    [[ ! -d ./fails ]] && mkdir ./fails
+    mv -fv *pdb *psf *diff *log *yaml ./fails/
+    exit 1
+  fi
+else
+  echo
+  echo "POPC count: $n_popc =?= 140, DMPC count: $n_dmpc =?= 60 - TEST FAILED "
+  #echo "FAIL: Molecule ratio ($actual_ratio) not within ±$tolerance of $target_ratio"
+  [[ ! -d ./fails ]] && mkdir ./fails
+  mv -fv *pdb *psf *diff *log *yaml ./fails/
+  exit 1
+fi
 
 exit 0

@@ -1,0 +1,171 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:235:: Verbose mode is ON
+INFO! options.py.file:1598:: User-provided input file name 'PDB_SO4C12_smiles.pdb'
+DEBUG! options.py.file:1600:: Input file extension: '.pdb'
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.fracs:1442:: Species' fractions from input = []
+DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
+NOTE: Setting Layers[1] -> 1.0
+NOTE: Setting Layers[2] -> 1.0
+INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
+INFO! shape_structure.py.main:116:: Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 2.0, DMIN = 0.4, RMIN = 0.954929658551372,
+
+INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [41] ... [5]
+
+INFO! shape_structure.py.main:131:: Using Nmol = 15
+INFO! shape_structure.py.main:134:: Using Nlay = 1
+INFO! shape_structure.py.main:138:: Using Nlay = 1
+INFO! shape_structure.py.main:139:: Using Dmin = 0.4 for min separation between heavy atoms
+INFO! shape_structure.py.main:142:: Using Rmin = 0.954929658551372 for target internal radius (if applicable)
+INFO! shape_structure.py.main:145:: Using Rbuf = 2.0 for solvation buffer
+
+INFO! shape_structure.py.main:148:: Doing: input 'PDB_SO4C12_smiles.pdb' => output 'YAML_PDB_SO4C12_smiles.gro'
+
+INFO! utils.py.__init__:62:: Initial user-provided output name = YAML_PDB_SO4C12_smiles.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+
+pdbFile.readInMols(): Ready for reading PDB file 'inp/PDB_SO4C12_smiles.pdb' ...
+pdbFile.readInMols(): Reading PDB file 'inp/PDB_SO4C12_smiles.pdb' from line # 0 (file is_open = True)...
+pdbFile.readInMols(): PDB title: 'Coords for molecule set SO4C12 from SMILES '
+
+pdbFile.readInMols(): PDB CRYST (box): '[2.4713000000000003, 1.2368000000000001, 2.1097, 90.0, 90.0, 90.0, ' P 1           1']'
+
+pdbFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
+pdbFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+pdbFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+pdbFile.readInMols(): File 'inp/PDB_SO4C12_smiles.pdb' successfully read: lines = 44 & natms = 42
+
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [41] ... [5] ->  [5] ... [41] 
+
+Rod.makeNew(warn): Number of turns in rod caps 0 too small - reset to 8
+
+Rod.makeNew(info): Estimated molecule number in the rod = 208 = 58 + 150
+Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -2.7549296585513723, theta = -90.0, rmin = 0.0
+Rod.makeNew(cap1): Placing 1-th ring of 5 mols at zorg = -2.6822399665236043, theta = -67.5, rmin = 0.3654357594016623
+Rod.makeNew(cap1): Placing 2-th ring of 10 mols at zorg = -2.4752372371178293, theta = -45.0, rmin = 0.6752372371178296
+Rod.makeNew(cap1): Placing 3-th ring of 13 mols at zorg = -2.1654357594016624, theta = -22.5, rmin = 0.8822399665236043
+Rod.makeNew(tube): Placing 0-th ring of 15 mols at zorg = -1.8, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 1-th ring of 15 mols at zorg = -1.4, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 2-th ring of 15 mols at zorg = -0.9999999999999999, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 3-th ring of 15 mols at zorg = -0.5999999999999999, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 4-th ring of 15 mols at zorg = -0.19999999999999984, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 5-th ring of 15 mols at zorg = 0.20000000000000018, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 6-th ring of 15 mols at zorg = 0.6000000000000002, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 7-th ring of 15 mols at zorg = 1.0000000000000002, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 8-th ring of 15 mols at zorg = 1.4000000000000004, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(tube): Placing 9-th ring of 15 mols at zorg = 1.8000000000000003, theta = 0.0, rmin = 0.954929658551372
+Rod.makeNew(cap2): Placing 0-th ring of 13 mols at zorg = 2.1654357594016624, theta = 22.5, rmin = 0.8822399665236043
+Rod.makeNew(cap2): Placing 1-th ring of 10 mols at zorg = 2.4752372371178293, theta = 45.0, rmin = 0.6752372371178296
+Rod.makeNew(cap2): Placing 2-th ring of 5 mols at zorg = 2.6822399665236043, theta = 67.5, rmin = 0.3654357594016623
+Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 2.7549296585513723, theta = 90.0, rmin = 5.847257748779064e-17
+INFO! utils.py._calc_mols_num:792:: 
+Total number of molecules = 208
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [208]
+INFO! utils.py.update_nmr_suffix:240:: 
+Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+function refresh() took: 0.01762 seconds
+
+MolecularSystem.init(): Input [2.4713000000000003, 1.2368000000000001, 2.1097, 90.0, 90.0, 90.0, ' P 1           1'] for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
+
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+function updateRvecs() took: 0.01606 seconds
+
+function updateRvecs() took: 0.01607 seconds
+
+INFO! utils.py.place:560:: 
+MolSys initial Rcom = Vec3[0.0, 0.0, 0.01862085]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.0, -0.0, 0.0254545]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.374243809048557, -2.41398890235989, -4.2272858280973145] @ (1553, 1721, 41)
+MolecularSystem.getDims(): max_xyz, max_ids = [2.4272858280973146, 2.4139889023598906, 4.227285828084064] @ (1259, 1427, 8735)
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [4.80152964 4.8279778  8.45457166]
+
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [ 6.80152964  6.8279778  10.45457166]
+
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.026521009524378858, 2.220446049250313e-16, -6.625366921753084e-12]
+MolSys hbox = [3.40076482 3.4139889  5.22728583]
+MolSys orig = [3.40076482 3.4139889  5.22728583] + [0.0, 0.0, 0.0]
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 6.80152964  6.8279778  10.45457166] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.06084 seconds
+
+function updateRvecs() took: 0.06086 seconds
+
+INFO! utils.py._move_structure:633:: 
+MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.01862085]
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0254545]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [3.40076482 3.4139889  5.22728583] ...
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 6.80152964  6.8279778  10.45457166] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.06135 seconds
+
+function updateRvecs() took: 0.06136 seconds
+
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[-0.0, 0.0, -0.00683365]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[3.42728583, 3.4139889, 5.20183132]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[3.40076482, 3.4139889, 5.22045218]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[3.40076482, 3.4139889, 5.22728583]
+
+groFile.writeOutMols(): Ready for writing GRO file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Writing GRO file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' from line # 0 with 8736 atoms in total ...
+groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '2SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '3SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '4SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '5SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '6SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '7SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '8SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '9SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '10SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '20SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '30SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '40SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '50SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '60SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '70SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '80SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '90SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '100SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '200SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): Appending molecule '208SDS' to file './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' ...
+groFile.writeOutMols(): File './YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' successfully written: lines = 8739, nmols = 208, natms = 8736 / 8736
+
+function writeOutMols() took: 0.12757 seconds
+

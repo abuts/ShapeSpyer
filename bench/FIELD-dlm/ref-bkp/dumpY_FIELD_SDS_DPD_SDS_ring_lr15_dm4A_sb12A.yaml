@@ -9,20 +9,17 @@ flags:
   fxz: false
   inpbox: false
   pin: false
-  random: false
   rev: false
   smiles: false
   wav: false
 input:
-  base: null
-  box: null
-  ext: null
+  base: FIELD_SDS_DPD
+  ext: ''
   file: FIELD_SDS_DPD
-  isbase: false
   path: inp
 membrane:
   nside: 10
-  zsep: 0
+  zsep: 0.0
 molecule:
   fracs: []
   mext: []
@@ -32,7 +29,6 @@ molecule:
   - 1
   names:
   - SDS
-  npick: 1
   resnm: SDS
 other:
   ldpd: 0.564622
@@ -44,22 +40,18 @@ other:
   slvBuff: 1.2
 output:
   base: CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A
-  ext: .dlm
+  ext: ''
   file: CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_dm4A_sb12A
-  isbase: true
+  isbase: false
   path: .
 shape:
   fill: rings0
   layers:
   - 1
-  - 1
-  - 1
-  - 1
   - 1.0
   - 1.0
   lring: 15
   nmols: 0
-  nstep: 0
   offset: []
   origin: cog
   radius: 0.954929658551372

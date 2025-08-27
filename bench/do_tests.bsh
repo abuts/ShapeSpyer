@@ -21,7 +21,7 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
@@ -254,6 +254,7 @@ for d in $TDIRS; do
   cd $d
   #pwd
   echo "In $d : running tests..."
+  echo "> ${OTIME}./tests.bsh ${BENCH} > ./tests.txt 2>&1"
 
   ${OTIME}./tests.bsh ${BENCH} > ./tests.txt 2>&1
 
@@ -262,11 +263,13 @@ for d in $TDIRS; do
     echo
     echo "In $d : TEST FAILED (the last command exit status: $ret)"
     echo
+    echo "> cat ./tests.txt"
+    cat ./tests.txt
     exit $ret
   fi
 
   if [ -f ./tests.ref ] && [ -f ./tests.txt ]; then
-    cat ./tests.txt
+    # cat ./tests.txt
     DIFF="$(diff -q tests.ref tests.txt)"
     if [ "$DIFF" != "" ]; then
       echo "DIFF in $d - checking for failures..."
@@ -274,6 +277,7 @@ for d in $TDIRS; do
       echo "$(diff tests.ref tests.txt)" >> ../tests_diff.log
       echo "..." >> ../tests_diff.log
       if [ -d ./fails ]; then
+        cat ./tests.txt
         echo "In $d : found subdir 'fails' - FAILED..."
         cd ../
         exit 1

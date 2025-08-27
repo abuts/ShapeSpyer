@@ -50,7 +50,7 @@ config_smiles_CTA.gro  config_smiles_NC13H30.gro  CTA10-single.gro  smiles_CTA10
 </pre></div>
 </div>
 <p>A few sample coordinate files are provided (in Gromacs format) as well as an <code class="docutils literal notranslate"><span class="pre">.sml</span></code> file containing
-a few alternative representations of C(10)TAB in SMILES format. The latter can be used as input for <code class="docutils literal notranslate"><span class="pre">shape.py</span></code>
+a few alternative representations of C(10)TAB in SMILES format. The latter can be used as input for <code class="docutils literal notranslate"><span class="pre">shape</span></code>
 script to generate a ‘idealised’ configuration of the molecule (see below).</p>
 <p>To check the contents of, say, <code class="docutils literal notranslate"><span class="pre">CTA10-single.gro</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cat inp/CTA10-single.gro
@@ -122,12 +122,12 @@ chem.f.  name  SMILES string defining the route for coordinates&#39; generation
 </div>
 <p>Then user can generate the molecule 3D coordinates by entering the following
 command from within the current directory:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape=&#39;smiles&#39; -r &#39;CTA&#39; &gt; shape_smiles_for_CTAB10.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape=&#39;smiles&#39; -r &#39;CTA&#39; &gt; shape_smiles_for_CTAB10.log
 </pre></div>
 </div>
 <p>In this case the fist SMILES string with name ‘CTA’ is used.</p>
 <p>Alternatively, user could specify a specific SMILES string with the chemical formula:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape=&#39;smiles&#39; -r &#39;NC13H30&#39; &gt; shape_smiles_for_NC13H30.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape=&#39;smiles&#39; -r &#39;NC13H30&#39; &gt; shape_smiles_for_NC13H30.log
 </pre></div>
 </div>
 <p>In each case the resulting coordinate file is saved in the current directory (<code class="docutils literal notranslate"><span class="pre">./</span></code>):</p>
@@ -154,7 +154,7 @@ the main ‘<em>building blocks</em>’ when creating other assemblies, such as 
 Therefore, it is important to master shaping up rings to perfection.</p>
 <p>The following command will take file <code class="docutils literal notranslate"><span class="pre">inp/CTA10-single.gro</span></code> as input , create a molecular ring
 structure and store the output file with the coordinates in subdirectory <code class="docutils literal notranslate"><span class="pre">out</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10  &gt; out/shape_CTA10_ring_n10.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10  &gt; out/shape_CTA10_ring_n10.log
 </pre></div>
 </div>
 <p>Here we use the following options:</p>
@@ -186,7 +186,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N10-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N10-z.png" style="width: 300px;" />
 </a>
 <p>To reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10 --dmin=0.4  &gt; out/shape_CTA10_ring_n10-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 10 --dmin=0.4  &gt; out/shape_CTA10_ring_n10-dmin04.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -195,7 +195,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N10-dmin04.png"><img alt="CTAB ring configuration 2 - XY in plane view" src="_images/CTAB10-ring-N10-dmin04.png" style="width: 300px;" />
 </a>
 <p>Generate a 15-membered ring of C(10)TAB:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15  &gt; out/shape_CTA10_ring_n15.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15  &gt; out/shape_CTA10_ring_n15.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -209,7 +209,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N15-z.png"><img alt="CTAB ring configuration viewed along Z axiz" src="_images/CTAB10-ring-N15-z.png" style="width: 300px;" />
 </a>
 <p>To flatten the ring and reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4 --fxz  &gt; out/shape_CTA10_ring_n15-fxz-dmin=04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4 --fxz  &gt; out/shape_CTA10_ring_n15-fxz-dmin=04.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -223,7 +223,7 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <a class="reference internal image-reference" href="_images/CTAB10-ring-N15-fxz-z0.png"><img alt="CTAB ring configuration 2 viewed along Z axiz" src="_images/CTAB10-ring-N15-fxz-z0.png" style="width: 300px;" />
 </a>
 <p>Generate a 15-membered ring with ‘idealised’ (stretched out) CTAB molecules:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ringS_n15-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ring&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ringS_n15-dmin04.log
 </pre></div>
 </div>
 <ol class="loweralpha simple">
@@ -249,14 +249,14 @@ convention in the input files at hand and, if necessary, redefine the ‘bone’
 <p>To generate a spherical micelle, we simply replace the argument <code class="docutils literal notranslate"><span class="pre">ring</span></code> for <code class="docutils literal notranslate"><span class="pre">ball</span></code> and increase
 the number of molecules to 16. Note that this number corresponds to the <em>max number of molecules
 in the largest ring</em> fitting the required <em>ball arrangement</em>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ballS_n15-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -l 15 --dmin=0.4  &gt; out/shape_CTA10_ballS_n15-dmin04.log
 </pre></div>
 </div>
 <p>The number of molecules that were generated can be found in the last line of the log file -
 it is 52 in this case (at this stage the script cannot take in the total number of molecules from the input,
 so some trial and error might be necessary to obtain the micelle size close to the desired one).</p>
 <p>Generate a ‘ball’ with 16  molecules on its ‘<em>equator</em>’:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -l 16 --dmin=0.4  &gt; out/shape_CTA10_ballS_n16-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;ball&#39; -r &#39;CTA&#39; -l 16 --dmin=0.4  &gt; out/shape_CTA10_ballS_n16-dmin04.log
 </pre></div>
 </div>
 <p>Upon checking the output file ‘out/configS_rod_CTA-15_ndte-8.gro’ (look for the index of the last molecule), the resulting structure contains 62 molecules.</p>
@@ -269,7 +269,7 @@ so some trial and error might be necessary to obtain the micelle size close to t
 <p>This time we use keyword <code class="docutils literal notranslate"><span class="pre">rod</span></code> (instead of <code class="docutils literal notranslate"><span class="pre">ring</span></code> or <code class="docutils literal notranslate"><span class="pre">ball</span></code>) and add the number of <em>turns</em>
 along its length by using an extra option ‘<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10</span></code>’. Note that the number of molecules necessary
 to form the caps is automatically adjusted to fit the arrangement.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;CTA&#39; -l 15 -t 8 --dmin=0.4  &gt; out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;CTA&#39; -l 15 -t 8 --dmin=0.4  &gt; out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
 </pre></div>
 </div>
 <p>Upon checking the output file <code class="docutils literal notranslate"><span class="pre">out/configS_rod_CTA-15_ndte-8.gro</span></code> (look for the index of the last molecule), the resulting structure contains 168 molecules.</p>
@@ -311,7 +311,7 @@ $ cp -r ../equil0/toppar ./
 </pre></div>
 </div>
 <p>Now we are ready to prepare the solvated CTAB system. For guidance on the usage of the script, check its ‘help’:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-equil.bsh --help
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-equil --help
 
 - The script generates Gromacs input based on an initial configuration file -
 
@@ -319,9 +319,9 @@ $ cp -r ../equil0/toppar ./
  Main usage:
 =============
 
-&gt; gmx-setup-equil.bsh -h
-&gt; gmx-setup-equil.bsh --help
-&gt; gmx-setup-equil.bsh &lt;config_name&gt; &lt;solute_name&gt; &lt;solute_atoms&gt; [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+&gt; gmx-setup-equil -h
+&gt; gmx-setup-equil --help
+&gt; gmx-setup-equil &lt;config_name&gt; &lt;solute_name&gt; &lt;solute_atoms&gt; [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
 
 -----------------------
  mandatory parameters:
@@ -341,7 +341,7 @@ $ cp -r ../equil0/toppar ./
 </div>
 <p>So, the setup with Br- ions (counter-ions for N+ atoms on CTA head groups), and water (flexible TIP3 model)
 can be done as follows (one can check the number of atoms per CTAB molecule either in ‘CTA.itp’ or ‘CTA178.gro’):</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-equil.bsh CTA178.gro CTA 62 BRA
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-setup-equil CTA178.gro CTA 62 BRA
 </pre></div>
 </div>
 <div class="admonition note">
@@ -387,7 +387,7 @@ $ cp * initial
 </pre></div>
 </div>
 <p>Check <code class="docutils literal notranslate"><span class="pre">help</span></code> for the equilibration script:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate.bsh -h
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate -h
 
 - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
@@ -395,15 +395,15 @@ $ cp * initial
  Main usage:
 =============
 
-&gt; gmx-equilibrate.bsh -h
-&gt; gmx-equilibrate.bsh --help
-&gt; gmx-equilibrate.bsh [-nohup] &lt;task_name&gt; &lt;stage#1&gt; [&lt;stage#2&gt; &lt;np_tot&gt; &lt;stage_name&gt;]
+&gt; gmx-equilibrate -h
+&gt; gmx-equilibrate --help
+&gt; gmx-equilibrate [-nohup] &lt;task_name&gt; &lt;stage#1&gt; [&lt;stage#2&gt; &lt;np_tot&gt; &lt;stage_name&gt;]
 
 -----------------------
  optional switch -nohup
 -----------------------
 
- this is one way of launching terminal non-binding command &#39;nohup gmx-equilibrate.bsh &lt;args&gt; &amp;&#39;
+ this is one way of launching terminal non-binding command &#39;nohup gmx-equilibrate &lt;args&gt; &amp;&#39;
 
 -----------------------
  mandatory parameters:
@@ -421,7 +421,7 @@ $ cp * initial
 </div>
 <p>Accordingly, one can launch the first 0-5 stages of equilibration on 16 parallel threads by entering
 the following command (which can take a while, depending on your computer power and memory resources):</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate.bsh -nohup CTA178-BRA178-wTIP3 0 5 16
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-equilibrate -nohup CTA178-BRA178-wTIP3 0 5 16
 nohup: appending output to &#39;nohup.out&#39;
 </pre></div>
 </div>
@@ -464,8 +464,8 @@ for that stage if present.</p>
 <section id="post-simulation-analyses">
 <h3>4.1 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Link to this heading">¶</a></h3>
 <p>The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which
-the user can utilise the script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration.bsh</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration.bsh -h
+the user can utilise the script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration -h
 
 - Radius of gyration and its components for solute species based on .gro or .xtc files
 
@@ -473,17 +473,17 @@ the user can utilise the script called <code class="docutils literal notranslate
  Main usage:
 =============
 
-&gt; gmx-ana-gyration.bsh -h
-&gt; gmx-ana-gyration.bsh --help
-&gt; gmx-ana-gyration.bsh &lt;task_name&gt; [&lt;species_index&gt; &lt;config_extension&gt;]
+&gt; gmx-ana-gyration -h
+&gt; gmx-ana-gyration --help
+&gt; gmx-ana-gyration &lt;task_name&gt; [&lt;species_index&gt; &lt;config_extension&gt;]
 
-Example: gmx-ana-gyration.bsh CTA178-BRA178-wTIP3-eq1 2 gro
+Example: gmx-ana-gyration CTA178-BRA178-wTIP3-eq1 2 gro
 </pre></div>
 </div>
 <p>In order to use it on the results from a particular simulation stage, one has to switch to the corresponding subdirectory,
 for example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd eq0
-$ gmx-ana-gyration.bsh CTA178-BRA178-wTIP3-eq0 2 gro
+$ gmx-ana-gyration CTA178-BRA178-wTIP3-eq0 2 gro
 </pre></div>
 </div>
 <div class="admonition note">
@@ -496,8 +496,8 @@ In most cases solute has index 2 (after [System] and [Other]), which is the defa
 <p>The third argument can be either <code class="docutils literal notranslate"><span class="pre">gro</span></code>, <code class="docutils literal notranslate"><span class="pre">xtc</span></code> or <code class="docutils literal notranslate"><span class="pre">trr</span></code>. Evidently, only one configuration is analysed with <code class="docutils literal notranslate"><span class="pre">gro</span></code>
 format while the entire simulation trajectory is taken as input in the latter two cases.</p>
 </div>
-<p>Another helper script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration-dirs.bsh</span></code> automates this analysis:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration-dirs.bsh -h
+<p>Another helper script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration-dirs</span></code> automates this analysis:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration-dirs -h
 
 - Radius of gyration and its components for solute species based on .gro or .xtc files
 - Going through directories matching a pattern
@@ -506,15 +506,15 @@ format while the entire simulation trajectory is taken as input in the latter tw
  Main usage:
 =============
 
-&gt; gmx-ana-gyration-dirs.bsh -h
-&gt; gmx-ana-gyration-dirs.bsh --help
-&gt; gmx-ana-gyration-dirs.bsh &lt;dir_pattern&gt; &lt;task_name&gt; [&lt;species_index&gt; &lt;config_extension&gt;]
+&gt; gmx-ana-gyration-dirs -h
+&gt; gmx-ana-gyration-dirs --help
+&gt; gmx-ana-gyration-dirs &lt;dir_pattern&gt; &lt;task_name&gt; [&lt;species_index&gt; &lt;config_extension&gt;]
 
-Example: gmx-ana-gyration-dirs.bsh eq? CTA178-BRA178-wTIP3-eq1 2 gro
+Example: gmx-ana-gyration-dirs eq? CTA178-BRA178-wTIP3-eq1 2 gro
 </pre></div>
 </div>
 <p>As the help page suggests, the script will go through all subdirectories matching the given pattern and call for
-<code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration.bsh</span></code> accordingly. As a result of running either of the scripts over all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?</span></code>, we
+<code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration</span></code> accordingly. As a result of running either of the scripts over all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?</span></code>, we
 find the following two files generated in each of the subdirectories:</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">CTA178-BRA178-wTIP3-eq?-GyrRXYZ.xvg</span></code> - the radius of gyration data</p>

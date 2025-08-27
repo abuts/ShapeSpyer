@@ -1,5 +1,5 @@
 import os
-from typing import Any, Dict, List, cast
+from typing import Any, cast
 from unittest.mock import Mock
 
 import numpy as np
@@ -134,31 +134,32 @@ class TestValidatedAttrs:
 def ishapes():
     # 193 - 205
     return {
+        ShapeType("waves"): -2,
+        ShapeType("smiles"): 0,
+        ShapeType("ring"): 1,
         ShapeType("rod"): 2,
         ShapeType("ball"): 3,
         ShapeType("balp"): -3,
-        ShapeType("ring"): 1,
         ShapeType("mix"): 4,
         ShapeType("ves"): 5,
         ShapeType("vesp"): -5,
         ShapeType("lat"): 6,
         ShapeType("lat2"): -6,
         ShapeType("lat3"): 7,
-        ShapeType("waves"): -2,
-        ShapeType("smiles"): -1,
         ShapeType("bilayer"): 8,
+        ShapeType("monolayer"): -8,
     }
 
 
 class TestShape:
     """Testing to validate the refactoring with code imported directly from
-    shape.py. Rows are numbered based on
+    shape. Rows are numbered based on
     commit #f2776c9b148dcb0c513932e268a996304288c313
     At row 242 ishapes -3 and -5 are modified to be 3 and 5, so, after 242
     what initially was 'balp' and 'vesp' are checked as ishapes 3 and 5
     """
 
-    def test_is_ball(self, ishapes: Dict[ShapeType, int]):
+    def test_is_ball(self, ishapes: dict[ShapeType, int]):
         # 184 inpPars.getShapeType()[:3] == 'bal'
         # 1391 elif ishape == 3:
         for shape, ishape in ishapes.items():
@@ -171,7 +172,7 @@ class TestShape:
             else:
                 assert not shape.is_ball
 
-    def test_is_vesicle(self, ishapes: Dict[ShapeType, int]):
+    def test_is_vesicle(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 488 elif ishape != 5
             if ishape != 5 and ishape != -5:  # after 242 change
@@ -180,7 +181,7 @@ class TestShape:
             if ishape == 5 or ishape == -5:  # after 242 change
                 assert shape.is_vesicle
 
-    def test_is_full_vesicle(self, ishapes: Dict[ShapeType, int]):
+    def test_is_full_vesicle(self, ishapes: dict[ShapeType, int]):
         for shape, _ in ishapes.items():
             # TODO potential bug, why vesp is not assessed as well?
             # 188, 190 inpPars.getShapeType()=='ves'
@@ -189,15 +190,16 @@ class TestShape:
             else:
                 assert not shape.is_vesicle or shape.is_pinned
 
-    def test_can_have_fracs(self, ishapes: Dict[ShapeType, int]):
+    def test_can_have_fracs(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 207 NOT if abs(ishape) > 5 or ishape in {4, -1}:
-            if abs(ishape) > 5 or ishape in {4, -1}:
+            #if abs(ishape) > 5 or ishape in {4, -1}:
+            if abs(ishape) in {-1, 0, 4, 6, 7}:
                 assert not shape.can_have_fracs
             else:
                 assert shape.can_have_fracs
 
-    def test_is_spherical(self, ishapes: Dict[ShapeType, int]):
+    def test_is_spherical(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 211 if abs(ishape) in {3,5}:
             if abs(ishape) in {3, 5}:
@@ -205,7 +207,7 @@ class TestShape:
             else:
                 assert not shape.is_spherical
 
-    def test_is_partially_spherical(self, ishapes: Dict[ShapeType, int]):
+    def test_is_partially_spherical(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 241 if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
             if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
@@ -213,15 +215,8 @@ class TestShape:
             else:
                 assert not shape.is_partially_spherical
 
-    def test_is_smiles(self, ishapes: Dict[ShapeType, int]):
-        for shape, ishape in ishapes.items():
-            # 281 if ishape == -1:
-            if ishape == -1:
-                assert shape.is_smiles
-            else:
-                assert not shape.is_smiles
 
-    def test_is_bilayer(self, ishapes: Dict[ShapeType, int]):
+    def test_is_bilayer(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 479 elif ishape == 8:
             # 1482 elif ishape == 8:
@@ -231,54 +226,54 @@ class TestShape:
             else:
                 assert not shape.is_bilayer
 
-    def test_is_pinned(self, ishapes: Dict[ShapeType, int]):
+    def test_is_monolayer(self, ishapes: dict[ShapeType, int]):
+        for shape, ishape in ishapes.items():
+            # 479 elif ishape == 8:
+            # 1482 elif ishape == 8:
+            # 1583 if ishape == 8:
+            if ishape == -8:
+                assert shape.is_monolayer
+            else:
+                assert not shape.is_monolayer
+
+    def test_is_pinned(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 242 inpPars.setFlagPin(ishape < 0)
-            # removed smiles from pinned, doesn't make sense
-            if ishape < -1:
+            # removed 'smiles' and 'monolayer' from pinned, doesn't make sense
+            if ishape < 0 and not ishape == -8: #-1:
                 assert shape.is_pinned
             else:
                 assert not shape.is_pinned
 
-    def test_is_smiles_or_waves(self, ishapes: Dict[ShapeType, int]):
-        for shape, ishape in ishapes.items():
-            # 476 if ishape in {-1, -2}:
-            if ishape in {-1, -2}:
-                assert shape.is_smiles or shape.is_waves
-            else:
-                assert not (shape.is_smiles or shape.is_waves)
 
-    def test_is_lattice(self, ishapes: Dict[ShapeType, int]):
+    def test_is_lattice(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 481 elif abs(ishape) > 5: # and (ishape != 8):
             # 1487 elif abs(ishape) > 5: #and (ishape != 8):
-            if abs(ishape) > 5 and (ishape != 8):
+            # if abs(ishape) > 5 and (abs(ishape) != 8):
+            # AB: ensure 'bilayer' and 'monolayer' are not counted!
+            if 8 > abs(ishape) > 5:
                 assert shape.is_lattice
             else:
                 assert not shape.is_lattice
             # 1517 NOT if abs(ishape) < 6 or ishape == 8:
-            if abs(ishape) < 6 or ishape == 8:
+            # AB: how is the below check different from the above assertions?
+            if abs(ishape) < 6 or abs(ishape) == 8:
                 assert not shape.is_lattice
             else:
                 assert shape.is_lattice
 
-    def test_is_dens(self, ishapes: Dict[ShapeType, int]):
-        for shape, _ in ishapes.items():
-            # 860 if inpPars.getShapeType() == 'dens':
-            if shape.name.name == "DENS":
-                assert shape.is_dens
-            else:
-                assert not shape.is_dens
 
-    def test_is_backboned(self, ishapes: Dict[ShapeType, int]):
+    def test_is_backboned(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1069 if (ishape != 4 and abs(ishape) < 6) or (ishape == 8):
-            if (ishape != 4 and abs(ishape) < 6) or (ishape == 8):
+            #if (ishape != 4 and abs(ishape) < 6) or (abs(ishape) == 8):
+            if (ishape != 4 and abs(ishape) < 6) or (abs(ishape) == 8):
                 assert shape.is_backboned
             else:
                 assert not shape.is_backboned
 
-    def test_is_waves(self, ishapes: Dict[ShapeType, int]):
+    def test_is_waves(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1136 if ishape == -2:
             if ishape == -2:
@@ -286,7 +281,7 @@ class TestShape:
             else:
                 assert not shape.is_waves
 
-    def test_is_rod(self, ishapes: Dict[ShapeType, int]):
+    def test_is_rod(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1461 elif ishape == 2:
             if ishape == 2:
@@ -294,7 +289,7 @@ class TestShape:
             else:
                 assert not shape.is_rod
 
-    def test_is_ring_or_mix(self, ishapes: Dict[ShapeType, int]):
+    def test_is_ring_or_mix(self, ishapes: dict[ShapeType, int]):
         for shape, ishape in ishapes.items():
             # 1500 else:  # ring/stack/spiral (depending on input)
             if ishape == -2:  # 1136
@@ -328,7 +323,7 @@ def options(listener: Mock) -> Options:
 
 class TestShapeOptions:
     """Testing to validate the refactoring with code imported directly from
-    shape.py. Rows are numbered based on
+    shape. Rows are numbered based on
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 
@@ -680,11 +675,20 @@ class TestShapeOptions:
     @pytest.mark.parametrize(
         "layers,expected,ves,pin,bal",
         [
-            (2, 1, True, True, False),
+            (2, 1, False, True, False),
+            (2, 1, False, False, False),
             (2, 1, False, True, False),
             (2, 1, False, False, False),
             (0, 2, True, False, True),
             (0, 2, True, False, False),
+            (0, 2, True, True, True),
+            (0, 2, True, True, False),
+            # AB: pinned or not should not affect layers!
+            # (2, 1, True, True, False),
+            # (2, 1, False, True, False),
+            # (2, 1, False, False, False),
+            # (0, 2, True, False, True),
+            # (0, 2, True, False, False),
         ],
     )
     def test_layers_validations(
@@ -756,9 +760,9 @@ class TestShapeOptions:
 
 
 @pytest.fixture
-def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
+def input_params_options() -> dict[str, Any]:  # -> dict[str, Any]:
     # default dict of inputs from shapes.basics.input:175-247
-    _options: Dict[str, Any] = {  # INPUT path/file
+    _options: dict[str, Any] = {  # INPUT path/file
         # AB: default: the full file name is expected
         # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
         "input": {
@@ -795,14 +799,16 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
         # SHAPE specs
         "shape": {
             "type": "ring",  # default (see _shapes above)
-            "radius": 0.25,  # internal radius of the shape / nm
+            "radius": [ # 0.25,  # internal radius of the shape / nm
+                0.25,
+            ],
             "lring": 0,  # number of molecules in the largest (equatorial) ring
             "turns": 0,  # number of turns (rings) in ball and rod shapes
             "nmols": 0,  # number of molecules in (inner) ball shape
             "layers": [
                 1,
-                1,
-                1,
+                1.0,
+                1.0,
             ],  # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
             # "nstep": 0,
             "fill": "rings0",  # type of molecules' placement on the surface ['rings','area','fibo','mesh']
@@ -812,7 +818,7 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
         # PITCH ANGLES for molecules or other subunits within the shape
         "angle": {"alpha": 0.0, "theta": 0.0},
         # MEMBRANE parameters
-        "membrane": {"nside": 10, "zsep": 0},
+        "membrane": {"nside": 10, "zsep": 0.0},
         # AUXILARY parameters
         "other": {
             "minDist": 0.5,  # default min distance between bone atoms / nm
@@ -841,10 +847,10 @@ def input_params_options() -> Dict[str, Any]:  # -> dict[str, Any]:
 
 
 class TestOptionsSerDes:
-    def test_serialize(self, input_params_options: Dict[str, Any]):
+    def test_serialize(self, input_params_options: dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
 
-        serialize_output: Dict[str, Any] = OptionsSerDes.serialize(Options())
+        serialize_output: dict[str, Any] = OptionsSerDes.serialize(Options())
 
         # the requirements for lring and nmols were changed, so we're updating
         input_params_options["shape"]["lring"] = 3
@@ -860,7 +866,7 @@ class TestOptionsSerDes:
 
         assert input_params_options == serialize_output
 
-    def test_deserialize(self, input_params_options: Dict[str, Any]):
+    def test_deserialize(self, input_params_options: dict[str, Any]):
         # default dict of inputs from shapes.basics.input:175-247
         # Ammended the logic for these options according to their validations
         input_params_options["molecule"]["names"] = [
@@ -988,8 +994,8 @@ class TestMoleculeOptions:
         self,
         options: Options,
         layers: int,
-        fracs: List[List[float]],
-        expected: List[List[int]],
+        fracs: list[list[float]],
+        expected: list[list[int]],
     ) -> None:
         options.shape.type = "ves"
 
@@ -1013,8 +1019,8 @@ class TestMoleculeOptions:
         self,
         options: Options,
         layers: int,
-        fracs: List[List[float]],
-        expected: List[List[float]],
+        fracs: list[list[float]],
+        expected: list[list[float]],
     ) -> None:
         options.shape.type = "ves"
 

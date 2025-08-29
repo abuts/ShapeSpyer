@@ -19,15 +19,17 @@ variables:
   #CI_DEBUG_SERVICES: "True"
 
 default:
+  #image: registry.gitlab.com/python-devs/ci-images:active
   #image: python:3.8-buster
-  image: python:3.10-buster
+  image: python:3.10.18
   #image: python:latest
   cache:                      # Pip's cache doesn't store the python packages
     paths:                    # https://pip.pypa.io/en/stable/topics/caching/
       - .cache/pip
   before_script:
     - apt-get update -qy
-    - apt-get install -y python-dev python-pip time
+    - apt-get install -y python3-pip time
+    #- apt-get install -y python-dev python-pip time
     - python -V ; pip --version
     - pip install virtualenv
     - virtualenv venv

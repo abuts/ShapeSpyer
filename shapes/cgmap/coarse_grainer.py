@@ -266,7 +266,7 @@ class CoarseGrainer(object):
 
         remarks = []
         molsets = []
-        box = []
+        readbox = []
         res_names = list(self.mapper.get_all_residues())
 
         wname = ""
@@ -281,7 +281,7 @@ class CoarseGrainer(object):
         print(f"Reading residues {res_names} from file {fpath_inp}...")
 
         success = reader.readInMols(
-            remarks, molsets, box,
+            remarks, molsets, readbox,
             resnames=res_names, # list(self.mapper.get_all_residues()),
             resids=(0,),
             lenscale=lscale_inp,
@@ -290,7 +290,7 @@ class CoarseGrainer(object):
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
 
-        vbox = Vec3(*box[:3])
+        vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
         print(f"coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
@@ -311,7 +311,7 @@ class CoarseGrainer(object):
             #     lscale_out = 0.1 if out_is_gro else 1.0
             # else:
             #     lscale_out = 0.1 if out_is_gro else 1.0
-            self._write_output(cg_molsys, box, fpath_out, lscale_out)
+            self._write_output(cg_molsys, readbox, fpath_out, lscale_out)
 
         return cg_molsys
     # end of CoarseGrainer.coarse_grain_structure()

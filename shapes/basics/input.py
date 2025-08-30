@@ -45,7 +45,7 @@ from typing import Any, Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
-    OUTPUT_EXTENTIONS,
+    OUTPUT_EXTENSIONS,
     SDLM,
     SDLP,
     Defaults,
@@ -281,7 +281,7 @@ class InputParser(object):
                     options.output.base = fout
                 options.output.must_add_suffixes = False
 
-            elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENTIONS:
+            elif len(fout) > 4 and fout[-4:] in OUTPUT_EXTENSIONS:
                 # # AB: user provided the full file name
 
                 options.output.file = fout
@@ -392,20 +392,20 @@ class InputParser(object):
             options.molecule.mext = self.list_of_abs_ints(args.mext)
 
         if getattr(args, "nl", False):
-            nlatt = abs(args.nl.strip())
+            nlatt = abs(int(args.nl.strip()))
             options.lattice.nlatx = nlatt
             options.lattice.nlaty = nlatt
             options.lattice.nlatz = nlatt
             logger.warning(f"Nlatt ('{args.nl}') overrides options nx, ny, nz")
 
         if getattr(args, "nx", False) and not getattr(args, "nl", False):
-            options.lattice.nlatx = abs(args.nx.strip())
+            options.lattice.nlatx = abs(int(args.nx.strip()))
 
         if getattr(args, "ny", False) and not getattr(args, "nl", False):
-            options.lattice.nlaty = abs(args.ny.strip())
+            options.lattice.nlaty = abs(int(args.ny.strip()))
 
         if getattr(args, "nz", False) and not getattr(args, "nl", False):
-            options.lattice.nlatz = abs(args.nz.strip())
+            options.lattice.nlatz = abs(int(args.nz.strip()))
 
         if getattr(args, "dnames", False):
             options.shape.density_names = self.list_of_strings(args.dnames)

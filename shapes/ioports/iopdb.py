@@ -148,7 +148,7 @@ class pdbFile(ioFile):
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = 0
+        mspec = len(mols)
         resip = 0
         resix = 0
         resnp = "none"
@@ -211,7 +211,8 @@ class pdbFile(ioFile):
                         # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
+                                print(f"{self.__class__.__name__}.readInMols(): "
+                                      f"In total {nmols+1} '{resnp}' "
                                       f"molecule(s) of {natms} atom(s) found ... ")
 
                             if len(molnm) > 0 and resnm in molnm:
@@ -284,8 +285,9 @@ class pdbFile(ioFile):
                 mnmol[0] =  sum(mnmol[1:])
                 if natms > 0 :
                     mnatm.append(natms)
-                    print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
-                          f"of {natms} atom(s) found ... ")
+                    print(f"{self.__class__.__name__}.readInMols(): "
+                          f"In total {nmols+1} '{resnp}' "
+                          f"molecule(s) of {natms} atom(s) found ... ")
                 natms = sum(mnatm)
 
                 print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, "

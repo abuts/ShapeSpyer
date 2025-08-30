@@ -334,7 +334,7 @@ class groFile(ioFile):
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = 0
+        mspec = len(mols)
         resip = 0
         resix = 0
         resnp = "none"
@@ -379,7 +379,8 @@ class groFile(ioFile):
                         # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                print(f"{self.__class__.__name__}.readInMols(): In total {nmols + 1} '{resnp}' "
+                                print(f"{self.__class__.__name__}.readInMols(): "
+                                      f"In total {nmols + 1} '{resnp}' "
                                       f"molecule(s) of {natms} atom(s) found ... ")
 
                             if len(molnm) > 0 and resnm in molnm:
@@ -454,7 +455,7 @@ class groFile(ioFile):
                     mnatm.append(natms)
                     print(f"{self.__class__.__name__}.readInMols(): "
                           f"In total {nmols+1} '{resnp}' "
-                          f"of {natms} atom(s) found ... ",
+                          f"molecule(s) of {natms} atom(s) found ... ",
                           flush=True)
                 natms = sum(mnatm)
 
@@ -472,6 +473,13 @@ class groFile(ioFile):
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
+            # box = Vec3(float(lbox[0])*lenscale,
+            #            float(lbox[1])*lenscale,
+            #            float(lbox[2])*lenscale
+            #            )
+            # box[0] = float(lbox[0])*lenscale
+            # box[1] = float(lbox[1])*lenscale
+            # box[2] = float(lbox[2])*lenscale
             box.append(float(lbox[0])*lenscale)
             box.append(float(lbox[1])*lenscale)
             box.append(float(lbox[2])*lenscale)

@@ -262,9 +262,9 @@ class smlFile(ioFile):
 
             line = self._fio.readline().rstrip()
             lbox = line.split()
-            box.append(float(lbox[0]))
-            box.append(float(lbox[1]))
-            box.append(float(lbox[2]))
+            box[0] = float(lbox[0])
+            box[1] = float(lbox[1])
+            box[2] = float(lbox[2])
 
             # arrange for abnormal EOF handling
             #if self._lnum != nrems + matms + 1:

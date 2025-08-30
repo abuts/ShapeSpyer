@@ -20,6 +20,7 @@ from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
+from shapes.ioports.ioframe import DCDFrame, CellParameters
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
@@ -47,28 +48,66 @@ class LogListener(Listener):
 
 
 class Box:
+    # AB: consider that in general simulation box can be non-rectangular
+    # i.e. its sidez can be at non-90-degrees with respect to each other
+    # Often it is also called 'simulation cell' to reflect the fact that
+    # under periodic boundary conditions (PBC) the 'box' is a 'unit cell'.
+    # Below I extended this class with attributes and properties that might
+    # be needed (or not) in the future (for now it's just for 'completeness').
     def __init__(self) -> None:
         self.cbox: np.ndarray = np.array([0.0, 0.0, 0.0])
-        self.gbox: Vec3 = Vec3(0.0, 0.0, 0.0)
+        self.dims: Vec3 = Vec3()
+        self.angles: Vec3 = Vec3()
+        self.matrix: list[Vec3] = [Vec3(), Vec3() ,Vec3()]
+        self.time = 0.0
 
     @property
     def hbox(self) -> Vec3:
-        return self.gbox * 0.5
-    
+        return self.dims * 0.5
+
+    @property
+    def matrix_nda(self) -> np.ndarray:
+        return np.array(
+            [
+                self.matrix[0].arr3(),
+                self.matrix[1].arr3(),
+                self.matrix[2].arr3(),
+            ]
+        )
+
+    @property
+    def cell_params_nda(self) -> np.ndarray:
+        return np.array([self.dims, self.angles, self.time]).flatten()
+
+    @property
+    def cell_params(self) -> CellParameters:
+        """Get cell parameters."""
+        return DCDFrame.cell_params(
+            {
+                'a' : self.dims[0],
+                'b': self.dims[1],
+                'c': self.dims[2],
+                'alpha': self.angles[0],
+                'beta': self.angles[1],
+                'gamma': self.angles[2],
+                'time': self.time,
+            }
+        )
+
     def __repr__(self) -> str:
         return (
             "<BOX> cbox;gbox;hbox"
             + "({:>8.3f}{:>8.3f}{:>8.3f}); ".format(*self.cbox)
-            + "({:>8.3f}{:>8.3f}{:>8.3f}); ".format(*self.gbox)
+            + "({:>8.3f}{:>8.3f}{:>8.3f}); ".format(*self.dims)
             + "({:>8.3f}{:>8.3f}{:>8.3f}).\n".format(*self.hbox)
         )
     
     def expand_gbox(self):
-        bmax = max(self.gbox)
+        bmax = max(self.dims)
         
-        self.gbox[0] = bmax
-        self.gbox[1] = bmax
-        self.gbox[2] = bmax
+        self.dims[0] = bmax
+        self.dims[1] = bmax
+        self.dims[2] = bmax
 
 
 class WriterHandler:
@@ -353,15 +392,17 @@ class ReaderHandler:
             mol_ids: tuple[int, ...],
         ) -> None:
         fgro = iogro.groFile(dfinp)
+        read_in_box = []
         fgro.readInMols(
             mols=self.mols_in,
-            box=self.box.gbox,
+            box=read_in_box,
             resnames=mol_names,
             resids=mol_ids,
         )
+        self.box.dims = Vec3(*read_in_box)
 
         logger.debug(f"Read-in GRO box:\n{self.box}") 
-        self.box.cbox = self.box.gbox.arr3()
+        self.box.cbox = self.box.dims.arr3()
 
     def _read_sxyz(self, dfinp: str):
         # TODO: REFACTOR in new style:
@@ -407,12 +448,14 @@ class ReaderHandler:
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
 
+        read_in_box = []
         fconf.readInMols(
             mols=self.mols_in,
-            box=self.box.gbox,
+            box=read_in_box,
             mol_name=mol_name,
             lenscale=lenscale,
         )
+        self.box.dims = Vec3(*read_in_box)
 
     def _read_field(
             self, 
@@ -426,13 +469,15 @@ class ReaderHandler:
 
         ffld = iofield.FIELDFile(dfinp)
 
+        read_in_box = []
         # rescale positions to nm according to user input
         ffld.readInMols(
             mols=self.mols_in,
-            box=self.box.gbox,
+            box=read_in_box,
             resnames=mol_names,
             lenscale=lenscale,
         )
+        self.box.dims = Vec3(*read_in_box)
 
     def _read_spdb(
             self, 
@@ -452,9 +497,9 @@ class ReaderHandler:
             lenscale=lenscale,
         )
         if read_in_box:
-            self.box.gbox[0] = read_in_box[0]
-            self.box.gbox[1] = read_in_box[1]
-            self.box.gbox[2] = read_in_box[2]
+            self.box.dims[0] = read_in_box[0]
+            self.box.dims[1] = read_in_box[1]
+            self.box.dims[2] = read_in_box[2]
 
         # AB: Now the coords are rescaled upon reading from PDB file
         # AB: no further rescaling is necessary!
@@ -470,16 +515,16 @@ class ReaderHandler:
         #         for mol in mols:
         #             for atm in mol.items:
         #                 atm.setRvec(atm.getRvec()*0.1)
-        #     if isinstance(box.gbox, list) and len(box.gbox) > 2:
-        #         box.gbox[0] *= 0.1
-        #         box.gbox[1] *= 0.1
-        #         box.gbox[2] *= 0.1
-        #         box.cbox = np.array(box.gbox)
+        #     if isinstance(box.dims, list) and len(box.dims) > 2:
+        #         box.dims[0] *= 0.1
+        #         box.dims[1] *= 0.1
+        #         box.dims[2] *= 0.1
+        #         box.cbox = np.array(box.dims)
         #         options.shape.inpbox = True
         #         if not options.shape.inpbox:
-        #             box.gbox[0] = 0.0
-        #             box.gbox[1] = 0.0
-        #             box.gbox[2] = 0.0
+        #             box.dims[0] = 0.0
+        #             box.dims[1] = 0.0
+        #             box.dims[2] = 0.0
 
     def read_input(
             self, 
@@ -552,7 +597,7 @@ class StructurePlacer:
         self.box = box
 
         molsys = MolecularSystem(
-            sname=sname, stype=stype, molsets=mols_out, vbox=self.box.gbox
+            sname=sname, stype=stype, molsets=mols_out, vbox=self.box.dims
         )
 
         mtot = molsys.getMass()
@@ -1039,11 +1084,11 @@ class Generator:
         fio.close()
 
         self.options.shape.slv_buff = 0.0
-        self.box.gbox[0] = xmax - xmin
-        self.box.gbox[1] = ymax - ymin
-        self.box.gbox[2] = zmax - zmin
+        self.box.dims[0] = xmax - xmin
+        self.box.dims[1] = ymax - ymin
+        self.box.dims[2] = zmax - zmin
 
-        self.box.cbox = self.box.gbox.arr3()
+        self.box.cbox = self.box.dims.arr3()
 
     def _gen_ball(self, ovec: Vec3) -> None:
         shape = Ball(
@@ -1141,12 +1186,14 @@ class Generator:
 
     def _gen_lattice(self) -> None:
         shape = Lattice(
-            nx=self.options.lattice.nlatx,
-            ny=self.options.lattice.nlaty,
-            nz=self.options.lattice.nlatz,
+            [
+                self.options.lattice.nlatx,
+                self.options.lattice.nlaty,
+                self.options.lattice.nlatz,
+            ]
         )
         shape.make(
-            gbox=self.box.gbox,
+            gbox=self.box.dims,
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             alpha=self.options.angle.alpha,
@@ -1355,7 +1402,7 @@ class Generator:
             rems_inp,
             smiles,
             snames,
-            self.box.gbox,
+            self.box.dims,
             self.options.molecule.names,
             self.options.molecule.ids,
         )  # , verbose=True)
@@ -1473,7 +1520,7 @@ class Generator:
             sname="mols_inp",
             stype="input",
             molsets=self.mols_in,
-            vbox=self.box.gbox,
+            vbox=self.box.dims,
         )
 
         mtot = molsys.getMass()
@@ -1587,7 +1634,7 @@ class Generator:
         )
 
         if self.options.shape.origin is ShapeOrigin.COB:
-            org = hbox
+            org = self.box.hbox
         elif self.options.shape.origin is ShapeOrigin.COM:
             org = rcom_pbc
         else:

@@ -75,10 +75,23 @@ class CONFIGFile(ioFile):
     #end of __init__()
 
 
-    def readInMols(self, rems=[], mols=[], box=[], mol_name=(), lenscale=0.1):
+    def readInMols(self, rems=None, mols=None, box=None, mol_name=(), lenscale=0.1):
         # note lenscale is scaling factor to convert distances to nm 
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
         # can be any value set by user for DL_MESO to use its arbitrary length units)
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading CONFIG file '{self._fname}' ...")
@@ -97,7 +110,8 @@ class CONFIGFile(ioFile):
             line = self._fio.readline().strip()
             self._remark = line
             self._lnum += 1
-            print(f"{self.__class__.__name__}.readInMols(): CONFIG title: '{self._remark}'\n")
+            print(f"{self.__class__.__name__}.readInMols(): "
+                  f"CONFIG title: '{self._remark}'\n")
             rems.append(line)
 
 
@@ -121,12 +135,14 @@ class CONFIGFile(ioFile):
                 natms = int(words[2])
             else:
                 print(f"\n{self.__class__.__name__}.readInMols(): "
-                    f"no number of atoms/particles found - FULL STOP!!!")
+                      f"no number of atoms/particles found "
+                      f"- FULL STOP!!!")
                 sys.exit(2)
 
         else:
             print(f"\n{self.__class__.__name__}.readInMols(): "
-                f"no information level or boundary conditions found - FULL STOP!!!")
+                  f"no information level or boundary conditions found "
+                  f"- FULL STOP!!!")
             sys.exit(2)
 
         # if boundary condition != 0, next three lines
@@ -137,15 +153,18 @@ class CONFIGFile(ioFile):
         if incom !=0:
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box[0] = float(words[0])*lenscale
+            # box[0] = float(words[0])*lenscale
+            box.append(float(words[0])*lenscale)
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box[1] = float(words[1])*lenscale
+            # box[1] = float(words[1])*lenscale
+            box.append(float(words[1])*lenscale)
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box[2] = float(words[2])*lenscale
+            # box[2] = float(words[2])*lenscale
+            box.append(float(words[2])*lenscale)
             self._lnum +=1
   
         # read in particle data: name (type) based on input (first name only), 

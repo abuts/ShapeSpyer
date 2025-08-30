@@ -14,6 +14,7 @@
    :caption: Contents:
 
    intro
+   installation
    workflow
    shape
    examples

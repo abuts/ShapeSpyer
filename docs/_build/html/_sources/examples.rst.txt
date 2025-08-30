@@ -18,18 +18,8 @@ the user need to ensure that
 - Alternatively, the user might want to run simulations on a remote HPC cluster (perhaps, after 
   the system preparation done on a local workstation), in which case the script ``gmx-equilibrate`` 
   needs to be either called from the HPC queue submission script(s) or modified by the user accordingly.
-- Upon downloading and unpacking the package, the user is advised to add the ``shapespyer/scripts`` directory 
-  to user's environment variable called ``PATH``, so that all the scripts can be automatically found 
-  and launched by the system. For example, assuming that the package was unpacked into user's ``$HOME`` 
-  directory, one can enter the following command in a terminal, or add it to user's ``.bashrc`` file:
-- Advanced users who wish to use the objects and methods (API) provided by Shapespyer directly
-  in their own Python scripts, are advised to also add to the ``PATH`` variable the path to their
-  local ``shapespyer`` installation, thereby enabling imports from the Shapespyer library.
 
-
-``export PATH=$PATH:$HOME/shapespyer/scripts``
-
-
+For installation guidance refer to section :doc:`Installation <installation>`
 
 Exemplar workflow tasks
 -----------------------

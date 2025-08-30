@@ -3,9 +3,9 @@
 if [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
-The script installs Shapespyer Python package
-by invoking 'pythom -m pip install' command
-and adding 'shaperspyer/scripts' to the system PATH.
+The script installs Shapespyer Python package in user's local environment
+by invoking 'pythom -m pip install' command and adding 'shaperspyer/scripts'
+to the system PATH.
 
 ============
  Main usage

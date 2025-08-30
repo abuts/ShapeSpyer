@@ -55,7 +55,8 @@ extensions = [
     'sphinx.ext.coverage',
     'sphinx.ext.imgmath',
     'sphinx.ext.ifconfig',
-    'sphinx.ext.napoleon'
+    'sphinx.ext.napoleon',
+    'sphinx_rtd_theme',
 ]
 
 # Napoleon settings
@@ -103,7 +104,9 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 # The name of the Pygments (syntax highlighting) style to use.
 #pygments_style = None
-pygments_style = 'colorful' #"manni"
+#pygments_style = 'sphinx' #'colorful' #"manni"
+#pygments_style = 'colorful' #"manni"
+pygments_style = "manni"
 
 autodoc_member_order = 'bysource'
 
@@ -113,13 +116,39 @@ autodoc_member_order = 'bysource'
 # a list of builtin themes.
 #
 #html_theme = 'alabaster'
-html_theme = 'nature'
+#html_theme = 'nature'
+html_theme = 'sphinx_rtd_theme'
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
 # documentation.
 #
 # html_theme_options = {}
+
+# options for 'sphinx_rtd_theme'
+html_theme_options = {
+    # The analytics_id option is deprecated, use the sphinxcontrib-googleanalytics extension instead.
+    #'analytics_id': 'G-XXXXXXXXXX',  #  Provided by Google in your dashboard
+    #'analytics_anonymize_ip': False,
+    'logo_only': False,
+    'prev_next_buttons_location': 'top', #'bottom',
+    'style_external_links': False,
+    'vcs_pageview_mode': '',
+    #'style_nav_header_background': 'white',
+    #'flyout_display': 'hidden',
+    'display_version': True,
+    'version_selector': True,
+    'language_selector': False, #True,
+    # Toc options
+    #'collapse_navigation': True,
+    'sticky_navigation': True,
+    'navigation_depth': 4,
+    'includehidden': True,
+    'titles_only': False
+}
+
+html_logo = './images/Shapespyer_logo_400px.png'
+#html_favicon = './images/favicon_16x16px.png'
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
@@ -169,7 +198,7 @@ latex_elements = {
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
     (master_doc, 'shapespyer.tex', 'shapespyer Documentation',
-     'Dr Andrey Brukhno', 'manual'),
+     'Dr Andrey V Brukhno', 'manual'),
 ]
 
 

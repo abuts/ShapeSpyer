@@ -1,48 +1,100 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="./">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Example 2: CTAB &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
-    <title>Example 2: CTAB &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3ee1c6c6" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=0499e64e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Example 3: mixed SDS-CTAB" href="example3.html" />
     <link rel="prev" title="Example 1: SDS" href="example1.html" /> 
-  </head><body>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="example3.html" title="Example 3: mixed SDS-CTAB"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="example1.html" title="Example 1: SDS"
-             accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Example 2: CTAB</strong></a></li> 
-      </ul>
-    </div>  
+</head>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: SDS</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Example 2: CTAB</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#d-configuration-from-a-smiles-string">0. 3D configuration from a SMILES string</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-a-ring">1. Generating a ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-a-ball">2. Generating a ball</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-a-rod">3. Generating a rod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#staged-equilibration-for-a-rod">4. Staged equilibration for a ‘rod’</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#post-simulation-analyses">4.1 Post-simulation analyses</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Example 2: CTAB</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/example2.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="example1.html" class="btn btn-neutral float-left" title="Example 1: SDS" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example3.html" class="btn btn-neutral float-right" title="Example 3: mixed SDS-CTAB" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="example-2-ctab">
-<span id="ctab"></span><h1><strong>Example 2: CTAB</strong><a class="headerlink" href="#example-2-ctab" title="Link to this heading">¶</a></h1>
+<span id="ctab"></span><h1><strong>Example 2: CTAB</strong><a class="headerlink" href="#example-2-ctab" title="Link to this heading"></a></h1>
 <p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/CTAB</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/CTAB
 $ ls inp
@@ -110,7 +162,7 @@ molecular structures (.gro, .xyz, .pdb) visually with the aid of a graphical
 visualisation software such as <strong>VMD</strong> (<a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">https://www.ks.uiuc.edu/Research/vmd/</a>).</p>
 </div>
 <section id="d-configuration-from-a-smiles-string">
-<h2>0. 3D configuration from a SMILES string<a class="headerlink" href="#d-configuration-from-a-smiles-string" title="Link to this heading">¶</a></h2>
+<h2>0. 3D configuration from a SMILES string<a class="headerlink" href="#d-configuration-from-a-smiles-string" title="Link to this heading"></a></h2>
 <p>In order to generate 3D chemical structure (coordinates) of a molecule,
 taking a particular SMILES string from an <code class="docutils literal notranslate"><span class="pre">.sml</span></code> file, user has to check
 the contents of the file (<code class="docutils literal notranslate"><span class="pre">smiles_CTA10.sml</span></code> in this case) and note the name
@@ -122,12 +174,12 @@ chem.f.  name  SMILES string defining the route for coordinates&#39; generation
 </div>
 <p>Then user can generate the molecule 3D coordinates by entering the following
 command from within the current directory:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape=&#39;smiles&#39; -r &#39;CTA&#39; &gt; shape_smiles_for_CTAB10.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ smiles --dio=inp,. -i smiles_CTA10.sml -o config -x .gro -r &#39;CTA&#39; &gt; shape_smiles_for_CTAB10.log
 </pre></div>
 </div>
 <p>In this case the fist SMILES string with name ‘CTA’ is used.</p>
 <p>Alternatively, user could specify a specific SMILES string with the chemical formula:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape=&#39;smiles&#39; -r &#39;NC13H30&#39; &gt; shape_smiles_for_NC13H30.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ smiles --dio=inp,. -i smiles_CTA10.sml -o config -x .gro -r &#39;NC13H30&#39; &gt; shape_smiles_for_NC13H30.log
 </pre></div>
 </div>
 <p>In each case the resulting coordinate file is saved in the current directory (<code class="docutils literal notranslate"><span class="pre">./</span></code>):</p>
@@ -148,8 +200,8 @@ follow a different convention - indexing atoms starting with ‘N+’ atom.</p>
 </div>
 </section>
 <section id="generating-a-ring">
-<h2>1. Generating a ring<a class="headerlink" href="#generating-a-ring" title="Link to this heading">¶</a></h2>
-<p><em>Ring</em> is the simplest molecular arrangement that <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> script can generate. Rings serve also as
+<h2>1. Generating a ring<a class="headerlink" href="#generating-a-ring" title="Link to this heading"></a></h2>
+<p><em>Ring</em> is the simplest molecular arrangement that <code class="docutils literal notranslate"><span class="pre">shape</span></code> script can generate. Rings serve also as
 the main ‘<em>building blocks</em>’ when creating other assemblies, such as spheres, cylinders and vesicles.
 Therefore, it is important to master shaping up rings to perfection.</p>
 <p>The following command will take file <code class="docutils literal notranslate"><span class="pre">inp/CTA10-single.gro</span></code> as input , create a molecular ring
@@ -245,7 +297,7 @@ convention in the input files at hand and, if necessary, redefine the ‘bone’
 </div>
 </section>
 <section id="generating-a-ball">
-<h2>2. Generating a ball<a class="headerlink" href="#generating-a-ball" title="Link to this heading">¶</a></h2>
+<h2>2. Generating a ball<a class="headerlink" href="#generating-a-ball" title="Link to this heading"></a></h2>
 <p>To generate a spherical micelle, we simply replace the argument <code class="docutils literal notranslate"><span class="pre">ring</span></code> for <code class="docutils literal notranslate"><span class="pre">ball</span></code> and increase
 the number of molecules to 16. Note that this number corresponds to the <em>max number of molecules
 in the largest ring</em> fitting the required <em>ball arrangement</em>.</p>
@@ -265,7 +317,7 @@ so some trial and error might be necessary to obtain the micelle size close to t
 <p>…</p>
 </section>
 <section id="generating-a-rod">
-<h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Link to this heading">¶</a></h2>
+<h2>3. Generating a rod<a class="headerlink" href="#generating-a-rod" title="Link to this heading"></a></h2>
 <p>This time we use keyword <code class="docutils literal notranslate"><span class="pre">rod</span></code> (instead of <code class="docutils literal notranslate"><span class="pre">ring</span></code> or <code class="docutils literal notranslate"><span class="pre">ball</span></code>) and add the number of <em>turns</em>
 along its length by using an extra option ‘<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10</span></code>’. Note that the number of molecules necessary
 to form the caps is automatically adjusted to fit the arrangement.</p>
@@ -279,7 +331,7 @@ to form the caps is automatically adjusted to fit the arrangement.</p>
 <p>…</p>
 </section>
 <section id="staged-equilibration-for-a-rod">
-<h2>4. Staged equilibration for a ‘rod’<a class="headerlink" href="#staged-equilibration-for-a-rod" title="Link to this heading">¶</a></h2>
+<h2>4. Staged equilibration for a ‘rod’<a class="headerlink" href="#staged-equilibration-for-a-rod" title="Link to this heading"></a></h2>
 <p>For this exercise it is more interesting (and physically sensible) to use a CTAB molecule with a longer,
 whence more hydrophobic, hydrocarbon tail of 16 ‘CH*’ groups. Therefore, we expect the user to repeat
 the above steps for ‘C(16)TAB’ for which the SMILES input is found in subdirectory ‘CTAB16/inp’, whereas
@@ -462,7 +514,7 @@ check for the presence of: &lt;BaseName&gt;-eq#-ini.gro &lt;BaseName&gt;-eq#.top
 for that stage if present.</p>
 </div>
 <section id="post-simulation-analyses">
-<h3>4.1 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Link to this heading">¶</a></h3>
+<h3>4.1 Post-simulation analyses<a class="headerlink" href="#post-simulation-analyses" title="Link to this heading"></a></h3>
 <p>The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which
 the user can utilise the script called <code class="docutils literal notranslate"><span class="pre">gmx-ana-gyration</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ gmx-ana-gyration -h
@@ -532,82 +584,31 @@ We also notice how the radius of gyration around the OX axis drops revealing the
 </section>
 
 
-            <div class="clearer"></div>
+           </div>
           </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-  <div>
-    <h3><a href="index.html">Table of Contents</a></h3>
-    <ul>
-<li><a class="reference internal" href="#"><strong>Example 2: CTAB</strong></a><ul>
-<li><a class="reference internal" href="#d-configuration-from-a-smiles-string">0. 3D configuration from a SMILES string</a></li>
-<li><a class="reference internal" href="#generating-a-ring">1. Generating a ring</a></li>
-<li><a class="reference internal" href="#generating-a-ball">2. Generating a ball</a></li>
-<li><a class="reference internal" href="#generating-a-rod">3. Generating a rod</a></li>
-<li><a class="reference internal" href="#staged-equilibration-for-a-rod">4. Staged equilibration for a ‘rod’</a><ul>
-<li><a class="reference internal" href="#post-simulation-analyses">4.1 Post-simulation analyses</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
+          <footer>
 
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
   </div>
-  <div>
-    <h4>Previous topic</h4>
-    <p class="topless"><a href="example1.html"
-                          title="previous chapter"><strong>Example 1: SDS</strong></a></p>
-  </div>
-  <div>
-    <h4>Next topic</h4>
-    <p class="topless"><a href="example3.html"
-                          title="next chapter"><strong>Example 3: mixed SDS-CTAB</strong></a></p>
-  </div>
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/example2.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="example3.html" title="Example 3: mixed SDS-CTAB"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="example1.html" title="Example 1: SDS"
-             >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Example 2: CTAB</strong></a></li> 
-      </ul>
-    </div>
-    <div class="footer" role="contentinfo">
-    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
-    </div>
-  </body>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
 </html>

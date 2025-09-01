@@ -26,7 +26,7 @@ The module contains classes Frame(ABC) and DCDFrame
 
 
 from abc import ABC, abstractmethod
-from shapes.basics.globals import TINY
+from shapes.basics.globals import TINY, Rad2Degs, Degs2Rad
 from shapes.basics.functions import pbc_dim
 from shapes.stage.protovector import Vec3
 from dataclasses import dataclass
@@ -94,6 +94,92 @@ class CellParameters:
                 print(f"CellParameters.validate(): Populated as {self}")
             return
 
+    def populate_from_matrix(self,
+                             cell_matrix: np.ndarray,
+                             check_ortho: bool = False
+                             ) -> None:
+        if self.populated:
+            print(f"\nWARNING: resetting cell parameters from matrix!")
+
+        # assume 1D matrix of 9 or 10 floats
+        cm = cell_matrix
+        if isinstance(cell_matrix, list):
+            mtrx = [ np.array(vec) for vec in cell_matrix ]
+            cm = np.array(mtrx).flatten()
+        # if len(cell_matrix) < 4:
+        #     cm = cell_matrix.flatten()
+
+        # calculate cell dimensions
+        ca = np.sqrt(cm[0]**2 + cm[1]**2 + cm[2]** 2)
+        cb = np.sqrt(cm[3]**2 + cm[4]**2 + cm[5]** 2)
+        cc = np.sqrt(cm[6]**2 + cm[7]**2 + cm[8]** 2)
+
+        # calculate cosines of the cell angles
+        calpha = (cm[0] * cm[3] + cm[1] * cm[4] + cm[2] * cm[5]) / (ca * cb)
+        cbeta  = (cm[0] * cm[6] + cm[1] * cm[7] + cm[2] * cm[8]) / (ca * cc)
+        cgamma = (cm[3] * cm[6] + cm[4] * cm[7] + cm[5] * cm[8]) / (cb * cc)
+
+        # populate cell parameters
+        self.a = ca
+        self.b = cb
+        self.c = cc
+        self.alpha = Rad2Degs * np.acos(calpha)
+        self.beta  = Rad2Degs * np.acos(cbeta)
+        self.gamma = Rad2Degs * np.acos(cgamma)
+        self.time = 0.0
+        if len(cm) == 10:
+            self.time = cm[9]
+        self.populated = True
+
+        if check_ortho:
+            # calculate cross products of the cell vectors
+            axb1 = cm[1] * cm[5] - cm[2] * cm[4]
+            axb2 = cm[2] * cm[3] - cm[0] * cm[5]
+            axb3 = cm[0] * cm[4] - cm[1] * cm[3]
+            bxc1 = cm[4] * cm[8] - cm[5] * cm[7]
+            bxc2 = cm[5] * cm[6] - cm[3] * cm[8]
+            bxc3 = cm[3] * cm[7] - cm[4] * cm[6]
+            cxa1 = cm[7] * cm[2] - cm[8] * cm[1]
+            cxa2 = cm[8] * cm[0] - cm[6] * cm[2]
+            cxa3 = cm[6] * cm[1] - cm[7] * cm[0]
+
+            # calculate the cell volume
+            cvol = abs(cm[0] * bxc1 + cm[1] * bxc2 + cm[2] * bxc3)
+
+            # check for orthogonality of the cell vectors
+            cabc = self.a * self.b * self.c
+            if abs(cabc - cvol) > TINY:
+                print(f"\nNOTE: The cell is not orthorhombic: abc = {cabc} "
+                      f"=?= {cvol} (cell volume)")
+
+    def convert_to_matrix(self) -> np.ndarray:
+        # AB: getting the cell matrix from the cell dimensions and angles
+        # in the triclinic space group P1.
+
+        if not self.populated:
+            raise ValueError(f"\nERROR: The cell has not been populated yet!")
+            #return None
+
+        # cell_pars = self.cell_params
+        a = self.a  # cell_pars.a
+        b = self.b  # cell_pars.b
+        c = self.c  # cell_pars.c
+        alpha = self.alpha * Degs2Rad  # cell_pars.alpha
+        beta  = self.beta  * Degs2Rad   # cell_pars.beta
+        gamma = self.gamma * Degs2Rad  # cell_pars.gamma
+        sa = np.sin(alpha)
+        ca = np.cos(alpha)
+        sb = np.sin(beta)
+        cb = np.cos(beta)
+        sg = np.sin(gamma)
+        cg = np.cos(gamma)
+        abg = (ca - cg * cb) / sg
+        avec = Vec3(a, 0.0, 0.0)
+        bvec = Vec3( b * cg, b * sg, 0.0 )
+        cvec = Vec3( c * cb, c * abg, c * np.sqrt(sb**2 - abg**2) )
+        print(f"\nThe cell converted to matrix -> {[avec, bvec, cvec]}")
+        return [avec, bvec, cvec]
+
     def get_dimensions(self):
         return (self.a, self.b, self.c)
 
@@ -118,13 +204,13 @@ class CellParameters:
             Dictionary containing cell parameters
         """
         return {
-            'a': self.a,
-            'b': self.b,
-            'c': self.c,
-            'alpha': self.alpha,
-            'beta': self.beta,
-            'gamma': self.gamma,
-            'time': self.time,
+            'a': float(round(self.a, 10)),
+            'b': float(round(self.b, 10)),
+            'c': float(round(self.c, 10)),
+            'alpha': float(round(self.alpha, 10)),
+            'beta': float(round(self.beta, 10)),
+            'gamma': float(round(self.gamma, 10)),
+            'time': float(round(self.time, 10)),
         }
 
     @classmethod
@@ -142,7 +228,9 @@ class CellParameters:
         CellParameters
             New cell parameters instance
         """
-        return cls(**data)
+        cell = cls(**data)
+        cell.populated = cell is not None
+        return cell  #cls(**data)
 
 # end of CellParameters
 

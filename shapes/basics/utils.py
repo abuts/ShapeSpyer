@@ -57,7 +57,7 @@ class Box:
     def __init__(self) -> None:
         self.cbox: np.ndarray = np.array([0.0, 0.0, 0.0])
         self.dims: Vec3 = Vec3()
-        self.angles: Vec3 = Vec3()
+        self.angles: Vec3 = Vec3(90.0, 90.0, 90.0)
         self.matrix: list[Vec3] = [Vec3(), Vec3() ,Vec3()]
         self.time = 0.0
 
@@ -73,16 +73,22 @@ class Box:
                 self.matrix[1].arr3(),
                 self.matrix[2].arr3(),
             ]
-        )
+        ).flatten()
 
     @property
     def cell_params_nda(self) -> np.ndarray:
-        return np.array([self.dims, self.angles, self.time]).flatten()
+        return np.array(
+            [
+                np.array(self.dims),
+                np.array(self.angles),
+                self.time
+            ]
+        ).flatten()
 
     @property
     def cell_params(self) -> CellParameters:
         """Get cell parameters."""
-        return DCDFrame.cell_params(
+        return CellParameters(
             {
                 'a' : self.dims[0],
                 'b': self.dims[1],
@@ -104,7 +110,6 @@ class Box:
     
     def expand_gbox(self):
         bmax = max(self.dims)
-        
         self.dims[0] = bmax
         self.dims[1] = bmax
         self.dims[2] = bmax

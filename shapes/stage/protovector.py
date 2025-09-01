@@ -162,7 +162,7 @@ class Vec3(list):
         super(Vec3, self).__init__([x, y, z])
 
     def __repr__(self):
-        return f'{self.__class__.__name__}{[round(vc, 8) for vc in self]}'
+        return f'{self.__class__.__name__}{[ float(round(vc, 8)) for vc in self ]}'
 
     def copy(self):
         """

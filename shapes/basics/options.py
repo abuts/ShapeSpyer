@@ -966,7 +966,12 @@ class ShapeOptions(ValidatedAttrs):
             self._dmin[0] = first_value
 
         if update:
-            if self._type is ShapeName.VES and len(value) > 2:
+            if((self._type is ShapeName.VES or
+                self._type is ShapeName.BILAYER or
+                self._type is ShapeName.MONOLAYER)
+                and len(value) > 2
+            ):
+            #if self._type is ShapeName.VES and len(value) > 2:
                 self._notify_updated_attributes("layers")
 
     @property
@@ -1036,8 +1041,14 @@ class ShapeOptions(ValidatedAttrs):
             self._cavr[0] = first_value
 
         if update:
-            if self._type is ShapeName.VES and len(value) > 2:
+            # if self._type is ShapeName.VES and len(value) > 2:
+            if((self._type is ShapeName.VES or
+                self._type is ShapeName.BILAYER or
+                self._type is ShapeName.MONOLAYER)
+                and len(value) > 2
+            ):
                 self._notify_updated_attributes("layers")
+
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
                 self._notify_updated_attributes("lring")
             if self.fill is Fill.FIBO:
@@ -1239,12 +1250,20 @@ class ShapeOptions(ValidatedAttrs):
             new_layers: Layers = value
 
         if (new_layers.quantity > 1 and
-            not ( self.type.is_vesicle or self.type.is_ball)
+            not ( self.type.is_vesicle or
+                  self.type.is_ball or
+                  self.type.is_bilayer or
+                  self.type.is_monolayer
+            )
             # not (self.type.is_vesicle and not self.type.is_pinned)
             # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
-        elif (new_layers.quantity < 2 and self.type.is_vesicle
+        elif (new_layers.quantity < 2
+            and ( self.type.is_vesicle or
+                self.type.is_bilayer or
+                self.type.is_monolayer
+            )
             # self.type.is_vesicle and not self.type.is_pinned
             # AB: the above condition does not make sense!
         ):
@@ -1448,9 +1467,13 @@ class MoleculeOptions(ValidatedAttrs):
             layer_norm_fracs: list[float] = list(
                 map(lambda frac: frac / sum(layer), layer)
             )
-            layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
-            self._norm_fracs.append(layer_norm_fracs_pct)
+            # AB: 'normalised' implies summing up to 1.0 rather than 100%
+            #layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
+            self._norm_fracs.append(layer_norm_fracs)
             self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
+
+        logger.info(f"Species' normalised fractions = {self._norm_fracs}")
+        logger.info(f"Species' cumulative fractions = {self._cumulative_fracs}")
 
         self._notify_updated_attributes("msurf")
         logger.debug(

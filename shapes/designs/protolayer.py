@@ -110,10 +110,10 @@ class Layer(object):
         nside: int = 0,
         layer_type: str = None,
         dmin: float = 0.0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcs: [] = None,
-        inv_vec: [] = [-1.0, -1.0, -1.0],
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
+        inv_vec: list = [-1.0, -1.0, -1.0],
     ):
         """
         Takes a minimal set of distinct molecules as input and populates
@@ -172,9 +172,10 @@ class Layer(object):
                 self.frcs = frcs
             elif isinstance(self.frcs, list):
                 frcs = self.frcs
+            print(f"\nNOTE: The given list of fractions: {self.frcs}")
             # If frcs is nested, flatten it
-            if frcs and isinstance(frcs[0], list):
-                frcs = frcs[0]
+            if self.frcs and isinstance(self.frcs[0], list):
+                frcs = self.frcs[0]
 
         # zsep == 0 => default (dmin) separation between 'interior' atoms
         # zsep > 0  => separation between 'exterior' atoms (exposed to solution)
@@ -252,7 +253,7 @@ class Layer(object):
                 # align the molecule to the z axis
                 # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneToVec(z_axis)
-                print(f"Z-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
+                #print(f"\nZ-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
                 # AB: get the Z shift
                 if layer_type == 'monolayer':
                     z_mint = -zini - (mols_inp[m][n].items[mref].rvec[2])
@@ -263,6 +264,8 @@ class Layer(object):
                 mols_inp[m][n].moveBy(Vec3(-offset, -offset, z_mint))
                 # AB: this works in general:
                 # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
+
+        print(f"\nNOTE: Fractions in leaflet 1: {frcs}")
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
@@ -284,7 +287,15 @@ class Layer(object):
                     mols_inp[m][n][i].rvec[2] = (
                             inv_vec[2] * mols_inp[m][n][i].rvec[2]
                     )
-                print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()} ")
+                #print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()}\n")
+
+        if self.frcs and isinstance(self.frcs[0], list) and len(self.frcs) > 1:
+            frcs = self.frcs[1]
+
+        nmols1 = [ len(mols) for mols in mols_out]
+        print(f"NOTE: Molecules in leaflet 1: {nmols1}")
+
+        print(f"\nNOTE: Fractions in leaflet 2: {frcs}")
 
         # create second layer
         # AB: this relies on full inversion:
@@ -293,26 +304,37 @@ class Layer(object):
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
+        nmols2 = [ len(mols)-nmols1[im] for im, mols in enumerate(mols_out)]
+        print(f"NOTE: Molecules in leaflet 2: {nmols2}\n")
+
     # end of make()
 
     def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs):
         natms = 0
         total_mols = nside * nside
-        if frcs is None:
-            frcs = [1 / len(mols_inp)] * len(mols_inp)
+        if len(mols_inp) > 1:
+            # If there is more than one molecule type, create a random list of indices based on their proportion
+            if frcs is None or len(frcs) == 0:
+                frcs = [1.0 / len(mols_inp)] * len(mols_inp)
+                print(f"NOTE: using fractions (uniform): {frcs}\n")
 
-        # If there is more than one molecule type, create a random list of indices based on their proportion
-        if frcs:
-            # ensure flat list
-            if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
-                frcs = frcs[0]
+            #if frcs:
+            else:
+                # ensure flat list
+                if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
+                    frcs = frcs[0]
+                print(f"NOTE: using fractions (given): {frcs}\n")
 
             # counts that sum exactly to total_mols
             mol_counts = [round(f * total_mols) for f in frcs]
-            while sum(mol_counts) < total_mols:
-                mol_counts[mol_counts.index(max(mol_counts))] += 1
-            while sum(mol_counts) > total_mols:
-                mol_counts[mol_counts.index(max(mol_counts))] -= 1
+            #print(f"Initial mol.counts: {mol_counts}")
+            if mol_counts != total_mols:
+                while sum(mol_counts) < total_mols:
+                    mol_counts[mol_counts.index(max(mol_counts))] += 1
+                #print(f"mol.counts upon plus: {mol_counts}")
+                while sum(mol_counts) > total_mols:
+                    mol_counts[mol_counts.index(max(mol_counts))] -= 1
+                #print(f"mol.counts upon minus: {mol_counts}")
 
             # Create and shuffle a *full-monolayer* index list (not per-row)
             mol_choices = []

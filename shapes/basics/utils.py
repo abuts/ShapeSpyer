@@ -98,7 +98,13 @@ class WriterHandler:
             suffixes.append(f"mx{smext}")
 
         if m_opts.fracs:
-            frac_strs: list[str] = ["x".join(map(str, f)) for f in m_opts.norm_fracs]
+            fracs_pct = []
+            # AB: for 'frc' suffix use fractions in percent
+            for layer_fracs in m_opts.norm_fracs:
+                layer_fracs_pct = list(map(lambda x: int(100.0 * x), layer_fracs))
+                fracs_pct.append(layer_fracs_pct)
+            frac_strs: list[str] = ["x".join(map(str, f))
+                                    for f in fracs_pct]
             frac_str: str = "-".join(frac_strs)
             suffixes.append(f"frc{frac_str}")
         return suffixes
@@ -1081,13 +1087,13 @@ class Generator:
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
             layer_type='bilayer',
-            frcs=self.options.molecule.fracs 
+            frcs=self.options.molecule.norm_fracs
         )
         shape.make(
             zsep=self.options.membrane.zsep,
             dmin=self.options.shape.dmin,
             layer_type='bilayer',
-            frcs=self.options.molecule.fracs
+            frcs=self.options.molecule.norm_fracs
         )
 
     def _gen_monolayer(self) -> None:
@@ -1096,13 +1102,13 @@ class Generator:
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
             layer_type='monolayer',
-            frcs=self.options.molecule.fracs,
+            frcs=self.options.molecule.norm_fracs,
         )
         shape.make(
             zsep=self.options.membrane.zsep,
             dmin=self.options.shape.dmin,
             layer_type='monolayer',
-            frcs=self.options.molecule.fracs
+            frcs=self.options.molecule.norm_fracs
         )
 
     def _gen_lattice(self) -> None:

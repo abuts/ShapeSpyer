@@ -24,14 +24,15 @@ The module contains classes Frame(ABC) and DCDFrame
 #                                                #
 ##################################################
 
-
+import numpy as np
 from abc import ABC, abstractmethod
-from shapes.basics.globals import TINY, Rad2Degs, Degs2Rad
-from shapes.basics.functions import pbc_dim
-from shapes.stage.protovector import Vec3
 from dataclasses import dataclass
 from typing import Dict, Any, Union, Type, List, Optional
-import numpy as np
+
+from shapes.basics.globals import TINY, Rad2Degs, Degs2Rad
+#from shapes.basics.functions import pbc_dim
+from shapes.stage.protovector import Vec3
+from shapes.stage.protomolecularsystem import MolecularSystem  # as MolSys
 
 
 @dataclass
@@ -41,11 +42,11 @@ class CellParameters:
     Parameters
     ----------
     a : float
-        Length of first cell vector
+        Length of first cell vector (X dimension / Angstrom)
     b : float
-        Length of second cell vector
+        Length of second cell vector (Y dimension / Angstrom)
     c : float
-        Length of third cell vector
+        Length of third cell vector (Z dimension / Angstrom)
     alpha : float
         Angle between b and c vectors (degrees)
     beta : float
@@ -94,10 +95,41 @@ class CellParameters:
                 print(f"CellParameters.validate(): Populated as {self}")
             return
 
-    def populate_from_matrix(self,
-                             cell_matrix: np.ndarray,
-                             check_ortho: bool = False
+    def get_dims(self):
+        return (self.a, self.b, self.c)
+
+    def get_angles(self):
+        return (self.alpha, self.beta, self.gamma)
+
+    def is_rectangular(self):
+        angles = self.get_angles()
+        orthos = (90.0, 90.0, 90.0)
+        return all(np.isclose(angles, orthos, atol=TINY))
+
+    def get_time(self):
+        return self.time
+
+    def from_matrix(self,
+                             cell_matrix: np.ndarray = None,
+                             check_ortho: bool = False,
                              ) -> None:
+        """
+        Create instance of CellParameters from cell matrix representation.
+
+        Parameters
+        ----------
+        cell_matrix : np.ndarray
+            Flattened (1D) matrix of either 9 or 10 elements,
+            where the optional 10-th element is simulation time (fs)
+        check_ortho: bool
+            Flag to trigger orthogonality check
+
+        Returns
+        -------
+        CellParameters
+            New cell parameters instance
+        """
+
         if self.populated:
             print(f"\nWARNING: resetting cell parameters from matrix!")
 
@@ -106,8 +138,6 @@ class CellParameters:
         if isinstance(cell_matrix, list):
             mtrx = [ np.array(vec) for vec in cell_matrix ]
             cm = np.array(mtrx).flatten()
-        # if len(cell_matrix) < 4:
-        #     cm = cell_matrix.flatten()
 
         # calculate cell dimensions
         ca = np.sqrt(cm[0]**2 + cm[1]**2 + cm[2]** 2)
@@ -132,6 +162,15 @@ class CellParameters:
         self.populated = True
 
         if check_ortho:
+            if (abs(self.alpha - 90.0) > TINY or
+                abs(self.beta - 90.0) > TINY or
+                abs(self.gamma - 90.0) > TINY
+            ):
+                raise ValueError(f"ERROR: The cell is not orthorhombic: "
+                                 f"angles(a,b,g) = "
+                                 f"{(self.alpha, self.beta, self.gamma)} "
+                                 f"=?= {(90.0, 90.0, 90, 0)}!")
+
             # calculate cross products of the cell vectors
             axb1 = cm[1] * cm[5] - cm[2] * cm[4]
             axb2 = cm[2] * cm[3] - cm[0] * cm[5]
@@ -149,10 +188,13 @@ class CellParameters:
             # check for orthogonality of the cell vectors
             cabc = self.a * self.b * self.c
             if abs(cabc - cvol) > TINY:
+                raise ValueError(f"ERROR: The cell is not orthorhombic: "
+                                 f"a*b*c = {cabc} "
+                                 f"=?= {cvol} (cell volume)!")
                 print(f"\nNOTE: The cell is not orthorhombic: abc = {cabc} "
                       f"=?= {cvol} (cell volume)")
 
-    def convert_to_matrix(self) -> np.ndarray:
+    def to_matrix(self) -> np.ndarray:
         # AB: getting the cell matrix from the cell dimensions and angles
         # in the triclinic space group P1.
 
@@ -180,20 +222,6 @@ class CellParameters:
         print(f"\nThe cell converted to matrix -> {[avec, bvec, cvec]}")
         return [avec, bvec, cvec]
 
-    def get_dimensions(self):
-        return (self.a, self.b, self.c)
-
-    def get_angles(self):
-        return (self.alpha, self.beta, self.gamma)
-
-    def is_rectangular(self):
-        angles = self.get_angles()
-        orthos = (90.0, 90.0, 90.0)
-        return all(np.isclose(angles, orthos, atol=TINY))
-
-    def get_time(self):
-        return self.time
-
     def to_dict(self) -> Dict[str, float]:
         """
         Convert to dictionary representation.
@@ -204,13 +232,13 @@ class CellParameters:
             Dictionary containing cell parameters
         """
         return {
-            'a': float(round(self.a, 10)),
-            'b': float(round(self.b, 10)),
-            'c': float(round(self.c, 10)),
-            'alpha': float(round(self.alpha, 10)),
-            'beta': float(round(self.beta, 10)),
-            'gamma': float(round(self.gamma, 10)),
-            'time': float(round(self.time, 10)),
+            'a': float(round(self.a, 12)),
+            'b': float(round(self.b, 12)),
+            'c': float(round(self.c, 12)),
+            'alpha': float(round(self.alpha, 12)),
+            'beta': float(round(self.beta, 12)),
+            'gamma': float(round(self.gamma, 12)),
+            'time': float(round(self.time, 12)),
         }
 
     @classmethod
@@ -424,6 +452,195 @@ class Frame(ABC):
 
 # end of Frame class
 
+class FrameMolSys(object):
+
+    def __init__(self, frame: Frame = None,
+                 shift_flag: int = 0,
+                 rnames: list[str] = None,
+                 *args, **kwargs
+                 ):
+        #super.__init__(*args, **kwargs)
+        self.molsys = MolecularSystem(*args, **kwargs)
+        self.frame  = frame
+        self.molsys_shift_flag = shift_flag
+        self.rnames = rnames if rnames else ['ALL']
+
+    @property
+    def frame(self) -> Frame:
+        return self._frame
+
+    @frame.setter
+    def frame(self, frame: Frame = None) -> None:
+        self._frame = frame
+
+    @property
+    def molsys(self) -> MolecularSystem:
+        return self._molsys
+
+    @molsys.setter
+    def molsys(self, msys: MolecularSystem = None) -> None:
+        self._molsys = msys
+
+    @property
+    def molsys_shift_flag(self)-> int:
+        """Returns 1 if each frame in DCD file needs to be (re-)centered
+        at the origin by subtracting half the cell sizes,
+        returns -1 if (re-)centering is not required.
+        Returns 0 if the flag has not been set."""
+        return self._molsys_shift_flag
+
+    @molsys_shift_flag.setter
+    def molsys_shift_flag(self, iflag: int = 0):
+        """Resets the flag for (re-)centering the system at the origin."""
+        self._molsys_shift_flag = iflag
+
+    @property
+    def rnames(self) -> Frame:
+        return self._rnames
+
+    @rnames.setter
+    def rnames(self, rnames: list[str] = None) -> None:
+        self._rnames = rnames
+
+    #@timing
+    # def update_molsys(self, frame: Frame = None,
+    #                   is_MolPBC: bool = False,
+    #                   lscale: float = 1.0) -> MolecularSystem:
+    def update_molsys(self,
+                      #frame: Frame = None,
+                      is_MolPBC: bool = False,
+                      tryMassElems: bool = False,
+                      lscale: float = 1.0
+                      ) -> MolecularSystem:
+        """Repopulate coordinates in `self.molsys` from those found in `frame`,
+        while possibly shifting the whole system by half the cell dimensions
+        (if all coordinates are initially positive).
+
+        The molecules are made whole (unwrapped), their COM's and COG's are
+        updated and, possibly, moved back to the main box (if `is_MolPBC == True`).
+
+        Parameters
+        ----------
+        frame : Frame
+            A frame read from a DCD file.
+        is_MolPBC: bool
+            A flag to put molecules (COM) back into the primary cell.
+
+        Returns
+        -------
+        MolecularSystem
+            The internal instance of MolecularSystem
+        """
+        cbox = None
+        hbox = Vec3(0.0, 0.0, 0.0)
+        if self.frame.cell_params:
+            if not self.frame.cell_params.is_rectangular():
+                raise ValueError(f"Unsupported cell type (non-rectangular): "
+                                 f"{self.frame.cell_params}")
+            cbox = self.frame.cell_params.get_dims()
+            bmax = max(cbox)
+            self.molsys.vbox = Vec3(*cbox)
+
+            # AB: set the flag for centering (or not) the system at the origin
+            # (in case it was not initially; do it only once!)
+
+            if self._molsys_shift_flag > 0:
+                hbox = 0.5*Vec3(*cbox)
+            elif self._molsys_shift_flag == 0:
+                # cord_min = min(np.reshape(self.frame.coordinates,(self.frame.coordinates.size)))
+                cmins, cmaxs, cdims = self.frame.min_max_dims(self.frame.coordinates)
+                print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+
+                # AB: Any scenario where applying PBC atom-wise would be necessary - ???
+                # if any( ( cdim - cbox[ic] > TINY ) for ic, cdim in enumerate(cdims) ):
+                #     # raise RuntimeWarning(f"Max coordinate separation > "
+                #     print(f"WARNING: Max coordinate separation > "
+                #           f"the corresponding cell size! - Applying PBC to atoms ... "
+                #           f"{self.frame.coordinates.shape}\n")
+                #     ncoords = 0
+                #     npbcatm = 0
+                #     noutbox = 0
+                #     hbox = 0.5*Vec3(*cbox)
+                #     for fcoords in self.frame.coordinates:
+                #         frcds = Vec3(*fcoords) - hbox
+                #         # Applying PBC puts the cell center at the origin
+                #         fcrds = pbc_rect(fcrds, Vec3(*cbox))
+                #         if any((abs(fcrd) - cbox[icr] * 0.5 > TINY)
+                #                for icr, fcrd in enumerate(fcrds)):
+                #             noutbox += 1
+                #         if any((abs(fcrd - fcoords[icr]) > TINY)
+                #                for icr, fcrd in enumerate(frcds)):
+                #             npbcatm += 1
+                #         fcoords = frcds
+                #         ncoords += 1
+                #     print(f"Number of atoms put back: "
+                #           f"{npbcatm} / {ncoords} ({noutbox} missed)")
+                #     cmins, cmaxs, cdims = self.frame.min_max_dims(self.frame.coordinates)
+                #     print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+                # if min(cmins) > -TINY:
+                if max(cmaxs) > 0.75*bmax:
+                    hbox = 0.5*Vec3(*cbox)
+                    self._molsys_shift_flag = 1
+                    print(f"Centering the system at the origin is ON (required)\n")
+                else:
+                    hbox = Vec3(0.0, 0.0, 0.0)
+                    self._molsys_shift_flag = -1
+                    print(f"Centering the system at the origin is OFF (unnecessary)\n")
+        else:
+            raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
+
+        # try to assign atom masses to their elements' masses
+        if tryMassElems:
+            self.molsys.setMassElems()
+
+        # is_update_all  = ('ALL' in self.self.rnames or
+        #                   'All' in self.self.rnames or
+        #                   'all' in self.self.rnames )
+
+        if is_MolPBC:
+            print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
+                  f"box shift = {hbox}")
+            atom_idx  = 0
+            scaledBox = lscale*(Vec3(*cbox))
+            for molset in self.molsys.items:
+                # AB: Only keep a subset of molecules
+                # if is_update_all or molset.items[0].name in self.self.rnames:
+                if molset.items[0].name in self.rnames:
+                    for mol in molset:
+                        for atom in mol:
+                            atom.setRvec(lscale*(Vec3(*self.frame.coordinates[atom_idx])-hbox))
+                            atom_idx += 1
+                        # make molecule whole, update COM & COG
+                        # and re-apply PBC molecule-wise
+                        mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
+                else:
+                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                          f"not in {self.rnames}")
+
+            # self.molsys.refresh()
+        else:
+            print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
+                  f"box shift = {hbox}")
+            atom_idx  = 0
+            scaledBox = lscale*(Vec3(*cbox))
+            for molset in self.molsys.items:
+                # AB: Only keep a subset of molecules
+                # if is_update_all or molset.items[0].name in self.self.rnames:
+                if molset.items[0].name in self.self.rnames:
+                    for mol in molset:
+                        for atom in mol:
+                            atom.setRvec(lscale*(Vec3(*self.frame.coordinates[atom_idx]) - hbox))
+                            atom_idx += 1
+                        # AB: keep original atom-wise PBC intact
+                        mol.refresh()  # box=scaledBox)
+                else:
+                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                          f"not in {self.rnames}")
+            # self.molsys.refresh()
+
+        return self.molsys
+    # end of update_molsys()
+
 
 @Frame.register_frame_type(".dcd")
 class DCDFrame(Frame):
@@ -534,7 +751,7 @@ class DCDFrame(Frame):
     def get_volume(self) -> float:
         """
         Calculate the volume using the triclinic cell formula.
-        
+
         Returns
         -------
         float
@@ -563,7 +780,7 @@ class DCDFrame(Frame):
     def get_coordinate_bounds(self) -> Dict[str, float]:
         """
         Get coordinate bounds in each dimension.
-        
+
         Returns
         -------
         Dict[str, float]
@@ -583,7 +800,7 @@ class DCDFrame(Frame):
     def print_frame_details(self) -> None:
         """Print detailed frame information."""
         print("\n=== Frame Details ===")
-        
+
         # Cell parameters
         cp = self._cell_params
         print("\nUnit Cell Parameters:")
@@ -610,7 +827,7 @@ class DCDFrame(Frame):
     def to_dict(self) -> Dict[str, Any]:
         """
         Convert frame to dictionary representation.
-        
+
         Returns
         -------
         Dict[str, Any]
@@ -625,7 +842,7 @@ class DCDFrame(Frame):
     def from_dict(cls, data: Dict[str, Any]) -> 'DCDFrame':
         """
         Create frame from dictionary representation.
-        
+
         Parameters
         ----------
         data : Dict[str, Any]
@@ -643,7 +860,7 @@ class DCDFrame(Frame):
     def __repr__(self) -> str:
         """
         String representation of frame.
-        
+
         Returns
         -------
         str

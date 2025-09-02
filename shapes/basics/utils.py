@@ -1,6 +1,7 @@
 import logging
 import os
 import random
+from dataclasses import dataclass
 from typing import List, Union, Optional
 
 import numpy as np
@@ -46,6 +47,14 @@ class LogListener(Listener):
         else:
             logger.error(f"While validating {name} an error has occured: {error}")
 
+# @dataclass
+# class Cell(CellParameters):
+#     _cbox: np.ndarray = np.array([0.0, 0.0, 0.0])
+#     _dims: Vec3 = Vec3(0.0, 0.0, 0.0)
+#     _angles: Vec3 = Vec3(90.0, 90.0, 90.0)
+#     _matrix: list[Vec3] = [Vec3(), Vec3() ,Vec3()]
+#     _time = 0.0
+#     pass
 
 class Box:
     # AB: consider that in general simulation box can be non-rectangular
@@ -55,6 +64,7 @@ class Box:
     # Below I extended this class with attributes and properties that might
     # be needed (or not) in the future (for now it's just for 'completeness').
     def __init__(self) -> None:
+        self._cell = CellParameters
         self.cbox: np.ndarray = np.array([0.0, 0.0, 0.0])
         self.dims: Vec3 = Vec3()
         self.angles: Vec3 = Vec3(90.0, 90.0, 90.0)
@@ -66,29 +76,27 @@ class Box:
         return self.dims * 0.5
 
     @property
-    def matrix_nda(self) -> np.ndarray:
-        return np.array(
-            [
-                self.matrix[0].arr3(),
-                self.matrix[1].arr3(),
-                self.matrix[2].arr3(),
-            ]
-        ).flatten()
+    def cell(self) -> CellParameters:
+        return self._cell
 
-    @property
-    def cell_params_nda(self) -> np.ndarray:
-        return np.array(
-            [
-                np.array(self.dims),
-                np.array(self.angles),
-                self.time
-            ]
-        ).flatten()
+    @cell.setter
+    def cell(self, ) -> None:
+        self._cell = self.params()
+        # CellParameters.from_dict(
+        #     {
+        #         'a' : self.dims[0],
+        #         'b': self.dims[1],
+        #         'c': self.dims[2],
+        #         'alpha': self.angles[0],
+        #         'beta': self.angles[1],
+        #         'gamma': self.angles[2],
+        #         'time': self.time,
+        #     }
 
-    @property
-    def cell_params(self) -> CellParameters:
+    # @property
+    def params(self) -> CellParameters:
         """Get cell parameters."""
-        return CellParameters(
+        return CellParameters.from_dict(
             {
                 'a' : self.dims[0],
                 'b': self.dims[1],
@@ -99,6 +107,26 @@ class Box:
                 'time': self.time,
             }
         )
+
+    #@property
+    def params_nda(self) -> np.ndarray:
+        return np.array(
+            [
+                np.array(self.dims),
+                np.array(self.angles),
+                self.time
+            ]
+        ).flatten()
+
+    #@property
+    def matrix_nda(self) -> np.ndarray:
+        return np.array(
+            [
+                self.matrix[0].arr3(),
+                self.matrix[1].arr3(),
+                self.matrix[2].arr3(),
+            ]
+        ).flatten()
 
     def __repr__(self) -> str:
         return (

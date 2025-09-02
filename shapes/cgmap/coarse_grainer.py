@@ -59,7 +59,7 @@ from shapes.cgmap.molecule_mapper import MoleculeMapper
 from shapes.cgmap.martini_converter import MartiniMapConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
-from shapes.ioports.ioframe import Frame, CellParameters
+from shapes.ioports.ioframe import Frame, CellParameters  #, FrameMolSys
 # from shapes.cgmap.watercg import water_cg_molset  # water_beads
 
 
@@ -189,6 +189,14 @@ class CoarseGrainer(object):
 
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
+
+                # AB: this is for reference to see how FrameMolSys can be used
+                # molsys = FrameMolSys(frame=dcd_inp.frames[iframe],
+                #                      shift_flag=dcd_inp.molsys_shift_flag,
+                #                      rnames=res_names,
+                #                      molsets=dcd_inp.molsys.items
+                #                      ).update_molsys(is_MolPBC=True,
+                #                                      tryMassElems=True)
 
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
@@ -437,7 +445,7 @@ class CoarseGrainer(object):
     @timing
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
-        box = Vec3(*cell_params.get_dimensions())  # list(cell_params.get_dimensions())
+        box = Vec3(*cell_params.get_dims())  # list(cell_params.get_dims())
         cg_coords = []
         for molset in cg_molsys.items:
             for mol in molset:

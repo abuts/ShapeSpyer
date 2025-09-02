@@ -27,15 +27,15 @@ def dcdFrame() -> DCDFrame:  # .CellParameters:
 def test_cell_ortho(dcdFrame: DCDFrame) -> None:
     cpars = dcdFrame.cell_params
     cdict = cpars.to_dict()
-    cmatrix = cpars.convert_to_matrix()
+    cmatrix = cpars.to_matrix()
 
     cparsT = CellParameters()
-    cparsT.populate_from_matrix(cmatrix, check_ortho=True)
+    cparsT.from_matrix(cmatrix, check_ortho=True)
     cdictT = cparsT.to_dict()
 
     assert cdictT == cdict
 
-    cmtrxT = cparsT.convert_to_matrix()
+    cmtrxT = cparsT.to_matrix()
 
     assert_allclose(cmtrxT, cmatrix, rtol=1e-8, atol=TINY)
 
@@ -46,15 +46,15 @@ def test_cell_60degs(dcdFrame: DCDFrame) -> None:
     cpars.beta = 60.0
     cpars.gamma = 60.0
     cdict = cpars.to_dict()
-    cmatrix = cpars.convert_to_matrix()
+    cmatrix = cpars.to_matrix()
 
     cparsT = CellParameters()
-    cparsT.populate_from_matrix(cmatrix)
+    cparsT.from_matrix(cmatrix)
     cdictT = cparsT.to_dict()
 
     assert cdictT == cdict
 
-    cmtrxT = cparsT.convert_to_matrix()
+    cmtrxT = cparsT.to_matrix()
 
     assert_allclose(cmtrxT, cmatrix, rtol=1e-8, atol=TINY)
 

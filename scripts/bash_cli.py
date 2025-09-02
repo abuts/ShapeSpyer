@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 
-def call_script(script_name: str):
+def call_script(script_name: str, *args):
     if sys.platform == "win32":
         print("The script is not available on Windows")
         return
@@ -13,11 +13,15 @@ def call_script(script_name: str):
     scripts_dir = os.path.dirname(os.path.realpath(__file__))
     sys.argv[0] = os.path.join(scripts_dir, script_name)
 
-    subprocess.run(sys.argv)
+    all_args = sys.argv.copy()
+    if "jupyter/runtime/kernel" in all_args[1]:
+        all_args.pop(1)
+    all_args.extend(args)
 
+    subprocess.run(all_args)
 
-def gmx_add_ions_solv():
-    call_script("gmx-add-ions-solv.bsh")
+def gmx_add_ions_solv(*args):
+    call_script("gmx-add-ions-solv.bsh", *args)
 
 def gmx_ana_clusters_for():
     call_script("gmx-ana-clusters-for.bsh")

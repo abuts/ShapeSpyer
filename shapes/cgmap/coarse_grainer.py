@@ -59,7 +59,7 @@ from shapes.cgmap.molecule_mapper import MoleculeMapper
 from shapes.cgmap.martini_converter import MartiniMapConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
-from shapes.ioports.ioframe import Frame, CellParameters
+from shapes.ioports.ioframe import Frame, CellParameters  #, FrameMolSys
 # from shapes.cgmap.watercg import water_cg_molset  # water_beads
 
 
@@ -190,6 +190,14 @@ class CoarseGrainer(object):
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
 
+                # AB: this is for reference to see how FrameMolSys can be used
+                # molsys = FrameMolSys(frame=dcd_inp.frames[iframe],
+                #                      shift_flag=dcd_inp.molsys_shift_flag,
+                #                      rnames=res_names,
+                #                      molsets=dcd_inp.molsys.items
+                #                      ).update_molsys(is_MolPBC=True,
+                #                                      tryMassElems=True)
+
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
                     molsets=molsys.items,
@@ -266,7 +274,7 @@ class CoarseGrainer(object):
 
         remarks = []
         molsets = []
-        box = []
+        readbox = []
         res_names = list(self.mapper.get_all_residues())
 
         wname = ""
@@ -281,7 +289,7 @@ class CoarseGrainer(object):
         print(f"Reading residues {res_names} from file {fpath_inp}...")
 
         success = reader.readInMols(
-            remarks, molsets, box,
+            remarks, molsets, readbox,
             resnames=res_names, # list(self.mapper.get_all_residues()),
             resids=(0,),
             lenscale=lscale_inp,
@@ -290,7 +298,7 @@ class CoarseGrainer(object):
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
 
-        vbox = Vec3(*box[:3])
+        vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
         print(f"coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
@@ -311,7 +319,7 @@ class CoarseGrainer(object):
             #     lscale_out = 0.1 if out_is_gro else 1.0
             # else:
             #     lscale_out = 0.1 if out_is_gro else 1.0
-            self._write_output(cg_molsys, box, fpath_out, lscale_out)
+            self._write_output(cg_molsys, readbox, fpath_out, lscale_out)
 
         return cg_molsys
     # end of CoarseGrainer.coarse_grain_structure()
@@ -437,7 +445,7 @@ class CoarseGrainer(object):
     @timing
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
-        box = Vec3(*cell_params.get_dimensions())  # list(cell_params.get_dimensions())
+        box = Vec3(*cell_params.get_dims())  # list(cell_params.get_dims())
         cg_coords = []
         for molset in cg_molsys.items:
             for mol in molset:

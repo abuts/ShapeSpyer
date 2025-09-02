@@ -41,7 +41,7 @@ from shapes.stage.protovector import Vec3
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
 from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
 
-from shapes.ioports.ioframe import Frame, DCDFrame, CellParameters
+from shapes.ioports.ioframe import Frame, DCDFrame, CellParameters, FrameMolSys
 from shapes.ioports.iofiles import ioFile
 from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
@@ -737,115 +737,133 @@ class DCDTrajectory(Trajectory):
         MolSys
             The internal instance of MolecularSystem
         """
-        cbox = None
-        hbox = Vec3(0.0, 0.0, 0.0)
-        if frame.cell_params:
-            if not frame.cell_params.is_rectangular():
-                raise ValueError(f"Unsupported cell type (non-rectangular): "
-                                 f"{frame.cell_params}")
-            cbox = frame.cell_params.get_dimensions()
-            bmax = max(cbox)
-            self._molsys.vbox = Vec3(*cbox)
+        # frameMolSys = FrameMolSys(frame = frame,
+        #                           shift_flag=self._molsys_shift_flag,
+        #                           rnames=self.res_names,
+        #                           molsets=self.molsys.items)
+        # self._molsys = frameMolSys.update_molsys(is_MolPBC = is_MolPBC,
+        #                           tryMassElems = self.tryMassElems,
+        #                           lscale = lscale)
 
-            # AB: set the flag for centering (or not) the system at the origin
-            # (in case it was not initially; do it only once!)
-
-            if self._molsys_shift_flag > 0:
-                hbox = 0.5*Vec3(*cbox)
-            elif self._molsys_shift_flag == 0:
-                # cord_min = min(np.reshape(frame.coordinates,(frame.coordinates.size)))
-                cmins, cmaxs, cdims = Frame.min_max_dims(frame.coordinates)
-                print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
-
-                # AB: Any scenario where applying PBC atom-wise would be necessary - ???
-                # if any( ( cdim - cbox[ic] > TINY ) for ic, cdim in enumerate(cdims) ):
-                #     # raise RuntimeWarning(f"Max coordinate separation > "
-                #     print(f"WARNING: Max coordinate separation > "
-                #           f"the corresponding cell size! - Applying PBC to atoms ... "
-                #           f"{frame.coordinates.shape}\n")
-                #     ncoords = 0
-                #     npbcatm = 0
-                #     noutbox = 0
-                #     hbox = 0.5*Vec3(*cbox)
-                #     for fcoords in frame.coordinates:
-                #         frcds = Vec3(*fcoords) - hbox
-                #         # Applying PBC puts the cell center at the origin
-                #         fcrds = pbc_rect(fcrds, Vec3(*cbox))
-                #         if any((abs(fcrd) - cbox[icr] * 0.5 > TINY)
-                #                for icr, fcrd in enumerate(fcrds)):
-                #             noutbox += 1
-                #         if any((abs(fcrd - fcoords[icr]) > TINY)
-                #                for icr, fcrd in enumerate(frcds)):
-                #             npbcatm += 1
-                #         fcoords = frcds
-                #         ncoords += 1
-                #     print(f"Number of atoms put back: "
-                #           f"{npbcatm} / {ncoords} ({noutbox} missed)")
-                #     cmins, cmaxs, cdims = Frame.min_max_dims(frame.coordinates)
-                #     print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
-                # if min(cmins) > -TINY:
-                if max(cmaxs) > 0.75*bmax:
-                    hbox = 0.5*Vec3(*cbox)
-                    self._molsys_shift_flag = 1
-                    print(f"Centering the system at the origin is ON (required)\n")
-                else:
-                    hbox = Vec3(0.0, 0.0, 0.0)
-                    self._molsys_shift_flag = -1
-                    print(f"Centering the system at the origin is OFF (unnecessary)\n")
-        else:
-            raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
-
-        # try to assign atom masses to their elements' masses
-        if self.tryMassElems:
-            self._molsys.setMassElems()
-
-        # is_update_all  = ('ALL' in self.res_names or
-        #                   'All' in self.res_names or
-        #                   'all' in self.res_names )
-
-        if is_MolPBC:
-            print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
-                  f"box shift = {hbox}")
-            atom_idx  = 0
-            scaledBox = lscale*(Vec3(*cbox))
-            for molset in self._molsys.items:
-                # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.res_names:
-                if molset.items[0].name in self.res_names:
-                    for mol in molset:
-                        for atom in mol:
-                            atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx])-hbox))
-                            atom_idx += 1
-                        # make molecule whole, update COM & COG
-                        # and re-apply PBC molecule-wise
-                        mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
-                else:
-                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
-                          f"not in {self.res_names}")
-
-            # self._molsys.refresh()
-        else:
-            print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
-                  f"box shift = {hbox}")
-            atom_idx  = 0
-            scaledBox = lscale*(Vec3(*cbox))
-            for molset in self._molsys.items:
-                # AB: Only keep a subset of molecules
-                # if is_update_all or molset.items[0].name in self.res_names:
-                if molset.items[0].name in self.res_names:
-                    for mol in molset:
-                        for atom in mol:
-                            atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx]) - hbox))
-                            atom_idx += 1
-                        # AB: keep original atom-wise PBC intact
-                        mol.refresh()  # box=scaledBox)
-                else:
-                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
-                          f"not in {self.res_names}")
-            # self._molsys.refresh()
-
+        self._molsys = (FrameMolSys(frame = frame,
+                                    shift_flag = self._molsys_shift_flag,
+                                    rnames = self.res_names,
+                                    molsets = self.molsys.items).update_molsys(
+                                    is_MolPBC = is_MolPBC,
+                                    tryMassElems = self.tryMassElems,
+                                    lscale = lscale)
+                       )
         return self._molsys
-    # end of update_molsys()
+
+    #     cbox = None
+    #     hbox = Vec3(0.0, 0.0, 0.0)
+    #     if frame.cell_params:
+    #         if not frame.cell_params.is_rectangular():
+    #             raise ValueError(f"Unsupported cell type (non-rectangular): "
+    #                              f"{frame.cell_params}")
+    #         cbox = frame.cell_params.get_dims()
+    #         bmax = max(cbox)
+    #         self._molsys.vbox = Vec3(*cbox)
+    #
+    #         # AB: set the flag for centering (or not) the system at the origin
+    #         # (in case it was not initially; do it only once!)
+    #
+    #         if self._molsys_shift_flag > 0:
+    #             hbox = 0.5*Vec3(*cbox)
+    #         elif self._molsys_shift_flag == 0:
+    #             # cord_min = min(np.reshape(frame.coordinates,(frame.coordinates.size)))
+    #             cmins, cmaxs, cdims = Frame.min_max_dims(frame.coordinates)
+    #             print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+    #
+    #             # AB: Any scenario where applying PBC atom-wise would be necessary - ???
+    #             # if any( ( cdim - cbox[ic] > TINY ) for ic, cdim in enumerate(cdims) ):
+    #             #     # raise RuntimeWarning(f"Max coordinate separation > "
+    #             #     print(f"WARNING: Max coordinate separation > "
+    #             #           f"the corresponding cell size! - Applying PBC to atoms ... "
+    #             #           f"{frame.coordinates.shape}\n")
+    #             #     ncoords = 0
+    #             #     npbcatm = 0
+    #             #     noutbox = 0
+    #             #     hbox = 0.5*Vec3(*cbox)
+    #             #     for fcoords in frame.coordinates:
+    #             #         frcds = Vec3(*fcoords) - hbox
+    #             #         # Applying PBC puts the cell center at the origin
+    #             #         fcrds = pbc_rect(fcrds, Vec3(*cbox))
+    #             #         if any((abs(fcrd) - cbox[icr] * 0.5 > TINY)
+    #             #                for icr, fcrd in enumerate(fcrds)):
+    #             #             noutbox += 1
+    #             #         if any((abs(fcrd - fcoords[icr]) > TINY)
+    #             #                for icr, fcrd in enumerate(frcds)):
+    #             #             npbcatm += 1
+    #             #         fcoords = frcds
+    #             #         ncoords += 1
+    #             #     print(f"Number of atoms put back: "
+    #             #           f"{npbcatm} / {ncoords} ({noutbox} missed)")
+    #             #     cmins, cmaxs, cdims = Frame.min_max_dims(frame.coordinates)
+    #             #     print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+    #             # if min(cmins) > -TINY:
+    #             if max(cmaxs) > 0.75*bmax:
+    #                 hbox = 0.5*Vec3(*cbox)
+    #                 self._molsys_shift_flag = 1
+    #                 print(f"Centering the system at the origin is ON (required)\n")
+    #             else:
+    #                 hbox = Vec3(0.0, 0.0, 0.0)
+    #                 self._molsys_shift_flag = -1
+    #                 print(f"Centering the system at the origin is OFF (unnecessary)\n")
+    #     else:
+    #         raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
+    #
+    #     # try to assign atom masses to their elements' masses
+    #     if self.tryMassElems:
+    #         self._molsys.setMassElems()
+    #
+    #     # is_update_all  = ('ALL' in self.res_names or
+    #     #                   'All' in self.res_names or
+    #     #                   'all' in self.res_names )
+    #
+    #     if is_MolPBC:
+    #         print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
+    #               f"box shift = {hbox}")
+    #         atom_idx  = 0
+    #         scaledBox = lscale*(Vec3(*cbox))
+    #         for molset in self._molsys.items:
+    #             # AB: Only keep a subset of molecules
+    #             # if is_update_all or molset.items[0].name in self.res_names:
+    #             if molset.items[0].name in self.res_names:
+    #                 for mol in molset:
+    #                     for atom in mol:
+    #                         atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx])-hbox))
+    #                         atom_idx += 1
+    #                     # make molecule whole, update COM & COG
+    #                     # and re-apply PBC molecule-wise
+    #                     mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
+    #             else:
+    #                 print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+    #                       f"not in {self.res_names}")
+    #
+    #         # self._molsys.refresh()
+    #     else:
+    #         print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
+    #               f"box shift = {hbox}")
+    #         atom_idx  = 0
+    #         scaledBox = lscale*(Vec3(*cbox))
+    #         for molset in self._molsys.items:
+    #             # AB: Only keep a subset of molecules
+    #             # if is_update_all or molset.items[0].name in self.res_names:
+    #             if molset.items[0].name in self.res_names:
+    #                 for mol in molset:
+    #                     for atom in mol:
+    #                         atom.setRvec(lscale*(Vec3(*frame.coordinates[atom_idx]) - hbox))
+    #                         atom_idx += 1
+    #                     # AB: keep original atom-wise PBC intact
+    #                     mol.refresh()  # box=scaledBox)
+    #             else:
+    #                 print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+    #                       f"not in {self.res_names}")
+    #         # self._molsys.refresh()
+    #
+    #     return self._molsys
+    # # end of update_molsys()
 
     def read_header(self, is_close: bool = False) -> None:
         """
@@ -1474,7 +1492,7 @@ class DCDTrajectory(Trajectory):
 
     @timing
     def get_dim_stats(self, idim: int = 0) -> Dict[str, float]:
-        dims = [frame.cell_params.get_dimensions()[idim]
+        dims = [frame.cell_params.get_dims()[idim]
                 for frame in self._frames]
         return {
             "avr": float(np.mean(dims)),
@@ -1486,7 +1504,7 @@ class DCDTrajectory(Trajectory):
 
     @timing
     def get_dims_stats(self) -> Dict[str, float]:
-        dims = [frame.cell_params.get_dimensions() for frame in self._frames]
+        dims = [frame.cell_params.get_dims() for frame in self._frames]
         return {
             "avr": float(np.mean(dims)),
             "std": float(np.std(dims)),

@@ -385,7 +385,7 @@ if [ "$n_popc" -eq 140 ] && [ "$n_dmpc" -eq 60 ]; then
       else
         echo
         echo "TEST PASSED"
-        rm random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb
+      #  rm random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb // VL: already removed with mv to ref
         rm input-dump.yaml
         rm shape.log
         rm POPC-DMPC_monolayer.psf

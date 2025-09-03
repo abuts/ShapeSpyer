@@ -173,9 +173,16 @@ class Layer(object):
             elif isinstance(self.frcs, list):
                 frcs = self.frcs
             print(f"\nNOTE: The given list of fractions: {self.frcs}")
-            # If frcs is nested, flatten it
+            # If frcs is nested as [[frcs1, frcs2]], flatten it   
             if self.frcs and isinstance(self.frcs[0], list):
                 frcs = self.frcs[0]
+            # If the list is flattened, re-compose it into top (first half) and bottom (second half)
+            if len(mols_inp) == len(frcs) // 2: 
+                half = len(frcs) // 2
+                frcs_upper = [frc * 2 for frc in frcs[0:half]]
+                frcs_lower = [frc * 2 for frc in frcs[half:len(frcs)]] 
+            else: # if there is same composition for top and bottom
+                frcs_upper = frcs_lower = frcs
 
         # zsep == 0 => default (dmin) separation between 'interior' atoms
         # zsep > 0  => separation between 'exterior' atoms (exposed to solution)
@@ -265,11 +272,11 @@ class Layer(object):
                 # AB: this works in general:
                 # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
 
-        print(f"\nNOTE: Fractions in leaflet 1: {frcs}")
+        print(f"\nNOTE: Fractions in leaflet 1: {frcs_upper}")
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs_upper)
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
@@ -299,7 +306,7 @@ class Layer(object):
 
         # create second layer
         # AB: this relies on full inversion:
-        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs_lower)
 
         # AB: this works in general:
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)

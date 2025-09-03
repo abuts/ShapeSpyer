@@ -538,17 +538,17 @@ class DCDTrajectory(Trajectory):
                 self._cell_params.alpha = 90.0
                 self._cell_params.beta  = 90.0
                 self._cell_params.gamma = 90.0
-                self._cell_params.time = 0.0
+                self._cell_params.stime = 0.0
             elif npars == 6:
                 self._cell_params.alpha = cell_pars[3]
                 self._cell_params.beta  = cell_pars[4]
                 self._cell_params.gamma = cell_pars[5]
-                self._cell_params.time = 0.0
+                self._cell_params.stime = 0.0
             elif npars == 7:
                 self._cell_params.alpha = cell_pars[3]
                 self._cell_params.beta = cell_pars[4]
                 self._cell_params.gamma = cell_pars[5]
-                self._cell_params.time = cell_pars[6]
+                self._cell_params.stime = cell_pars[6]
             else:
                 raise ValueError(f"CellParameters input length = {cell_pars}, "
                                  f"must have exactly 3 or 6 cell elements "
@@ -560,7 +560,7 @@ class DCDTrajectory(Trajectory):
             self._cell_params.alpha = 90.0
             self._cell_params.beta  = 90.0
             self._cell_params.gamma = 90.0
-            self._cell_params.time = 0.0
+            self._cell_params.stime = 0.0
         else:
             raise ValueError(f"CellParameters invalid input type = {type(cell_pars)}!"
                              f"Must be either dict, list, np.ndarray or Vec3 instance")
@@ -758,8 +758,8 @@ class DCDTrajectory(Trajectory):
     #     cbox = None
     #     hbox = Vec3(0.0, 0.0, 0.0)
     #     if frame.cell_params:
-    #         if not frame.cell_params.is_rectangular():
-    #             raise ValueError(f"Unsupported cell type (non-rectangular): "
+    #         if not frame.cell_params.is_orthorhombic():
+    #             raise ValueError(f"Unsupported cell type (non-orthorhombic): "
     #                              f"{frame.cell_params}")
     #         cbox = frame.cell_params.get_dims()
     #         bmax = max(cbox)
@@ -1901,7 +1901,7 @@ class DLMHISTORYTrajectory(Trajectory):
 
         # Write unit cell parameters
         cp = frame.cell_params
-        fout.write(struct.pack(f"{endian_prefix}{real_write}", cp.time))
+        fout.write(struct.pack(f"{endian_prefix}{real_write}", cp.stime))
         fout.write(struct.pack(f"{endian_prefix}i", self._number_of_atoms))
         cell_array = [cp.a, cp.b, cp.c, 0.0, 0.0, 0.0]
         fout.write(struct.pack(f"{endian_prefix}6{real_write}", *cell_array))
@@ -2160,7 +2160,7 @@ class DLMHISTORYTrajectory(Trajectory):
         real_read = endian_prefix+"f" if self._is_single_prec else endian_prefix+"d"
 
         # Read frame header data: time, number of atoms (ignored), cell size, shift due to shear (ignored here)
-        time = float(np.fromfile(self._fio, dtype = np.dtype(real_read), count = 1)[0])
+        stime = float(np.fromfile(self._fio, dtype = np.dtype(real_read), count = 1)[0])
         _ = int(np.fromfile(self._fio, dtype = np.dtype(f"{endian_prefix}i"), count = 1)[0])
         a, b, c, _, _, _ = np.fromfile(self._fio, dtype = np.dtype(real_read), count = 6)
 
@@ -2169,7 +2169,7 @@ class DLMHISTORYTrajectory(Trajectory):
         beta = 90.0
         gamma = 90.0
 
-        return CellParameters(a, b, c, alpha, beta, gamma, time)
+        return CellParameters(a, b, c, alpha, beta, gamma, stime)
 
     def _read_coordinates(self) -> np.ndarray:
         """
@@ -2445,15 +2445,15 @@ class DLPHISTORYTrajectory(Trajectory):
         # (assign first frame time if not already done so and timestep to 1ps if not known)
 
         if self._first_time == None:
-            self._first_time = cp.time
+            self._first_time = cp.stime
             self._atom_disp = np.zeros(self._number_of_atoms, 3)
 
         if self._time_step == None:
             self._time_step = 1.0
 
-        nstep = self._first_step + (cp.time - self._first_time) // self._time_step
+        nstep = self._first_step + (cp.stime - self._first_time) // self._time_step
 
-        fout.write('timestep{0:10d}{1:10d}{2:2d}{3:2d}{4:20.6f}{5:20.6f}\n'.format(nstep, self._number_of_atoms, self._trajectory_key, self._periodic_key, self._time_step, cp.time))
+        fout.write('timestep{0:10d}{1:10d}{2:2d}{3:2d}{4:20.6f}{5:20.6f}\n'.format(nstep, self._number_of_atoms, self._trajectory_key, self._periodic_key, self._time_step, cp.stime))
         fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*a_cell))
         fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*b_cell))
         fout.write('{0:20.10f}{1:20.10f}{2:20.10f}            \n'.format(*c_cell))
@@ -2630,7 +2630,7 @@ class DLPHISTORYTrajectory(Trajectory):
         words = line.split()
 
         self._time_step = float(words[5])
-        time = float(words[6])
+        stime = float(words[6])
 
         # Read off first timestep number and time for first frame
 
@@ -2638,7 +2638,7 @@ class DLPHISTORYTrajectory(Trajectory):
             self._first_step = int(words[1])
 
         if self._first_time == None:
-            self._first_time = time
+            self._first_time = stime
 
         # Read cell data for frame: simulation box size in unit cell vectors
 
@@ -2659,7 +2659,7 @@ class DLPHISTORYTrajectory(Trajectory):
             a = b = c = 0.0
             alpha = beta = gamma = 90.0
 
-        return CellParameters(a, b, c, alpha, beta, gamma, time)
+        return CellParameters(a, b, c, alpha, beta, gamma, stime)
 
     def _read_coordinates(self) -> np.ndarray:
         """

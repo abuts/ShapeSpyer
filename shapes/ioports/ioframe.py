@@ -53,8 +53,8 @@ class CellParameters:
         Angle between a and c vectors (degrees)
     gamma : float
         Angle between a and b vectors (degrees)
-    time : float
-        Time of current frame (frame number for DCD, in ps in DL_POLY,
+    stime : float
+        Simulation time of current frame (frame number for DCD, in ps in DL_POLY,
         in DPD time units for DL_MESO_DPD)
     populated : bool
         Flag indicating if CellParameters object has been populated {False*}
@@ -62,11 +62,30 @@ class CellParameters:
     a: float = 0.0
     b: float = 0.0
     c: float = 0.0
-    alpha: float = 0.0
-    beta: float = 0.0
-    gamma: float = 0.0
-    time: float = 0.0
+    alpha: float = 90.0
+    beta: float = 90.0
+    gamma: float = 90.0
+    stime: float = 0.0
     populated = False
+
+    def __repr__(self) -> str:
+        """
+        String representation of CellParameters.
+
+        Returns
+        -------
+        str
+            CellParameters details.
+        """
+        return (f"\nCellParameters("
+                f"a = {round(self.a, 3)}, "
+                f"b = {round(self.b, 3)}, "
+                f"c = {round(self.b, 3)};"
+                f"alpha = {round(self.alpha, 3)}, "
+                f"beta  = {round(self.beta,  3)}, "
+                f"gamma = {round(self.gamma, 3)}; "
+                f"time  = {round(self.stime, 5)}"
+                f")")
 
     def validate(self, be_verbose: bool = False) -> None:
         """
@@ -86,7 +105,7 @@ class CellParameters:
         if any(not 0.0 <= angle <= 180.0 for angle in [self.alpha, self.beta, self.gamma]):
             raise ValueError("Angles must be between 0 and 180 degrees.")
 
-        if self.time < 0.0:
+        if self.stime < 0.0:
             raise ValueError("Cell time must be positive.")
 
         if not self.populated:
@@ -98,21 +117,84 @@ class CellParameters:
     def get_dims(self):
         return (self.a, self.b, self.c)
 
+    def dims_from_vec(self, vdims: Vec3 = None):
+        self.a = vdims[0]
+        self.b = vdims[1]
+        self.c = vdims[2]
+
     def get_angles(self):
         return (self.alpha, self.beta, self.gamma)
 
-    def is_rectangular(self):
-        angles = self.get_angles()
-        orthos = (90.0, 90.0, 90.0)
+    def angs_from_vec(self, vangs: Vec3 = None):
+        self.alpha = vangs[0]
+        self.beta  = vangs[1]
+        self.gamma = vangs[2]
+
+    def is_proper(self):
+        dims_zeros = not np.any(np.array(self.get_dims()))
+        angs_zeros = not np.any(np.array(self.get_angles()))
+        return not ( dims_zeros and angs_zeros )
+
+    def is_orthorhombic(self):
+        angles = np.array(self.get_angles())
+        orthos = np.array([90.0, 90.0, 90.0])
         return all(np.isclose(angles, orthos, atol=TINY))
 
     def get_time(self):
-        return self.time
+        return self.stime
+
+    def get_volume(self) -> float:
+        """
+        Calculate the cell volume.
+
+        Returns
+        -------
+        float
+            Cell volume
+        """
+        if self.populated:
+            if self.is_orthorhombic():
+                volume = self.a * self.b * self.c
+            else:
+                volume = (
+                    self.a * self.b * self.c *
+                    np.sqrt(
+                        1
+                        - np.cos(np.radians(self.alpha)) ** 2
+                        - np.cos(np.radians(self.beta)) ** 2
+                        - np.cos(np.radians(self.gamma)) ** 2
+                        + 2
+                        * np.cos(np.radians(self.alpha))
+                        * np.cos(np.radians(self.beta))
+                        * np.cos(np.radians(self.gamma))
+                    )
+                )
+        else:
+            volume = 0.0
+            print("CellParameters.get_volume(): WARNING: CellParameters not populated yet.")
+        return float(volume)
+
+    def from_P1_vecs(self,
+                     vdims: Vec3 = None,
+                     vangs: Vec3 = None,
+                     ctime: float = 0.0
+                    ) -> None:
+        self.dims_from_vec(vdims)
+        self.angs_from_vec(vangs)
+        if ctime > TINY:
+            self.stime = ctime
+        self.populated = True
+        # self.a = vdims[0]
+        # self.b = vdims[1]
+        # self.c = vdims[2]
+        # self.alpha = vangs[0]
+        # self.beta  = vangs[1]
+        # self.gamma = vangs[2]
 
     def from_matrix(self,
-                             cell_matrix: np.ndarray = None,
-                             check_ortho: bool = False,
-                             ) -> None:
+                    cell_matrix: list[Vec3] | np.ndarray = None,
+                    check_ortho: bool = False,
+                    ) -> None:
         """
         Create instance of CellParameters from cell matrix representation.
 
@@ -135,9 +217,15 @@ class CellParameters:
 
         # assume 1D matrix of 9 or 10 floats
         cm = cell_matrix
-        if isinstance(cell_matrix, list):
-            mtrx = [ np.array(vec) for vec in cell_matrix ]
-            cm = np.array(mtrx).flatten()
+        if isinstance(cm, list):
+            if len(cm) == 4:
+                if isinstance(cm[3], float):
+                    self.stime = cm.pop(3)
+                else:
+                    raise ValueError(f"Incorrect value for time: {cm[3]} (not a float) "
+                                     f"in the input cell matrix: {cm}")
+            mtrx = np.array([ np.array(vec) for vec in cell_matrix ])
+        cm = mtrx.flatten()
 
         # calculate cell dimensions
         ca = np.sqrt(cm[0]**2 + cm[1]**2 + cm[2]** 2)
@@ -156,9 +244,9 @@ class CellParameters:
         self.alpha = Rad2Degs * np.acos(calpha)
         self.beta  = Rad2Degs * np.acos(cbeta)
         self.gamma = Rad2Degs * np.acos(cgamma)
-        self.time = 0.0
+        self.stime = 0.0
         if len(cm) == 10:
-            self.time = cm[9]
+            self.stime = cm[9]
         self.populated = True
 
         if check_ortho:
@@ -185,16 +273,16 @@ class CellParameters:
             # calculate the cell volume
             cvol = abs(cm[0] * bxc1 + cm[1] * bxc2 + cm[2] * bxc3)
 
-            # check for orthogonality of the cell vectors
+            # check for sanity of the volume calculation
             cabc = self.a * self.b * self.c
             if abs(cabc - cvol) > TINY:
                 raise ValueError(f"ERROR: The cell is not orthorhombic: "
                                  f"a*b*c = {cabc} "
                                  f"=?= {cvol} (cell volume)!")
-                print(f"\nNOTE: The cell is not orthorhombic: abc = {cabc} "
-                      f"=?= {cvol} (cell volume)")
+                # print(f"\nNOTE: The cell is not orthorhombic: abc = {cabc} "
+                #       f"=?= {cvol} (cell volume)")
 
-    def to_matrix(self) -> np.ndarray:
+    def to_matrix(self, as_nda: bool = False) -> list[Vec3] | np.ndarray:
         # AB: getting the cell matrix from the cell dimensions and angles
         # in the triclinic space group P1.
 
@@ -219,8 +307,11 @@ class CellParameters:
         avec = Vec3(a, 0.0, 0.0)
         bvec = Vec3( b * cg, b * sg, 0.0 )
         cvec = Vec3( c * cb, c * abg, c * np.sqrt(sb**2 - abg**2) )
-        print(f"\nThe cell converted to matrix -> {[avec, bvec, cvec]}")
-        return [avec, bvec, cvec]
+        cmatrix = [avec, bvec, cvec]
+        if as_nda:
+            cmatrix = np.array([ np.array(vec) for vec in cmatrix])
+        print(f"\nThe cell converted to matrix -> {cmatrix}")
+        return cmatrix  # [avec, bvec, cvec]
 
     def to_dict(self) -> Dict[str, float]:
         """
@@ -238,7 +329,7 @@ class CellParameters:
             'alpha': float(round(self.alpha, 12)),
             'beta': float(round(self.beta, 12)),
             'gamma': float(round(self.gamma, 12)),
-            'time': float(round(self.time, 12)),
+            'time': float(round(self.stime, 12)),
         }
 
     @classmethod
@@ -534,8 +625,8 @@ class FrameMolSys(object):
         cbox = None
         hbox = Vec3(0.0, 0.0, 0.0)
         if self.frame.cell_params:
-            if not self.frame.cell_params.is_rectangular():
-                raise ValueError(f"Unsupported cell type (non-rectangular): "
+            if not self.frame.cell_params.is_orthorhombic():
+                raise ValueError(f"Unsupported cell type (non-orthorhombic): "
                                  f"{self.frame.cell_params}")
             cbox = self.frame.cell_params.get_dims()
             bmax = max(cbox)
@@ -713,17 +804,17 @@ class DCDFrame(Frame):
                 self._cell_params.alpha = 90.0
                 self._cell_params.beta  = 90.0
                 self._cell_params.gamma = 90.0
-                self._cell_params.time = 0.0
+                self._cell_params.stime = 0.0
             elif npars == 6:
                 self._cell_params.alpha = cell_pars[3]
                 self._cell_params.beta  = cell_pars[4]
                 self._cell_params.gamma = cell_pars[5]
-                self._cell_params.time = 0.0
+                self._cell_params.stime = 0.0
             elif npars == 7:
                 self._cell_params.alpha = cell_pars[3]
                 self._cell_params.beta = cell_pars[4]
                 self._cell_params.gamma = cell_pars[5]
-                self._cell_params.time = cell_pars[6]
+                self._cell_params.stime = cell_pars[6]
             else:
                 raise ValueError(f"CellParameters input length = {cell_pars}, "
                                  f"must have exactly 3 or 6 cell elements "
@@ -735,7 +826,7 @@ class DCDFrame(Frame):
             self._cell_params.alpha = 90.0
             self._cell_params.beta  = 90.0
             self._cell_params.gamma = 90.0
-            self._cell_params.time = 0.0
+            self._cell_params.stime = 0.0
         else:
             raise ValueError(f"CellParameters invalid input type = {type(cell_pars)}!"
                              f"Must be either dict, list, np.ndarray or Vec3 instance")
@@ -961,7 +1052,7 @@ class DLMFrame(Frame):
 
         # Cell parameters
         cp = self._cell_params
-        print(f"\nFrame time = {cp.time:.3f}")
+        print(f"\nFrame time = {cp.stime:.3f}")
         print("\nUnit Cell Parameters:")
         print(f"a = {cp.a:.3f}")
         print(f"b = {cp.b:.3f}")
@@ -1129,7 +1220,7 @@ class DLPFrame(Frame):
         # Cell parameters
         cp = self._cell_params
         print("\nUnit Cell Parameters:")
-        print(f"\nFrame time = {cp.time:.3f}")
+        print(f"\nFrame time = {cp.stime:.3f}")
         print(f"a = {cp.a:.3f}")
         print(f"b = {cp.b:.3f}")
         print(f"c = {cp.c:.3f}")

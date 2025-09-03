@@ -405,6 +405,31 @@ class ReaderHandler:
         self.mols_in: list[MoleculeSet] = []
         logger.debug(f"Created {self.mols_in} - empty input list of species")
 
+    def _read_sxyz(self, dfinp: str):
+        # TODO: REFACTOR in new style:
+        # TODO: object lists to replace arrays
+        # TODO: reading template molecules for each species from separate files
+
+        # atms_inp = []
+        # atms_inp.append([])
+        # axyz_inp = []
+        # axyz_inp.append([] * 3)
+        # atms_out = []
+        # atms_out.append([])
+        # axyz_out = []
+        # axyz_out.append([] * 3)
+
+        atms_inp = []
+        atms_inp.append([])
+        axyz_inp = []
+        axyz_inp.append([] * 3)
+        logger.info(
+            f"Created atms_inp of {len(atms_inp)} item(s) & axyz_inp of "
+            "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}\n"
+        )
+
+        read_mol_xyz(dfinp, atms_inp, axyz_inp)
+
     def _read_sgro(
             self, 
             dfinp: str, 
@@ -432,35 +457,42 @@ class ReaderHandler:
 
         logger.debug(f"Read-in GRO box:{self.cell}\n")
 
-    def _read_sxyz(self, dfinp: str):
-        # TODO: REFACTOR in new style:
-        # TODO: object lists to replace arrays
-        # TODO: reading template molecules for each species from separate files
-
-        # atms_inp = []
-        # atms_inp.append([])
-        # axyz_inp = []
-        # axyz_inp.append([] * 3)
-        # atms_out = []
-        # atms_out.append([])
-        # axyz_out = []
-        # axyz_out.append([] * 3)
-
-        atms_inp = []
-        atms_inp.append([])
-        axyz_inp = []
-        axyz_inp.append([] * 3)
-        logger.info(
-            f"Created atms_inp of {len(atms_inp)} item(s) & axyz_inp of "
-            "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}\n"
-        )
-
-        read_mol_xyz(dfinp, atms_inp, axyz_inp)
-
-    def _read_config(
+    def _read_spdb(
             self, 
             dfinp: str, 
             mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale=0.1
+        ) -> None:
+        fpdb = iopdb.pdbFile(dfinp)
+
+        read_in_box = []
+        fpdb.readInMols(
+            mols=self.mols_in,
+            box=read_in_box,
+            resnames=mol_names,
+            resids=mol_ids,
+            lenscale=lenscale,
+        )
+        if read_in_box:
+            self.cell.dims_from_vec(Vec3(*read_in_box[:3]))
+            #self.cell.from_P1_vecs(Vec3(*read_in_box), Vec3(90.0, 90.0, 90.0), 0.0)
+            # print(f"NOTE: The cell dimensions read in: "
+            #       f"Box = {read_in_box} -> {self.cell}\n")
+        else:
+             print(f"NOTE: The cell dimensions were not read in: "
+                   f"Box = {read_in_box} -> {self.cell}\n"
+                   f"(will be set to the structure bounds + solvation buffer)\n")
+             #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
+
+        logger.debug(f"Read-in PDB box:{self.cell}\n")
+        # AB: Now the coords are rescaled upon reading from PDB file
+        # AB: no further rescaling is necessary!
+
+    def _read_config(
+            self,
+            dfinp: str,
+            mol_names: tuple[str, ...],
             lenscale: float
         ) -> None:
         # MS: currently assumes entire CONFIG file contains a single template molecule
@@ -497,9 +529,9 @@ class ReaderHandler:
         logger.debug(f"Read-in CONFIG box:{self.cell}\n")
 
     def _read_field(
-            self, 
-            dfinp: str, 
-            mol_names: tuple[str, ...], 
+            self,
+            dfinp: str,
+            mol_names: tuple[str, ...],
             lenscale: float
         ) -> None:
         # MS: reads DL_MESO FIELD file to find template molecule
@@ -528,61 +560,6 @@ class ReaderHandler:
              #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
 
         logger.debug(f"Read-in FIELD box:{self.cell}\n")
-
-    def _read_spdb(
-            self, 
-            dfinp: str, 
-            mol_names: tuple[str, ...], 
-            mol_ids: tuple[int, ...], 
-            lenscale=0.1
-        ) -> None:
-        fpdb = iopdb.pdbFile(dfinp)
-
-        read_in_box = []
-        fpdb.readInMols(
-            mols=self.mols_in,
-            box=read_in_box,
-            resnames=mol_names,
-            resids=mol_ids,
-            lenscale=lenscale,
-        )
-        if read_in_box:
-            self.cell.dims_from_vec(Vec3(*read_in_box[:3]))
-            #self.cell.from_P1_vecs(Vec3(*read_in_box), Vec3(90.0, 90.0, 90.0), 0.0)
-            # print(f"NOTE: The cell dimensions read in: "
-            #       f"Box = {read_in_box} -> {self.cell}\n")
-        else:
-             print(f"NOTE: The cell dimensions were not read in: "
-                   f"Box = {read_in_box} -> {self.cell}\n"
-                   f"(will be set to the structure bounds + solvation buffer)\n")
-             #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
-
-        logger.debug(f"Read-in PDB box:{self.cell}\n")
-
-        # AB: Now the coords are rescaled upon reading from PDB file
-        # AB: no further rescaling is necessary!
-
-        # MS: automatically rescales positions and box size from angstroms to nm
-        #     (removes restriction to only use PDB files for bilayers)
-
-        # if ishape != 8:  # AB: any better solution?
-        #    options.shape.dmin *= 10.0
-        #    rmin *= 10.0
-
-        #     for mols in mols_in:
-        #         for mol in mols:
-        #             for atm in mol.items:
-        #                 atm.setRvec(atm.getRvec()*0.1)
-        #     if isinstance(box.dims, list) and len(box.dims) > 2:
-        #         box.dims[0] *= 0.1
-        #         box.dims[1] *= 0.1
-        #         box.dims[2] *= 0.1
-        #         box.cbox = np.array(box.dims)
-        #         options.shape.inpbox = True
-        #         if not options.shape.inpbox:
-        #             box.dims[0] = 0.0
-        #             box.dims[1] = 0.0
-        #             box.dims[2] = 0.0
 
     def read_input(
             self, 
@@ -819,9 +796,7 @@ class StructurePlacer:
         logger.debug(f"MolSys final Rcog = {rcog + obox}\n")
 
         # self.cell.cbox = cbox
-        #self.cell.dims_from_vec(Vec3(cbox[0], cbox[1], cbox[2]))
         self.cell.dims_from_vec(Vec3(*list(cbox)))
-        #logger.debug(f"MolSys cbox after solvbuffer = {cbox}\n")
         logger.debug(f"MolSys cell after solvbuffer = {self.cell}\n")
 
 
@@ -1146,6 +1121,7 @@ class Generator:
 
         self.options.shape.slv_buff = 0.0
         self.cell.dims_from_vec(Vec3(xmax - xmin, ymax - ymin, zmax - zmin))
+        logger.debug(f"MolSys cell upon setup = {self.cell}\n")
 
     def _gen_ball(self, ovec: Vec3) -> None:
         shape = Ball(

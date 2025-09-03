@@ -14,7 +14,7 @@ cdict = {
         'alpha': 90.0,
         'beta': 90.0,
         'gamma': 90.0,
-        'time': 0.0,
+        'stime': 0.0,
         }
 
 cpars = CellParameters().from_dict(cdict)

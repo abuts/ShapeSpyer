@@ -8,6 +8,7 @@ SDS
 PDB
 CG
 
+removed './tests_diff.log'
 In CONFIG-dlp : running tests...
 > ./tests.bsh  > ./tests.txt 2>&1
 DONE in CONFIG-dlp - PASSED...

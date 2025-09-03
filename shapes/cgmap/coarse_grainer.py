@@ -209,9 +209,11 @@ class CoarseGrainer(object):
                     # Write initial structure
                     out_is_gro = ref_cg_out.endswith(".gro")
                     if out_is_gro:
-                        self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                        # self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                        self._write_output(cg_molsys, cell_params, ref_cg_out, 0.1)
                     else:
-                        self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+                        # self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+                        self._write_output(cg_molsys, cell_params, ref_cg_out, 1.0)
 
                 frame = self._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
@@ -288,17 +290,34 @@ class CoarseGrainer(object):
 
         print(f"Reading residues {res_names} from file {fpath_inp}...")
 
-        success = reader.readInMols(
-            remarks, molsets, readbox,
-            resnames=res_names, # list(self.mapper.get_all_residues()),
-            resids=(0,),
-            lenscale=lscale_inp,
-        ) if reader else False
+        read_data = {
+            "header": remarks,
+            "simcell": CellParameters(),  # self.cell,
+            "molsinp": molsets,
+            "resnames": res_names,
+            "resids": (0,),
+            "lscale": lscale_inp,
+        }
+        success = reader.readInMols( read_data ) if reader else False
+
+        # success = reader.readInMols(
+        #     remarks, molsets, readbox,
+        #     resnames=res_names, # list(self.mapper.get_all_residues()),
+        #     resids=(0,),
+        #     lenscale=lscale_inp,
+        # ) if reader else False
 
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
 
-        vbox = Vec3(*readbox[:3])
+        # readbox = list(read_data["simcell"].dims())
+        # readbox.extend(list(read_data["simcell"].angles()))
+
+        vbox = read_data["simcell"].dims_vec()
+        print(f"coarse_grain_structure(): Read in vbox = {vbox} based on"
+              f"{read_data} ...")
+
+        # vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
         print(f"coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
@@ -319,7 +338,8 @@ class CoarseGrainer(object):
             #     lscale_out = 0.1 if out_is_gro else 1.0
             # else:
             #     lscale_out = 0.1 if out_is_gro else 1.0
-            self._write_output(cg_molsys, readbox, fpath_out, lscale_out)
+            # self._write_output(cg_molsys, readbox, fpath_out, lscale_out)
+            self._write_output(cg_molsys, read_data["simcell"], fpath_out, lscale_out)
 
         return cg_molsys
     # end of CoarseGrainer.coarse_grain_structure()
@@ -445,7 +465,7 @@ class CoarseGrainer(object):
     @timing
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
-        box = Vec3(*cell_params.get_dims())  # list(cell_params.get_dims())
+        box = Vec3(*cell_params.dims())  # list(cell_params.get_dims())
         cg_coords = []
         for molset in cg_molsys.items:
             for mol in molset:
@@ -464,8 +484,12 @@ class CoarseGrainer(object):
     # end of CoarseGrainer._create_frame()
 
     def _write_output(self, cg_molsys: MolecularSystem,
-                      box: list, fpath_out: str, lscale_out: float) -> None:
-        box_out = box.copy()
+                      cell: CellParameters, fpath_out: str, lscale_out: float) -> None:
+                      #box: list, fpath_out: str, lscale_out: float) -> None:
+        # box_out = box.copy()
+        box_out = list(cell.dims())
+        box_out.extend(list(cell.angles()))
+        box = box_out.copy()
         if fpath_out.endswith(".gro"):
             writer  = groFile(fpath_out, fmode="w")
             box_out = box[:3].copy()

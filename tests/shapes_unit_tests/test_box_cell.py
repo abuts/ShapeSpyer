@@ -16,7 +16,7 @@ def dcdFrame() -> DCDFrame:  # .CellParameters:
             'alpha': 90.0,
             'beta': 90.0,
             'gamma': 90.0,
-            'time': 0.0,
+            'stime': 0.0,
             }
     coord = np.array([[0.0, 0.0, 0.0]])
     frame = DCDFrame(cell_parameters = CellParameters().from_dict(cdict),

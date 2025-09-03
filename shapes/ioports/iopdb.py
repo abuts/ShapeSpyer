@@ -84,17 +84,28 @@ class pdbFile(ioFile):
             sys.exit(1)
     # end of __init__()
 
-    def readInMols(self, rems: list = None, mols: list = None, box: list or Vec3 = None,
-                   resnames=(), resids=(), lenscale=1.0, is_close=True):
+    # def readInMols(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
+    #                resnames=(), resids=(), lenscale=1.0, is_close=True):
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+
+        rems = inp_data["header"]
+        mols = inp_data["molsinp"]
+        cell = inp_data["simcell"]
+        resnames = inp_data["resnames"]
+        resids = inp_data["resids"]
+        lenscale = inp_data["lscale"]
+
+        dims = cell.dims_vec()
+        angs = cell.dims_vec()
 
         if rems is None:
             rems = []
         elif not isinstance(rems, list):
             raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
-        if box is None:
-            box = []
-        elif not isinstance(box, list):
-            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if dims is None:
+            dims = []
+        elif not isinstance(dims, list):
+            raise TypeError(f"Invalid type for 'dims' list : {type(dims)}")
         if mols is None:
             mols = []
         elif not isinstance(mols, list):
@@ -128,17 +139,24 @@ class pdbFile(ioFile):
             if line[:5] == "CRYST":
                 nrems += 1
                 self._lnum += 1
-                lbox = line[6:].split()
-                # AB: make sure the box is an empty list
-                #box = []
-                # MS: convert box size (unit cube) from Angstroems to nm,
+                ldims = line[6:].split()
+                #print(f"\nReading CRYST1: {ldims}")
+                # AB: make sure the dims is an empty list
+                #dims = []
+                # MS: convert dims size (unit cube) from Angstroems to nm,
                 # MS: but keep angles in degrees
-                for lb in range(min(6,len(lbox))):
-                    box.append(float(lbox[lb])*(lenscale if lb < 3 else 1.0))
-                if len(lbox) > 6:
-                    lb = line.rfind(str(lbox[5])) + len(str(lbox[5]))
-                    box.append(line[lb:])
-                print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (box): '{box}'\n")
+                for lb in range(3):
+                    dims[lb] = float(ldims[lb]) * lenscale
+                    #dims.append(float(ldims[lb])*(lenscale if lb < 3 else 1.0))
+                #for lb in range(min(6,len(ldims))):
+                for lb in range(3):
+                    angs[lb] = float(ldims[lb+3])
+                    #dims.append(float(ldims[lb])*(lenscale if lb < 3 else 1.0))
+
+                # if len(ldims) > 6:
+                #     lb = line.rfind(str(ldims[5])) + len(str(ldims[5]))
+                #     dims.append(line[lb:])
+                print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (dims): '{dims}'\n")
                 line = self._fio.readline().rstrip()
                 isread = False
 
@@ -305,14 +323,29 @@ class pdbFile(ioFile):
             # sys.exit(4)
 
         if ierr == 0:
-            print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
+            print(f"{self.__class__.__name__}.readInMols(): "
+                  f"File '{self._fname}' successfully read: "
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
+
+        cell.dims_from_vec(dims)
+        cell.angs_from_vec(angs)
+        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+        #       f"-> proper: {cell.is_proper()}; "
+        #       f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # print(f"\n{self.__class__.__name__}.readInMols(): {cell}"
+            #       f"-> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+
+        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+
         if is_close:
             self.close()
         return (ierr == 0)
 #   end of readInMols(...)
 
-    def writeOutMols(self, rems: str or list = None, box: list or Vec3 or np.ndarray = None,
+    def writeOutMols(self, rems: str or list = None, dims: list or Vec3 or np.ndarray = None,
                      mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
     
@@ -320,10 +353,10 @@ class pdbFile(ioFile):
             rems = []
         elif not ( isinstance(rems, list) or isinstance(rems, str)):
             raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
-        if box is None:
-            box = []
-        elif not (isinstance(box, list) or isinstance(box, Vec3) or isinstance(box, np.ndarray)):
-            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if dims is None:
+            dims = []
+        elif not (isinstance(dims, list) or isinstance(dims, Vec3) or isinstance(dims, np.ndarray)):
+            raise TypeError(f"Invalid type for 'dims' list : {type(dims)}")
         if mols is None:
             mols = []
         elif not isinstance(mols, list):
@@ -377,23 +410,24 @@ class pdbFile(ioFile):
                         self._fio.write("HEADER    " + rems + "\n")
                         nlines += 1
 
-                    obox = box[:]
-                    if isinstance(obox, Vec3) or isinstance(obox, list) or isinstance(obox, np.ndarray):
+                    odims = dims[:]
+                    if isinstance(odims, Vec3) or isinstance(odims, list) or isinstance(odims, np.ndarray):
                         self._fio.write('CRYST1')
                         for i in range(3):
-                            obox[i] *= lenscale
-                        if len(obox) == 3:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*obox)) # + "\n")
+                            odims[i] *= lenscale
+                        if len(odims) == 3:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims)) # + "\n")
                             self._fio.write("  90.00  90.00  90.00 P 1           1\n")
-                        elif len(obox) == 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*obox[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*obox[3:6]))
-                        elif len(obox) > 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*obox[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*obox[3:6]))
-                            lend = ' '.join(obox[6:])
+                        elif len(odims) == 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*odims[3:6]))
+                            self._fio.write(" P 1           1\n")
+                        elif len(odims) > 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*odims[3:6]))
+                            lend = ' '.join(odims[6:])
                             self._fio.write(lend + "\n")
-                            #print(f"CRYST for {obox} : lend = {lend}")
+                            #print(f"CRYST for {odims} : lend = {lend}")
                         nlines += 1
                     rems = None
                 elif (resid < 10 or (resid < 100 and resid % 10 == 0) or

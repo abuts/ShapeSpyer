@@ -667,14 +667,28 @@ class DCDTrajectory(Trajectory):
         print(f"\nDCDTrajectory(): "
               f"Preparing to read species {res_names} from file {fpath_ref} ...\n")
 
-        success = ref_input.readInMols(
-            remarks, molsets, box,
-            resnames=tuple(res_names),
-            resids=(0,),
-        ) if ref_input else False
+        read_data = {
+            "header": remarks,
+            "simcell": CellParameters(),  # self.cell,
+            "molsinp": molsets,
+            "resnames": res_names,
+            "resids": (0,),
+            "lscale": 1.0,
+        }
+        success = ref_input.readInMols( read_data ) if ref_input else False
+
+        # success = ref_input.readInMols(
+        #     remarks, molsets, box,
+        #     resnames=tuple(res_names),
+        #     resids=(0,),
+        # ) if ref_input else False
 
         if not success:
             raise IOError(f"Failed to read reference configuration: {fpath_ref}")
+
+        vbox = read_data["simcell"].dims_vec()
+        print(f"read_ref_config(): Read in vbox = {vbox} based on"
+              f"{read_data} ...")
 
         self._molsys = MolSys(molsets=molsets)
 
@@ -688,19 +702,19 @@ class DCDTrajectory(Trajectory):
         stime = etime
         if ref_is_gro:
             # AB: here 'box' only contains 3 items (cell dimensions)
-            box_half = Vec3(*box[:3]) * 0.5
+            box_half = vbox * 0.5 # Vec3(*box[:3]) * 0.5
             self._molsys.moveBy(-box_half)
-            #self._molsys.getRvecsScaled(10.0)
-            box = Vec3(*box[:3]) * 10.0
-            self.cell_params = box
-            self._molsys.vbox = box.copy()
-            self._molsys.refreshScaled(rscale=10.0, box=box, isMolPBC=True)
+            vbox *= 10.0  # Vec3(*box[:3]) * 10.0
+            self.cell_params = read_data["simcell"]  # vbox  # box
+            self._molsys.vbox = vbox.copy()
+            self._molsys.refreshScaled(rscale=10.0, box=vbox, isMolPBC=True)
         else:
             # AB: here 'box' can contain more than 3 items (cell dimensions)
             # AB: e.g. 'CRYST' record in PDB file also contains 3 angles
-            self.cell_params = box
-            self._molsys.vbox = Vec3(*box[:3])
-            self._molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
+            self.cell_params = read_data["simcell"]  # box
+            self._molsys.vbox = vbox.copy()  # Vec3(*box[:3])
+            self._molsys.refresh(box=vbox, isMolPBC=True)
+            # self._molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
         etime = time.time()
         print(f"Elapsed time upon refreshing system: {etime-stime}\n")
 
@@ -1492,7 +1506,7 @@ class DCDTrajectory(Trajectory):
 
     @timing
     def get_dim_stats(self, idim: int = 0) -> Dict[str, float]:
-        dims = [frame.cell_params.get_dims()[idim]
+        dims = [frame.cell_params.dims()[idim]
                 for frame in self._frames]
         return {
             "avr": float(np.mean(dims)),
@@ -1504,7 +1518,7 @@ class DCDTrajectory(Trajectory):
 
     @timing
     def get_dims_stats(self) -> Dict[str, float]:
-        dims = [frame.cell_params.get_dims() for frame in self._frames]
+        dims = [frame.cell_params.dims() for frame in self._frames]
         return {
             "avr": float(np.mean(dims)),
             "std": float(np.std(dims)),
@@ -1574,7 +1588,8 @@ class DCDTrajectory(Trajectory):
                                 f"{cp.b:12.5f} "
                                 f"{cp.c:12.5f} "
                                 f"{cp.a*cp.b:12.5E} "
-                                f"{frame.get_volume():12.5E}\n")
+                                f"{cp.volume():12.5E}\n")
+                                #f"{frame.get_volume():12.5E}\n")
         else:
             volume = 0.0
             print("DCDTrajectory.save_cell_evolution(): Warning! "

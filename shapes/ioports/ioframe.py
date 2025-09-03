@@ -62,9 +62,9 @@ class CellParameters:
     a: float = 0.0
     b: float = 0.0
     c: float = 0.0
-    alpha: float = 90.0
-    beta: float = 90.0
-    gamma: float = 90.0
+    alpha: float = 0.0
+    beta: float = 0.0
+    gamma: float = 0.0
     stime: float = 0.0
     populated = False
 
@@ -80,7 +80,7 @@ class CellParameters:
         return (f"\nCellParameters("
                 f"a = {round(self.a, 3)}, "
                 f"b = {round(self.b, 3)}, "
-                f"c = {round(self.b, 3)};"
+                f"c = {round(self.c, 3)}; "
                 f"alpha = {round(self.alpha, 3)}, "
                 f"beta  = {round(self.beta,  3)}, "
                 f"gamma = {round(self.gamma, 3)}; "
@@ -114,36 +114,62 @@ class CellParameters:
                 print(f"CellParameters.validate(): Populated as {self}")
             return
 
-    def get_dims(self):
-        return (self.a, self.b, self.c)
-
     def dims_from_vec(self, vdims: Vec3 = None):
         self.a = vdims[0]
         self.b = vdims[1]
         self.c = vdims[2]
 
-    def get_angles(self):
-        return (self.alpha, self.beta, self.gamma)
+    def dims_from_nda(self, vdims: np.ndarray = None):
+        self.a = vdims[0]
+        self.b = vdims[1]
+        self.c = vdims[2]
+
+    def dims(self):
+        return (self.a, self.b, self.c)
+
+    def dims_vec(self):
+        return Vec3(*[self.a, self.b, self.c])
+
+    def dims_nda(self):
+        return np.array([self.a, self.b, self.c])
 
     def angs_from_vec(self, vangs: Vec3 = None):
         self.alpha = vangs[0]
         self.beta  = vangs[1]
         self.gamma = vangs[2]
 
+    def angs_from_nda(self, vangs: np.ndarray = None):
+        self.alpha = vangs[0]
+        self.beta  = vangs[1]
+        self.gamma = vangs[2]
+
+    def angles(self):
+        return (self.alpha, self.beta, self.gamma)
+
+    def angles_vec(self):
+        return Vec3(*[self.alpha, self.beta, self.gamma])
+
+    def angles_nda(self):
+        return np.array([self.alpha, self.beta, self.gamma])
+
+    def dims_nonzero(self) -> bool:
+        return np.all(self.dims_nda() > TINY)
+
+    def angs_nonzero(self) -> bool:
+        return np.all(self.angles_nda() > TINY)
+
     def is_proper(self):
-        dims_zeros = not np.any(np.array(self.get_dims()))
-        angs_zeros = not np.any(np.array(self.get_angles()))
-        return not ( dims_zeros and angs_zeros )
+        return self.dims_nonzero() and self.angs_nonzero()
 
     def is_orthorhombic(self):
-        angles = np.array(self.get_angles())
+        angles = np.array([self.alpha, self.beta, self.gamma]) #self.angles_nda()
         orthos = np.array([90.0, 90.0, 90.0])
         return all(np.isclose(angles, orthos, atol=TINY))
 
-    def get_time(self):
+    def sim_time(self):
         return self.stime
 
-    def get_volume(self) -> float:
+    def volume(self) -> float:
         """
         Calculate the cell volume.
 
@@ -171,7 +197,7 @@ class CellParameters:
                 )
         else:
             volume = 0.0
-            print("CellParameters.get_volume(): WARNING: CellParameters not populated yet.")
+            print("CellParameters.volume(): WARNING: CellParameters not populated yet.")
         return float(volume)
 
     def from_P1_vecs(self,
@@ -628,7 +654,7 @@ class FrameMolSys(object):
             if not self.frame.cell_params.is_orthorhombic():
                 raise ValueError(f"Unsupported cell type (non-orthorhombic): "
                                  f"{self.frame.cell_params}")
-            cbox = self.frame.cell_params.get_dims()
+            cbox = self.frame.cell_params.dims()
             bmax = max(cbox)
             self.molsys.vbox = Vec3(*cbox)
 

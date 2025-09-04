@@ -317,24 +317,22 @@ class Layer(object):
             if frcs is None or len(frcs) == 0:
                 frcs = [1.0 / len(mols_inp)] * len(mols_inp)
                 print(f"NOTE: using fractions (uniform): {frcs}\n")
-
-            #if frcs:
             else:
                 # ensure flat list
-                if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
-                    frcs = frcs[0]
+                # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
+                #     frcs = frcs[0]
                 print(f"NOTE: using fractions (given): {frcs}\n")
 
             # counts that sum exactly to total_mols
             mol_counts = [round(f * total_mols) for f in frcs]
-            #print(f"Initial mol.counts: {mol_counts}")
+            # print(f"Initial mol.counts: {mol_counts}")
             if mol_counts != total_mols:
                 while sum(mol_counts) < total_mols:
                     mol_counts[mol_counts.index(max(mol_counts))] += 1
-                #print(f"mol.counts upon plus: {mol_counts}")
+                # print(f"mol.counts upon plus: {mol_counts}")
                 while sum(mol_counts) > total_mols:
                     mol_counts[mol_counts.index(max(mol_counts))] -= 1
-                #print(f"mol.counts upon minus: {mol_counts}")
+                # print(f"mol.counts upon minus: {mol_counts}")
 
             # Create and shuffle a *full-monolayer* index list (not per-row)
             mol_choices = []

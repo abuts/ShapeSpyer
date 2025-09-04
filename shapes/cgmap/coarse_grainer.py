@@ -183,7 +183,6 @@ class CoarseGrainer(object):
                                     tryMassElems=True)
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
-                # print(f"Processing frame {iframe} with {len(molsets)} molsets...")
                 print(f"\nProcessing frame {iframe} for {len(res_names)} "
                       f"residues {res_names} ...\n")
 
@@ -465,7 +464,7 @@ class CoarseGrainer(object):
     @timing
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
-        box = Vec3(*cell_params.dims())  # list(cell_params.get_dims())
+        box = Vec3(*cell_params.dims())
         cg_coords = []
         for molset in cg_molsys.items:
             for mol in molset:
@@ -485,27 +484,27 @@ class CoarseGrainer(object):
 
     def _write_output(self, cg_molsys: MolecularSystem,
                       cell: CellParameters, fpath_out: str, lscale_out: float) -> None:
-                      #box: list, fpath_out: str, lscale_out: float) -> None:
-        # box_out = box.copy()
-        box_out = list(cell.dims())
-        box_out.extend(list(cell.angles()))
-        box = box_out.copy()
+
+        output_data = {
+            "header":  f"Coarse Grained {cg_molsys.name} System",
+            "molsout": cg_molsys.items,
+            "simcell": cell,
+            "lscale":  lscale_out,
+        }
+
         if fpath_out.endswith(".gro"):
             writer  = groFile(fpath_out, fmode="w")
-            box_out = box[:3].copy()
-            if (len(box) > 5 and
-                any( [ abs(ba - 90.0) > TINY for ba in box[3:6] ] )) :
-                    raise ValueError(f"Unsupported cell type with angles: "
-                                     f"{box[3:6]}")
         elif fpath_out.endswith(".pdb"):
             writer = pdbFile(fpath_out, fmode="w")
         else:
             raise ValueError("Unsupported output file format. Use .gro or .pdb files.")
 
-        remarks = f"Coarse Grained {cg_molsys.name} System"
-        success = writer.writeOutMols(
-            remarks, box_out, cg_molsys.items, lenscale=lscale_out
-        )
+        # remarks = f"Coarse Grained {cg_molsys.name} System"
+
+        success = writer.writeOutMols( output_data )
+        # success = writer.writeOutMols(
+        #     remarks, box_out, cg_molsys.items, lenscale=lscale_out
+        # )
         if not success:
             raise RuntimeError(f"Failed to write output file: {fpath_out}")
         writer.close()

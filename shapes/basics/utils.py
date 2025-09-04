@@ -317,11 +317,26 @@ class WriterHandler:
         if self.options.input.is_smiles:
             self.rem += " from SMILES"
 
-    def write_output(self, mols_out: list[MoleculeSet], box: CellParameters) -> None:
+    def write_output(self,
+                     mols_out: list[MoleculeSet] = None,
+                     cell: CellParameters = None,
+                     lenscale: float = 1.0,
+                     ) -> None:
         self._set_writer()
 
+        self.output_data = {
+            "header": self.rem,
+            "simcell": cell,
+            "molsout": mols_out,
+            "lscale": lenscale,
+        }
+
+        # AB: it seems lenscale has not been used for output here
+        # reconsider: it is more natural to rescale coordinates and box dimensions
+        # at writing time (i.e. at a single place in the code).
         if self.writer is not None:
-            self.writer.writeOutMols(self.rem, box.dims_nda(), mols_out)
+            #self.writer.writeOutMols(self.rem, box.dims_nda(), mols_out)
+            self.writer.writeOutMols(self.output_data)
             self.writer.close()
 
 
@@ -329,7 +344,7 @@ class ReaderHandler:
     def __init__(self):
         self.mols_in: list[MoleculeSet] = []
         logger.debug(f"Created {self.mols_in} - empty input list of species")
-        self.read_data = {
+        self.input_data = {
             "header": [],
             "simcell": CellParameters(),
             "molsinp": self.mols_in,
@@ -360,7 +375,6 @@ class ReaderHandler:
             f"Created atms_inp of {len(atms_inp)} item(s) & axyz_inp of "
             "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}\n"
         )
-
         read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
     def _read_sgro(
@@ -370,34 +384,14 @@ class ReaderHandler:
             mol_ids: tuple[int, ...],
         ) -> None:
         fgro = iogro.groFile(dfinp)
-        self.read_data["molsinp"]  = self.mols_in
-        self.read_data["resnames"] = mol_names
-        self.read_data["resids"]   = mol_ids
-        #self.read_data["lscale"]   = 1.0  # lenscale
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_names
+        self.input_data["resids"]   = mol_ids
+        #self.input_data["lscale"]   = 1.0  # lenscale
 
-        fgro.readInMols( self.read_data )
-        # print(f"NOTE: The data read in:\n{self.read_data}\n")
-
-        # read_in_box = []
-        # fgro.readInMols(
-        #     mols=self.mols_in,
-        #     dims=read_in_box,
-        #     resnames=mol_names,
-        #     resids=mol_ids,
-        # )
-        # read_in_box = self.read_data["simcell"].dims_vec()
-        # if read_in_box:
-        #     self.cell.dims_from_vec(Vec3(*read_in_box[:3]))
-        #     #self.cell.from_P1_vecs(Vec3(*read_in_box), Vec3(90.0, 90.0, 90.0), 0.0)
-        #     # print(f"NOTE: The cell dimensions read in: "
-        #     #       f"Box = {read_in_box} -> {self.cell}\n")
-        # else:
-        #      print(f"NOTE: The cell dimensions were not read in: "
-        #            f"Box = {read_in_box} -> {self.cell}\n"
-        #            f"(will be set to the structure bounds + solvation buffer)\n")
-        #      #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
-
-        logger.debug(f"Read-in GRO box:{self.read_data['simcell']}\n")
+        fgro.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in GRO box:{self.input_data['simcell']}\n")
 
     def _read_spdb(
             self, 
@@ -407,36 +401,14 @@ class ReaderHandler:
             lenscale=0.1
         ) -> None:
         fpdb = iopdb.pdbFile(dfinp)
-        self.read_data["molsinp"]  = self.mols_in
-        self.read_data["resnames"] = mol_names
-        self.read_data["resids"]   = mol_ids
-        self.read_data["lscale"]   = lenscale
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_names
+        self.input_data["resids"]   = mol_ids
+        self.input_data["lscale"]   = lenscale
 
-        fpdb.readInMols( self.read_data )
-        # print(f"NOTE: The data read in:\n{self.read_data}\n")
-
-        # read_in_box = []
-        # fpdb.readInMols(
-        #     mols=self.mols_in,
-        #     dims=read_in_box,
-        #     resnames=mol_names,
-        #     resids=mol_ids,
-        #     lenscale=lenscale,
-        # )
-        # if read_in_box:
-        #     self.cell.dims_from_vec(Vec3(*read_in_box[:3]))
-        #     #self.cell.from_P1_vecs(Vec3(*read_in_box), Vec3(90.0, 90.0, 90.0), 0.0)
-        #     # print(f"NOTE: The cell dimensions read in: "
-        #     #       f"Box = {read_in_box} -> {self.cell}\n")
-        # else:
-        #      print(f"NOTE: The cell dimensions were not read in: "
-        #            f"Box = {read_in_box} -> {self.cell}\n"
-        #            f"(will be set to the structure bounds + solvation buffer)\n")
-        #      #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
-
-        logger.debug(f"Read-in PDB box:{self.read_data['simcell']}\n")
-        # AB: Now the coords are rescaled upon reading from PDB file
-        # AB: no further rescaling is necessary!
+        fpdb.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in PDB box:{self.input_data['simcell']}\n")
 
     def _read_config(
             self,
@@ -456,33 +428,14 @@ class ReaderHandler:
         )
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
-        self.read_data["molsinp"]  = self.mols_in
-        self.read_data["resnames"] = mol_name
-        #self.read_data["resids"]   = mol_ids  # not supported?
-        self.read_data["lscale"]   = lenscale
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_name  # why singular (only reading a single molecule)?
+        #self.input_data["resids"]   = mol_ids  # not supported?
+        self.input_data["lscale"]   = lenscale
 
-        fconf.readInMols( self.read_data )
-        # print(f"NOTE: The data read in:\n{self.read_data}\n")
-
-        # read_in_box = []
-        # fconf.readInMols(
-        #     mols=self.mols_in,
-        #     dims=read_in_box,
-        #     mol_name=mol_name,
-        #     lenscale=lenscale,
-        # )
-        # if read_in_box:
-        #     self.cell.dims_from_vec(Vec3(*read_in_box[:3]))
-        #     #self.cell.from_P1_vecs(Vec3(*read_in_box), Vec3(90.0, 90.0, 90.0), 0.0)
-        #     # print(f"NOTE: The cell dimensions read in: "
-        #     #       f"Box = {read_in_box} -> {self.cell}\n")
-        # else:
-        #      print(f"NOTE: The cell dimensions were not read in: "
-        #            f"Box = {read_in_box} -> {self.cell}\n"
-        #            f"(will be set to the structure bounds + solvation buffer)\n")
-        #      #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
-
-        logger.debug(f"Read-in CONFIG box:{self.read_data['simcell']}\n")
+        fconf.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in CONFIG box:{self.input_data['simcell']}\n")
 
     def _read_field(
             self,
@@ -497,34 +450,14 @@ class ReaderHandler:
         ffld = iofield.FIELDFile(dfinp)
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
-        self.read_data["molsinp"]  = self.mols_in
-        self.read_data["resnames"] = mol_names
-        #self.read_data["resids"]   = mol_ids  # not supported?
-        self.read_data["lscale"]   = lenscale
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_names
+        #self.input_data["resids"]   = mol_ids  # not supported?
+        self.input_data["lscale"]   = lenscale
 
-        ffld.readInMols( self.read_data )
-        # print(f"NOTE: The data read in:\n{self.read_data}\n")
-
-        # read_in_box = []
-        # # rescale positions to nm according to user input
-        # ffld.readInMols(
-        #     mols=self.mols_in,
-        #     dims=read_in_box,
-        #     resnames=mol_names,
-        #     lenscale=lenscale,
-        # )
-        # if read_in_box:
-        #     self.cell.dims_from_vec(Vec3(*read_in_box[:3]))
-        #     #self.cell.from_P1_vecs(Vec3(*read_in_box), Vec3(90.0, 90.0, 90.0), 0.0)
-        #     # print(f"NOTE: The cell dimensions read in: "
-        #     #       f"Box = {read_in_box} -> {self.cell}\n")
-        # else:
-        #      print(f"NOTE: The cell dimensions were not read in: "
-        #            f"Box = {read_in_box} -> {self.cell}\n"
-        #            f"(will be set to the structure bounds + solvation buffer)\n")
-        #      #raise ValueError(f"The simulation cell was not correctly -> {read_in_box}")
-
-        logger.debug(f"Read-in FIELD box:{self.read_data['simcell']}\n")
+        ffld.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in FIELD box:{self.input_data['simcell']}\n")
 
     def read_input(
             self, 

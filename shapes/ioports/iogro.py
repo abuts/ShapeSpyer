@@ -81,11 +81,24 @@ class groFile(ioFile):
     # end of __init__()
 
     @timing
-#    def readInMolsTot(self, rems=[], mols=[], dims=[],
-    def readInMolsTot(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
-                      lenscale=1.0, is_close=True):
+    def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> None:
+    # def readInMolsTot(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
+    #                   lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
+
+        if not isinstance(inp_data, dict):
+            raise TypeError(f"ERROR! Invalid type for 'inp_data' = {inp_data} of type "
+                            f"{type(inp_data)} must be dictionary!")
+
+        rems = inp_data["header"]
+        mols = inp_data["molsinp"]
+        cell = inp_data["simcell"]
+        resnames = inp_data["resnames"]
+        resids = inp_data["resids"]
+        lenscale = inp_data["lscale"]
+
+        dims = inp_data["simcell"].dims_vec()
 
         if rems is None:
             rems = []
@@ -247,9 +260,12 @@ class groFile(ioFile):
         self._lnum += 1
         line = fstr[nend]
         ldims = line.split()
-        dims.append(float(ldims[0])*lenscale)
-        dims.append(float(ldims[1])*lenscale)
-        dims.append(float(ldims[2])*lenscale)
+        dims[0] = float(ldims[0]) * lenscale
+        dims[1] = float(ldims[1]) * lenscale
+        dims[2] = float(ldims[2]) * lenscale
+        # dims.append(float(ldims[0])*lenscale)
+        # dims.append(float(ldims[1])*lenscale)
+        # dims.append(float(ldims[2])*lenscale)
 
         # arrange for abnormal EOF handling
         if self._lnum != nend+1:
@@ -264,6 +280,18 @@ class groFile(ioFile):
             print(f"\n{self.__class__.__name__}.readInMolsTot(): "
                   f"Total number of atoms: {matms} =/= {natms} number of atoms kept...",
                   flush=True)
+
+        cell.dims_from_vec(dims)
+        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+        #       f"=> proper: {cell.is_proper()}; "
+        #       f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+            #       f"=> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+
+        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
 
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
@@ -543,15 +571,27 @@ class groFile(ioFile):
     # end of readInMols()
 
     @timing
-#    def writeOutMols(self, rem, dims, mols, lenscale=1.0):
-    def writeOutMols(self, rem: str = None, dims: list or Vec3 or np.ndarray = None,
-                     mols: list = None, lenscale=1.0):
+    # def writeOutMols(self, rems: str = None, dims: list or Vec3 or np.ndarray = None,
+    #                  mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
 
-        if rem is None:
-            rem = ""
-        elif not isinstance(rem, str):
-            raise TypeError(f"Invalid type for 'rem' list ; {type(rem)}")
+    def writeOutMols(self, out_data: dict = None):
+
+        if not isinstance(out_data, dict):
+            raise TypeError(f"ERROR! Invalid type for 'out_data' = {out_data} of type "
+                            f"{type(out_data)} must be dictionary!")
+
+        rems = out_data["header"]
+        mols = out_data["molsout"]
+        cell = out_data["simcell"]
+        lenscale = out_data["lscale"]
+
+        dims = out_data["simcell"].dims_vec()
+
+        if rems is None:
+            rems = ""
+        elif not isinstance(rems, str):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
         if dims is None:
             dims = []
         elif not (isinstance(dims, list) or isinstance(dims, Vec3) or isinstance(dims, np.ndarray)):
@@ -603,10 +643,10 @@ class groFile(ioFile):
                     print(f"{self.__class__.__name__}.writeOutMols(): "
                           f"Writing molecule '{str(resid)+resnm}' "
                           f"into GRO file '{self._fname}' ...")
-                    self._fio.write(rem + "\n")
+                    self._fio.write(rems + "\n")
                     self._fio.write(str(nout) + "\n")
                     nlines += 2
-                    rem = None
+                    rems = None
                 elif (resid < 10 or (resid < 100 and resid % 10 == 0) or
                      (resid < 1000 and resid % 100 == 0) or
                      (resid < 10000 and resid % 1000 == 0) or

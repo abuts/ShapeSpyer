@@ -271,8 +271,21 @@ class CONFIGFile(ioFile):
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
         return (ierr == 0)
 
-    def writeOutMols(self, rem, dims, mols):
+    # def writeOutMols(self, rems, dims, mols):
     ### NEED TO REFACTOR - ??? ###
+    def writeOutMols(self, out_data: dict = None):
+
+        if not isinstance(out_data, dict):
+            raise TypeError(f"ERROR! Invalid type for 'out_data' = {out_data} of type "
+                            f"{type(out_data)} must be dictionary!")
+
+        rems = out_data["header"]
+        mols = out_data["molsout"]
+        cell = out_data["simcell"]
+        lenscale = out_data["lscale"]
+
+        dims = out_data["simcell"].dims_vec()
+
         if not self._is_open:
             self.open(fmode='w')
             print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing CONFIG file '{self._fname}' ...")
@@ -297,7 +310,7 @@ class CONFIGFile(ioFile):
 
         # write simulation title (remark)
 
-        self._fio.write('{0:80s}\n'.format(rem))
+        self._fio.write('{0:80s}\n'.format(rems))
 
         # write information level (fixed to positions only), boundary condition 
         # (set to orthorhombic dims) and number of particles
@@ -306,6 +319,8 @@ class CONFIGFile(ioFile):
                         
         # write simulation dims size as unit vectors
 
+        # AB: since CellParameters is passed as an attribute above
+        # AB: one can convert CellParameters into a matrix (see its to_matrix method)
         self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(dims[0], 0.0, 0.0))
         self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, dims[1], 0.0))
         self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, dims[2]))

@@ -64,9 +64,9 @@ class CellParameters:
     a: float = 0.0
     b: float = 0.0
     c: float = 0.0
-    alpha: float = 0.0
-    beta: float  = 0.0
-    gamma: float = 0.0
+    alpha: float = 90.0
+    beta: float  = 90.0
+    gamma: float = 90.0
     stime: float = 0.0
     _populated = False
 
@@ -86,7 +86,7 @@ class CellParameters:
                 f"alpha = {round(self.alpha, 3)}, "
                 f"beta  = {round(self.beta,  3)}, "
                 f"gamma = {round(self.gamma, 3)}; "
-                f"stime = {round(self.stime, 5)}"
+                f"stime = {round(self.stime, 5)}; "
                 f"populated = {self._populated}"
                 f")")
 

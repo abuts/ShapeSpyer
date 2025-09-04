@@ -345,10 +345,27 @@ class pdbFile(ioFile):
         return (ierr == 0)
 #   end of readInMols(...)
 
-    def writeOutMols(self, rems: str or list = None, dims: list or Vec3 or np.ndarray = None,
-                     mols: list = None, lenscale=1.0):
+    # def writeOutMols(self, rems: str or list = None, dims: list or Vec3 or np.ndarray = None,
+    #                  mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
-    
+    def writeOutMols(self, out_data: dict = None):
+
+        if not isinstance(out_data, dict):
+            raise TypeError(f"ERROR! Invalid type for 'out_data' = {out_data} of type "
+                            f"{type(out_data)} must be dictionary!")
+
+        rems = out_data["header"]
+        mols = out_data["molsout"]
+        cell = out_data["simcell"]
+        lenscale = out_data["lscale"]
+
+        #dims = cell.dims_vec()
+        dims = list(cell.dims())
+        dims.extend(list(cell.angles()))
+        print(f"\nioPDB.writeOutMols(): output cell: {cell}")
+
+        print(f"\nioPDB.writeOutMols(): output dims: {dims}")
+
         if rems is None:
             rems = []
         elif not ( isinstance(rems, list) or isinstance(rems, str)):

@@ -37,16 +37,16 @@ from shapes.stage.protomolecularsystem import MolecularSystem  # as MolSys
 
 @dataclass
 class CellParameters:
-    """Container for cell parameters.
+    """Container for simulation cell parameters.
 
     Parameters
     ----------
     a : float
-        Length of first cell vector (X dimension / Angstrom)
+        Length of first cell director (Angstrom)
     b : float
-        Length of second cell vector (Y dimension / Angstrom)
+        Length of second cell director (Angstrom)
     c : float
-        Length of third cell vector (Z dimension / Angstrom)
+        Length of third cell director (Angstrom)
     alpha : float
         Angle between b and c vectors (degrees)
     beta : float
@@ -54,19 +54,21 @@ class CellParameters:
     gamma : float
         Angle between a and b vectors (degrees)
     stime : float
-        Simulation time of current frame (frame number for DCD, in ps in DL_POLY,
+        Simulation time of current frame (timestep * frame # in DCD, in ps in DL_POLY,
         in DPD time units for DL_MESO_DPD)
-    populated : bool
-        Flag indicating if CellParameters object has been populated {False*}
     """
+    # populated : bool
+    #     Flag indicating if CellParameters object has been populated {False*}
+    # """
+
     a: float = 0.0
     b: float = 0.0
     c: float = 0.0
     alpha: float = 0.0
-    beta: float = 0.0
+    beta: float  = 0.0
     gamma: float = 0.0
     stime: float = 0.0
-    populated = False
+    _populated = False
 
     def __repr__(self) -> str:
         """
@@ -84,7 +86,8 @@ class CellParameters:
                 f"alpha = {round(self.alpha, 3)}, "
                 f"beta  = {round(self.beta,  3)}, "
                 f"gamma = {round(self.gamma, 3)}; "
-                f"time  = {round(self.stime, 5)}"
+                f"stime = {round(self.stime, 5)}"
+                f"populated = {self._populated}"
                 f")")
 
     def validate(self, be_verbose: bool = False) -> None:
@@ -108,11 +111,31 @@ class CellParameters:
         if self.stime < 0.0:
             raise ValueError("Cell time must be positive.")
 
-        if not self.populated:
-            self.populated = True
+        if not self._populated:
+            self._populated = True
             if be_verbose:
-                print(f"CellParameters.validate(): Populated as {self}")
+                print(f"CellParameters.validate(): populated as {self}")
             return
+
+    @property
+    def hbox_vec(self):
+        return self.dims_vec() * 0.5
+
+    @property
+    def hbox_nda(self):
+        return self.dims_nda() * 0.5
+
+    @property
+    def matrix_vecs(self):
+        return self.to_matrix(as_nda = False)
+
+    @property
+    def matrix_nda(self):
+        return self.to_matrix(as_nda = True)
+
+    def max_cube_box(self):
+        bmax = np.max(self.dims_nda())
+        self.dims_from_vec(Vec3(bmax, bmax, bmax))
 
     def dims_from_vec(self, vdims: Vec3 = None):
         self.a = vdims[0]
@@ -162,7 +185,7 @@ class CellParameters:
         return self.dims_nonzero() and self.angs_nonzero()
 
     def is_orthorhombic(self):
-        angles = np.array([self.alpha, self.beta, self.gamma]) #self.angles_nda()
+        angles = np.array([self.alpha, self.beta, self.gamma])
         orthos = np.array([90.0, 90.0, 90.0])
         return all(np.isclose(angles, orthos, atol=TINY))
 
@@ -178,7 +201,7 @@ class CellParameters:
         float
             Cell volume
         """
-        if self.populated:
+        if self._populated and self.is_proper():
             if self.is_orthorhombic():
                 volume = self.a * self.b * self.c
             else:
@@ -197,40 +220,69 @@ class CellParameters:
                 )
         else:
             volume = 0.0
-            print("CellParameters.volume(): WARNING: CellParameters not populated yet.")
+            print("CellParameters.volume(): WARNING! "
+                  "This instance has not been populated properly yet: {self} "
+                  "- setting volume to 0.")
         return float(volume)
 
     def from_P1_vecs(self,
                      vdims: Vec3 = None,
                      vangs: Vec3 = None,
-                     ctime: float = 0.0
+                     stime: float = 0.0
                     ) -> None:
+        """
+        Populate a pre-existing instance of CellParameters from triclinic P1 representation
+        given by three cell dimensions, angles between unit cell vectors (directors)
+        and simulation time, converted to an object with the following attributes:
+        (a, b, c, alpha, beta, gamma, stime).
+
+        Parameters
+        ----------
+        vdims: Vec3
+            The three dimensions of the cell along the cell unit vectors (directors).
+        vangs: Vec3
+            The three angles defining the mutual orientation of the cell directors
+            as viewed from the Euclidean frame of reference.
+        stime: float > 0.0
+            The simulation time.
+
+        check_ortho: bool
+            Flag to trigger orthogonality check for the cell directors (a, b, c).
+
+        Returns
+        -------
+        CellParameters
+            New CellParameters instance
+        """
+
         self.dims_from_vec(vdims)
         self.angs_from_vec(vangs)
-        if ctime > TINY:
-            self.stime = ctime
-        self.populated = True
-        # self.a = vdims[0]
-        # self.b = vdims[1]
-        # self.c = vdims[2]
-        # self.alpha = vangs[0]
-        # self.beta  = vangs[1]
-        # self.gamma = vangs[2]
+        if stime > TINY:
+            self.stime = stime
+        if self.is_proper():
+            self._populated = True
 
     def from_matrix(self,
                     cell_matrix: list[Vec3] | np.ndarray = None,
                     check_ortho: bool = False,
                     ) -> None:
         """
-        Create instance of CellParameters from cell matrix representation.
+        Populate a pre-existing instance of CellParameters from the cell matrix representation.
 
         Parameters
         ----------
-        cell_matrix : np.ndarray
-            Flattened (1D) matrix of either 9 or 10 elements,
-            where the optional 10-th element is simulation time (fs)
+        cell_matrix : list[Vec3] or np.ndarray
+            Cell matrix given in either of the following formats:
+            1. List[Vec3, Vec3, Vec3] or List[Vec3, Vec3, Vec3, float]
+            where Vec3 stand for the cell vectors and an optional float is the simulation time
+            2. numpy.array([[float]*3, [float]*3, [float]*3, float])
+            3. numpy.array([[float]*9, float])
+            In all three cases a flattened (1D) matrix of either 9 or 10 elements
+            is created and then converted to the triclinic (P1) representation:
+            (a, b, c, alpha, beta, gamma, stime).
+
         check_ortho: bool
-            Flag to trigger orthogonality check
+            Flag to trigger orthogonality check for the cell directors (a, b, c).
 
         Returns
         -------
@@ -238,20 +290,20 @@ class CellParameters:
             New cell parameters instance
         """
 
-        if self.populated:
+        if self._populated:
             print(f"\nWARNING: resetting cell parameters from matrix!")
 
         # assume 1D matrix of 9 or 10 floats
-        cm = cell_matrix
-        if isinstance(cm, list):
-            if len(cm) == 4:
-                if isinstance(cm[3], float):
-                    self.stime = cm.pop(3)
+        cm0 = cell_matrix.copy()
+        if isinstance(cm0, list):
+            if len(cm0) == 4:
+                if isinstance(cm0[3], float):
+                    self.stime = cm0.pop(3)
                 else:
-                    raise ValueError(f"Incorrect value for time: {cm[3]} (not a float) "
-                                     f"in the input cell matrix: {cm}")
-            mtrx = np.array([ np.array(vec) for vec in cell_matrix ])
-        cm = mtrx.flatten()
+                    raise ValueError(f"Incorrect value for time: {cm0[3]} (not a float) "
+                                     f"in the given cell matrix: {cm0}")
+            cell_matrix = np.array([ np.array(vec) for vec in cm0 ])
+        cm = cell_matrix.flatten()
 
         # calculate cell dimensions
         ca = np.sqrt(cm[0]**2 + cm[1]**2 + cm[2]** 2)
@@ -273,7 +325,12 @@ class CellParameters:
         self.stime = 0.0
         if len(cm) == 10:
             self.stime = cm[9]
-        self.populated = True
+
+        if self.is_proper:
+            self._populated = True
+        else:
+            raise ValueError(f"ERROR: Could not populate properly CellParameteres "
+                             f"based on the input: {cm0} -> {cm}")
 
         if check_ortho:
             if (abs(self.alpha - 90.0) > TINY or
@@ -281,7 +338,7 @@ class CellParameters:
                 abs(self.gamma - 90.0) > TINY
             ):
                 raise ValueError(f"ERROR: The cell is not orthorhombic: "
-                                 f"angles(a,b,g) = "
+                                 f"angles(a, b, g) = "
                                  f"{(self.alpha, self.beta, self.gamma)} "
                                  f"=?= {(90.0, 90.0, 90, 0)}!")
 
@@ -312,8 +369,9 @@ class CellParameters:
         # AB: getting the cell matrix from the cell dimensions and angles
         # in the triclinic space group P1.
 
-        if not self.populated:
-            raise ValueError(f"\nERROR: The cell has not been populated yet!")
+        if not self._populated:
+            raise ValueError(f"\nERROR: This CellParameters instance "
+                             f"has not been populated properly yet!")
             #return None
 
         # cell_pars = self.cell_params
@@ -355,26 +413,27 @@ class CellParameters:
             'alpha': float(round(self.alpha, 12)),
             'beta': float(round(self.beta, 12)),
             'gamma': float(round(self.gamma, 12)),
-            'time': float(round(self.stime, 12)),
+            'stime': float(round(self.stime, 12)),
         }
 
     @classmethod
     def from_dict(cls, data: Dict[str, float] = None) -> 'CellParameters':
         """
-        Create from dictionary representation.
+        Create an instance of CellParameters from the given dictionary
+        (for reference see `self.to_dict`).
         
         Parameters
         ----------
-        data : Dict[str, float]
-            Dictionary containing cell parameters
+        data : dict[str, float]
+            Dictionary containing cell parameters.
             
         Returns
         -------
         CellParameters
-            New cell parameters instance
+            New CellParameters instance
         """
         cell = cls(**data)
-        cell.populated = cell is not None
+        cell._populated = cell is not None and cell.is_proper()
         return cell  #cls(**data)
 
 # end of CellParameters
@@ -874,7 +933,7 @@ class DCDFrame(Frame):
         float
             Cell volume
         """
-        if self._cell_params.populated:
+        if self._cell_params.is_proper():
             cp = self._cell_params
             volume = (
                     cp.a * cp.b * cp.c *
@@ -891,7 +950,9 @@ class DCDFrame(Frame):
             )
         else:
             volume = 0.0
-            print("DCDFrame.get_volume(): Warning! CellParameters not populated yet.")
+            print("DCDFrame.get_volume(): WARNING! "
+                  "This CellParameters instance "
+                  "has not been populated properly yet.")
         return float(volume)  # Ensure float output
 
     def get_coordinate_bounds(self) -> Dict[str, float]:

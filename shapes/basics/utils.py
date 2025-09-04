@@ -22,7 +22,7 @@ from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
-from shapes.ioports.ioframe import DCDFrame, CellParameters
+from shapes.ioports.ioframe import CellParameters  #, DCDFrame
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
@@ -47,81 +47,6 @@ class LogListener(Listener):
             )
         else:
             logger.error(f"While validating {name} an error has occured: {error}")
-
-@dataclass
-class Cell(CellParameters):
-
-    #def __init__(self, dims: Vec3 = None, angles: Vec3 =None, time: float = 0.0):
-    def __init__(self, params: dict | list[Vec3] | np.ndarray = None):
-        if isinstance(params, dict):
-            self.from_dict(params)
-        elif isinstance(params, list):
-            self.from_matrix(params)
-        elif isinstance(params, np.ndarray):
-            self.from_matrix(params.flatten())
-
-    def __repr__(self) -> str:
-        """
-        String representation of Cell.
-
-        Returns
-        -------
-        str
-            CellParameters details.
-        """
-        return (f"\nCell("
-                f"a = {round(self.a, 3)}, "
-                f"b = {round(self.b, 3)}, "
-                f"c = {round(self.c, 3)}; "
-                f"alpha = {round(self.alpha, 3)}, "
-                f"beta  = {round(self.beta,  3)}, "
-                f"gamma = {round(self.gamma, 3)}; "
-                f"time  = {round(self.stime, 5)}"
-                f")")
-
-    # @property
-    # def cbox(self):
-    #     return Vec3(*self.get_dims()).arr3()
-
-    # @property
-    # def dims_vec(self):
-    #     return Vec3(*self.get_dims())
-    #
-    # @property
-    # def dims_arr3(self):
-    #     return Vec3(*self.get_dims()).arr3()
-
-    @property
-    def hbox_vec(self):
-        return self.dims_vec() * 0.5
-
-    @property
-    def hbox_nda(self):
-        return self.dims_nda() * 0.5
-
-    # @property
-    # def angles_vec(self):
-    #     return Vec3(*self.get_angles())
-    #
-    # @property
-    # def angles_arr3(self):
-    #     return Vec3(*self.get_angles()).arr3()
-
-    @property
-    def matrix_vecs(self):
-        return self.to_matrix(as_nda = False)
-
-    @property
-    def matrix_nda(self):
-        return self.to_matrix(as_nda = True)
-
-    # @property
-    # def sim_time(self):
-    #     return self.sim_time
-
-    def max_cube_box(self):
-        bmax = max(self.dims_nda())
-        self.dims_from_vec(Vec3(bmax, bmax, bmax))
 
 
 class WriterHandler:
@@ -392,7 +317,7 @@ class WriterHandler:
         if self.options.input.is_smiles:
             self.rem += " from SMILES"
 
-    def write_output(self, mols_out: list[MoleculeSet], box: Cell) -> None:
+    def write_output(self, mols_out: list[MoleculeSet], box: CellParameters) -> None:
         self._set_writer()
 
         if self.writer is not None:
@@ -406,7 +331,7 @@ class ReaderHandler:
         logger.debug(f"Created {self.mols_in} - empty input list of species")
         self.read_data = {
             "header": [],
-            "simcell": Cell(),  # self.cell,
+            "simcell": CellParameters(),
             "molsinp": self.mols_in,
             "resnames": (),
             "resids": (),
@@ -603,7 +528,7 @@ class ReaderHandler:
 
     def read_input(
             self, 
-            cell: Cell,  #  Box,
+            cell: CellParameters,
             input_options: InputOptions, 
             mol_names: tuple[str, ...], 
             mol_ids: tuple[int, ...], 
@@ -661,7 +586,7 @@ class StructurePlacer:
     def __init__(
         self,
         mols_out: list[MoleculeSet],
-        cell: Cell,  # Box,
+        cell: CellParameters,
         options: Options,
         rlen: float = 1.0,
         sname: str = "mols_out",
@@ -848,7 +773,7 @@ class Generator:
             )
         self.writer_handler = WriterHandler(options)
         self.reader_handler = ReaderHandler()
-        self.cell = Cell()  # Box()
+        self.cell = CellParameters()
         self.options = options
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
@@ -858,9 +783,9 @@ class Generator:
     def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
-        logger.info(
-            "\n*** Topology guessing based on .gro file (experimental) - START ***"
-        )
+        # logger.info(
+        #     "\n*** Topology guessing based on .gro file (experimental) - START ***"
+        # )
         #
         self.mols_in[0][0].assignBonds()
         self.mols_in[0][0].guessBondsFromDistances()

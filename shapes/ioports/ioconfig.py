@@ -75,10 +75,23 @@ class CONFIGFile(ioFile):
     #end of __init__()
 
 
-    def readInMols(self, rems=[], mols=[], box=[], mol_name=(), lenscale=0.1):
+    def readInMols(self, rems=None, mols=None, box=None, mol_name=(), lenscale=0.1):
         # note lenscale is scaling factor to convert distances to nm 
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
         # can be any value set by user for DL_MESO to use its arbitrary length units)
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if box is None:
+            box = []
+        elif not isinstance(box, list):
+            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading CONFIG file '{self._fname}' ...")
@@ -97,7 +110,8 @@ class CONFIGFile(ioFile):
             line = self._fio.readline().strip()
             self._remark = line
             self._lnum += 1
-            print(f"{self.__class__.__name__}.readInMols(): CONFIG title: '{self._remark}'\n")
+            print(f"{self.__class__.__name__}.readInMols(): "
+                  f"CONFIG title: '{self._remark}'\n")
             rems.append(line)
 
 
@@ -121,12 +135,14 @@ class CONFIGFile(ioFile):
                 natms = int(words[2])
             else:
                 print(f"\n{self.__class__.__name__}.readInMols(): "
-                    f"no number of atoms/particles found - FULL STOP!!!")
+                      f"no number of atoms/particles found "
+                      f"- FULL STOP!!!")
                 sys.exit(2)
 
         else:
             print(f"\n{self.__class__.__name__}.readInMols(): "
-                f"no information level or boundary conditions found - FULL STOP!!!")
+                  f"no information level or boundary conditions found "
+                  f"- FULL STOP!!!")
             sys.exit(2)
 
         # if boundary condition != 0, next three lines
@@ -137,14 +153,17 @@ class CONFIGFile(ioFile):
         if incom !=0:
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
+            # box[0] = float(words[0])*lenscale
             box.append(float(words[0])*lenscale)
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
+            # box[1] = float(words[1])*lenscale
             box.append(float(words[1])*lenscale)
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
+            # box[2] = float(words[2])*lenscale
             box.append(float(words[2])*lenscale)
             self._lnum +=1
   
@@ -155,8 +174,9 @@ class CONFIGFile(ioFile):
 
         print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
              f"- {len(mols)}, mspec = 0, nmols = 0")
-        mols.append(MolSet(1, 0, sname=mol_name[0], stype='input'))
-        mols[0].addItem(Molecule(1, mol_name[0], 'input'))
+        mol_set = MolSet(1, 0, sname=mol_name[0], stype='input')
+        mols.append(mol_set)
+        mol_set.addItem(Molecule(1, mol_name[0], 'input'))
 
         min_x = max_x = min_y = max_y = min_z = max_z = 0.0
         matms = 0
@@ -179,9 +199,9 @@ class CONFIGFile(ioFile):
             max_y = max(max_y, float(words[1])*lenscale) 
             min_z = min(min_z, float(words[2])*lenscale)
             max_z = max(max_z, float(words[2])*lenscale) 
-            mols[0].items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
+            mol_set.items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
             print(f"{self.__class__.__name__}.readInMols(): "
-                              f"{mols[0].items[0].items[len(mols[0].items[0].items)-1]}")
+                              f"{mol_set.items[0].items[len(mol_set.items[0].items)-1]}")
             matms +=1
             # skip past velocities and forces if supplied in CONFIG file
             if levcfg>0:
@@ -207,9 +227,9 @@ class CONFIGFile(ioFile):
         # if boundary condition = 0, set box dimensions using maximum particle position extents
         
         if incom==0:
-            box.append(2.0*max(max_x, abs(min_x)))
-            box.append(2.0*max(max_y, abs(min_y)))
-            box.append(2.0*max(max_z, abs(min_z)))
+            box[0] = 2.0*max(max_x, abs(min_x))
+            box[1] = 2.0*max(max_y, abs(min_y))
+            box[2] = 2.0*max(max_z, abs(min_z))
             
         # error checking and message if completed successfully
 

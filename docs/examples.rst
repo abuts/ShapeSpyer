@@ -16,7 +16,7 @@ the user need to ensure that
 - Sufficient computational resources are available on the system: 
   at least 8 logical CPU threads and RAM of at least 8 GB.
 - Alternatively, the user might want to run simulations on a remote HPC cluster (perhaps, after 
-  the system preparation done on a local workstation), in which case the script ``gmx-equilibrate.bsh`` 
+  the system preparation done on a local workstation), in which case the script ``gmx-equilibrate`` 
   needs to be either called from the HPC queue submission script(s) or modified by the user accordingly.
 - Upon downloading and unpacking the package, the user is advised to add the ``shapespyer/scripts`` directory 
   to user's environment variable called ``PATH``, so that all the scripts can be automatically found 
@@ -87,11 +87,11 @@ The workflow is illustrated with test-bed case studies on surfactants in aqueous
 Usage patterns
 --------------
 
-The main script ``shape.py`` accepts a number of options (or flags) and variable arguments
+The main script ``shape`` accepts a number of options (or flags) and variable arguments
 which determine its function, inputs and outputs. The user is advised to refer to the
-:doc:`Usage page <shape> or check the output of ``shape.py --help`` command.
+:doc:`Usage page <shape> or check the output of ``shape --help`` command.
 
-When ``shape.py`` is invoked from the command line (i.e. in a terminal window) it takes
+When ``shape`` is invoked from the command line (i.e. in a terminal window) it takes
 exactly one input file (see below) and produces a single output file with a generated
 molecular configuration. The script allows for three main usage patterns:
 
@@ -112,9 +112,9 @@ molecular configuration. The script allows for three main usage patterns:
 File naming convention
 ----------------------
 
-``shape.py`` provides default values for most of its options and input parameters which
+``shape`` provides default values for most of its options and input parameters which
 are designated by the asterisk (*) symbol next to the default values in the output of
-``shape.py --help``. In relation to the non-default parameter values, ``shape.py`` adopts
+``shape --help``. In relation to the non-default parameter values, ``shape`` adopts
 the following file naming convention:
 
 - Default values, where available, are never reflected in the output file names!

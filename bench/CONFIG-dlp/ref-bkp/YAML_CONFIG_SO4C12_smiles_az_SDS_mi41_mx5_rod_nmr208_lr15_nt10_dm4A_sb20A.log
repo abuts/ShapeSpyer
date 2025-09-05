@@ -2,54 +2,47 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.1.7 (beta)                #
+#               ver. 0.2.0 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
+INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:202:: Verbose mode is ON
+INFO! options.py.ext:1647:: User provided an empty extension
+INFO! options.py.file:1623:: User-provided input file name 'CONFIG_SO4C12_smiles_az'
+INFO! options.py.ext:1789:: User has provided the output file extension `.dlp` - will construct filename as 'CONFIG_' + 'base name'
+INFO! options.py.file:1745:: User-provided output file name 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A' => extension ''
 
-shape.py::main(): Parsing input parameters (from CLI or YAML) ...
-InputParser.readYaml(): 'yaml' has been successfully imported - proceeding ...
-
-InputParser.readYaml(0): argd = {'angle': {'alpha': 0.0, 'theta': 0.0}, 'density': {'names': ['NONE']}, 'flags': {'alignz': False, 'fxz': False, 'inpbox': False, 'pin': False, 'random': False, 'rev': False, 'smiles': False, 'wav': False}, 'input': {'base': None, 'box': None, 'ext': None, 'file': 'CONFIG_SO4C12_smiles_az', 'isbase': False, 'path': 'inp'}, 'membrane': {'nside': 10, 'zsep': 0}, 'molecule': {'fracs': [], 'mext': [5], 'mint': [41], 'molid': 1, 'molids': [1], 'names': ['SDS'], 'npick': 1, 'resnm': 'SDS'}, 'other': {'ldpd': 0.1, 'minDist': 0.4, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'slvBuff': 2.0}, 'output': {'base': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'ext': '.dlp', 'file': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'isbase': True, 'path': '.'}, 'shape': {'fill': 'rings0', 'layers': [1, 1.0, 1.0], 'lring': 15, 'nmols': 0, 'nstep': 0, 'offset': [], 'origin': 'cog', 'radius': 0.954929658551372, 'turns': 10, 'type': 'rod'}}
-
-InputParser.readYaml(1): options = {'input': {'path': 'inp', 'file': 'CONFIG_SO4C12_smiles_az', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'base': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [41], 'mext': [5], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': [1, 1, 1, 1, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
-
-InputParser.readYaml(2): options = {'input': {'path': 'inp', 'file': 'CONFIG_SO4C12_smiles_az', 'base': None, 'ext': None, 'box': None, 'isbase': False}, 'output': {'path': '.', 'file': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'base': 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A', 'ext': '.dlp', 'isbase': True}, 'molecule': {'resnm': 'SDS', 'names': ['SDS'], 'mint': [41], 'mext': [5], 'fracs': [], 'molids': [1], 'molid': 1, 'npick': 1}, 'shape': {'type': 'rod', 'radius': 0.954929658551372, 'lring': 15, 'turns': 10, 'nmols': 0, 'layers': [1, 1, 1, 1, 1.0, 1.0], 'nstep': 0, 'fill': 'rings0', 'origin': 'cog', 'offset': []}, 'angle': {'alpha': 0.0, 'theta': 0.0}, 'membrane': {'nside': 10, 'zsep': 0}, 'other': {'minDist': 0.4, 'slvBuff': 2.0, 'nlatt': 0, 'nlatx': 0, 'nlaty': 0, 'nlatz': 0, 'ldpd': 0.1}, 'flags': {'fxz': False, 'rev': False, 'pin': False, 'wav': False, 'alignz': False, 'smiles': False, 'inpbox': False, 'random': False}, 'density': {'names': ['NONE']}}
-
-shape.py::main(): Parsing input parameters - DONE
-
-shape.py::main(): Check globals & defaults:
+INFO! options.py.fracs:1465:: Species' fractions from input = []
+DEBUG! options.py.fracs:1481:: Number of layers to generate mol_msurf = 1 0 -> [] ...
+INFO! shape.py.main:86:: Parsing input parameters - DONE
+INFO! shape.py.main:93:: Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 2.0, DMIN = 0.4, RMIN = 0.954929658551372,
 
-shape.py::main(): Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1 (1)
+INFO! shape.py.main:99:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
 
-shape.py::main(): Requested molecule 'bone' indices: [41] ... [5] & (1)
+INFO! shape.py.main:104:: Requested shape 'bone' indices: [41] ... [5]
 
-shape.py::main(): Species' fractions from input = []
-shape.py::main(): Number of layers to generate msurf = 1 0 -> [] ...
+INFO! shape.py.main:108:: Using Nmol = 15
+INFO! shape.py.main:111:: Using Nlay = 1
+INFO! shape.py.main:112:: Using Dmin = 0.4 for min separation between heavy atoms
+INFO! shape.py.main:115:: Using Rmin = 0.954929658551372 for target internal radius (if applicable)
+INFO! shape.py.main:118:: Using Rbuf = 2.0 for solvation buffer
 
-shape.py::main(): names suffix = 'SDS' =?= 'SDS' (rnames)  based on unique names '['SDS']' ...
-shape.py::main(): Created [] - empty input list of species
-shape.py::main(): Created [] - empty (output) list of species
+INFO! shape.py.main:121:: Doing: input 'CONFIG_SO4C12_smiles_az' => output 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A'
 
-shape.py::main(): Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.__init__:65:: Initial user-provided output name = CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A
+INFO! utils.py.__init__:76:: input-based output file name = './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A'
+INFO! utils.py.__init__:277:: Created [] - empty input list of species
+INFO! utils.py.__init__:644:: Created [] - empty (output) list of species
+
+INFO! utils.py.__init__:656:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
-
-shape.py::main(): Initial user-provided output name = CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A
-shape.py::main(): User-provided output file name 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A' => DL_POLY/DL_MESO format
-shape.py::main(): Using Nmol = 15
-shape.py::main(): Using Nlay = 1
-shape.py::main(): Using Dmin = 0.4 for min separation between heavy atoms
-shape.py::main(): Using Rmin = 0.954929658551372 for target internal radius (if applicable)
-shape.py::main(): Using Rbuf = 2.0 for solvation buffer
-
-InputParser.dumpYaml(): 'yaml' found in sys.modules - proceeding ...
-shape.py::main(): Doing: input 'CONFIG_SO4C12_smiles_az' => output 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_lr15_nt10_dm4A_sb20A'
 
 CONFIGFile.readInMols(): Ready for reading CONFIG file 'inp/CONFIG_SO4C12_smiles_az' ...
 CONFIGFile.readInMols(): Reading CONFIG file 'inp/CONFIG_SO4C12_smiles_az' from line # 0 (file is_open = True)...
@@ -145,17 +138,19 @@ CONFIGFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ...
 CONFIGFile.readInMols(): Read-in Mmols = 1, Matms = 42, MolNames = SDS
 CONFIGFile.readInMols(): File 'inp/CONFIG_SO4C12_smiles_az' successfully read: lines = 89 & natms = 42
 
-shape.py::main(): Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: None;
- rcog: None }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+DEBUG! utils.py.order_species:747:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:752:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:755:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
-shape.py::main(): Setting molecule 'bone' indices: [41] ... [5] ->  [41] ... [5] & (1 / 0)
+DEBUG! utils.py._backbone_director:1191:: Setting molecule 'bone' indices: [41] ... [5] ->  [41] ... [5] 
 
-Rod.makeNew(warn): Number of turns per cap in a rod 0 too small - reset to 9
+Rod.makeNew(warn): Number of turns in rod caps 0 too small - reset to 8
+
+Rod.makeNew(info): Estimated molecule number in the rod = 208 = 58 + 150
 Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -2.7549296585513723, theta = -90.0, rmin = 0.0
 Rod.makeNew(cap1): Placing 1-th ring of 5 mols at zorg = -2.6822399665236043, theta = -67.5, rmin = 0.3654357594016623
 Rod.makeNew(cap1): Placing 2-th ring of 10 mols at zorg = -2.4752372371178293, theta = -45.0, rmin = 0.6752372371178296
@@ -174,60 +169,52 @@ Rod.makeNew(cap2): Placing 0-th ring of 13 mols at zorg = 2.1654357594016624, th
 Rod.makeNew(cap2): Placing 1-th ring of 10 mols at zorg = 2.4752372371178293, theta = 45.0, rmin = 0.6752372371178296
 Rod.makeNew(cap2): Placing 2-th ring of 5 mols at zorg = 2.6822399665236043, theta = 67.5, rmin = 0.3654357594016623
 Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 2.7549296585513723, theta = 90.0, rmin = 5.847257748779064e-17
+INFO! utils.py._calc_mols_num:766:: 
+Total number of molecules = 208
+INFO! utils.py._calc_mols_num:767:: Molecule distribution = [208]
+INFO! utils.py.update_nmr_suffix:190:: 
+Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+function refresh() took: 0.01813 seconds
 
-shape.py::main(): Replacing '_rod' -> '_rod_nmr208' in the output file name ...
+INFO! utils.py.__init__:466:: MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
+function refreshScaled() took: 0.02977 seconds
 
-shape.py::main(): Total number of molecules = 208
-shape.py::main(): Molecule distribution = [208]
-
-
-shape.py::main(): MolSys resetting mass (a.u.) of all 8736 atoms -> 55200.70399999988 (isMassElems = True)
-
-shape.py::main(): MolSys initial Rcom = Vec3[0.0, 0.0, -0.18639891]
-shape.py::main(): MolSys initial Rcog = Vec3[-0.0, 0.0, -0.25476215]
+INFO! utils.py.place:514:: 
+MolSys initial Rcom = Vec3[-0.0, 0.0, -0.18639891]
+INFO! utils.py.place:515:: MolSys initial Rcog = Vec3[-0.0, 0.0, -0.25476215]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-27.34568870195666, -27.803458432672514, -45.956607654552286] @ (1513, 1681, 1)
-MolecularSystem.getDims(): min_xyz, min_ids = [27.956607654552283, 27.803458432672517, 45.956607654552286] @ (1219, 1387, 8695)
+MolecularSystem.getDims(): max_xyz, max_ids = [27.956607654552283, 27.803458432672517, 45.95660765438662] @ (1219, 1387, 8695)
+DEBUG! utils.py._move_structure:525:: MolSys cbox before solvbuffer = [55.30229636 55.60691687 91.91321531]
 
-shape.py::main(): MolSys rcob = [0.3054594762978109, 1.7763568394002505e-15, 0.0]
-shape.py::main(): MolSys bbox = [55.30229636 55.60691687 91.91321531]
-shape.py::main(): MolSys sbox = [ 75.30229636  75.60691687 111.91321531] -> [ 75.30229636  75.60691687 111.91321531]
-shape.py::main(): MolSys hbox = [37.65114818 37.80345843 55.95660765]
-shape.py::main(): MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:551:: MolSys cbox after solvbuffer = [ 75.30229636  75.60691687 111.91321531]
 
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [ 75.30229636  75.60691687 111.91321531] & isMolSetPBC = False & isMolPBC = True
+DEBUG! utils.py._move_structure:569:: MolSys rcob = [0.3054594762978109, 1.7763568394002505e-15, -8.283151942123368e-11]
+MolSys hbox = [37.65114818 37.80345843 55.95660765]
+MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
-function:updateRvecs() took: 0.06958270072937012 sec
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 75.30229636  75.60691687 111.91321531] & isMolSetPBC = False & isMolPBC = True
 
+function updateRvecs() took: 0.06841 seconds
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[0.0, 0.0, -0.18639891]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.25476215]
+function updateRvecs() took: 0.06842 seconds
 
-shape.py::main(): MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:580:: 
+MolSys *PBC* Rcom = Vec3[-0.0, 0.0, -0.18639891]
+INFO! utils.py._move_structure:581:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.25476215]
+INFO! utils.py._move_structure:596:: MolSys placing structure COG at [0. 0. 0.] ...
 
-MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'SDS': box = [ 75.30229636  75.60691687 111.91321531] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [ 75.30229636  75.60691687 111.91321531] & isMolSetPBC = False & isMolPBC = True
 
-Molecule.updateRvecs(): Molecule 0 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 1 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 2 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 3 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 4 has been restored w.r.t. PBC & isMolPBC = True ...
-Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC & isMolPBC = True ...
-function:updateRvecs() took: 0.06974363327026367 sec
+function updateRvecs() took: 0.06866 seconds
 
+function updateRvecs() took: 0.06867 seconds
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[0.0, -0.0, 0.06836323]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
-
-shape.py::main(): MolSys final Rcob = Vec3[0.30545948, 0.0, 0.25476215]
-shape.py::main(): MolSys final Rcom = Vec3[0.0, -0.0, 0.06836323]
-shape.py::main(): MolSys final Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:619:: MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.06836323]
+DEBUG! utils.py._move_structure:620:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:622:: MolSys final Rcob = Vec3[0.30545948, 0.0, 0.25476215]
+DEBUG! utils.py._move_structure:623:: MolSys final Rcom = Vec3[0.0, 0.0, 0.06836323]
+DEBUG! utils.py._move_structure:624:: MolSys final Rcog = Vec3[-0.0, 0.0, -0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_nt10_dm4A_sb20A' ...

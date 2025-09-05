@@ -1,0 +1,161 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:235:: Verbose mode is ON
+DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1598:: User-provided input file name 'SO4C12_smiles_az.gro'
+DEBUG! options.py.file:1600:: Input file extension: '.gro'
+DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_SO4C12_smiles_az' (given separately)
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
+WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.0 due to the changes in one of it's prime attributes
+DEBUG! input.py.parseCLI:419:: (parse_args):
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SO4C12_smiles_az.gro', out='CLI_SO4C12_smiles_az', xout='.gro', shape='ball', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='SDS', cavr='1.0', dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+
+INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
+INFO! shape_structure.py.main:116:: Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.0,
+
+INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+
+INFO! shape_structure.py.main:131:: Using Nmol = 13
+INFO! shape_structure.py.main:134:: Using Nlay = 1
+INFO! shape_structure.py.main:138:: Using Nlay = 1
+INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:142:: Using Rmin = 1.0 for target internal radius (if applicable)
+INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+
+INFO! shape_structure.py.main:148:: Doing: input 'SO4C12_smiles_az.gro' => output 'CLI_SO4C12_smiles_az.gro'
+
+INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_SO4C12_smiles_az.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CLI_SO4C12_smiles_az_SDS_ball_lr13_cr10A_fxz.gro'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+
+groFile.readInMols(): Ready for reading GRO file 'inp/SO4C12_smiles_az.gro' ...
+groFile.readInMols(): Reading GRO file 'inp/SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
+
+groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
+groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+groFile.readInMols(): File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+function readInMols() took: 0.00050 seconds
+
+DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   1.241   1.253   2.841); (   0.621   0.627   1.420)
+DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   1.241   1.253   2.841); (   0.621   0.627   1.420)
+
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] 
+
+Ball.makeNew(info): Number of molecules on 'equator':  lring = 13 <-> Rmin = 1.0
+Ball.makeNew(info): Number of rings (turns) in a ball: turns = 7
+Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 0 / 1
+
+Ball.makeNew(info): Estimated molecule number = 46
+Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -1.0, theta = -90.0, rmin = 6.123233995736766e-17
+Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -0.8660254037844386, theta = -60.0, rmin = 0.5000000000000001
+Ball.makeNew(info): Placing 2-th ring of 10 mols at zorg = -0.49999999999999994, theta = -30.0, rmin = 0.8660254037844387
+Ball.makeNew(info): Placing 3-th ring of 12 mols at zorg = 0.0, theta = 0.0, rmin = 1.0
+Ball.makeNew(info): Placing 4-th ring of 10 mols at zorg = 0.49999999999999994, theta = 30.0, rmin = 0.8660254037844387
+Ball.makeNew(info): Placing 5-th ring of 6 mols at zorg = 0.8660254037844386, theta = 60.0, rmin = 0.5000000000000001
+Ball.makeNew(info): Placing 6-th ring of 1 mols at zorg = 1.0, theta = 90.0, rmin = 6.123233995736766e-17
+INFO! utils.py._calc_mols_num:792:: 
+Total number of molecules = 46
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [46]
+INFO! utils.py.update_nmr_suffix:240:: 
+Replacing '_ball' -> '_ball_nmr46' in the output file name ...
+function refresh() took: 0.00403 seconds
+
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 1932 atoms -> 12207.84800000001 (isMassElems = True)
+
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+function updateRvecs() took: 0.00407 seconds
+
+function updateRvecs() took: 0.00409 seconds
+
+INFO! utils.py.place:560:: 
+MolSys initial Rcom = Vec3[-9.75e-06, -3.524e-05, -0.0019913]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[-1.659e-05, -5.995e-05, -0.00360085]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-2.7505272804603154, -2.7505272804603154, -2.7505272804603154] @ (967, 1093, 1)
+MolecularSystem.getDims(): max_xyz, max_ids = [2.7505272804603154, 2.7505272804603154, 2.750527280460316] @ (715, 841, 1891)
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [5.50105456 5.50105456 5.50105456]
+
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [6.50105456 6.50105456 6.50105456]
+
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.0, 0.0, 2.220446049250313e-16]
+MolSys hbox = [3.25052728 3.25052728 3.25052728]
+MolSys orig = [3.25052728 3.25052728 3.25052728] + [0.0, 0.0, 0.0]
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [6.50105456 6.50105456 6.50105456] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.01437 seconds
+
+function updateRvecs() took: 0.01439 seconds
+
+INFO! utils.py._move_structure:633:: 
+MolSys *PBC* Rcom = Vec3[-9.75e-06, -3.524e-05, -0.0019913]
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[-1.659e-05, -5.995e-05, -0.00360085]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [3.25052728 3.25052728 3.25052728] ...
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [6.50105456 6.50105456 6.50105456] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.01418 seconds
+
+function updateRvecs() took: 0.01420 seconds
+
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[6.84e-06, 2.471e-05, 0.00160955]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[3.25054387, 3.25058723, 3.25412813]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[3.25053412, 3.25055199, 3.25213683]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[3.25052728, 3.25052728, 3.25052728]
+
+groFile.writeOutMols(): Ready for writing GRO file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Writing GRO file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' from line # 0 with 1932 atoms in total ...
+groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '2SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '3SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '4SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '5SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '6SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '7SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '8SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '9SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '10SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '20SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '30SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '40SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): Appending molecule '46SDS' to file './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' ...
+groFile.writeOutMols(): File './CLI_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_fxz.gro' successfully written: lines = 1935, nmols = 46, natms = 1932 / 1932
+
+function writeOutMols() took: 0.03446 seconds
+

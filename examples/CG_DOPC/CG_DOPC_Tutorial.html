@@ -7553,7 +7553,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Creating-the-initial-all-atom-DOPC-bilayer-structure">Creating the initial all-atom DOPC bilayer structure<a class="anchor-link" href="#Creating-the-initial-all-atom-DOPC-bilayer-structure">¶</a></h2><p>First, we use <code>shape.py</code> script to generate an initial DOPC bilayer structure using a single DOPC molecule as a seed: <code>DOPC_single.gro</code> file in the <code>setup</code> directory.</p>
+<h2 id="Creating-the-initial-all-atom-DOPC-bilayer-structure">Creating the initial all-atom DOPC bilayer structure<a class="anchor-link" href="#Creating-the-initial-all-atom-DOPC-bilayer-structure">¶</a></h2><p>First, we use <code>shape</code> script to generate an initial DOPC bilayer structure using a single DOPC molecule as a seed: <code>DOPC_single.gro</code> file in the <code>setup</code> directory.</p>
 </div>
 </div>
 </div>
@@ -7564,7 +7564,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Using-shape.py">Using <code>shape.py</code><a class="anchor-link" href="#Using-shape.py">¶</a></h3><p>The following command constructs atomistic DOPC bilayer with the following options:</p>
+<h3 id="Using-shape">Using <code>shape</code><a class="anchor-link" href="#Using-shape">¶</a></h3><p>The following command constructs atomistic DOPC bilayer with the following options:</p>
 <ul>
 <li><strong><code>-i setup/DOPC_single.gro</code></strong>: Specifies the input file name, including the path to it.</li>
 <li><strong><code>-s bilayer</code></strong>: Specifies the type of structure to be created.</li>
@@ -7587,7 +7587,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape.py<span class="w"> </span>-i<span class="w"> </span><span class="o">{</span>setup_dir<span class="o">}</span>/DOPC_single.gro<span class="w"> </span>-o<span class="w"> </span><span class="o">{</span>output_dir<span class="o">}</span>/BILAYER_TUT<span class="w"> </span>-s<span class="w"> </span>bilayer<span class="w"> </span>-r<span class="w"> </span>DOPC<span class="w"> </span>--dmin<span class="w"> </span><span class="m">0</span>.6<span class="w"> </span>--zsep<span class="w"> </span><span class="m">6</span>.5<span class="w"> </span>--sbuf<span class="w"> </span><span class="m">4</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>-i<span class="w"> </span><span class="o">{</span>setup_dir<span class="o">}</span>/DOPC_single.gro<span class="w"> </span>-o<span class="w"> </span><span class="o">{</span>output_dir<span class="o">}</span>/BILAYER_TUT<span class="w"> </span>-s<span class="w"> </span>bilayer<span class="w"> </span>-r<span class="w"> </span>DOPC<span class="w"> </span>--dmin<span class="w"> </span><span class="m">0</span>.6<span class="w"> </span>--zsep<span class="w"> </span><span class="m">6</span>.5<span class="w"> </span>--sbuf<span class="w"> </span><span class="m">4</span>
 
 <span class="c1"># Find the generated bilayer file in usr-out</span>
 <span class="n">files</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">output_dir</span><span class="p">))</span>  
@@ -7596,7 +7596,7 @@ a.anchor-link {
     <span class="n">bilayer_file_path</span> <span class="o">=</span> <span class="n">dopc_files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bilayer file created: </span><span class="si">{</span><span class="n">bilayer_file_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"Error: the initial bilayer configuration file not found. Check the output of 'shape.py' script!"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"Error: the initial bilayer configuration file not found. Check the output of 'shape' script!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7621,55 +7621,55 @@ a.anchor-link {
 ##################################################
 
 
-shape.py::main(): Parsing input parameters (from CLI or YAML) ...
+shape::main(): Parsing input parameters (from CLI or YAML) ...
 
 InputParser.parseCLI(): Got inp_path = '.' == out_path = '.'
 
 InputParser.parseCLI(): Verbose mode is OFF
 
-shape.py::main(): Parsing input parameters - DONE
+shape::main(): Parsing input parameters - DONE
 
-shape.py::main(): Input cavity radius &lt; 0.6 nm - reset!
+shape::main(): Input cavity radius &lt; 0.6 nm - reset!
 
-shape.py::main(): Check globals &amp; defaults:
+shape::main(): Check globals &amp; defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 4.0, DMIN = 0.6, RMIN = 0.6,
 
-shape.py::main(): Input file extension: '.gro'
+shape::main(): Input file extension: '.gro'
 
-shape.py::main(): Requested molecule names and ids: ['DOPC'] -&gt; DOPC &amp; [1] -&gt; 1 (1)
+shape::main(): Requested molecule names and ids: ['DOPC'] -&gt; DOPC &amp; [1] -&gt; 1 (1)
 
-shape.py::main(): Requested molecule 'bone' indices: [] ... [] &amp; (1)
+shape::main(): Requested molecule 'bone' indices: [] ... [] &amp; (1)
 
-shape.py::main(): Species' fractions from input = []
-shape.py::main(): Number of layers to generate msurf = 1 0 -&gt; [] ...
+shape::main(): Species' fractions from input = []
+shape::main(): Number of layers to generate msurf = 1 0 -&gt; [] ...
 
-shape.py::main(): names suffix = 'DOPC' =?= 'DOPC' (rnames)  based on unique names '['DOPC']' ...
-shape.py::main(): Created [] - empty input list of species
-shape.py::main(): Created [] - empty (output) list of species
+shape::main(): names suffix = 'DOPC' =?= 'DOPC' (rnames)  based on unique names '['DOPC']' ...
+shape::main(): Created [] - empty input list of species
+shape::main(): Created [] - empty (output) list of species
 
-shape.py::main(): Added MoleculeSet =&gt; { index: 0, name: 'DOPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+shape::main(): Added MoleculeSet =&gt; { index: 0, name: 'DOPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-shape.py::main(): Initial user-provided output name = None
-shape.py::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
-shape.py::main(): User-provided output file name base 'usr-out/BILAYER_TUT' (given separately)
-shape.py::main(): User-provided output file extension '.gro' (given separately or by default)
+shape::main(): Initial user-provided output name = None
+shape::main(): User did not provide the output file name - will construct it as 'base name' + 'extension'
+shape::main(): User-provided output file name base 'usr-out/BILAYER_TUT' (given separately)
+shape::main(): User-provided output file extension '.gro' (given separately or by default)
 
-shape.py::main(): base name = 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A' =&gt; 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro' (fout) ...
+shape::main(): base name = 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A' =&gt; 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro' (fout) ...
 
-shape.py::main(): input-based output file name = 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro'
-shape.py::main(): Using Nmol = 1
-shape.py::main(): Using Nlay = 1
-shape.py::main(): Using Dmin = 0.6 for min separation between heavy atoms
-shape.py::main(): Using Rmin = 0.6 for target internal radius (if applicable)
-shape.py::main(): Using Rbuf = 4.0 for solvation buffer
+shape::main(): input-based output file name = 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro'
+shape::main(): Using Nmol = 1
+shape::main(): Using Nlay = 1
+shape::main(): Using Dmin = 0.6 for min separation between heavy atoms
+shape::main(): Using Rmin = 0.6 for target internal radius (if applicable)
+shape::main(): Using Rbuf = 4.0 for solvation buffer
 
 InputParser.dumpYaml(): 'yaml' has been successfully imported - proceeding ...
 
 InputParser.dumpYaml(): : File 'input-dump.yaml' exists - overwriting!..
-shape.py::main(): Doing: input 'setup/DOPC_single.gro' =&gt; output 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro'
+shape::main(): Doing: input 'setup/DOPC_single.gro' =&gt; output 'usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro'
 
 groFile.readInMols(): Ready for reading GRO file './setup/DOPC_single.gro' ...
 groFile.readInMols(): Reading GRO file './setup/DOPC_single.gro' from line # 0 (file is_open = True)...
@@ -7683,41 +7683,41 @@ groFile.readInMolsTot(): File './setup/DOPC_single.gro' successfully read: lines
 
 function:readInMols() took: 0.0007007122039794922 sec
 
-shape.py::main(): Read-in GRO box: (   5.000   5.000   5.000); (   2.500   2.500   2.500)
-shape.py::main(): Read-in INI box: (   5.000   5.000   5.000); (   2.500   2.500   2.500)
+shape::main(): Read-in GRO box: (   5.000   5.000   5.000); (   2.500   2.500   2.500)
+shape::main(): Read-in INI box: (   5.000   5.000   5.000); (   2.500   2.500   2.500)
 
-shape.py::main(): Read-in [MoleculeSet =&gt; { index: 0, name: 'DOPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+shape::main(): Read-in [MoleculeSet =&gt; { index: 0, name: 'DOPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: None;
  rcog: None }]
-shape.py::main(): Ordered [MoleculeSet =&gt; { index: 0, name: 'DOPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+shape::main(): Ordered [MoleculeSet =&gt; { index: 0, name: 'DOPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: None;
  rcog: None }]
-shape.py::main(): Read-in M_mols = 1, Mol_Names = ['DOPC'], N_mols = [1], N_atms = [138], M_atms = 138
+shape::main(): Read-in M_mols = 1, Mol_Names = ['DOPC'], N_mols = [1], N_atms = [138], M_atms = 138
 
-shape.py::main(): WARNING! number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
-shape.py::main(): WARNING! number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
-shape.py::main(): Setting molecule 'bone' indices: [134] ... [0] -&gt;  [134] ... [0] &amp; (1 / 0)
-
-
-shape.py::main(): Total number of molecules OUT = 200
-shape.py::main(): Molecule distribution = [200]
+shape::main(): WARNING! number of mint indices 0 &lt; 1 (number of species read in) - resetting ...
+shape::main(): WARNING! number of mext indices 0 &lt; 1 (number of species read in) - resetting ...
+shape::main(): Setting molecule 'bone' indices: [134] ... [0] -&gt;  [134] ... [0] &amp; (1 / 0)
 
 
-shape.py::main(): MolSys resetting mass (a.u.) of all 27600 atoms -&gt; 157222.44000000015 (isMassElems = True)
+shape::main(): Total number of molecules OUT = 200
+shape::main(): Molecule distribution = [200]
+
+
+shape::main(): MolSys resetting mass (a.u.) of all 27600 atoms -&gt; 157222.44000000015 (isMassElems = True)
 function:updateRvecs() took: 0.054837703704833984 sec
 
 
-shape.py::main(): MolSys initial Rcom = Vec3[3.41071402, 2.625, 0.0]
-shape.py::main(): MolSys initial Rcog = Vec3[3.41813098, 2.625, -0.0]
+shape::main(): MolSys initial Rcom = Vec3[3.41071402, 2.625, 0.0]
+shape::main(): MolSys initial Rcog = Vec3[3.41813098, 2.625, -0.0]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [0.4316457037844482, -0.6817156715790317, -3.425600779044049] @ (13814, 13842, 13810)
 MolecularSystem.getDims(): min_xyz, min_ids = [6.458389015548575, 5.931715671579031, 3.425600779044049] @ (12505, 1284, 10)
 
-shape.py::main(): MolSys rcob = [3.4450173596665117, 2.6249999999999996, 0.0]
-shape.py::main(): MolSys bbox = [6.02674331 6.61343134 6.85120156]
-shape.py::main(): MolSys sbox = [6.02674331 6.61343134 6.85120156] -&gt; [ 6.          6.         10.85120156]
-shape.py::main(): MolSys hbox = [3.         3.         5.42560078]
-shape.py::main(): MolSys orig = [3.         3.         5.42560078] + [0.0, 0.0, 0.0]
+shape::main(): MolSys rcob = [3.4450173596665117, 2.6249999999999996, 0.0]
+shape::main(): MolSys bbox = [6.02674331 6.61343134 6.85120156]
+shape::main(): MolSys sbox = [6.02674331 6.61343134 6.85120156] -&gt; [ 6.          6.         10.85120156]
+shape::main(): MolSys hbox = [3.         3.         5.42560078]
+shape::main(): MolSys orig = [3.         3.         5.42560078] + [0.0, 0.0, 0.0]
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'DOPC': box = [ 6.          6.         10.85120156] &amp; isMolSetPBC = False &amp; isMolPBC = True
 
@@ -7730,10 +7730,10 @@ Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC &amp; isMolPBC =
 function:updateRvecs() took: 0.2175593376159668 sec
 
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.18928598, -0.075, 0.0]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[-0.18186902, -0.075, -0.0]
+shape::main(): MolSys *PBC* Rcom = Vec3[-0.18928598, -0.075, 0.0]
+shape::main(): MolSys *PBC* Rcog = Vec3[-0.18186902, -0.075, -0.0]
 
-shape.py::main(): MolSys placing structure COG at [3.         3.         5.42560078] ...
+shape::main(): MolSys placing structure COG at [3.         3.         5.42560078] ...
 
 MoleculeSet.updateRvecs(): Applying PBC to molecules in set 'DOPC': box = [ 6.          6.         10.85120156] &amp; isMolSetPBC = False &amp; isMolPBC = True
 
@@ -7746,12 +7746,12 @@ Molecule.updateRvecs(): Molecule 5 has been restored w.r.t. PBC &amp; isMolPBC =
 function:updateRvecs() took: 0.21935200691223145 sec
 
 
-shape.py::main(): MolSys *PBC* Rcom = Vec3[-0.00741696, -0.0, 0.0]
-shape.py::main(): MolSys *PBC* Rcog = Vec3[0.0, 0.0, 0.0]
+shape::main(): MolSys *PBC* Rcom = Vec3[-0.00741696, -0.0, 0.0]
+shape::main(): MolSys *PBC* Rcog = Vec3[0.0, 0.0, 0.0]
 
-shape.py::main(): MolSys final Rcob = Vec3[3.02688638, 3.0, 5.42560078]
-shape.py::main(): MolSys final Rcom = Vec3[2.99258304, 3.0, 5.42560078]
-shape.py::main(): MolSys final Rcog = Vec3[3.0, 3.0, 5.42560078]
+shape::main(): MolSys final Rcob = Vec3[3.02688638, 3.0, 5.42560078]
+shape::main(): MolSys final Rcom = Vec3[2.99258304, 3.0, 5.42560078]
+shape::main(): MolSys final Rcog = Vec3[3.0, 3.0, 5.42560078]
 
 groFile.writeOutMols(): Ready for writing GRO file './usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro' ...
 groFile.writeOutMols(): Writing GRO file './usr-out/BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro' from line # 0 with 27600 atoms in total ...
@@ -7815,7 +7815,7 @@ Bilayer file created: BILAYER_TUT_DOPC_bilayer_ns10_zsep6.5_dm6A_sb40A.gro
 <li><strong>System name</strong>: 'DOPC CG'.</li>
 <li><strong>Composition</strong>: 200 DOPC molecules (no water at this stage).</li>
 </ul>
-<p><strong>Important</strong>: The number of DOPC molecules (200) must match the bilayer created by <code>shape.py</code>.</p>
+<p><strong>Important</strong>: The number of DOPC molecules (200) must match the bilayer created by <code>shape</code>.</p>
 <p><strong>Tip</strong>: The second line in the generated <code>.gro</code> file (e.g., <code>BILAYER_TUT_*.gro</code>) specifies the total atom (or bead) count. Since each Martini DOPC molecule has 12 beads, divide the total atoms by 12 to confirm 200 molecules.</p>
 </div>
 </div>
@@ -9367,7 +9367,7 @@ GROMACS reminds you: "Money won't buy happiness, but it will pay the salaries of
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>gmx-equilibrate.bsh<span class="w"> </span>CG_DOPC200_wM<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">6</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>gmx-equilibrate<span class="w"> </span>CG_DOPC200_wM<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">6</span>
 </pre></div>
 </div>
 </div>

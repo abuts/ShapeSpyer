@@ -67,8 +67,15 @@ class Atom(object):
             flag to toggle output verbosity [**TODO: check for consistency**]
     """
 
-    def __init__(self, aname: str = 'none', atype: str = 'none', amass: float = 1.0, achrg: float = 0.0,
-                 aindx: int = -1, arvec: Vec3 = None, be_verbose: bool = False):
+    def __init__(self,
+                 aname : str = 'none',
+                 atype : str = 'none',
+                 amass : float = 1.0,
+                 achrg : float = 0.0,
+                 aindx : int = -1,
+                 arvec : Vec3 = None,
+                 be_verbose: bool = False
+                 ) -> None:
         self.name = aname
         self.type = atype
         self.mass = amass
@@ -76,7 +83,10 @@ class Atom(object):
         self.indx = aindx
         self.rvec = None
         self.setRvec(arvec, be_verbose)
+        self.elem = None
+        self.ecsl = 0.0
         self.isMassElem = False
+        self.isElemCSL  = False
 
     def __del__(self):
         del self.rvec
@@ -89,7 +99,18 @@ class Atom(object):
         """
         **Returns** a new Atom object with the same attributes as `self`
         """
-        return Atom(self.name, self.type, self.mass, self.chrg, self.indx, self.rvec)
+        new_atom = Atom(self.name, self.type,
+                        self.mass, self.chrg,
+                        self.indx, self.rvec.copy())
+        new_atom.isMassElem = self.isMassElem
+        if self.getElems():
+            new_atom.elem = []
+            for elem in self.elem:
+                new_atom.elem.append(elem)
+            if self.isElemCSL:
+                new_atom.isElemCSL = True
+                new_atom.ecsl = self.ecsl
+        return new_atom
 
     def setIndex(self, aindx: int) -> None:
         self.indx = aindx
@@ -108,6 +129,57 @@ class Atom(object):
 
     def getType(self) -> str:
         return self.type
+
+    def setElems(self, anames: list[str] or tuple[str] = None ) -> bool:
+        if anames:
+            self.elem = []
+            for aname in anames:
+                elem = Chemistry.getElement(aname[:2])
+                if not elem:
+                    self.elem = None
+                    return False
+                self.elem.append(elem)
+            if len(self.elem) != len(anames):
+                self.elem = None
+                return False
+        else:
+            elem = Chemistry.getElement(self.name[:2])
+            if elem:
+                self.elem = [elem]
+            else:
+                self.elem = None
+        return (self.elem is not None)
+
+    def getElems(self) -> list:
+        return self.elem
+
+    def setElemCSL(self, weights: [list or tuple] = None) -> bool:
+        self.isElemCSL = False
+        if self.elem:
+            if weights is None:
+                weights = [1.0]*len(self.elem)
+            self.ecsl = 0.0
+            nset = 0
+            for ie, elem in enumerate(self.elem):
+                if elem in Chemistry.ecsl.keys():
+                    self.ecsl += Chemistry.ecsl[elem] * weights[ie]
+                    nset += 1
+                else:
+                    self.ecsl = 0.0
+                    break
+            self.isElemCSL = (self.ecsl != 0.0)
+        if self.elem is None:
+            elem = Chemistry.getElement(self.name[:2])
+            if elem: # in Chemistry.ecsl.keys():
+                self.elem = [elem]
+                self.ecsl = Chemistry.ecsl[elem]
+                self.isElemCSL = ( self.ecsl != 0.0 )
+            else:
+                self.ecsl = 0.0
+        return self.isElemCSL
+
+    def getElemCSL(self) -> float:
+        return self.ecsl
 
     def setMassElem(self) -> bool:
         """

@@ -60,7 +60,7 @@ class CellParameters:
     alpha: float
     beta: float
     gamma: float
-    time: float
+    stime: float
 # end of CellParameters
 
 
@@ -250,7 +250,7 @@ class HISTORYFile(ioFile):
 
         print(f"\n=== Frame {frame_idx} Details ===")
 
-        print(f"\nFrame time = {cell_params.time:.3f}")
+        print(f"\nFrame time = {cell_params.stime:.3f}")
 
         print("\nUnit Cell Parameters:")
         print(f"a = {cell_params.a:.3f}")
@@ -545,7 +545,7 @@ class HISTORYFile(ioFile):
                 floatread = ENDIAN_PREFIX + "d"
             # Read time for frame, number of particles (should be same as value in header),
             # box dimensions and shear displacement (not used)
-            time = float(np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 1)[0])
+            stime = float(np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 1)[0])
             nbeads = int(np.fromfile(self.input_file, dtype = np.dtype(intread), count = 1)[0])
             dimx, dimy, dimz, shrdx, shrdy, shrdz = np.fromfile(self.input_file, dtype = np.dtype(floatread), count = 6)
             # Convert box dimensions into cell parameters (always orthorhombic)
@@ -565,7 +565,7 @@ class HISTORYFile(ioFile):
             #keytrj = int(words[3])
             imcon = int(words[4])
             #tstep = float(words[5])
-            time = float(words[6])
+            stime = float(words[6])
             # Read cell vectors for current frame
             # (if no boundaries, get hold of this information 
             # later from maximum/minimum coordinates)
@@ -590,7 +590,7 @@ class HISTORYFile(ioFile):
                 a = b = c = 0.0
                 alpha = beta = gamma = 90.0
 
-        return CellParameters(a, b, c, alpha, beta, gamma, time)
+        return CellParameters(a, b, c, alpha, beta, gamma, stime)
     # end of _read_cell_parameters()
 
     def _read_coordinates(self) -> np.ndarray:
@@ -709,9 +709,9 @@ def _format_warning_message() -> str:
     BEFORE using in production, please validate your 
     (DL_MESO_DPD) HISTORY file:
 
-    1. Run either the dlm-visualise-dcd.py script to convert
+    1. Run either the dlm-visualise-dcd script to convert
        to a DCD trajectory file and PSF topology file:
-       python -m scripts/dlm-visualise-dcd.py --in your_HISTORY
+       uv run dlm-visualise-dcd --in your_HISTORY
 
     2. Open the resulting traject.dcd and traject.psf
        files in your visualiser (e.g. VMD) to check the

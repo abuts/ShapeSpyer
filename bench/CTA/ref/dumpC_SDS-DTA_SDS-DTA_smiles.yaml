@@ -9,20 +9,17 @@ flags:
   fxz: false
   inpbox: false
   pin: false
-  random: false
   rev: false
   smiles: true
   wav: false
 input:
-  base: null
-  box: null
-  ext: null
+  base: SDS-DTA
+  ext: .sml
   file: SDS-DTA.sml
-  isbase: false
   path: inp
 membrane:
   nside: 10
-  zsep: 0
+  zsep: 0.0
 molecule:
   fracs: []
   mext: []
@@ -33,8 +30,7 @@ molecule:
   names:
   - SDS
   - DTA
-  npick: 2
-  resnm: SDS-DTA
+  resnm: SDS
 other:
   ldpd: 0.1
   minDist: 0.5
@@ -44,9 +40,9 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: CLI_SDS-DTA_SDS-DTA_smiles
+  base: CLI_SDS-DTA
   ext: .gro
-  file: CLI_SDS-DTA_SDS-DTA_smiles.gro
+  file: null
   isbase: true
   path: .
 shape:
@@ -55,11 +51,11 @@ shape:
   - 1
   - 1.0
   - 1.0
-  lring: 1
+  lring: 3
   nmols: 0
-  nstep: 0
   offset: []
   origin: cog
-  radius: 0.5
+  radius:
+  - 0.25
   turns: 0
   type: smiles

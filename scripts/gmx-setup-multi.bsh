@@ -411,7 +411,7 @@ for i in $(seq 0 ${MTIONS}); do
         echo
         echo "Adding ${NIONS} '${INAME}' ions to configuration ..."
         echo
-        gmx-add-ions-solv.bsh $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro
+        gmx-add-ions-solv $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro
 
         mv -v ${CNAME}-ions${NIONS}.gro ${CNAME}-${INAME}${NIONS}.gro
         CNAME="$CNAME-${INAME}${NIONS}"
@@ -419,7 +419,7 @@ for i in $(seq 0 ${MTIONS}); do
         echo
         echo "Adding ${NIONS} '${INAME}' ions and solvent '${WNAME}' to configuration ..."
         echo
-        gmx-add-ions-solv.bsh $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro SOLV
+        gmx-add-ions-solv $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro SOLV
 
         mv -v ${CNAME}-ions${NIONS}.gro ${CNAME}-${INAME}${NIONS}.gro
         mv -v ${CNAME}-ions${NIONS}-wspce.gro ${CNAME}-${INAME}${NIONS}-wspce.gro
@@ -445,7 +445,7 @@ done
 
 if [ ${MIONS} -eq 0 ]; then
   # add solvent only!
-  gmx-add-ions-solv.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+  gmx-add-ions-solv $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
   CNAME="$CNAME-w${WNAME}"
 fi
 
@@ -464,7 +464,7 @@ echo "Number of ions added = $MIONS"
 
 #if [ $MIONS -eq 0 ]; then 
 #  # add solvent only!
-#  gmx-add-ions-solv.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+#  gmx-add-ions-solv $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
 #fi
 
 let "NWATM = $NATMS - $MNATOMS - $MIONS"

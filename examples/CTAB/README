@@ -15,6 +15,54 @@ in the case of pure CTAB10 systems: the examples include:
 
 4. Staged equilibration in the case of a 'rod'
 
+===================
+Prerequisites
+===================
+
+# Installation of Shapespyer from the Gitlab repository:
+---
+ In the browser navigate to https://gitlab.com/simnavi/shapespyer and click on the '  Code ▼  ' button. 
+
+ Under the drop-down menu **Download source code** select the preferred format (e.g. `zip` or `tar.gz`). Upon downloading, unpack the archive somewhere conventient, e.g. in your user `$HOME` or into the `Desktop` folder (use `'unzip'` or `'tar -xvf'` in a terminal). 
+
+-  Alternatively, you can clone the entire `git` repository by typing in the command line (in a terminal): 
+  `git clone https://gitlab.com/simnavi/shapespyer.git`
+-  Do the cloning from within the folder where you want the source code to reside (`$HOME` or `Desktop`)!
+
+ Either way you should have obtained (created) the directory `'shapespyer'` with the entire codebase in it.
+
+
+We recommend using Shapespyer via [uv](https://docs.astral.sh/uv/). Read about [the uv installation here](https://docs.astral.sh/uv/getting-started/installation/).
+You can install Shapespyer scripts for the entire system by running:
+```console
+uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main
+```
+If you have a cloned repo run the following comand to start using the Shapespyer library:
+```console
+uv sync
+```
+Run this command to use Shapespyer CLI tools from the local repo (where `.` is the path to the shapespyer repo):
+```console
+uv tool install . -e --force
+``` 
+
+If you want to install the project environment with optional dependencies (like `mdtraj`), use the following command:
+
+```console
+uv sync --extra cg
+```
+
+-  Wait for the installation to comlete... it may take a few minutes due to downloading and installing all the dependences (additional packages).
+  
+-  When the command line becomes available again, check if the package has been installed correctly by entering:
+
+   `shape -h`
+
+  The full help screen for the script should appear.
+
+- The documentation is located in `shapespyer/docs/_build/hmtl` (start browsing with `index.html`), but also in `Shapespyer_html.zip` which can be extracted and unpacked externally (recommended).
+  
+
 
 Directory structure
 ===================
@@ -59,13 +107,13 @@ chem.f.  name  SMILES string defining the route for coordinates' generation
 Then user can generate the molecule 3D coordinates by entering the following 
 command in a terminal window (command line) from within the current directory:
 
-$ ../../shape.py --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape='smiles' -r 'CTA' > shape_smiles_for_CTAB10.log
+$ smiles --dio=inp,. -i smiles_CTA10.sml -o config -x .gro -r 'CTA' > shape_smiles_for_CTAB10.log
 
 In this case the fist found SMILES string associated with name 'CTA' is used.
 
 Alternatively, user could specify a specific SMILES string with the chemical formula:
 
-$ ../../shape.py --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape='smiles' -r 'NC13H30' > shape_smiles_for_NC13H30.log
+$ smiles --dio=inp,. -i smiles_CTA10.sml -o config -x .gro -r 'NC13H30' > shape_smiles_for_NC13H30.log
 
 In each case the resulting coordinate file is saved in the current directory (./):
 
@@ -86,23 +134,23 @@ follow a different convention - indexing atoms starting with 'N+' atom.
 
 Generate a 10-membered ring of C(10)TAB:
 
-$ ../../shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -n 10  > out/shape_CTA10_ring_n10.log
+$ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -n 10  > out/shape_CTA10_ring_n10.log
 
 Reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:
 
-$ ../../shape.py -g --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -n 10 --dmin=0.4  > out/shape_CTA10_ring_n10-dmin04.log
+$ shape -g --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -n 10 --dmin=0.4  > out/shape_CTA10_ring_n10-dmin04.log
 
 Generate a 15-membered ring of C(10)TAB:
 
-$ ../../shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -n 15  > out/shape_CTA10_ring_n15.log
+$ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -n 15  > out/shape_CTA10_ring_n15.log
 
 Flatten the ring and reduce the minimum distance between molecules on the inner radius from 0.5 (default) to 0.4 nm:
 
-$ ../../shape.py -g --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -n 15 --dmin=0.4 --fxz  > out/shape_CTA10_ring_n15-fxz-dmin=04.log
+$ shape -g --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -n 15 --dmin=0.4 --fxz  > out/shape_CTA10_ring_n15-fxz-dmin=04.log
 
 Generate a 15-membered ring with 'idealised' (stretched out) CTAB molecules:
 
-$ ../../shape.py -g --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ring' -r 'CTA' -n 15 --dmin=0.4  > out/shape_CTA10_ringS_n15-dmin04.log
+$ shape -g --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ring' -r 'CTA' -n 15 --dmin=0.4  > out/shape_CTA10_ringS_n15-dmin04.log
 
 
 2. Generating a spherical micelle, or a monolayer 'ball'
@@ -110,11 +158,11 @@ $ ../../shape.py -g --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gr
 
 Generate a 'ball' of 52 C(10)TAB molecules:
 
-$ ../../shape.py -g  --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -n 15 --dmin=0.4  > out/shape_CTA10_ballS_n15-dmin04.log
+$ shape -g  --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -n 15 --dmin=0.4  > out/shape_CTA10_ballS_n15-dmin04.log
 
 Generate a 'ball' of 62 C(10)TAB molecules:
 
-$ ../../shape.py -g  --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -n 16 --dmin=0.4  > out/shape_CTA10_ballS_n16-dmin04.log
+$ shape -g  --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -n 16 --dmin=0.4  > out/shape_CTA10_ballS_n16-dmin04.log
 
 ...
 
@@ -126,7 +174,7 @@ This time we use keyword 'rod' (instead of 'ring' or 'ball') and add the number 
 an extra option '-t 10'. Note that the number of molecules necessary to form the caps is automatically adjusted to 
 fit the arrangement.
 
-$ ../../shape.py -g --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='rod' -r 'CTA' -n 15 -t 8 --dmin=0.4  > out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
+$ shape -g --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='rod' -r 'CTA' -n 15 -t 8 --dmin=0.4  > out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
 
 Upon checking the output file 'out/configS_rod_CTA-15_ndte-8.gro' (look for the index of the last molecule), the resulting structure contains 168 molecules.
 
@@ -144,12 +192,12 @@ $ cp out/configS_rod_CTA-15_ndte-8.gro equil/CTA168.gro
 
 Copy also the setup and equilibration scripts and change to 'equil':
 
-$ cp ../../scripts/gmx-setup-equil.bsh equil/
-$ cp ../../scripts/gmx-equilibrate.bsh equil/
+$ cp ../../scripts/gmx-setup-equil equil/
+$ cp ../../scripts/gmx-equilibrate equil/
 $ cd equil
 
 $ ls
-CTA168.gro gmx-setup-equil.bsh
+CTA168.gro gmx-setup-equil
 
 The last step before setting up staged equilibration is to collect the force-field and topology files for 
 each component of the system. For this example all the necessary .itp files are provided in 'equil0/toppar': 
@@ -167,7 +215,7 @@ $ cp -r ../equil0/toppar ./
 
 Now we are ready to prepare the solvated CTAB system with added NaCl salt. For guidance on the usage of the script, check its help:
 
-$ ./gmx-setup-equil.bsh -h
+$ ./gmx-setup-equil -h
 
 - The script generates Gromacs input based on an initial configuration file -
 
@@ -175,9 +223,9 @@ $ ./gmx-setup-equil.bsh -h
  Main usage: 
 =============
 
-> gmx-setup-equil.bsh -h
-> gmx-setup-equil.bsh --help
-> gmx-setup-equil.bsh <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+> gmx-setup-equil -h
+> gmx-setup-equil --help
+> gmx-setup-equil <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
 
 -----------------------
  mandatory parameters:
@@ -198,7 +246,7 @@ $ ./gmx-setup-equil.bsh -h
 So, the setup with Br- ions (counter-ions for N+ atoms on CTA head groups), Na+/Cl- salt and water (flexible TIP3 model) 
 can be done as follows (one can check the number of atoms per CTAB molecule either in 'CTA10.itp' or 'CTA168.gro'):
 
-$ ./gmx-setup-equil.bsh CTA168.gro CTA 44 BRA 100 NAT CLA
+$ ./gmx-setup-equil CTA168.gro CTA 44 BRA 100 NAT CLA
 
 As a result of executing this command, a number of new files will be generated:
 
@@ -229,7 +277,7 @@ $ cp * initial
 
 Check 'help' for the equilibration script:
 
-$ gmx-equilibrate.bsh -h
+$ gmx-equilibrate -h
 
 - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
@@ -237,15 +285,15 @@ $ gmx-equilibrate.bsh -h
  Main usage: 
 =============
 
-> gmx-equilibrate.bsh -h
-> gmx-equilibrate.bsh --help
-> gmx-equilibrate.bsh [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
+> gmx-equilibrate -h
+> gmx-equilibrate --help
+> gmx-equilibrate [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
 
 -----------------------
  optional switch -nohup
 -----------------------
 
- this is one way of launching terminal non-binding command 'nohup gmx-equilibrate.bsh <args> &'
+ this is one way of launching terminal non-binding command 'nohup gmx-equilibrate <args> &'
 
 -----------------------
  mandatory parameters:
@@ -263,7 +311,7 @@ $ gmx-equilibrate.bsh -h
 Accordingly, we can launch the first 0-5 stages of equilibration on 16 parallel threads by entering 
 the following command (which can take a while, depending on your computer power and memory resources):
 
-$ ./gmx-equilibrate.bsh -nohup CTA168-BRA168-NAT100-CLA100-wTIP3 0 5 16
+$ ./gmx-equilibrate -nohup CTA168-BRA168-NAT100-CLA100-wTIP3 0 5 16
 nohup: appending output to 'nohup.out'
 
 To check if the simulation has started successfully, use command 'top':

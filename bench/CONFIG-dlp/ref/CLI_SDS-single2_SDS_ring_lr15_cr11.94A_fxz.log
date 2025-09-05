@@ -1,0 +1,137 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
+INFO! input.py.parseCLI:235:: Verbose mode is ON
+DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1598:: User-provided input file name 'SDS-single2.gro'
+DEBUG! options.py.file:1600:: Input file extension: '.gro'
+DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_SDS-single2' (given separately)
+INFO! options.py.ext:1758:: User has provided the output file extension `.dlp` - will construct filename as 'CONFIG_' + 'base name'
+WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.1936620731892151 due to the changes in one of it's prime attributes
+DEBUG! input.py.parseCLI:419:: (parse_args):
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='SDS-single2.gro', out='CLI_SDS-single2', xout='.dlp', shape='ring', fill=None, lring='15', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='SDS', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+
+INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
+INFO! shape_structure.py.main:116:: Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 1.1936620731892151,
+
+INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+
+INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+
+INFO! shape_structure.py.main:131:: Using Nmol = 15
+INFO! shape_structure.py.main:134:: Using Nlay = 1
+INFO! shape_structure.py.main:138:: Using Nlay = 1
+INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:142:: Using Rmin = 1.1936620731892151 for target internal radius (if applicable)
+INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+
+INFO! shape_structure.py.main:148:: Doing: input 'SDS-single2.gro' => output 'CONFIG_CLI_SDS-single2'
+
+INFO! utils.py.__init__:62:: Initial user-provided output name = CONFIG_CLI_SDS-single2
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+
+groFile.readInMols(): Ready for reading GRO file 'inp/SDS-single2.gro' ...
+groFile.readInMols(): Reading GRO file 'inp/SDS-single2.gro' from line # 0 (file is_open = True)...
+groFile.readInMols(): GRO title: 'SDS single molecule (sample 2)'
+
+groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
+groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+
+groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+groFile.readInMols(): File 'inp/SDS-single2.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+
+function readInMols() took: 0.00062 seconds
+
+DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   8.240   8.240   8.240); (   4.120   4.120   4.120)
+
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+
+WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] 
+
+INFO! utils.py._calc_mols_num:792:: 
+Total number of molecules = 15
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [15]
+function refresh() took: 0.00121 seconds
+
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 630 atoms -> 3980.8199999999993 (isMassElems = True)
+function refreshScaled() took: 0.00202 seconds
+
+INFO! utils.py.place:560:: 
+MolSys initial Rcom = Vec3[-0.0, -0.0, -0.35162294]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[-0.0, 0.0, -0.61530398]
+
+MolecularSystem.getDims(): min_xyz, min_ids = [-27.198686310509174, -27.607625686745617, -3.4649175120588427] @ (297, 465, 30)
+MolecularSystem.getDims(): max_xyz, max_ids = [27.71409013869099, 27.51691321953066, 1.7563175839059055] @ (3, 171, 10)
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [54.91277645 55.12453891  5.2212351 ]
+
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [64.91277645 65.12453891 15.2212351 ]
+
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.2577019140909087, -0.0453562336074782, -0.8542999640764686]
+MolSys hbox = [32.45638822 32.56226945  7.61061755]
+MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [64.91277645 65.12453891 15.2212351 ] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.00445 seconds
+
+function updateRvecs() took: 0.00446 seconds
+
+INFO! utils.py._move_structure:633:: 
+MolSys *PBC* Rcom = Vec3[-0.0, -0.0, -0.35162294]
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.61530398]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [0. 0. 0.] ...
+
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [64.91277645 65.12453891 15.2212351 ] & isMolSetPBC = False & isMolPBC = True
+
+function updateRvecs() took: 0.00440 seconds
+
+function updateRvecs() took: 0.00441 seconds
+
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[0.0, -0.0, 0.26368103]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[0.25770191, -0.04535623, -0.23899599]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[0.0, -0.0, 0.26368103]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[0.0, 0.0, 0.0]
+
+CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Writing molecule 1 ('SDS') into CONFIG file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 2 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 3 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 4 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 5 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 6 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 7 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 8 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 9 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 10 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): Appending molecule 15 ('SDS') to file './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' ...
+CONFIGFile.writeOutMols(): File './CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' successfully written: lines = 1265 : n_mols = 15 & n_atms = 630 / 630
+

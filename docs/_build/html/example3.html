@@ -66,14 +66,14 @@ config_smiles_SDS-C10TAB.gro
 of indices starting from the central atom in the molecules’ hydrophilic head group.</p>
 </div>
 <p>Using this file as input we can generate a mixed molecular assembly with a specified composition:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
 </pre></div>
 </div>
 <p>where the option <code class="docutils literal notranslate"><span class="pre">--frc=[50,50]</span></code> sets the average fractions of the two compounds in the resulting
 structure, i.e. 50/50 in this case.</p>
 <p>The actual numbers of SDS and CTA10 molecules can be found in <code class="docutils literal notranslate"><span class="pre">out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ grep &quot;Molecule distribution&quot; out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
-shape.py::main(): Molecule distribution = [88, 90]
+shape::main(): Molecule distribution = [88, 90]
 </pre></div>
 </div>
 <p>That is, the created ‘rod’ consists of 88 SDS and 90 CTA10 molecules.</p>
@@ -89,10 +89,10 @@ shape.py::main(): Molecule distribution = [88, 90]
 <a class="reference internal image-reference" href="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png"><img alt="CTAB ring configuration - XY in plane view" src="_images/SDS-CTAB10-rodS-N15-t8-T178-88x90-xy.png" style="width: 300px;" />
 </a>
 <p>Let’s reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape=&#39;rod&#39; -r &#39;SDS,CTA&#39; --frc=[50,50] -l 15 -t 8 --dmin=0.4  &gt; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
 $ grep &quot;Molecule distribution&quot; out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
-shape.py::main(): Molecule distribution = [83, 85]
+shape::main(): Molecule distribution = [83, 85]
 </pre></div>
 </div>
 <p>The final compact ‘rod’ structure is illustrated below.</p>
@@ -110,7 +110,7 @@ shape.py::main(): Molecule distribution = [83, 85]
 <section id="replicating-the-rod-and-placing-the-replicas-on-a-lattice">
 <h2>2. Replicating the rod and placing the replicas on a lattice<a class="headerlink" href="#replicating-the-rod-and-placing-the-replicas-on-a-lattice" title="Link to this heading">¶</a></h2>
 <p>Now we can place replicas of the latter rod assembly on a simple cubic lattice:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape.py --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape=&#39;lat&#39; -r &#39;SDS,CTA&#39; --nl 2 &gt; out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape=&#39;lat&#39; -r &#39;SDS,CTA&#39; --nl 2 &gt; out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
 </pre></div>
 </div>
 <p>Check the new structure in VMD:</p>

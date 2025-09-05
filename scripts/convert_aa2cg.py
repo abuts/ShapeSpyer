@@ -44,19 +44,19 @@ excluded until the number of remaining beads in the list equals [N_w / 4].
 
 Usage:
 -----
-    convert_aa2cg.py  (-h | --help)
+    convert-aa2cg  (-h | --help)
 
-    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>]
 
-    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --map <map_file> [--itp <itp_file>] --wname <water_resnmae>
 
-    convert_aa2cg.py --inp <inp_conf> --out <out_conf> --json <json_file>
+    convert-aa2cg --inp <inp_conf> --out <out_conf> --json <json_file>
 
-    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --map <map_file> [--itp <itp_file>]
 
-    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file>
 
-    convert_aa2cg.py --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
+    convert-aa2cg --ref <ref_conf> --inp <inp_traj> --out <out_traj> --json <json_file> --wname <water_resnmae>
 
 Options:
 -------
@@ -81,8 +81,6 @@ Options:
     -n --wnmax <nmax>          Upper cap for water neighbour search
 
     -d --wdmax <dmax>          Cut-off distance for water neighbour search
-
-    --[no]wcl                  Switch [off] minimising total bead clashes
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -108,6 +106,7 @@ import sys
 import argparse
 
 from pathlib import Path
+from shapes.basics.input import InputParser
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 
 
@@ -153,12 +152,13 @@ def main():
     parser.add_argument(
         "-d", "--wdmax", default=4.7, help="Max distance for water neighbour search"
     )
-    parser.add_argument(
-        "--wcl", action="store_true", help="Minimise total bead clashes"
-    )
-    parser.add_argument(
-        "--nowcl", action="store_true", help="Minimise clashing bead neighbours"
-    )
+    # AB: the options below has been deprecated since the update of the water-CG procedure!
+    # parser.add_argument(
+    #     "--wcl", action="store_true", help="Minimise total bead clashes"
+    # )
+    # parser.add_argument(
+    #     "--nowcl", action="store_true", help="Minimise clashing bead neighbours"
+    # )
 
     args = parser.parse_args()
 
@@ -182,20 +182,15 @@ def main():
     if args.wname:
         if int(args.wnmap) > 6 or int(args.wnmap) < 2:
             raise Exception("ERROR: wnmap must be in the interval [2,6]")
-        if float(args.wdmax) < 2.5:
+        if float(args.wdmax) < 0.25:
             raise Exception("ERROR: wdmax cannot be set < 2.5 A")
         if float(args.wdmax) > 6.0:
             raise Exception("ERROR: wdmax cannot be set > 6.0 A")
-        if args.wcl and args.nowcl:
-            raise Exception("ERROR: You cannot use both options '--wcl' and '--nowcl'"
-                            "at the same time!")
-        wpars = {"name": str(args.wname),
+        wpars = {"name": InputParser.list_of_strings(args.wname), # str(args.wname),
                  "nmap": int(args.wnmap),
                  "nmax": int(args.wnmax),
                  "dmax": float(args.wdmax),
-                 "min_clashes": bool(args.wcl)}
-        if args.nowcl:
-            wpars["min_clashes"] = False
+                }
         print(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
 
     # Initialise CoarseGrainer

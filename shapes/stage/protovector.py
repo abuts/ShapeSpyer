@@ -162,13 +162,13 @@ class Vec3(list):
         super(Vec3, self).__init__([x, y, z])
 
     def __repr__(self):
-        return f'{self.__class__.__name__}{[round(vc, 8) for vc in self]}'
+        return f'{self.__class__.__name__}{[ float(round(vc, 8)) for vc in self ]}'
 
     def copy(self):
         """
         **Returns** a copy (another instance) of the vector with the same coordinates as `self`
         """
-        return Vec3(self[0], self[1], self[2])
+        return Vec3(*self[:])
 
     #def pop(self, __index: int = ...):
     def pop(self, *arg, **kwarg):

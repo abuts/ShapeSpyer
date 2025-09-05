@@ -7632,7 +7632,7 @@ bilayer.html  equil_template.conf   runs
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A sample coordinate file is provided (in PDB format). This can be used as input for shape.py script to generate a 3D configuration of the POPC bilayer.</p>
+<p>A sample coordinate file is provided (in PDB format). This can be used as input for shape script to generate a 3D configuration of the POPC bilayer.</p>
 <p>One can check the contents of POPC.pdb:</p>
 </div>
 </div>
@@ -7845,7 +7845,7 @@ ATOM    134 H16Z POPCA   1      -3.860   0.816 -14.503  1.00  0.00      A    H
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="0.---Generating-a-bilayer-with-shape.py">0.   Generating a bilayer with shape.py<a class="anchor-link" href="#0.---Generating-a-bilayer-with-shape.py">¶</a></h2><p>Let's look at the relevant options in shape.py by running its help feature:</p>
+<h2 id="0.---Generating-a-bilayer-with-shape">0.   Generating a bilayer with shape<a class="anchor-link" href="#0.---Generating-a-bilayer-with-shape">¶</a></h2><p>Let's look at the relevant options in shape by running its help feature:</p>
 </div>
 </div>
 </div>
@@ -7857,7 +7857,7 @@ ATOM    134 H16Z POPCA   1      -3.860   0.816 -14.503  1.00  0.00      A    H
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -7881,7 +7881,7 @@ ATOM    134 H16Z POPCA   1      -3.860   0.816 -14.503  1.00  0.00      A    H
 #                                                #
 ##################################################
 
-INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+INFO! shape.main:78:: Parsing input parameters (from CLI or YAML) ...
 &gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
 &gt;                                                               &lt;
 &gt;  This software is provided under the BSD-3-Clause License     &lt;
@@ -7926,7 +7926,7 @@ VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
 {*}         - no default value assumed
 ============
 
-usage: <span class="ansi-bold">shape.py -i &lt;INP&gt; -o &lt;OUT&gt; -s &lt;SHAPE&gt; [options]</span>
+usage: <span class="ansi-bold">shape -i &lt;INP&gt; -o &lt;OUT&gt; -s &lt;SHAPE&gt; [options]</span>
 
 positional arguments:
   sname
@@ -7995,8 +7995,6 @@ options:
                         minimise its 'spread' along Y axis
   --rev                 reverse 'internal' &lt;-&gt; 'external' atom indexing in
                         each of the picked-up molecules
-  --alignz              align initial molecule configuration along Z axis
-                        (only valid with 'smiles' input)
   --frc FRC             average fractions of the compounds in the structure;
                         example: [0.4,0.6]
   --mint MINT           'interior' atom indices (one per input species),
@@ -8049,7 +8047,7 @@ End of help (nothing done)
 <div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape.py<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPC.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPC'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>shape<span class="w"> </span>--dio<span class="o">=</span>.,.<span class="w"> </span>-i<span class="w"> </span>POPC.pdb<span class="w"> </span>-o<span class="w"> </span>config<span class="w"> </span>-x<span class="w"> </span>.pdb<span class="w"> </span>--shape<span class="o">=</span><span class="s2">"bilayer"</span><span class="w"> </span>-r<span class="w"> </span><span class="s1">'POPC'</span><span class="w"> </span>--nside<span class="w"> </span><span class="m">10</span><span class="w"> </span>--origin<span class="w"> </span>cog
 </pre></div>
 </div>
 </div>
@@ -8073,7 +8071,7 @@ End of help (nothing done)
 #                                                #
 ##################################################
 
-INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+INFO! shape.main:78:: Parsing input parameters (from CLI or YAML) ...
 pdbFile.readInMols(): Ready for reading PDB file './POPC.pdb' ...
 pdbFile.readInMols(): Reading PDB file './POPC.pdb' from line # 0 (file is_open = True)...
 pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates '
@@ -8213,7 +8211,7 @@ to manipulate the visualisation properties!</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -8229,10 +8227,10 @@ to manipulate the visualisation properties!</p>
 <pre>The script creates NAMD .psf file based on input .pdb file.
 
 Usage:
-    namd-setup-psf.py
-    namd-setup-psf.py (-h | --help)
-    namd-setup-psf.py [-i &lt;input&gt;] [-o &lt;output&gt;] 
-    namd-setup-psf.py [--inp &lt;input&gt;] [--out &lt;output&gt;] 
+    namd-setup-psf
+    namd-setup-psf (-h | --help)
+    namd-setup-psf [-i &lt;input&gt;] [-o &lt;output&gt;] 
+    namd-setup-psf [--inp &lt;input&gt;] [--out &lt;output&gt;] 
 
 Options:
     -h --help                Show help page.
@@ -8251,7 +8249,7 @@ Options:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The script will use a) the PDB file of the bilayer and b) the general atom type and bond description in the CHARMM generalised force field files contained in the <code>toppar</code> directory, to build a topology <code>psf</code> file which will include information about mass and partial charges of the single atoms, bonds, angles, dihedrals and impropers for the whole structure.<br/>
-The script needs an input file (if not specified, it will be taken from the YAML file generated by shape.py) to be specified with the flag <strong>-in</strong>, and the name of an output file with ".psf" extension. In this case, we are using the PDB generated by <code>shape.py</code>, so we can run the script through the following command.</p>
+The script needs an input file (if not specified, it will be taken from the YAML file generated by shape) to be specified with the flag <strong>-in</strong>, and the name of an output file with ".psf" extension. In this case, we are using the PDB generated by <code>shape</code>, so we can run the script through the following command.</p>
 </div>
 </div>
 </div>
@@ -8263,7 +8261,7 @@ The script needs an input file (if not specified, it will be taken from the YAML
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf.py<span class="w"> </span>--inp<span class="w"> </span>config_POPC_bilayer_ns10_zsep0.pdb<span class="w"> </span>--out<span class="w"> </span>bilayer.psf
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf<span class="w"> </span>--inp<span class="w"> </span>config_POPC_bilayer_ns10_zsep0.pdb<span class="w"> </span>--out<span class="w"> </span>bilayer.psf
 </pre></div>
 </div>
 </div>
@@ -8309,7 +8307,7 @@ Let's look at the relevant options in <code>solvate.py</code> by running its hel
 <div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-solvate.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-solvate<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -8322,14 +8320,14 @@ Let's look at the relevant options in <code>solvate.py</code> by running its hel
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>This script adds water and ions to the bilayer built by shape.py. The user can choose whether to not add
+<pre>This script adds water and ions to the bilayer built by shape. The user can choose whether to not add
 any ions, just neutralise the system or add a specific ionic strength in mM. The ion type can also
 be chosen.
 
 Usage:
-    namd-solvate.py
-    namd-solvate.py (-h | --help) 
-    namd-solvate.py [--inp &lt;pdb_file,topology&gt;] [--out &lt;outfile&gt;] [--zlayer &lt;float&gt;] [--cation &lt;cation&gt;] [--anion &lt;anion&gt;] [--saltconc &lt;saltconc&gt;]
+    namd-solvate
+    namd-solvate (-h | --help) 
+    namd-solvate [--inp &lt;pdb_file,topology&gt;] [--out &lt;outfile&gt;] [--zlayer &lt;float&gt;] [--cation &lt;cation&gt;] [--anion &lt;anion&gt;] [--saltconc &lt;saltconc&gt;]
 
 Options:
     -h --help     Show this screen.
@@ -8372,7 +8370,7 @@ Options:
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-solvate.py<span class="w"> </span>--inp<span class="w"> </span>config_POPC_bilayer_ns10_zsep0.pdb,bilayer.psf<span class="w"> </span>--zlayer<span class="w"> </span><span class="m">20</span><span class="w"> </span>--saltconc<span class="w"> </span><span class="m">0</span>.15
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-solvate<span class="w"> </span>--inp<span class="w"> </span>config_POPC_bilayer_ns10_zsep0.pdb,bilayer.psf<span class="w"> </span>--zlayer<span class="w"> </span><span class="m">20</span><span class="w"> </span>--saltconc<span class="w"> </span><span class="m">0</span>.15
 </pre></div>
 </div>
 </div>
@@ -8496,7 +8494,7 @@ ATOM  42120  CLA CLA     7      -1.030  -2.264  34.580  1.00  0.00      CL
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.---Creating-the-topology-for-the-solvated/ionized-system">3.   Creating the topology for the solvated/ionized system<a class="anchor-link" href="#3.---Creating-the-topology-for-the-solvated/ionized-system">¶</a></h2><p>This is needed to run the simulation. We are going to run again namd-write-psf.py. This time we need to indicate our input file, as it's not generated through <code>shape.py</code>.</p>
+<h2 id="3.---Creating-the-topology-for-the-solvated/ionized-system">3.   Creating the topology for the solvated/ionized system<a class="anchor-link" href="#3.---Creating-the-topology-for-the-solvated/ionized-system">¶</a></h2><p>This is needed to run the simulation. We are going to run again namd-write-psf.py. This time we need to indicate our input file, as it's not generated through <code>shape</code>.</p>
 </div>
 </div>
 </div>
@@ -8508,7 +8506,7 @@ ATOM  42120  CLA CLA     7      -1.030  -2.264  34.580  1.00  0.00      CL
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf.py<span class="w"> </span>--in<span class="w"> </span>ionized.pdb<span class="w"> </span>--out<span class="w"> </span>ionized.psf
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-psf<span class="w"> </span>--in<span class="w"> </span>ionized.pdb<span class="w"> </span>--out<span class="w"> </span>ionized.psf
 </pre></div>
 </div>
 </div>
@@ -8620,7 +8618,7 @@ The help function of the script <code>namd-write-files.py</code> suggests us the
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-equil.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-equil<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -8637,9 +8635,9 @@ The help function of the script <code>namd-write-files.py</code> suggests us the
 allowing the choice of file names, temperature and number of MD steps for each phase.
 
 Usage:
-    namd-setup-equil.py 
-    namd-setup-equil.py (-h | --help)
-    namd-setup-equil.py [--out_min &lt;outfile1&gt;] [--out_equil &lt;outfile2&gt;] [--out_prod &lt;outfile3&gt;]  [--struct &lt;structure&gt;] [--temp &lt;temperature&gt;] [--steps_min &lt;steps1&gt;] [--steps_equil &lt;steps2&gt;] [--steps_prod &lt;steps3&gt;] 
+    namd-setup-equil 
+    namd-setup-equil (-h | --help)
+    namd-setup-equil [--out_min &lt;outfile1&gt;] [--out_equil &lt;outfile2&gt;] [--out_prod &lt;outfile3&gt;]  [--struct &lt;structure&gt;] [--temp &lt;temperature&gt;] [--steps_min &lt;steps1&gt;] [--steps_equil &lt;steps2&gt;] [--steps_prod &lt;steps3&gt;] 
 
 Options:
     -h --help                Show this screen.
@@ -8681,7 +8679,7 @@ Options:
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-equil.py<span class="w"> </span>--out_min<span class="w"> </span>min.conf<span class="w"> </span>--out_equil<span class="w"> </span>equil.conf<span class="w"> </span>--out_prod<span class="w"> </span>prod.conf<span class="w"> </span>--struct<span class="w"> </span>ionized<span class="w"> </span>--temp<span class="w"> </span><span class="m">300</span><span class="w"> </span>--steps_min<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_equil<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--steps_prod<span class="w"> </span><span class="m">10000</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-setup-equil<span class="w"> </span>--out_min<span class="w"> </span>min.conf<span class="w"> </span>--out_equil<span class="w"> </span>equil.conf<span class="w"> </span>--out_prod<span class="w"> </span>prod.conf<span class="w"> </span>--struct<span class="w"> </span>ionized<span class="w"> </span>--temp<span class="w"> </span><span class="m">300</span><span class="w"> </span>--steps_min<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--steps_equil<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--steps_prod<span class="w"> </span><span class="m">10000</span>
 </pre></div>
 </div>
 </div>
@@ -9372,7 +9370,7 @@ minimize              1000
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The run can now be stopped and you can find the output in the "runs" directory. We can now use <code>prod.dcd</code> for all our analyses. For example, we can use the script <code>namd-bilayer-calculate-ndens.py</code> to calculate the number densities of each atom of the system as averaged across the trajectory, so that they could be used in conjuction with experiment for structure determination. Let's see how the script works:</p>
+<p>The run can now be stopped and you can find the output in the "runs" directory. We can now use <code>prod.dcd</code> for all our analyses. For example, we can use the script <code>namd-bilayer-calculate-ndens</code> to calculate the number densities of each atom of the system as averaged across the trajectory, so that they could be used in conjuction with experiment for structure determination. Let's see how the script works:</p>
 </div>
 </div>
 </div>
@@ -9384,7 +9382,7 @@ minimize              1000
 <div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-bilayer-calculate-ndens.py<span class="w"> </span>--help
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-bilayer-calculate-ndens<span class="w"> </span>--help
 </pre></div>
 </div>
 </div>
@@ -9401,8 +9399,8 @@ minimize              1000
 topology file (.psf), by averaging over the input trajectory file (.dcd).
 
 Usage:
-  namd-bilayer-calculate-ndens.py -r &lt;ref_file&gt; -d &lt;dcd_file&gt; [-t &lt;top_file&gt;] [-b &lt;z_bin_size&gt;] [-s &lt;file&gt;]
-  namd-bilayer-calculate-ndens.py (-h | --help)
+  namd-bilayer-calculate-ndens -r &lt;ref_file&gt; -d &lt;dcd_file&gt; [-t &lt;top_file&gt;] [-b &lt;z_bin_size&gt;] [-s &lt;file&gt;]
+  namd-bilayer-calculate-ndens (-h | --help)
 
 Options:
   -h --help                Show this help page
@@ -9441,7 +9439,7 @@ Options:
 <div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-bilayer-calculate-ndens.py<span class="w"> </span>-r<span class="w"> </span>ionized.pdb<span class="w"> </span>-d<span class="w"> </span>runs/prod.dcd<span class="w"> </span>-t<span class="w"> </span>ionized.psf<span class="w"> </span>-b<span class="w"> </span><span class="m">0</span>.5
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">!</span>namd-bilayer-calculate-ndens<span class="w"> </span>-r<span class="w"> </span>ionized.pdb<span class="w"> </span>-d<span class="w"> </span>runs/prod.dcd<span class="w"> </span>-t<span class="w"> </span>ionized.psf<span class="w"> </span>-b<span class="w"> </span><span class="m">0</span>.5
 </pre></div>
 </div>
 </div>

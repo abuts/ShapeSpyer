@@ -81,18 +81,37 @@ class FIELDFile(ioFile):
                   f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
-    def readInMols(self, rems=None, mols=None, box=None, resnames=(), lenscale=0.1):
-        # note lenscale is scaling factor to convert distances to nm 
+    # def readInMols(self, rems=None, mols=None, dims=None, resnames=(), lenscale=0.1):
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+
+        # note lenscale is scaling factor to convert distances to nm
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
         # can be any value set by user for DL_MESO to use its arbitrary length units)
+
+        rems = inp_data["header"]
+        mols = inp_data["molsinp"]
+        cell = inp_data["simcell"]
+        resnames = inp_data["resnames"]
+        #resids = inp_data["resids"]
+        lenscale = inp_data["lscale"]
+
+        #TODO:
+        # read in the entire cell matrix ...
+        # if cell.is_orthorhombic:
+        #     ... # do as before
+        # else:   # triclinic cell
+        #     ... # populate cell.from_matrix(cell_matrix)
+
+        dims = cell.dims_vec()
+
         if rems is None:
             rems = []
         elif not isinstance(rems, list):
             raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
-        if box is None:
-            box = []
-        elif not isinstance(box, list):
-            raise TypeError(f"Invalid type for 'box' list ; {type(box)}")
+        if dims is None:
+            dims = []
+        elif not isinstance(dims, list):
+            raise TypeError(f"Invalid type for 'dims' list ; {type(dims)}")
         if mols is None:
             mols = []
         elif not isinstance(mols, list):
@@ -193,7 +212,7 @@ class FIELDFile(ioFile):
                     startmol = i+1
                     break
         
-        xbox = ybox = zbox = 0.0
+        xdim = ydim = zdim = 0.0
         line = startmol
         for j in range(moldef):
             resnm = content[line].rstrip()
@@ -242,10 +261,10 @@ class FIELDFile(ioFile):
                             mols[mspec-1].items[0].addItem(Atom(aname, resnm, amass=mass, achrg=charge, aindx=k+1, arvec=[x-x0, y-y0, z-z0]))
                             print(f"{self.__class__.__name__}.readInMols(): "
                                 f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}")
-                            # find maximum extent of particle positions to determine box size
-                            xbox = max(xbox, abs(x-x0))
-                            ybox = max(ybox, abs(y-y0))
-                            zbox = max(zbox, abs(z-z0))
+                            # find maximum extent of particle positions to determine dims size
+                            xdim = max(xdim, abs(x-x0))
+                            ydim = max(ydim, abs(y-y0))
+                            zdim = max(zdim, abs(z-z0))
                     # skip ahead by number of particles in molecule to continue
                     line += numbead
                     # report finding molecule type if it has been read in
@@ -274,7 +293,7 @@ class FIELDFile(ioFile):
                     mols.append(MolSet(mspec, 0, sname=aname, stype='input'))
                     mols[mspec-1].addItem(Molecule(1, aname, 'input'))
                     # assign species name as molecule name, mass, charge, single index and zero vector
-                    # (since zero vectors, no need to update extents for box size!)
+                    # (since zero vectors, no need to update extents for dims size!)
                     mols[mspec-1].items[0].addItem(Atom(aname, aname, amass=species[i][1], achrg=species[i][2], aindx=1, arvec=[0.0, 0.0, 0.0]))
                     print(f"{self.__class__.__name__}.readInMols(): "
                             f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}")
@@ -290,14 +309,25 @@ class FIELDFile(ioFile):
                       f"molecule types in FIELD file - FULL STOP!!!")
                 sys.exit(4)
 
-        # put in largest available box size for molecules
+        # put in largest available dims size for molecules
 
-        box.append(2.0*xbox)
-        box.append(2.0*ybox)
-        box.append(2.0*zbox)
-        # box[0] = 2.0 * xbox
-        # box[1] = 2.0 * ybox
-        # box[2] = 2.0 * zbox
+        # dims.append(2.0*xdim)
+        # dims.append(2.0*ydim)
+        # dims.append(2.0*zdim)
+        dims[0] = 2.0 * xdim
+        dims[1] = 2.0 * ydim
+        dims[2] = 2.0 * zdim
+
+        cell.dims_from_vec(dims)
+        print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+              f"=> proper: {cell.is_proper()}; "
+              f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_nda(np.array([90.0,90.0,90.0]))
+            print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+                  f"=> proper: {cell.is_proper()}; "
+                  f"ortho: {cell.is_orthorhombic()}")
+        print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
 
         if ierr == 0:
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
@@ -306,7 +336,7 @@ class FIELDFile(ioFile):
         return (ierr == 0)
 #   end of readInMols(...)
 
-#    def writeOutMols(self, rem, gbox, mols):
+#    def writeOutMols(self, rem, dims, mols):
 #    not included here as not really required! 
 #    #end of writeOutMols()
 

@@ -195,7 +195,7 @@ class NumberDensityCalculator:
 
         # Iterate over each frame in the DCD trajectory
         for frame in self.dcd_traj.frames:
-            cbox = Vec3(*frame.cell_params.get_dimensions()) # Vec3((a, b, c)
+            cbox = Vec3(*frame.cell_params.dims()) # Vec3((a, b, c)
             area = cbox[0] * cbox[1]
             zdim = cbox[2]
             binc = 1.0/(area * self.bin_size)

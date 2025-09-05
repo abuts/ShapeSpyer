@@ -959,12 +959,12 @@ class MoleculeSet(object):
             else:  # AB: possibly applying PBC to molecules (depending on kwargs)
                 if box is not None:
                     print(f"\n{class_method}(): "
-                          f"Undoing PBC for molecules in set '{self.name}': "
+                          f"Undoing PBC for molecules in set '{self.name}':\n"
                           f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
                           f"isMolPBC = {is_MolPBC}\n")
                 else:
                     print(f"\n{class_method}(): "
-                          f"Skipping 'undo PBC' for molecules in set '{self.name}': "
+                          f"Skipping 'undo PBC' for molecules in set '{self.name}':\n"
                           f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
                           f"isMolPBC = {is_MolPBC}\n")
                 self.mass = 0.0

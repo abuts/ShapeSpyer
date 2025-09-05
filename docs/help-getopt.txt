@@ -21,7 +21,7 @@ VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
 {*}         - no default value assumed
 ============
 [0m
-[1musage: shape.py [options]
+[1musage: shape [options]
 [0m
 ============
 [3m options :[0m
@@ -54,6 +54,5 @@ VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
     n/a     | --rev             : reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
     n/a     | --pin             : create a 'pinned-through' ball or vesicle, i.e. with holes on its sides
     n/a     | --fxz             : use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
-    n/a     | --alignz          : align initial molecule configuration along Z axis (only valid with 'smiles' input)
 ============
 

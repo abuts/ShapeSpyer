@@ -12,7 +12,7 @@ First, change to ``shapespyer/examples/CTAB``. If starting from ``shapespyer`` d
   config_smiles_CTA.gro  config_smiles_NC13H30.gro  CTA10-single.gro  smiles_CTA10.sml
 
 A few sample coordinate files are provided (in Gromacs format) as well as an ``.sml`` file containing 
-a few alternative representations of C(10)TAB in SMILES format. The latter can be used as input for ``shape.py``
+a few alternative representations of C(10)TAB in SMILES format. The latter can be used as input for ``shape``
 script to generate a 'idealised' configuration of the molecule (see below).
 
 To check the contents of, say, ``CTA10-single.gro``:
@@ -93,7 +93,7 @@ command from within the current directory:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape='smiles' -r 'CTA' > shape_smiles_for_CTAB10.log
+  $ smiles --dio=inp,. -i smiles_CTA10.sml -o config -x .gro -r 'CTA' > shape_smiles_for_CTAB10.log
 
 In this case the fist SMILES string with name 'CTA' is used.
 
@@ -101,7 +101,7 @@ Alternatively, user could specify a specific SMILES string with the chemical for
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,. -i smiles_CTA10.sml -o config -x .gro --shape='smiles' -r 'NC13H30' > shape_smiles_for_NC13H30.log
+  $ smiles --dio=inp,. -i smiles_CTA10.sml -o config -x .gro -r 'NC13H30' > shape_smiles_for_NC13H30.log
 
 In each case the resulting coordinate file is saved in the current directory (``./``):
 
@@ -126,7 +126,7 @@ It is advisable to store the newly created coordinate files in a separate direct
 1. Generating a ring
 --------------------
 
-*Ring* is the simplest molecular arrangement that ``shape.py`` script can generate. Rings serve also as 
+*Ring* is the simplest molecular arrangement that ``shape`` script can generate. Rings serve also as 
 the main '*building blocks*' when creating other assemblies, such as spheres, cylinders and vesicles.
 Therefore, it is important to master shaping up rings to perfection.
 
@@ -135,7 +135,7 @@ structure and store the output file with the coordinates in subdirectory ``out``
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -l 10  > out/shape_CTA10_ring_n10.log
+  $ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -l 10  > out/shape_CTA10_ring_n10.log
 
 Here we use the following options:
 
@@ -180,7 +180,7 @@ To reduce the minimum distance between molecules on the inner radius from 0.5 (d
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -l 10 --dmin=0.4  > out/shape_CTA10_ring_n10-dmin04.log
+  $ shape --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -l 10 --dmin=0.4  > out/shape_CTA10_ring_n10-dmin04.log
 
 a) In the XY plane (from above):
 
@@ -192,7 +192,7 @@ Generate a 15-membered ring of C(10)TAB:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -l 15  > out/shape_CTA10_ring_n15.log
+  $ shape --dio=inp,out -i CTA10-single.gro -o config -x .gro --shape='ring' -r 'CTA' -l 15  > out/shape_CTA10_ring_n15.log
 
 a) In the XY plane (from above):
 
@@ -210,7 +210,7 @@ To flatten the ring and reduce the minimum distance between molecules on the inn
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -l 15 --dmin=0.4 --fxz  > out/shape_CTA10_ring_n15-fxz-dmin=04.log
+  $ shape --dio=inp,out -i CTA10-single.gro -o config_dmin04 -x .gro --shape='ring' -r 'CTA' -l 15 --dmin=0.4 --fxz  > out/shape_CTA10_ring_n15-fxz-dmin=04.log
 
 a) In the XY plane (from above):
 
@@ -228,7 +228,7 @@ Generate a 15-membered ring with 'idealised' (stretched out) CTAB molecules:
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ring' -r 'CTA' -l 15 --dmin=0.4  > out/shape_CTA10_ringS_n15-dmin04.log
+  $ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ring' -r 'CTA' -l 15 --dmin=0.4  > out/shape_CTA10_ringS_n15-dmin04.log
 
 a) In the XY plane (from above):
 
@@ -258,7 +258,7 @@ in the largest ring* fitting the required *ball arrangement*.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -l 15 --dmin=0.4  > out/shape_CTA10_ballS_n15-dmin04.log
+  $ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -l 15 --dmin=0.4  > out/shape_CTA10_ballS_n15-dmin04.log
 
 The number of molecules that were generated can be found in the last line of the log file -
 it is 52 in this case (at this stage the script cannot take in the total number of molecules from the input, 
@@ -268,7 +268,7 @@ Generate a 'ball' with 16  molecules on its '*equator*':
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -l 16 --dmin=0.4  > out/shape_CTA10_ballS_n16-dmin04.log
+  $ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='ball' -r 'CTA' -l 16 --dmin=0.4  > out/shape_CTA10_ballS_n16-dmin04.log
 
 Upon checking the output file 'out/configS_rod_CTA-15_ndte-8.gro' (look for the index of the last molecule), the resulting structure contains 62 molecules.
 
@@ -287,7 +287,7 @@ to form the caps is automatically adjusted to fit the arrangement.
 
 .. code-block:: text
 
-  $ shape.py --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='rod' -r 'CTA' -l 15 -t 8 --dmin=0.4  > out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
+  $ shape --dio=inp,out -i config_smiles_NC13H30.gro -o configS -x .gro --shape='rod' -r 'CTA' -l 15 -t 8 --dmin=0.4  > out/shape_CTA10_rodS_n15_t8_m168-dmin04.log
 
 Upon checking the output file ``out/configS_rod_CTA-15_ndte-8.gro`` (look for the index of the last molecule), the resulting structure contains 168 molecules.
 
@@ -344,7 +344,7 @@ Now we are ready to prepare the solvated CTAB system. For guidance on the usage 
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh --help
+  $ gmx-setup-equil --help
 
   - The script generates Gromacs input based on an initial configuration file -
 
@@ -352,9 +352,9 @@ Now we are ready to prepare the solvated CTAB system. For guidance on the usage 
    Main usage: 
   =============
 
-  > gmx-setup-equil.bsh -h
-  > gmx-setup-equil.bsh --help
-  > gmx-setup-equil.bsh <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
+  > gmx-setup-equil -h
+  > gmx-setup-equil --help
+  > gmx-setup-equil <config_name> <solute_name> <solute_atoms> [c-ion_name] [salt_pairs [salt_ion1 salt_ion2]]
 
   -----------------------
    mandatory parameters:
@@ -377,7 +377,7 @@ can be done as follows (one can check the number of atoms per CTAB molecule eith
 
 .. code-block:: text
 
-  $ gmx-setup-equil.bsh CTA178.gro CTA 62 BRA
+  $ gmx-setup-equil CTA178.gro CTA 62 BRA
 
 .. note::
   To add, for example, 100 NaCl salt pairs one could add '``100 NAT CLA``' at the end of the command.
@@ -431,7 +431,7 @@ Check ``help`` for the equilibration script:
 
 .. code-block:: text
 
-  $ gmx-equilibrate.bsh -h
+  $ gmx-equilibrate -h
 
   - The script runs Gromacs with input based on initial .gro, .top and .mdp files -
 
@@ -439,15 +439,15 @@ Check ``help`` for the equilibration script:
    Main usage: 
   =============
 
-  > gmx-equilibrate.bsh -h
-  > gmx-equilibrate.bsh --help
-  > gmx-equilibrate.bsh [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
+  > gmx-equilibrate -h
+  > gmx-equilibrate --help
+  > gmx-equilibrate [-nohup] <task_name> <stage#1> [<stage#2> <np_tot> <stage_name>]
 
   -----------------------
    optional switch -nohup
   -----------------------
 
-   this is one way of launching terminal non-binding command 'nohup gmx-equilibrate.bsh <args> &'
+   this is one way of launching terminal non-binding command 'nohup gmx-equilibrate <args> &'
 
   -----------------------
    mandatory parameters:
@@ -468,7 +468,7 @@ the following command (which can take a while, depending on your computer power 
 
 .. code-block:: text
 
-  $ gmx-equilibrate.bsh -nohup CTA178-BRA178-wTIP3 0 5 16
+  $ gmx-equilibrate -nohup CTA178-BRA178-wTIP3 0 5 16
   nohup: appending output to 'nohup.out'
 
 To check if the simulation has started successfully, use command 'top':
@@ -516,11 +516,11 @@ The output should look similar to the above, hinting on the remaining time for t
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The first type of structure anlysis one can do is for the evolution of the radius of gyration and its components, for which 
-the user can utilise the script called ``gmx-ana-gyration.bsh``:
+the user can utilise the script called ``gmx-ana-gyration``:
 
 .. code-block:: text
 
-  $ gmx-ana-gyration.bsh -h
+  $ gmx-ana-gyration -h
 
   - Radius of gyration and its components for solute species based on .gro or .xtc files
 
@@ -528,11 +528,11 @@ the user can utilise the script called ``gmx-ana-gyration.bsh``:
    Main usage:
   =============
 
-  > gmx-ana-gyration.bsh -h
-  > gmx-ana-gyration.bsh --help
-  > gmx-ana-gyration.bsh <task_name> [<species_index> <config_extension>]
+  > gmx-ana-gyration -h
+  > gmx-ana-gyration --help
+  > gmx-ana-gyration <task_name> [<species_index> <config_extension>]
 
-  Example: gmx-ana-gyration.bsh CTA178-BRA178-wTIP3-eq1 2 gro
+  Example: gmx-ana-gyration CTA178-BRA178-wTIP3-eq1 2 gro
 
 In order to use it on the results from a particular simulation stage, one has to switch to the corresponding subdirectory, 
 for example:
@@ -540,7 +540,7 @@ for example:
 .. code-block:: text
 
   $ cd eq0
-  $ gmx-ana-gyration.bsh CTA178-BRA178-wTIP3-eq0 2 gro
+  $ gmx-ana-gyration CTA178-BRA178-wTIP3-eq0 2 gro
 
 .. note::
   The second argument for the script specifies the index of the species to be analysed as defined in the Gromacs index file (``.ndx``). 
@@ -550,11 +550,11 @@ for example:
   The third argument can be either ``gro``, ``xtc`` or ``trr``. Evidently, only one configuration is analysed with ``gro`` 
   format while the entire simulation trajectory is taken as input in the latter two cases.
 
-Another helper script called ``gmx-ana-gyration-dirs.bsh`` automates this analysis:
+Another helper script called ``gmx-ana-gyration-dirs`` automates this analysis:
 
 .. code-block:: text
 
-  $ gmx-ana-gyration-dirs.bsh -h
+  $ gmx-ana-gyration-dirs -h
 
   - Radius of gyration and its components for solute species based on .gro or .xtc files
   - Going through directories matching a pattern
@@ -563,14 +563,14 @@ Another helper script called ``gmx-ana-gyration-dirs.bsh`` automates this analys
    Main usage:
   =============
 
-  > gmx-ana-gyration-dirs.bsh -h
-  > gmx-ana-gyration-dirs.bsh --help
-  > gmx-ana-gyration-dirs.bsh <dir_pattern> <task_name> [<species_index> <config_extension>]
+  > gmx-ana-gyration-dirs -h
+  > gmx-ana-gyration-dirs --help
+  > gmx-ana-gyration-dirs <dir_pattern> <task_name> [<species_index> <config_extension>]
 
-  Example: gmx-ana-gyration-dirs.bsh eq? CTA178-BRA178-wTIP3-eq1 2 gro
+  Example: gmx-ana-gyration-dirs eq? CTA178-BRA178-wTIP3-eq1 2 gro
 
 As the help page suggests, the script will go through all subdirectories matching the given pattern and call for 
-``gmx-ana-gyration.bsh`` accordingly. As a result of running either of the scripts over all the subdirs ``eq?``, we 
+``gmx-ana-gyration`` accordingly. As a result of running either of the scripts over all the subdirs ``eq?``, we 
 find the following two files generated in each of the subdirectories: 
 
   ``CTA178-BRA178-wTIP3-eq?-GyrRXYZ.xvg`` - the radius of gyration data

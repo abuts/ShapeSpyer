@@ -36,11 +36,27 @@ __version__ = "0.2.0 (Beta)"
 
 # from shapes.stage.protovector import Vec3
 from shapes.basics.globals import *
-from math import copysign
-
 from functools import wraps
 from time import time
+import numpy as np
+import scipy.spatial.distance as ssd
+# from math import copysign
 
+def sfx_rval(arg: float, ndgt: int = 2) -> str:
+    sfmt = "{:." + f"{ndgt}" + "f}"
+    return sfmt.format(np.round(arg, ndgt)).strip().rstrip("0").rstrip(".")
+
+def sec2hms(secs: float = 0.0, is_num: bool = False) -> str or tuple[float]:
+    m, s = divmod(secs, 60)
+    h, m = divmod(m, 60)
+    if is_num:
+        return (h, m, s)
+    elif int(h) > 1:
+        return f"{h:.0f}:{m:.0f}:{s:.3f}"
+    elif int(m) > 1:
+        return f"{m:.0f}:{s:.3f}"
+    else:
+        return f"{s:.5f} seconds"
 
 def timing(func):
     @wraps(func)
@@ -48,14 +64,18 @@ def timing(func):
         ts = time()
         result = func(*args, **kwargs)
         te = time()
-        print(f"function:{func.__name__}() took: {te-ts} sec\n")
-        # print('func:%r args:[%r, %r] took: %2.4f sec' % \
-        #   (f.__name__, args, kw, te-ts))
+        print(f"function {func.__name__}() took: {sec2hms(te-ts)}\n")
         return result
     return wrap
 
-def nint(x: float) -> int :
-    return round(x+copysign(TNST,x))
+def nint(x):
+    return np.rint(x)
+    # return round(x+copysign(TNST,x))
+    # return np.round(x+np.copysign(TNST,x))
+
+def arr3pbc(dvec, box):
+    dvec[:] -= box[:] * np.rint(dvec[:]/box[:])
+    return dvec[:] # - box[:] * np.rint(dvec[:]/box[:])
 
 def pbc_rect(dvec, box):
     dvec[0] -= box[0] * float(nint(dvec[0]/box[0]))
@@ -192,3 +212,36 @@ def get_maxs(axyz):
             # del maxi[k][1:]
     return vmax, imax
 # end of get_maxs()
+
+def pairsDist(Vecs):
+    """
+    Returns all pairwise distances for Vecs matrix
+    """
+    return np.sqrt(((Vecs[:,:,np.newaxis] - Vecs[:,np.newaxis,:])**2).sum(axis=0))
+
+def pairsDist2(Vecs):
+    """
+    Returns all pairwise squared distances for Vecs matrix
+    """
+    return ((Vecs[:,:,np.newaxis] - Vecs[:,np.newaxis,:])**2).sum(axis=0)
+
+def distSSD(xyz, XYZ, **kwargs):
+    """
+    Returns distances between items of xyz against XYZ
+    """
+    dist = ssd.cdist(xyz.reshape(1,-1), XYZ, **kwargs).flatten()
+    return dist
+
+def knn(xyz, XYZ, k, **kwargs):
+    """
+    Returns indices of k nearest neighbours of xyz in XYZ
+    """
+    dist = ssd.cdist(xyz.reshape(1,-1), XYZ, **kwargs).flatten()
+    return np.argpartition(dist, k)[:k]
+
+def rnn(xyz, XYZ, dmax, **kwargs):
+    """
+    Returns nearest neighbours of xyz in XYZ within specified distance (dmax)
+    """
+    dist = ssd.cdist(xyz.reshape(1,-1), XYZ, **kwargs).flatten()
+    return np.where(dist < dmax) #[0]

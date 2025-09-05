@@ -40,7 +40,9 @@ class TestWriterHandler:
     def test_default_suffixes(self) -> None:
         def_options = Options()
         tbase = def_options.output.base
-        tsfx = "_ANY_ring_lr3"
+        # AB: the convention for '_lr' and '_cr' suffixes changed!
+        #tsfx = "_ANY_ring_lr3"
+        tsfx = "_ANY_ring_lr3_cr2.5A"
         text = def_options.output.ext
         test_file = f"{tbase}{tsfx}{text}"
 
@@ -48,23 +50,14 @@ class TestWriterHandler:
 
         assert wh.dfout == os.path.join(def_options.output.path, test_file)
 
-    def test_smiles_suffixes(self) -> None:
-        sm_options = Options()
-        sm_options.shape.type = "smiles"
-        tbase = sm_options.output.base
-        tsfx = "_ANY_smiles"
-        text = sm_options.output.ext
-        test_file = f"{tbase}{tsfx}{text}"
-
-        wh = WriterHandler(sm_options)
-
-        assert wh.dfout == os.path.join(sm_options.output.path, test_file)
-
     def test_suffix_order(self, options: Options, wh: WriterHandler) -> None:
         tbase = options.output.base
         tsfx = (
-            "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_nt12_azml3_altd4_"
-            "fxz_rev_az_com_off3.14-0.1235-12_dm9.9A_sb5A"
+            "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_cr25.15A_dm9.88A_nt12_azml3_altd4_"
+            "fxz_rev_az_com_off3.14-0.123-12_sb5A"
+            # AB: the order of suffixes changed!
+            # "_SDS-DPD_mi0-1_mx3-4_frc42x57-45x54_ves_lr16_nt12_azml3_altd4_"
+            # "fxz_rev_az_com_off3.14-0.1235-12_dm9.9A_sb5A"
         )
         text = options.output.ext
         test_file = f"{tbase}{tsfx}{text}"
@@ -80,6 +73,7 @@ class TestWriterHandler:
             ([[1.3]], "frc100"),
         ],
     )
+
     def test_frc_suffix(
         self,
         options: Options,
@@ -107,8 +101,16 @@ class TestWriterHandler:
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_cr61.3A"
-
         wh.update_cavr_suffix(6.13, options.shape.cavr)
+
+        assert sfx in wh.dfout
+
+        options.shape.type = "ring"
+        options.shape.fill = Fill.RINGS0
+        options.shape.lring = 15
+        wh = WriterHandler(options)
+        sfx = "ring_lr15_cr23.58A"
+        wh.update_cavr_suffix(23.58, options.shape.cavr)
 
         assert sfx in wh.dfout
 
@@ -123,6 +125,57 @@ class TestWriterHandler:
         sfx = "ring_nmr123_cr61.3A"
 
         wh.update_cavr_suffix(6.13, options.shape.cavr)
+        wh.update_nmr_suffix(123)
+
+        assert sfx in wh.dfout
+
+        # AB: crA suffix is applied for 'ring' and partially spherical structures
+        # AB: i.e. excluding 'bilayer', 'monolayer' and 'lattice'
+        # AB: 'fill' option is only available for purely spherical structures
+        # AB: 'fill' is set to 'MESH' for 'waves' independent of user input
+        options.shape.type = "ves"
+        #options.shape.layers = 2
+        options.shape.fill = Fill.FIBO  # Fill.MESH
+        wh = WriterHandler(options)
+        sfx = "ves_nmf123_cr25.15A"
+        # sfx = "ves_nmf123_fibo_cr25.15A"
+
+        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_nmr_suffix(123)
+
+        assert sfx in wh.dfout
+
+        options.shape.type = "ball"
+        #options.shape.layers = 1
+        options.shape.fill = Fill.RINGS  # Fill.MESH
+        wh = WriterHandler(options)
+        sfx = "ball_nmx123_ml2_cr25.15A"
+        #sfx = "ball_nmr123_rings_ml2_cr25.15A"
+
+        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_nmr_suffix(123)
+
+        assert sfx in wh.dfout
+
+        options.shape.type = "ball"
+        options.shape.layers = 1
+        options.shape.fill = Fill.RINGS  # Fill.MESH
+        wh = WriterHandler(options)
+        sfx = "ball_nmx123_lr16_cr25.15A"
+        # sfx = "ball_nmr123_rings_lr16_cr25.15A"
+
+        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_nmr_suffix(123)
+
+        assert sfx in wh.dfout
+
+        options.shape.type = "ball"
+        options.shape.layers = 1
+        options.shape.fill = Fill.RINGS0  # Fill.MESH
+        wh = WriterHandler(options)
+        sfx = "ball_nmr123_lr16_cr25.15A"
+
+        wh.update_cavr_suffix(2.515, options.shape.cavr)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout

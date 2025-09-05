@@ -75,10 +75,43 @@ class CONFIGFile(ioFile):
     #end of __init__()
 
 
-    def readInMols(self, rems=[], mols=[], box=[], mol_name=(), lenscale=0.1):
-        # note lenscale is scaling factor to convert distances to nm 
+    # def readInMols(self, rems=None, mols=None, dims=None, mol_name=(), lenscale=0.1):
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+
+        # note lenscale is scaling factor to convert distances to nm
         # (set to 0.1 by default for DL_POLY to convert from angstroms,
         # can be any value set by user for DL_MESO to use its arbitrary length units)
+
+        rems = inp_data["header"]
+        mols = inp_data["molsinp"]
+        cell = inp_data["simcell"]
+        # AB: why not 'resnames' like everywhere else, inc iofield?
+        mol_name = inp_data["resnames"]
+        #resids = inp_data["resids"]
+        lenscale = inp_data["lscale"]
+
+        #TODO:
+        # read in the entire cell matrix ...
+        # if cell.is_orthorhombic:
+        #     ... # do as before
+        # else:   # triclinic cell
+        #     ... # populate cell.from_matrix(cell_matrix)
+
+        dims = cell.dims_vec()
+
+        if rems is None:
+            rems = []
+        elif not isinstance(rems, list):
+            raise TypeError(f"Invalid type for 'rems' list ; {type(rems)}")
+        if dims is None:
+            dims = []
+        elif not isinstance(dims, list):
+            raise TypeError(f"Invalid type for 'dims' list ; {type(dims)}")
+        if mols is None:
+            mols = []
+        elif not isinstance(mols, list):
+            raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
+
         if not self.is_open():
             self.open(fmode='r')
             print(f"{self.__class__.__name__}.readInMols(): Ready for reading CONFIG file '{self._fname}' ...")
@@ -97,12 +130,13 @@ class CONFIGFile(ioFile):
             line = self._fio.readline().strip()
             self._remark = line
             self._lnum += 1
-            print(f"{self.__class__.__name__}.readInMols(): CONFIG title: '{self._remark}'\n")
+            print(f"{self.__class__.__name__}.readInMols(): "
+                  f"CONFIG title: '{self._remark}'\n")
             rems.append(line)
 
 
         # the second line gives information level and 
-        # boundary conditions (box shape): it might
+        # boundary conditions (dims shape): it might
         # also give number of particles
 
         ierr = 0
@@ -121,42 +155,48 @@ class CONFIGFile(ioFile):
                 natms = int(words[2])
             else:
                 print(f"\n{self.__class__.__name__}.readInMols(): "
-                    f"no number of atoms/particles found - FULL STOP!!!")
+                      f"no number of atoms/particles found "
+                      f"- FULL STOP!!!")
                 sys.exit(2)
 
         else:
             print(f"\n{self.__class__.__name__}.readInMols(): "
-                f"no information level or boundary conditions found - FULL STOP!!!")
+                  f"no information level or boundary conditions found "
+                  f"- FULL STOP!!!")
             sys.exit(2)
 
         # if boundary condition != 0, next three lines
-        # give box dimensions as vectors - assume
+        # give dims dimensions as vectors - assume
         # orthorhombic boundary conditions apply and
         # ignore tilt if using parallelpiped
             
         if incom !=0:
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[0])*lenscale)
+            dims[0] = float(words[0])*lenscale
+            # dims.append(float(words[0])*lenscale)
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[1])*lenscale)
+            dims[1] = float(words[1])*lenscale
+            # dims.append(float(words[1])*lenscale)
             self._lnum +=1
             line = self._fio.readline()
             words = line.replace(',',' ').replace('\t',' ').lower().split()
-            box.append(float(words[2])*lenscale)
+            dims[2] = float(words[2])*lenscale
+            # dims.append(float(words[2])*lenscale)
             self._lnum +=1
   
         # read in particle data: name (type) based on input (first name only), 
         # index and position: keep track of maximum extent of positions for 
-        # box size if needed and check number of available atoms 
+        # dims size if needed and check number of available atoms 
         # (against value read in header)
 
         print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
              f"- {len(mols)}, mspec = 0, nmols = 0")
-        mols.append(MolSet(1, 0, sname=mol_name[0], stype='input'))
-        mols[0].addItem(Molecule(1, mol_name[0], 'input'))
+        mol_set = MolSet(1, 0, sname=mol_name[0], stype='input')
+        mols.append(mol_set)
+        mol_set.addItem(Molecule(1, mol_name[0], 'input'))
 
         min_x = max_x = min_y = max_y = min_z = max_z = 0.0
         matms = 0
@@ -179,9 +219,9 @@ class CONFIGFile(ioFile):
             max_y = max(max_y, float(words[1])*lenscale) 
             min_z = min(min_z, float(words[2])*lenscale)
             max_z = max(max_z, float(words[2])*lenscale) 
-            mols[0].items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
+            mol_set.items[0].addItem(Atom(name, mol_name[0], aindx=gindex, arvec=[float(words[0])*lenscale, float(words[1])*lenscale, float(words[2])*lenscale]))
             print(f"{self.__class__.__name__}.readInMols(): "
-                              f"{mols[0].items[0].items[len(mols[0].items[0].items)-1]}")
+                              f"{mol_set.items[0].items[len(mol_set.items[0].items)-1]}")
             matms +=1
             # skip past velocities and forces if supplied in CONFIG file
             if levcfg>0:
@@ -204,13 +244,24 @@ class CONFIGFile(ioFile):
             print(f"\n{self.__class__.__name__}.readInMols(): Total number of atoms: {matms} =/= {natms} number of atoms kept...")
             ierr = 1
 
-        # if boundary condition = 0, set box dimensions using maximum particle position extents
+        # if boundary condition = 0, set dims dimensions using maximum particle position extents
         
         if incom==0:
-            box.append(2.0*max(max_x, abs(min_x)))
-            box.append(2.0*max(max_y, abs(min_y)))
-            box.append(2.0*max(max_z, abs(min_z)))
-            
+            dims[0] = 2.0*max(max_x, abs(min_x))
+            dims[1] = 2.0*max(max_y, abs(min_y))
+            dims[2] = 2.0*max(max_z, abs(min_z))
+
+        cell.dims_from_vec(dims)
+        print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+              f"=> proper: {cell.is_proper()}; "
+              f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_nda(np.array([90.0,90.0,90.0]))
+            print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+                  f"=> proper: {cell.is_proper()}; "
+                  f"ortho: {cell.is_orthorhombic()}")
+        print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+
         # error checking and message if completed successfully
 
         if ierr == 0:            
@@ -218,11 +269,23 @@ class CONFIGFile(ioFile):
                       f"Matms = {str(matms)}, MolNames = {mol_name[0]}")            
             print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
-
         return (ierr == 0)
 
-    def writeOutMols(self, rem, gbox, mols):
+    # def writeOutMols(self, rems, dims, mols):
     ### NEED TO REFACTOR - ??? ###
+    def writeOutMols(self, out_data: dict = None):
+
+        if not isinstance(out_data, dict):
+            raise TypeError(f"ERROR! Invalid type for 'out_data' = {out_data} of type "
+                            f"{type(out_data)} must be dictionary!")
+
+        rems = out_data["header"]
+        mols = out_data["molsout"]
+        cell = out_data["simcell"]
+        lenscale = out_data["lscale"]
+
+        dims = out_data["simcell"].dims_vec()
+
         if not self._is_open:
             self.open(fmode='w')
             print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing CONFIG file '{self._fname}' ...")
@@ -247,18 +310,20 @@ class CONFIGFile(ioFile):
 
         # write simulation title (remark)
 
-        self._fio.write('{0:80s}\n'.format(rem))
+        self._fio.write('{0:80s}\n'.format(rems))
 
         # write information level (fixed to positions only), boundary condition 
-        # (set to orthorhombic box) and number of particles
+        # (set to orthorhombic dims) and number of particles
 
         self._fio.write('0\t\t\t2\t\t\t{0:d}\n'.format(nout))
                         
-        # write simulation box size as unit vectors
+        # write simulation dims size as unit vectors
 
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(gbox[0], 0.0, 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, gbox[1], 0.0))
-        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, gbox[2]))
+        # AB: since CellParameters is passed as an attribute above
+        # AB: one can convert CellParameters into a matrix (see its to_matrix method)
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(dims[0], 0.0, 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, dims[1], 0.0))
+        self._fio.write('{0:16.8f}{1:16.8f}{2:16.8f}\n'.format(0.0, 0.0, dims[2]))
 
         nlines = 5
 

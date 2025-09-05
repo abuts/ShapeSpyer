@@ -106,17 +106,27 @@ class AtomSet(Atom):
             flag to toggle output verbosity [**TODO: check for consistency**]
     """
 
-    def __init__(self, aname='none', atype='none', amass=0.0, achrg=0.0, nitems=0,
-                 atoms=None, arvecs=None, aindx: int = -1, be_verbose=False):
+    def __init__(self,
+                 aname  : str   = 'empty',
+                 atype  : str   = 'empty',
+                 amass  : float = 0.0,
+                 achrg  : float = 0.0,
+                 nitems : int   = 0,
+                 atoms  : list  = None,
+                 arvecs : list  = None,
+                 aindx  : int   = -1,
+                 do_refresh: bool = False,
+                 be_verbose : bool = False,
+                 ) -> None:
         self.name = aname
         self.type = atype
-        self.mass = 0.0
-        self.chrg = 0.0
+        self.mass = amass
+        self.chrg = achrg
         self.indx = aindx
         self.rvec = None
         self.rcog = None
-        self.nitems = 0
         self.items = []
+        self.nitems = 0
         self.isMassElems = False
 
         if atoms is not None:
@@ -131,59 +141,70 @@ class AtomSet(Atom):
                         self.items.append(atoms[i].copy())
         elif arvecs is not None:
             if isinstance(arvecs, Vec3) or ( isinstance(arvecs, list) and
-               len(arvecs)==3 and isinstance(arvecs[0], float) ):  # add just one atom if arvecs qualifies
-                self.items.append(Atom(aname, atype, amass, achrg, aindx=0, arvec=arvecs, be_verbose=be_verbose))
+                len(arvecs)==3 and isinstance(arvecs[0], float) ):  # add just one atom if arvecs qualifies
+                    self.items.append(Atom(aname, atype, amass, achrg, aindx=0,
+                                           arvec=arvecs, be_verbose=be_verbose))
             elif isinstance(arvecs, list) and ( isinstance(arvecs[0], Vec3) or
-                (isinstance(arvecs[0], list) and len(arvecs[0])==3 and isinstance(arvecs[0][0], float)) ):
-                if nitems > len(arvecs) : nitems = len(arvecs)
-                for i in range(nitems):  # create a set of same atoms at different positions
-                    self.items.append(Atom(aname, atype, amass, achrg, aindx=i, arvec=arvecs[i], be_verbose=be_verbose))
+                (isinstance(arvecs[0], list) and len(arvecs[0])==3 and
+                 isinstance(arvecs[0][0], float)) ):
+                    if nitems > len(arvecs) : nitems = len(arvecs)
+                    for i in range(nitems):  # create a set of same atoms at different positions
+                        self.items.append(Atom(aname, atype, amass, achrg, aindx=i,
+                                               arvec=arvecs[i], be_verbose=be_verbose))
         else:  # create a set of same atoms with unspecified positions
             for i in range(nitems):
                 self.items.append(Atom(aname, atype, amass, achrg, aindx=i, be_verbose=be_verbose))
         self.nitems = len(self.items)
-        mass = 0.0
-        chrg = 0.0
-        ntot = 0
-        rcog = Vec3()
-        rcom = Vec3()
-        for i in range(self.nitems):
-            if isinstance(self.items[i].getRvec(), Vec3):
-                rcog += self.items[i].getRvec()
-                rcom += self.items[i].getRvec() * self.items[i].getMass()
-                mass += self.items[i].getMass()
-                chrg += self.items[i].getCharge()
-                ntot += 1
-            elif be_verbose:
-                print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
-                      f"atom '{self.items[i].name}' "
-                      f"with undefined 'rvec' does not contribute to totals!")
-        if ntot < self.nitems and be_verbose:
-            print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
-                  f"{self.nitems-ntot} atoms incomplete and do not contribute totals!")
-        if ntot > 0:
-            rcog /= float(ntot)
-        if mass > 0.0:
-            rcom /= mass
-        elif be_verbose:
-            print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
-                  f"atom masses sum up to zero!")
-        self.mass = mass
-        self.chrg = chrg
-        self.rcog = rcog
+        self.rvec = Vec3()
+        self.rcog = Vec3()
+        if do_refresh:
+            self.refresh()
         super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
-                                      arvec=rcom, be_verbose=be_verbose)
-        self.rvec = rcom
+                                      arvec=self.rvec, be_verbose=be_verbose)
+        # rcog = Vec3()
+        # rcom = Vec3()
+        # mass = 0.0
+        # chrg = 0.0
+        # ntot = 0
+        # for i in range(self.nitems):
+        #     if isinstance(self.items[i].getRvec(), Vec3):
+        #         rcog += self.items[i].getRvec()
+        #         rcom += self.items[i].getRvec() * self.items[i].getMass()
+        #         mass += self.items[i].getMass()
+        #         chrg += self.items[i].getCharge()
+        #         ntot += 1
+        #     elif be_verbose:
+        #         print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
+        #               f"atom '{self.items[i].name}' "
+        #               f"with undefined 'rvec' does not contribute to totals!")
+        # if ntot < self.nitems and be_verbose:
+        #     print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
+        #           f"{self.nitems-ntot} atoms incomplete and do not contribute totals!")
+        # if ntot > 0:
+        #     rcog /= float(ntot)
+        # if mass > 0.0:
+        #     rcom /= mass
+        # elif be_verbose:
+        #     print(f"{self.__class__.__name__}('{aname}', '{atype}'): "
+        #           f"atom masses sum up to zero!")
+        # super(AtomSet, self).__init__(self.name, self.type, self.mass, self.chrg, aindx=0,
+        #                               arvec=self.rvec, be_verbose=be_verbose)
+        # self.mass = mass
+        # self.chrg = chrg
+        # self.rcog = rcog
+        # self.rvec = rcom
         self.bone_beg = 0
         self.bone_end = self.nitems-1
         if be_verbose:
             print(f"{self.__class__.__name__}('{aname}', '{atype}'):"
-                  f" Check mass = {self.mass},"
+                  f" Check: "
+                  f" mass = {self.mass},"
                   f" charge = {self.chrg};"
                   f" beg = {self.bone_beg},"
                   f" end = {self.bone_end}\n"
                   f" Rcom = {self.rvec}\n"
                   f" Rcog = {self.rcog}\n")
+    # end of Atom.__init__
 
     def __repr__(self):
         return "{self.__class__.__name__} => {{ name: '{self.name}', type: '{self.type}', " \
@@ -215,9 +236,34 @@ class AtomSet(Atom):
         """
         **Returns** a new AtomSet object with the same attributes as `self`
         """
-        return AtomSet(self.name, self.type, self.mass, self.chrg, self.nitems, self.items)
+        new_items = []
+        for atom in self.items:
+            new_items.append(atom.copy())
+        new_set = AtomSet(aname=self.name,
+                          atype=self.type,
+                          amass=self.mass,
+                          achrg=self.chrg,
+                          atoms=new_items,
+                          )
+        new_set.isMassElems = self.isMassElems
+        new_set.isElemCSL = self.isElemCSL
+        if new_set.isElemCSL:
+            new_set.ecsl = self.ecsl
+            for atom in self.items:
+                if not (atom.elem and atom.isElemCSL):
+                    new_set.ecsl = 0.0
+                    new_set.isElemCSL = False
+                    break
+            if not new_set.isElemCSL:
+                isElemALL = all([atm.elem is not None for atm in self.items])
+                isElemCSL = all([atm.isElemCSL for atm in self.items])
+                raise RuntimeError(f"AtomSet.copy(): "
+                                   f"inconsistent isElemCSL state!"
+                                   f"({self.isElemCSL} -> {isElemALL} / {isElemCSL})!\n"
+                                   f"{[atm.isElemCSL for atm in self.items]}")
+        return new_set
 
-    def addItem(self, atom: Atom, do_refresh=False) -> None:
+    def addItem(self, atom: Atom, do_refresh=True) -> None:
         """
         **Appends new Atom object** `atom` to the end of `self.items` list;
         if `do_refresh=True`, then also updates all cumulative attributes:
@@ -226,14 +272,19 @@ class AtomSet(Atom):
         self.items.append(atom)
         self.nitems = len(self.items)
         if do_refresh:
-            self.rvec *= self.mass
             self.mass += atom.getMass()
             self.chrg += atom.getCharge()
-            self.rvec += atom.getRvec() * atom.getMass()
-            self.rvec /= self.mass
-            self.rcog *= self.nitems-1
-            self.rcog += atom.getRvec()
-            self.rcog /= self.nitems
+            if atom.getRvec():
+                if self.rvec:
+                    self.rvec *= self.mass
+                    self.rvec += atom.getRvec() * atom.getMass()
+                    self.rvec /= self.mass
+                    self.rcog *= self.nitems-1
+                    self.rcog += atom.getRvec()
+                    self.rcog /= self.nitems
+                else:
+                    self.rvec = atom.getRvec()
+                    self.rcog = atom.getRvec()
 
     def popItem(self, indx: int, do_refresh=True):
         """
@@ -244,16 +295,51 @@ class AtomSet(Atom):
         self.nitems = len(self.items)
         if do_refresh and self.nitems > 0:
             atom = self.items[indx]
-            self.rvec *= self.mass
             self.mass -= atom.getMass()
             self.chrg -= atom.getCharge()
-            self.rvec -= atom.getRvec() * atom.getMass()
-            self.rvec /= self.mass
-            self.rcog *= self.nitems
-            self.rcog -= atom.getRvec()
-            self.rcog /= self.nitems-1
+            if atom.getRvec():
+                if self.rvec:
+                    self.rvec *= self.mass
+                    self.rvec -= atom.getRvec() * atom.getMass()
+                    self.rvec /= self.mass
+                    self.rcog *= self.nitems
+                    self.rcog -= atom.getRvec()
+                    self.rcog /= self.nitems-1
         self.nitems -= 1
-        return self.items.pop(indx)  # (*args, **keys)
+        return self.items.pop(indx)
+
+    def setElemCSL(self,
+                   sanames: [list[str] or tuple[str]] or (list[str] or tuple[str]) = None,
+                   weights: [list or tuple] or (list or tuple) = None
+                   ) -> bool:
+        if not self.isElemCSL:
+            if self.nitems > 0:
+                subatom_names = None
+                if isinstance(sanames, list) or isinstance(sanames, tuple):
+                    if len(sanames) == self.nitems:
+                        subatom_names = sanames
+                    else:
+                        subatom_names = [None] * self.nitems
+                else:
+                    subatom_names = [None] * self.nitems
+                subatom_weights = None
+                if isinstance(weights, list) or isinstance(weights, tuple):
+                    if len(weights) == self.nitems:
+                        subatom_weights = weights
+                    else:
+                        subatom_weights = [None]*self.nitems
+                else:
+                    subatom_weights = [None] * self.nitems
+                isElemCSL = True
+                for ia, atom in enumerate(self.items):
+                    if not atom.isElemCSL:
+                        if not atom.elem:
+                            atom.setElems(subatom_names[ia])
+                        isElemCSL = isElemCSL and atom.setElemCSL(subatom_weights[ia])
+                    if not isElemCSL:
+                        break
+            self.isElemCSL = isElemCSL
+        return self.isElemCSL
 
     def setBoneBeg(self, ib : int = 0) -> None:
         """
@@ -348,18 +434,13 @@ class AtomSet(Atom):
         **Recalculates** the cumulative attributes:
         `self.mass`, `self.charge`, `self.rvec` (COM) & `self.rcog` (COG).
         """
-        if self.rcog is not None:
-            del self.rcog
-        if self.rvec is not None:
-            del self.rvec
         self.mass = 0.0
         self.chrg = 0.0
+        self.rvec = Vec3()
+        self.rcog = Vec3()
         self.nitems = len(self.items)
         if self.nitems > 0:
-            self.rvec = Vec3()
-            self.rcog = Vec3()
-            # isAtomPBC = (box is not None)
-            if box is not None:  # isAtomPBC:
+            if box is not None:
                 for atom in self.items:
                     self.mass += atom.getMass()
                     self.chrg += atom.getCharge()
@@ -384,21 +465,19 @@ class AtomSet(Atom):
         """
         if self.rvec is not None:
             del self.rvec
-        self.mass = 0.0
+        # self.mass = 0.0
         self.nitems = len(self.items)
         if self.nitems > 0:
             self.rvec = Vec3()
-            # isAtomPBC = (box is not None)
-            if box is not None:  # isAtomPBC:
+            if box is not None:
                 for atom in self.items:
-                    # atom.setRvec(atom.getRvecPBC(box))
-                    self.mass += atom.getMass()
+                    # self.mass += atom.getMass()
                     self.rvec += pbc(atom.getRvec(), box) * atom.getMass()
                 self.rvec /= self.mass
                 self.rcog /= float(self.nitems)
             else:
                 for atom in self.items:
-                    self.mass += atom.getMass()
+                    # self.mass += atom.getMass()
                     self.rvec += atom.getRvec() * atom.getMass()
                 self.rvec /= self.mass
 

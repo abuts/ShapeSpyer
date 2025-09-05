@@ -45,7 +45,7 @@ from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 # from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
-
+import random
 
 class Layer(object):
     """
@@ -74,6 +74,9 @@ class Layer(object):
         A minimal set of *distinct* molecular species (input)
     mols_out : MoleculeSet list
         The *final* set (list) of molecules arranged in a bilayer configuration in XY plane (output)
+    frcs : list[float]
+        List of fractions for *different* molecules 
+
     """
 
     def __init__(
@@ -84,6 +87,7 @@ class Layer(object):
         layer_type: str = None,
         mols_inp: [] = None,
         mols_out: [] = None,
+        frcs: [] = None,
     ):
         self.zsep = zsep
         self.dmin = dmin
@@ -106,9 +110,10 @@ class Layer(object):
         nside: int = 0,
         layer_type: str = None,
         dmin: float = 0.0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        inv_vec: [] = [1.0, -1.0, -1.0],
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
+        inv_vec: list = [-1.0, -1.0, -1.0],
     ):
         """
         Takes a minimal set of distinct molecules as input and populates
@@ -161,6 +166,17 @@ class Layer(object):
                 f"Incorrect type of 'mols_out' - must be non-empty list"
             )
 
+        if frcs is not None:
+            random.seed(121314131)
+            if isinstance(frcs, list):
+                self.frcs = frcs
+            elif isinstance(self.frcs, list):
+                frcs = self.frcs
+            print(f"\nNOTE: The given list of fractions: {self.frcs}")
+            # If frcs is nested, flatten it
+            if self.frcs and isinstance(self.frcs[0], list):
+                frcs = self.frcs[0]
+
         # zsep == 0 => default (dmin) separation between 'interior' atoms
         # zsep > 0  => separation between 'exterior' atoms (exposed to solution)
         # zsep > 0 serves as the initial width of the bilayer which is more convenient
@@ -211,7 +227,7 @@ class Layer(object):
             if isinstance(inv_vec, list):
                 inv_vec = array(inv_vec)
         else:
-            inv_vec = array([1.0, -1.0, -1.0])
+            inv_vec = array([-1.0, -1.0, -1.0])
 
         isZext = False
         zini = 0.0
@@ -237,105 +253,204 @@ class Layer(object):
                 # align the molecule to the z axis
                 # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneToVec(z_axis)
-                print(f"Z-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
+                #print(f"\nZ-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
                 # AB: get the Z shift
                 if layer_type == 'monolayer':
                     z_mint = -zini - (mols_inp[m][n].items[mref].rvec[2])
                 else:
                     z_mint = zini - mols_inp[m][n].items[mref].rvec[2]
                 # AB: translate the molecule
-                #mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
+                # AB: this relies on full inversion:
+                mols_inp[m][n].moveBy(Vec3(-offset, -offset, z_mint))
+                # AB: this works in general:
+                # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
+
+        print(f"\nNOTE: Fractions in leaflet 1: {frcs}")
 
         # create upper monolayer from single molecule input
-        # MS: converting all distances from angstroms to nm
-        self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out)
+        # this relies on full inversion:
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
+        # AB: this works in general:
+        # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
         for m in range(len(mols_inp)):
             for n in range(len(mols_inp[m])):
                 # AB: apply coordinates inversion
+                # AB: full inversion doubles the offsets in XYZ
                 for i in range(len(mols_inp[m][n])):
                     mols_inp[m][n][i].rvec[0] = (
-                        inv_vec[0] * mols_inp[m][n][i].rvec[0] #+ offset
+                            inv_vec[0] * mols_inp[m][n][i].rvec[0]
                     )
                     mols_inp[m][n][i].rvec[1] = (
-                        inv_vec[1] * mols_inp[m][n][i].rvec[1] #+ offset
+                            inv_vec[1] * mols_inp[m][n][i].rvec[1]
                     )
                     mols_inp[m][n][i].rvec[2] = (
-                        inv_vec[2] * mols_inp[m][n][i].rvec[2]
+                            inv_vec[2] * mols_inp[m][n][i].rvec[2]
                     )
-                print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()} ")
+                #print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()}\n")
+
+        if self.frcs and isinstance(self.frcs[0], list) and len(self.frcs) > 1:
+            frcs = self.frcs[1]
+
+        nmols1 = [ len(mols) for mols in mols_out]
+        print(f"NOTE: Molecules in leaflet 1: {nmols1}")
+
+        print(f"\nNOTE: Fractions in leaflet 2: {frcs}")
 
         # create second layer
-        # self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out)
-        self.create_monolayer(nside, dmin, offset, mols_inp, mols_out)
+        # AB: this relies on full inversion:
+        self.create_monolayer(nside, dmin, 0.0, mols_inp, mols_out, frcs)
 
-        # mols_inp_inv = [] # mols_inp.copy()
-        #
-        # # offset the two monolayers with respect to each other
-        # # note: need to compensate for the initial offset (0.25*dmin) of the first layer
-        # # offset *= 2.0
-        # for m in range(len(mols_inp)):
-        #     mols_inp_inv.append([])
-        #     for n in range(len(mols_inp[m])):
-        #         mols_inp_inv[-1].append(mols_inp[m][n].copy())
-        #         print(f"New inverted  molecule' Rvec() = {mols_inp_inv[-1][-1].getRvec()} ")
-        #         # AB: apply coordinates inversion
-        #         for i in range(len(mols_inp[m][n])):
-        #             mols_inp_inv[-1][-1][i].rvec[0] = (
-        #                 inv_vec[0] * mols_inp[m][n][i].rvec[0] #+ offset
-        #             )
-        #             mols_inp_inv[-1][-1][i].rvec[1] = (
-        #                 inv_vec[1] * mols_inp[m][n][i].rvec[1] #+ offset
-        #             )
-        #             mols_inp_inv[-1][-1][i].rvec[2] = (
-        #                 inv_vec[2] * mols_inp[m][n][i].rvec[2]
-        #             )
-        #         print(f"Z-aligned molecule' Rvec() = {mols_inp_inv[m][n].getRvec()} ")
+        # AB: this works in general:
+        # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
-        # create second layer
-        # self.create_monolayer(nside, dmin, -offset, mols_inp_inv, mols_out)
+        nmols2 = [ len(mols)-nmols1[im] for im, mols in enumerate(mols_out)]
+        print(f"NOTE: Molecules in leaflet 2: {nmols2}\n")
 
     # end of make()
 
-    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out):
+    def create_monolayer(self, nside, dmin, offset, mols_inp, mols_out, frcs):
         natms = 0
-        for m in range(len(mols_inp)):
-            # AB: in general, all template molecules in list mols_inp[m] must be the same (except their positions)
-            # AB: but for the bilayer scenario there is only one template molecule per species
-            matms = len(mols_inp[m][0])
-            for k in range(nside):
-                # iterate over molecules on each side of the monolayer
-                mlast = mols_out[m].nitems
-                mols_out[m].addItem(
-                    Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output")
-                )
-                for i in range(matms):
-                    vec0 = mols_inp[m][0].items[i].getRvec()
-                    # replicate over x
-                    vec1 = Vec3((k + 1) * dmin + offset, offset, 0.0)
-                    vec2 = vec0 + vec1
-                    # AB: translate the molecule
-                    # mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
-                    mols_out[m].items[mlast].addItem(
-                        Atom(
-                            aname=mols_inp[m][0].items[i].name,
-                            atype=mols_inp[m][0].items[i].type,
-                            aindx=natms,
-                            arvec=Vec3(*vec2),
-                        )
-                    )
+        total_mols = nside * nside
+        if len(mols_inp) > 1:
+            # If there is more than one molecule type, create a random list of indices based on their proportion
+            if frcs is None or len(frcs) == 0:
+                frcs = [1.0 / len(mols_inp)] * len(mols_inp)
+                print(f"NOTE: using fractions (uniform): {frcs}\n")
+            else:
+                # ensure flat list
+                # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
+                #     frcs = frcs[0]
+                print(f"NOTE: using fractions (given): {frcs}\n")
+
+            # counts that sum exactly to total_mols
+            mol_counts = [round(f * total_mols) for f in frcs]
+            # print(f"Initial mol.counts: {mol_counts}")
+            if mol_counts != total_mols:
+                while sum(mol_counts) < total_mols:
+                    mol_counts[mol_counts.index(max(mol_counts))] += 1
+                # print(f"mol.counts upon plus: {mol_counts}")
+                while sum(mol_counts) > total_mols:
+                    mol_counts[mol_counts.index(max(mol_counts))] -= 1
+                # print(f"mol.counts upon minus: {mol_counts}")
+
+            # Create and shuffle a *full-monolayer* index list (not per-row)
+            mol_choices = []
+            for idx, count in enumerate(mol_counts):
+                mol_choices.extend([idx] * count)
+
+            # Per-leaflet shuffling
+            random.shuffle(mol_choices)
+
+            # Place molecules on a 2D grid using the shuffled flat indices
+            for flat_idx in range(total_mols):
+                m = mol_choices[flat_idx]
+                i = flat_idx // nside  # row
+                j = flat_idx % nside   # col
+
+                shift = Vec3((i + 1) * dmin + offset, (j + 1) * dmin + offset, 0.0)
+                new_mol = Molecule(mindx=mols_out[m].nitems, aname=mols_inp[m][0].name, atype="output")
+
+                for atom in mols_inp[m][0]:
+                    vec0 = atom.getRvec()
+                    vec2 = vec0 + shift
+                    new_mol.addItem(Atom(aname=atom.name, atype=atom.type, aindx=natms, arvec=Vec3(*vec2)))
                     natms += 1
-                for k1 in range(nside - 1):
-                    # expand along y
-                    mlast = mols_out[m].nitems  # len(mols_out[m].items)
+
+                mols_out[m].addItem(new_mol)
+
+        else:  # old routine for one single molecule
+            for m in range(len(mols_inp)):
+                matms = len(mols_inp[m][0])
+                for k in range(nside):
+                    mlast = mols_out[m].nitems
+                    mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output"))
+                    for i in range(matms):
+                        vec0 = mols_inp[m][0].items[i].getRvec()
+                        vec1 = Vec3((k + 1) * dmin + offset, offset, 0.0)
+                        vec2 = vec0 + vec1
+                        mols_out[m].items[mlast].addItem(
+                            Atom(aname=mols_inp[m][0].items[i].name,
+                                 atype=mols_inp[m][0].items[i].type,
+                                 aindx=natms,
+                                 arvec=Vec3(*vec2))
+                        )
+                        natms += 1
+                    for k1 in range(nside - 1):
+                        mlast = mols_out[m].nitems
+                        mols_out[m].addItem(Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output"))
+                        for i in range(matms):
+                            vec0 = mols_inp[m][0].items[i].getRvec()
+                            vec1 = Vec3((k + 1) * dmin + offset, (k1 + 1) * dmin + offset, 0.0)
+                            vec2 = vec0 + vec1
+                            mols_out[m].items[mlast].addItem(
+                                Atom(aname=mols_inp[m][0].items[i].name,
+                                     atype=mols_inp[m][0].items[i].type,
+                                     aindx=natms,
+                                     arvec=Vec3(*vec2))
+                            )
+                            natms += 1
+    # end of create_monolayer()
+
+    def create_monolayer0(self, nside, dmin, offset, mols_inp, mols_out, frcs):
+        natms = 0
+        total_mols = nside * nside
+        if frcs is None:
+            frcs = [1 / len(mols_inp)] * len(mols_inp)
+
+        # If there is more than one molecule type, create a random list of indices based on their proportion
+        if frcs:
+            mol_counts = [round(f * total_mols) for f in frcs]
+            while sum(mol_counts) < total_mols:
+                mol_counts[mol_counts.index(max(mol_counts))] += 1
+            while sum(mol_counts) > total_mols:
+                mol_counts[mol_counts.index(max(mol_counts))] -= 1
+
+            # Create and shuffle index list
+            mol_choices = []
+            for idx, count in enumerate(mol_counts):
+                mol_choices.extend([idx] * count)
+            random.shuffle(mol_choices)
+
+            # Generate monolayer with randomised molecule types based on fracs
+            mol_index = 0
+            for mol_index in range(total_mols):
+                m = mol_choices[mol_index]
+
+                # Compute grid position from flat index
+                i = mol_index // nside
+                j = mol_index % nside
+
+                shift = Vec3((i + 1) * dmin + offset, (j + 1) * dmin + offset, 0.0)
+
+                new_mol = Molecule(mindx=mols_out[m].nitems, aname=mols_inp[m][0].name, atype="output")
+
+                for atom in mols_inp[m][0]:
+                    vec0 = atom.getRvec()
+                    vec2 = vec0 + shift
+                    new_mol.addItem(Atom(aname=atom.name, atype=atom.type, aindx=natms, arvec=Vec3(*vec2)))
+                    natms += 1
+
+                mols_out[m].addItem(new_mol)
+
+        else:  # old routine for one single molecule
+            for m in range(len(mols_inp)):
+                # AB: in general, all template molecules in list mols_inp[m] must be the same (except their positions)
+                # AB: but for the bilayer scenario there is only one template molecule per species
+                matms = len(mols_inp[m][0])
+                for k in range(nside):
+                    # iterate over molecules on each side of the monolayer
+                    mlast = mols_out[m].nitems
                     mols_out[m].addItem(
                         Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output")
                     )
                     for i in range(matms):
                         vec0 = mols_inp[m][0].items[i].getRvec()
-                        # replicate all the molecules in x over y
-                        vec1 = Vec3((k + 1) * dmin + offset, (k1 + 1) * dmin + offset, 0.0)
+                        # replicate over x
+                        vec1 = Vec3((k + 1) * dmin + offset, offset, 0.0)
                         vec2 = vec0 + vec1
+                        # AB: translate the molecule
+                        # mols_inp[m][n].moveBy(Vec3(offset, offset, z_mint))
                         mols_out[m].items[mlast].addItem(
                             Atom(
                                 aname=mols_inp[m][0].items[i].name,
@@ -345,8 +460,27 @@ class Layer(object):
                             )
                         )
                         natms += 1
+                    for k1 in range(nside - 1):
+                        # expand along y
+                        mlast = mols_out[m].nitems  # len(mols_out[m].items)
+                        mols_out[m].addItem(
+                            Molecule(mindx=mlast, aname=mols_inp[m][0].name, atype="output")
+                        )
+                        for i in range(matms):
+                            vec0 = mols_inp[m][0].items[i].getRvec()
+                            # replicate all the molecules in x over y
+                            vec1 = Vec3((k + 1) * dmin + offset, (k1 + 1) * dmin + offset, 0.0)
+                            vec2 = vec0 + vec1
+                            mols_out[m].items[mlast].addItem(
+                                Atom(
+                                    aname=mols_inp[m][0].items[i].name,
+                                    atype=mols_inp[m][0].items[i].type,
+                                    aindx=natms,
+                                    arvec=Vec3(*vec2),
+                                )
+                            )
+                            natms += 1
 
-    # end of create_monolayer()
+    # end of create_monolayer0()
 
-
-# end of class Bilayer(object)
+# end of class Layer(object)

@@ -1,6 +1,6 @@
 .. _shape.py:
 
-**shape.py**
+**shape**
 ============
 
 The script generates a molecular structure of the requested shape.
@@ -30,7 +30,7 @@ the form of short or long arguments supplied with the relevant values where nece
 Usage
 -----
 
-**shape.py [options]**
+**shape [options]**
 
 *Notation*
 ++++++++++++
@@ -107,8 +107,6 @@ Usage
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 |  n\/a              | ``--fxz``             | use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis                         |
 +--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
-|  n\/a              | ``--alignz``          | align initial molecule configuration along Z axis (only valid with 'smiles' input)                            |
-+--------------------+-----------------------+---------------------------------------------------------------------------------------------------------------+
 
 Help
 ----
@@ -127,7 +125,7 @@ In order to see the help page, type the following command and press 'Enter'.
     #                                                #
     ##################################################
 
-    INFO! shape.py.main:78:: Parsing input parameters (from CLI or YAML) ...
+    INFO! shape.main:78:: Parsing input parameters (from CLI or YAML) ...
 
     ============
      Notation :
@@ -141,7 +139,7 @@ In order to see the help page, type the following command and press 'Enter'.
     {*}         - no default value assumed
     ============
 
-    usage: shape.py -i <INP> -o <OUT> -s <SHAPE> [options]
+    usage: shape -i <INP> -o <OUT> -s <SHAPE> [options]
 
     positional arguments:
       sname
@@ -185,7 +183,6 @@ In order to see the help page, type the following command and press 'Enter'.
       --sbuff SBUFF         solvation buffer size around the generated structure {1.0* nm}
       --fxz                 use 'XZ-flattened' initial molecule orientation to minimise its 'spread' along Y axis
       --rev                 reverse 'internal' <-> 'external' atom indexing in each of the picked-up molecules
-      --alignz              align initial molecule configuration along Z axis (only valid with 'smiles' input)
       --frc FRC             average fractions of the compounds in the structure; example: [0.4,0.6]
       --mint MINT           'interior' atom indices (one per input species), closer to the centre {1*}; example: '41,40'
       --mext MEXT           'exterior' atom indices (one per input species), farther from the centre {2*}; example: '0,16'

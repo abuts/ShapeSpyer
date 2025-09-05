@@ -9,6 +9,53 @@ in the case of mixed SDS-CTAB10 system:
 
 2. Replicating the rod and placing the replicas on a lattice
 
+======================
+Prerequisites
+======================
+
+ Installation of Shapespyer from the Gitlab repository:
+
+ In the browser navigate to https://gitlab.com/simnavi/shapespyer and click on the '  Code ▼  ' button. 
+
+ Under the drop-down menu **Download source code** select the preferred format (e.g. `zip` or `tar.gz`). Upon downloading, unpack the archive somewhere conventient, e.g. in your user `$HOME` or into the `Desktop` folder (use `'unzip'` or `'tar -xvf'` in a terminal). 
+
+-  Alternatively, you can clone the entire `git` repository by typing in the command line (in a terminal): 
+  `git clone https://gitlab.com/simnavi/shapespyer.git`
+-  Do the cloning from within the folder where you want the source code to reside (`$HOME` or `Desktop`)!
+
+ Either way you should have obtained (created) the directory `'shapespyer'` with the entire codebase in it.
+
+
+We recommend using Shapespyer via [uv](https://docs.astral.sh/uv/). Read about [the uv installation here](https://docs.astral.sh/uv/getting-started/installation/).
+You can install Shapespyer scripts for the entire system by running:
+```console
+uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main
+```
+If you have a cloned repo run the following comand to start using the Shapespyer library:
+```console
+uv sync
+```
+Run this command to use Shapespyer CLI tools from the local repo (where `.` is the path to the shapespyer repo):
+```console
+uv tool install . -e --force
+``` 
+
+If you want to install the project environment with optional dependencies (like `mdtraj`), use the following command:
+
+```console
+uv sync --extra cg
+```
+
+-  Wait for the installation to comlete... it may take a few minutes due to downloading and installing all the dependences (additional packages).
+  
+-  When the command line becomes available again, check if the package has been installed correctly by entering:
+
+   `shape -h`
+
+  The full help screen for the script should appear.
+
+- The documentation is located in `shapespyer/docs/_build/hmtl` (start browsing with `index.html`), but also in `Shapespyer_html.zip` which can be extracted and unpacked externally (recommended).
+  
 
 Directory structure
 ===================
@@ -37,7 +84,7 @@ of indices starting from the central atom in the molecules' hydrophilic head gro
 
 Using this file as input we can generate a mixed molecular assembly with a specified composition:
 
-$ ../../shape.py -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
+$ shape -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8  > out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
 
 where the option '--frc=[50,50]' sets the average fractions of the two compounds in the resulting 
 structure, i.e. 50/50 in this case.
@@ -45,16 +92,16 @@ structure, i.e. 50/50 in this case.
 Check the actual numbers of SDS and CTA10 molecules in 'out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log':
 
 $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin05.log
-shape.py::main(): Molecule distribution = [88, 90]
+shape::main(): Molecule distribution = [88, 90]
 
 That is, the created 'rod' consists of 88 SDS and 90 CTA10 molecules. 
 
 Let's try to reduce its inner cavity by alowing for smaller distance between the terminal C-atoms:
 
-$ ../../shape.py -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
+$ shape -g --dio=inp,out -i config_smiles_SDS-C10TAB.gro -o configS-dmin04 -x .gro --shape='rod' -r 'SDS,CTA' --frc=[50,50] -n 15 -t 8 --dmin=0.4  > out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
 
 $ grep "Molecule distribution" out/shape_SDS-CTA10_rodS_n15_t8-dmin04.log
-shape.py::main(): Molecule distribution = [83, 85]
+shape::main(): Molecule distribution = [83, 85]
 
 
 2. Replicating the rod and placing the replicas on a lattice
@@ -62,6 +109,6 @@ shape.py::main(): Molecule distribution = [83, 85]
 
 Now we can place replicas of the latter rod assembly on a simple cubic lattice:
 
-$ ../../shape.py -g --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape='lat' -r 'SDS,CTA' --nl 2 > out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
+$ shape -g --dio=out,out -i configS-dmin04_rod_SDS-CTA_2-15-frc_ndte-8.gro -o configS_lattice -x .gro --shape='lat' -r 'SDS,CTA' --nl 2 > out/shape_SDS-CTA10_latS_n15_t8-dmin04-nl2.log
 
 

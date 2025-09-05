@@ -315,7 +315,7 @@ if [ $NIONS -gt 0 ]; then
       echo
       echo "Adding ${NIONS} counterions '${INAME}' to configuration ..."
       echo
-      gmx-add-ions-solv.bsh $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro
+      gmx-add-ions-solv $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro
 
       mv -v ${CNAME}-ions${NIONS}.gro ${CNAME}-${INAME}${NIONS}.gro
       CNAME="$CNAME-${INAME}${NIONS}"
@@ -323,7 +323,7 @@ if [ $NIONS -gt 0 ]; then
       echo
       echo "Adding ${NIONS} counterions '${INAME}' and solvent '${WNAME}' to configuration ..."
       echo
-      gmx-add-ions-solv.bsh $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro SOLV
+      gmx-add-ions-solv $CNAME $NIONS ${TOPDIR}/single-ion${INAME}.gro SOLV
 
       mv -v ${CNAME}-ions${NIONS}.gro ${CNAME}-${INAME}${NIONS}.gro
       mv -v ${CNAME}-ions${NIONS}-wspce.gro ${CNAME}-${INAME}${NIONS}-wspce.gro
@@ -351,7 +351,7 @@ if [ $NSALT -gt 0 ]; then
     echo
     echo "Adding ${NSALT} positive ions '${PNAME}' to configuration ..."
     echo
-    gmx-add-ions-solv.bsh ${CNAME} $NSALT ${TOPDIR}/single-ion${PNAME}.gro
+    gmx-add-ions-solv ${CNAME} $NSALT ${TOPDIR}/single-ion${PNAME}.gro
     mv -v ${CNAME}-ions${NSALT}.gro ${CNAME}-${PNAME}${NSALT}.gro
     CNAME="$CNAME-${PNAME}${NSALT}"
 
@@ -366,7 +366,7 @@ if [ $NSALT -gt 0 ]; then
     echo
     echo "Adding ${NSALT} negative ions '${NNAME}' and solvent '${WNAME}' to configuration ..."
     echo
-    gmx-add-ions-solv.bsh ${CNAME} $NSALT ${TOPDIR}/single-ion${NNAME}.gro SOLV
+    gmx-add-ions-solv ${CNAME} $NSALT ${TOPDIR}/single-ion${NNAME}.gro SOLV
     mv -v ${CNAME}-ions${NSALT}.gro ${CNAME}-${NNAME}${NSALT}.gro
     mv -v ${CNAME}-ions${NSALT}-wspce.gro ${CNAME}-${NNAME}${NSALT}-wspce.gro
     mv -v ${CNAME}-ions${NSALT}-w${WNAME}.gro ${CNAME}-${NNAME}${NSALT}-w${WNAME}.gro
@@ -388,7 +388,7 @@ if [ $NSALT -gt 0 ]; then
 else
 
   # add solvent only!
-  gmx-add-ions-solv.bsh $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
+  gmx-add-ions-solv $CNAME 0 ${TOPDIR}/single-ions.gro SOLV
   CNAME="$CNAME-w${WNAME}"
 
 fi

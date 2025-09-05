@@ -84,17 +84,28 @@ class pdbFile(ioFile):
             sys.exit(1)
     # end of __init__()
 
-    def readInMols(self, rems: list = None, mols: list = None, box: list or Vec3 = None,
-                   resnames=(), resids=(), lenscale=1.0, is_close=True):
+    # def readInMols(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
+    #                resnames=(), resids=(), lenscale=1.0, is_close=True):
+    def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
+
+        rems = inp_data["header"]
+        mols = inp_data["molsinp"]
+        cell = inp_data["simcell"]
+        resnames = inp_data["resnames"]
+        resids = inp_data["resids"]
+        lenscale = inp_data["lscale"]
+
+        dims = cell.dims_vec()
+        angs = cell.dims_vec()
 
         if rems is None:
             rems = []
         elif not isinstance(rems, list):
             raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
-        if box is None:
-            box = []
-        elif not isinstance(box, list):
-            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if dims is None:
+            dims = []
+        elif not isinstance(dims, list):
+            raise TypeError(f"Invalid type for 'dims' list : {type(dims)}")
         if mols is None:
             mols = []
         elif not isinstance(mols, list):
@@ -128,17 +139,24 @@ class pdbFile(ioFile):
             if line[:5] == "CRYST":
                 nrems += 1
                 self._lnum += 1
-                lbox = line[6:].split()
-                # AB: make sure the box is an empty list
-                #box = []
-                # MS: convert box size (unit cube) from Angstroems to nm,
+                ldims = line[6:].split()
+                #print(f"\nReading CRYST1: {ldims}")
+                # AB: make sure the dims is an empty list
+                #dims = []
+                # MS: convert dims size (unit cube) from Angstroems to nm,
                 # MS: but keep angles in degrees
-                for lb in range(min(6,len(lbox))):
-                    box.append(float(lbox[lb])*(lenscale if lb < 3 else 1.0))
-                if len(lbox) > 6:
-                    lb = line.rfind(str(lbox[5])) + len(str(lbox[5]))
-                    box.append(line[lb:])
-                print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (box): '{box}'\n")
+                for lb in range(3):
+                    dims[lb] = float(ldims[lb]) * lenscale
+                    #dims.append(float(ldims[lb])*(lenscale if lb < 3 else 1.0))
+                #for lb in range(min(6,len(ldims))):
+                for lb in range(3):
+                    angs[lb] = float(ldims[lb+3])
+                    #dims.append(float(ldims[lb])*(lenscale if lb < 3 else 1.0))
+
+                # if len(ldims) > 6:
+                #     lb = line.rfind(str(ldims[5])) + len(str(ldims[5]))
+                #     dims.append(line[lb:])
+                print(f"{self.__class__.__name__}.readInMols(): PDB CRYST (dims): '{dims}'\n")
                 line = self._fio.readline().rstrip()
                 isread = False
 
@@ -148,7 +166,7 @@ class pdbFile(ioFile):
         natms = 0
         mmols = 0
         nmols = 0
-        mspec = 0
+        mspec = len(mols)
         resip = 0
         resix = 0
         resnp = "none"
@@ -211,7 +229,8 @@ class pdbFile(ioFile):
                         # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
+                                print(f"{self.__class__.__name__}.readInMols(): "
+                                      f"In total {nmols+1} '{resnp}' "
                                       f"molecule(s) of {natms} atom(s) found ... ")
 
                             if len(molnm) > 0 and resnm in molnm:
@@ -284,8 +303,9 @@ class pdbFile(ioFile):
                 mnmol[0] =  sum(mnmol[1:])
                 if natms > 0 :
                     mnatm.append(natms)
-                    print(f"{self.__class__.__name__}.readInMols(): In total {nmols+1} '{resnp}' "
-                          f"of {natms} atom(s) found ... ")
+                    print(f"{self.__class__.__name__}.readInMols(): "
+                          f"In total {nmols+1} '{resnp}' "
+                          f"molecule(s) of {natms} atom(s) found ... ")
                 natms = sum(mnatm)
 
                 print(f"\n{self.__class__.__name__}.readInMols(): Read-in Mmols = {str(mmols)}, "
@@ -303,25 +323,57 @@ class pdbFile(ioFile):
             # sys.exit(4)
 
         if ierr == 0:
-            print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
+            print(f"{self.__class__.__name__}.readInMols(): "
+                  f"File '{self._fname}' successfully read: "
                   f"lines = {str(self._lnum)} & natms = {str(natms)}\n")
+
+        cell.dims_from_vec(dims)
+        cell.angs_from_vec(angs)
+        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+        #       f"-> proper: {cell.is_proper()}; "
+        #       f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # print(f"\n{self.__class__.__name__}.readInMols(): {cell}"
+            #       f"-> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+
+        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+
         if is_close:
             self.close()
         return (ierr == 0)
 #   end of readInMols(...)
 
-    def writeOutMols(self, rems: str or list = None, box: list or Vec3 or np.ndarray = None,
-                     mols: list = None, lenscale=1.0):
+    # def writeOutMols(self, rems: str or list = None, dims: list or Vec3 or np.ndarray = None,
+    #                  mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
-    
+    def writeOutMols(self, out_data: dict = None):
+
+        if not isinstance(out_data, dict):
+            raise TypeError(f"ERROR! Invalid type for 'out_data' = {out_data} of type "
+                            f"{type(out_data)} must be dictionary!")
+
+        rems = out_data["header"]
+        mols = out_data["molsout"]
+        cell = out_data["simcell"]
+        lenscale = out_data["lscale"]
+
+        #dims = cell.dims_vec()
+        dims = list(cell.dims())
+        dims.extend(list(cell.angles()))
+        print(f"\nioPDB.writeOutMols(): output cell: {cell}")
+
+        print(f"\nioPDB.writeOutMols(): output dims: {dims}")
+
         if rems is None:
             rems = []
         elif not ( isinstance(rems, list) or isinstance(rems, str)):
             raise TypeError(f"Invalid type for 'rems' list : {type(rems)}")
-        if box is None:
-            box = []
-        elif not (isinstance(box, list) or isinstance(box, Vec3) or isinstance(box, np.ndarray)):
-            raise TypeError(f"Invalid type for 'box' list : {type(box)}")
+        if dims is None:
+            dims = []
+        elif not (isinstance(dims, list) or isinstance(dims, Vec3) or isinstance(dims, np.ndarray)):
+            raise TypeError(f"Invalid type for 'dims' list : {type(dims)}")
         if mols is None:
             mols = []
         elif not isinstance(mols, list):
@@ -358,7 +410,8 @@ class pdbFile(ioFile):
                 resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
                 resid += 1
                 if resid == 1:
-                    print(f"{self.__class__.__name__}.writeOutMols(): Writing molecule '{str(resid)+resnm}' "
+                    print(f"{self.__class__.__name__}.writeOutMols(): "
+                          f"Writing molecule '{str(resid)+resnm}' "
                           f"into PDB file '{self._fname}' ...")
                     if isinstance(rems, list):
                         if len(rems) > 0:
@@ -374,28 +427,34 @@ class pdbFile(ioFile):
                         self._fio.write("HEADER    " + rems + "\n")
                         nlines += 1
 
-                    if isinstance(box, Vec3) or isinstance(box, list) or isinstance(box, np.ndarray):
+                    odims = dims[:]
+                    if isinstance(odims, Vec3) or isinstance(odims, list) or isinstance(odims, np.ndarray):
                         self._fio.write('CRYST1')
                         for i in range(3):
-                            box[i] *= lenscale
-                        if len(box) == 3:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box)) # + "\n")
+                            odims[i] *= lenscale
+                        if len(odims) == 3:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims)) # + "\n")
                             self._fio.write("  90.00  90.00  90.00 P 1           1\n")
-                        elif len(box) == 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
-                        elif len(box) > 6:
-                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*box[:3]))
-                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*box[3:6]))
-                            lend = ' '.join(box[6:])
+                        elif len(odims) == 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*odims[3:6]))
+                            self._fio.write(" P 1           1\n")
+                        elif len(odims) > 6:
+                            self._fio.write('{:>9.3f}{:>9.3f}{:>9.3f}'.format(*odims[:3]))
+                            self._fio.write('{:>7.2f}{:>7.2f}{:>7.2f}'.format(*odims[3:6]))
+                            lend = ' '.join(odims[6:])
                             self._fio.write(lend + "\n")
-                            #print(f"CRYST for {box} : lend = {lend}")
+                            #print(f"CRYST for {odims} : lend = {lend}")
                         nlines += 1
                     rems = None
-                elif resid < 10 or (resid < 100 and resid % 10 == 0) or \
-                    (resid < 1000 and resid % 100 == 0) or (resid % 1000 == 0) or resid == mmols:
-                    print(f"{self.__class__.__name__}.writeOutMols(): Appending molecule '{str(resid)+resnm}' "
-                          f"to file '" + self._fname + "' ...")
+                elif (resid < 10 or (resid < 100 and resid % 10 == 0) or
+                     (resid < 1000 and resid % 100 == 0) or
+                     (resid < 10000 and resid % 1000 == 0) or
+                     (resid < 100000 and resid % 10000 == 0) or
+                     (resid % 100000 == 0) or resid == mmols):
+                     print(f"{self.__class__.__name__}.writeOutMols(): "
+                           f"Appending molecule '{str(resid)+resnm}' "
+                           f"to file '" + self._fname + "' ...")
 
                 matms = len(mols[m][k])  # mnatm[m] - number of atoms in molecule
 
@@ -406,9 +465,11 @@ class pdbFile(ioFile):
 
                     avec = mols[m][k][i].rvec*lenscale
                     # round tiny negative coordinates up to zero and avoid printing -0.0
-                    rvec = [0.0 if abs(rv) < TINY else rv for rv in avec]
-                    line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),  mols[m][k][i].name) + \
-                    '{:>5} {:>4}'.format(resnm, (resid % 100000)) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
+                    rvec = [0.0 if abs(rv) < TINY else round(rv, 3) for rv in avec]
+                    line = "ATOM  " + '{:>5}{:>5}'.format((natms % 100000),
+                           mols[m][k][i].name) + \
+                           '{:>5} {:>4}'.format(resnm, (resid % 100000)) + \
+                           ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     #" " + '{:>5}{:>4}'.format(resnm, resid) + ''.join('{:>12.3f}{:>8.3f}{:>8.3f}'.format(*rvec))
                     self._fio.write(line + "\n")
 

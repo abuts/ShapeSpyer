@@ -74,16 +74,34 @@ class Ring(object):
         # TODO: refactor (use dict/tuples/lists?)
         self,
         nmols: int = 0,
-        rint: float = 0.0,
-        dmin: float = 0.5,
+        rint: [float, list] = 0.0,
+        dmin: [float, list] = 0.5,
         ovec: Vec3 = None,
         mols_inp: [] = None,
         mols_out: [] = None,
         frcs: [] = None,
     ):
         self.nmols = nmols
-        self.rint = rint
-        self.dmin = dmin
+        if isinstance(rint,float):
+            self.rint  = rint
+            self.rints = [rint,]
+        elif isinstance(rint,list):  # or isinstance(rint,tuple):
+            self.rint  = rint[0]
+            self.rints = rint
+        else:
+            print(f"Ring(): Input Rint is not float nor list - FULL STOP!!!")
+            sys.exit(1)
+
+        if isinstance(dmin,float):
+            self.dmin  = dmin
+            self.dmins = [dmin,]
+        elif isinstance(dmin,list):  # or isinstance(dmin,tuple):
+            self.dmin  = dmin[0]
+            self.dmins = dmin
+        else:
+            print(f"Ring(): Input Dmin is not float nor list - FULL STOP!!!")
+            sys.exit(1)
+
         self.rvorg = ovec
         self.mols_inp = mols_inp
         self.mols_out = mols_out
@@ -773,10 +791,10 @@ class Ball(Ring):
         if layers is None:
             layers = [1, 1.0, 1.0]
         if isvesicle and layers[0] < 2:
-            layers = 2
+            layers = [2, 1.0, 1.0]
         self.lnring = [self.nmols]  # <- Ring class
-        self.lradii = [self.rint]  # <- Ring class
-        self.layers = layers  # for multilayered vesicles
+        self.lradii = [self.rint]   # <- Ring class
+        self.layers = layers #[0]  # for multilayered vesicles
         self.ilayer = 0
         self.lturns = [0]
         self.lnmols = [0]
@@ -1048,7 +1066,7 @@ class Ball(Ring):
     def makeRings(
         # TODO: refactor (use dict/tuples/lists?)
         self,
-        rmin: float = 0.0,
+        rmin: [float, list] = 0.0,
         nlring: int = 0,
         mols_inp: [] = None,
         mols_out: [] = None,
@@ -1129,16 +1147,31 @@ class Ball(Ring):
         is_rings0 = fill == "rings0"
         # use the initial values of self in case the input is irrelevant
         # and then amend if necessary
+
         if self.ilayer == 0:
-            if rmin < TINY:
-                rmin = self.lradii[0]
-            else:
+            if isinstance(rmin,float):
+                if rmin < TINY:
+                    rmin = self.lradii[0]
+                else:
+                    self.lradii[0] = rmin
+            elif isinstance(rmin,list):
+                self.rints = rmin
+                rmin = self.rints[0]
                 self.lradii[0] = rmin
+            else:
+                print(f"Ball.makeRings(0): Rmin not float nor list - FULL STOP!!!")
+                sys.exit(1)
             if nlring < 1:
                 nlring = self.lnring[0]
             else:
                 self.lnring[0] = nlring
             self.nmols = 0
+
+        if len(self.dmins) > 1:
+            self.dmin = self.dmins[self.ilayer]
+        if len(self.rints) > 1:
+            self.rint = self.rints[self.ilayer]
+            rmin = self.rint
 
         TwoPiOverDmin =  TwoPi / self.dmin
         if nlring < 2 and (rmin - self.dmin) > TINY:
@@ -1337,15 +1370,24 @@ class Ball(Ring):
 
             # AB: adjustments for multilayered vesicles
             # AB: scaling dmin to (possibly) reduce mismatch in nmols between layers
-            self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
+            if len(self.dmins) < 2:
+                self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
             # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
             rmin0 = rmin
-            rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
-            print(
-                f"\n{self.__class__.__name__}.makeRings(info): "
-                f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
-                f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
-            )
+            if len(self.rints) < 2:
+                rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
+                print(
+                    f"\n{self.__class__.__name__}.makeRings(info): "
+                    f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+                    f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+                )
+            else:
+                rmin = rmin0 + rbmax + self.dmins[0]
+                print(
+                    f"\n{self.__class__.__name__}.makeRings(info): "
+                    f"Outer layer ({self.ilayer}) rmin -> {rmin0} "
+                    f"+ {rbmax} + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
+                )
 
             self.makeRings(
                 rmin, 0, mols_inp, mols_out, frcl, fill, is_flatxz, is_invert
@@ -1397,12 +1439,33 @@ class Ball(Ring):
         #     )
 
         # use the initial values of self in case the input is irrelevant
+        # if self.ilayer == 0:
+        #     if rmin < TINY:
+        #         rmin = self.lradii[0]
+        #     else:
+        #         self.lradii[0] = rmin
+        #     self.nmols = 0
+
         if self.ilayer == 0:
-            if rmin < TINY:
-                rmin = self.lradii[0]
-            else:
-                self.lradii[0] = rmin
             self.nmols = 0
+            if isinstance(rmin,float):
+                if rmin < TINY:
+                    rmin = self.lradii[0]
+                else:
+                    self.lradii[0] = rmin
+            elif isinstance(rmin,list):
+                self.rints = rmin
+                rmin = self.rints[0]
+                self.lradii[0] = rmin
+            else:
+                print(f"Ball.makeRings(0): Rmin not float nor list - FULL STOP!!!")
+                sys.exit(1)
+
+        if len(self.dmins) > 1:
+            self.dmin = self.dmins[self.ilayer]
+        if len(self.rints) > 1:
+            self.rint = self.rints[self.ilayer]
+            rmin = self.rint
 
         isnew = False
         if nmols < 2 and (rmin - self.dmin) > TINY:
@@ -1617,15 +1680,34 @@ class Ball(Ring):
 
             # AB: adjustments for multilayered vesicles
             # AB: scaling dmin to (possibly) reduce mismatch in nmols between layers
-            self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
+            if len(self.dmins) < 2:
+                self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
             # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
             rmin0 = rmin
-            rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
-            print(
-                f"\n{self.__class__.__name__}.makeFibo(info): "
-                f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
-                f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
-            )
+            if len(self.rints) < 2:
+                rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
+                print(
+                    f"\n{self.__class__.__name__}.makeFibo(info): "
+                    f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+                    f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+                )
+            else:
+                rmin = rmin0 + rbmax + self.dmins[0]
+                print(
+                    f"\n{self.__class__.__name__}.makeFibo(info): "
+                    f"Outer layer ({self.ilayer}) rmin -> {rmin0} "
+                    f"+ {rbmax} + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
+                )
+
+            # self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
+            # # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
+            # rmin0 = rmin
+            # rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
+            # print(
+            #     f"\n{self.__class__.__name__}.makeFibo(info): "
+            #     f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
+            #     f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+            # )
 
             self.makeFibo(
                 rmin, 0, mols_inp, mols_out, frcl, is_flatxz, is_invert

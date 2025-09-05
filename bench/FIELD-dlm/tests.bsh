@@ -12,17 +12,17 @@ cat <<EOF
 //   Workflow for running Gromacs MD jobs for complex multi-component systems    //
 //   by Dr Andrey Brukhno (c) 2020-2024, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
-//   Aggregator for CI/CD testing of shape.py - structure generation script      //
+//   Aggregator for CI/CD testing of shape - structure generation script      //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
-  The script aggregates all the test runs of 'shape.py' via calls 
+  The script aggregates all the test runs of 'shape' via calls 
  of 'test_shape.bsh' from within the current directory. 
  In some cases extra comparisons of equivivalent outputs are done.
 
  Adding new tests must be done as follows:
 
- 1. Run shape.py with arguments not covered by the current set of tests.
+ 1. Run shape with arguments not covered by the current set of tests.
 
  2. If all goes alright and the developer is satisfied that the outputs 
  are correct to the best of their judgement, then run 'test_shape.bsh' with the 

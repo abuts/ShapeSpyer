@@ -149,9 +149,9 @@ for dir in ${DIRS}; do
 
     cd $dir
 
-    echo "Doing: 'gmx-ana-gyration.bsh ${PCA} ${ACF} ${DAT} ${TNAME}-${dir} ${CLUST} ${EXT}'"
+    echo "Doing: 'gmx-ana-gyration ${PCA} ${ACF} ${DAT} ${TNAME}-${dir} ${CLUST} ${EXT}'"
 
-    gmx-ana-gyration.bsh ${PCA} ${ACF} ${DAT} ${TNAME}-${dir} ${CLUST} ${EXT}
+    gmx-ana-gyration ${PCA} ${ACF} ${DAT} ${TNAME}-${dir} ${CLUST} ${EXT}
 
     echo "Leaving '$dir' after Rg analysis"
     cd ..

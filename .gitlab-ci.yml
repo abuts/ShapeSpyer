@@ -22,8 +22,18 @@ default:
     - PATH=/root/.local/bin:$PATH
     - uv tool install . --force
 
+stages:
+ - heartbeat
+ - test
+ - bench
+ - build
+ - release
+
 versioning:
+  stage: build
   rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
     - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_major/'
       variables:
         VERSION_KEY: 'major'
@@ -35,13 +45,6 @@ versioning:
         VERSION_KEY: 'patch'
   script:
     - echo "Detected version bump $VERSION_KEY"
-
-stages:
- - heartbeat
- - test
- - bench
- - build
- - release
 
 shapes:
   stage: heartbeat

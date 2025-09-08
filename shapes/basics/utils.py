@@ -2,9 +2,10 @@ import logging
 import os
 import random
 from dataclasses import dataclass
-from typing import Union
+from typing import List, Union, Optional
 
 import numpy as np
+from numpy._core.multiarray import ndarray
 
 from shapes.basics.defaults import (
     FWAV,
@@ -15,12 +16,13 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.globals import HUGE, TINY
 from shapes.basics.functions import sfx_rval
-from shapes.basics.options import Listener, Options
+from shapes.basics.options import Listener, Options, InputOptions
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
+from shapes.ioports.ioframe import CellParameters  #, DCDFrame
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
@@ -29,9 +31,7 @@ from shapes.stage.protomoleculeset import MoleculeSet
 from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
-# np.set_printoptions(legacy=True)
 np.set_printoptions(legacy="1.21")
-
 
 class LogListener(Listener):
     """Dumps update messages to logger"""
@@ -47,12 +47,6 @@ class LogListener(Listener):
             )
         else:
             logger.error(f"While validating {name} an error has occured: {error}")
-
-
-@dataclass
-class Box:
-    cbox: list[float]
-    gbox: list[float]
 
 
 class WriterHandler:
@@ -323,64 +317,43 @@ class WriterHandler:
         if self.options.input.is_smiles:
             self.rem += " from SMILES"
 
-    def write_output(self, mols_out: list[MoleculeSet], box: Box) -> None:
+    def write_output(self,
+                     mols_out: list[MoleculeSet] = None,
+                     cell: CellParameters = None,
+                     lenscale: float = 1.0,
+                     ) -> None:
         self._set_writer()
 
+        self.output_data = {
+            "header": self.rem,
+            "simcell": cell,
+            "molsout": mols_out,
+            "lscale": lenscale,
+        }
+
+        # AB: it seems lenscale has not been used for output here
+        # reconsider: it is more natural to rescale coordinates and box dimensions
+        # at writing time (i.e. at a single place in the code).
         if self.writer is not None:
-            self.writer.writeOutMols(self.rem, box.cbox, mols_out)
+            #self.writer.writeOutMols(self.rem, box.dims_nda(), mols_out)
+            self.writer.writeOutMols(self.output_data)
             self.writer.close()
 
 
 class ReaderHandler:
-    def __init__(self, options: Options, rems_inp: Union[list, None] = None):
-        if not os.path.isfile(options.input.full_path):
-            raise RuntimeError(f"input file not found: '{options.input.full_path}'")
-        self.dfinp = options.input.full_path
-
-        self.options = options
-        if rems_inp is None:
-            self.rems_inp = []
-        else:
-            self.rems_inp = rems_inp
+    def __init__(self):
         self.mols_in: list[MoleculeSet] = []
-        logger.info(f"Created {self.mols_in} - empty input list of species")
+        logger.debug(f"Created {self.mols_in} - empty input list of species")
+        self.input_data = {
+            "header": [],
+            "simcell": CellParameters(),
+            "molsinp": self.mols_in,
+            "resnames": (),
+            "resids": (),
+            "lscale": 1.0,
+        }
 
-    def _read_sgro(self):
-        fgro = iogro.groFile(self.dfinp)
-        fgro.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            tuple(self.options.molecule.names),
-            tuple(self.options.molecule.ids),
-        )
-
-        hbox = 0.0
-        if len(self.box.gbox) > 0:
-            hbox = np.array(self.box.gbox) * 0.5
-            logger.debug(
-                "Read-in GRO box: "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*self.box.gbox)
-                + "; "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*hbox)
-            )  # +"\n")
-
-            self.box.cbox = np.array(self.box.gbox)
-
-            if not self.box.gbox:
-                self.box.gbox[0] = 0.0
-                self.box.gbox[1] = 0.0
-                self.box.gbox[2] = 0.0
-
-            logger.debug(
-                "Read-in INI box: "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*self.box.gbox)
-                + "; "
-                + "({:>8.3f}{:>8.3f}{:>8.3f})".format(*hbox)
-                + "\n"
-            )
-
-    def _read_sxyz(self):
+    def _read_sxyz(self, dfinp: str):
         # TODO: REFACTOR in new style:
         # TODO: object lists to replace arrays
         # TODO: reading template molecules for each species from separate files
@@ -402,102 +375,139 @@ class ReaderHandler:
             f"Created atms_inp of {len(atms_inp)} item(s) & axyz_inp of "
             "{len(axyz_inp)} item(s) x {axyz_inp[len(axyz_inp) - 1]}\n"
         )
+        read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
-        read_mol_xyz(self.dfinp, self.rems_inp, atms_inp, axyz_inp)
+    def _read_sgro(
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...],
+        ) -> None:
+        fgro = iogro.groFile(dfinp)
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_names
+        self.input_data["resids"]   = mol_ids
+        #self.input_data["lscale"]   = 1.0  # lenscale
 
-    def _read_config(self):
+        fgro.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in GRO box:{self.input_data['simcell']}\n")
+
+    def _read_spdb(
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale=0.1
+        ) -> None:
+        fpdb = iopdb.pdbFile(dfinp)
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_names
+        self.input_data["resids"]   = mol_ids
+        self.input_data["lscale"]   = lenscale
+
+        fpdb.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in PDB box:{self.input_data['simcell']}\n")
+
+    def _read_config(
+            self,
+            dfinp: str,
+            mol_names: tuple[str, ...],
+            lenscale: float
+        ) -> None:
         # MS: currently assumes entire CONFIG file contains a single template molecule
         # MS: molecule name either taken from user input (if provided) or given default name
         # TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
-        fconf = ioconfig.CONFIGFile(self.dfinp)
+        fconf = ioconfig.CONFIGFile(dfinp)
         mol_name = (
-            tuple(self.options.molecule.names)
-            if len(self.options.molecule.names) > 0
+            mol_names
+            if len(mol_names) > 0
             else ("MOLECULE")
         )
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_name  # why singular (only reading a single molecule)?
+        #self.input_data["resids"]   = mol_ids  # not supported?
+        self.input_data["lscale"]   = lenscale
 
-        fconf.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            mol_name,
-            self.options.shape.ldpd,
-        )
+        fconf.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in CONFIG box:{self.input_data['simcell']}\n")
 
-    def _read_field(self):
+    def _read_field(
+            self,
+            dfinp: str,
+            mol_names: tuple[str, ...],
+            lenscale: float
+        ) -> None:
         # MS: reads DL_MESO FIELD file to find template molecule
         # MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
         # TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
 
-        ffld = iofield.FIELDFile(self.dfinp)
+        ffld = iofield.FIELDFile(dfinp)
 
-        # rescale positions to nm according to user input
-        ffld.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            tuple(self.options.molecule.names),
-            self.options.shape.ldpd,
-        )
+        # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_names
+        #self.input_data["resids"]   = mol_ids  # not supported?
+        self.input_data["lscale"]   = lenscale
 
-    def _read_spdb(self):
-        fpdb = iopdb.pdbFile(self.dfinp)
+        ffld.readInMols( self.input_data )
+        # print(f"NOTE: The data read in:\n{self.input_data}\n")
+        logger.debug(f"Read-in FIELD box:{self.input_data['simcell']}\n")
 
-        fpdb.readInMols(
-            self.rems_inp,
-            self.mols_in,
-            self.box.gbox,
-            tuple(self.options.molecule.names),
-            tuple(self.options.molecule.ids),
-            lenscale=0.1,
-        )
-        # AB: Now the coords are rescaled upon reading from PDB file
-        # AB: no further rescaling is necessary!
+    def read_input(
+            self, 
+            cell: CellParameters,
+            input_options: InputOptions, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale: float
+        ) -> list[MoleculeSet]:
 
-        # MS: automatically rescales positions and box size from angstroms to nm
-        #     (removes restriction to only use PDB files for bilayers)
+        if not os.path.isfile(input_options.full_path):
+            raise FileNotFoundError(
+                f"input file not found: '{input_options.full_path}'"
+            )
+        
+        self.cell = cell
 
-        # if ishape != 8:  # AB: any better solution?
-        #    options.shape.dmin *= 10.0
-        #    rmin *= 10.0
-
-        #     for mols in mols_in:
-        #         for mol in mols:
-        #             for atm in mol.items:
-        #                 atm.setRvec(atm.getRvec()*0.1)
-        #     if isinstance(box.gbox, list) and len(box.gbox) > 2:
-        #         box.gbox[0] *= 0.1
-        #         box.gbox[1] *= 0.1
-        #         box.gbox[2] *= 0.1
-        #         box.cbox = np.array(box.gbox)
-        #         options.shape.inpbox = True
-        #         if not options.shape.inpbox:
-        #             box.gbox[0] = 0.0
-        #             box.gbox[1] = 0.0
-        #             box.gbox[2] = 0.0
-
-    def read_input(self, box: Box) -> list[MoleculeSet]:
-        self.box = box
-        if self.options.input.is_gro:
-            self._read_sgro()
-        elif self.options.input.is_xyz:
-            self._read_sxyz()
+        if input_options.is_gro:
+            self._read_sgro(
+                input_options.full_path, 
+                mol_names, 
+                mol_ids
+            )
+        elif input_options.is_xyz:
+            self._read_sxyz(input_options.full_path)
         elif (
-            self.options.input.is_config
-            or self.options.input.is_dlp
-            or self.options.input.is_dlm
+            input_options.is_config
+            or input_options.is_dlp
+            or input_options.is_dlm
         ):
-            self._read_config()
-        elif self.options.input.is_field:
-            self._read_field()
-        elif self.options.input.is_pdb:
-            self._read_spdb()
+            self._read_config(
+                input_options.full_path, 
+                mol_names, 
+                lenscale
+            )
+        elif input_options.is_field:
+            self._read_field(
+                input_options.full_path, 
+                mol_names, 
+                lenscale
+            )
+        elif input_options.is_pdb:
+            self._read_spdb(
+                input_options.full_path, 
+                mol_names, 
+                mol_ids
+            )
         else:
             logger.error(
-                f"Unrecongnised input format: '{self.options.input.file}"
+                f"Unrecongnised input format: '{input_options.file}"
                 f"' [no extension => DL_POLY/DL_MESO CONFIG]\n"
             )
             raise RuntimeError
@@ -509,7 +519,7 @@ class StructurePlacer:
     def __init__(
         self,
         mols_out: list[MoleculeSet],
-        box: Box,
+        cell: CellParameters,
         options: Options,
         rlen: float = 1.0,
         sname: str = "mols_out",
@@ -517,10 +527,10 @@ class StructurePlacer:
     ):
         self.rlen = rlen
         self.options = options
-        self.box = box
+        self.cell = cell
 
         molsys = MolecularSystem(
-            sname=sname, stype=stype, molsets=mols_out, vbox=self.box.gbox
+            sname=sname, stype=stype, molsets=mols_out, vbox=self.cell.dims_vec
         )
 
         mtot = molsys.getMass()
@@ -585,12 +595,12 @@ class StructurePlacer:
         # AB: center the system at the origin and apply solvation buffer
         bmin, bmax = self.molsys.getDims()
 
-        cbox = np.array(bmax) - np.array(bmin)
+        cbox: np.ndarray = np.array(bmax) - np.array(bmin)
 
         logger.debug(f"MolSys cbox before solvbuffer = {cbox}\n")
 
         borg = (np.array(bmax) + np.array(bmin)) * 0.5
-        rcob = Vec3(*borg)
+        rcob = Vec3(*list(borg))
 
         # AB: allow for shape_options.abs_slv_buff=0.0 (exactly)
         sbuf = self.options.shape.abs_slv_buff  # abs(shape_options.slv_buff)
@@ -625,12 +635,12 @@ class StructurePlacer:
         hbox = cbox * 0.5
         obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
         if self.rlen > 1.0:
-            obox = np.array([0.0] * 3)
+            obox = np.array([0.0,0.,0.])
 
         if len(self.options.shape.offset) == 3:
             rvoff = self.options.shape.offset
             if abs(rvoff[0]) + abs(rvoff[1]) + abs(rvoff[2]) < TINY:
-                shift = -Vec3(*obox)
+                shift = -Vec3(*list(obox))
             else:
                 shift = Vec3(*rvoff)
             # print(f"\n{sname}::main(): MolSys will move structure "
@@ -683,7 +693,9 @@ class StructurePlacer:
         logger.debug(f"MolSys final Rcom = {rcom + obox}")
         logger.debug(f"MolSys final Rcog = {rcog + obox}\n")
 
-        self.box.cbox = cbox
+        # self.cell.cbox = cbox
+        self.cell.dims_from_vec(Vec3(*list(cbox)))
+        logger.debug(f"MolSys cell after solvbuffer = {self.cell}\n")
 
 
 class Generator:
@@ -693,20 +705,20 @@ class Generator:
                 "Cannot use options with invalid attributes to instantiate a Generator"
             )
         self.writer_handler = WriterHandler(options)
-        self.reader_handler = ReaderHandler(options)
-        self.box = Box([], [])
+        self.reader_handler = ReaderHandler()
+        self.cell = CellParameters()
         self.options = options
-        self.cbox = None
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
         logger.info(f"Created {self.mols_out} - empty (output) list of species\n")
 
+
     def _guess_bonds(self) -> None:
         raise NotImplementedError
         ##### - Figuring out bonding connections within molecule(s) - experimental!
-        logger.info(
-            "\n*** Topology guessing based on .gro file (experimental) - START ***"
-        )
+        # logger.info(
+        #     "\n*** Topology guessing based on .gro file (experimental) - START ***"
+        # )
         #
         self.mols_in[0][0].assignBonds()
         self.mols_in[0][0].guessBondsFromDistances()
@@ -824,7 +836,7 @@ class Generator:
         )
 
         dfinp = f"{self.options.input.path}/{FWAV}"
-        read_mol_xyz(dfinp, self.reader_handler.rems_inp, atms_inp, axyz_inp)
+        read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
         matms = len(atms_inp)
         natms = len(axyz_inp)
@@ -1006,11 +1018,8 @@ class Generator:
         fio.close()
 
         self.options.shape.slv_buff = 0.0
-        self.box.gbox[0] = xmax - xmin
-        self.box.gbox[1] = ymax - ymin
-        self.box.gbox[2] = zmax - zmin
-
-        self.box.cbox = np.array(self.box.gbox)
+        self.cell.dims_from_vec(Vec3(xmax - xmin, ymax - ymin, zmax - zmin))
+        logger.debug(f"MolSys cell upon setup = {self.cell}\n")
 
     def _gen_ball(self, ovec: Vec3) -> None:
         shape = Ball(
@@ -1055,12 +1064,8 @@ class Generator:
                 f"\nInconsistent Nmols = {shape.getNmols()} != {self.mols_total} !.."
             )
 
-        if not self.box.gbox:
-            self.box.gbox = [0.0, 0.0, 0.0]
-
-        bmax = max(self.box.gbox[:3])
-        for j in range(min(3, len(self.box.gbox))):
-            self.box.gbox[j] = bmax
+        # self.cell.expand_gbox()
+        self.cell.max_cube_box()
 
     def _gen_rod(self, ovec: Vec3) -> None:
         shape = Rod(
@@ -1113,12 +1118,14 @@ class Generator:
 
     def _gen_lattice(self) -> None:
         shape = Lattice(
-            nx=self.options.lattice.nlatx,
-            ny=self.options.lattice.nlaty,
-            nz=self.options.lattice.nlatz,
+            [
+                self.options.lattice.nlatx,
+                self.options.lattice.nlaty,
+                self.options.lattice.nlatz,
+            ]
         )
         shape.make(
-            gbox=self.box.gbox,
+            gbox=self.cell.dims_vec,
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             alpha=self.options.angle.alpha,
@@ -1281,14 +1288,36 @@ class Generator:
 
         ##### - Structure placement - START
         if not self.options.shape.type.is_lattice:
-            placer = StructurePlacer(self.mols_out, self.box, self.options)
+            placer = StructurePlacer(self.mols_out, self.cell, self.options)
             placer.place()
         ##### - Structure placement - DONE
 
         return self.mols_out
 
-    def read_input(self):
-        self.mols_in = self.reader_handler.read_input(self.box)
+    def read_input(
+            self, 
+            input_options: Optional[InputOptions] = None, 
+            mol_names: Optional[tuple[str, ...]] = None, 
+            mol_ids: Optional[tuple[int, ...]] = None, 
+            lenscale: Optional[float] = None
+        ) -> None:
+        if input_options is None:
+            input_options = self.options.input
+        if mol_names is None:
+            mol_names = tuple(self.options.molecule.names)
+        if mol_ids is None:
+            mol_ids = tuple(self.options.molecule.ids)
+        if lenscale is None:
+            lenscale = self.options.shape.ldpd
+
+        self.mols_in = self.reader_handler.read_input(
+            self.cell, 
+            input_options, 
+            mol_names, 
+            mol_ids, 
+            lenscale
+        )
+
 
     def generate_smiles(self):
         """Modifies mols_out"""
@@ -1299,16 +1328,19 @@ class Generator:
         smiles = []
         snames = []
         rems_inp = []
+        dims = Vec3(0.0, 0.0, 0.0)
 
         fsml = smlFile(self.options.input.full_path)
         fsml.readInSmiles(
             rems_inp,
             smiles,
             snames,
-            self.box.gbox,
+            dims,
             self.options.molecule.names,
             self.options.molecule.ids,
         )  # , verbose=True)
+
+        self.cell.dims_from_vec(dims)
 
         # if options.output.ext == SGRO:
         #    rscale = 0.1  # angstrom -> nm
@@ -1391,7 +1423,7 @@ class Generator:
                     f"\n Added new molecule {i} based on SMILES '{smile}' - \n"
                     f" name = '{self.mols_out[i][-1].name}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n"
                 )
-        placer = StructurePlacer(self.mols_out, self.box, self.options)
+        placer = StructurePlacer(self.mols_out, self.cell, self.options)
         placer.place()
 
     def generate_shape(self):
@@ -1423,7 +1455,7 @@ class Generator:
             sname="mols_inp",
             stype="input",
             molsets=self.mols_in,
-            vbox=list(self.box.gbox[:3]),
+            vbox=self.cell.dims_vec,
         )
 
         mtot = molsys.getMass()
@@ -1458,11 +1490,7 @@ class Generator:
         # borg = (np.array(bmax) + np.array(bmin))*0.5
         # rcob = Vec3(*borg)
 
-        # box.cbox = bbox.copy()
-        # box0 = box.cbox.copy()
-        hbox = Vec3(*self.box.gbox) * 0.5
-
-        molsys.moveBy(-hbox)
+        molsys.moveBy(-self.cell.hbox_vec)
         print("\nMoved the box to the origin ...\n")
 
         rcom = molsys.items[0].getRcom(isupdate=True)
@@ -1487,7 +1515,7 @@ class Generator:
                 rcog_mset = Vec3()
                 for mol in molset:
                     rcom_mol, rcog_mol = mol.getRvecs(
-                        isupdate=True, box=self.box.cbox, isMolPBC=True
+                        isupdate=True, box=self.cell.dims_vec, isMolPBC=True
                     )
                     rcom_mset += rcom_mol * mol.getMass()
                     rcog_mset += rcog_mol
@@ -1516,7 +1544,7 @@ class Generator:
             logger.debug(f"MolSet *PBC* Rcog[:] (msys tst.calc) = {rcog_pbc1} - initial")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.box.cbox
+                isupdate=True, box=self.cell.dims_vec
             )  # , isMolPBC=True)
             logger.debug(
                 f"\nMolSys *PBC* Rcom[1] (no water all.calc) = {rcom_pbc} - initial"
@@ -1526,19 +1554,19 @@ class Generator:
             )
 
         # AB: just a test
-        rpbc = molsys.getRcomPBC(self.box.cbox)
+        rpbc = molsys.getRcomPBC(self.cell.dims_vec)
         logger.info(
             f"\nMolSys *PBC* RcomPBC (msys) = {rpbc} "
-            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} "
+            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec)} "
         )
-        rpbc = molsys.getRcogPBC(self.box.cbox)
+        rpbc = molsys.getRcogPBC(self.cell.dims_vec)
         logger.info(
             f"MolSys *PBC* RcogPBC (msys) = {rpbc} "
-            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} "
+            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.cell.dims_vec)} "
         )
 
         if self.options.shape.origin is ShapeOrigin.COB:
-            org = hbox
+            org = self.cell.hbox_vec
         elif self.options.shape.origin is ShapeOrigin.COM:
             org = rcom_pbc
         else:
@@ -1549,15 +1577,15 @@ class Generator:
         org = Vec3()
 
         # AB: just a test
-        rpbc = molsys.getRcomPBC(self.box.cbox)
+        rpbc = molsys.getRcomPBC(self.cell.dims_vec)
         logger.info(
             f"\nMolSys *PBC* Rcom = {rpbc} "
-            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.box.cbox)} "
+            f"<-> Rcom[0] = {molsys.items[0].getRcomPBC(self.cell.dims_vec)} "
         )
-        rpbc = molsys.getRcogPBC(self.box.cbox)
+        rpbc = molsys.getRcogPBC(self.cell.dims_vec)
         logger.info(
             f"MolSys *PBC* Rcog = {rpbc} "
-            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.box.cbox)} "
+            f"<-> Rcog[0] = {molsys.items[0].getRcogPBC(self.cell.dims_vec)} "
         )
 
         if self.options.molecule.names[-1] == "TIP3":
@@ -1566,7 +1594,7 @@ class Generator:
             mass_mset = 0.0
             for im, molset in enumerate(molsys.items[:-1]):
                 rcom_mset, rcog_mset = molset.getRvecs(
-                    isupdate=True, box=self.box.cbox, isMolPBC=True
+                    isupdate=True, box=self.cell.dims_vec, isMolPBC=True
                 )
                 logger.debug(
                     f"\nMolSet *PBC* Rcom[{im}] (mset tst.calc) = {rcom_mset} "
@@ -1585,15 +1613,15 @@ class Generator:
             logger.info(f"MolSet *PBC* R'cog[:] (msys tst.calc) = {rcog_pbc} - final")
         else:
             rcom_pbc, rcog_pbc = molsys.getRvecs(
-                isupdate=True, box=self.box.cbox, isMolPBC=True
+                isupdate=True, box=self.cell.dims_vec, isMolPBC=True
             )
             logger.info(f"\nMolSys *PBC* R'com (no water all.calc) = {rcom_pbc} - final")
             logger.info(f"MolSys *PBC* R'cog (no water all.calc) = {rcog_pbc} - final")
 
         # AB: just a test
-        rpbc = molsys.getRcomPBC(self.box.cbox)
+        rpbc = molsys.getRcomPBC(self.cell.dims_vec)
         logger.info(f"\nMolSys *PBC* RcomPBC (msys) = {rpbc} - total")
-        rpbc = molsys.getRcogPBC(self.box.cbox)
+        rpbc = molsys.getRcogPBC(self.cell.dims_vec)
         logger.info(f"MolSys *PBC* RcogPBC (msys) = {rpbc} - total")
 
         inpName = self.options.input.file[:-4]
@@ -1646,4 +1674,4 @@ class Generator:
         self.writer_handler.dfout.replace(".gro", "_PBCmols.gro")
 
     def dump_file(self):
-        self.writer_handler.write_output(self.mols_out, self.box)
+        self.writer_handler.write_output(self.mols_out, self.cell)

@@ -43,7 +43,7 @@ import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from math import isclose
-from typing import Any, Union
+from typing import Any, Union, Optional
 
 import numpy as np
 import yaml
@@ -51,8 +51,8 @@ import yaml
 from shapes.basics.defaults import (
     CONFIG_BASE,
     FIELD_BASE,
-    INPUT_EXTENTIONS,
-    OUTPUT_EXTENTIONS,
+    INPUT_EXTENSIONS,
+    OUTPUT_EXTENSIONS,
     SDLM,
     SDLP,
     SGRO,
@@ -1035,7 +1035,6 @@ class ShapeOptions(ValidatedAttrs):
             update = True
 
         if isinstance(value, list) or isinstance(value, tuple):
-            # self._cavr = list(value[:3])
             self._cavr = list(value[:])
         if self._cavr[0] != first_value:
             self._cavr[0] = first_value
@@ -1519,6 +1518,17 @@ class LatticeOptions:
         self.nlaty: int = Defaults.Other.NLATY
         self.nlatz: int = Defaults.Other.NLATZ
 
+    @property
+    def nlatt(self):
+        return [self.nlatx, self.nlaty, self.nlatz]
+    
+    @nlatt.setter
+    def nlatt(self, value: list[int]):
+        if len(value) != 3:
+            raise ValueError("nlatt must contain exactly 3 numbers")
+        self.nlatx, self.nlaty, self.nlatz = value
+        
+
 
 class MembraneOptions:
     """An Options class for membrane attributes.
@@ -1586,11 +1596,17 @@ class AngleOptions:
 class InputOptions:
     """Class dedicated to storing options for input handling"""
 
-    def __init__(self) -> None:
+    def __init__(self, file_path: Optional[str] = None) -> None:
         """Constructor method"""
-        self._ext: str = Defaults.Input.EXT
-        self._base: str = Defaults.Input.BASE
-        self._path: str = Defaults.Input.PATH
+        if file_path is not None:
+            abs_path = os.path.abspath(file_path)
+            self._path = os.path.dirname(abs_path)
+            base_name = os.path.basename(abs_path)
+            self._base, self._ext = os.path.splitext(base_name)
+        else:
+            self._ext: str = Defaults.Input.EXT
+            self._base: str = Defaults.Input.BASE
+            self._path: str = Defaults.Input.PATH
 
     @property
     def full_path(self) -> str:
@@ -1628,7 +1644,7 @@ class InputOptions:
 
     @base.setter
     def base(self, value: str) -> None:
-        if len(value) > 4 and value[-4:] in INPUT_EXTENTIONS:
+        if len(value) > 4 and value[-4:] in INPUT_EXTENSIONS:
             raise ValueError(
                 f"Inconsistent input for input file name base"
                 f" and extension: '{value}' + '{self._ext}'"
@@ -1651,7 +1667,7 @@ class InputOptions:
 
         value = value.lower()
 
-        if (value not in INPUT_EXTENTIONS) and not self.is_config and not self.is_field:
+        if (value not in INPUT_EXTENSIONS) and not self.is_config and not self.is_field:
             raise ValueError(
                 f"Unsupported input extension: '{value}' [.xyz/.pdb/.gro; "
                 "optional .dlp/.dlm for DL_POLY/DL_MESO"
@@ -1748,7 +1764,7 @@ class OutputOptions:
     @base.setter
     def base(self, value: str) -> None:
         if len(value) > 4:
-            if value[-4:] in OUTPUT_EXTENTIONS:
+            if value[-4:] in OUTPUT_EXTENSIONS:
                 raise ValueError(
                     f"Inconsistent input for output file name base"
                     f" and extension: '{value}' + '{self._ext}'"
@@ -1774,7 +1790,7 @@ class OutputOptions:
 
         value = value.lower()
 
-        if value not in OUTPUT_EXTENTIONS:
+        if value not in OUTPUT_EXTENSIONS:
             raise ValueError(f"Output file extension `{value}` is not supported")
 
         if value == SDLP or value == SDLM:

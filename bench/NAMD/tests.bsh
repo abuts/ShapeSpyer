@@ -324,6 +324,9 @@ output_file="${output_prefix}_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb"
 REF="ref/${output_file}"
 
 # Run shape with randomised fractions
+echo
+echo "> shape -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log"
+
 shape -v --dio=inp,. -i "$input_pdb" -o "$output_prefix" -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
 
 # Check that PDB exists
@@ -346,7 +349,28 @@ if [ "$total" -eq 0 ]; then
     exit 1
 fi
 
-mv ${output_file} ${REF}
+if [ ! -f "ref/$output_file" ]; then
+    echo "NEW REFERENCE (TEST?) ADDED: Reference PDB file not found: ref/$output_file"
+    # [[ ! -d ./ref ]] && mkdir ./ref
+    mv -fv *pdb *psf *diff *log *yaml ./ref/
+    # exit 1
+else
+    DIFF="$(diff -q ref/${output_file} ./${output_file})"
+    if [ "$DIFF" != "" ]; then
+      echo
+      echo "TEST FAILED - Files must not differ: "
+      echo "ref/${output_file}"
+      echo "./${output_file}"
+      echo
+      [[ ! -d ./fails ]] && mkdir ./fails
+      mv -fv *psf *diff ./fails/
+      exit 1
+    else
+      echo
+      echo "TEST PASSED"
+    fi
+#    rm -v ${output_file}
+fi
 
 #actual_ratio=$(echo "$n_popc / $total" | bc -l)
 #target_ratio=0.7
@@ -385,7 +409,7 @@ if [ "$n_popc" -eq 140 ] && [ "$n_dmpc" -eq 60 ]; then
       else
         echo
         echo "TEST PASSED"
-      #  rm random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb // VL: already removed with mv to ref
+        rm ${output_file}
         rm input-dump.yaml
         rm shape.log
         rm POPC-DMPC_monolayer.psf

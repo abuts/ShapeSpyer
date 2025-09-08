@@ -9,7 +9,7 @@ variables:
   UV_CACHE_DIR: .uv-cache
   VERSION_KEY: dev
 
-default:   
+default:
   image: ghcr.io/astral-sh/uv:$UV_VERSION-python$PYTHON_VERSION-$BASE_LAYER
   cache:
     - key:

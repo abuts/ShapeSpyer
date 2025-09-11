@@ -437,4 +437,24 @@ else
   exit 1
 fi
 
+########### TESTS ON BIOLOGICALLY RELEVANT MIXTURES ###################
+#
+# POPC-POPG 3:1 monolayer (pulmonary surfactant mimic, bacterial membrane mimic)
+#
+${OTIME}./test_shape.bsh inp_POPCPOPG.pdb ".pdb" POPC,POPG monolayer "--zsep 2 --frc 0.75,0.25"
+
+# POPC-POPG 3:1 bilayer (bacterial membrane mimic)
+#
+${OTIME}./test_shape.bsh inp_POPEPOPG.pdb ".pdb" POPE,POPG bilayer "--zsep 3 --frc 0.75,0.25"
+
+# POPC-Sphingomyelin-Cholesterol 1:1:1 (canonical raft mixture, mammalian)
+#
+${OTIME}./test_shape.bsh inp_POPCCHOLSM.pdb ".pdb" POPC,CHL1,PSM bilayer "--zsep 3 --frc 0.34,0.33,0.33"
+
+# Asymmetric bilayer as mimic of plasma membrane: outer leaflet = POPC:Sphingomyelin:Cholesterol 1:1:1, inner leaflet = POPE:POPG:Cholesterol 4:1:1
+#
+${OTIME}./test_shape.bsh inp_asymmetric.pdb ".pdb" POPC,PSM,CHL1,POPE,POPG bilayer "--zsep 3 --frc [[0.34,0.33,0.33,0.0,0.0],[0.0,0.0,0.17,0.66,0.17]]"
+
+
 exit 0
+#

@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "Shapespyer"
 authors = [{name = "Andrey Brukhno", email = "andrey.brukhno@stfc.ac.uk"}]
 description = "Python toolkit for generation and equilibration of complex soft matter systems"
-version = "0.2.0.dev"
+version = "0.2.1"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -6,7 +6,7 @@ variables:
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
-  BASE_LAYER: bookworm #-slim
+  BASE_LAYER: python:3.10.18 # bookworm #-slim
   VERSION_KEY: patch
   CI_BOT_NAME: CI_bot
   CI_BOT_PATTERN: '/CI_bot/i'
@@ -53,6 +53,8 @@ shapes:
       - "shape-help.log"
       - "ana-solvent-help.log"
     expire_in: 1 hour
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 # acceptance tests
 bench:
@@ -81,6 +83,8 @@ pytest:
     - echo "Unit tests (pytest) ..."
     - uv run pytest -v
     - uv cache prune --ci
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 sast:
   stage: test

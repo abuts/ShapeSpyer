@@ -6,7 +6,7 @@ variables:
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
-  BASE_LAYER: bookworm-slim
+  BASE_LAYER: bookworm #-slim
   VERSION_KEY: patch
   CI_BOT_NAME: CI_bot
   CI_BOT_PATTERN: '/CI_bot/i'

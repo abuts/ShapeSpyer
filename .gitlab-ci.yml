@@ -1,13 +1,19 @@
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  UV_VERSION: "0.5"
+  UV_VERSION: "0.8.15"
   PYTHON_VERSION: "3.10"
-  BASE_LAYER: bookworm-slim
   # GitLab CI creates a separate mountpoint for the build directory,
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
-  VERSION_KEY: dev
+  BASE_LAYER: bookworm-slim
+  VERSION_KEY: patch
+  CI_BOT_NAME: CI_bot
+  CI_BOT_PATTERN: '/CI_bot/i'
+  UV_PUBLISH_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi"  
+  UV_PUBLISH_USERNAME: "gitlab-ci-token"  
+  UV_PUBLISH_PASSWORD: "${CI_JOB_TOKEN}"
+  REPOSITORY_URL: "https://shapes_ci:${ACCESS_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
 
 default:
   image: ghcr.io/astral-sh/uv:$UV_VERSION-python$PYTHON_VERSION-$BASE_LAYER
@@ -17,35 +23,21 @@ default:
           - uv.lock
       paths:
         - $UV_CACHE_DIR
-  before_script:
-    - uv sync
-    - PATH=/root/.local/bin:$PATH
-    - uv tool install . --force
-
-versioning:
-  rules:
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_major/'
-      variables:
-        VERSION_KEY: 'major'
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_minor/'
-      variables:
-        VERSION_KEY: 'minor'
-    - if: '$CI_MERGE_REQUEST_LABELS =~ /bump_patch/'
-      variables:
-        VERSION_KEY: 'patch'
-  script:
-    - echo "Detected version bump $VERSION_KEY"
 
 stages:
  - heartbeat
  - test
  - bench
+ - versioning
  - build
  - release
 
 shapes:
   stage: heartbeat
   script:
+    - uv sync
+    - PATH=/root/.local/bin:$PATH
+    - uv tool install . --force
     - env 2>&1 > build.log
     - env
     # simple check if everything went OK
@@ -66,6 +58,9 @@ shapes:
 bench:
   stage: bench
   script:
+    - uv sync
+    - PATH=/root/.local/bin:$PATH
+    - uv tool install . --force
     - echo "$PATH"
     - echo "Acceptance tests (bench) ..."
     - cd bench
@@ -79,10 +74,10 @@ bench:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-
 pytest:
   stage: test
   script:
+    - uv sync
     - echo "Unit tests (pytest) ..."
     - uv run pytest -v
     - uv cache prune --ci
@@ -98,29 +93,62 @@ sast:
 include:
 - template: Security/SAST.gitlab-ci.yml
 
-build:
-  stage: build
-  needs: ["versioning"]
-  script:
-    - uv version --bump $VERSION_KEY
-    - uv build
-    - uv cache prune --ci
-  artifacts:
-    paths:
-      - "dist"
+
+# This pipeline creates a commit in the default branch. 
+# Be careful with rules not to create cyclic pipelines.
+# This job has access to push to main, BE CAREFUL.
+versioning: 
+  stage: versioning
   rules:
+    - if: $CI_COMMIT_AUTHOR =~ $CI_BOT_PATTERN
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /.*Major release!.*/i
+      variables:
+        VERSION_KEY: 'major'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /.*Minor release!.*/i
+      variables:
+        VERSION_KEY: 'minor'
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - apk add --no-cache bash
+    - apk add --no-cache git
+
+    - echo "Detected version bump $VERSION_KEY"
+
+    - git config user.name "${CI_BOT_NAME}"
+    - git config user.email "ci-pipeline@gitlab.com"
+    - git remote set-url --push origin "$REPOSITORY_URL"
+
+    - OLD_VERSION=$(uv version --short)
+    - uv version --bump $VERSION_KEY
+    - NEW_VERSION=$(uv version --short)
+    - uv sync
+
+    - git add pyproject.toml uv.lock
+    - git commit -m "Preparing release $OLD_VERSION → $NEW_VERSION"
+    - TAG="v$NEW_VERSION"
+    - git tag -a "$TAG" -m "Version $NEW_VERSION"
+    - git push origin HEAD:main
+    - git push origin "$TAG"
+
+build: 
+  stage: build
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - uv build
+    - uv publish dist/*.whl 
+    - uv cache prune --ci
 
 release_job:
   stage: release
-  needs: ["build"]
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  image: registry.gitlab.com/gitlab-org/cli:latest
   rules:
-    - if: $VERSION_KEY != "dev"
+    - if: $CI_COMMIT_TAG
   script:
-    - echo "running release_job"
-  release:
-    tag_name: $(uv version --short)
-    name: $(uv version)
-    description: $(uv version)
+    - echo "running release_job for $TAG"
+  release:   
+    name: Release $CI_COMMIT_TAG
+    tag_name: $CI_COMMIT_TAG
+    description: Created with CICD $CI_COMMIT_TAG
     ref: '$CI_COMMIT_SHA'

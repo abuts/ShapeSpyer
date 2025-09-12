@@ -6,7 +6,7 @@ variables:
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
-  BASE_LAYER: python:3.10.18 # bookworm #-slim
+  BASE_LAYER: bookworm #-slim
   VERSION_KEY: patch
   CI_BOT_NAME: CI_bot
   CI_BOT_PATTERN: '/CI_bot/i'
@@ -60,10 +60,7 @@ shapes:
 bench:
   stage: bench
   script:
-    - uv sync
-    - PATH=/root/.local/bin:$PATH
-    - uv tool install . --force
-    - echo "$PATH"
+    - uv sync-no-cache
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
@@ -93,6 +90,8 @@ sast:
   before_script: []
   script:
     - echo "Security tests (sast) ..."
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 include:
 - template: Security/SAST.gitlab-ci.yml
@@ -114,8 +113,8 @@ versioning:
         VERSION_KEY: 'minor'
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
-    - apk add --no-cache bash
-    - apk add --no-cache git
+    - apt-get install -y bash
+    - apt-get install -y git
 
     - echo "Detected version bump $VERSION_KEY"
 

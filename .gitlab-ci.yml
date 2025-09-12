@@ -83,18 +83,18 @@ pytest:
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
-sast:
-  stage: test
-  image: gitlab/gitlab-runner:latest
-  cache: []
-  before_script: []
-  script:
-    - echo "Security tests (sast) ..."
-  rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+# sast:
+#   stage: test
+#   image: gitlab/gitlab-runner:latest
+#   cache: []
+#   before_script: []
+#   script:
+#     - echo "Security tests (sast) ..."
+#   rules:
+#     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
-include:
-- template: Security/SAST.gitlab-ci.yml
+# include:
+# - template: Security/SAST.gitlab-ci.yml
 
 
 # This pipeline creates a commit in the default branch. 

@@ -7,7 +7,7 @@ import pytest
 from pytest_mock import MockerFixture
 
 from shapes.basics.defaults import (
-    OUTPUT_EXTENTIONS,
+    OUTPUT_EXTENSIONS,
     SDLM,
     SDLP,
     Fill,
@@ -673,12 +673,16 @@ class TestShapeOptions:
             options.shape.lring = illegal_lring
 
     @pytest.mark.parametrize(
+        #"layers,expected,ves,pin,bal,bil,mon",
         "layers,expected,ves,pin,bal",
         [
-            (2, 1, False, True, False),
-            (2, 1, False, False, False),
-            (2, 1, False, True, False),
-            (2, 1, False, False, False),
+            # AB: the version that worked without bi-/mono-layer
+            # AB: here 'bal' with --layers=2 should produce same output as 'ves'
+            (1, 2, False, True, False),
+            (1, 2, False, False, False),
+            (1, 2, False, True, True),
+            (1, 2, False, False, False),
+            (0, 2, False, False, False),
             (0, 2, True, False, True),
             (0, 2, True, False, False),
             (0, 2, True, True, True),
@@ -689,6 +693,17 @@ class TestShapeOptions:
             # (2, 1, False, False, False),
             # (0, 2, True, False, True),
             # (0, 2, True, False, False),
+            # AB: work it out for bi-mono-layer(s)
+            # (2, 0, False, True, False, False, False),
+            # (2, 0, False, False, False, False, False),
+            # (2, 1, False, True, True, False, False),
+            # (2, 1, False, False, True, False, False),
+            # (0, 2, True, False, True, False, False),
+            # (0, 2, True, False, True, True, True),
+            # (0, 2, True, False, False, True, True),
+            # (0, 2, True, True, True, False, False),
+            # (0, 2, True, True, False, False, False),
+            # (0, 2, False, True, True, False, False),
         ],
     )
     def test_layers_validations(
@@ -701,6 +716,8 @@ class TestShapeOptions:
         ves: bool,
         pin: bool,
         bal: bool,
+        # bil: bool,
+        # mon: bool,
     ):
         # 183 - 191
         # if inpPars.getShapeLayers()[0] > 1:
@@ -710,12 +727,20 @@ class TestShapeOptions:
         #     inpPars.setShapeLayers(2)
 
         options.shape.type = mocker.MagicMock(
-            is_vesicle=ves, is_pinned=pin, is_ball=bal
+            is_vesicle=ves, is_pinned=pin, is_ball=bal,
         )
         options.shape.layers = layers
 
         assert options.shape.layers.quantity == expected
         listener.update.assert_any_call(options.shape, "layers")
+        #
+        # options.shape.type = mocker.MagicMock(
+        #     is_vesicle=ves, is_pinned=pin, is_ball=bal
+        # )
+        # options.shape.layers = layers
+        #
+        # assert options.shape.layers.quantity == expected
+        # listener.update.assert_any_call(options.shape, "layers")
 
     @pytest.mark.parametrize(
         "is_vesicle, is_ball", [(True, False), (False, True)]
@@ -956,7 +981,7 @@ class TestOutputOptions:
 
     @pytest.mark.parametrize(
         "allowed_ext",
-        OUTPUT_EXTENTIONS,
+        OUTPUT_EXTENSIONS,
     )
     def test_supported_ext(
         self, output_options: OutputOptions, allowed_ext: str
@@ -985,9 +1010,12 @@ class TestMoleculeOptions:
     @pytest.mark.parametrize(
         "layers,fracs,expected",
         [
-            (1, [[60.0, 40.0]], [[60, 40]]),
-            (1, [[20.0, 20.0, 20.0]], [[33, 33, 33]]),
-            (2, [[42.0, 15.0, 43.0], [45.0, 55.0]], [[42, 15, 43], [45, 55]]),
+            (1, [[0.6, 0.4]], [[0.6, 0.4]]),
+            (1, [[0.2, 0.2, 0.2]], [[1./3., 1./3., 1./3.]]),
+            (2, [[0.42, 0.15, 0.43], [0.45, 0.55]], [[0.42, 0.15, 0.43], [0.45, 0.55]]),
+            # (1, [[60.0, 40.0]], [[60, 40]]),
+            # (1, [[20.0, 20.0, 20.0]], [[33, 33, 33]]),
+            # (2, [[42.0, 15.0, 43.0], [45.0, 55.0]], [[42, 15, 43], [45, 55]]),
         ],
     )
     def test_norm_fracs(
@@ -1006,13 +1034,20 @@ class TestMoleculeOptions:
     @pytest.mark.parametrize(
         "layers,fracs,expected",
         [
-            (1, [[60.0, 40.0]], [[0.6, 1.0]]),
-            (1, [[20.0, 20.0, 20.0]], [[1 / 3, 2 / 3, 1.0]]),
+            (1, [[0.6, 0.4]], [[0.6, 1.0]]),
+            (1, [[0.2, 0.2, 0.2]], [[1 / 3, 2 / 3, 1.0]]),
             (
                 2,
-                [[42.0, 15.0, 43.0], [45.0, 55.0]],
+                [[0.42, 0.15, 0.43], [45.0, 55.0]],
                 [[0.42, 0.57, 1.0], [0.45, 1.0]],
             ),
+            # (1, [[60.0, 40.0]], [[0.6, 1.0]]),
+            # (1, [[20.0, 20.0, 20.0]], [[1 / 3, 2 / 3, 1.0]]),
+            # (
+            #         2,
+            #         [[42.0, 15.0, 43.0], [45.0, 55.0]],
+            #         [[0.42, 0.57, 1.0], [0.45, 1.0]],
+            # ),
         ],
     )
     def test_cumulative_fracs(

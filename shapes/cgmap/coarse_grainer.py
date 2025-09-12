@@ -59,7 +59,7 @@ from shapes.cgmap.molecule_mapper import MoleculeMapper
 from shapes.cgmap.martini_converter import MartiniMapConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
-from shapes.ioports.ioframe import Frame, CellParameters
+from shapes.ioports.ioframe import Frame, CellParameters  #, FrameMolSys
 # from shapes.cgmap.watercg import water_cg_molset  # water_beads
 
 
@@ -183,12 +183,19 @@ class CoarseGrainer(object):
                                     tryMassElems=True)
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
-                # print(f"Processing frame {iframe} with {len(molsets)} molsets...")
                 print(f"\nProcessing frame {iframe} for {len(res_names)} "
                       f"residues {res_names} ...\n")
 
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
+
+                # AB: this is for reference to see how FrameMolSys can be used
+                # molsys = FrameMolSys(frame=dcd_inp.frames[iframe],
+                #                      shift_flag=dcd_inp.molsys_shift_flag,
+                #                      rnames=res_names,
+                #                      molsets=dcd_inp.molsys.items
+                #                      ).update_molsys(is_MolPBC=True,
+                #                                      tryMassElems=True)
 
                 box_out = [cell_params.a, cell_params.b, cell_params.c]
                 cg_molsys = self.create_cg_system(
@@ -201,9 +208,11 @@ class CoarseGrainer(object):
                     # Write initial structure
                     out_is_gro = ref_cg_out.endswith(".gro")
                     if out_is_gro:
-                        self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                        # self._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                        self._write_output(cg_molsys, cell_params, ref_cg_out, 0.1)
                     else:
-                        self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+                        # self._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+                        self._write_output(cg_molsys, cell_params, ref_cg_out, 1.0)
 
                 frame = self._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
@@ -266,7 +275,7 @@ class CoarseGrainer(object):
 
         remarks = []
         molsets = []
-        box = []
+        readbox = []
         res_names = list(self.mapper.get_all_residues())
 
         wname = ""
@@ -280,17 +289,34 @@ class CoarseGrainer(object):
 
         print(f"Reading residues {res_names} from file {fpath_inp}...")
 
-        success = reader.readInMols(
-            remarks, molsets, box,
-            resnames=res_names, # list(self.mapper.get_all_residues()),
-            resids=(0,),
-            lenscale=lscale_inp,
-        ) if reader else False
+        read_data = {
+            "header": remarks,
+            "simcell": CellParameters(),  # self.cell,
+            "molsinp": molsets,
+            "resnames": res_names,
+            "resids": (0,),
+            "lscale": lscale_inp,
+        }
+        success = reader.readInMols( read_data ) if reader else False
+
+        # success = reader.readInMols(
+        #     remarks, molsets, readbox,
+        #     resnames=res_names, # list(self.mapper.get_all_residues()),
+        #     resids=(0,),
+        #     lenscale=lscale_inp,
+        # ) if reader else False
 
         if not success:
             raise RuntimeError(f"Failed to read structure file: {fpath_inp}")
 
-        vbox = Vec3(*box[:3])
+        # readbox = list(read_data["simcell"].dims())
+        # readbox.extend(list(read_data["simcell"].angles()))
+
+        vbox = read_data["simcell"].dims_vec()
+        print(f"coarse_grain_structure(): Read in vbox = {vbox} based on"
+              f"{read_data} ...")
+
+        # vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
         print(f"coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
@@ -311,7 +337,8 @@ class CoarseGrainer(object):
             #     lscale_out = 0.1 if out_is_gro else 1.0
             # else:
             #     lscale_out = 0.1 if out_is_gro else 1.0
-            self._write_output(cg_molsys, box, fpath_out, lscale_out)
+            # self._write_output(cg_molsys, readbox, fpath_out, lscale_out)
+            self._write_output(cg_molsys, read_data["simcell"], fpath_out, lscale_out)
 
         return cg_molsys
     # end of CoarseGrainer.coarse_grain_structure()
@@ -437,7 +464,7 @@ class CoarseGrainer(object):
     @timing
     def _create_frame(self, cg_molsys: MolecularSystem,
                       cell_params: CellParameters) -> Frame:
-        box = Vec3(*cell_params.get_dimensions())  # list(cell_params.get_dimensions())
+        box = Vec3(*cell_params.dims())
         cg_coords = []
         for molset in cg_molsys.items:
             for mol in molset:
@@ -456,24 +483,28 @@ class CoarseGrainer(object):
     # end of CoarseGrainer._create_frame()
 
     def _write_output(self, cg_molsys: MolecularSystem,
-                      box: list, fpath_out: str, lscale_out: float) -> None:
-        box_out = box.copy()
+                      cell: CellParameters, fpath_out: str, lscale_out: float) -> None:
+
+        output_data = {
+            "header":  f"Coarse Grained {cg_molsys.name} System",
+            "molsout": cg_molsys.items,
+            "simcell": cell,
+            "lscale":  lscale_out,
+        }
+
         if fpath_out.endswith(".gro"):
             writer  = groFile(fpath_out, fmode="w")
-            box_out = box[:3].copy()
-            if (len(box) > 5 and
-                any( [ abs(ba - 90.0) > TINY for ba in box[3:6] ] )) :
-                    raise ValueError(f"Unsupported cell type with angles: "
-                                     f"{box[3:6]}")
         elif fpath_out.endswith(".pdb"):
             writer = pdbFile(fpath_out, fmode="w")
         else:
             raise ValueError("Unsupported output file format. Use .gro or .pdb files.")
 
-        remarks = f"Coarse Grained {cg_molsys.name} System"
-        success = writer.writeOutMols(
-            remarks, box_out, cg_molsys.items, lenscale=lscale_out
-        )
+        # remarks = f"Coarse Grained {cg_molsys.name} System"
+
+        success = writer.writeOutMols( output_data )
+        # success = writer.writeOutMols(
+        #     remarks, box_out, cg_molsys.items, lenscale=lscale_out
+        # )
         if not success:
             raise RuntimeError(f"Failed to write output file: {fpath_out}")
         writer.close()

@@ -43,7 +43,7 @@ import logging
 import os
 import sys
 
-from shapes.basics.defaults import Fill, ShapeName
+from shapes.basics.defaults import Fill
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
@@ -93,7 +93,7 @@ def main(argv: list[str] = sys.argv):
     # options.shape.abs_slv_buff = abs(options.shape.slv_buff) # nm - rescale for Angstroems!
 
     if (
-        options.shape.type.name is ShapeName.BALL
+        options.shape.type.is_ball
         and options.shape.fill is not Fill.RINGS0
     ):
         if options.shape.fill is Fill.RINGS:

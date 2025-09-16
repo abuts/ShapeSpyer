@@ -134,20 +134,20 @@ class TestValidatedAttrs:
 def ishapes():
     # 193 - 205
     return {
-        ShapeType("waves"): -2,
-        ShapeType("smiles"): 0,
-        ShapeType("ring"): 1,
-        ShapeType("rod"): 2,
-        ShapeType("ball"): 3,
-        ShapeType("balp"): -3,
-        ShapeType("mix"): 4,
-        ShapeType("ves"): 5,
-        ShapeType("vesp"): -5,
-        ShapeType("lat"): 6,
-        ShapeType("lat2"): -6,
-        ShapeType("lat3"): 7,
-        ShapeType("bilayer"): 8,
-        ShapeType("monolayer"): -8,
+        ShapeType["WAVES"]: -2,
+        ShapeType["SMILES"]: 0,
+        ShapeType["RING"]: 1,
+        ShapeType["ROD"]: 2,
+        ShapeType["BALL"]: 3,
+        ShapeType["BALP"]: -3,
+        ShapeType["MIX"]: 4,
+        ShapeType["VES"]: 5,
+        ShapeType["VESP"]: -5,
+        ShapeType["LAT"]: 6,
+        ShapeType["LAT2"]: -6,
+        ShapeType["LAT3"]: 7,
+        ShapeType["BILAYER"]: 8,
+        ShapeType["MONOLAYER"]: -8,
     }
 
 
@@ -163,7 +163,7 @@ class TestShape:
         # 184 inpPars.getShapeType()[:3] == 'bal'
         # 1391 elif ishape == 3:
         for shape, ishape in ishapes.items():
-            if shape.name.name[:3] == "BAL":
+            if shape.name[:3] == "BAL":
                 assert shape.is_ball
             else:
                 assert not shape.is_ball
@@ -185,7 +185,7 @@ class TestShape:
         for shape, _ in ishapes.items():
             # TODO potential bug, why vesp is not assessed as well?
             # 188, 190 inpPars.getShapeType()=='ves'
-            if shape.name.name == "VES":
+            if shape.name == "VES":
                 assert shape.is_vesicle and not shape.is_pinned
             else:
                 assert not shape.is_vesicle or shape.is_pinned

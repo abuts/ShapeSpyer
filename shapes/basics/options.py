@@ -42,6 +42,7 @@ import logging
 import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
+from enum import Enum, auto
 from math import isclose
 from typing import Any, Union, Optional
 
@@ -62,7 +63,6 @@ from shapes.basics.defaults import (
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
-    ShapeName,
     ShapeOrigin,
 )
 from shapes.basics.defaults import SerDesKeys as keys
@@ -470,15 +470,15 @@ class Layers(ValidatedAttrs):
         return [self.quantity, self.dmin_scaling, self.cavr_scaling]
 
 
-class ShapeType(ValidatedAttrs):
+class ShapeType(ValidatedAttrs, Enum):
     """Dedicated for shape attributes checks based on the shape type.
-
-    The possible shape types are listed in a `ShapeName` class.
 
     Attributes
     ----------
-    name : ShapeName
+    name : str
         Name of the shape type.
+    value : int
+        Numerical value of the shape type.
     is_ball : bool
         Is shape type `ball` or `balp`.
     is_vesicle : bool
@@ -508,13 +508,24 @@ class ShapeType(ValidatedAttrs):
     ishape : bool
         Numeric value for the shape type.
     """
+    SMILES = 0
+    RING = 1
+    ROD = 2
+    BALL = 3
+    BALP = -3
+    VES = 5
+    VESP = -5
+    LAT = 6
+    LAT2 = -6
+    LAT3 = 7
+    WAVES = -2
+    BILAYER = 8
+    MONOLAYER = -8
+    MIX = 4
 
-    def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
-        super().__init__()
+    def __init__(self, *args) -> None:
         """Initializes the object with the default values."""
-
-        #self.name = name if name is not None else ShapeName.SMILES
-        self.name = name if name is not None else ShapeName.RING
+        super().__init__()
 
     def __eq__(self, other: Any) -> bool:
         """Compares the instances of the `ShapeType` class.
@@ -538,51 +549,11 @@ class ShapeType(ValidatedAttrs):
 
     def __hash__(self):
         """Hashing mehtod override."""
-        return hash(vars(self).values())
-
-    @property
-    def name(self) -> ShapeName:
-        """Shape type name.
-
-        Returns
-        -------
-        ShapeName
-            One of the allowed shape types.
-        """
-
-        return self._name
-
-    @name.setter
-    def name(self, value: Union[ShapeName, str]) -> None:
-        """Setter for a shape type name.
-
-        Influences the logic check properties of `Shape`.
-
-        Parameters
-        ----------
-        value : Union[ShapeName, str]
-            The shape type name.
-
-        Raises
-        ------
-        ValueError
-            If the provided str value cannot be mapped to a valid ShapeName.
-        """
-
-        if isinstance(value, str):
-            try:
-                value = ShapeName[value.upper()]
-            except KeyError:
-                raise ValueError(f"Input value {value} is not a valid Shape")
-        self._name = value
-
-    def __repr__(self) -> str:
-        """Representation mehtod override."""
-        return f"<{self.__class__.__name__}:{self.name}>"
+        return hash(str(self.name) + str(self.value))
 
     def __str__(self) -> str:
         """String mehtod override."""
-        return self.name.name.lower()
+        return self.name.lower()
 
     @property
     def is_smiles(self) -> bool:
@@ -593,7 +564,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `smiles`.
         """
-        return self.name is ShapeName.SMILES
+        return self.name == "SMILES"
 
     @property
     def is_ball(self) -> bool:
@@ -604,7 +575,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ball` or `balp`.
         """
-        return self.name is ShapeName.BALL or self.name is ShapeName.BALP
+        return self.name == "BALL" or self.name == "BALP"
 
     @property
     def is_vesicle(self) -> bool:
@@ -615,7 +586,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ves` or `vesp`.
         """
-        return self.name is ShapeName.VES or self.name is ShapeName.VESP
+        return self.name == "VES" or self.name == "VESP"
 
     @property
     def can_have_fracs(self) -> bool:
@@ -628,13 +599,11 @@ class ShapeType(ValidatedAttrs):
             `bilayer` or `monolayer`.
         """
         return self.name not in (
-            ShapeName.SMILES,
-            ShapeName.MIX,
-            ShapeName.LAT,
-            ShapeName.LAT2,
-            ShapeName.LAT3,
-            # ShapeName.BILAYER,
-            # ShapeName.MONOLAYER,
+            "SMILES",
+            "MIX",
+            "LAT",
+            "LAT2",
+            "LAT3"
         )
 
     @property
@@ -659,8 +628,8 @@ class ShapeType(ValidatedAttrs):
         """
         return (
             self.is_spherical
-            or self.name is ShapeName.RING
-            or self.name is ShapeName.ROD
+            or self.name == "RING"
+            or self.name == "ROD"
         )
 
     @property
@@ -672,7 +641,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `bilayer`.
         """
-        return self.name is ShapeName.BILAYER
+        return self.name == "BILAYER"
 
     @property
     def is_monolayer(self) -> bool:
@@ -683,7 +652,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `monolayer`.
         """
-        return self.name is ShapeName.MONOLAYER
+        return self.name == "MONOLAYER"
 
     @property
     def is_pinned(self) -> bool:
@@ -695,10 +664,10 @@ class ShapeType(ValidatedAttrs):
             Is shape type `balp`, `vesp`, `lat2`, `waves` or `smiles`.
         """
         return self.name in (
-            ShapeName.BALP,
-            ShapeName.VESP,
-            ShapeName.LAT2,
-            ShapeName.WAVES,
+            "BALP",
+            "VESP",
+            "LAT2",
+            "WAVES",
         )
 
     @property
@@ -711,9 +680,9 @@ class ShapeType(ValidatedAttrs):
             Is shape type `lat`, `lat2` or `lat3`.
         """
         return (
-            self.name is ShapeName.LAT
-            or self.name is ShapeName.LAT2
-            or self.name is ShapeName.LAT3
+            self.name == "LAT"
+            or self.name == "LAT2"
+            or self.name == "LAT3"
         )
 
     @property
@@ -725,7 +694,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `lat`, `lat2`, `lat3` or `mix`.
         """
-        return not (self.name is ShapeName.MIX
+        return not (self.name == "MIX"
                     or self.is_lattice)
 
     @property
@@ -737,7 +706,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `waves`.
         """
-        return self.name is ShapeName.WAVES
+        return self.name == "WAVES"
 
     @property
     def is_rod(self) -> bool:
@@ -748,7 +717,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `rod`.
         """
-        return self.name is ShapeName.ROD
+        return self.name == "ROD"
 
     @property
     def is_ring(self) -> bool:
@@ -759,37 +728,21 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ring`.
         """
-        return self.name is ShapeName.RING
+        return self.name == "RING"
 
     @property
     def ishape(self) -> int:
         """Numerical value of the shape type.
 
-        Deprecated. Used for backwards compatability.
+        Used for backwards compatability.
 
         Returns
         -------
         int
             Numerical value of the shape type.
         """
-        ishape_map = {
-            ShapeName.WAVES: -2,
-            ShapeName.SMILES: 0,
-            ShapeName.RING: 1,
-            ShapeName.ROD: 2,
-            ShapeName.BALL: 3,
-            ShapeName.BALP: -3,
-            ShapeName.MIX: 4,
-            ShapeName.VES: 5,
-            ShapeName.VESP: -5,
-            ShapeName.LAT: 6,
-            ShapeName.LAT2: -6,
-            ShapeName.LAT3: 7,
-            ShapeName.BILAYER: 8,
-            ShapeName.MONOLAYER: -8,
-        }
 
-        return ishape_map[self.name]
+        return self.value
 
 
 class ShapeOptions(ValidatedAttrs):
@@ -840,7 +793,7 @@ class ShapeOptions(ValidatedAttrs):
     def __init__(self) -> None:
         """Constructor method"""
         super().__init__()
-        self._type: ShapeType = ShapeType()
+        self._type: ShapeType = ShapeType["RING"]
         self._dmin: list[float] = [Defaults.Other.MIN_DIST]
         self._fill: Fill = Defaults.Shape.FILL
         self._layers: Layers = Layers()
@@ -907,7 +860,7 @@ class ShapeOptions(ValidatedAttrs):
             New ShapeType instance.
         """
         if isinstance(value, str):
-            value = ShapeType(value)
+            value = ShapeType[value.upper()]
         self._type = value
 
     @property
@@ -944,7 +897,6 @@ class ShapeOptions(ValidatedAttrs):
             Minimum distance between 'bone' atoms in the generated structure.
         """
 
-        update = False
         if isinstance(value, list) or isinstance(value, tuple):
             first_value = value[0]
         elif self.type.is_waves:
@@ -952,27 +904,11 @@ class ShapeOptions(ValidatedAttrs):
         else:
             first_value = value
 
-        # if (len(value) != self._layers[0] and
-        #     isclose(self._layers[1], -1.0, abs_tol=TINY) and
-        #     isclose(self._layers[2], -1.0, abs_tol=TINY)
-        # ):
-        #     raise ValueError(
-        #   f"Number of Dmin values does not match layers = {self._layers} "
-        #)
-
         if isinstance(value, list) or isinstance(value, tuple):
             self._dmin = list(value[:])
         if self._dmin[0] != first_value:
             self._dmin[0] = first_value
 
-        if update:
-            if((self._type is ShapeName.VES or
-                self._type is ShapeName.BILAYER or
-                self._type is ShapeName.MONOLAYER)
-                and len(value) > 2
-            ):
-            #if self._type is ShapeName.VES and len(value) > 2:
-                self._notify_updated_attributes("layers")
 
     @property
     def cavr(self) -> float:
@@ -1040,14 +976,6 @@ class ShapeOptions(ValidatedAttrs):
             self._cavr[0] = first_value
 
         if update:
-            # if self._type is ShapeName.VES and len(value) > 2:
-            if((self._type is ShapeName.VES or
-                self._type is ShapeName.BILAYER or
-                self._type is ShapeName.MONOLAYER)
-                and len(value) > 2
-            ):
-                self._notify_updated_attributes("layers")
-
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
                 self._notify_updated_attributes("lring")
             if self.fill is Fill.FIBO:
@@ -2064,7 +1992,7 @@ class OptionsSerDes:
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.TYPE):
-            opts.shape.type = ShapeType(shape.get(keys.Shape.TYPE))
+            opts.shape.type = ShapeType[shape.get(keys.Shape.TYPE).upper()]
         opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
         opts.shape.cavr = shape.get(keys.Shape.CAVR, Defaults.Shape.CAVR)
         opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)

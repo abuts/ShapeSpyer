@@ -110,6 +110,7 @@ def write_constraintfile(struc):
 
 
 def main():
+
     args = docopt(__doc__, version='Naval Fate 2.0')
     outfile1 = args["--out_min"]
     outfile2 = args["--out_equil"]

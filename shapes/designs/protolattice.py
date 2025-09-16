@@ -34,6 +34,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+import logging
 import sys
 from math import sin, cos
 from numpy import array, dot
@@ -46,6 +47,7 @@ from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet
 
+logger = logging.getLogger("__main__")
 
 class Lattice(object):
     """
@@ -100,18 +102,20 @@ class Lattice(object):
         mmols = sum(mols.nitems for mols in mols_inp)
         matms = sum(mol.nitems for mols in mols_inp for mol in mols)
 
-        print(
-            f"{self.__class__.__name__}.make(): Got {mmols} molecules of {len(mols_inp)} two species "
+        logger.info(
+            f"Got {mmols} molecules of {len(mols_inp)} two species "
             f"with {matms} atoms in total ...\n"
         )
 
-        atoms = [a for molset in mols_inp for mol in molset.items for a in mol.items]
+        atoms = [
+            a for molset in mols_inp for mol in molset.items for a in mol.items
+        ]
         atms0 = [a.getName() for a in atoms]
         axyz0 = [a.getRvec() for a in atoms]
         matms = len(atms0)
 
-        print(
-            f"{self.__class__.__name__}.make(): Got {matms} =?= {len(atoms)} atoms with {len(atms0)} names "
+        logger.debug(
+            f"Got {matms} =?= {len(atoms)} atoms with {len(atms0)} names "
             f" and {len(axyz0)} positions ...\n"
         )
 
@@ -119,9 +123,7 @@ class Lattice(object):
         if len(gbox) > 0:
             hbox = array(gbox) * 0.5
         else:
-            print(
-                f"{self.__class__.__name__}.make(): Missing box dimensions - FULL STOP!!!\n"
-            )
+            logger.error("Missing box dimensions - FULL STOP!!!\n")
             sys.exit(5)
 
         if nlat[0] > 0:
@@ -144,8 +146,12 @@ class Lattice(object):
         imax = []
 
         if abs(alpha) > TINY or abs(theta) > TINY:
-            alpha = alpha * Degs2Rad  # initial rotation angle on XY plane   (azimuth)
-            theta = theta * Degs2Rad  # initial rotation angle from XY plane (altitude)
+            alpha = (
+                alpha * Degs2Rad
+            )  # initial rotation angle on XY plane   (azimuth)
+            theta = (
+                theta * Degs2Rad
+            )  # initial rotation angle from XY plane (altitude)
             cosa = cos(alpha)
             sina = sin(alpha)
             cost = cos(theta)
@@ -154,10 +160,10 @@ class Lattice(object):
             vmin, imin = get_mins(axyz0)
             vmax, imax = get_maxs(axyz0)
 
-            print(f"{self.__class__.__name__}.make(): Box(xyz) = {gbox}")
-            print(f"{self.__class__.__name__}.make(): Hbx(xyz) = {hbox}")
-            print(f"{self.__class__.__name__}.make(): Min(xyz) = {vmin} @ {imin}")
-            print(f"{self.__class__.__name__}.make(): Max(xyz) = {vmax} @ {imax}\n")
+            logger.info(f"Box(xyz) = {gbox}")
+            logger.info(f"Hbx(xyz) = {hbox}")
+            logger.info(f"Min(xyz) = {vmin} @ {imin}")
+            logger.info(f"Max(xyz) = {vmax} @ {imax}\n")
 
             mint = imin[2]
             mext = imax[2]
@@ -182,19 +188,16 @@ class Lattice(object):
                 vec3 = dot(rotM, vec1)
                 diff = norm(vec1) - norm(vec3)
                 if diff * diff > TINY:
-                    print(
-                        f"{self.__class__.__name__}.make(): "
-                        f"Vector diff upon rotation ({i}) = {diff}\n"
-                    )
+                    logger.info(f"Vector diff upon rotation ({i}) = {diff}\n")
                 axyz0[i] = list(vec3)
 
         vmin, imin = get_mins(axyz0)
         vmax, imax = get_maxs(axyz0)
 
-        print(f"{self.__class__.__name__}.make(): Box(xyz) = {gbox}")
-        print(f"{self.__class__.__name__}.make(): Hbx(xyz) = {hbox}")
-        print(f"{self.__class__.__name__}.make(): Min(xyz) = {vmin} @ {imin}")
-        print(f"{self.__class__.__name__}.make(): Max(xyz) = {vmax} @ {imax}\n")
+        logger.debug(f"Box(xyz) = {gbox}")
+        logger.debug(f"Hbx(xyz) = {hbox}")
+        logger.debug(f"Min(xyz) = {vmin} @ {imin}")
+        logger.debug(f"Max(xyz) = {vmax} @ {imax}\n")
 
         # put the COG at the origin
 
@@ -230,10 +233,10 @@ class Lattice(object):
         gbox[1] = lbox[1]
         gbox[2] = lbox[2]
 
-        print(f"{self.__class__.__name__}.make(): Lbox(xyz) = {list(lbox)}")
-        print(f"{self.__class__.__name__}.make(): Cbox(xyz) = {list(cbox)}")
-        print(f"{self.__class__.__name__}.make(): Min(xyz) = {vmin} @ {imin}")
-        print(f"{self.__class__.__name__}.make(): Max(xyz) = {vmax} @ {imax}\n")
+        logger.debug(f"Lbox(xyz) = {list(lbox)}")
+        logger.debug(f"Cbox(xyz) = {list(cbox)}")
+        logger.debug(f"Min(xyz) = {vmin} @ {imin}")
+        logger.debug(f" Max(xyz) = {vmax} @ {imax}\n")
 
         mmols = len(mols_inp)
 

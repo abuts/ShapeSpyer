@@ -45,6 +45,7 @@ __version__ = "0.2.0 (Beta)"
 #import time
 #import struct
 #import math
+import logging
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
@@ -53,6 +54,8 @@ from shapes.ioports.iofiles import ioFile
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
+
+logger = logging.getLogger("__main__")
 
 
 class FIELDFile(ioFile):
@@ -77,8 +80,8 @@ class FIELDFile(ioFile):
         self._lfrm = 0
         self._remark = ''
         if self._fmode not in ['r','w','a']:
-            print(f"{self.__class__.__name__}.readInMols(): Oops! Unknown mode '{self._fmode}' "
-                  f"for file '{self._fname}' - FULL STOP!!!")
+            logger.error(f"Oops! Unknown mode '{self._fmode}' "
+                         f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
     # def readInMols(self, rems=None, mols=None, dims=None, resnames=(), lenscale=0.1):
@@ -119,14 +122,17 @@ class FIELDFile(ioFile):
 
         if not self.is_open():
             self.open(fmode='r')
-            print(f"{self.__class__.__name__}.readInMols(): Ready for reading FIELD file '{self._fname}' ...")
+            logger.info(f"Ready for reading FIELD file '{self._fname}' ...")
         if not self.is_rmode():
-            print(f"{self.__class__.__name__}.readInMols(): Oops! Wrong mode '{self._fmode}' "
-                  f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!")
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
-        print(f"{self.__class__.__name__}.readInMols(): Reading FIELD file '{self._fname}' "
-              f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...")
+        logger.info(
+            f"Reading FIELD file '{self._fname}' "
+            f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
+        )
 
         # read in all lines
 
@@ -139,7 +145,7 @@ class FIELDFile(ioFile):
         self._remark = simname
         rems.append(simname)
 
-        print(f"{self.__class__.__name__}.readInMols(): FIELD title: '{self._remark}'\n")
+        logger.info(f"FIELD title: '{self._remark}'\n")
 
         # go through remaining lines in file: (1) see if FIELD file is for
         # DL_POLY or DL_MESO based on available keywords, (2) look for 
@@ -165,16 +171,21 @@ class FIELDFile(ioFile):
         content = content[1:endline]
 
         if not molecules:
-            print(f"\n{self.__class__.__name__}.readInMols(): Cannot find molecule definitions in '{self._fname}' - searching through single particle species")
+            logger.info(
+                f"\nCannot find molecule definitions in '{self._fname}' - searching "
+                "through single particle species"
+            )
 
         # currently only reading FIELD files for DL_MESO: will quit with a message
         # if thought to be formatted for DL_POLY - may come back at a later date
         # to enable these files to be used together with CONFIG files
             
         if dlmeso:
-            print(f"{self.__class__.__name__}.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied")
+            logger.info("FIELD file formatted for DL_MESO - using molecular coordinates "
+                        "supplied")
         else:
-            print(f"{self.__class__.__name__}.readInMols(): FIELD file formatted for DL_POLY, would need CONFIG file for molecular coordinates - FULL STOP!!!")
+            logger.error("FIELD file formatted for DL_POLY, would need CONFIG file for "
+                         "molecular coordinates - FULL STOP!!!")
             sys.exit(1)
 
         # first find particle/bead definitions to identify available
@@ -218,8 +229,8 @@ class FIELDFile(ioFile):
             resnm = content[line].rstrip()
             is_molin = resnm in resnames or resname == 'ALL'
             if is_molin:
-                print(f"{self.__class__.__name__}.readInMols(): Adding new molecular species "
-                        f"- {len(mols)}, mspec = {mspec}")
+                logger.info(f"Adding new molecular species - {len(mols)}, "
+                            f"mspec = {mspec}")
                 mspec += 1
                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
                 mols[mspec-1].addItem(Molecule(1, resnm, 'input'))
@@ -249,18 +260,18 @@ class FIELDFile(ioFile):
                             # check particle name corresponds with available species
                             # and find mass and charge for particle (to assign with position)
                             if aname not in speciesnames:
-                                print(f"\n{self.__class__.__name__}.readInMols(): "
-                                      f"Read-in molecule {resnm}, "
-                                      f"unknown particle type '{aname}' found "
-                                      f"- FULL STOP!!!")
+                                logger.error(f"Read-in molecule {resnm}, unknown "
+                                             f"particle type '{aname}' found "
+                                             "- FULL STOP!!!")
                                 sys.exit(2)
                             else:
                                 ind = speciesnames.index(aname)
                                 mass = species[ind][1]
                                 charge = species[ind][2]
                             mols[mspec-1].items[0].addItem(Atom(aname, resnm, amass=mass, achrg=charge, aindx=k+1, arvec=[x-x0, y-y0, z-z0]))
-                            print(f"{self.__class__.__name__}.readInMols(): "
-                                f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}")
+                            logger.info(
+                                f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}"
+                            )
                             # find maximum extent of particle positions to determine dims size
                             xdim = max(xdim, abs(x-x0))
                             ydim = max(ydim, abs(y-y0))
@@ -269,9 +280,8 @@ class FIELDFile(ioFile):
                     line += numbead
                     # report finding molecule type if it has been read in
                     if is_molin:
-                        print(f"{self.__class__.__name__}.readInMols(): "
-                              f"Molecule type '{resnm}' "
-                              f"with {numbead} particle(s) found ... ")
+                        logger.info(f"Molecule type '{resnm}' "
+                                    f"with {numbead} particle(s) found ... ")
 
                 line += 1
                 # all molecule definitions should finish with 'finish': if found, go to next molecule
@@ -286,27 +296,25 @@ class FIELDFile(ioFile):
                 aname = species[i][0]
                 is_molin = aname in resnames or resname == 'ALL'
                 if is_molin:
-                    print(f"{self.__class__.__name__}.readInMols(): "
-                          f"Adding new molecular species "
-                          f"- {len(mols)}, mspec = {mspec}")
+                    logger.info(f"Adding new molecular species "
+                                f"- {len(mols)}, mspec = {mspec}")
                     mspec += 1
                     mols.append(MolSet(mspec, 0, sname=aname, stype='input'))
                     mols[mspec-1].addItem(Molecule(1, aname, 'input'))
                     # assign species name as molecule name, mass, charge, single index and zero vector
                     # (since zero vectors, no need to update extents for dims size!)
                     mols[mspec-1].items[0].addItem(Atom(aname, aname, amass=species[i][1], achrg=species[i][2], aindx=1, arvec=[0.0, 0.0, 0.0]))
-                    print(f"{self.__class__.__name__}.readInMols(): "
-                            f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}")
-                    print(f"{self.__class__.__name__}.readInMols(): "
-                          f"Molecule type '{aname}' "
-                          f"with 1 particle found ... ")
+                    logger.info(
+                        f"{mols[mspec-1].items[0].items[len(mols[mspec-1].items[0].items)-1]}"
+                    )
+                    logger.info(f"Molecule type '{aname}' with 1 particle found ... ")
 
         # check number of molecule types read in matches those required
 
         if resname != 'ALL' and mspec<mres:
                 ierr = 1
-                print(f"\n{self.__class__.__name__}.readInMols(): Oops! Could not find all '{mres}' "
-                      f"molecule types in FIELD file - FULL STOP!!!")
+                logger.error(f"\nOops! Could not find all '{mres}' "
+                             f"molecule types in FIELD file - FULL STOP!!!")
                 sys.exit(4)
 
         # put in largest available dims size for molecules
@@ -319,19 +327,17 @@ class FIELDFile(ioFile):
         dims[2] = 2.0 * zdim
 
         cell.dims_from_vec(dims)
-        print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-              f"=> proper: {cell.is_proper()}; "
-              f"ortho: {cell.is_orthorhombic()}")
+        logger.info(f"{cell} => proper: {cell.is_proper()}; "
+                    f"ortho: {cell.is_orthorhombic()}")
         if not cell.is_proper():
             cell.angs_from_nda(np.array([90.0,90.0,90.0]))
-            print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-                  f"=> proper: {cell.is_proper()}; "
-                  f"ortho: {cell.is_orthorhombic()}")
-        print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+            logger.info(f"{cell} => proper: {cell.is_proper()}; "
+                        f"ortho: {cell.is_orthorhombic()}")
+        logger.info(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
 
         if ierr == 0:
-            print(f"{self.__class__.__name__}.readInMols(): File '{self._fname}' successfully read: "
-                  f"lines = {str(self._lnum)} & mspec = {str(mspec)}\n")
+            logger.info(f"File '{self._fname}' successfully read: "
+                        f"lines = {str(self._lnum)} & mspec = {str(mspec)}\n")
 
         return (ierr == 0)
 #   end of readInMols(...)

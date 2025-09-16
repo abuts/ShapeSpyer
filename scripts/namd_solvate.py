@@ -40,6 +40,7 @@ __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
 import math, os
+import logging
 from docopt import docopt
 import numpy as np
 import random
@@ -47,6 +48,9 @@ import random
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 #@timing  # AB: uncomment for thorough benchmarking only
@@ -70,7 +74,7 @@ def get_charge(membrane_topology):
                         total_charge_membrane += partial_charge
                         total_charge_membrane = float("{:.3f}".format(total_charge_membrane))
     except TypeError:
-        print("ERROR: Please provide a topology input file")
+        logger.error("Please provide a topology input file")
     return round(total_charge_membrane)
 
 #@timing  # AB: uncomment for thorough benchmarking only
@@ -262,7 +266,9 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 # end of replace_water_with_ions()
 
 @timing
-def main (pdb_file=None, topology=None):
+def main(pdb_file=None, topology=None):
+    configure_logging()
+
     # main routine
     rcut = 2.5
     curr_dir = os.getcwd()

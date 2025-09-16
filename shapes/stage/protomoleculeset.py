@@ -35,6 +35,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+import logging
 import sys
 
 import time
@@ -46,12 +47,16 @@ from math import sin, cos, atan2, sqrt #, acos,
 from shapes.basics.globals import TINY, Pi #, InvM1
 from shapes.basics.functions import pbc, timing, sec2hms, distSSD #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
-from shapes.stage.protovector import Vec3
-#from shapes.stage.protoatom import Atom
-#from shapes.stage.protoatomset import AtomSet
+
+# from shapes.stage.protoatom import Atom
+# from shapes.stage.protoatomset import AtomSet
 from shapes.stage.protomolecule import Molecule
+from shapes.stage.protovector import Vec3
 
 import scipy.spatial.distance as sd
+
+logger = logging.getLogger("__main__")
+
 
 def distArr(xyz, XYZ, **kwargs):
     """
@@ -79,26 +84,32 @@ class MoleculeSet(object):
         self.chrg = 0.0
         self.items = []
         self.nitems = 0
-        self.rvec   = None
-        self.rcog   = None
+        self.rvec = None
+        self.rcog = None
         self.sample = None
         self.neibs  = None
         self.clust  = None
         self.isMassElems = False
         if mols is not None:
             try:
-                iterator = iter(mols)
-            except TypeError: # non-iterable => use a sample / template molecule
+                _ = iter(mols)
+            except (
+                TypeError
+            ):  # non-iterable => use a sample / template molecule
                 if isinstance(mols, Molecule):
                     self.sample = mols.copy()
-                    if sitems > 0:  # create a set of same molecules (copies of sample)
+                    if (
+                        sitems > 0
+                    ):  # create a set of same molecules (copies of sample)
                         for i in range(sitems):
                             self.items.append(mols.copy(i))
                         self.nitems = len(self.items)
                         self.name = self.items[0].name
                         self.type = self.items[0].type
             else:  # iterable
-                if isinstance(mols[0], Molecule): # use the given set of molecules
+                if isinstance(
+                    mols[0], Molecule
+                ):  # use the given set of molecules
                     self.sample = mols[0].copy()
                     # if iscopy:
                     #     # mitems = min(sitems, len(mols))
@@ -111,7 +122,9 @@ class MoleculeSet(object):
                     self.nitems = len(self.items)
                     self.name = self.items[0].name
                     self.type = self.items[0].type
-        elif sitems > 0: # create a set of same molecules defined by (*args, **keys)
+        elif (
+            sitems > 0
+        ):  # create a set of same molecules defined by (*args, **keys)
             self.sample = Molecule(0, *args, **keys)
             for i in range(sitems):
                 self.items.append(Molecule(i, *args, **keys))
@@ -153,14 +166,18 @@ class MoleculeSet(object):
 
     def __del__(self) -> None:
         while len(self.items) > 0:
-            del self.items[len(self)-1]
+            del self.items[len(self) - 1]
         del self.items
         del self.rvec
 
     def __repr__(self) -> str:
-        return '{self.__class__.__name__} => {{ index: {self.indx}, name: \'{self.name}\', type: \'{self.type}\', '\
-               'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}'.format(self=self)
-               #'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems}; rvec: {self.rvec} }}'.format(self=self)
+        return (
+            "{self.__class__.__name__} => {{ index: {self.indx}, name: '{self.name}', type: '{self.type}', "
+            "mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems};\n rvec: {self.rvec};\n rcog: {self.rcog} }}".format(
+                self=self
+            )
+        )
+        #'mass: {self.mass}, charge: {self.chrg}, nitems: {self.nitems}; rvec: {self.rvec} }}'.format(self=self)
 
     def __len__(self) -> int:
         return len(self.items)
@@ -172,9 +189,9 @@ class MoleculeSet(object):
         if isinstance(mol, Molecule):
             self.items.append(mol)  # .copy()
             self.nitems = len(self.items)
-            if self.name == 'empty':
+            if self.name == "empty":
                 self.name = mol.name
-            if self.type == 'empty':
+            if self.type == "empty":
                 self.type = mol.type
             if self.rvec is None:
                 self.rvec = Vec3()
@@ -183,22 +200,23 @@ class MoleculeSet(object):
             self.rcog += mol.getRcog()
             self.mass += mol.getMass()
             self.chrg += mol.getCharge()
-        elif be_verbose:
-            print(f"{self.__class__.__name__}.addItem(): Input {mol} does not qualify as "
-                  f"Molecule(AtomSet) - skipped (item not added)!")
+            logger.debug(f"Input {mol} does not qualify as "
+                         f"Molecule(AtomSet) - skipped (item not added)!")
 
     def setSample(self, mol=None, be_verbose=False) -> None:
         if isinstance(mol, Molecule):
             if self.sample is not None:
                 del self.sample
             self.sample = mol.copy()
-            if self.name == 'empty':
+            if self.name == "empty":
                 self.name = mol.name
-            if self.type == 'empty':
+            if self.type == "empty":
                 self.type = mol.type
-        elif be_verbose:
-            print(f"{self.__class__.__name__}.addItem(): Input {mol} does not qualify as "
-                  f"Molecule(AtomSet) - skipped (sample not set)!")
+
+        logger.info(
+            f"Input {mol} does not qualify as "
+            f"Molecule(AtomSet) - skipped (sample not set)!"
+        )
 
     def setMass(self, isupdate=False) -> None:
         self.mass = 0.0
@@ -260,7 +278,7 @@ class MoleculeSet(object):
             self.rvec /= self.mass
             self.rcog /= float(self.nitems)
 
-    def updateRcom(self, **kwargs) -> None: # center of mass
+    def updateRcom(self, **kwargs) -> None:  # center of mass
         if self.rvec is not None:
             del self.rvec
         self.mass = 0.0
@@ -273,18 +291,18 @@ class MoleculeSet(object):
                 self.rvec += mol.rvec * mol.mass
             self.rvec /= self.mass
 
-    def getRvec(self, isupdate=False, **kwargs) -> Vec3: # center of mass
+    def getRvec(self, isupdate=False, **kwargs) -> Vec3:  # center of mass
         if isupdate:
             self.updateRcom(**kwargs)
         return self.rvec
 
-    def getRcom(self, isupdate=False, **kwargs) -> Vec3: # center of mass
+    def getRcom(self, isupdate=False, **kwargs) -> Vec3:  # center of mass
         return self.getRvec(isupdate, **kwargs)
 
-    def getRcomPBC(self, box = 1.0) -> Vec3:
+    def getRcomPBC(self, box=1.0) -> Vec3:
         return pbc(self.getRvec().copy(), box)
 
-    def updateRcog(self, **kwargs) -> None: # center of geometry
+    def updateRcog(self, **kwargs) -> None:  # center of geometry
         if self.rcog is not None:
             del self.rcog
         self.nitems = len(self.items)
@@ -295,12 +313,12 @@ class MoleculeSet(object):
                 self.rcog += mol.rcog
             self.rcog /= float(self.nitems)
 
-    def getRcog(self, isupdate=False, **kwargs) -> Vec3: # center of geometry
+    def getRcog(self, isupdate=False, **kwargs) -> Vec3:  # center of geometry
         if isupdate:
             self.updateRcog(**kwargs)
         return self.rcog
 
-    def getRcogPBC(self, box = 1.0) -> Vec3:
+    def getRcogPBC(self, box=1.0) -> Vec3:
         return pbc(self.getRcog().copy(), box)
 
     @timing
@@ -438,8 +456,7 @@ class MoleculeSet(object):
             imapp.append(imap-ipmap)
             imaps.add(imap-ipmap)
 
-        print(f"\nNumber of images per particle: "
-              f"{imaps} -> {sum(imapp)} in total")
+        logger.info(f"Number of images per particle: {imaps} -> {sum(imapp)} in total")
 
         # print(f"\nimagesVecs3(): {len(vmap)} points "
         #       f"to add to the original {len(vecs)} ...")
@@ -496,8 +513,7 @@ class MoleculeSet(object):
                 imapp[idx] += 1
 
         imaps = set([ imp for imp in imapp ])
-        print(f"\nNumber of images per particle: "
-              f"{imaps} -> {sum(imapp)} in total")
+        logger.info(f"Number of images per particle: {imaps} -> {sum(imapp)} in total")
 
         # print(f"\nimagesVec3(): {len(image_map)} points "
         #       f"to add to the original {len(points)} ...")
@@ -587,13 +603,8 @@ class MoleculeSet(object):
                 #     print(f"dnnb: {sorted(dnnb)[:nmax]}")
             secs = time.time() - ltime
             esec = secs * float(norg) / float(k + 1)
-            sret = '\n'  # '\r'
-            if k+1 == norg:
-                sret = '\n'
-            print(f"findNeighboursKDT(): {k + 1} / {norg} "
-                  f"= {100.0 * float(k + 1) / float(norg):.3f} "
-                  f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}          ",
-                  end=sret, flush=True)
+            logger.debug(f"{k + 1} / {norg} = {100.0 * float(k + 1) / float(norg):.3f} "
+                         f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}")
             il += 1
         # AB: kdt_rnnb neighbours include self!
         self.neibs = mnbr  # proper neighbour-lists (excluding self!)
@@ -612,18 +623,16 @@ class MoleculeSet(object):
                 num = nnbrs.count(nc)
                 if num > 0:
                     counts.append((nc,num))
-                    print(f"\nfindNeighboursKDT():"
-                          f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
-                          f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
-                          f"avr = {np.sum(nnbrs) / len(mnbr)}; "
-                          f"dmax = {dmax}, nmax = {nmax}"
-                          f"\n counts = {counts}\n")
+                    logger.debug(f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
+                                 f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
+                                 f"avr = {np.sum(nnbrs) / len(mnbr)}; "
+                                 f"dmax = {dmax}, nmax = {nmax}"
+                                 f"\n counts = {counts}\n")
         else:
-            print(f"\nfindNeighboursKDT():"
-                  f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
-                  f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
-                  f"avr = {np.sum(nnbrs) / len(mnbr)}; "
-                  f"dmax = {dmax}, nmax = {nmax}")
+            logger.info(f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
+                        f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
+                        f"avr = {np.sum(nnbrs) / len(mnbr)}; "
+                        f"dmax = {dmax}, nmax = {nmax}")
         # AB: uncomment the next 3 lines for benchmarking
         # etime = time.time()
         # print(f"\nfindNeighboursKDT(): Elapsed time for ssd_dist {sec2hms(etime-stime)}\n\n"
@@ -693,13 +702,8 @@ class MoleculeSet(object):
                 # ssd_rnnb.append(rnn(vecs[k], vecs, dmax)[0][1:mmax])
             secs = time.time() - ltime
             esec = secs * float(norg) / float(k + 1)
-            sret = '\n'  # '\r'
-            if k+1 == norg:
-                sret = '\n'
-            print(f"findNeighboursSSD(): {k + 1} / {norg} "
-                  f"= {100.0 * float(k + 1) / float(norg):.3f} "
-                  f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}          ",
-                  end=sret, flush=True)
+            logger.info(f"{k + 1} / {norg} = {100.0 * float(k + 1) / float(norg):.3f} "
+                        f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}")
             il += 1
         nnbrs = [len(nbr) for nbr in mnbr]
         # nnbrs0 = [len(nbr) for nbr in mnbr if len(nbr)==0]
@@ -711,18 +715,16 @@ class MoleculeSet(object):
                 num = nnbrs.count(nc)
                 if num > 0:
                     counts.append((nc,num))
-                    print(f"\nfindNeighboursSSD():"
-                          f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
-                          f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
-                          f"avr = {np.sum(nnbrs) / len(mnbr)}; "
-                          f"dmax = {dmax}, nmax = {nmax}"
-                          f"\n counts = {counts}\n")
+                    logger.debug(f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
+                                 f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
+                                 f"avr = {np.sum(nnbrs) / len(mnbr)}; "
+                                 f"dmax = {dmax}, nmax = {nmax}"
+                                 f"\n counts = {counts}\n")
         else:
-            print(f"\nfindNeighboursSSD():"
-                  f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
-                  f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
-                  f"avr = {np.sum(nnbrs) / len(mnbr)}; "
-                  f"dmax = {dmax}, nmax = {nmax}")
+            logger.info(f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
+                        f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
+                        f"avr = {np.sum(nnbrs) / len(mnbr)}; "
+                        f"dmax = {dmax}, nmax = {nmax}")
 
         # AB: ssd_rnnb neighbours include self!
         self.neibs = mnbr  # proper neighbour-lists (excluding self!)
@@ -765,13 +767,9 @@ class MoleculeSet(object):
                                 mnbr[l].append(k)
             secs = time.time() - ltime
             esec = secs * float(norg-1) / float(k + 1)
-            sret = '\n'  # '\r'
-            if k+1 == norg:
-                sret = '\n'
-            print(f"findNeighbours(): {k + 1} / {norg-1} "
-                  f"= {100.0 * float(k + 1) / float(norg-1):.3f} "
-                  f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}          ",
-                  end=sret, flush=True)
+
+            logger.info(f"{k + 1} / {norg-1} = {100.0 * float(k+1) / float(norg-1):.3f} "
+                        f"% done in {sec2hms(secs)} -> total time: {sec2hms(esec)}")
 
         nnbrs = [len(nbr) for nbr in mnbr]
         # nnbrs0 = [len(nbr) for nbr in mnbr if len(nbr)==0]
@@ -783,26 +781,24 @@ class MoleculeSet(object):
                 num = nnbrs.count(nc)
                 if num > 0:
                     counts.append((nc,num))
-                    print(f"\nfindNeighbours():"
-                          f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
-                          f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
-                          f"avr = {np.sum(nnbrs) / len(mnbr)}; "
-                          f"dmax = {dmax}, nmax = {nmax}"
-                          f"\n counts = {counts}\n")
+                    logger.debug(f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
+                                 f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
+                                 f"avr = {np.sum(nnbrs) / len(mnbr)}; "
+                                 f"dmax = {dmax}, nmax = {nmax}"
+                                 f"\n counts = {counts}\n")
         else:
-            print(f"\nfindNeighbours():"
-                  f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
-                  f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
-                  f"avr = {np.sum(nnbrs) / len(mnbr)}; "
-                  f"dmax = {dmax}, nmax = {nmax}")
+            logger.info(f"\n min = {minnbs} ({nnbrs.count(minnbs)}), "
+                        f"max = {maxnbs} ({nnbrs.count(maxnbs)}), "
+                        f"avr = {np.sum(nnbrs) / len(mnbr)}; "
+                        f"dmax = {dmax}, nmax = {nmax}")
         self.neibs = mnbr
         return mnbr  # list of neighbour-lists for each molecule in self (MolSet)
     # end of findNeighbours()
 
     @timing
     def findClusters(self, box):
-        #from sys import setrecursionlimit
-        if self.nitems > sys.getrecursionlimit() :
+        # from sys import setrecursionlimit
+        if self.nitems > sys.getrecursionlimit():
             sys.setrecursionlimit(self.nitems)
 
         clusters = []
@@ -816,8 +812,10 @@ class MoleculeSet(object):
                     break
             if not is_skip:
                 clusters.append([n])
-                print(f"findClusters(): "
-                      f"Found 'loose' molecule {n} => starting a new cluster {len(clusters)} ...")
+                logger.info(
+                    f"Found 'loose' molecule {n} => starting a new "
+                    f"cluster {len(clusters)} ..."
+                )
                 count = 0
                 self._extendCluster(clusters[-1], mnbr, n, count)
 
@@ -829,9 +827,9 @@ class MoleculeSet(object):
             numcls = nclust.count(nc)
             if numcls > 0:
                 counts.append((nc,numcls))
-        print(f"\nfindClusters(): Found {len(clusters)} clusters of sizes:"
-              f"\n counts = {counts} ->"
-              f"\n {nclust} => {np.sum(nclust)} =?= {self.nitems} molecules in total\n")
+        logger.info(f"Found {len(clusters)} clusters of sizes:\n"
+                    f"counts = {counts} ->\n"
+                    f"{nclust} => {np.sum(nclust)} =?= {self.nitems} molecules in total")
         #print(f"\nfindClusters(): self = {self}\n")
 
         # reconstruct clusters and apply PBC to COMs
@@ -842,51 +840,58 @@ class MoleculeSet(object):
             rvec1 = molc0.getRvec().copy()
             msetClust.append([molc0])
             ipassed = [0]
-            for i in range(1,len(clust)):
-                k = clust[i-1]
-                l = clust[i]
-                if l not in self.neibs[k]:
-                    for k in self.neibs[l]:
-                        if k in ipassed: break
-                ipassed.append(l)
+            for i in range(1, len(clust)):
+                k = clust[i - 1]
+                cnt = clust[i]
+                if cnt not in self.neibs[k]:
+                    for k in self.neibs[cnt]:
+                        if k in ipassed:
+                            break
+                ipassed.append(cnt)
                 rveck = self.items[k].getRvec().copy()
-                molcl = self.items[l]
+                molcl = self.items[cnt]
                 rvecl = molcl.getRvec().copy()
                 rvec0 = rvec0 + rvecl
-                dvecl = pbc(rvecl-rveck, box)
+                dvecl = pbc(rvecl - rveck, box)
                 rvecl = rveck + dvecl
                 molcl.setRvecAt(rvecl)
                 rvec1 = rvec1 + rvecl
                 msetClust[-1].append(molcl)
             flcls = float(len(clust))
-            rvec0 = rvec0/flcls
-            rvec1 = rvec1/flcls
+            rvec0 = rvec0 / flcls
+            rvec1 = rvec1 / flcls
             rvec2 = pbc(rvec1.copy(), box)
             dvec = rvec2 - rvec1
             if abs(dvec[0]) + abs(dvec[1]) + abs(dvec[2]) > TINY:
-                print(f"\nfindClusters(): now applying PBC to cluster {ic} @ {rvec0} -> {rvec1} -> {rvec2} of {int(flcls)} molecules ...\n")
-                for im, mol in enumerate(msetClust[-1]):
+                logger.info(
+                    f"\nnow applying PBC to cluster {ic} @ {rvec0} -> {rvec1}"
+                    " -> {rvec2} of {int(flcls)} molecules ...\n"
+                )
+                for _, mol in enumerate(msetClust[-1]):
                     mol.moveBy(dvec)
-                    #print(f"findClusters(): mol {im} ({mol.indx}) moved by {dvec} -> {mol.getRvec()}\n")
-        #self.getRvecs(True)
-        print(f"\nfindClusters(): self = {self}\n")
+                    # logger.info(f"mol {im} ({mol.indx}) moved by {dvec} -> {mol.getRvec()}\n")
+        # self.getRvecs(True)
+        logger.debug(f"\nself = {self}\n")
         return clusters
+
     # end of findClusters()
 
-    def _extendCluster(self, cluster, mnbrs, l, count):
+    def _extendCluster(self, cluster, mnbrs, cnt, count):
         count += 1
-        if count > self.nitems-1: return
-        # print(f"extendCluster(): WARNING: recursion count reached its max - miscounting possible!")
+        if count > self.nitems - 1:
+            return
+        # logger.warning(f"recursion count reached its max - miscounting possible!")
         # return  # avoid recursion overflow (beware of possible miscounting of clusters!)
-        for n in mnbrs[l]:
+        for n in mnbrs[cnt]:
             if n not in cluster:
                 cluster.append(n)
                 self._extendCluster(cluster, mnbrs, n, count)
+
     # end of extendCluster()
 
     @timing
     def updateRvecs(self, **kwargs) -> None:  # center of mass
-        class_method = f"{self.updateRvecs.__qualname__}"
+        # class_method = f"{self.updateRvecs.__qualname__}"
         #
         if self.rvec is not None:
             del self.rvec
@@ -900,7 +905,7 @@ class MoleculeSet(object):
             box = None
             is_MolPBC = False
             is_MolSetPBC = False
-            if 'box' in kwargs.keys():
+            if "box" in kwargs.keys():
                 # AB: check if PBC to be applied to molecules or the molecule set
                 box = kwargs['box']
                 if 'isMolPBC' in kwargs.keys():
@@ -917,10 +922,9 @@ class MoleculeSet(object):
                 # mol.getRvecs(isupdate=True, box=box, isMolPBC=True)
             #
             if is_MolSetPBC:  # AB: applying PBC to the molecular set
-                print(f"\n{class_method}(): "
-                      f"Applying PBC to molecules in set '{self.name}': "
-                      f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
-                      f"isMolPBC = {is_MolPBC}\n", flush=True)
+                logger.info(f"Applying PBC to molecules in set '{self.name}': "
+                            f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
+                            f"isMolPBC = {is_MolPBC}\n")
                 #
                 # agrps = None
                 # if 'agrps' in kwargs.keys():
@@ -931,8 +935,8 @@ class MoleculeSet(object):
                 #     agrps = kwargs['aindx']
                 # #
                 dmax = 1.33
-                if 'dmax' in kwargs.keys():
-                    dmax = kwargs['dmax']
+                if "dmax" in kwargs.keys():
+                    dmax = kwargs["dmax"]
                 #
                 #mmax = 5
                 mmax = 8
@@ -958,15 +962,13 @@ class MoleculeSet(object):
                 self.rcog /= self.nitems
             else:  # AB: possibly applying PBC to molecules (depending on kwargs)
                 if box is not None:
-                    print(f"\n{class_method}(): "
-                          f"Undoing PBC for molecules in set '{self.name}':\n"
-                          f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
-                          f"isMolPBC = {is_MolPBC}\n")
+                    logger.info(f"Undoing PBC for molecules in set '{self.name}': "
+                                f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
+                                f"isMolPBC = {is_MolPBC}\n")
                 else:
-                    print(f"\n{class_method}(): "
-                          f"Skipping 'undo PBC' for molecules in set '{self.name}':\n"
-                          f"box = {box} & isMolSetPBC = {is_MolSetPBC} & "
-                          f"isMolPBC = {is_MolPBC}\n")
+                    logger.info(f"Skipping 'undo PBC' for molecules in set "
+                                f"'{self.name}': box = {box} & isMolSetPBC = "
+                                f"{is_MolSetPBC} & isMolPBC = {is_MolPBC}\n")
                 self.mass = 0.0
                 self.rvec = Vec3()
                 for mol in self.items:
@@ -976,7 +978,8 @@ class MoleculeSet(object):
                     self.rcog += mol.rcog
                 self.rvec /= self.mass
                 self.rcog /= self.nitems
-    #end of updateRvecs()
+
+    # end of updateRvecs()
 
     def getRvecsRMSD(self, isupdate: bool = False, **kwargs) -> (Vec3, Vec3):
         if isupdate:
@@ -996,13 +999,15 @@ class MoleculeSet(object):
                     mol.moveBy(dvec)
                 self.rvec += dvec
                 self.rcog += dvec
-        elif be_verbose:
-            print(f"{self.__class__.__name__}.moveBy(): Input {dvec} does not qualify "
-                  f"as Vec3(float, float, float) - skipped (no change)!")
+
+        logger.info(
+            f"Input {dvec} does not qualify "
+            "as Vec3(float, float, float) - skipped (no change)!"
+        )
 
     def pairComsMSD(self, moli, molj, box, agrps=None):
         rms = 0.0
-        #if atoms is not None:
+        # if atoms is not None:
         Vecsi = []
         Vecsj = []
         for agrp in agrps:
@@ -1011,21 +1016,22 @@ class MoleculeSet(object):
             for atom in moli.items:
                 if atom.indx in agrp:
                     mass += atom.getMass()
-                    rcom += atom.getRvec()*atom.getMass()
-            Vecsi.append(rcom/mass)
+                    rcom += atom.getRvec() * atom.getMass()
+            Vecsi.append(rcom / mass)
             mass = 0.0
             rcom = Vec3()
             for atom in molj.items:
                 if atom.indx in agrp:
                     mass += atom.getMass()
-                    rcom += atom.getRvec()*atom.getMass()
-            Vecsj.append(rcom/mass)
+                    rcom += atom.getRvec() * atom.getMass()
+            Vecsj.append(rcom / mass)
         for ig in range(len(Vecsi)):
-            #dvec = pbc_rect(gveci - gvecj, box)
+            # dvec = pbc_rect(gveci - gvecj, box)
             dvec = pbc(Vecsi[ig] - Vecsj[ig], box)
-            rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+            rms += dvec[0] * dvec[0] + dvec[1] * dvec[1] + dvec[2] * dvec[2]
         rms /= len(Vecsi)
         return rms
+
     # end of pairComsMSD()
 
     def pairComs3RMSD(self, moli, molj, box, atoms=None):
@@ -1037,40 +1043,49 @@ class MoleculeSet(object):
             grpi = []
             grpj = []
             for agrp in atoms:
-                grpi.append([ atom for atom in moli.items if atom.name in agrp ])
-                grpj.append([ atom for atom in molj.items if atom.name in agrp ])
+                grpi.append([atom for atom in moli.items if atom.name in agrp])
+                grpj.append([atom for atom in molj.items if atom.name in agrp])
             gVecsi = []
             for agrp in grpi:
                 gmass = 0.0
                 rcomi = Vec3()
                 for atom in agrp:
-                    rcomi += atom.getRvec()*atom.getMass()
+                    rcomi += atom.getRvec() * atom.getMass()
                     gmass += atom.getMass()
-                gVecsi.append(rcomi/gmass)
+                gVecsi.append(rcomi / gmass)
             gVecsj = []
             for agrp in grpj:
                 gmass = 0.0
                 rcomj = Vec3()
                 for atom in agrp:
-                    rcomj += atom.getRvec()*atom.getMass()
+                    rcomj += atom.getRvec() * atom.getMass()
                     gmass += atom.getMass()
-                gVecsj.append(rcomj/gmass)
+                gVecsj.append(rcomj / gmass)
             for gveci in gVecsi:
                 for gvecj in gVecsj:
-                    #dvec = pbc_rect(gveci - gvecj, box)
+                    # dvec = pbc_rect(gveci - gvecj, box)
                     dvec = pbc(gveci - gvecj, box)
-                    rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+                    rms += (
+                        dvec[0] * dvec[0]
+                        + dvec[1] * dvec[1]
+                        + dvec[2] * dvec[2]
+                    )
             rms /= len(gVecsi) * len(gVecsj)
         else:
-            atomsi = [ atom for atom in moli.items if atom.name[0] != 'H' ]
-            atomsj = [ atom for atom in molj.items if atom.name[0] != 'H' ]
+            atomsi = [atom for atom in moli.items if atom.name[0] != "H"]
+            atomsj = [atom for atom in molj.items if atom.name[0] != "H"]
             for atomi in atomsi:
                 for atomj in atomsj:
-                    #dvec = pbc_rect(atomi.getRvec() - atomj.getRvec(), box)
+                    # dvec = pbc_rect(atomi.getRvec() - atomj.getRvec(), box)
                     dvec = pbc(atomi.getRvec() - atomj.getRvec(), box)
-                    rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
+                    rms += (
+                        dvec[0] * dvec[0]
+                        + dvec[1] * dvec[1]
+                        + dvec[2] * dvec[2]
+                    )
             rms /= len(atomsi) * len(atomsj)
         return sqrt(rms)
+
     # end of pairComs3RMSD()
 
     def pairRMSD(self, moli, molj, box, atoms=None):
@@ -1078,30 +1093,46 @@ class MoleculeSet(object):
         atomsi = []
         atomsj = []
         if atoms is not None:
-            atomsi = [ atom for atom in moli.items if atom.name in atoms ]
-            atomsj = [ atom for atom in molj.items if atom.name in atoms ]
+            atomsi = [atom for atom in moli.items if atom.name in atoms]
+            atomsj = [atom for atom in molj.items if atom.name in atoms]
         else:
-            atomsi = [ atom for atom in moli.items if atom.name[0] != 'H' ]
-            atomsj = [ atom for atom in molj.items if atom.name[0] != 'H' ]
+            atomsi = [atom for atom in moli.items if atom.name[0] != "H"]
+            atomsj = [atom for atom in molj.items if atom.name[0] != "H"]
         for atomi in atomsi:
             for atomj in atomsj:
-                #dvec = pbc_rect(atomi.getRvec() - atomj.getRvec(), box)
+                # dvec = pbc_rect(atomi.getRvec() - atomj.getRvec(), box)
                 dvec = pbc(atomi.getRvec() - atomj.getRvec(), box)
-                rms += dvec[0]*dvec[0] + dvec[1]*dvec[1] + dvec[2]*dvec[2]
-        return sqrt( rms / len(atomsi) * len(atomsj) )
+                rms += (
+                    dvec[0] * dvec[0] + dvec[1] * dvec[1] + dvec[2] * dvec[2]
+                )
+        return sqrt(rms / len(atomsi) * len(atomsj))
+
     # end of pairRMSD()
 
     @timing
-    def radialDensities(self, rorg=Vec3(), rmin=0.0, rmax=0.0, dbin=0.0, clist=[],
-                        dlist=[], bname = None, is_com=True) -> None:
-        if rmax < TINY or rmax-rmin < TINY or dbin < TINY:
-            print(f"{self.__class__.__name__}.radialDensities(): ill-defined range "
-                  f"[{rmin}, {rmax}; {dbin}] - skipping calculation ...")
+    def radialDensities(
+        self,
+        rorg=Vec3(),
+        rmin=0.0,
+        rmax=0.0,
+        dbin=0.0,
+        clist=[],
+        dlist=[],
+        bname=None,
+        is_com=True,
+    ) -> None:
+        if rmax < TINY or rmax - rmin < TINY or dbin < TINY:
+            logger.warning(
+                f"Ill-defined range "
+                f"[{rmin}, {rmax}; {dbin}] - skipping calculation ..."
+            )
             return
-        nbins = round((rmax-rmin)/dbin)
+        nbins = round((rmax - rmin) / dbin)
         if nbins < 5:
-            print(f"{self.__class__.__name__}.radialDensities(): too few points ({nbins} < 5) "
-                  f"in [{rmin}, {rmax}; {dbin}] - skipping calculation ...")
+            logger.warning(
+                f"Too few points ({nbins} < 5) "
+                f"in [{rmin}, {rmax}; {dbin}] - skipping calculation ..."
+            )
             return
 
         # emass  = dict( D=2.014, H=1.0078, C=12.011, N=14.007, O=15.999, P=30.974, S=32.065 )
@@ -1112,34 +1143,31 @@ class MoleculeSet(object):
         elems_csl = Chemistry.ecsl
         elems_sld = Chemistry.esld
 
-        alist  = list(set(dlist))
+        alist = list(set(dlist))
         flist = [name.casefold() for name in alist]
-        if 'all'.casefold() in flist:
-            alist.pop(flist.index('all'.casefold()))
-            print(f"\n{self.__class__.__name__}.radialDensities(): Will calculate "
-                  f"ALL density contributions ...")
-        if 'hist'.casefold() in flist:
-            alist.pop(flist.index('hist'.casefold()))
-            print(f"\n{self.__class__.__name__}.radialDensities(): Will output "
-                  f"histogram(s) ...")
-        if 'nden'.casefold() in flist:
-            alist.pop(flist.index('nden'.casefold()))
-            print(f"\n{self.__class__.__name__}.radialDensities(): Will output "
-                  f"N-density(ies) ...")
-        if 'mden'.casefold() in flist:
-            alist.pop(flist.index('mden'.casefold()))
-            print(f"\n{self.__class__.__name__}.radialDensities(): Will output "
-                  f"M-density(ies) ...")
-        if 'nsld'.casefold() in flist:
-            alist.pop(flist.index('nsld'.casefold()))
-            print(f"\n{self.__class__.__name__}.radialDensities(): Will output "
-                  f"SLD(s) ...")
+        if "all".casefold() in flist:
+            alist.pop(flist.index("all".casefold()))
+            logger.info("\nWill calculate ALL density contributions ...")
+        if "hist".casefold() in flist:
+            alist.pop(flist.index("hist".casefold()))
+            logger.info("\nWill output histogram(s) ...")
+        if "nden".casefold() in flist:
+            alist.pop(flist.index("nden".casefold()))
+            logger.info("\nWill output N-density(ies) ...")
+        if "mden".casefold() in flist:
+            alist.pop(flist.index("mden".casefold()))
+            logger.info("\nWill output M-density(ies) ...")
+        if "nsld".casefold() in flist:
+            alist.pop(flist.index("nsld".casefold()))
+            logger.info("\nWill output SLD(s) ...")
 
-        not_found = [ atom[0] for atom in alist if atom[0] not in emass.keys() ]
+        not_found = [atom[0] for atom in alist if atom[0] not in emass.keys()]
         if len(not_found) > 0:
             if len(not_found) > 0:
-                print(f"{self.__class__.__name__}.radialDensities(): Unsupported atoms {not_found} "
-                      f"in requested atom list {dlist} - skipping calculation ...")
+                logger.warning(
+                    f"Unsupported atoms {not_found} in "
+                    f"requested atom list {dlist} - skipping calculation ..."
+                )
                 return
 
         # import numpy as np
@@ -1147,21 +1175,24 @@ class MoleculeSet(object):
         drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin # * 1.e3
         dbinM = dbinV * 602.2 # 0.6022  # 6.022e23 / 1.e24  # 1.e21
-        print(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
-              f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
+        logger.info(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
+                    f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
         hwater = np.zeros(nbins)
-        atms = [a for mol in self.items for a in mol.items if mol.name in clist]
+        atms = [
+            a for mol in self.items for a in mol.items if mol.name in clist
+        ]
         anms = [a.getName() for a in atms]
-        axyz = [ (a.getRvec()-rorg).arr3() for a in atms]
+        axyz = [(a.getRvec() - rorg).arr3() for a in atms]
 
-        print(f"\nCollecting histograms for {len(atms)} atoms on species {clist}:\n")
-              #f"{axyz[:10]}")
+        logger.info(f"\nCollecting histograms for {len(atms)} atoms on "
+                    f"species {clist}:\n")
+        # f"{axyz[:10]}")
 
         halst = []
         hlist = []
         rxyz = np.array([0.0, 0.0, 0.0])
-        aprev = ''
-        gprev = ''
+        # aprev = ""
+        gprev = ""
         gmass = 0.0
         aother = []
         nother = []
@@ -1169,81 +1200,81 @@ class MoleculeSet(object):
             atmlist = [hatm[0][0] for hatm in halst]
             if aname[0] in atmlist:
                 la = atmlist.index(aname[0])
-                ibin = int(np.linalg.norm(axyz[ia])/dbin)
-                #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
+                ibin = int(np.linalg.norm(axyz[ia]) / dbin)
+                # ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
-                    halst[la][0][0]  = aname[0]
+                    halst[la][0][0] = aname[0]
                     halst[la][0][1] += 1
                     halst[la][1][ibin] += 1.0
             else:
                 halst.append([[aname[0], 1], np.zeros(nbins)])
-                ibin = int(np.linalg.norm(axyz[ia])/dbin)
-                #ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
+                ibin = int(np.linalg.norm(axyz[ia]) / dbin)
+                # ibin = int(np.linalg.norm(axyz[ia]-rorg)/dbin)
                 if -1 < ibin < nbins:
                     halst[-1][1][ibin] = 1.0
 
-            if aname[0] == 'H':  # add hydrogen to the COM group
-                if 'H' in aother:
-                    nother[aother.index('H')] += 1
+            if aname[0] == "H":  # add hydrogen to the COM group
+                if "H" in aother:
+                    nother[aother.index("H")] += 1
                 else:
-                    aother.append('H')
+                    aother.append("H")
                     nother.append(1)
                 mass = atms[ia].getMass()
                 gmass += mass
-                rxyz += axyz[ia]*mass
-            elif len(aname)>1 and len(gprev)>0 and aname[1] == gprev[0]:
+                rxyz += axyz[ia] * mass
+            elif len(aname) > 1 and len(gprev) > 0 and aname[1] == gprev[0]:
                 # found another atom in the previous COM group
                 if aname[0] in aother:
-                   nother[aother.index(aname[0])] += 1
+                    nother[aother.index(aname[0])] += 1
                 else:
-                   aother.append(aname[0])
-                   nother.append(1)
+                    aother.append(aname[0])
+                    nother.append(1)
                 mass = atms[ia].getMass()
                 gmass += mass
-                rxyz += axyz[ia]*mass
+                rxyz += axyz[ia] * mass
             else:
-            #elif aname != gprev: # increment the count in histogram
-                #pass  # initiate Rvec for new COM group
+                # elif aname != gprev: # increment the count in histogram
+                # pass  # initiate Rvec for new COM group
                 atmlist = [hatm[0][0] for hatm in hlist]
                 if len(gprev) > 0:
                     agrp = gprev[0]
                     if len(aother) > 0:
                         for io, ao in enumerate(aother):
                             agrp = agrp + ao + str(nother[io])
-                    #print(f"Counting for atom group {gprev} {ia}...")
+                    # logger.info(f"Counting for atom group {gprev} {ia}...")
                     if gprev in atmlist:
                         la = atmlist.index(gprev)
-                        ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
-                        #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
+                        ibin = int(np.linalg.norm(rxyz / gmass) / dbin)
+                        # ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                         if -1 < ibin < nbins:
                             hlist[la][0][1] = agrp
                             hlist[la][1][ibin] += 1.0
                 if aname not in atmlist:
-                    print(f"Seeding a new atom group {aname} {ia}...")
-                    hlist.append([[aname,aname], np.zeros(nbins)])
+                    logger.info(f"Seeding a new atom group {aname} {ia}...")
+                    hlist.append([[aname, aname], np.zeros(nbins)])
                 gmass = atms[ia].getMass()
-                rxyz  = axyz[ia]*gmass
+                rxyz = axyz[ia] * gmass
                 gprev = aname
                 aother = []
                 nother = []
 
-            if ia == len(anms)-1:  # increment the count in histogram
+            if ia == len(anms) - 1:  # increment the count in histogram
                 agrp = gprev[0]
-                if len(aother)>0:
+                if len(aother) > 0:
                     for io, ao in enumerate(aother):
                         agrp = agrp + ao + str(nother[io])
                 atmlist = [hatm[0][0] for hatm in hlist]
                 if gprev in atmlist:
                     la = atmlist.index(gprev)
-                    ibin = int(np.linalg.norm(rxyz/gmass)/dbin)
-                    #ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
+                    ibin = int(np.linalg.norm(rxyz / gmass) / dbin)
+                    # ibin = int(np.linalg.norm(rxyz/gmass-rorg)/dbin)
                     if -1 < ibin < nbins:
                         hlist[la][0][1] = agrp
                         hlist[la][1][ibin] += 1.0
 
-        ntot  = 0
-        antot = []
-        hatot = []
+        ntot = 0
+        # antot = []
+        # hatot = []
         gntot = []
         hgtot = []
         for ih, hist in enumerate(hlist):
@@ -1251,8 +1282,10 @@ class MoleculeSet(object):
                 if hist[0][1] in gntot:
                     hgtot[gntot.index(hist[0][1])] += hist[1]
                     if gntot.count(hist[0][1]) > 1:
-                        print(f"\nWARNING: More than one histogram for group '{hist[0][1]}' "
-                              f"with {gntot.count(hist[0][1])} counts!!!\n")
+                        logger.warning(
+                            f"\nMore than one histogram for group '{hist[0][1]}' "
+                            f"with {gntot.count(hist[0][1])} counts!!!\n"
+                        )
                 else:
                     gntot.append(hist[0][1])
                     hgtot.append(hist[1])
@@ -1260,88 +1293,106 @@ class MoleculeSet(object):
                 gntot.append(hist[0][1])
                 hgtot.append(hist[1])
             ntot += np.sum(hist[1])
-            print(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                  f"on species {self.name} => {np.sum(hist[1])} counts:\n",
-                  f"{hist[1].T}\n")
+            logger.debug(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
+                         f"on species {self.name} => {np.sum(hist[1])} counts:\n",
+                         f"{hist[1].T}\n")
 
-        is_all = 'ALL'  in dlist or 'All' in dlist or 'all' in dlist
-        printH = 'hist' in dlist
-        printN = 'nden' in dlist
-        printS = 'nsld' in dlist #or is_all
-        printM = True #'mden' in dlist or is_all
+        is_all = "ALL" in dlist or "All" in dlist or "all" in dlist
+        printH = "hist" in dlist
+        printN = "nden" in dlist
+        printS = "nsld" in dlist  # or is_all
+        printM = True  #'mden' in dlist or is_all
         checkA = [is_all]
-        checkA.extend([ True for aname in anms if aname[0] in dlist])
+        checkA.extend([True for aname in anms if aname[0] in dlist])
         countA = checkA.count(True) > 1 or is_all
-        #print(f"\ncountA = {checkA} -> {countA} (for all = {is_all})")
+        # logger.info(f"\ncountA = {checkA} -> {countA} (for all = {is_all})")
         checkG = [is_all]
-        checkG.extend([ True for gname in gntot if gname in dlist])
+        checkG.extend([True for gname in gntot if gname in dlist])
         countG = checkG.count(True) > 1 or is_all
-        #print(f"\ncountG = {checkG} -> {countG} (for all = {is_all})")
+        # logger.info(f"\ncountG = {checkG} -> {countG} (for all = {is_all})")
 
         histSG = np.zeros(nbins)
         histMG = np.zeros(nbins)
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):
                 gchsl = 0.0
-                chsl  = 0.0
+                chsl = 0.0
                 gmass = 0.0
-                mass  = 0.0
-                edigs = ''
+                mass = 0.0
+                edigs = ""
                 elems = gntot[ih]
                 for ic in range(len(elems)):
                     if elems[ic].isdigit():
                         edigs += elems[ic]
-                        if ic == len(elems)-1:
-                            gchsl += chsl*float(edigs)
-                            gmass += mass*float(edigs)
-                        elif not elems[ic+1].isdigit():
-                            gchsl += chsl*float(edigs)
-                            gmass += mass*float(edigs)
-                            edigs = ''
+                        if ic == len(elems) - 1:
+                            gchsl += chsl * float(edigs)
+                            gmass += mass * float(edigs)
+                        elif not elems[ic + 1].isdigit():
+                            gchsl += chsl * float(edigs)
+                            gmass += mass * float(edigs)
+                            edigs = ""
                     elif elems[ic] in emass.keys():
-                        if ic == len(elems)-1:
+                        if ic == len(elems) - 1:
                             gchsl += elems_csl[elems[ic]]
                             gmass += emass[elems[ic]]
-                        elif not elems[ic+1].isdigit():
+                        elif not elems[ic + 1].isdigit():
                             gchsl += elems_csl[elems[ic]]
                             gmass += emass[elems[ic]]
                         else:
                             chsl = elems_csl[elems[ic]]
                             mass = emass[elems[ic]]
-                print(f"\nHistogram for group '{gntot[ih]}' of {np.sum(hist)} counts, "
-                      f"mass = {gmass}, CSL = {gchsl}:\n",
-                      *np.column_stack((drange, hist+0.0)), sep='\n')
+                logger.debug(f"\nHistogram for group '{gntot[ih]}' of {np.sum(hist)}"
+                             f" counts, mass = {gmass}, CSL = {gchsl}:\n",
+                             f"{np.column_stack((drange, hist+0.0))}")
 
                 if isinstance(bname, str):
                     gname = gntot[ih]
                     if is_all or gname in dlist:
                         if printH:
-                            np.savetxt(bname+'_hist_'+gntot[ih]+'.dat',
-                                       np.column_stack((drange, hist+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(
+                                bname + "_hist_" + gntot[ih] + ".dat",
+                                np.column_stack((drange, hist + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
                         histN = hist / dbinV
                         if printN:
-                            np.savetxt(bname + '_nden_' + gntot[ih] + '.dat',
-                                       np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
-                        histS   = histN * gchsl * 0.01
+                            np.savetxt(
+                                bname + "_nden_" + gntot[ih] + ".dat",
+                                np.column_stack((drange, histN + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
+                        histS = histN * gchsl * 0.01
                         histSG += histS
                         if printS:
-                            np.savetxt(bname + '_nsld_' + gntot[ih] + '.dat',
-                                       np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-                        histM   = hist * gmass / dbinM # gmass / (dbinV * 602.2)
+                            np.savetxt(
+                                bname + "_nsld_" + gntot[ih] + ".dat",
+                                np.column_stack((drange, histS + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
+                        histM = hist * gmass / dbinM  # gmass / (dbinV * 602.2)
                         histMG += histM
                         if printM:
-                            np.savetxt(bname + '_mden_' + gntot[ih] + '.dat',
-                                       np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
-            print(f"\nOverall number of groups = {ntot} \n")
+                            np.savetxt(
+                                bname + "_mden_" + gntot[ih] + ".dat",
+                                np.column_stack((drange, histM + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
+            logger.info(f"\nOverall number of groups = {ntot} \n")
 
-        if isinstance(bname,str):
+        if isinstance(bname, str):
             if countG:  # AB: Groups totals
                 if printS:
-                    np.savetxt(bname + '_nsld_GRP.dat',
-                               np.column_stack((drange, histSG+0.0)), fmt='%-0.3f %10.7f')
+                    np.savetxt(
+                        bname + "_nsld_GRP.dat",
+                        np.column_stack((drange, histSG + 0.0)),
+                        fmt="%-0.3f %10.7f",
+                    )
                 if printM:
-                    np.savetxt(bname + '_mden_GRP.dat',
-                               np.column_stack((drange, histMG+0.0)), fmt='%-0.3f %10.7f')
+                    np.savetxt(
+                        bname + "_mden_GRP.dat",
+                        np.column_stack((drange, histMG + 0.0)),
+                        fmt="%-0.3f %10.7f",
+                    )
 
             if any(checkA):  # AB: Atom contributions
                 natot = 0
@@ -1349,36 +1400,58 @@ class MoleculeSet(object):
                 histMA = np.zeros(nbins)
                 for ih, hist in enumerate(halst):
                     natot += np.sum(hist[1])
-                    print(f"\nHistogram for atoms '{hist[0]}' of {np.sum(hist[1])} counts:\n",
-                          *np.column_stack((drange, hist[1]+0.0)), sep='\n')
+                    logger.debug(f"Histogram for atoms '{hist[0]}' of {np.sum(hist[1])}"
+                                 f" counts:\n{np.column_stack((drange, hist[1]+0.0))}")
                     aname = hist[0][0]
                     if is_all or aname in dlist:
                         if printH:
-                            np.savetxt(bname+'_hist_'+hist[0][0]+'.dat',
-                                       np.column_stack((drange, hist[1]+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(
+                                bname + "_hist_" + hist[0][0] + ".dat",
+                                np.column_stack((drange, hist[1] + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
                         histN = hist[1] / dbinV
                         if printN:
-                            np.savetxt(bname+'_nden_' + hist[0][0] + '.dat',
-                                       np.column_stack((drange, histN+0.0)), fmt='%-0.3f %10.7f')
-                        histS   = histN * elems_csl[hist[0][0]] * 0.01
+                            np.savetxt(
+                                bname + "_nden_" + hist[0][0] + ".dat",
+                                np.column_stack((drange, histN + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
+                        histS = histN * elems_csl[hist[0][0]] * 0.01
                         histSA += histS
                         if printS:
-                            np.savetxt(bname + '_nsld_' + hist[0][0] + '.dat',
-                                       np.column_stack((drange, histS+0.0)), fmt='%-0.3f %10.7f')
-                        histM   = hist[1] * emass[hist[0][0]] / dbinM
+                            np.savetxt(
+                                bname + "_nsld_" + hist[0][0] + ".dat",
+                                np.column_stack((drange, histS + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
+                        histM = hist[1] * emass[hist[0][0]] / dbinM
                         histMA += histM
                         if printM:
-                            np.savetxt(bname + '_mden_' + hist[0][0] + '.dat',
-                                       np.column_stack((drange, histM+0.0)), fmt='%-0.3f %10.7f')
+                            np.savetxt(
+                                bname + "_mden_" + hist[0][0] + ".dat",
+                                np.column_stack((drange, histM + 0.0)),
+                                fmt="%-0.3f %10.7f",
+                            )
 
                 if countA:  # Atoms totals
                     if printS:
-                        np.savetxt(bname + '_nsld_ATM.dat',
-                                   np.column_stack((drange, histSA+0.0)), fmt='%-0.3f %10.7f')
+                        np.savetxt(
+                            bname + "_nsld_ATM.dat",
+                            np.column_stack((drange, histSA + 0.0)),
+                            fmt="%-0.3f %10.7f",
+                        )
                     if printM:
-                        np.savetxt(bname + '_mden_ATM.dat',
-                                   np.column_stack((drange, histMA+0.0)), fmt='%-0.3f %10.7f')
-                print(f"\nOverall number of atoms in (sub-)system {self.name} = {natot} \n")
+                        np.savetxt(
+                            bname + "_mden_ATM.dat",
+                            np.column_stack((drange, histMA + 0.0)),
+                            fmt="%-0.3f %10.7f",
+                        )
+                logger.info(
+                    f"\nOverall number of atoms in (sub-)system {self.name} = {natot} \n"
+                )
+
     # end of radialDensities()
+
 
 # end of class MoleculeSet

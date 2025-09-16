@@ -33,26 +33,36 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-# system modules (for parsing arguments, options, handling IO/errors)
-import os, sys, getopt
 
 import numpy as np
-from numpy import sin, cos, double, random
+from numpy import random
 
-global HUGE; HUGE = 1.0e100
-global TINY; TINY = 1.0e-12
-global TNST; TNST = 1.0e-15
+global HUGE
+HUGE = 1.0e100
+global TINY
+TINY = 1.0e-12
+global TNST
+TNST = 1.0e-15
 
-global Pi; Pi = np.pi
-global TwoPi;   TwoPi = 2.0 * Pi
-global PiOver2; PiOver2 = Pi / 2.0
-global Rad2Degs; Rad2Degs = 180.0/Pi
-global Degs2Rad; Degs2Rad = Pi/180.0
+global Pi
+Pi = np.pi
+global TwoPi
+TwoPi = 2.0 * Pi
+global PiOver2
+PiOver2 = Pi / 2.0
+global Rad2Degs
+Rad2Degs = 180.0 / Pi
+global Degs2Rad
+Degs2Rad = Pi / 180.0
 
-global UnitM; UnitM = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
-global InvM0; InvM0 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]
-global InvM1; InvM1 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]
-global InvM2; InvM2 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 0.0]]
+global UnitM
+UnitM = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+global InvM0
+InvM0 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0]]
+global InvM1
+InvM1 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]]
+global InvM2
+InvM2 = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 0.0]]
 
 random.seed(127)
 # random.seed()

@@ -37,9 +37,12 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+import logging
 from pathlib import Path
 from typing import Dict, List, Tuple, Union
 from shapes.ioports.iotop import Topology
+
+logger = logging.getLogger("__main__")
 
 
 class MartiniMapConverter:
@@ -224,7 +227,7 @@ class MartiniMapConverter:
                 bead["charge"] = top_bead["charge"]
                 bead["mass"] = top_bead["mass"]
             else:
-                print(f"Warning: Bead {bead_name} not found in topology file")
+                logger.warning(f"Bead {bead_name} not found in topology file")
         # self.bonds = topology.bonds.copy()
         # self.angles = topology.angles.copy()
 

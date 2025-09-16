@@ -74,6 +74,7 @@ __version__ = "0.1.7 (Beta)"
 from docopt import docopt
 from tqdm import tqdm
 import numpy as np
+import logging
 import sys
 import struct
 import math
@@ -82,6 +83,9 @@ import os
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 @timing
@@ -149,7 +153,7 @@ def read_config(filename):
         nsyst = (len(content) - headersize) // (levcfg+2)
     
         if nbeads>0 and nbeads!=nsyst:
-            print("WARNING: Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
+            logger.warning("Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
     
     # read in particle data
     
@@ -190,7 +194,7 @@ def read_config(filename):
             dimz = L[2]
 
     except FileNotFoundError:
-        print("ERROR: Cannot open CONFIG file")
+        logger.error("Cannot open CONFIG file")
     
     return calcname, levcfg, incom, dimx, dimy, dimz, particledata
 
@@ -248,7 +252,7 @@ def read_export_prepare(filename,byteswap):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open export file")
+        logger.error("Cannot open export file")
 
     return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
 
@@ -489,7 +493,7 @@ def read_field(filename):
                     break
 
     except FileNotFoundError:
-        print("ERROR: Cannot open FIELD file")
+        logger.error("Cannot open FIELD file")
 
     return speciesprop, moleculeprop
 
@@ -567,7 +571,7 @@ def read_history_prepare(filename):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open HISTORY file")
+        logger.error("Cannot open HISTORY file")
     
     return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
 
@@ -825,6 +829,7 @@ def dcd_write_frame(fout, nsyst, cell, xyz, byte_order):
 @timing
 def main():
     # first check command-line arguments
+    configure_logging()
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -1044,38 +1049,38 @@ def main():
     
     # print some information about HISTORY file and user inputs
 
-    print("Converting {0:s} to {1:s} and {2:s}".format(input, filename, out+".psf"))
+    logger.info("Converting {0:s} to {1:s} and {2:s}".format(input, filename, out+".psf"))
     if dlmhistory:
-        print("HISTORY file includes {0:d} frames and {1:d} beads per frame".format(numframe, nsyst))
-        print("Initial volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
+        logger.info("HISTORY file includes {0:d} frames and {1:d} beads per frame".format(numframe, nsyst))
+        logger.info("Initial volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
         if step==1:
-            print("Writing every frame from frame {0:d} to frame {1:d} to DCD file".format(first+1, last))
+            logger.info("Writing every frame from frame {0:d} to frame {1:d} to DCD file".format(first+1, last))
         elif step==2:
-            print("Writing every other frame from frame {0:d} to frame {1:d} to DCD file".format(first+1, last))
+            logger.info("Writing every other frame from frame {0:d} to frame {1:d} to DCD file".format(first+1, last))
         else:
-            print("Writing from frame {0:d} to frame {1:d} with gaps of {2:d} frames between them to DCD file".format(first+1, last, step))
+            logger.info("Writing from frame {0:d} to frame {1:d} with gaps of {2:d} frames between them to DCD file".format(first+1, last, step))
     elif dlmconfig:
-        print("CONFIG file includes {0:d} beads".format(nsyst))
-        print("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
+        logger.info("CONFIG file includes {0:d} beads".format(nsyst))
+        logger.info("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
     elif dlmexport:
-        print("export file includes {0:d} beads".format(nsyst))
-        print("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
+        logger.info("export file includes {0:d} beads".format(nsyst))
+        logger.info("Volume of simulation box: {0:f} nm by {1:f} nm by {2:f} nm".format(0.1*dimx0*lscale, 0.1*dimy0*lscale, 0.1*dimz0*lscale))
 
     if args["--water"] != None:
-        print("\nBasing DPD mass, length and time units on {0:f} water molecules per bead".format(water))
-        print("DPD mass unit = {0:f} u".format(mscale))
-        print("DPD length unit = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
-        print("DPD time unit = {0:f} ps".format(tscale))
+        logger.info("\nBasing DPD mass, length and time units on {0:f} water molecules per bead".format(water))
+        logger.info("DPD mass unit = {0:f} u".format(mscale))
+        logger.info("DPD length unit = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
+        logger.info("DPD time unit = {0:f} ps".format(tscale))
     else:
         if mscale == 1.0 and float(args["--lscale"])==0.1:
-            print("\nUsing original DPD mass, length and time units\n")
+            logger.info("\nUsing original DPD mass, length and time units\n")
             tscale = 1.0
         else:
-            print("\nUsing DPD mass and length units set by user, calculating time unit accordingly")
-            print("DPD mass unit = {0:f} u".format(mscale))
-            print("DPD length unit = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
-            print("DPD time unit = {0:f} ps".format(tscale))
-    print("Assumed DPD simulation timestep = {0:f} ps\n".format(dt*tscale))
+            logger.info("\nUsing DPD mass and length units set by user, calculating time unit accordingly")
+            logger.info("DPD mass unit = {0:f} u".format(mscale))
+            logger.info("DPD length unit = {0:f} nm ({1:f} angstroms)".format(0.1*lscale, lscale))
+            logger.info("DPD time unit = {0:f} ps".format(tscale))
+    logger.info("Assumed DPD simulation timestep = {0:f} ps\n".format(dt*tscale))
     
     # start with PSF file: open and write first line and then headers for simulation
     

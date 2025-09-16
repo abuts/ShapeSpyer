@@ -714,7 +714,7 @@ class CoarseGrainer(object):
     def water_cg_molset(self,
                         wmolset: MoleculeSet = None,
                         wpars: dict = None,
-                        box: list or Vec3 = None
+                        box: list | Vec3 = None
                         ) -> MoleculeSet:  # (list[float], list[Vec3]):
 
         def unique_groups(all_groups, n_points):

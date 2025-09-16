@@ -56,7 +56,7 @@ class MolecularSystem(object):
                  sname : str = 'empty',
                  stype : str = 'empty',
                  molsets : list = None, # [],
-                 vbox : list or Vec3 = Vec3()
+                 vbox : list | Vec3 = Vec3()
                  ) -> None:
         self.name = sname
         self.type = stype
@@ -345,7 +345,7 @@ class MolecularSystem(object):
                   is_cg: bool = False,
                   xy_area : float = 0.0,
                   be_verbose: bool = False
-                  ) -> dict or None:
+                  ) -> dict | None:
 
         import time
         import numpy as np

@@ -73,6 +73,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#module-shapes.ioports.ioframe">shapes.ioports.ioframe module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters"><code class="docutils literal notranslate"><span class="pre">CellParameters</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.ioports.ioframe.Frame"><code class="docutils literal notranslate"><span class="pre">Frame</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shapes.ioports.ioframe.FrameMolSys"><code class="docutils literal notranslate"><span class="pre">FrameMolSys</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.ioports.ioframe.DCDFrame"><code class="docutils literal notranslate"><span class="pre">DCDFrame</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.ioports.ioframe.DLMFrame"><code class="docutils literal notranslate"><span class="pre">DLMFrame</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.ioports.ioframe.DLPFrame"><code class="docutils literal notranslate"><span class="pre">DLPFrame</span></code></a></li>
@@ -218,17 +219,17 @@
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iogro.groFile.readInMolsTot">
-<span class="sig-name descname"><span class="pre">readInMolsTot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iogro.groFile.readInMolsTot" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">readInMolsTot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inp_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iogro.groFile.readInMolsTot" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iogro.groFile.readInMols">
-<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iogro.groFile.readInMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inp_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iogro.groFile.readInMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iogro.groFile.writeOutMols">
-<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gbox</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iogro.groFile.writeOutMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iogro.groFile.writeOutMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -258,12 +259,12 @@
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iopdb.pdbFile.readInMols">
-<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iopdb.pdbFile.readInMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inp_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iopdb.pdbFile.readInMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iopdb.pdbFile.writeOutMols">
-<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iopdb.pdbFile.writeOutMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iopdb.pdbFile.writeOutMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -279,21 +280,20 @@
 <p id="module-ioframe">The module contains classes Frame(ABC) and DCDFrame</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.ioports.ioframe.</span></span><span class="sig-name descname"><span class="pre">CellParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.ioports.ioframe.</span></span><span class="sig-name descname"><span class="pre">CellParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">90.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">90.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">90.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Container for cell parameters.</p>
+<p>Container for simulation cell parameters.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>a</strong> (<em>float</em>) – Length of first cell vector</p></li>
-<li><p><strong>b</strong> (<em>float</em>) – Length of second cell vector</p></li>
-<li><p><strong>c</strong> (<em>float</em>) – Length of third cell vector</p></li>
+<li><p><strong>a</strong> (<em>float</em>) – Length of first cell director (Angstrom)</p></li>
+<li><p><strong>b</strong> (<em>float</em>) – Length of second cell director (Angstrom)</p></li>
+<li><p><strong>c</strong> (<em>float</em>) – Length of third cell director (Angstrom)</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – Angle between b and c vectors (degrees)</p></li>
 <li><p><strong>beta</strong> (<em>float</em>) – Angle between a and c vectors (degrees)</p></li>
 <li><p><strong>gamma</strong> (<em>float</em>) – Angle between a and b vectors (degrees)</p></li>
-<li><p><strong>time</strong> (<em>float</em>) – Time of current frame (frame number for DCD, in ps in DL_POLY,
+<li><p><strong>stime</strong> (<em>float</em>) – Simulation time of current frame (timestep * frame # in DCD, in ps in DL_POLY,
 in DPD time units for DL_MESO_DPD)</p></li>
-<li><p><strong>populated</strong> (<em>bool</em>) – Flag indicating if CellParameters object has been populated {False*}</p></li>
 </ul>
 </dd>
 </dl>
@@ -314,27 +314,22 @@ in DPD time units for DL_MESO_DPD)</p></li>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.alpha">
-<span class="sig-name descname"><span class="pre">alpha</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.alpha" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">alpha</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">90.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.alpha" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.beta">
-<span class="sig-name descname"><span class="pre">beta</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.beta" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">beta</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">90.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.beta" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.gamma">
-<span class="sig-name descname"><span class="pre">gamma</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.gamma" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">gamma</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">90.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.gamma" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.time">
-<span class="sig-name descname"><span class="pre">time</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.time" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.populated">
-<span class="sig-name descname"><span class="pre">populated</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.populated" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.stime">
+<span class="sig-name descname"><span class="pre">stime</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></em><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.stime" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -348,24 +343,176 @@ in DPD time units for DL_MESO_DPD)</p></li>
 </dl>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.get_dimensions">
-<span class="sig-name descname"><span class="pre">get_dimensions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.get_dimensions" title="Link to this definition"></a></dt>
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.hbox_vec">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">hbox_vec</span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.hbox_vec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.hbox_nda">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">hbox_nda</span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.hbox_nda" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.matrix_vecs">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">matrix_vecs</span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.matrix_vecs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.matrix_nda">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">matrix_nda</span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.matrix_nda" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.get_angles">
-<span class="sig-name descname"><span class="pre">get_angles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.get_angles" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.max_cube_box">
+<span class="sig-name descname"><span class="pre">max_cube_box</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.max_cube_box" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_rectangular">
-<span class="sig-name descname"><span class="pre">is_rectangular</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_rectangular" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_from_vec">
+<span class="sig-name descname"><span class="pre">dims_from_vec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vdims</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><span class="pre">Vec3</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_from_vec" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.get_time">
-<span class="sig-name descname"><span class="pre">get_time</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.get_time" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_from_nda">
+<span class="sig-name descname"><span class="pre">dims_from_nda</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vdims</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_from_nda" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims">
+<span class="sig-name descname"><span class="pre">dims</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_vec">
+<span class="sig-name descname"><span class="pre">dims_vec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_vec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_nda">
+<span class="sig-name descname"><span class="pre">dims_nda</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_nda" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_from_vec">
+<span class="sig-name descname"><span class="pre">angs_from_vec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vangs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><span class="pre">Vec3</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_from_vec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_from_nda">
+<span class="sig-name descname"><span class="pre">angs_from_nda</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vangs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_from_nda" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angles">
+<span class="sig-name descname"><span class="pre">angles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angles" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angles_vec">
+<span class="sig-name descname"><span class="pre">angles_vec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angles_vec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angles_nda">
+<span class="sig-name descname"><span class="pre">angles_nda</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angles_nda" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.dims_nonzero">
+<span class="sig-name descname"><span class="pre">dims_nonzero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.dims_nonzero" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.angs_nonzero">
+<span class="sig-name descname"><span class="pre">angs_nonzero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.angs_nonzero" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_proper">
+<span class="sig-name descname"><span class="pre">is_proper</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_proper" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.is_orthorhombic">
+<span class="sig-name descname"><span class="pre">is_orthorhombic</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.is_orthorhombic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.sim_time">
+<span class="sig-name descname"><span class="pre">sim_time</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.sim_time" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.volume" title="Link to this definition"></a></dt>
+<dd><p>Calculate the cell volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cell volume</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.from_P1_vecs">
+<span class="sig-name descname"><span class="pre">from_P1_vecs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vdims</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><span class="pre">Vec3</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vangs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><span class="pre">Vec3</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.from_P1_vecs" title="Link to this definition"></a></dt>
+<dd><p>Populate a pre-existing instance of CellParameters from triclinic P1 representation
+given by three cell dimensions, angles between unit cell vectors (directors)
+and simulation time, converted to an object with the following attributes:
+(a, b, c, alpha, beta, gamma, stime).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vdims</strong> (<a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><em>Vec3</em></a>) – The three dimensions of the cell along the cell unit vectors (directors).</p></li>
+<li><p><strong>vangs</strong> (<a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><em>Vec3</em></a>) – The three angles defining the mutual orientation of the cell directors
+as viewed from the Euclidean frame of reference.</p></li>
+<li><p><strong>stime</strong> (<em>float &gt; 0.0</em>) – The simulation time.</p></li>
+<li><p><strong>check_ortho</strong> (<em>bool</em>) – Flag to trigger orthogonality check for the cell directors (a, b, c).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>New CellParameters instance</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters" title="shapes.ioports.ioframe.CellParameters">CellParameters</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.from_matrix">
+<span class="sig-name descname"><span class="pre">from_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell_matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><span class="pre">Vec3</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_ortho</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.from_matrix" title="Link to this definition"></a></dt>
+<dd><p>Populate a pre-existing instance of CellParameters from the cell matrix representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cell_matrix</strong> (<em>list</em><em>[</em><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><em>Vec3</em></a><em>] or </em><em>np.ndarray</em>) – Cell matrix given in either of the following formats:
+1. List[Vec3, Vec3, Vec3] or List[Vec3, Vec3, Vec3, float]
+where Vec3 stand for the cell vectors and an optional float is the simulation time
+2. numpy.array([[float]*3, [float]*3, [float]*3, float])
+3. numpy.array([[float]*9, float])
+In all three cases a flattened (1D) matrix of either 9 or 10 elements
+is created and then converted to the triclinic (P1) representation:
+(a, b, c, alpha, beta, gamma, stime).</p></li>
+<li><p><strong>check_ortho</strong> (<em>bool</em>) – Flag to trigger orthogonality check for the cell directors (a, b, c).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>New cell parameters instance</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters" title="shapes.ioports.ioframe.CellParameters">CellParameters</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.to_matrix">
+<span class="sig-name descname"><span class="pre">to_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">as_nda</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3" title="shapes.stage.protovector.Vec3"><span class="pre">Vec3</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.to_matrix" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -385,13 +532,14 @@ in DPD time units for DL_MESO_DPD)</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioframe.CellParameters.from_dict">
 <em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters" title="shapes.ioports.ioframe.CellParameters"><span class="pre">CellParameters</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.CellParameters.from_dict" title="Link to this definition"></a></dt>
-<dd><p>Create from dictionary representation.</p>
+<dd><p>Create an instance of CellParameters from the given dictionary
+(for reference see <cite>self.to_dict</cite>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>float</em><em>]</em>) – Dictionary containing cell parameters</p>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>float</em><em>]</em>) – Dictionary containing cell parameters.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>New cell parameters instance</p>
+<dd class="field-even"><p>New CellParameters instance</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#shapes.ioports.ioframe.CellParameters" title="shapes.ioports.ioframe.CellParameters">CellParameters</a></p>
@@ -526,6 +674,60 @@ The interface includes methods for handling coordinates, cell parameters, and fr
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame">Frame</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.FrameMolSys">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.ioports.ioframe.</span></span><span class="sig-name descname"><span class="pre">FrameMolSys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift_flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rnames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioframe.FrameMolSys" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.FrameMolSys.frame">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">frame</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a></em><a class="headerlink" href="#shapes.ioports.ioframe.FrameMolSys.frame" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.FrameMolSys.molsys">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">molsys</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem" title="shapes.stage.protomolecularsystem.MolecularSystem"><span class="pre">MolecularSystem</span></a></em><a class="headerlink" href="#shapes.ioports.ioframe.FrameMolSys.molsys" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.FrameMolSys.molsys_shift_flag">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">molsys_shift_flag</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.ioports.ioframe.FrameMolSys.molsys_shift_flag" title="Link to this definition"></a></dt>
+<dd><p>Returns 1 if each frame in DCD file needs to be (re-)centered
+at the origin by subtracting half the cell sizes,
+returns -1 if (re-)centering is not required.
+Returns 0 if the flag has not been set.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.FrameMolSys.rnames">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rnames</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><span class="pre">Frame</span></a></em><a class="headerlink" href="#shapes.ioports.ioframe.FrameMolSys.rnames" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="shapes.ioports.ioframe.FrameMolSys.update_molsys">
+<span class="sig-name descname"><span class="pre">update_molsys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_MolPBC</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tryMassElems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem" title="shapes.stage.protomolecularsystem.MolecularSystem"><span class="pre">MolecularSystem</span></a></span></span><a class="headerlink" href="#shapes.ioports.ioframe.FrameMolSys.update_molsys" title="Link to this definition"></a></dt>
+<dd><p>Repopulate coordinates in <cite>self.molsys</cite> from those found in <cite>frame</cite>,
+while possibly shifting the whole system by half the cell dimensions
+(if all coordinates are initially positive).</p>
+<p>The molecules are made whole (unwrapped), their COM’s and COG’s are
+updated and, possibly, moved back to the main box (if <cite>is_MolPBC == True</cite>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame</strong> (<a class="reference internal" href="#shapes.ioports.ioframe.Frame" title="shapes.ioports.ioframe.Frame"><em>Frame</em></a>) – A frame read from a DCD file.</p></li>
+<li><p><strong>is_MolPBC</strong> (<em>bool</em>) – A flag to put molecules (COM) back into the primary cell.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The internal instance of MolecularSystem</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem" title="shapes.stage.protomolecularsystem.MolecularSystem">MolecularSystem</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -790,7 +992,7 @@ The interface includes methods for handling coordinates, cell parameters, and fr
 <p id="module-iotraj">The module contains class Trajectory(ABC) and DCDTrajectory</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.read_fortran_rec">
-<span class="sig-prename descclassname"><span class="pre">shapes.ioports.iotraj.</span></span><span class="sig-name descname"><span class="pre">read_fortran_rec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">finp:</span> <span class="pre">~typing.IO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sfmt:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">'&lt;')</span> <span class="pre">-&gt;</span> <span class="pre">(&lt;class</span> <span class="pre">'tuple'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">&lt;class</span> <span class="pre">'int'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">&lt;class</span> <span class="pre">'int'&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iotraj.read_fortran_rec" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">shapes.ioports.iotraj.</span></span><span class="sig-name descname"><span class="pre">read_fortran_rec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">finp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sfmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.read_fortran_rec" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py class">
@@ -1242,7 +1444,7 @@ Stores frames internally for later access.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iotraj.DCDTrajectory.save_cell_evolution">
-<span class="sig-name descname"><span class="pre">save_cell_evolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.save_cell_evolution" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">save_cell_evolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iotraj.DCDTrajectory.save_cell_evolution" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1553,12 +1755,12 @@ Stores frames internally for later access.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioconfig.CONFIGFile.readInMols">
-<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioconfig.CONFIGFile.readInMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inp_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.ioconfig.CONFIGFile.readInMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.ioconfig.CONFIGFile.writeOutMols">
-<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gbox</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioconfig.CONFIGFile.writeOutMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">writeOutMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.ioconfig.CONFIGFile.writeOutMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1588,7 +1790,7 @@ Stores frames internally for later access.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.ioports.iofield.FIELDFile.readInMols">
-<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rems</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resnames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.ioports.iofield.FIELDFile.readInMols" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">readInMols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inp_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_close</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.ioports.iofield.FIELDFile.readInMols" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">

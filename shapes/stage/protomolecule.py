@@ -337,7 +337,7 @@ class Molecule(AtomSet):
             self.updateRcog(**kwargs)
         return self.rcog
 
-    def applyAtomsPBC(self, abox: list or Vec3 = None) -> None: # centers of mass / geometry
+    def applyAtomsPBC(self, abox: list | Vec3 = None) -> None: # centers of mass / geometry
         """
         **Returns two Vec3 objects:** `self.rvec`, `self.rcog` (COM & COG).
         """
@@ -1206,7 +1206,7 @@ class Molecule(AtomSet):
         # AB: The input for this method is the backbone topology generated upon
         # parsing molecule's SMILES string, i.e. a list of heavy (non-hydrogen) atoms:
         # [ element, { valency: int, charge: int, hatoms: int, cbonds: int, geometry: int,
-        #              isaroma: bool, bonds: [], angles: [], branch: [], rings: [], runits: [] } ) ],
+        #              isaroma: bool, bonds: list, angles: list, branch: list, rings: list, runits: list } ) ],
         # where all lists, except 'angles', are supposed to be correctly filled in.
 
         if self.bonesBnd is not None and len(self.bonesBnd) > 0:  self.bonesBnd = []
@@ -1360,7 +1360,7 @@ class Molecule(AtomSet):
         # AB: The input for this method is the backbone topology generated upon
         # parsing molecule's SMILES string, i.e. a list of heavy (non-hydrogen) atoms:
         # [ element, { valency: int, charge: int, hatoms: int, cbonds: int, geometry: int,
-        #              isaroma: bool, bonds: [], angles: [], branch: [], rings: [], runits: [] } ) ],
+        #              isaroma: bool, bonds: list, angles: list, branch: list, rings: list, runits: list } ) ],
         # where all lists, except 'angles', are supposed to be correctly filled in.
         #
         # The method creates a full list of atoms, including hydrogens, in a similar format

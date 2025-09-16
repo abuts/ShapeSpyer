@@ -261,7 +261,7 @@ class Chemistry(object):
         # Add other components as needed
     }
 
-    def getElement(aname: str = '') -> str or None:
+    def getElement(aname: str = '') -> str | None:
         """
         **Checks** if the input string `aname` corresponds to an element in the periodic table
         based on the first two letters in the atom name (see shapes.basics.mendeleyev.Chemistry)

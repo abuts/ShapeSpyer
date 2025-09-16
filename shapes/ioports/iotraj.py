@@ -47,7 +47,7 @@ from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
 
 
-def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> (tuple, int, int):
+def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> tuple[tuple, int, int]:
     prefxi = prefix + 'i'
     sfmt = prefix + sfmt
     ierr = 0
@@ -512,9 +512,8 @@ class DCDTrajectory(Trajectory):
 
     @cell_params.setter
     def cell_params(self,
-                    cell_pars: CellParameters or
-                               dict or list or
-                               np.ndarray or Vec3 = None) -> None:
+                    cell_pars: CellParameters | dict | list |
+                               np.ndarray | Vec3 = None) -> None:
         """
         Set the unit cell parameters.
         """
@@ -1549,7 +1548,7 @@ class DCDTrajectory(Trajectory):
             "vol": volumes,
         }
 
-    def save_cell_evolution(self, fname: str or Path = '') -> None:
+    def save_cell_evolution(self, fname: str | Path = '') -> None:
         if self._cell_params and self.is_cell_var:
             cell_as, cell_bs, cell_cs, cell_ab, cell_vol = (
                 zip(*[(

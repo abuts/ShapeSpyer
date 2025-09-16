@@ -863,9 +863,8 @@ class DCDFrame(Frame):
 
     @cell_params.setter
     def cell_params(self,
-                    cell_pars: CellParameters or
-                               dict or list or
-                               np.ndarray or Vec3 = None) -> None:
+                    cell_pars: CellParameters | dict | list |
+                               np.ndarray | Vec3 = None) -> None:
         """
         Set the unit cell parameters.
         """

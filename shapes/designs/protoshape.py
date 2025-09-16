@@ -74,12 +74,12 @@ class Ring(object):
         # TODO: refactor (use dict/tuples/lists?)
         self,
         nmols: int = 0,
-        rint: [float, list] = 0.0,
-        dmin: [float, list] = 0.5,
+        rint: list[float, list] = 0.0,
+        dmin: list[float, list] = 0.5,
         ovec: Vec3 = None,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcs: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
     ):
         self.nmols = nmols
         if isinstance(rint,float):
@@ -114,7 +114,7 @@ class Ring(object):
         if self.mols_out is not None:
             del self.mols_out
 
-    def sortMolsInserts(self, mols_order: [] = None, frcs: [] = None):
+    def sortMolsInserts(self, mols_order: list = None, frcs: list = None):
         if mols_order is None or frcs is None:
             print(
                 f"{self.__class__.__name__}.sortMolsInserts(): "
@@ -232,13 +232,13 @@ class Ring(object):
         alpha: float = 0.0,
         theta: float = 0.0,
         nmols: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcs: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
-        mols_order: [] = None,
+        mols_order: list = None,
         be_verbose: bool = False,
     ):
         # , dzmove=0.0):  # for Z-stepping
@@ -458,7 +458,7 @@ class Ring(object):
     def alignMolsTo(
         self,
         tvec=(1.0, 0.0, 0.0),
-        mols_inp: [] = None,
+        mols_inp: list = None,
         is_flatxz=False,
         is_invert=False,
         be_verbose=False,
@@ -477,7 +477,7 @@ class Ring(object):
         self,
         alpha=0.0,
         theta=0.0,
-        mols_inp: [] = None,
+        mols_inp: list = None,
         is_flatxz=False,
         is_invert=False,
         be_verbose=False,
@@ -501,13 +501,13 @@ class Ring(object):
         alpha: float = 0.0,
         theta: float = 0.0,
         nmols: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcs: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
-        mols_order: [] = None,
+        mols_order: list = None,
         be_verbose: bool = False,
     ):
         # , dzmove=0.0):  # for Z-stepping
@@ -785,7 +785,7 @@ class Ball(Ring):
     the distances between neighbour molecules (i.e. `mint` or `mext` atoms) is not constant.
     """
 
-    def __init__(self, isvesicle=False, layers: [] = None, *args, **keys):
+    def __init__(self, isvesicle=False, layers: list = None, *args, **keys):
         super(Ball, self).__init__(*args, **keys)
         self.isvesicle = isvesicle
         if layers is None:
@@ -844,9 +844,9 @@ class Ball(Ring):
         theta: float = 0.0,
         nturns: int = 0,
         nlring: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcl: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
@@ -1066,11 +1066,11 @@ class Ball(Ring):
     def makeRings(
         # TODO: refactor (use dict/tuples/lists?)
         self,
-        rmin: [float, list] = 0.0,
+        rmin: list[float | list] = 0.0,
         nlring: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcl: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcl: list = None,
         fill: str = "rings0",
         is_flatxz: bool = False,
         is_invert: bool = False,
@@ -1400,9 +1400,9 @@ class Ball(Ring):
         self,
         rmin: float = 0.0,
         nmols: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcl: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
@@ -1758,9 +1758,9 @@ class Rod(Ring):
         nlring: int = 0,
         ntcaps: int = 0,
         nturns: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcl: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,
@@ -1946,9 +1946,9 @@ class Rod(Ring):
         nlring: int = 0,
         ntcaps: int = 0,
         nturns: int = 0,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcl: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcl: list = None,
         is_flatxz: bool = False,
         is_invert: bool = False,
         # is_pinned: bool = False,

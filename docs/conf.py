@@ -136,7 +136,7 @@ html_theme_options = {
     'vcs_pageview_mode': '',
     #'style_nav_header_background': 'white',
     #'flyout_display': 'hidden',
-    'display_version': True,
+    #'display_version': True,
     'version_selector': True,
     'language_selector': False, #True,
     # Toc options

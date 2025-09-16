@@ -1,11 +1,10 @@
 import logging
 import os
 import random
-from dataclasses import dataclass
-from typing import List, Union, Optional
+from typing import Union, Optional
+import sys
 
 import numpy as np
-from numpy._core.multiarray import ndarray
 
 from shapes.basics.defaults import (
     FWAV,
@@ -108,8 +107,6 @@ class WriterHandler:
         suffixes: list[str] = []
         s_opts = self.options.shape
 
-        # print(f"\n_construct_shape_suffixes():: s_opts.type = {s_opts.type} "
-        #       f"({s_opts.type.is_smiles}) \n")
 
         if s_opts.type.is_smiles:
         # if (s_opts.lring + s_opts.nmols <
@@ -575,13 +572,13 @@ class StructurePlacer:
             #     but still calculate Rcom and Rcog for entire system
             # rcom = molsys.items[0].getRcom(isupdate=True)
             # rcog = molsys.items[0].getRcog(isupdate=True)
-            # print(f"\n{sname}::main(): MolSys initial Rcom[0] = {rcom}")
-            # print(f"{sname}::main(): MolSys initial Rcog[0] = {rcog}")
+            # logger.info(f"\n{sname}::main(): MolSys initial Rcom[0] = {rcom}")
+            # logger.info(f"{sname}::main(): MolSys initial Rcog[0] = {rcog}")
             # if len(molsys) > 1:
             #     rcom = molsys.items[1].getRcom(isupdate=True)
             #     rcog = molsys.items[1].getRcog(isupdate=True)
-            #     print(f"\n{sname}::main(): MolSys initial Rcom[1] = {rcom}")
-            #     print(f"{sname}::main(): MolSys initial Rcog[1] = {rcog}")
+            #     logger.info(f"\n{sname}::main(): MolSys initial Rcom[1] = {rcom}")
+            #     logger.info(f"{sname}::main(): MolSys initial Rcog[1] = {rcog}")
             rcom, rcog = self.molsys.getRvecs(isupdate=True)
 
         # MS: all distances and box sizes from this point onwards using and reporting
@@ -643,7 +640,7 @@ class StructurePlacer:
                 shift = -Vec3(*list(obox))
             else:
                 shift = Vec3(*rvoff)
-            # print(f"\n{sname}::main(): MolSys will move structure "
+            # logger.info(f"\n{sname}::main(): MolSys will move structure "
             #       f"by offset {np.array(shift)} ...")
         else:
             shift = Vec3()
@@ -977,7 +974,7 @@ class Generator:
                                 arvec=list(vec1),
                             )
                         )
-                        # print(f"{sname}:: Added {self.mols_out[m].items[mlast].items[-1]}")
+                        # logger.info(f"{sname}:: Added {self.mols_out[m].items[mlast].items[-1]}")
                         natms += 1
 
         matms = len(atms_inc)
@@ -1395,7 +1392,7 @@ class Generator:
                         f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n"
                     )
                     # self.mols_out[i][-1].refresh() #updateRvecs()
-                    # print(f"\n{sname}::main(): Refreshed molecule {i} based on SMILES '{smile}' \n"
+                    # logger.info(f"\n{sname}::main(): Refreshed molecule {i} based on SMILES '{smile}' \n"
                     #      f" {self.mols_out[i][-1]}', chemf = '{chemf}', natoms = {len(self.mols_out[i][-1])} ...\n")
                     # sys.exit(0)
             else:
@@ -1491,7 +1488,7 @@ class Generator:
         # rcob = Vec3(*borg)
 
         molsys.moveBy(-self.cell.hbox_vec)
-        print("\nMoved the box to the origin ...\n")
+        logger.info("\nMoved the box to the origin ...\n")
 
         rcom = molsys.items[0].getRcom(isupdate=True)
         rcog = molsys.items[0].getRcog(isupdate=True)
@@ -1573,7 +1570,7 @@ class Generator:
             org = rcog_pbc
 
         molsys.moveBy(-org)
-        print(f"\nMoved COM/COG to the origin by {org} ...\n")
+        logger.info(f"\nMoved COM/COG to the origin by {org} ...\n")
         org = Vec3()
 
         # AB: just a test
@@ -1675,3 +1672,28 @@ class Generator:
 
     def dump_file(self):
         self.writer_handler.write_output(self.mols_out, self.cell)
+
+
+def configure_logging(level=None):
+    logger = logging.getLogger("__main__")
+
+    if logger.hasHandlers() and level is None:
+        logger.debug(f"Logger was already configured: {logger}, {logger.handlers}")
+        return logger
+
+    if not logger.hasHandlers():
+        formatter = logging.Formatter(
+            "{levelname}! {filename}.{funcName}:{lineno}::\n    {message}", style="{"
+        )
+        console_handler = logging.StreamHandler(sys.stdout)
+        console_handler.setFormatter(formatter)
+        console_handler.setLevel(logging.DEBUG)
+        logger.addHandler(console_handler)
+
+    if level is None:
+        level = logging.WARNING
+
+    logger.setLevel(level)
+    logger.debug(f"Logger {logger} was configured with {logger.handlers}")
+
+    return logger

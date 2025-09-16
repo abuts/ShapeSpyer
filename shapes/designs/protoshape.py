@@ -35,6 +35,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+import logging
 import sys
 from math import sqrt, sin, cos
 from numpy import arange, array, dot, random, arccos
@@ -45,6 +46,10 @@ from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 # from shapes.stage.protomoleculeset import MoleculeSet
+
+# from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
+
+logger = logging.getLogger("__main__")
 
 
 class Ring(object):
@@ -89,7 +94,7 @@ class Ring(object):
             self.rint  = rint[0]
             self.rints = rint
         else:
-            print(f"Ring(): Input Rint is not float nor list - FULL STOP!!!")
+            logger.error("Input Rint is not float nor list - FULL STOP!!!")
             sys.exit(1)
 
         if isinstance(dmin,float):
@@ -99,7 +104,7 @@ class Ring(object):
             self.dmin  = dmin[0]
             self.dmins = dmin
         else:
-            print(f"Ring(): Input Dmin is not float nor list - FULL STOP!!!")
+            logger.error("Input Dmin is not float nor list - FULL STOP!!!")
             sys.exit(1)
 
         self.rvorg = ovec
@@ -116,10 +121,9 @@ class Ring(object):
 
     def sortMolsInserts(self, mols_order: [] = None, frcs: [] = None):
         if mols_order is None or frcs is None:
-            print(
-                f"{self.__class__.__name__}.sortMolsInserts(): "
-                f" WARNING! Undefined molecule placement order and/or fractions "
-                f"- sorting is skipped..."
+            logger.warning(
+                "Undefined molecule placement order and/or fractions "
+                "- sorting is skipped..."
             )
             return
         mtot = len(mols_order)
@@ -131,15 +135,14 @@ class Ring(object):
         mols_ins = [int(round(frcd[ms] * mtot)) for ms in range(mspc)]
         ntot = sum(mols_ins)
         nvar = ntot - mtot
-        print(f"{self.__class__.__name__}.sortMolsInserts(0): \n"
-              f"{mols_order}\n"
-              f"{frcs}\n"
-              f"{frcd}\n"
-              f"{float(sum(mols_ins))}\n")
+        logger.debug(f"(0): \n"
+                    f"{mols_order}\n"
+                    f"{frcs}\n"
+                    f"{frcd}\n"
+                    f"{float(sum(mols_ins))}\n")
         ftotN = float(sum(mols_ins))
         frcdN = [float(mols_ins[ms]) / ftotN for ms in range(mspc)]
-        print(
-            f"{self.__class__.__name__}.sortMolsInserts(*): "
+        logger.info(
             f"Check estimated and actual molecule numbers: {ntot} =?= {mtot}\n"
             f"frcd0 = {frcd} -> counts = {mols_ins} -> \nfrcdN = {frcdN}\n "
         )
@@ -158,21 +161,19 @@ class Ring(object):
             # mdiff = max(ndiff)
             # idiff = ndiff.index(mdiff)
             # cdiff = ndiff.count(mdiff)
-            # print(f"{self.__class__.__name__}.sortMolsInserts(*): "
-            #       f"Check ndiff = {ndiff} -> mdiff = {mdiff} -> idiff = {idiff}, cdiff = {cdiff}\n")
+            # logger.info(f"Check ndiff = {ndiff} -> mdiff = {mdiff} -> idiff = {idiff}, cdiff = {cdiff}\n")
 
             mdiff = max(fdiff)
             idiff = fdiff.index(mdiff)
             cdiff = fdiff.count(mdiff)
-            print(
+            logger.debug(
                 f"fdiff = {fdiff} \n"
                 f"mdiff = {mdiff} -> idiff = {idiff} : cdiff = {cdiff}\n"
             )
             if cdiff > 1:
                 idiffs = [ms for ms in range(mspc) if abs(fdiff[ms] - mdiff) < TINY]
                 ndiffs = sum(idiffs)
-                print(
-                    f"{self.__class__.__name__}.sortMolsInserts(*): "
+                logger.debug(
                     f"Check idiffs = {idiffs} -> {len(idiffs)} : {ndiffs}\n"
                 )
                 idiff = idiffs[random.randint(len(idiffs))]
@@ -190,36 +191,36 @@ class Ring(object):
             fdiff = []
             for ms in range(mspc):
                 fdiff.append(abs(frcdN[ms] - frcd[ms]))
-            print(
-                f"{self.__class__.__name__}.sortMolsInserts(*): "
+            logger.debug(
                 f"Check updated and actual molecule numbers: {ntot} =?= {mtot}\n"
-                f"frcdN = {frcdN} <- mols_ins = {mols_ins}\n"
+                f"frcdN = {frcdN} <- mols_ins = {mols_ins }\n"
                 f"fdiff = {fdiff}\n "
             )
         ntot = 0
-        mols_idord = [io for io in range(len(mols_order)) if mols_order[io] < 0]
+        mols_idord = [
+            io for io in range(len(mols_order)) if mols_order[io] < 0
+        ]
         for m in range(mspc):
-            for im in range(mols_ins[m]):
+            for _ in range(mols_ins[m]):
                 ir = random.randint(mtot - ntot)
                 ntot += 1
                 mols_order[mols_idord[ir]] = m
                 mols_idord.pop(ir)
         mins = sum([1 for mo in mols_order if mo > -1])
         if mins != ntot:
-            print(
-                f"{self.__class__.__name__}.sortMolsInserts(): # inserted mols "
-                f"{mins} =?= {ntot} # filled in places"
+            logger.info(
+                f"# inserted mols {mins} =?= {ntot} # filled in places"
             )
-            print(
-                f"{self.__class__.__name__}.sortMolsInserts(): check\n"
+            logger.info(
+                "check\n"
                 f"mols_order = {mols_order} ({mtot})\n"
                 f"mols_ins   = {mols_ins} ({mspc})\n"
             )
             sys.exit(1)
         # else:
-        #     print(f"{self.__class__.__name__}.sortMolsInserts(*): Molecule counts = "
+        #     logger.info(f"Molecule counts = "
         #           f"{mols_ins} ({len(mols_ins)})\n")
-        #     print(f"{self.__class__.__name__}.sortMolsInserts(*): Finished with \n"
+        #     logger.info(f"Finished with \n"
         #           f"mols_order = {mols_order} ({len(mols_order)} =?= {mins})\n"
         #           f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
 
@@ -294,9 +295,9 @@ class Ring(object):
 
         if nmols < 1:
             if self.nmols < 1:
-                print(
-                    f"{self.__class__.__name__}.make(warn): "
-                    f"Max number of molecules in a ring {nmols} too small - reset to 1"
+                logger.warning(
+                    f"Max number of molecules in a ring {nmols} too small - "
+                    "reset to 1"
                 )
                 self.nmols = 1
             nmols = self.nmols
@@ -347,7 +348,7 @@ class Ring(object):
                 ntot = sum([1 for mo in mols_order if mo < 0])
             else:
                 # mols_order = []
-                mols_order = [-1 for m in range(mtot)]
+                mols_order = [-1 for _ in range(mtot)]
                 self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
 
         # dzstp = dzmove / float(nmols)  # Z-step per molecule
@@ -397,7 +398,9 @@ class Ring(object):
             # merely rotate about Z axis
             cosa = cos(aphi)
             sina = sin(aphi)
-            rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
+            rotM = array(
+                [[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]]
+            )
 
             # if is_pinned:
             #     vec1 = mols_inp[m][0].items[0].rvec.arr3() -
@@ -422,8 +425,7 @@ class Ring(object):
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
-                    print(
-                        f"{self.__class__.__name__}.make(warn): "
+                    logger.warning(
                         f"Vector difference upon rotation about Z: ({i}) = {diff}\n"
                     )
                 # add new molecule to the output
@@ -586,8 +588,7 @@ class Ring(object):
 
         if nmols < 1:
             if self.nmols < 1:
-                print(
-                    f"{self.__class__.__name__}.makeNew(warn): "
+                logger.warning(
                     f"Number of molecules in a ring is too small - reset: "
                     f"{self.nmols} -> 1"
                 )
@@ -631,7 +632,7 @@ class Ring(object):
                     mtot = ntot
                 ntot = sum([1 for mo in mols_order if mo < 0])
             else:
-                mols_order = [-1 for m in range(mtot)]
+                mols_order = [-1 for _ in range(mtot)]
                 self.sortMolsInserts(mols_order=mols_order, frcs=frcs)
             # AB: for testing only
             # frcd = [frcs[0]]
@@ -685,7 +686,9 @@ class Ring(object):
             # merely rotate about Z axis
             cosa = cos(aphi)
             sina = sin(aphi)
-            rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
+            rotM = array(
+                [[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]]
+            )
 
             # if is_pinned:
             #     vec1 = mols_inp[m][0].items[0].rvec.arr3() -
@@ -710,8 +713,7 @@ class Ring(object):
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
-                    print(
-                        f"{self.__class__.__name__}.makeNew(warn): "
+                    logger.warning(
                         f"Vector difference upon rotation about Z: ({i}) = {diff}\n"
                     )
                 # add new molecule to the output
@@ -889,7 +891,7 @@ class Ball(Ring):
 
         # if rmin < TINY: rmin = self.rint
         # if nlring < 10:
-        #     print(f"{self.__class__.__name__}.make(ERROR): "
+        #     logger.error(
         #           f"Requested number of molecules on 'equator' {nlring} < 10 (unsupported) "
         #           f"- FULL STOP!!!")
         #     sys.exit(1)
@@ -917,17 +919,15 @@ class Ball(Ring):
             # f"{self.lnring} -> {nlring}; Rmin -> {rmin} (adjusted)")
 
         if nlring < 10:
-            print(
-                f"{self.__class__.__name__}.make(ERROR): "
-                f"Requested number of molecules on 'equator' {nlring} < 10 (unsupported) "
-                f"- FULL STOP!!!"
+            logger.error(
+                f"Requested number of molecules on 'equator' {nlring} < 10 (unsupported)"
+                f" - FULL STOP!!!"
             )
             sys.exit(1)
         elif (self.dmin - rmin) > TINY:
             rmin0 = rmin
             rmin = float(nlring) * self.dmin / TwoPi
-            print(
-                f"{self.__class__.__name__}.makeNew(WARN): "
+            logger.warning(
                 f"Internal radius of layer {self.ilayer} Rmin = "
                 f"{rmin0} -> {rmin} based on lring = {nlring}"
             )
@@ -936,18 +936,17 @@ class Ball(Ring):
             nturns = int(nlring / 2) + 1
             # if float(nturns) % 2.0 < TINY: nturns += 1  # make nturns odd
             if nturns < 5:
-                print(
-                    f"{self.__class__.__name__}.make(ERROR): "
-                    f"Requested number of rings (turns) in a ball {nturns} < 5 (unsupported) "
-                    f"- FULL STOP!!!"
+                logger.error(
+                    f"Requested number of rings (turns) in a ball {nturns} < 5 "
+                    f"(unsupported) - FULL STOP!!!"
                 )
                 sys.exit(1)
 
         if self.ilayer > 0:
             if self.ilayer >= self.getLayersN():
-                print(
-                    f"{self.__class__.__name__}.make(info): "
-                    f"Ball is complete with {self.ilayer - 1} =?= {self.getLayersN()} (monolayers)"
+                logger.info(
+                    f"Ball is complete with {self.ilayer - 1} =?= {self.getLayersN()} "
+                    f"(monolayers)"
                 )
                 return
             self.lnring.append(nlring)
@@ -958,15 +957,11 @@ class Ball(Ring):
             self.lturns[0] = nturns
             self.lradii[0] = rmin
 
-        print(
-            f"{self.__class__.__name__}.makeNew(info): "
+        logger.info(
             f"Number of molecules on 'equator':  lring = {nlring} <-> "
             f"Rmin = {rmin}"
         )
-        print(
-            f"{self.__class__.__name__}.makeNew(info): "
-            f"Number of rings (turns) in a ball: turns = {nturns}"
-        )
+        logger.info(f"Number of rings (turns) in a ball: turns = {nturns}")
 
         # initial rotation angles (azimuth/altitude)  [radians]
         alpha = 0.0
@@ -978,9 +973,9 @@ class Ball(Ring):
         # start from the bottom with just one molecule and build up to the top symmetrically if possible
         zsorg = -rmin
         for i in range(nturns):
-            print(
-                f"{self.__class__.__name__}.make(inner): "
-                f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}"
+            logger.debug(
+                f"inner: Placing {i}-th ring of {mmols} mols at zorg = {zsorg},"
+                f" theta = {theta}, rmin = {rminc}"
             )
             Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
                 alpha=alpha,
@@ -1019,8 +1014,8 @@ class Ball(Ring):
                     # mols_inp[m][n].alignBoneToVec(tvec, is_flatxz=is_flatxz, is_invert=is_invert) #, be_verbose=True)
             rbmax = max(rblen)
 
-            print(
-                f"{self.__class__.__name__}.make(outer): rmin = {rmin} "
+            logger.debug(
+                f"outer: rmin = {rmin} "
                 f"+ {rbmax} + {self.dmin} = {rmin + rbmax + self.dmin}"
             )
             rmin = rmin + rbmax + self.dmin
@@ -1041,9 +1036,9 @@ class Ball(Ring):
                     fracs = frcl[1]
 
             for i in range(nturns):
-                print(
-                    f"{self.__class__.__name__}.make(outer): "
-                    f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}"
+                logger.debug(
+                    f"outer: Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
+                    f"theta = {theta}, rmin = {rminc}"
                 )
                 Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
                     alpha=alpha,
@@ -1159,7 +1154,7 @@ class Ball(Ring):
                 rmin = self.rints[0]
                 self.lradii[0] = rmin
             else:
-                print(f"Ball.makeRings(0): Rmin not float nor list - FULL STOP!!!")
+                logger.error("(0): Rmin not float nor list - FULL STOP!!!")
                 sys.exit(1)
             if nlring < 1:
                 nlring = self.lnring[0]
@@ -1182,17 +1177,15 @@ class Ball(Ring):
             #       f"{nring0} -> {nlring} based on Rmin = {rmin}")
             # f"{self.lnring} -> {nlring}; Rmin -> {rmin} (adjusted)")
         if nlring < 10:
-            print(
-                f"{self.__class__.__name__}.make(ERROR): "
-                f"Requested number of molecules on 'equator' {nlring} < 10 (unsupported) "
-                f"- FULL STOP!!!"
+            logger.error(
+                f"Requested number of molecules on 'equator' {nlring} < 10 "
+                f"(unsupported) - FULL STOP!!!"
             )
             sys.exit(1)
         elif (self.dmin - rmin) > TINY:
             rmin0 = rmin
             rmin = float(nlring) * self.dmin / TwoPi
-            print(
-                f"{self.__class__.__name__}.makeNew(WARN): "
+            logger.warning(
                 f"Internal radius of layer {self.ilayer} Rmin = "
                 f"{rmin0} -> {rmin} based on lring = {nlring}"
             )
@@ -1207,9 +1200,9 @@ class Ball(Ring):
 
         if self.ilayer > 0:
             if self.ilayer >= self.getLayersN():
-                print(
-                    f"{self.__class__.__name__}.make(info): "
-                    f"Ball is complete with {self.ilayer} =?= {self.getLayersN()} (monolayers)"
+                logger.info(
+                    f"Ball is complete with {self.ilayer} =?= "
+                    f"{self.getLayersN()} (monolayers)"
                 )
                 return
             self.lnmols.append(nlring)
@@ -1222,18 +1215,14 @@ class Ball(Ring):
             self.lturns[0] = nturns
             self.lradii[0] = rmin
 
-        print(
-            f"{self.__class__.__name__}.makeNew(info): "
+        logger.info(
             f"Number of molecules on 'equator':  lring = {nlring} <-> "
             f"Rmin = {rmin}"
         )
-        print(
-            f"{self.__class__.__name__}.makeNew(info): "
-            f"Number of rings (turns) in a ball: turns = {nturns}"
-        )
-        print(
-            f"{self.__class__.__name__}.makeNew(info): "
-            f"Number of (mono-)layers in a ball: layers = {self.ilayer} / {self.getLayersN()}"
+        logger.info(f"Number of rings (turns) in a ball: turns = {nturns}")
+        logger.info(
+            f"Number of (mono-)layers in a ball: layers = {self.ilayer} / "
+            f"{self.getLayersN()}"
         )
 
         nmols = 0
@@ -1254,17 +1243,14 @@ class Ball(Ring):
             dthet = Pi / float(nturns)
             theta = -PiOver2
             ins = True
-            for mt in range(nturns + 1):
+            for _ in range(nturns + 1):
                 if ins:
                     rminc = rmin * cos(theta)
                     mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
                     nmols += mmols
                 theta += dthet
                 ins = not ins
-        print(
-            f"\n{self.__class__.__name__}.makeNew(info): "
-            f"Estimated molecule number = {nmols}"
-        )
+        logger.info(f"Estimated molecule number = {nmols}")
         self.nmols += nmols
         self.lnmols[-1] = nmols
 
@@ -1298,9 +1284,9 @@ class Ball(Ring):
                 zsorg = rmin * sin(theta * Degs2Rad)
                 rminc = rmin * cos(theta * Degs2Rad)
                 mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
-                print(
-                    f"{self.__class__.__name__}.makeNew(info): "
-                    f"Placing {k}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}"
+                logger.info(
+                    f"Placing {k}-th ring of {mmols} mols at zorg = {zsorg}, "
+                    f"theta = {theta}, rmin = {rminc}"
                 )
                 Ring(rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
                     alpha=alpha,
@@ -1324,9 +1310,9 @@ class Ball(Ring):
                     zsorg = rmin * sin(theta * Degs2Rad)
                     rminc = rmin * cos(theta * Degs2Rad)
                     mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
-                    print(
-                        f"{self.__class__.__name__}.makeNew(info): "
-                        f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, theta = {theta}, rmin = {rminc}"
+                    logger.info(
+                        f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
+                        f"theta = {theta}, rmin = {rminc}"
                     )
                     Ring(
                         rint=rminc, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)
@@ -1362,7 +1348,7 @@ class Ball(Ring):
             # dscl = 1.2 #1.25 #1.5
             # # AB: scaling dmin as a means to reduce the nmols mismatch between layers
             # self.dmin *= dscl
-            # print(f"\n{self.__class__.__name__}.makeNew(info): "
+            # logger.info(
             #       f"Outer layer ({self.ilayer}) rmin -> {rmin} "
             #       f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin}")
             #       #f"+ {rbmax} + {self.dmin} * {dscl} = {rmin + rbmax + self.dmin * dscl}")
@@ -1376,17 +1362,15 @@ class Ball(Ring):
             rmin0 = rmin
             if len(self.rints) < 2:
                 rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
-                print(
-                    f"\n{self.__class__.__name__}.makeRings(info): "
-                    f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
-                    f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+                logger.info(
+                    f"Outer layer ({self.ilayer}) rmin -> ({rmin0} + {rbmax} "
+                    f"+ {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
                 )
             else:
                 rmin = rmin0 + rbmax + self.dmins[0]
-                print(
-                    f"\n{self.__class__.__name__}.makeRings(info): "
-                    f"Outer layer ({self.ilayer}) rmin -> {rmin0} "
-                    f"+ {rbmax} + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
+                logger.info(
+                    f"Outer layer ({self.ilayer}) rmin -> {rmin0} + {rbmax}"
+                    f" + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
                 )
 
             self.makeRings(
@@ -1458,7 +1442,7 @@ class Ball(Ring):
                 rmin = self.rints[0]
                 self.lradii[0] = rmin
             else:
-                print(f"Ball.makeRings(0): Rmin not float nor list - FULL STOP!!!")
+                logger.error("(0): Rmin not float nor list - FULL STOP!!!")
                 sys.exit(1)
 
         if len(self.dmins) > 1:
@@ -1472,32 +1456,25 @@ class Ball(Ring):
             isnew = True
             nmols0 = nmols
             nmols = int(TINY + 3.04 * Pi * rmin**2 / self.dmin**2)
-            print(
-                f"{self.__class__.__name__}.makeFibo(warn): "
-                f"Estimated number of molecules for 'ball' of Rmin = {rmin} : {nmols0} -> {nmols}"
+            logger.warning(
+                f"Estimated number of molecules for 'ball' of Rmin = {rmin} : "
+                f"{nmols0} -> {nmols}"
             )
-
         if nmols < 10:
-            print(
-                f"{self.__class__.__name__}.make(ERROR): "
-                f"Requested number of molecules for 'ball' {nmols} < 10 (unsupported) "
-                f"- FULL STOP!!!"
+            logger.error(
+                f"Requested number of molecules for 'ball' {nmols} < 10 "
+                f"(unsupported) - FULL STOP!!!"
             )
             sys.exit(1)
         elif (self.dmin - rmin) > TINY:
             rmin0 = rmin
             rmin = sqrt(self.dmin**2 * float(nmols) / (3.05 * Pi))
-            print(
-                f"{self.__class__.__name__}.makeNew(WARN): "
+            logger.warning(
                 f"Internal radius of layer {self.ilayer} Rmin = "
                 f"{rmin0} -> {rmin} based on nmols = {nmols}"
             )
-
         if not isnew:
-            print(
-                f"{self.__class__.__name__}.makeFibo(info): "
-                f"Requested number of molecules for 'ball' = {nmols}"
-            )
+            logger.info(f"Requested number of molecules for 'ball' = {nmols}")
 
         if self.ilayer > 0:
             self.lnmols.append(nmols)
@@ -1617,7 +1594,9 @@ class Ball(Ring):
                     vec0 += array([cosa * cost * dr, sina * cost * dr, sint * dr])
 
             # merely rotate about Z axis
-            rotM = array([[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]])
+            rotM = array(
+                [[cosa, -sina, 0.0], [sina, cosa, 0.0], [0.0, 0.0, 1.0]]
+            )
 
             matms = len(mols_inp[m][0].items)
             for i in range(matms):
@@ -1629,8 +1608,7 @@ class Ball(Ring):
                 # check the norm of the rotated vector for consistency
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
-                    print(
-                        f"{self.__class__.__name__}.makeFibo(warn): "
+                    logger.warning(
                         f"Vector difference upon rotation about Z: ({i}) = {diff}\n"
                     )
                 # add new molecule to the output
@@ -1649,7 +1627,7 @@ class Ball(Ring):
         # if 0.0 in dRange:
         #     izero = dRange.index(0.0)
         # if izero > -1:
-        #     print(f"\n{self.__class__.__name__}.makeFibo(warn): Found {dRange[izero]} distance "
+        #     logger.warning(f"\nFound {dRange[izero]} distance "
         #           f"for molecule pair {izero}!!!")
         # else:
 
@@ -1662,7 +1640,7 @@ class Ball(Ring):
         # rmin1 = rmin  # * self.dmin / minSep
         # #self.rint = rmin1
 
-        # print(f"\n{self.__class__.__name__}.makeFibo({nmols}): "
+        # logger.debug(f"\n({nmols}): "
         #       f"Rmin = {rmin:.5f} ~> {rmin1:.5f}\n"
         #       f"Distances = {minSep} ({minIdx}) ~ {maxSep} ({maxIdx})")
 
@@ -1686,17 +1664,15 @@ class Ball(Ring):
             rmin0 = rmin
             if len(self.rints) < 2:
                 rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
-                print(
-                    f"\n{self.__class__.__name__}.makeFibo(info): "
-                    f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
-                    f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+                logger.info(
+                    f"Outer layer ({self.ilayer}) rmin -> ({rmin0} + {rbmax} "
+                    f"+ {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
                 )
             else:
                 rmin = rmin0 + rbmax + self.dmins[0]
-                print(
-                    f"\n{self.__class__.__name__}.makeFibo(info): "
-                    f"Outer layer ({self.ilayer}) rmin -> {rmin0} "
-                    f"+ {rbmax} + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
+                logger.info(
+                    f"Outer layer ({self.ilayer}) rmin -> {rmin0} + {rbmax} "
+                    f"+ {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
                 )
 
             # self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
@@ -1803,9 +1779,9 @@ class Rod(Ring):
         # use the initial values of self in case the input is irrelevant
         if nlring < 10:
             if self.lnring < 10:
-                print(
-                    f"{self.__class__.__name__}.make(warn): "
-                    f"Max number of molecules per ring in a rod {nlring} too small - reset to 10"
+                logger.warning(
+                    f"Max number of molecules per ring in a rod {nlring} too "
+                    "small - reset to 10"
                 )
                 self.lnring = 10
             nlring = self.lnring
@@ -1818,9 +1794,9 @@ class Rod(Ring):
                 if float(ntcaps) % 2.0 < TINY:
                     # ensure ntcaps is odd
                     ntcaps += 1
-                print(
-                    f"{self.__class__.__name__}.make(warn): "
-                    f"Number of turns per cap in a rod {self.ntcaps} too small - reset to {ntcaps}"
+                logger.warning(
+                    f"Number of turns per cap in a rod {self.ntcaps} too small"
+                    f" - reset to {ntcaps}"
                 )
                 self.ntcaps = ntcaps
             else:
@@ -1830,8 +1806,7 @@ class Rod(Ring):
 
         if nturns < 1:
             if self.nturns < 1:
-                print(
-                    f"{self.__class__.__name__}.make(warn): "
+                logger.warning(
                     f"Number of rings in a rod {nturns} too small - reset to 1"
                 )
                 self.nturns = 1
@@ -1864,9 +1839,8 @@ class Rod(Ring):
         rminc = 0.0
         mmols = 1
         for i in range(int((ntcaps - 1) / 2)):  # -1):
-            print(
-                f"{self.__class__.__name__}.make(cap1): "
-                f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
+            logger.info(
+                f"(cap1): Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                 f"theta = {theta}, rmin = {rminc}"
             )
             dzorg = rmin * sin((theta + dthet) * Degs2Rad)
@@ -1887,9 +1861,8 @@ class Rod(Ring):
 
         # create a cylinder in the middle
         for i in range(nturns):  # -1):
-            print(
-                f"{self.__class__.__name__}.make(tube): "
-                f"Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
+            logger.info(
+                f"(tube): Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
                 f"theta = {theta}, rmin = {rmin}"
             )
             Ring(rint=rmin, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).make(
@@ -1913,9 +1886,8 @@ class Rod(Ring):
         rminc = rmin * cos(theta * Degs2Rad)
         mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
         for i in range(int((ntcaps - 1) / 2)):  # -1):
-            print(
-                f"{self.__class__.__name__}.make(cap2): "
-                f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
+            logger.info(
+                f"(cap2): Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                 f"theta = {theta}, rmin = {rminc}"
             )
             dzorg = rmin * sin((theta + dthet) * Degs2Rad)
@@ -1993,9 +1965,9 @@ class Rod(Ring):
         # use the initial values of self in case the input is irrelevant
         if nlring < 10:
             if self.lnring < 10:
-                print(
-                    f"{self.__class__.__name__}.makeNew(warn): "
-                    f"Max number of molecules per ring in a rod {nlring} too small - reset to 10"
+                logger.warning(
+                    f"Max number of molecules per ring in a rod {nlring} too "
+                    "small - reset to 10"
                 )
                 self.lnring = 10
             nlring = self.lnring
@@ -2007,9 +1979,9 @@ class Rod(Ring):
                 ntcaps = int(nlring / 2) + 1
                 if float(ntcaps) % 2.0 < TINY:
                     ntcaps += 1  # ensure ntcaps is odd
-                print(
-                    f"{self.__class__.__name__}.makeNew(warn): "
-                    f"Number of turns in rod caps {self.ntcaps} too small - reset to {ntcaps-1}"
+                logger.warning(
+                    f"Number of turns per cap in a rod {self.ntcaps} too small"
+                    f" - reset to {ntcaps}"
                 )
                 self.ntcaps = ntcaps
             else:
@@ -2019,8 +1991,7 @@ class Rod(Ring):
 
         if nturns < 1:
             if self.nturns < 1:
-                print(
-                    f"{self.__class__.__name__}.makeNew(warn): "
+                logger.warning(
                     f"Number of rings in a rod {nturns} too small - reset to 1"
                 )
                 self.nturns = 1
@@ -2061,8 +2032,9 @@ class Rod(Ring):
             ntmol = 2*nmols
             mmols = nturns * int(TINY + TwoPiOverDmin * rmin)
             nmols += nmols + mmols
-            print(f"\n{self.__class__.__name__}.makeNew(info): "
-                  f"Estimated molecule number in the rod = {nmols} = {ntmol} + {mmols}")
+            logger.info(
+                f"Estimated molecule number in the rod = {nmols} = {ntmol} + {mmols}"
+            )
             self.nmols += nmols
             # self.lnmols[-1] = nmols
 
@@ -2088,9 +2060,8 @@ class Rod(Ring):
         rminc = 0.0
         mmols = 1
         for i in range(ntcap):
-            print(
-                f"{self.__class__.__name__}.makeNew(cap1): "
-                f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
+            logger.info(
+                f"(cap1): Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                 f"theta = {theta}, rmin = {rminc}"
             )
             dzorg = rmin * sin((theta + dthet) * Degs2Rad)
@@ -2113,9 +2084,8 @@ class Rod(Ring):
         mmols = int(TINY + TwoPiOverDmin * rmin)
         # create a cylinder in the middle
         for i in range(nturns):
-            print(
-                f"{self.__class__.__name__}.makeNew(tube): "
-                f"Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
+            logger.info(
+                f"(tube): Placing {i}-th ring of {nlring} mols at zorg = {zsorg}, "
                 f"theta = {theta}, rmin = {rmin}"
             )
             Ring(rint=rmin, dmin=self.dmin, ovec=Vec3(0.0, 0.0, zsorg)).makeNew(
@@ -2139,9 +2109,8 @@ class Rod(Ring):
         rminc = rmin * cos(theta * Degs2Rad)
         mmols = 1 if rminc < TINY else int(TINY + TwoPiOverDmin * rminc)
         for i in range(ntcap):
-            print(
-                f"{self.__class__.__name__}.makeNew(cap2): "
-                f"Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
+            logger.info(
+                f"(cap2): Placing {i}-th ring of {mmols} mols at zorg = {zsorg}, "
                 f"theta = {theta}, rmin = {rminc}"
             )
             dzorg = rmin * sin((theta + dthet) * Degs2Rad)

@@ -96,6 +96,7 @@ import yaml
 import math
 from fractions import Fraction
 import os
+import logging
 import sys
 import shutil
 import numpy as np
@@ -104,6 +105,9 @@ import itertools
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 @timing
@@ -171,7 +175,7 @@ def read_config(filename):
         nsyst = (len(content) - headersize) // (levcfg+2)
     
         if nbeads>0 and nbeads!=nsyst:
-            print("WARNING: Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
+            logger.warning("Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
     
     # read in particle data
     
@@ -212,7 +216,7 @@ def read_config(filename):
             dimz = L[2]
 
     except FileNotFoundError:
-        print("ERROR: Cannot open CONFIG file")
+        logger.error("Cannot open CONFIG file")
     
     return calcname, levcfg, incom, dimx, dimy, dimz, particledata
     
@@ -502,7 +506,7 @@ def read_field(filename):
                     break
 
     except FileNotFoundError:
-        print("ERROR: Cannot open FIELD file")
+        logger.error("Cannot open FIELD file")
 
     return calcname, speciesprop, moleculeprop, interactprop, thermprop
 
@@ -561,11 +565,12 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
+    configure_logging()
 
-    print("\nDL_MESO_DPD System Solvation")
-    print("============================")
-    print("\nSolvating simulation box with molecular structure")
-    print("created using Shapespyer for DPD simulation using DL_MESO\n")
+    logger.info("DL_MESO_DPD System Solvation\n"
+                "============================\n"
+                "Solvating simulation box with molecular structure\n"
+                "created using Shapespyer for DPD simulation using DL_MESO\n")
     
     args = docopt(__doc__)
     yamlfile = args["--yaml"]
@@ -599,7 +604,7 @@ def main():
             if not os.path.isfile(confin):
                 confin = None
         except FileNotFoundError:
-            print("ERROR: Cannot open/find YAML file")
+            logger.error("Cannot open/find YAML file")
         
     # if CONFIG file exists, read in particle data
     
@@ -610,11 +615,11 @@ def main():
         try:
             calcname, levcfg, incom, dimx, dimy, dimz, particledata = read_config(confin)
         except FileNotFoundError:
-            print("ERROR: Cannot open/find CONFIG file")
+            logger.info("Cannot open/find CONFIG file")
     else:
         sys.exit("ERROR: No input CONFIG file name supplied")
         
-    print("Using structure configuration from file: {0:s}".format(confin))
+    logger.info("Using structure configuration from file: {0:s}".format(confin))
     
     # assuming structure is placed at/around centre of box,
     # find its maximum extent to estimate the minimum volume it can occupy
@@ -639,20 +644,20 @@ def main():
         try:
             calcname, speciesprop, moleculeprop, interactprop, thermprop = read_field(fieldin)
         except FileNotFoundError:
-            print("ERROR: Cannot open/find FIELD file")
+            logger.error("Cannot open/find FIELD file")
     else:
         sys.exit("ERROR: No input FIELD file name supplied")
 
-    print("Using species, molecule and interaction data from file: {0:s}".format(fieldin))
+    logger.info("Using species, molecule and interaction data from file: {0:s}".format(fieldin))
 
     # if have not yet obtained DPD length unit, get it from command line option now
     
     if dpdlen == 0.0:
         dpdlen = float(args["--lscale"])
-    print("DPD length unit = {0:f} nm".format(dpdlen))
+    logger.info("DPD length unit = {0:f} nm".format(dpdlen))
     
-    print("Particle density for simulation = {0:f}".format(rho))
-    print("Minimum distance between structure beads and solvent/counterions = {0:f} ({1:f} nm)".format(rcut, rcut*dpdlen))
+    logger.info("Particle density for simulation = {0:f}".format(rho))
+    logger.info("Minimum distance between structure beads and solvent/counterions = {0:f} ({1:f} nm)".format(rcut, rcut*dpdlen))
 
     # put together species names into list to help find types
     
@@ -661,9 +666,9 @@ def main():
         speciesname.append(speciesprop[i][0])
         
     #print("Total number of beads needed in simulation box = {0:d}".format(nbeads))
-    print("\nNumber of beads provided in structure = {0:d}".format(len(particledata)))
-    print("Original volume of simulation box = {0:f} ({1:f} nm^3)".format(volume0, volume0*dpdlen*dpdlen*dpdlen))
-    print("Minimum possible volume for structure = {0:f} ({1:f} nm^3)\n".format(minvolume, minvolume*dpdlen*dpdlen*dpdlen))
+    logger.info("\nNumber of beads provided in structure = {0:d}".format(len(particledata)))
+    logger.info("Original volume of simulation box = {0:f} ({1:f} nm^3)".format(volume0, volume0*dpdlen*dpdlen*dpdlen))
+    logger.info("Minimum possible volume for structure = {0:f} ({1:f} nm^3)\n".format(minvolume, minvolume*dpdlen*dpdlen*dpdlen))
 
     # work out which molecule is in use in CONFIG file compared
     # with FIELD file, how many there are and whether or not
@@ -671,8 +676,7 @@ def main():
     
     conc0 = 0.0
     conctype = ''
-    print("Contents of structure")
-    print("---------------------")
+    logger.info("Contents of structure\n---------------------")
     molbead = 0
     moltypes = np.zeros(len(particledata), dtype=int)
     molepop = np.zeros(len(moleculeprop), dtype=int)
@@ -708,9 +712,9 @@ def main():
             conctype = moleculeprop[moltyp][0]
         concmax = float(molepop[moltyp]) / (6.02214076e-4*minvolume*(dpdlen**3))
         if molepop[moltyp]>0:
-            print("\n{0:d} molecules of type {1:s} ({2:d} beads each, charge valency {3:f})".format(molepop[moltyp], moleculeprop[moltyp][0], numbead, molcharge))
-            print("Concentration of {0:s} molecules = {1:f} mM/L".format(moleculeprop[moltyp][0], conc))
-            print("Maximum possible concentration of {0:s} molecules = {1:f} mM/L".format(moleculeprop[moltyp][0], concmax))
+            logger.info("{0:d} molecules of type {1:s} ({2:d} beads each, charge valency {3:f})".format(molepop[moltyp], moleculeprop[moltyp][0], numbead, molcharge))
+            logger.info("Concentration of {0:s} molecules = {1:f} mM/L".format(moleculeprop[moltyp][0], conc))
+            logger.info("Maximum possible concentration of {0:s} molecules = {1:f} mM/L".format(moleculeprop[moltyp][0], concmax))
         syscharge += float(molepop[moltyp]) * molcharge
     
     # if not all beads in structure associated with molecule types,
@@ -730,9 +734,9 @@ def main():
                 conctype = speciesname[spec]
             concmax = float(numbead) / (6.02214076e-4*minvolume*(dpdlen**3))
             if numbead>0:
-                print("\n{0:d} beads of type {1:s} (charge valency {2:f})".format(numbead, speciesname[spec], molcharge))
-                print("Concentration of {0:s} beads = {1:f} mM/L".format(speciesname[spec], conc))
-                print("Maximum possible concentration of {0:s} beads = {1:f} mM/L".format(speciesname[spec], concmax))
+                logger.info("{0:d} beads of type {1:s} (charge valency {2:f})".format(numbead, speciesname[spec], molcharge))
+                logger.info("Concentration of {0:s} beads = {1:f} mM/L".format(speciesname[spec], conc))
+                logger.info("Maximum possible concentration of {0:s} beads = {1:f} mM/L".format(speciesname[spec], concmax))
             syscharge += float(numbead) * molcharge
 
     # based on concentration of first found molecule type and
@@ -746,15 +750,15 @@ def main():
         dimx *= (rescale**(1.0/3.0))
         dimy *= (rescale**(1.0/3.0))
         dimz *= (rescale**(1.0/3.0))
-        print("\nRequired concentration of {0:s} monomers = {1:f} mM/L".format(conctype, molconc))
-        print("Resizing simulation box volume to {0:f} ({1:f} nm^3)".format(volume, volume*(dpdlen**3)))
+        logger.info("Required concentration of {0:s} monomers = {1:f} mM/L".format(conctype, molconc))
+        logger.info("Resizing simulation box volume to {0:f} ({1:f} nm^3)".format(volume, volume*(dpdlen**3)))
         if volume<minvolume:
             sys.exit("ERROR: required simulation box volume lower than minimum possible - concentration too high!")
     else:
         molconc = conc0
         volume = volume0
-        print("\nUsing original concentration of {0:s} monomers = {1:f} mM/L".format(conctype, molconc))
-        print("Not changing simulation box volume!")
+        logger.info("Using original concentration of {0:s} monomers = {1:f} mM/L".format(conctype, molconc))
+        logger.info("Not changing simulation box volume!")
 
     nbeads = math.ceil(rho*volume)
     nsbeads = nbeads - len(particledata)
@@ -765,31 +769,30 @@ def main():
     # added
     
     beadpop = np.zeros(len(speciesprop), dtype=int)
-    print("\nAdding salt to system")
-    print("---------------------")
+    logger.info("Adding salt to system\n---------------------")
 
     if not (cation in speciesname) or not(anion in speciesname):
-        print("\nSalt species not specified: no salt to be added")
+        logger.info("Salt species not specified: no salt to be added")
     else:
         speccation = speciesname.index(cation)
         qica = speciesprop[speccation][2]
         specanion = speciesname.index(anion)
         qian = speciesprop[specanion][2]
-        print("\nSpecified {0:s} as cation (valency: {1:f}), {2:s} as anion (valency: {3:f})".format(cation, qica, anion, qian))
+        logger.info("Specified {0:s} as cation (valency: {1:f}), {2:s} as anion (valency: {3:f})".format(cation, qica, anion, qian))
         if qica<=0.0 or qian>=0.0:
-            print("Cation and/or anion have inappropriate charge valencies: no salt to be added")
+            logger.info("Cation and/or anion have inappropriate charge valencies: no salt to be added")
         else:
             ratio = Fraction(-qica/qian).limit_denominator()
             numcat = ratio.numerator
             numan = ratio.denominator
-            print("Salt defined as {0:d} bead(s) of {1:s} and {2:d} bead(s) of {3:s}".format(numcat, cation, numan, anion))
+            logger.info("Salt defined as {0:d} bead(s) of {1:s} and {2:d} bead(s) of {3:s}".format(numcat, cation, numan, anion))
             if saltconc==0.0:
                 saltconc = molconc
-                print("No salt concentration specified - setting equal to molecule concentration = {0:f} mM/L".format(saltconc))
+                logger.info("No salt concentration specified - setting equal to molecule concentration = {0:f} mM/L".format(saltconc))
             else:
-                print("Using specified salt concentration = {0:f} nM/L".format(saltconc))
+                logger.info("Using specified salt concentration = {0:f} nM/L".format(saltconc))
             numsalt = int(6.02214076e-4*saltconc*volume*(dpdlen**3)+0.5)
-            print("Adding {0:d} salt groups to system ({1:d} beads of {2:s}, {3:d} beads of {4:s})".format(numsalt, numcat*numsalt, cation, numan*numsalt, anion))
+            logger.info("Adding {0:d} salt groups to system ({1:d} beads of {2:s}, {3:d} beads of {4:s})".format(numsalt, numcat*numsalt, cation, numan*numsalt, anion))
             beadpop[speccation] += numcat*numsalt
             beadpop[specanion] += numan*numsalt
             nsbeads -= (numcat+numan)*numsalt
@@ -797,16 +800,16 @@ def main():
     
     # work out how many counterion beads needed to balance out charges
 
-    print("\nAdding solvent (and counterion) beads to system")
-    print("-----------------------------------------------")
+    logger.info("Adding solvent (and counterion) beads to system\n"
+                "-----------------------------------------------")
 
     if syscharge != 0.0:
-        print("\nNeed to include counterions to balance out system charge ({0:f})".format(syscharge))
+        logger.info("Need to include counterions to balance out system charge ({0:f})".format(syscharge))
         if cion == None or cion not in speciesname:
-            print("Available particle species for counterions:")
+            logger.info("Available particle species for counterions:")
             for spec in range(len(speciesname)):
                 if speciesprop[spec][2]!=0.0:
-                    print("{0:s} (bead charge valency = {1:f})".format(speciesprop[spec][0], speciesprop[spec][2]))
+                    logger.info("{0:s} (bead charge valency = {1:f})".format(speciesprop[spec][0], speciesprop[spec][2]))
             testspec = ''
             while not (testspec[0:8].rstrip() in speciesname):
                 testspec = input("Enter name of species for counterions: ")
@@ -817,16 +820,16 @@ def main():
         if numcounter<0 or syscharge+qi*float(numcounter) != 0.0:
             sys.exit("ERROR: Cannot balance out molecular charges with selected counterions!")
         else:
-            print("Going to add {0:d} beads of counterions {1:s} to system".format(numcounter, speciesname[spec]))
+            logger.info("Going to add {0:d} beads of counterions {1:s} to system".format(numcounter, speciesname[spec]))
             beadpop[spec] += numcounter
             nsbeads -= numcounter
     
-    print("\nNeed to add solvent beads to complete system")
+    logger.info("Need to add solvent beads to complete system")
     if solv == None or solv not in speciesname:
-        print("Available particle species for solvent:")
+        logger.info("Available particle species for solvent:")
         for spec in range(len(speciesname)):
             if speciesprop[spec][2]==0.0:
-                print("{0:s}".format(speciesprop[spec][0]))
+                logger.info("{0:s}".format(speciesprop[spec][0]))
         testspec = ''
         while not (testspec[0:8].rstrip() in speciesname):
             testspec = input("Enter name of species for solvent: ")
@@ -835,7 +838,7 @@ def main():
     if speciesprop[spec][2] != 0.0:
         sys.exit("ERROR: cannot add charged bead species {0:s} as solvent!".format(speciesname[spec]))
     else:
-        print("Going to add {0:d} beads of solvent {1:s} to system\n".format(nsbeads, speciesname[spec]))
+        logger.info("Going to add {0:d} beads of solvent {1:s} to system\n".format(nsbeads, speciesname[spec]))
         beadpop[spec] += nsbeads
 
     # use system volume and cutoff distance to work out
@@ -868,7 +871,7 @@ def main():
 
     for spec in range(len(beadpop)):
         if beadpop[spec]>0:
-            print("Adding {0:d} beads of {1:s}".format(beadpop[spec], speciesname[spec]))
+            logger.info("Adding {0:d} beads of {1:s}".format(beadpop[spec], speciesname[spec]))
             for i in tqdm(range(beadpop[spec])):
                 tooclose = True
                 while tooclose:
@@ -911,7 +914,7 @@ def main():
     
     fw = open(out+"/CONFIG", "w")
     config_write(fw, calcname, 0, dimx, dimy, dimz, allbeads, 1.0, 1.0, 1.0)
-    print("\nCreated configuration of solvated system in {0:s}".format(out+"/CONFIG"))
+    logger.info("Created configuration of solvated system in {0:s}".format(out+"/CONFIG"))
     
     # put together and write FIELD file
     
@@ -971,9 +974,9 @@ def main():
     sf += "\nCLOSE\n"
     
     open(out+"/FIELD", "w").write(sf)
-    print("Created interaction data for solvated system in {0:s}".format(out+"/FIELD"))
+    logger.info("Created interaction data for solvated system in {0:s}".format(out+"/FIELD"))
     
-    print("\nALL DONE!\n")
+    logger.info("ALL DONE!\n")
 # end of main()
 
 if __name__ == "__main__":

@@ -79,6 +79,7 @@ __version__ = "0.1.7 (Beta)"
 
 from docopt import docopt
 import os
+import logging
 import sys
 import math
 import numpy as np
@@ -88,6 +89,9 @@ import matplotlib.pyplot as plt
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 @timing
@@ -149,7 +153,7 @@ def read_config(filename):
         nsyst = (len(content) - headersize) // (levcfg+2)
     
         if nbeads>0 and nbeads!=nsyst:
-            print("WARNING: Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
+            logger.warning("Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
     
     # read in particle data
     
@@ -190,7 +194,7 @@ def read_config(filename):
             dimz = L[2]
 
     except FileNotFoundError:
-        print("ERROR: Cannot open CONFIG file")
+        logger.error("Cannot open CONFIG file")
     
     return dimx, dimy, dimz, particledata
     
@@ -248,7 +252,7 @@ def read_export_prepare(filename,byteswap):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open export file")
+        logger.error("Cannot open export file")
 
     return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
 
@@ -490,7 +494,7 @@ def read_field(filename):
                     break
 
     except FileNotFoundError:
-        print("ERROR: Cannot open FIELD file")
+        logger.error("Cannot open FIELD file")
 
     return speciesprop, moleculeprop
 
@@ -568,7 +572,7 @@ def read_history_prepare(filename):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open HISTORY file")
+        logger.error("Cannot open HISTORY file")
     
     return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
 
@@ -730,10 +734,11 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
+    configure_logging()
 
-    print("\nDL_MESO_DPD Radii of Gyration Analysis")
-    print("======================================")
-    print("\nCalculates radii of gyration from DL_MESO_DPD simulation results\n")
+    logger.info("DL_MESO_DPD Radii of Gyration Analysis\n"
+                "======================================\n"
+                "Calculates radii of gyration from DL_MESO_DPD simulation results\n")
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -971,11 +976,11 @@ def main():
             if pca:
                 so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
                 if frame % 10 == 0:
-                    print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
+                    logger.debug("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
             else:
                 so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
                 if frame % 10 == 0:
-                    print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
+                    logger.debug("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
             times.append(0.001*time*tscale)
             rg_all.append(rgyr)
             rg_x.append(rgx)
@@ -1061,10 +1066,10 @@ def main():
         # add values to output file and print to screen
         if pca:
             so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
-            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
+            logger.debug("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.001*time*tscale, rgyr, rg1, rg2, rg3))
         else:
             so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.001*time*tscale, rgyr, rgx, rgy, rgz)
-            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
+            logger.debug("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.001*time*tscale, rgyr, rgx, rgy, rgz))
 
     # CONFIG file option: run through simulation initial configuration
 
@@ -1143,15 +1148,15 @@ def main():
         # CONFIG file corresponds to zero time)
         if pca:
             so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}{5:14.7f}{6:14.7f}{7:14.7f}\n'.format(0.0, rgyr, rgx, rgy, rgz, rg1, rg2, rg3)
-            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.0, rgyr, rg1, rg2, rg3))
+            logger.debug("Time = {0:f} ns, r_g = {1:f} nm, r_g,1 = {2:f} nm, r_g,2 = {3:f} nm, r_g,3 = {4:f} nm".format(0.0, rgyr, rg1, rg2, rg3))
         else:
             so += '{0:14.7f}{1:14.7f}{2:14.7f}{3:14.7f}{4:14.7f}\n'.format(0.0, rgyr, rgx, rgy, rgz)
-            print("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.0, rgyr, rgx, rgy, rgz))
+            logger.debug("Time = {0:f} ns, r_g = {1:f} nm, r_g,x = {2:f} nm, r_g,y = {3:f} nm, r_g,z = {4:f} nm".format(0.0, rgyr, rgx, rgy, rgz))
 
     # output resulting radii of gyration to tab-delimited file
 
     open(output,"w").write(so)
-    print("\nRadii of gyration written to {0:s}".format(output))
+    logger.info("\nRadii of gyration written to {0:s}".format(output))
 
     # optionally create PDF of radii of gyration plot
 
@@ -1173,9 +1178,9 @@ def main():
         plt.legend()
         plt.savefig(plotname)
         plt.close()
-        print("Radii of gyration plotted in {0:s}".format(plotname))
+        logger.info("Radii of gyration plotted in {0:s}".format(plotname))
 
-    print("ALL DONE!\n")
+    logger.info("ALL DONE!\n")
 # end of main()
 
 if __name__ == "__main__":

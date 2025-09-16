@@ -38,7 +38,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
 
-
+import logging
 import os
 import struct
 import warnings
@@ -49,6 +49,8 @@ from typing import Tuple, List, Optional
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
+
+logger = logging.getLogger("__main__")
 
 
 @dataclass
@@ -129,15 +131,16 @@ class HISTORYFile(ioFile):
         # Either check extension or name includes 'HISTORY'
 
         if "HISTORY" not in self._fname and (self._ext != ".dlp" and self._ext != ".dlm"):
-            print(
-                f"{self.__class__.__name__}:: Wrong extension '{self._ext}' or file name for HISTORY file '{self._fname}' - FULL STOP!!!"
+            logger.warning(
+                f"Wrong extension '{self._ext}' or file name for HISTORY file"
+                f" '{self._fname}' - FULL STOP!!!"
             )
             sys.exit(1)
 
         if self._fmode not in ["r", "w", "a"]:
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Oops! Unknown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
+            logger.warning(
+                f"Oops! Unknown mode '{self._fmode}' for file '{self._fname}' - "
+                "FULL STOP!!!"
             )
             sys.exit(1)
 
@@ -323,19 +326,19 @@ class HISTORYFile(ioFile):
         """Read and process the entire HISTORY trajectory file."""
         if not self.is_open():
             self.open(fmode="r")
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Ready for reading HISTORY file '{self._fname}' ..."
+            logger.info(
+                f"Ready for reading HISTORY file '{self._fname}' ..."
             )
 
         if not self.is_rmode():
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!"
+            logger.warning(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = "
+                f"{self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!"
             )
             sys.exit(1)
 
-        print(
-            f"{self.__class__.__name__}.read_trajectory(): Reading HISTORY file '{self._fname}' "
+        logger.info(
+            f"Reading HISTORY file '{self._fname}' "
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 
@@ -368,8 +371,8 @@ class HISTORYFile(ioFile):
 
             endcheck = struct.unpack(intread, self.input_file.read(4))[0]
             if (endcheck != HISTORYConstants.EXPECTED_ENDIAN_VALUE):
-                print(
-                    f"{self.__class__.__name__}.read_trajectory(): Oops! Unrecognised endianness "
+                logger.warning(
+                    f"Oops! Unrecognised endianness "
                     f"for reading file '{self._fname}' - FULL STOP!!!"
                 )
                 sys.exit(1)
@@ -380,14 +383,14 @@ class HISTORYFile(ioFile):
 
             self._file_size = struct.unpack(longintread, self.input_file.read(8))[0]
             if (self._file_size > os.path.getsize(self._fname)):
-                print(
-                    f"{self.__class__.__name__}.read_trajectory(): Oops! Actual size of file "
-                    f"'{self._fname}' less than specified value and likely incomplete or corrupted - FULL STOP!!!"
+                logger.warning(
+                    f"Oops! Actual size of file '{self._fname}' less than "
+                    "specified value and likely incomplete or corrupted - FULL STOP!!!"
                 )
             elif (self._file_size < os.path.getsize(self._fname)):
-                print(
-                    f"{self.__class__.__name__}.read_trajectory(): WARNING! Actual size of file "
-                    f"'{self._fname}' greater than specified value - will ignore incomplete frame at end"
+                logger.warning(
+                    f"Actual size of file '{self._fname}' greater than specified "
+                    "value - will ignore incomplete frame at end"
                 )
 
             numframe = struct.unpack(intread, self.input_file.read(4))[0]
@@ -482,8 +485,8 @@ class HISTORYFile(ioFile):
             data = list(map(int, line.split()))
 
             if len(data) != 5:
-                print(
-                    f"{self.__class__.__name__}.read_trajectory(): Oops! Cannot read correct "
+                logger.error(
+                    f"Oops! Cannot read correct "
                     f"information from file '{self._fname}' - FULL STOP!!!"
                 )
                 sys.exit(1)

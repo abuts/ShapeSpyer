@@ -40,6 +40,7 @@ __version__ = "0.2.0 (Beta)"
 
 
 import textwrap
+import logging
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
@@ -50,6 +51,8 @@ import numpy as np
 #import numpy.typing as npt
 import warnings
 import os
+
+logger = logging.getLogger("__main__")
 
 
 @dataclass
@@ -127,16 +130,13 @@ class DCDFile(ioFile):
             DCDFile._warning_shown = True
 
         if self._ext != ".dcd":
-            print(
-                f"{self.__class__.__name__}:: Wrong extension '{self._ext}' for DCD file '{self._fname}' - FULL STOP!!!"
-            )
+            logger.error(f"Wrong extension '{self._ext}' for DCD file '{self._fname}' - "
+                         "FULL STOP!!!")
             sys.exit(1)
 
         if self._fmode not in ["r", "w", "a"]:
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Oops! Unknown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
+            logger.error(f"Oops! Unknown mode '{self._fmode}' "
+                         f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
         self.read_trajectory()
@@ -316,19 +316,17 @@ class DCDFile(ioFile):
         """Read and process the entire DCD trajectory file."""
         if not self.is_open():
             self.open(fmode="r")
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Ready for reading DCD file '{self._fname}' ..."
-            )
+            logger.info(f"Ready for reading DCD file '{self._fname}' ...")
 
         if not self.is_rmode():
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!"
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!"
             )
             sys.exit(1)
 
-        print(
-            f"{self.__class__.__name__}.read_trajectory(): Reading DCD file '{self._fname}' "
+        logger.info(
+            f"Reading DCD file '{self._fname}' "
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 

@@ -3,11 +3,16 @@
 import os
 import subprocess
 import sys
+import logging
+
+from shapes.basics.utils import configure_logging
 
 
 def call_script(script_name: str, *args):
-    if sys.platform == "win32":
-        print("The script is not available on Windows")
+    logger = configure_logging(logging.DEBUG)
+
+    if sys.platform.startswith("win"):
+        logger.error("The script is not available on Windows")
         return
     
     scripts_dir = os.path.dirname(os.path.realpath(__file__))
@@ -18,7 +23,8 @@ def call_script(script_name: str, *args):
         all_args.pop(1)
     all_args.extend(args)
 
-    subprocess.run(all_args)
+    log = subprocess.run(all_args, capture_output=True, text=True)
+    logger.debug(log.stdout)
 
 def gmx_add_ions_solv(*args):
     call_script("gmx-add-ions-solv.bsh", *args)

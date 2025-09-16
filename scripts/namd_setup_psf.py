@@ -44,6 +44,7 @@ __version__ = "0.1.7 (Beta)"
 
 
 import os
+import logging
 from docopt import docopt
 from typing import Dict, List, Tuple, Any
 from collections import defaultdict
@@ -51,6 +52,9 @@ from collections import defaultdict
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 @timing
@@ -242,12 +246,14 @@ def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
 
 @timing
 def main():
+    configure_logging()
+
     args = docopt(__doc__, version="3.0")
     pdb_file = args["--inp"]
     psf_file = args["--out"] or "output.psf"
 
     if not pdb_file:
-        print("ERROR: Cannot open/find PDB file")
+        logger.error("Cannot open/find PDB file")
         return
 
     rtf_files = ["toppar/top_all36_lipid.rtf", "toppar/top_all36_water_ions.rtf"]
@@ -257,7 +263,7 @@ def main():
         residues, atom_masses = parse_rtf(rtf_files)
         write_psf(psf_file, atoms, residues, atom_masses)
     except TypeError:
-        print("ERROR: Please provide an output file name")
+        logger.error("Please provide an output file name")
 # end of main()
 
 if __name__ == "__main__":

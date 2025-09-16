@@ -12,10 +12,13 @@
 
 # system modules (for parsing arguments, options, handling I/O files etc)
 import os, sys, getopt, glob
+import logging
 
 import numpy as np
 #from numpy import exp, log, sin, cos, random
 #import matplotlib.pyplot as plt
+
+from shapes.basics.utils import configure_logging
 
 print("\n##################################################")
 print("#                                                #")
@@ -26,6 +29,8 @@ print("#  Author: Andrey Brukhno (c) 2020-23            #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
+
+logger = logging.getLogger("__main__")
 
 Pi   = np.pi
 TwoPi= 2.0*Pi
@@ -38,7 +43,7 @@ sname = sys.argv[0]
 nargs = len(sys.argv)-1
 
 if nargs < 1:
-   print(sys.argv[0]+": at least one argument is expected - FULL STOP!\n")
+   logger.error(f"{sys.argv[0]}: at least one argument is expected - FULL STOP!\n")
    sys.exit(1)
 
 
@@ -60,12 +65,12 @@ def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid
 
          if is_new :
            if ntot==0 : ntot = len(atms)
-           print("Writing molecule "+str(resid)+resname+" into GRO file '"+fname+"' ...")
+           logger.info(f"Writing molecule {resid}{resname} into GRO file '{fname}' ...")
            fout.write(remark+"\n")
            fout.write(str(ntot)+"\n")
            nlines += 2
          else :
-           print("Appending molecule "+str(resid)+resname+" to GRO file '"+fname+"' ...")
+           logger.info(f"Appending molecule {resid}{resname} to GRO file '{fname}' ...")
 
          for i in range(len(atms)) :
             line = '{:>5}{:<5}{:>5}{:>5}'.format(resid,resname,atms[i],i+start+1)+ \
@@ -80,18 +85,20 @@ def write_mol_gro(fname: str, remark, atms, axyz, box=None, resname='MOL', resid
          # ''.join('{:>8.3f}{:>8.3f}{:>8.3f}'.format(*axyz[i])))
 
    except (IOError, ValueError, EOFError) as err:
-      print("Oops! Could not open or write file '"+fname+"' - FULL STOP!\n")
+      logger.error(f"Oops! Could not open or write file '{fname}' - FULL STOP!\n")
+      logger.exception(err)
       sys.exit(4)
 
-   except: 
+   except Exception as err:
       ierr = 2
-      print("Oops! Unknown error while writing file '"+fname+"' - FULL STOP!\n")
+      logger.error(f"Oops! Unknown error while writing file '{fname}' - FULL STOP!\n")
+      logger.exception(err)
       sys.exit(4)
 
    finally:
       if ierr == 0 :
-         print("File '"+fname+"' successfully written: nlines = "+str(nlines)+ \
-               " & natms = "+str(natms)+" / "+str(natms+start)+"\n")
+         logger.info(f"File '{fname}' successfully written: nlines = {nlines}"
+                     f" & natms = {natms} / {natms+start}\n")
 
    return (ierr==0)
 
@@ -129,12 +136,12 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
 
-        print("Reading GRO file '"+fname+"' ...")
-        print(f"Extracting solvent '{solvname}' molecules of {molatms} atoms "
-              f"within a spherical slice, R = [{rint}, {rout}] ...\n")
+        logger.info(f"Reading GRO file '{fname}' ...")
+        logger.info(f"Extracting solvent '{solvname}' molecules of {molatms} atoms "
+                    f"within a spherical slice, R = [{rint}, {rout}] ...\n")
 
         line = finp.readline().lstrip().rstrip()
-        print("Title: '"+line+"'\n")
+        logger.info(f"Title: '{line}'\n")
         rems.append(line)
 
         line = finp.readline().lstrip().rstrip()
@@ -201,31 +208,33 @@ def read_mol_gro0(fname: str, rems, atms, axyz, box, solvname='SOL', molatms=3, 
            # arrange for abnormal EOF handling
            if nlines != nrems+matms+1 :
               ierr = 1
-              print("Oops! Unexpected EOF or format in '"+fname+"' (line "+ \
-                    str(nlines+1)+") - FULL STOP!\n")
+              logger.error(f"Oops! Unexpected EOF or format in '{fname}' (line "
+                           f"{nlines+1}) - FULL STOP!\n")
               sys.exit(4)
 
         else : # nlines != nrems+1
            ierr = 1
-           print("Oops! Unexpected EOF or empty line in '"+fname+"' (line "+ \
-                 str(nlines+1)+") - FULL STOP!\n")
+           logger.error(f"Oops! Unexpected EOF or empty line in '{fname}' (line "
+                        f"{nlines+1}) - FULL STOP!\n")
            sys.exit(4)
 
-   except (IOError, ValueError, EOFError) as err :
-      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
+   except (IOError, ValueError, EOFError) as err:
+      logger.error(f"Oops! Could not open or read file '{fname}' - FULL STOP!\n")
+      logger.exception(err)
       sys.exit(4)
 
-   except :
+   except Exception as err:
       ierr = 2
-      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
+      logger.error(f"Oops! Unknown error while reading file '{fname}' - FULL STOP!\n")
+      logger.exception(err)
       sys.exit(4)
 
    finally :
       if ierr == 0 :
-         print("File '"+fname+"' successfully read: nlines = "+str(nlines)+ \
-               "; natms = "+str(natms)+" / "+str(molatms)+" = nmols = "+str(natms/molatms)+ \
-               "; Rc(rest) = "+str(np.linalg.norm(ratmb)/float(natmb))+ \
-               " =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
+         logger.info(f"File '{fname}' successfully read: nlines = {nlines}; "
+                     f"natms = {natms} / {molatms} = nmols = {natms/molatms}; "
+                     f"Rc(rest) = {np.linalg.norm(ratmb)/float(natmb)}"
+                     f" =?= {np.linalg.norm(sum(bxyz))/float(len(bxyz))}\n")
 
    return (ierr==0)
 
@@ -244,7 +253,7 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
          if len(rlist) == 3 :
             dshl = rlist[2]
    else:
-      print(f"read_mol_gro(): List of radii is empty: {rlist} - cannot proceed!")
+      logger.error(f"List of radii is empty: {rlist} - cannot proceed!")
       sys.exit(11)
    ierr   = 0
    nlines = 0
@@ -272,12 +281,12 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
 
-        print(f"Reading GRO file '{fname}' ...\n")
-        print(f"Extracting solvent '{sname}' molecules of {molatms} atoms "
-              f"within a spherical slice, R = [{rint}, {rout}] ...\n")
+        logger.info(f"Reading GRO file '{fname}' ...\n")
+        logger.info(f"Extracting solvent '{sname}' molecules of {molatms} atoms "
+                    f"within a spherical slice, R = [{rint}, {rout}] ...\n")
         if len(cnames) > 0:
-           print(f"Also collecting a subset of those found within {dshl} nm "
-                 f"of atoms {anames} on {cnames} solutes (in a cluster)...\n")
+           logger.info(f"Also collecting a subset of those found within {dshl} nm "
+                       f"of atoms {anames} on {cnames} solutes (in a cluster)...\n")
 
         line = finp.readline().lstrip().rstrip()
         #print("Title: '"+line+"'\n")
@@ -388,28 +397,28 @@ def read_mol_gro(fname: str, rems, atms, axyz, atms1, axyz1, box, sname='SOL', m
            # arrange for abnormal EOF handling
            if nlines != nrems+matms+1 :
               ierr = 1
-              print("Oops! Unexpected EOF or format in '"+fname+"' (line "+ \
-                    str(nlines+1)+") - FULL STOP!\n")
+              logger.error(f"Oops! Unexpected EOF or format in '{fname}' (line "
+                           f"{nlines+1}) - FULL STOP!\n")
               sys.exit(4)
 
         else : # nlines != nrems+1
            ierr = 1
-           print("Oops! Unexpected EOF or empty line in '"+fname+"' (line "+ \
+           logger.error("Oops! Unexpected EOF or empty line in '"+fname+"' (line "+ \
                  str(nlines+1)+") - FULL STOP!\n")
            sys.exit(4)
 
    except (IOError, ValueError, EOFError) as err :
-      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
+      logger.error("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    except : 
       ierr = 2
-      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
+      logger.error("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    finally :
       if ierr == 0 :
-         print("File '"+fname+"' successfully read: nlines = "+str(nlines)+ \
+         logger.info("File '"+fname+"' successfully read: nlines = "+str(nlines)+ \
                "; natms = "+str(natms)+" / "+str(molatms)+" = nmols = "+str(natms/molatms)+ \
                "; Rc(rest) = "+str(np.linalg.norm(ratmb)/float(natmb))+ \
                " =?= "+str(np.linalg.norm(sum(bxyz))/float(len(bxyz)))+"\n")
@@ -426,7 +435,7 @@ def read_box_gro(fname: str, box) :
 
    try :
      with open(fname, mode='r', encoding = 'utf-8') as finp :
-        print("Reading GRO (box) file '"+fname+"' ...")
+        logger.info("Reading GRO (box) file '"+fname+"' ...")
         nlines = 1
         line = finp.readline().rstrip()
         lbox = line.split()
@@ -435,17 +444,17 @@ def read_box_gro(fname: str, box) :
         box.append(float(lbox[2]))
 
    except (IOError, ValueError, EOFError) as err :
-      print("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
+      logger.error("Oops! Could not open or read file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    except : 
       ierr = 2
-      print("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
+      logger.error("Oops! Unknown error while reading file '"+fname+"' - FULL STOP!\n")
       sys.exit(4)
 
    finally :
       if ierr == 0 :
-         print("File '"+fname+"' successfully read: nlines = "+str(nlines)+"\n")
+         logger.info("File '"+fname+"' successfully read: nlines = "+str(nlines)+"\n")
 
    return (ierr==0)
 
@@ -468,6 +477,7 @@ def write_out_gro(dfout, rem, gbox, atms, axyz, nmols, matms, res='MOL') :
 ### MAIN ###
 
 def main(argv=sys.argv) :
+   configure_logging()
 
    dinp = '.'
    dout = '.'
@@ -492,7 +502,7 @@ def main(argv=sys.argv) :
       opts, args = getopt.getopt(argv[1:],"h:d:b:i:o:x:s:c:a:n:r:", \
                    ["help","box=","dio=","inp=","out=","ext=","solvent=","nsatm=","cluster=","atoms=","rs="])
    except getopt.GetoptError :
-      print("Try: "+script+" --help\n")
+      logger.error("Try: "+script+" --help\n")
       sys.exit(1)
 
    is_head = False
@@ -593,17 +603,17 @@ def main(argv=sys.argv) :
       elif opt in ("-n", "--nsatm") :
          natmol = max(abs(int(arg.rstrip())),1)
       else :
-        print("Unrecognised option(s): "+arg+"\n")
-        print("Try: "+script+" --help\n")
+        logger.error("Unrecognised option(s): "+arg+"\n")
+        logger.info("Try: "+script+" --help\n")
         sys.exit(1)
 
    iext = finp[-4:]
-   print("Input file extension: '"+iext+"'\n")
+   logger.info("Input file extension: '"+iext+"'\n")
    if (iext not in exts) : # and finp!='CONFIG' :
       if iext[1]=='.' :
-         print("Unsupported input extension: '"+iext+"' [.gro]\n")
+         logger.error("Unsupported input extension: '"+iext+"' [.gro]\n")
       else :
-         print("Unsupported input file-name: '"+finp+"'\n")
+         logger.error("Unsupported input file-name: '"+finp+"'\n")
       sys.exit(2)
    #else :
    #   print("Using input file: '"+finp+"'\n")
@@ -623,10 +633,10 @@ def main(argv=sys.argv) :
    #print("Output file extension: '"+oext+"'\n")
 
    if len(oext)>0 and (oext not in exts) :
-      print("Unsupported output extension: '"+oext+"' [.gro/.xyz/?.pdb; N/A for DL_POLY CONFIG]\n")
+      logger.error("Unsupported output extension: '"+oext+"' [.gro/.xyz/?.pdb; N/A for DL_POLY CONFIG]\n")
       sys.exit(3)
    elif len(oext)<1 and fout!='CONFIG' :
-      print("Unsupported output file-name: '"+fout+"' [no extension => DL_POLY 'CONFIG']\n")
+      logger.error("Unsupported output file-name: '"+fout+"' [no extension => DL_POLY 'CONFIG']\n")
       sys.exit(3)
    #else :
    #   print("Using output file: '"+fout+"' (extension: '"+oext+"')\n")
@@ -652,7 +662,7 @@ def main(argv=sys.argv) :
 
       if os.path.isfile(dfinp) :
 
-         print("Doing: input '"+finp+"' => output '"+fout+"'\n")
+         logger.info("Doing: input '"+finp+"' => output '"+fout+"'\n")
 
          # Reading input for one molecule
 
@@ -664,14 +674,17 @@ def main(argv=sys.argv) :
             #if len(clust) > 0 : #or len(radii) > 1 :
             if len(atoms) > 0 : #or len(radii) > 1 :
 
-               print(f"Solvation analysis for atoms {atoms} in molecular cluster of {clust} species\n")
+               logger.info(f"Solvation analysis for atoms {atoms} in molecular cluster "
+                           f"of {clust} species\n")
 
                if len(atoms) != len(clust):
-                  print(f"Insufficient input for atoms: {atoms} (refer to help) - FULL STOP!\n")
+                  logger.error(f"Insufficient input for atoms: {atoms} (refer to help) "
+                               "- FULL STOP!\n")
                   sys.exit(10)
 
                if len(radii) < 3:
-                  print(f"Insufficient input for radii: {radii} (refer to help) - FULL STOP!\n")
+                  logger.error(f"Insufficient input for radii: {radii} (refer to help) "
+                               "- FULL STOP!\n")
                   sys.exit(11)
 
                read_mol_gro(dfinp, rems_inp, atms_inp, axyz_inp, atms_out, axyz_out, gbox, \
@@ -704,7 +717,7 @@ def main(argv=sys.argv) :
          #elif finp=='CONFIG-MOL' :
             #read_mol_dlp(dfinp, rems_inp, atms_inp, axyz_inp, gbox, resname=resnm)
          else :
-            print("Unrecongnised input format: '"+fout+"' [no extension => DL_POLY CONFIG]\n")
+            logger.error("Unrecongnised input format: '"+fout+"' [no extension => DL_POLY CONFIG]\n")
             sys.exit(2)
 
          if fout[-4:]==sgro :
@@ -743,13 +756,13 @@ def main(argv=sys.argv) :
          #elif fout=='CONFIG' :
          #   print("GRO input '"+finp+"' => DLP output '"+fout+"'\n")
          else :
-            print("Unrecongnised output format: '"+fout+"'\n")
+            logger.error("Unrecongnised output format: '"+fout+"'\n")
             sys.exit(3)
       else :
-         print("input file not found: '{}'".format(dfinp))
+         logger.error("input file not found: '{}'".format(dfinp))
          sys.exit(2)
    else :
-      print("directory not found: '{}'".format(dinp))
+      logger.error("directory not found: '{}'".format(dinp))
       sys.exit(2)
 
 # end of main(argv)

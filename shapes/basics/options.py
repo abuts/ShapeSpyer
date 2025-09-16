@@ -425,7 +425,7 @@ class Layers(ValidatedAttrs):
                 if float(arg) < 0.0 and abs(float(arg) + 1.0) > TINY:
                     raise ValueError("Layers cannot have negative input")
                 else:
-                    print(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
+                    logger.info(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
                     vals[idx] = float(arg)
                     if idx == 2:
                         break
@@ -1272,11 +1272,11 @@ class ShapeOptions(ValidatedAttrs):
         lcavr = len(self._cavr)
         if ldmin == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
-            print(f"NOTE: Resetting Layers -> {new_layers.as_list} "
+            logger.info(f"NOTE: Resetting Layers -> {new_layers.as_list} "
                   f"(due to dmin = {self._dmin} given explicitly)")
         if lcavr == new_layers.quantity > 1:
             new_layers.cavr_scaling = -1.0
-            print(f"NOTE: Resetting Layers -> {new_layers.as_list} "
+            logger.info(f"NOTE: Resetting Layers -> {new_layers.as_list} "
                   f"(due to cavr = {self._cavr} given explicitly)")
         if new_layers.dmin_scaling < 0.0:
             if ldmin != new_layers.quantity:
@@ -2061,7 +2061,6 @@ class OptionsSerDes:
         # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
         other = options.get(keys.OTHER, {})
-        # print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.TYPE):
@@ -2072,7 +2071,6 @@ class OptionsSerDes:
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
         opts.shape.layers = layers
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]

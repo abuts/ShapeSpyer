@@ -1620,7 +1620,7 @@ class OutputOptions:
 
     @property
     def full_path(self) -> str:
-        return os.path.join(self.path, self.file)
+        return os.path.join(self.path, f"{self._base}{self._ext}")
 
     @full_path.setter
     def full_path(self, value: str) -> None:
@@ -1638,25 +1638,34 @@ class OutputOptions:
         self._path = value
 
     @property
-    def file(self) -> str:
+    def file(self) -> Optional[str]:
         # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_'
         # to beginning instead
+        if self.must_add_suffixes:
+            return None
         return f"{self.base}{self.ext}"
 
     @file.setter
-    def file(self, value: str) -> None:
+    def file(self, value: Optional[str]) -> None:
+        if value is None:
+            logger.info("None-value provided for file name in OutputOptions, ignored")
+            return
         if len(value) == 0:
             logger.info("Empty file name provided for OutputOptions, ignored")
             return
 
         self.base, self.ext = os.path.splitext(value)
+        self.must_add_mol_sfx = False
+        self.must_add_shape_sfx = False
 
         logger.info(
             f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
         )
 
     @property
-    def base(self) -> str:
+    def base(self) -> Optional[str]:
+        if not self.must_add_suffixes:
+            return None
         return self._base
 
     @base.setter
@@ -1670,7 +1679,9 @@ class OutputOptions:
         self._base = value
 
     @property
-    def ext(self) -> str:
+    def ext(self) -> Optional[str]:
+        if not self.must_add_suffixes:
+            return None
         if self._ext == SDLP or self._ext == SDLM:
             return ""
         return self._ext

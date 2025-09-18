@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 1: SDS &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>Example 1: GROMACS Workflow for SDS micelles &mdash; shapespyer 0.2.0 (Beta) documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example 2: CTAB" href="example2.html" />
+    <link rel="next" title="Example 2: GROMACS Workflow for CTAB micelles" href="example2.html" />
     <link rel="prev" title="Examples" href="examples.html" /> 
 </head>
 
@@ -50,7 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Example 1: SDS</strong></a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#d-configuration-from-a-smiles-string">0. 3D configuration from a SMILES string</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-ring">1. Generating a ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-ball">2. Generating a ball</a></li>
@@ -64,8 +64,9 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: CTAB</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>DL_MESO DPD Workflow Example 1: SDS</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -83,21 +84,27 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active"><strong>Example 1: SDS</strong></li>
+      <li class="breadcrumb-item active"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/example1.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="examples.html" class="btn btn-neutral float-left" title="Examples" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example2.html" class="btn btn-neutral float-right" title="Example 2: CTAB" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example2.html" class="btn btn-neutral float-right" title="Example 2: GROMACS Workflow for CTAB micelles" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="example-1-sds">
-<span id="sds"></span><h1><strong>Example 1: SDS</strong><a class="headerlink" href="#example-1-sds" title="Link to this heading"></a></h1>
+  <section id="example-1-gromacs-workflow-for-sds-micelles">
+<span id="sds-gro"></span><h1><strong>Example 1: GROMACS Workflow for SDS micelles</strong><a class="headerlink" href="#example-1-gromacs-workflow-for-sds-micelles" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Interactive Jupyter notebooks</strong> for this example can be found in <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/SDS</span></code>.
+In case the user alters and/or breaks the code in iPython code blocks, <strong>reference HTML pages</strong>
+can be found in the same folder or here: <a class="reference external" href="./SDS_Tutorial_1w.html">Part1</a> and <a class="reference external" href="./SDS_Tutorial_2w.html">Part2</a></p>
+</div>
 <p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/SDS</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/SDS
 $ ls inp

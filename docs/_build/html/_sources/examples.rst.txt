@@ -43,37 +43,6 @@ covering the following tasks:
 6. Staged equilibration and production runs followed by structure and solution analyses
 
 
-Examples' (sub)directory structure
-----------------------------------
-
-Each case study is self-contained and resides in its own subdirectory wherein the user will 
-find the following (or similar) subdirectories:
-
-'**inp**' containing the required input files:
-
-- ``*.sml`` - SMILES strings (e.g. ``smiles.sml``)
-- ``*.gro`` - molecule 3D coordinates (e.g. ``SDS-single.gro``)
-
-'**ref-out**' containing sample output files generated based on inputs in '**inp**' directory
-
-'**usr-equil**' where user can run a relatively short equilibration on pre-generated structures
-
-'**ref-equil**' containing reference files to compare with
-
-'**ref-equil/toppar**' providing Gromacs-formatted files that define topologies (``<species>.itp``),
-force-fields (``forcefield.itp``) and MD simulation parameters (``equil*.mdp``), 
-but also seeding coordinate files for ionic species (``single_ion*.gro``).
-
-
-The workflow is illustrated with test-bed case studies on surfactants in aqueous solution.
-
-**Example1:** :doc:`SDS <example1>`
-
-**Example2:** :doc:`CTAB <example2>`
-
-**Example3:** :doc:`mixed SDS-CTAB <example3>`
-
-
 Usage patterns
 --------------
 
@@ -119,3 +88,53 @@ the following file naming convention:
   file extension (e.g. '.gro' or '.pdb') is given, then the string that follows option
   ``-o`` (``--out``) is considered as *base name* for the output, which will be appended
   by a number of suffixes, reflecting any non-default parameter values used.
+  
+  
+Examples' (sub)directory structure
+----------------------------------
+
+Each case study is self-contained and resides in its own subdirectory wherein the user will 
+find the following (or similar) subdirectories:
+
+'**inp**' containing the required input files:
+
+- ``*.sml`` - SMILES strings (e.g. ``smiles.sml``)
+- ``*.gro`` - molecule 3D coordinates (e.g. ``SDS-single.gro``)
+
+'**ref-out**' containing sample output files generated based on inputs in '**inp**' directory
+
+'**usr-equil**' where user can run a relatively short equilibration on pre-generated structures
+
+'**ref-equil**' containing reference files to compare with
+
+'**ref-equil/toppar**' providing Gromacs-formatted files that define topologies (``<species>.itp``),
+force-fields (``forcefield.itp``) and MD simulation parameters (``equil*.mdp``), 
+but also seeding coordinate files for ionic species (``single_ion*.gro``).
+
+
+GROMACS (MD) workflow
+---------------------
+
+Test-bed case studies are provided for surfactants in aqueous solution:
+
+- **Example 1:** :doc:`SDS-GRO <example1>`
+
+- **Example 2:** :doc:`CTAB-GRO <example2>`
+
+- **Example 3:** :doc:`SDS-CTAB-GRO <example3>`
+
+NAMD workflow
+-------------
+
+Test-bed case study is provided for POPC bilayer in aqueous solution:
+
+- **Example 4:** :doc:`POPC-NAMD <example4-namd>`
+
+
+DL_MESO (DPD) workflow
+----------------------
+
+Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:
+
+- **Example1:** :doc:`SDS-DPD <example1-dpd>`
+

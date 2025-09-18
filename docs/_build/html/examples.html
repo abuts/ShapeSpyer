@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example 1: SDS" href="example1.html" />
+    <link rel="next" title="Example 1: GROMACS Workflow for SDS micelles" href="example1.html" />
     <link rel="prev" title="shape" href="shape.html" /> 
 </head>
 
@@ -52,14 +52,19 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Examples</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#exemplar-workflow-tasks">Exemplar workflow tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#usage-patterns">Usage patterns</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gromacs-md-workflow">GROMACS (MD) workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: SDS</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: CTAB</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -83,7 +88,7 @@
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
         <a href="shape.html" class="btn btn-neutral float-left" title="shape" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="example1.html" class="btn btn-neutral float-right" title="Example 1: SDS" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="example1.html" class="btn btn-neutral float-right" title="Example 1: GROMACS Workflow for SDS micelles" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -121,26 +126,6 @@ covering the following tasks:</p>
 <li><p>Placing previously generated structures on a lattice</p></li>
 <li><p>Staged equilibration and production runs followed by structure and solution analyses</p></li>
 </ol>
-</section>
-<section id="examples-sub-directory-structure">
-<h2>Examples’ (sub)directory structure<a class="headerlink" href="#examples-sub-directory-structure" title="Link to this heading"></a></h2>
-<p>Each case study is self-contained and resides in its own subdirectory wherein the user will
-find the following (or similar) subdirectories:</p>
-<p>‘<strong>inp</strong>’ containing the required input files:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">*.sml</span></code> - SMILES strings (e.g. <code class="docutils literal notranslate"><span class="pre">smiles.sml</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">*.gro</span></code> - molecule 3D coordinates (e.g. <code class="docutils literal notranslate"><span class="pre">SDS-single.gro</span></code>)</p></li>
-</ul>
-<p>‘<strong>ref-out</strong>’ containing sample output files generated based on inputs in ‘<strong>inp</strong>’ directory</p>
-<p>‘<strong>usr-equil</strong>’ where user can run a relatively short equilibration on pre-generated structures</p>
-<p>‘<strong>ref-equil</strong>’ containing reference files to compare with</p>
-<p>‘<strong>ref-equil/toppar</strong>’ providing Gromacs-formatted files that define topologies (<code class="docutils literal notranslate"><span class="pre">&lt;species&gt;.itp</span></code>),
-force-fields (<code class="docutils literal notranslate"><span class="pre">forcefield.itp</span></code>) and MD simulation parameters (<code class="docutils literal notranslate"><span class="pre">equil*.mdp</span></code>),
-but also seeding coordinate files for ionic species (<code class="docutils literal notranslate"><span class="pre">single_ion*.gro</span></code>).</p>
-<p>The workflow is illustrated with test-bed case studies on surfactants in aqueous solution.</p>
-<p><strong>Example1:</strong> <a class="reference internal" href="example1.html"><span class="doc">SDS</span></a></p>
-<p><strong>Example2:</strong> <a class="reference internal" href="example2.html"><span class="doc">CTAB</span></a></p>
-<p><strong>Example3:</strong> <a class="reference internal" href="example3.html"><span class="doc">mixed SDS-CTAB</span></a></p>
 </section>
 <section id="usage-patterns">
 <h2>Usage patterns<a class="headerlink" href="#usage-patterns" title="Link to this heading"></a></h2>
@@ -180,6 +165,45 @@ have no effect on the output file name.</p></li>
 file extension (e.g. ‘.gro’ or ‘.pdb’) is given, then the string that follows option
 <code class="docutils literal notranslate"><span class="pre">-o</span></code> (<code class="docutils literal notranslate"><span class="pre">--out</span></code>) is considered as <em>base name</em> for the output, which will be appended
 by a number of suffixes, reflecting any non-default parameter values used.</p></li>
+</ul>
+</section>
+<section id="examples-sub-directory-structure">
+<h2>Examples’ (sub)directory structure<a class="headerlink" href="#examples-sub-directory-structure" title="Link to this heading"></a></h2>
+<p>Each case study is self-contained and resides in its own subdirectory wherein the user will
+find the following (or similar) subdirectories:</p>
+<p>‘<strong>inp</strong>’ containing the required input files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*.sml</span></code> - SMILES strings (e.g. <code class="docutils literal notranslate"><span class="pre">smiles.sml</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*.gro</span></code> - molecule 3D coordinates (e.g. <code class="docutils literal notranslate"><span class="pre">SDS-single.gro</span></code>)</p></li>
+</ul>
+<p>‘<strong>ref-out</strong>’ containing sample output files generated based on inputs in ‘<strong>inp</strong>’ directory</p>
+<p>‘<strong>usr-equil</strong>’ where user can run a relatively short equilibration on pre-generated structures</p>
+<p>‘<strong>ref-equil</strong>’ containing reference files to compare with</p>
+<p>‘<strong>ref-equil/toppar</strong>’ providing Gromacs-formatted files that define topologies (<code class="docutils literal notranslate"><span class="pre">&lt;species&gt;.itp</span></code>),
+force-fields (<code class="docutils literal notranslate"><span class="pre">forcefield.itp</span></code>) and MD simulation parameters (<code class="docutils literal notranslate"><span class="pre">equil*.mdp</span></code>),
+but also seeding coordinate files for ionic species (<code class="docutils literal notranslate"><span class="pre">single_ion*.gro</span></code>).</p>
+</section>
+<section id="gromacs-md-workflow">
+<h2>GROMACS (MD) workflow<a class="headerlink" href="#gromacs-md-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case studies are provided for surfactants in aqueous solution:</p>
+<ul class="simple">
+<li><p><strong>Example 1:</strong> <a class="reference internal" href="example1.html"><span class="doc">SDS-GRO</span></a></p></li>
+<li><p><strong>Example 2:</strong> <a class="reference internal" href="example2.html"><span class="doc">CTAB-GRO</span></a></p></li>
+<li><p><strong>Example 3:</strong> <a class="reference internal" href="example3.html"><span class="doc">SDS-CTAB-GRO</span></a></p></li>
+</ul>
+</section>
+<section id="namd-workflow">
+<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
+<ul class="simple">
+<li><p><strong>Example 4:</strong> <a class="reference internal" href="example4-namd.html"><span class="doc">POPC-NAMD</span></a></p></li>
+</ul>
+</section>
+<section id="dl-meso-dpd-workflow">
+<h2>DL_MESO (DPD) workflow<a class="headerlink" href="#dl-meso-dpd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:</p>
+<ul class="simple">
+<li><p><strong>Example1:</strong> <a class="reference internal" href="example1-dpd.html"><span class="doc">SDS-DPD</span></a></p></li>
 </ul>
 </section>
 </section>

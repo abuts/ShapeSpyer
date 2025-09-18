@@ -49,9 +49,11 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: SDS</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: CTAB</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -93,110 +95,60 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#prerequisites">Prerequisites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#package-management-with-uv">Package management with <cite>uv</cite></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="installation.html#environment-setup">Environment setup</a></li>
-<li class="toctree-l3"><a class="reference internal" href="installation.html#installation-of-tools">Installation of tools</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#package-management-with-uv">Package management with <cite>uv</cite></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="workflow.html#simulation-setup">Simulation setup</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="workflow.html#generating-the-initial-structure-with-shape">Generating the initial structure with <strong>shape</strong></a></li>
-<li class="toctree-l3"><a class="reference internal" href="workflow.html#adding-small-ionic-species-and-water">Adding small ionic species and water</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="workflow.html#simulation-setup">Simulation setup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflow.html#equilibration-stage">Equilibration stage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflow.html#post-processing-analyses">Post-processing / analyses</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="shape.html#usage">Usage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="shape.html#notation"><em>Notation</em></a></li>
-<li class="toctree-l3"><a class="reference internal" href="shape.html#options"><em>Options</em></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="shape.html#usage">Usage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="shape.html#help">Help</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="examples.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples.html#exemplar-workflow-tasks">Exemplar workflow tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples.html#usage-patterns">Usage patterns</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples.html#file-naming-convention">File naming convention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#gromacs-md-workflow">GROMACS (MD) workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#namd-workflow">NAMD workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: SDS</strong></a><ul>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="example1.html#d-configuration-from-a-smiles-string">0. 3D configuration from a SMILES string</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example1.html#generating-a-ring">1. Generating a ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example1.html#generating-a-ball">2. Generating a ball</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example1.html#generating-a-rod">3. Generating a rod</a></li>
-<li class="toctree-l2"><a class="reference internal" href="example1.html#staged-equilibration-for-a-ball">4. Staged equilibration for a ‘ball’</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="example1.html#using-position-restraints-to-support-the-initial-structure">4.1 Using <em>position restraints</em> to ‘support’ the initial structure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="example1.html#setting-up-the-system">4.2 Setting up the system</a></li>
-<li class="toctree-l3"><a class="reference internal" href="example1.html#launching-equilibration-plus-sanity-checks">4.3 Launching equilibration, plus sanity checks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="example1.html#post-simulation-analyses">4.4 Post-simulation analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example1.html#staged-equilibration-for-a-ball">4. Staged equilibration for a ‘ball’</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: CTAB</strong></a><ul>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="example2.html#d-configuration-from-a-smiles-string">0. 3D configuration from a SMILES string</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example2.html#generating-a-ring">1. Generating a ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example2.html#generating-a-ball">2. Generating a ball</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example2.html#generating-a-rod">3. Generating a rod</a></li>
-<li class="toctree-l2"><a class="reference internal" href="example2.html#staged-equilibration-for-a-rod">4. Staged equilibration for a ‘rod’</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="example2.html#post-simulation-analyses">4.1 Post-simulation analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example2.html#staged-equilibration-for-a-rod">4. Staged equilibration for a ‘rod’</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a><ul>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="example3.html#generating-a-rod-with-random-molecule-distribution">1. Generating a ‘rod’ with random molecule distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="example3.html#replicating-the-rod-and-placing-the-replicas-on-a-lattice">2. Replicating the rod and placing the replicas on a lattice</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#module-shapes.basics.input">shapes.basics.input module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#module-shapes.basics.options">shapes.basics.options module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#module-shapes.basics.defaults">shapes.basics.defaults module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#module-shapes.basics.utils">shapes.basics.utils module</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="designs.html">shapes.designs package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="designs.html#module-shapes.designs.protoshape">shapes.designs.protoshape module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="designs.html#module-shapes.designs.protolayer">shapes.designs.protolayer module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="designs.html#module-shapes.designs.protolattice">shapes.designs.protolattice module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="designs.html#module-shapes.designs.smiles">shapes.designs.smiles module</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html">shapes.stage package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#module-shapes.stage.protoatom">shapes.stage.protoatom module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#module-shapes.stage.protoatomset">shapes.stage.protoatomset module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecule">shapes.stage.protomolecule module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#module-shapes.stage.protomoleculeset">shapes.stage.protomoleculeset module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecularsystem">shapes.stage.protomolecularsystem module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#module-shapes.stage.protovector">shapes.stage.protovector module</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="cgmap.html">shapes.cgmap package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="cgmap.html#module-shapes.cgmap.coarse_grainer">shapes.cgmap.coarse_grainer module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cgmap.html#module-shapes.cgmap.molecule_mapper">shapes.cgmap.molecule_mapper module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cgmap.html#module-shapes.cgmap.martini_converter">shapes.cgmap.martini_converter module</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="ioports.html">shapes.ioports package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.iofiles">shapes.ioports.iofiles module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.iogro">shapes.ioports.iogro module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.iopdb">shapes.ioports.iopdb module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.ioframe">shapes.ioports.ioframe module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.iotraj">shapes.ioports.iotraj module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.ioconfig">shapes.ioports.ioconfig module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ioports.html#module-shapes.ioports.iofield">shapes.ioports.iofield module</a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs.html">shapes.designs package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html">shapes.stage package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cgmap.html">shapes.cgmap package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html">shapes.ioports package</a></li>
 </ul>
 </li>
 </ul>

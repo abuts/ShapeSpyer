@@ -1,7 +1,7 @@
-.. _SDS-CTAB:
+.. _SDS-CTAB-GRO:
 
-**Example 3: mixed SDS-CTAB**
-=============================
+**Example 3: GROMACS Workflow for SDS-CTAB mix**
+================================================
 
 First, change to ``shapespyer/examples/SDS-CTAB``. 
 If starting from ``shapespyer/examples``:

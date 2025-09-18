@@ -17,7 +17,7 @@ Key functionality:
 
 * Parsing SMILES strings (from 'smiles.sml') and generating 3D chemical structures
 
-![The Shapespyer user guide](https://https://simnavi.gitlab.io/shapespyer_guide.io/)
+[The Shapespyer user guide](https://simnavi.gitlab.io/shapespyer_guide.io/)
 
 ![ALC-UKRI-SCD-ISIS-Diamond-logos](./docs/images/ALC-SCD-STFC-UKRI-ISIS-Diamond_790x110.png)
 

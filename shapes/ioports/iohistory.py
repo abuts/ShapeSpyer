@@ -42,10 +42,8 @@ __version__ = "0.2.0 (Beta)"
 import os
 import struct
 import warnings
-import textwrap
 import numpy as np
 from dataclasses import dataclass
-from typing import Tuple, List, Optional
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
@@ -102,18 +100,18 @@ class HISTORYFile(ioFile):
         self._number_of_species: int = 0
         self._number_of_moltypes: int = 0
         self._number_of_bonds: int = 0
-        self._frames: List[Tuple[CellParameters, np.ndarray]] = []
-        self._atom_names: List = []
-        self._mol_names: List = []
-        self._atom_masses: List[float] = []
-        self._atom_sizes: List[float] = []
-        self._atom_charges: List[float] = []
-        self._atom_frozen: List[bool] = []
-        self._mol_numbers: List[int] = []
-        self._bonds: List[Tuple[int, int]] = []
-        self._is_binary: Optional[bool] = None
-        self._is_big_endian: Optional[bool] = None
-        self._is_single_prec: Optional[bool] = None
+        self._frames: list[tuple[CellParameters, np.ndarray]] = []
+        self._atom_names: list = []
+        self._mol_names: list = []
+        self._atom_masses: list[float] = []
+        self._atom_sizes: list[float] = []
+        self._atom_charges: list[float] = []
+        self._atom_frozen: list[bool] = []
+        self._mol_numbers: list[int] = []
+        self._bonds: list[tuple[int, int]] = []
+        self._is_binary: bool = None
+        self._is_big_endian: bool = None
+        self._is_single_prec: bool = None
         self._trajectory_key: int = 0
         self._boundary_key: int = 0
         self._lnum = 0
@@ -294,7 +292,7 @@ class HISTORYFile(ioFile):
     # end of number_of_atoms
 
     @property
-    def frames(self) -> List[Tuple[CellParameters, np.array]]:
+    def frames(self) -> list[tuple[CellParameters, np.array]]:
         """Get the trajectory frames data."""
         return self._frames
     # end of frames
@@ -509,7 +507,7 @@ class HISTORYFile(ioFile):
             self._frames.append((cell_params, coordinates))
     # end of _read_frames()
 
-    def _read_frame(self) -> Tuple[CellParameters, np.ndarray]:
+    def _read_frame(self) -> tuple[CellParameters, np.ndarray]:
         """Read a single trajectory frame."""
         cell_params = self._read_cell_parameters()
         coordinates = self._read_coordinates()
@@ -699,8 +697,10 @@ class HISTORYFile(ioFile):
 
 
 def _format_warning_message() -> str:
+    from textwrap import dedent
+
     """Format the beta warning message."""
-    return textwrap.dedent(
+    return dedent(
         """
     ⚠️  BETA SOFTWARE WARNING - HISTORY READER  ⚠️
     =============================================

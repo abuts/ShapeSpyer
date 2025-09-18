@@ -10,7 +10,7 @@ Analyse and/or coarse-grain trajectory (.dcd) frame by frame.
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
 #           BSc Saul Beck (c) 2024               #
@@ -190,7 +190,7 @@ def ana_traj(
             print(f"\nProcessing frame {iframe} for {len(res_names)} "
                   f"residues {res_names} ...\n", flush= True)
 
-            box_out = [cell_params.a, cell_params.b, cell_params.c]
+            box_out = Vec3(cell_params.a, cell_params.b, cell_params.c)
             cg_molsys = None
             if cgobj:
                 if cgtrj:
@@ -198,7 +198,7 @@ def ana_traj(
                                                    is_MolPBC=True)
                     cg_molsys = cgobj.create_cg_system(
                         molsets=molsys.items,
-                        box=Vec3(*box_out[:3]),
+                        box=box_out,  # Vec3(*box_out[:3]),
                         wpars=wpars,
                     )
                     molsys = cg_molsys.copy()
@@ -238,7 +238,7 @@ def ana_traj(
                       f"{sec2hms(time()-stime)}\n")
                 sstime = time()
                 rcom, rcog = solutes.getRvecs(isupdate=True,
-                                              box=Vec3(*box_out[:3]), #*0.1,
+                                              box=box_out,  # Vec3(*box_out[:3]), #*0.1,
                                               #isMolPBC = False,
                                               dmax=1.5,  # nm
                                               nmax=8)
@@ -277,12 +277,16 @@ def ana_traj(
 
             if cgtrj:
                 if iframe == 0:
+                    #cell = dcd_inp.frames[iframe].cell_params
+                    #cell = cell_params
                     # Write initial structure
                     out_is_gro = ref_cg_out.endswith(".gro")
                     if out_is_gro:
-                        cgobj._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                        #cgobj._write_output(cg_molsys, box_out, ref_cg_out, 0.1)
+                        cgobj._write_output(cg_molsys, cell_params, ref_cg_out, 0.1)
                     else:
-                        cgobj._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+                        #cgobj._write_output(cg_molsys, box_out, ref_cg_out, 1.0)
+                        cgobj._write_output(cg_molsys, cell_params, ref_cg_out, 1.0)
 
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)

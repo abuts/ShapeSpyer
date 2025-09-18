@@ -1,7 +1,17 @@
-.. _SDS:
+.. _SDS-GRO:
 
-**Example 1: SDS**
-==================
+**Example 1: GROMACS Workflow for SDS micelles**
+================================================
+
+.. note::
+  **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/SDS``.
+  In case the user alters and/or breaks the code in iPython code blocks, **reference HTML pages**
+  can be found in the same folder or here: Part1_ and Part2_
+  
+.. _part1: ./SDS_Tutorial_1w.html
+
+.. _part2: ./SDS_Tutorial_2w.html
+
 
 First, change to ``shapespyer/examples/SDS``. If starting from ``shapespyer`` directory:
 

@@ -1,6 +1,9 @@
 This package includes Python tools and Bash shell scripts for preparation,
 running and analyses of soft matter simulations.
 
+### [**The Shapespyer user guide is found here**](https://simnavi.gitlab.io/shapespyer_guide.io/)
+
+
 Key functionality:
 ==================
 * Main toolkit: Python package for generation of various molecular aggregates 
@@ -16,8 +19,6 @@ Key functionality:
   gyration radii and momenta of inertia projected on the three principal axes.
 
 * Parsing SMILES strings (from 'smiles.sml') and generating 3D chemical structures
-
-[The Shapespyer user guide](https://simnavi.gitlab.io/shapespyer_guide.io/)
 
 ![ALC-UKRI-SCD-ISIS-Diamond-logos](./docs/images/ALC-SCD-STFC-UKRI-ISIS-Diamond_790x110.png)
 

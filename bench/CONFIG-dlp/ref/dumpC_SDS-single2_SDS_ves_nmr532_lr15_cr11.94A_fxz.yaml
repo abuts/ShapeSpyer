@@ -1,60 +1,19 @@
-angle:
-  alpha: 0.0
-  theta: 0.0
-density:
-  names:
-  - NONE
-flags:
-  alignz: false
-  fxz: true
-  inpbox: false
-  pin: false
-  rev: false
-  smiles: false
-  wav: false
 input:
-  base: SDS-single2
-  ext: .gro
-  file: SDS-single2.gro
   path: inp
-membrane:
-  nside: 10
-  zsep: 0.0
+  file: SDS-single2.gro
+output:
+  file: CONFIG_CLI_SDS-single2
 molecule:
-  fracs: []
-  mext: []
-  mint: []
-  molid: 1
-  molids:
-  - 1
   names:
   - SDS
-  resnm: SDS
-other:
-  ldpd: 0.1
-  minDist: 0.5
-  nlatt: 0
-  nlatx: 0
-  nlaty: 0
-  nlatz: 0
-  slvBuff: 1.0
-output:
-  base: CONFIG_CLI_SDS-single2
-  ext: ''
-  file: null
-  isbase: true
-  path: .
 shape:
-  fill: rings0
-  layers:
-  - 2
-  - 1.0
-  - 1.0
-  lring: 15
-  nmols: 0
-  offset: []
-  origin: cog
-  radius:
+  type:
+    name: VES
+  dmin_list:
+  - 0.5
+  cavr_list:
   - 1.1936620731892151
-  turns: 0
-  type: ves
+  layers:
+    quantity: 2
+flag:
+  fxz: true

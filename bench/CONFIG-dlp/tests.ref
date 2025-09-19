@@ -1,6 +1,30 @@
 
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r C12SO4 --alignz > SDS.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CONFIG_CLI_SDS_C12SO4*' -> CONFIG_CLI_SDS_C12SO4* ...
 CONFOUT = CONFIG_CLI_SDS_C12SO4_smiles_az
 SUFFIX = C12SO4_smiles_az
@@ -9,20 +33,68 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
 'inp/input_SDS_C12SO4_smiles_az.yaml' -> './input_SDS_C12SO4_smiles_az.yaml'
 
 > smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
 
 TEST PASSED
 removed 'CLI_SDS_C12SO4_smiles_az.log'
 removed 'CONFIG_CLI_SDS_C12SO4_smiles_az'
 removed 'CONFIG_YAML_SDS_C12SO4_smiles_az'
+removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
 removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
-removed 'YAML_SDS_C12SO4_smiles_az.log'
 removed 'CLI_YAML.diff'
 
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r SO4C12 --alignz > SDS.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...
 CONFOUT = CONFIG_CLI_SDS_SO4C12_smiles_az
 SUFFIX = SO4C12_smiles_az
@@ -31,16 +103,40 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
 'inp/input_SDS_SO4C12_smiles_az.yaml' -> './input_SDS_SO4C12_smiles_az.yaml'
 
 > smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
 
 TEST PASSED
 removed 'CLI_SDS_SO4C12_smiles_az.log'
 removed 'CONFIG_CLI_SDS_SO4C12_smiles_az'
 removed 'CONFIG_YAML_SDS_SO4C12_smiles_az'
+removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
 removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
 removed 'input_SDS_SO4C12_smiles_az.yaml'
-removed 'YAML_SDS_SO4C12_smiles_az.log'
 removed 'CLI_YAML.diff'
 
 
@@ -59,10 +155,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+removed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 removed 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -81,10 +177,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 removed 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -103,10 +199,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 removed 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -125,10 +221,10 @@ TEST PASSED
 removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
 removed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
 removed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
 removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 removed 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -147,10 +243,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 
@@ -169,10 +265,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -191,10 +287,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 
@@ -213,10 +309,10 @@ TEST PASSED
 removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
 removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'CLI_YAML.diff'
 
 
@@ -235,14 +331,38 @@ TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob'
 removed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'CLI_YAML.diff'
 
 
 > smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r NC15H34  > DTA.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[N+]', [0, 3])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' -> CONFIG_CLI_DTA_NC15H34* ...
 CONFOUT = CONFIG_CLI_DTA_NC15H34_smiles
 SUFFIX = NC15H34_smiles
@@ -251,20 +371,68 @@ renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles.yaml'
 'inp/input_DTA_NC15H34_smiles.yaml' -> './input_DTA_NC15H34_smiles.yaml'
 
 > smiles -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[N+]', [0, 3])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
 
 TEST PASSED
 removed 'CLI_DTA_NC15H34_smiles.log'
 removed 'CONFIG_CLI_DTA_NC15H34_smiles'
 removed 'CONFIG_YAML_DTA_NC15H34_smiles'
+removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'dumpC_DTA_NC15H34_smiles.yaml'
 removed 'dumpY_DTA_NC15H34_smiles.yaml'
 removed 'input_DTA_NC15H34_smiles.yaml'
-removed 'YAML_DTA_NC15H34_smiles.log'
 removed 'CLI_YAML.diff'
 
 
 > smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r C15H34N --alignz > DTA.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[N+]', [12, 15])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' -> CONFIG_CLI_DTA_C15H34N* ...
 CONFOUT = CONFIG_CLI_DTA_C15H34N_smiles_az
 SUFFIX = C15H34N_smiles_az
@@ -273,20 +441,92 @@ renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles_az.yaml'
 'inp/input_DTA_C15H34N_smiles_az.yaml' -> './input_DTA_C15H34N_smiles_az.yaml'
 
 > smiles -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[N+]', [12, 15])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
 
 TEST PASSED
 removed 'CLI_DTA_C15H34N_smiles_az.log'
 removed 'CONFIG_CLI_DTA_C15H34N_smiles_az'
 removed 'CONFIG_YAML_DTA_C15H34N_smiles_az'
+removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'dumpC_DTA_C15H34N_smiles_az.yaml'
 removed 'dumpY_DTA_C15H34N_smiles_az.yaml'
 removed 'input_DTA_C15H34N_smiles_az.yaml'
-removed 'YAML_DTA_C15H34N_smiles_az.log'
 removed 'CLI_YAML.diff'
 
 
 > smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -r SDS,DTA  > SDS-DTA.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' -> CONFIG_CLI_SDS-DTA_SDS-DTA* ...
 CONFOUT = CONFIG_CLI_SDS-DTA_SDS-DTA_smiles
 SUFFIX = SDS-DTA_smiles
@@ -295,16 +535,64 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
 'inp/input_SDS-DTA_SDS-DTA_smiles.yaml' -> './input_SDS-DTA_SDS-DTA_smiles.yaml'
 
 > smiles -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
 
 TEST PASSED
 removed 'CLI_SDS-DTA_SDS-DTA_smiles.log'
 removed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
 removed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
+removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
-removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'CLI_YAML.diff'
 
 
@@ -323,10 +611,10 @@ TEST PASSED
 removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
 removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
 removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
 removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 
@@ -345,10 +633,10 @@ TEST PASSED
 removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
 removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
 
@@ -367,10 +655,10 @@ TEST PASSED
 removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -389,8 +677,8 @@ TEST PASSED
 removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'

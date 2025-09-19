@@ -99,9 +99,9 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 echo
-echo "> ${OTIME}namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log"
+echo "> ${OTIME}namd-bilayer-calculate-ndens -r inp/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d inp/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log"
 
-${OTIME}namd-bilayer-calculate-ndens -r ref/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d ref/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
+${OTIME}namd-bilayer-calculate-ndens -r inp/DPPC-wTIP3_3frames_cg4-dmax3.5.pdb -d inp/DPPC-wTIP3_3frames_cg4-dmax3.5.dcd -s DPPC-wTIP3_3frames_cg4-dmax3.5_cell.dat > namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log
 
 ./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens_DPPC-wTIP3_3frames_cg4-dmax3.5.log"
 

@@ -1,17 +1,17 @@
 INFO! input.py.parseCLI:235:: Verbose mode is ON
 DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1598:: User-provided input file name 'DTA.sml'
-DEBUG! options.py.file:1600:: Input file extension: '.sml'
+INFO! options.py.file:1293:: User-provided input file name 'DTA.sml'
+DEBUG! options.py.file:1295:: Input file extension: '.sml'
 DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_DTA' (given separately)
-INFO! options.py.ext:1758:: User has provided the output file extension `.dlp` - will construct filename as 'CONFIG_' + 'base name'
+INFO! options.py.ext:1456:: User has provided the output file extension `.dlp` - will construct filename as 'CONFIG_' + 'base name'
 DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/smiles', yaml=None, verbose=True, dio='inp,.', inp='DTA.sml', out='CLI_DTA', xout='.dlp', molids=None, rnames='NC15H34', dbkinks=None, origin=None, alignz=False)
+Namespace(sname='/home/ales/.local/bin/smiles', yaml=None, verbose=True, dio='inp,.', inp='DTA.sml', out='CLI_DTA', xout='.dlp', molids=None, rnames='NC15H34', dbkinks=None, origin=None, alignz=False)
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = CONFIG_CLI_DTA
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'NC15H34'  based on unique names '['NC15H34']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './CONFIG_CLI_DTA_NC15H34_smiles'
-INFO! utils.py.__init__:327:: Created [] - empty input list of species
-INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56:: Initial user-provided output name = CONFIG_CLI_DTA
+INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'NC15H34'  based on unique names '['NC15H34']' ...
+INFO! utils.py.__init__:71:: input-based output file name = './CONFIG_CLI_DTA_NC15H34_smiles'
+DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
+INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
 
 smlFile.readInSmiles(): Reading Smiles file 'inp/DTA.sml' from line # 0 (file is_open = True)...
 smlFile.readInSmiles(): reading in 1 SMILES strings ...
@@ -19,9 +19,9 @@ smlFile.readInSmiles(): reading in 1 SMILES strings ...
 smlFile.readInSmiles(): Read-in Mmols = 1, Msmiles = 1, MolNames = ['NC15H34']
 smlFile.readInSmiles(): File 'inp/DTA.sml' successfully read: lines = 9 & Mmols = 1
 
-INFO! utils.py.generate_smiles:1304:: Will generate molecules from scratch with SMILES: [[('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA', 'NC15H34')]] without double bond 'kinks'
+INFO! utils.py.generate_smiles:1328:: Will generate molecules from scratch with SMILES: [[('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA', 'NC15H34')]] without double bond 'kinks'
 
-DEBUG! utils.py.generate_smiles:1328:: 
+DEBUG! utils.py.generate_smiles:1352:: 
 Calling  Smiles().getMolecule('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA') ...
 
 Smiles.getTopology(): Elements = [('[N+]', [0, 3])] ... 1 in total
@@ -677,50 +677,57 @@ Smiles.genBranch(): Distance for atom pair (50, 47) 'C, H' = 1.0900000000000005
 Smiles.genBranch(): Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
 
 Smiles.getMolecule(): Obtained molecule 'DTA' coords ...
-DEBUG! utils.py.generate_smiles:1342:: 
+DEBUG! utils.py.generate_smiles:1366:: 
  Added new molecule 0 based on SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' 
  Molecule => { index: 0, name: 'DTA', type: 'smiles', mass: 228.43720000000005, charge: 0.0, nitems: 50;
  rvec: Vec3[6.92479322, 1.04536711, 3.36414212];
  rcog: Vec3[5.36088733, 0.55458084, 2.17196668] }', chemf = 'NC15H34', natoms = 50 ...
 
-function refresh() took: 0.00021 seconds
+function refresh() took: 0.00018 seconds
 
-INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 228 atoms -> 228.43720000000005 (isMassElems = True)
-function refreshScaled() took: 0.00032 seconds
+MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 2.0, b = 2.0, c = 2.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 228 atoms -> 228.43720000000005 (isMassElems = True)
+function refreshScaled() took: 0.00025 seconds
 
-INFO! utils.py.place:560:: 
+INFO! utils.py.place:566:: 
 MolSys initial Rcom = Vec3[5.28802026, 0.55521909, 2.14510911]
-INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[5.36088733, 0.55458084, 2.17196668]
+INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[5.36088733, 0.55458084, 2.17196668]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-1.0955555555555558, -1.7935708227712381, -1.5493495249998577] @ (6, 11, 7)
 MolecularSystem.getDims(): max_xyz, max_ids = [14.445064771259128, 1.850725583436179, 5.85291521388532] @ (49, 17, 45)
-DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [15.54062033  3.64429641  7.40226474]
+DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [15.54062033  3.64429641  7.40226474]
 
-DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [25.54062033 13.64429641 17.40226474]
+DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [25.54062033 13.64429641 17.40226474]
 
-DEBUG! utils.py._move_structure:622:: MolSys rcob = [6.674754607851786, 0.02857738033247048, 2.1517828444427316]
+DEBUG! utils.py._move_structure:628:: MolSys rcob = [6.674754607851786, 0.02857738033247048, 2.1517828444427316]
 MolSys hbox = [12.77031016  6.8221482   8.70113237]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA':
+box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.00019 seconds
+function updateRvecs() took: 0.00015 seconds
 
-function updateRvecs() took: 0.00021 seconds
+function updateRvecs() took: 0.00017 seconds
 
-INFO! utils.py._move_structure:645:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:651:: MolSys placing structure COG at [0. 0. 0.] ...
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA':
+box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.00019 seconds
+function updateRvecs() took: 0.00014 seconds
 
-function updateRvecs() took: 0.00020 seconds
+function updateRvecs() took: 0.00015 seconds
 
-DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[-0.07286708, 0.00063825, -0.02685757]
-DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
-DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[6.67475461, 0.02857738, 2.15178284]
-DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[-0.07286708, 0.00063825, -0.02685757]
-DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[-0.07286708, 0.00063825, -0.02685757]
+DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[6.67475461, 0.02857738, 2.15178284]
+DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[-0.07286708, 0.00063825, -0.02685757]
+DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
+
+DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
+CellParameters(a = 25.541, b = 13.644, c = 17.402; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_DTA_NC15H34_smiles' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_DTA_NC15H34_smiles' ...

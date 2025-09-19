@@ -1,62 +1,21 @@
-angle:
-  alpha: 0.0
-  theta: 0.0
-density:
-  names:
-  - NONE
-flags:
-  alignz: false
-  fxz: true
-  inpbox: false
-  pin: false
-  rev: false
-  smiles: false
-  wav: false
 input:
-  base: CONFIG_NC15H34_smiles_az
-  ext: ''
-  file: CONFIG_NC15H34_smiles_az
   path: inp
-membrane:
-  nside: 10
-  zsep: 0.0
+  file: CONFIG_NC15H34_smiles_az
+output:
+  file: CONFIG_YAML_CONFIG_NC15H34_smiles_az
 molecule:
-  fracs: []
-  mext:
-  - 46
-  mint:
-  - 0
-  molid: 1
-  molids:
-  - 1
   names:
   - DTA
-  resnm: DTA
-other:
-  ldpd: 0.1
-  minDist: 0.5
-  nlatt: 0
-  nlatx: 0
-  nlaty: 0
-  nlatz: 0
-  slvBuff: 1.0
-output:
-  base: CONFIG_YAML_CONFIG_NC15H34_smiles_az
-  ext: ''
-  file: null
-  isbase: true
-  path: .
+  mint:
+  - 0
+  mext:
+  - 46
 shape:
-  fill: rings0
-  layers:
-  - 1
-  - 1.0
-  - 1.0
-  lring: 16
-  nmols: 0
-  offset: []
-  origin: cog
-  radius:
+  type:
+    name: ROD
+  dmin_list:
+  - 0.5
+  cavr_list:
   - 1.2732395447351628
-  turns: 0
-  type: rod
+flag:
+  fxz: true

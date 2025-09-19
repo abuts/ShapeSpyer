@@ -416,3 +416,12 @@ flowchart TD
     
 
 ```
+
+#### Serialization
+
+ValidatedAttrs subpackage are derived from SerializableBase class, which allows using `.to_dict()` and `.from_dict()` methods.
+Serialization functionality works by reading class attributes `_TO_SERIALIZE` to pick which attributes are serialized in `.to_dict()` and deserialized in `.from_dict()` methods, omitting default values. `_DEFAULTS` is used to reference the default values object, so that they won't be serialized.
+
+If you create a new *Options class, derive it from `SerializableBase` in order to dump/read it's info to yaml files. You'll have to 
+write down all attributes which are meant to serialize into `_TO_SERIALIZE` class attribute and assign an object with default values
+to the `_DEFAULTS` class attribute if you want to ommit serializing default values.

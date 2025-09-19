@@ -1,16 +1,14 @@
 INFO! input.py.parseCLI:235:: Verbose mode is ON
-INFO! options.py.file:1598:: User-provided input file name 'CTA.sml'
-DEBUG! options.py.file:1600:: Input file extension: '.sml'
-INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
-INFO! options.py.fracs:1442:: Species' fractions from input = []
-DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
-NOTE: Setting Layers[1] -> 1.0
-NOTE: Setting Layers[2] -> 1.0
-INFO! utils.py.__init__:62:: Initial user-provided output name = YAML_CTA.gro
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'C19H42N'  based on unique names '['C19H42N']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './YAML_CTA_C19H42N_smiles.gro'
-INFO! utils.py.__init__:327:: Created [] - empty input list of species
-INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+INFO! options.py.file:1293:: User-provided input file name 'CTA.sml'
+DEBUG! options.py.file:1295:: Input file extension: '.sml'
+INFO! options.py.ext:1463:: User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.file:1415:: User-provided output file name 'YAML_CTA.gro' => extension '.gro'
+
+INFO! utils.py.__init__:56:: Initial user-provided output name = YAML_CTA.gro
+INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'C19H42N'  based on unique names '['C19H42N']' ...
+INFO! utils.py.__init__:71:: input-based output file name = './YAML_CTA_C19H42N_smiles.gro'
+DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
+INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
 
 smlFile.readInSmiles(): Reading Smiles file 'inp/CTA.sml' from line # 0 (file is_open = True)...
 smlFile.readInSmiles(): reading in 1 SMILES strings ...
@@ -18,9 +16,9 @@ smlFile.readInSmiles(): reading in 1 SMILES strings ...
 smlFile.readInSmiles(): Read-in Mmols = 1, Msmiles = 1, MolNames = ['C19H42N']
 smlFile.readInSmiles(): File 'inp/CTA.sml' successfully read: lines = 13 & Mmols = 1
 
-INFO! utils.py.generate_smiles:1304:: Will generate molecules from scratch with SMILES: [[('CCCCCCCCCCCCCCCC[N+](C)(C)C', 'CTA16', 'C19H42N')]] without double bond 'kinks'
+INFO! utils.py.generate_smiles:1328:: Will generate molecules from scratch with SMILES: [[('CCCCCCCCCCCCCCCC[N+](C)(C)C', 'CTA16', 'C19H42N')]] without double bond 'kinks'
 
-DEBUG! utils.py.generate_smiles:1328:: 
+DEBUG! utils.py.generate_smiles:1352:: 
 Calling  Smiles().getMolecule('CCCCCCCCCCCCCCCC[N+](C)(C)C', 'CTA16') ...
 
 Smiles.getTopology(): Elements = [('[N+]', [16, 19])] ... 1 in total
@@ -815,55 +813,62 @@ Smiles.genBranch(): Distance for atom pair (62, 59) 'C, H' = 1.09
 Smiles.genBranch(): Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
 
 Smiles.getMolecule(): Obtained molecule 'CTA16' coords ...
-DEBUG! utils.py.generate_smiles:1342:: 
+DEBUG! utils.py.generate_smiles:1366:: 
  Added new molecule 0 based on SMILES 'CCCCCCCCCCCCCCCC[N+](C)(C)C' 
  Molecule => { index: 0, name: 'CTA16', type: 'smiles', mass: 284.5435999999999, charge: 0.0, nitems: 62;
  rvec: Vec3[17.46953531, 0.00774338, -10.91664635];
  rcog: Vec3[9.63102151, -0.0, -6.44531633] }', chemf = 'C19H42N', natoms = 62 ...
 
-function refresh() took: 0.00015 seconds
+function refresh() took: 0.00017 seconds
 
-INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 284 atoms -> 284.5435999999999 (isMassElems = True)
-function refreshScaled() took: 0.00021 seconds
+MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 2.0, b = 2.0, c = 2.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 284 atoms -> 284.5435999999999 (isMassElems = True)
+function refreshScaled() took: 0.00036 seconds
 
-INFO! utils.py.place:560:: 
+INFO! utils.py.place:566:: 
 MolSys initial Rcom = Vec3[0.97090599, 0.0, -0.6480544]
-INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.96310215, -0.0, -0.64453163]
+INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[0.96310215, -0.0, -0.64453163]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-0.036333333333333336, -0.17935708227700378, -1.309876028437944] @ (1, 56, 53)
 MolecularSystem.getDims(): max_xyz, max_ids = [1.8236666666654422, 0.17935708227700378, 0.10276618553244493] @ (59, 51, 1)
-DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [1.86       0.35871416 1.41264221]
+DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [1.86       0.35871416 1.41264221]
 
-DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [2.86       1.35871416 2.41264221]
+DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [2.86       1.35871416 2.41264221]
 
-DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.8936666666660544, 0.0, -0.6035549214527496]
+DEBUG! utils.py._move_structure:628:: MolSys rcob = [0.8936666666660544, 0.0, -0.6035549214527496]
 MolSys hbox = [1.43       0.67935708 1.20632111]
 MolSys orig = [1.43       0.67935708 1.20632111] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'CTA16': box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'CTA16':
+box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.00014 seconds
+function updateRvecs() took: 0.00019 seconds
 
-function updateRvecs() took: 0.00015 seconds
+function updateRvecs() took: 0.00021 seconds
 
-INFO! utils.py._move_structure:645:: MolSys placing structure COG at [1.43       0.67935708 1.20632111] ...
+INFO! utils.py._move_structure:651:: MolSys placing structure COG at [1.43       0.67935708 1.20632111] ...
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'CTA16': box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'CTA16':
+box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.00012 seconds
+function updateRvecs() took: 0.00019 seconds
 
-function updateRvecs() took: 0.00013 seconds
+function updateRvecs() took: 0.00020 seconds
 
-DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[0.00780384, 0.0, -0.00352276]
-DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
-DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[2.32366667, 0.67935708, 0.60276619]
-DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[1.43780384, 0.67935708, 1.20279834]
-DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[1.43, 0.67935708, 1.20632111]
+DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[0.00780384, 0.0, -0.00352276]
+DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[2.32366667, 0.67935708, 0.60276619]
+DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[1.43780384, 0.67935708, 1.20279834]
+DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[1.43, 0.67935708, 1.20632111]
+
+DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
+CellParameters(a = 2.86, b = 1.359, c = 2.413; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_CTA_C19H42N_smiles.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_CTA_C19H42N_smiles.gro' from line # 0 with 62 atoms in total ...
 groFile.writeOutMols(): Writing molecule '1CTA16' into GRO file './YAML_CTA_C19H42N_smiles.gro' ...
 groFile.writeOutMols(): File './YAML_CTA_C19H42N_smiles.gro' successfully written: lines = 65, nmols = 1, natms = 62 / 62
 
-function writeOutMols() took: 0.00106 seconds
+function writeOutMols() took: 0.00154 seconds
 

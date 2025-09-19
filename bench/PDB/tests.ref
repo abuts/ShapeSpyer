@@ -13,11 +13,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep50A.yaml
 TEST PASSED
 removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep50A.log'
 removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.log'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
 removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
 removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
 removed 'input_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10 --origin=cog > POPC-single.log
@@ -34,11 +34,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
 TEST PASSED
 removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep0A.log'
 removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.log'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
 removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
 removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
 removed 'input_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob > POPC-single.log
@@ -55,11 +55,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yam
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.pdb'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.pdb'
 removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob --rev > POPC-single.log
@@ -76,11 +76,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log'
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.pdb'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.pdb'
 removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob > POPC-single.log
@@ -97,11 +97,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yam
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log'
 removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_cob.pdb'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.pdb'
 removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --dmin=0.4 > POPC-single.log
@@ -118,11 +118,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_co
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log'
 removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.pdb'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.pdb'
 removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --zsep=4 > POPC-single.log
@@ -139,11 +139,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A_cob.ya
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
 removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
 removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
@@ -160,11 +160,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep
 TEST PASSED
 removed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log'
 removed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.pdb'
+removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log'
+removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.pdb'
 removed 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
 removed 'input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=87 > POPC-single.log
@@ -181,14 +181,38 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0
 TEST PASSED
 removed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log'
 removed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.pdb'
+removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log'
+removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.pdb'
 removed 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
 removed 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
 removed 'input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.pdb'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4  > SDS.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' -> CLI_SDS_C12SO4*.pdb ...
 CONFOUT = CLI_SDS_C12SO4_smiles.pdb
 SUFFIX = C12SO4_smiles
@@ -197,19 +221,67 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles.yaml'
 'inp/input_SDS_C12SO4_smiles.yaml' -> './input_SDS_C12SO4_smiles.yaml'
 
 > smiles -v -y input_SDS_C12SO4_smiles.yaml > YAML_SDS_C12SO4_smiles.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles.yaml'
 
 TEST PASSED
 removed 'CLI_SDS_C12SO4_smiles.log'
 removed 'CLI_SDS_C12SO4_smiles.pdb'
+removed 'YAML_SDS_C12SO4_smiles.log'
+removed 'YAML_SDS_C12SO4_smiles.pdb'
 removed 'dumpC_SDS_C12SO4_smiles.yaml'
 removed 'dumpY_SDS_C12SO4_smiles.yaml'
 removed 'input_SDS_C12SO4_smiles.yaml'
-removed 'YAML_SDS_C12SO4_smiles.log'
-removed 'YAML_SDS_C12SO4_smiles.pdb'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r SO4C12  > SDS.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' -> CLI_SDS_SO4C12*.pdb ...
 CONFOUT = CLI_SDS_SO4C12_smiles.pdb
 SUFFIX = SO4C12_smiles
@@ -218,19 +290,67 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles.yaml'
 'inp/input_SDS_SO4C12_smiles.yaml' -> './input_SDS_SO4C12_smiles.yaml'
 
 > smiles -v -y input_SDS_SO4C12_smiles.yaml > YAML_SDS_SO4C12_smiles.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles.yaml'
 
 TEST PASSED
 removed 'CLI_SDS_SO4C12_smiles.log'
 removed 'CLI_SDS_SO4C12_smiles.pdb'
+removed 'YAML_SDS_SO4C12_smiles.log'
+removed 'YAML_SDS_SO4C12_smiles.pdb'
 removed 'dumpC_SDS_SO4C12_smiles.yaml'
 removed 'dumpY_SDS_SO4C12_smiles.yaml'
 removed 'input_SDS_SO4C12_smiles.yaml'
-removed 'YAML_SDS_SO4C12_smiles.log'
-removed 'YAML_SDS_SO4C12_smiles.pdb'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4 --alignz > SDS.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CLI_SDS_C12SO4*.pdb' -> CLI_SDS_C12SO4*.pdb ...
 CONFOUT = CLI_SDS_C12SO4_smiles_az.pdb
 SUFFIX = C12SO4_smiles_az
@@ -239,19 +359,67 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
 'inp/input_SDS_C12SO4_smiles_az.yaml' -> './input_SDS_C12SO4_smiles_az.yaml'
 
 > smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [22, 25])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
 
 TEST PASSED
 removed 'CLI_SDS_C12SO4_smiles_az.log'
 removed 'CLI_SDS_C12SO4_smiles_az.pdb'
+removed 'YAML_SDS_C12SO4_smiles_az.log'
+removed 'YAML_SDS_C12SO4_smiles_az.pdb'
 removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
 removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
-removed 'YAML_SDS_C12SO4_smiles_az.log'
-removed 'YAML_SDS_C12SO4_smiles_az.pdb'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r SO4C12 --alignz > SDS.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 Looking for pattern: 'CLI_SDS_SO4C12*.pdb' -> CLI_SDS_SO4C12*.pdb ...
 CONFOUT = CLI_SDS_SO4C12_smiles_az.pdb
 SUFFIX = SO4C12_smiles_az
@@ -260,16 +428,40 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
 'inp/input_SDS_SO4C12_smiles_az.yaml' -> './input_SDS_SO4C12_smiles_az.yaml'
 
 > smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+--- Logging error ---
+Traceback (most recent call last):
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/home/ales/.local/share/uv/python/cpython-3.10.18-linux-x86_64-gnu/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/ales/shapespyer/.venv/bin/smiles", line 10, in <module>
+    sys.exit(main())
+  File "/home/ales/shapespyer/scripts/smiles.py", line 32, in main
+    gen.generate_smiles()
+  File "/home/ales/shapespyer/shapes/basics/utils.py", line 1355, in generate_smiles
+    Smiles(smile=smile, name=smlnm).getMolecule(
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 3867, in getMolecule
+    self.getTopology(smile=smile, name=aname, verbose=False)
+  File "/home/ales/shapespyer/shapes/designs/smiles.py", line 1440, in getTopology
+    logger.debug(
+Message: "Elements = [('[O-]', [2, 5])] ..."
+Arguments: ('1 in total\n',)
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
 
 TEST PASSED
 removed 'CLI_SDS_SO4C12_smiles_az.log'
 removed 'CLI_SDS_SO4C12_smiles_az.pdb'
+removed 'YAML_SDS_SO4C12_smiles_az.log'
+removed 'YAML_SDS_SO4C12_smiles_az.pdb'
 removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
 removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
 removed 'input_SDS_SO4C12_smiles_az.yaml'
-removed 'YAML_SDS_SO4C12_smiles_az.log'
-removed 'YAML_SDS_SO4C12_smiles_az.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i GRO_SO4C12_smiles.gro -o CLI_GRO_SO4C12_smiles -x .pdb -r SDS -s ring -l 15 > GRO_SO4C12_smiles.log
@@ -286,11 +478,11 @@ renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yam
 TEST PASSED
 removed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
 removed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
+removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
+removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
 removed 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 removed 'input_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
-removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ring -l 15 > PDB_SO4C12_smiles.log
@@ -307,11 +499,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yam
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_C12SO4_smiles_az.pdb -o CLI_PDB_C12SO4_smiles_az -x .pdb -r SDS -s ring -l 15 > PDB_C12SO4_smiles_az.log
@@ -328,11 +520,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.
 TEST PASSED
 removed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
+removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
 removed 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'input_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 > PDB_SO4C12_smiles_az.log
@@ -349,11 +541,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --rev > PDB_SO4C12_smiles_az.log
@@ -370,11 +562,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=38 --mext=0  --rev > PDB_SO4C12_smiles_az.log
@@ -391,11 +583,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
@@ -412,11 +604,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
@@ -433,11 +625,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
@@ -454,11 +646,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ring -l 15 --dmin=0.4 --sbuff=1.2 > PDB_SO4C12_smiles_az.log
@@ -475,11 +667,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_d
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz > PDB_SO4C12_smiles_az.log
@@ -496,11 +688,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr1
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles_az.log
@@ -517,11 +709,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --rev > PDB_SO4C12_smiles_az.log
@@ -538,11 +730,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr1
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles_az.log
@@ -559,11 +751,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=0 --mext=38 --rev > PDB_SO4C12_smiles_az.log
@@ -580,11 +772,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles_az.pdb -o CLI_PDB_SO4C12_smiles_az -x .pdb -r SDS -s ball -l 16 --fxz --mint=38 --mext=0 --rev > PDB_SO4C12_smiles_az.log
@@ -601,11 +793,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --rev > PDB_SO4C12_smiles.log
@@ -622,11 +814,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.7
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --mint=0 --mext=38 > PDB_SO4C12_smiles.log
@@ -643,11 +835,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz > PDB_SO4C12_smiles.log
@@ -664,11 +856,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.7
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s ves -l 16 --fxz --mint=38 --mext=0 > PDB_SO4C12_smiles.log
@@ -685,11 +877,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
@@ -706,11 +898,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
@@ -727,11 +919,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 > PDB_SO4C12_smiles.log
@@ -748,11 +940,11 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i PDB_SO4C12_smiles.pdb -o CLI_PDB_SO4C12_smiles -x .gro -r SDS -s rod -l 15 -t 10 --mint=5 --mext=41 --dmin=0.4 --sbuff=2.0 --rev > PDB_SO4C12_smiles.log
@@ -769,9 +961,9 @@ renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr
 TEST PASSED
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
 removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
 removed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 removed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
 removed 'CLI_YAML.diff'

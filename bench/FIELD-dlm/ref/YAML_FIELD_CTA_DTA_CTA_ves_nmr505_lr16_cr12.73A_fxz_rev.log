@@ -11,13 +11,10 @@
 
 INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
 INFO! input.py.parseCLI:235:: Verbose mode is ON
-INFO! options.py.ext:1622:: User provided an empty extension
-INFO! options.py.file:1598:: User-provided input file name 'FIELD_CTA_DTA'
-INFO! options.py.ext:1622:: User provided an empty extension
-INFO! options.py.fracs:1442:: Species' fractions from input = []
-DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
-NOTE: Setting Layers[1] -> 1.0
-NOTE: Setting Layers[2] -> 1.0
+INFO! options.py.ext:1317:: User provided an empty extension
+INFO! options.py.file:1293:: User-provided input file name 'FIELD_CTA_DTA'
+INFO! options.py.file:1415:: User-provided output file name 'CONFIG_YAML_FIELD_CTA_DTA' => extension ''
+
 INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
 INFO! shape_structure.py.main:116:: Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
@@ -38,11 +35,11 @@ INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
 
 INFO! shape_structure.py.main:148:: Doing: input 'FIELD_CTA_DTA' => output 'CONFIG_YAML_FIELD_CTA_DTA'
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = CONFIG_YAML_FIELD_CTA_DTA
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'CTA'  based on unique names '['CTA']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_cr12.73A_fxz_rev'
-INFO! utils.py.__init__:327:: Created [] - empty input list of species
-INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56:: Initial user-provided output name = CONFIG_YAML_FIELD_CTA_DTA
+INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'CTA'  based on unique names '['CTA']' ...
+INFO! utils.py.__init__:71:: input-based output file name = './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_cr12.73A_fxz_rev'
+DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
+INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
 
 FIELDFile.readInMols(): Ready for reading FIELD file 'inp/FIELD_CTA_DTA' ...
 FIELDFile.readInMols(): Reading FIELD file 'inp/FIELD_CTA_DTA' from line # 0 (file is_open = True)...
@@ -64,23 +61,35 @@ FIELDFile.readInMols(): Atom => { index: 5, name: 'CH2CH2', type: 'CTA', mass: 1
 FIELDFile.readInMols(): Atom => { index: 6, name: 'CH3', type: 'CTA', mass: 1.0, charge: 0.0;
  rvec: Vec3[0.01491731, 0.01148253, 0.59903477] }
 FIELDFile.readInMols(): Molecule type 'CTA' with 6 particle(s) found ... 
+
+FIELDFile.readInMols(): 
+CellParameters(a = 0.286, b = 0.058, c = 1.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) => proper: True; ortho: True
+
+FIELDFile.readInMols():
+{'header': ['Mixture of CTAC and DTAC (molecules defined without Cl ions)\n'], 'simcell': 
+CellParameters(a = 0.286, b = 0.058, c = 1.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False), 'molsinp': [MoleculeSet => { index: 1, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }], 'resnames': ('CTA',), 'resids': (), 'lscale': 0.564622}
 FIELDFile.readInMols(): File 'inp/FIELD_CTA_DTA' successfully read: lines = 74 & mspec = 1
 
-INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+DEBUG! utils.py._read_field:460:: Read-in FIELD box:
+CellParameters(a = 0.286, b = 0.058, c = 1.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO! utils.py.generate_shape:1411:: Added MoleculeSet => { index: 0, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:782:: Read-in [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:787:: Ordered [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['CTA'], N_mols = [1], N_atms = [6], M_atms = 6
+INFO! utils.py.order_species:790:: Read-in M_mols = 1, Mol_Names = ['CTA'], N_mols = [1], N_atms = [6], M_atms = 6
 
-WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [5] ... [0] ->  [0] ... [5] 
+WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [5] ... [0] ->  [0] ... [5] 
 
 Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
 Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
@@ -123,52 +132,59 @@ Ball.makeNew(info): Placing 15-th ring of 18 mols at zorg = 2.6159901557396976, 
 Ball.makeNew(info): Placing 16-th ring of 12 mols at zorg = 2.8385156308983372, theta = 70.0, rmin = 1.0331351991463453
 Ball.makeNew(info): Placing 17-th ring of 6 mols at zorg = 2.974794244970346, theta = 80.0, rmin = 0.524536487444539
 Ball.makeNew(info): Placing 18-th ring of 1 mols at zorg = 3.020685241227451, theta = 90.0, rmin = 1.8496362559504243e-16
-INFO! utils.py._calc_mols_num:792:: 
+INFO! utils.py._calc_mols_num:801:: 
 Total number of molecules = 505
-INFO! utils.py._calc_mols_num:793:: Molecule distribution = [505]
-INFO! utils.py.update_nmr_suffix:240:: 
+INFO! utils.py._calc_mols_num:802:: Molecule distribution = [505]
+INFO! utils.py.update_nmr_suffix:262:: 
 Replacing '_ves' -> '_ves_nmr505' in the output file name ...
-function refresh() took: 0.00757 seconds
+function refresh() took: 0.00706 seconds
 
-INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 3030 atoms -> 37401.31000000024 (isMassElems = True)
-function refreshScaled() took: 0.01127 seconds
+MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 3030 atoms -> 37401.31000000024 (isMassElems = True)
+function refreshScaled() took: 0.01054 seconds
 
-INFO! utils.py.place:560:: 
+INFO! utils.py.place:566:: 
 MolSys initial Rcom = Vec3[9e-08, 4.686e-05, -0.10347809]
-INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[9e-08, 4.816e-05, -0.1063441]
+INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[9e-08, 4.816e-05, -0.1063441]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-7.532039040479056, -7.552460243314578, -7.5592714023160505] @ (1752, 1812, 480)
 MolecularSystem.getDims(): max_xyz, max_ids = [7.5592714023160505, 7.552460243314578, 7.559271402316051] @ (1644, 1698, 3024)
-DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [15.09131044 15.10492049 15.1185428 ]
+DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [15.09131044 15.10492049 15.1185428 ]
 
-DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [16.86240686 16.8760169  16.88963922]
+DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [16.86240686 16.8760169  16.88963922]
 
-DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.013616180918497367, 0.0, 4.440892098500626e-16]
+DEBUG! utils.py._move_structure:628:: MolSys rcob = [0.013616180918497367, 0.0, 4.440892098500626e-16]
 MolSys hbox = [8.43120343 8.43800845 8.44481961]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'CTA': box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'CTA':
+box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.02580 seconds
+function updateRvecs() took: 0.02610 seconds
 
-function updateRvecs() took: 0.02583 seconds
+function updateRvecs() took: 0.02612 seconds
 
-INFO! utils.py._move_structure:633:: 
+INFO! utils.py._move_structure:639:: 
 MolSys *PBC* Rcom = Vec3[9e-08, 4.686e-05, -0.10347809]
-INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[9e-08, 4.816e-05, -0.1063441]
-INFO! utils.py._move_structure:645:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:640:: MolSys *PBC* Rcog = Vec3[9e-08, 4.816e-05, -0.1063441]
+INFO! utils.py._move_structure:651:: MolSys placing structure COG at [0. 0. 0.] ...
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'CTA': box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'CTA':
+box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.02605 seconds
+function updateRvecs() took: 0.02611 seconds
 
-function updateRvecs() took: 0.02606 seconds
+function updateRvecs() took: 0.02614 seconds
 
-DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[-0.0, -1.3e-06, 0.00286602]
-DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
-DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[0.01361609, -4.816e-05, 0.1063441]
-DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[-0.0, -1.3e-06, 0.00286602]
-DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[-0.0, -1.3e-06, 0.00286602]
+DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[0.01361609, -4.816e-05, 0.1063441]
+DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[-0.0, -1.3e-06, 0.00286602]
+DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[0.0, -0.0, -0.0]
+
+DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
+CellParameters(a = 16.862, b = 16.876, c = 16.89; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' ...

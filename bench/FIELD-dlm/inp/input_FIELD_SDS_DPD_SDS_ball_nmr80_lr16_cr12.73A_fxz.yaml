@@ -1,60 +1,51 @@
 angle:
   alpha: 0.0
   theta: 0.0
-density:
-  names:
-  - NONE
-flags:
-  alignz: false
+flag:
   fxz: true
-  inpbox: false
-  pin: false
   rev: false
-  smiles: false
   wav: false
+  alignz: false
+  inpbox: false
 input:
-  base: FIELD_SDS_DPD
-  ext: ''
-  file: FIELD_SDS_DPD
   path: inp
+  file: FIELD_SDS_DPD
 membrane:
   nside: 10
   zsep: 0.0
 molecule:
-  fracs: []
-  mext: []
-  mint: []
-  molid: 1
-  molids:
-  - 1
   names:
   - SDS
-  resnm: SDS
-other:
-  ldpd: 0.564622
-  minDist: 0.5
-  nlatt: 0
+  mint: []
+  mext: []
+  dbkinks: []
+  ids:
+  - 1
+  fracs: []
+lattice:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  slvBuff: 1.0
 output:
+  path: .
+  file: null
   base: CONFIG_YAML_FIELD_SDS_DPD
   ext: ''
-  file: null
-  isbase: true
-  path: .
 shape:
-  fill: rings0
-  layers:
-  - 1
-  - 1.0
-  - 1.0
-  lring: 16
-  nmols: 0
-  offset: []
-  origin: cog
-  radius:
+  type: BALL
+  dmin_list:
+  - 0.5
+  cavr_list:
   - 1.2732395447351628
+  fill: RINGS0
+  layers:
+    quantity: 1
+    dmin_scaling: 1.0
+    cavr_scaling: 1.0
   turns: 0
-  type: ball
+  density_names:
+  - NONE
+  offset: []
+  origin: COG
+  slv_buff: 1.0
+  ldpd: 0.564622

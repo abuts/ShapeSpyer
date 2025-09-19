@@ -1,60 +1,51 @@
 angle:
   alpha: 0.0
   theta: 0.0
-density:
-  names:
-  - NONE
-flags:
-  alignz: false
+flag:
   fxz: false
-  inpbox: false
-  pin: false
   rev: false
-  smiles: false
   wav: false
+  alignz: false
+  inpbox: false
 input:
-  base: SO4C12_smiles_az
-  ext: .gro
-  file: SO4C12_smiles_az.gro
   path: inp
+  file: SO4C12_smiles_az.gro
 membrane:
   nside: 10
   zsep: 0.0
 molecule:
-  fracs: []
-  mext: []
-  mint: []
-  molid: 1
-  molids:
-  - 1
   names:
   - SDS
-  resnm: SDS
-other:
-  ldpd: 0.1
-  minDist: 0.4
-  nlatt: 0
+  mint: []
+  mext: []
+  dbkinks: []
+  ids:
+  - 1
+  fracs: []
+lattice:
   nlatx: 0
   nlaty: 0
   nlatz: 0
-  slvBuff: 1.2
 output:
+  path: .
+  file: null
   base: YAML_SO4C12_smiles_az
   ext: .gro
-  file: null
-  isbase: true
-  path: .
 shape:
-  fill: rings0
-  layers:
-  - 1
-  - 1.0
-  - 1.0
-  lring: 15
-  nmols: 0
-  offset: []
-  origin: cog
-  radius:
+  type: RING
+  dmin_list:
+  - 0.4
+  cavr_list:
   - 0.954929658551372
+  fill: RINGS0
+  layers:
+    quantity: 1
+    dmin_scaling: 1.0
+    cavr_scaling: 1.0
   turns: 0
-  type: ring
+  density_names:
+  - NONE
+  offset: []
+  origin: COG
+  slv_buff: 1.2
+  ldpd: 0.1

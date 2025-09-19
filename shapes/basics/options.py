@@ -1643,7 +1643,7 @@ class OutputOptions:
         # to beginning instead
         if self.must_add_suffixes:
             return None
-        return f"{self.base}{self.ext}"
+        return f"{self._base}{self._ext}"
 
     @file.setter
     def file(self, value: Optional[str]) -> None:
@@ -1676,6 +1676,7 @@ class OutputOptions:
                     f"Inconsistent input for output file name base"
                     f" and extension: '{value}' + '{self._ext}'"
                 )
+        self.must_add_suffixes = True
         self._base = value
 
     @property
@@ -1702,6 +1703,7 @@ class OutputOptions:
         if value not in OUTPUT_EXTENSIONS:
             raise ValueError(f"Output file extension `{value}` is not supported")
 
+        self.must_add_suffixes = True
         if value == SDLP or value == SDLM:
             logger.info(
                 f"User has provided the output file extension `{value}` - will"
@@ -1709,17 +1711,18 @@ class OutputOptions:
             )
             if not self.has_config_prefix:
                 self.base = f"CONFIG_{self.base}"
+            value = ""
         else:
             logger.info(
                 f"User-provided output file extension "
                 f"'{self._ext}' (given separately or by default)"
             )
-
+        
         self._ext = value
 
     @property
     def has_config_prefix(self) -> bool:
-        return self.base[:6] == "CONFIG"
+        return self.base[:6] == "CONFIG" if self.base else False
 
     @property
     def must_add_suffixes(self) -> bool:

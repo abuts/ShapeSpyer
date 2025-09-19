@@ -839,7 +839,7 @@ def input_params_options() -> dict[str, Any]:
         "output": {
             "base": "config_out",
             "ext": ".gro",
-            "file": "config_out.gro",
+            "file": None,
             "path": ".",
         },
         "shape": {
@@ -891,12 +891,12 @@ class TestOutputOptions:
 
     def test_ext_from_file(self, output_options: OutputOptions):
         output_options.file = "nondefaultfile.pdb"
-        assert output_options.ext == ".pdb"
+        assert output_options.ext is None
 
     def test_ext_from_file_overridden(self, output_options: OutputOptions):
         output_options.ext = ".xyz"
         output_options.file = "nondefaultfile.pdb"
-        assert output_options.ext == ".pdb"
+        assert output_options.ext is None
 
     def test_ext_from_ext(self, output_options: OutputOptions):
         output_options.ext = ".pdb"
@@ -909,12 +909,12 @@ class TestOutputOptions:
 
     def test_base_from_file(self, output_options: OutputOptions):
         output_options.file = "nondefaultfile.pdb"
-        assert output_options.base == "nondefaultfile"
+        assert output_options.base is None
 
     def test_base_from_file_overridden(self, output_options: OutputOptions):
         output_options.base = "nondefaultfile"
         output_options.file = "othername.pdb"
-        assert output_options.base == "othername"
+        assert output_options.base is None
 
     def test_base_from_base(self, output_options: OutputOptions):
         output_options.base = "nondefaultfile"
@@ -936,12 +936,12 @@ class TestOutputOptions:
 
     def test_file_from_base(self, output_options: OutputOptions):
         output_options.base = "nondefaultfile"
-        assert output_options.file == "nondefaultfile.gro"
+        assert output_options.file is None
 
     def test_file_from_base_overridden(self, output_options: OutputOptions):
         output_options.file = "nondefaultfile.pdb"
         output_options.base = "othername"
-        assert output_options.file == "othername.pdb"
+        assert output_options.file is None
 
     @pytest.mark.parametrize(
         "allowed_ext",

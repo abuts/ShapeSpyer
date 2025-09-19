@@ -1,51 +1,60 @@
 angle:
   alpha: 0.0
   theta: 0.0
-flag:
-  fxz: false
-  rev: false
-  wav: false
+density:
+  names:
+  - NONE
+flags:
   alignz: false
+  fxz: false
   inpbox: false
+  pin: false
+  rev: false
+  smiles: false
+  wav: false
 input:
-  path: inp
+  base: POPC-single
+  ext: .pdb
   file: POPC-single.pdb
+  path: inp
 membrane:
   nside: 10
   zsep: 4.0
 molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
   names:
   - POPC
-  mint: []
-  mext: []
-  dbkinks: []
-  ids:
-  - 1
-  fracs: []
-lattice:
+  resnm: POPC
+other:
+  ldpd: 0.1
+  minDist: 0.6
+  nlatt: 0
   nlatx: 0
   nlaty: 0
   nlatz: 0
+  slvBuff: 1.0
 output:
-  path: .
-  file: null
   base: YAML_POPC-single
   ext: .gro
+  file: null
+  isbase: true
+  path: .
 shape:
-  type: BILAYER
-  dmin_list:
-  - 0.6
-  cavr_list:
-  - 0.3
-  fill: RINGS0
+  fill: rings0
   layers:
-    quantity: 2
-    dmin_scaling: 1.0
-    cavr_scaling: 1.0
-  turns: 0
-  density_names:
-  - NONE
+  - 1
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols: 0
   offset: []
-  origin: COG
-  slv_buff: 1.0
-  ldpd: 0.1
+  origin: cog
+  radius:
+  - 0.3
+  turns: 0
+  type: bilayer

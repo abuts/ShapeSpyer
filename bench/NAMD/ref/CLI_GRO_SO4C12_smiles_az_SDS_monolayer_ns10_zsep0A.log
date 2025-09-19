@@ -12,12 +12,12 @@
 INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
 INFO! input.py.parseCLI:235:: Verbose mode is ON
 DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1293:: User-provided input file name 'GRO_SO4C12_smiles_az.gro'
-DEBUG! options.py.file:1295:: Input file extension: '.gro'
+INFO! options.py.file:1598:: User-provided input file name 'GRO_SO4C12_smiles_az.gro'
+DEBUG! options.py.file:1600:: Input file extension: '.gro'
 DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_GRO_SO4C12_smiles_az' (given separately)
-INFO! options.py.ext:1463:: User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
 DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/ales/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='GRO_SO4C12_smiles_az.gro', out='CLI_GRO_SO4C12_smiles_az', xout='.pdb', shape='monolayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames='SDS', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='GRO_SO4C12_smiles_az.gro', out='CLI_GRO_SO4C12_smiles_az', xout='.pdb', shape='monolayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames='SDS', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
 INFO! shape_structure.py.main:116:: Check globals & defaults:
@@ -29,119 +29,98 @@ INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['SDS'] ->
 INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
 
 INFO! shape_structure.py.main:131:: Using Nmol = 3
-INFO! shape_structure.py.main:134:: Using Nlay = 2
-INFO! shape_structure.py.main:136:: Dmin scale = 1.0
-INFO! shape_structure.py.main:137:: Rcav scale = 1.0
-INFO! shape_structure.py.main:138:: Using Nlay = 2
+INFO! shape_structure.py.main:134:: Using Nlay = 1
+INFO! shape_structure.py.main:138:: Using Nlay = 1
 INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
 INFO! shape_structure.py.main:142:: Using Rmin = 0.25 for target internal radius (if applicable)
 INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
 
 INFO! shape_structure.py.main:148:: Doing: input 'GRO_SO4C12_smiles_az.gro' => output 'CLI_GRO_SO4C12_smiles_az.pdb'
 
-INFO! utils.py.__init__:56:: Initial user-provided output name = CLI_GRO_SO4C12_smiles_az.pdb
-INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
-INFO! utils.py.__init__:71:: input-based output file name = './CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
-DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
-INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_GRO_SO4C12_smiles_az.pdb
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
+INFO! utils.py.__init__:331:: Created [] - empty input list of species
+INFO! utils.py.__init__:687:: Created [] - empty (output) list of species
 
 groFile.readInMols(): Ready for reading GRO file 'inp/GRO_SO4C12_smiles_az.gro' ...
 groFile.readInMols(): Reading GRO file 'inp/GRO_SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
 groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
 
 groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
-groFile.readInMols(): In total 1 'SDS' molecule(s) of 42 atom(s) found ... 
+groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
 
 groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
 groFile.readInMols(): File 'inp/GRO_SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
-function readInMols() took: 0.00151 seconds
+function readInMols() took: 0.00047 seconds
 
-DEBUG! utils.py._read_sgro:402:: Read-in GRO box:
-CellParameters(a = 1.236, b = 1.237, c = 2.841; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+DEBUG! utils.py._read_sgro:346:: Read-in GRO box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
+DEBUG! utils.py._read_sgro:360:: Read-in INI box: (   1.236   1.237   2.841); (   0.618   0.618   1.420)
 
-INFO! utils.py.generate_shape:1411:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1391:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:782:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:777:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:787:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:782:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:790:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+INFO! utils.py.order_species:785:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
 WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
 WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
 DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [38] ... [0] ->  [38] ... [0] 
 
-
-NOTE: The given list of fractions: []
-
-NOTE: Fractions in leaflet 1: []
-NOTE: Molecules in leaflet 1: [100]
-
-NOTE: Fractions in leaflet 2: []
-NOTE: Molecules in leaflet 2: [100]
-
-INFO! utils.py._calc_mols_num:801:: 
+Z-aligned molecule Rvec() = Vec3[2.62230532, 2.68514532, 8.37553123] 
+Z-aligned molecule' Rvec() = Vec3[2.49730532, 2.56014532, 6.49623415] 
+INFO! utils.py._calc_mols_num:796:: 
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:802:: Molecule distribution = [200]
-function refresh() took: 0.01216 seconds
+INFO! utils.py._calc_mols_num:797:: Molecule distribution = [200]
+function refresh() took: 0.01608 seconds
 
-MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
-CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 8400 atoms -> 53077.59999999989 (isMassElems = True)
-function refreshScaled() took: 0.01980 seconds
+INFO! utils.py.__init__:520:: MolSys resetting mass (a.u.) of all 8400 atoms -> 53077.59999999989 (isMassElems = True)
+function refreshScaled() took: 0.02794 seconds
 
-INFO! utils.py.place:566:: 
+INFO! utils.py.place:564:: 
 MolSys initial Rcom = Vec3[27.5, 22.5, 0.0]
-INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[27.5, 22.5, -0.0]
+INFO! utils.py.place:565:: MolSys initial Rcog = Vec3[27.5, 22.5, -0.0]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [2.3126501037324747, -2.4299999999999997, -19.646338878793348] @ (36, 3, 41)
 MolecularSystem.getDims(): max_xyz, max_ids = [52.68734989626752, 47.43000000000001, 19.646338878793348] @ (8016, 4581, 4241)
-DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [50.37469979 49.86       39.29267776]
+DEBUG! utils.py._move_structure:575:: MolSys cbox before solvbuffer = [50.37469979 49.86       39.29267776]
 
-DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [50.         50.         49.29267776]
+DEBUG! utils.py._move_structure:608:: MolSys cbox after solvbuffer = [50.         50.         49.29267776]
 
-DEBUG! utils.py._move_structure:628:: MolSys rcob = [27.499999999999996, 22.500000000000004, 0.0]
+DEBUG! utils.py._move_structure:626:: MolSys rcob = [27.499999999999996, 22.500000000000004, 0.0]
 MolSys hbox = [25.         25.         24.64633888]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS':
-box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.04640 seconds
+function updateRvecs() took: 0.05875 seconds
 
-function updateRvecs() took: 0.04642 seconds
+function updateRvecs() took: 0.05877 seconds
 
-INFO! utils.py._move_structure:639:: 
+INFO! utils.py._move_structure:637:: 
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
-INFO! utils.py._move_structure:640:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
-INFO! utils.py._move_structure:651:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:638:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
+INFO! utils.py._move_structure:649:: MolSys placing structure COG at [0. 0. 0.] ...
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS':
-box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [50.         50.         49.29267776] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.04711 seconds
+function updateRvecs() took: 0.06057 seconds
 
-function updateRvecs() took: 0.04713 seconds
+function updateRvecs() took: 0.06059 seconds
 
-DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
-DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
-DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[0.0, 0.0, 0.0]
-DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[0.0, 0.0, 0.0]
-DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:664:: MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:665:: MolSys *PBC* Rcog = Vec3[0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:667:: MolSys final Rcob = Vec3[0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:668:: MolSys final Rcom = Vec3[0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:669:: MolSys final Rcog = Vec3[0.0, 0.0, -0.0]
 
-DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
-CellParameters(a = 50.0, b = 50.0, c = 49.293; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
-
-
-ioPDB.writeOutMols(): output cell: 
-CellParameters(a = 50.0, b = 50.0, c = 49.293; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
-
-ioPDB.writeOutMols(): output dims: [50.0, 50.0, 49.292677757586695, 90.0, 90.0, 90.0]
 pdbFile.writeOutMols(): Ready for writing PDB file './CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' ...
 pdbFile.writeOutMols(): Writing PDB file './CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' from line # 0 ...
 pdbFile.writeOutMols(): Writing molecule '1SDS' into PDB file './CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' ...

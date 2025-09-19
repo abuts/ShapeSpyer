@@ -15,6 +15,7 @@ from shapes.basics.defaults import (
 from shapes.basics.globals import TINY, Pi, TwoPi
 from shapes.basics.options import (
     Options,
+    OptionsSerDes,
     OutputOptions,
     ShapeType,
     ValidatedAttrs,
@@ -48,20 +49,6 @@ class DummyVA(ValidatedAttrs):
         if self.prime == value:
             raise self.DUMMY_EXCEPTION
         self.__dependent = value
-
-
-class DependentObjectVA(ValidatedAttrs):
-    def __init__(self) -> None:
-        super().__init__()
-        self._dependent: Any = None
-
-    @property
-    def dependent(self):
-        return self._dependent
-
-    @dependent.setter
-    def dependent(self, value: Any) -> None:
-        self._dependent = value
 
 
 @pytest.fixture
@@ -106,7 +93,9 @@ class TestValidatedAttrs:
         assert dummy.prime == 0
         assert dummy.dependent == 0
         assert len(dummy.invalid_attributes) == 1
-        assert dummy.invalid_attributes.get("dependent") == dummy.DUMMY_EXCEPTION
+        assert (
+            dummy.invalid_attributes.get("dependent") == dummy.DUMMY_EXCEPTION
+        )
 
     def test_validating_modification(self, dummy: DummyVA):
         dummy.dependent = 0
@@ -118,7 +107,9 @@ class TestValidatedAttrs:
 
         assert len(dummy.invalid_attributes) == 0
 
-    def test_registered_notifications(self, dummy: DummyVA, mocker: MockerFixture):
+    def test_registered_notifications(
+        self, dummy: DummyVA, mocker: MockerFixture
+    ):
         m = cast(Mock, mocker.Mock())
 
         dummy.add_listener(m)
@@ -127,7 +118,9 @@ class TestValidatedAttrs:
         dummy.prime = 1
 
         assert dummy.prime == 1
-        m.update.assert_called_once_with(dummy, "dependent", dummy.DUMMY_EXCEPTION)
+        m.update.assert_called_once_with(
+            dummy, "dependent", dummy.DUMMY_EXCEPTION
+        )
 
     def test_cyclic_dependency_exception(self, dummy: DummyVA):
         v = Validator()
@@ -135,108 +128,6 @@ class TestValidatedAttrs:
         v.set_dependency("prime", "dependent", dummy)
         with pytest.raises(ValueError):
             v.set_dependency("dependent", "prime", dummy)
-
-    def test_serialization_with_circular_dependency(self):
-        sb1 = ValidatedAttrs()
-        sb2 = ValidatedAttrs()
-        v = Validator()
-        sb1.add_validator(v)
-        sb2.add_validator(v)
-
-        sb1.a = 20
-        sb1.nested = sb2
-        sb1._TO_SERIALIZE = ["a", "nested"]
-        sb2.b = 14
-        sb2.nested = sb1
-        sb2._TO_SERIALIZE = ["b", "nested"]
-
-        data = {"a": 20, "nested": {"b": 14}}
-
-        assert data == sb1.to_dict()
-
-    def test_deserialization_with_circular_dependency(self):
-        sb1 = ValidatedAttrs()
-        sb2 = ValidatedAttrs()
-        v = Validator()
-        sb1.add_validator(v)
-        sb2.add_validator(v)
-
-        sb1.a = 0
-        sb1.nested = sb2
-        sb1._TO_SERIALIZE = ["a", "nested"]
-        sb2.b = 14
-        sb2.nested = sb1
-        sb2._TO_SERIALIZE = ["b", "nested"]
-
-        data = {"a": 20, "nested": {"b": 30, "nested": {"a": 21}}}
-        sb1.from_dict(data)
-
-        assert getattr(sb1, "a") == 21
-        assert getattr(sb2, "b") == 30
-
-    def test_serialization_default(self):
-        sb1 = ValidatedAttrs()
-        sb2 = ValidatedAttrs()
-        v = Validator()
-        sb1.add_validator(v)
-        sb2.add_validator(v)
-
-        sb1.a = 20
-        sb1.nested = sb2
-        sb1._TO_SERIALIZE = ["a", "nested"]
-        sb2.b = 14
-        sb2.nested = sb1
-        sb2._TO_SERIALIZE = ["b", "nested"]
-        class sb2Default:
-            B = 14
-        sb2._DEFAULTS = sb2Default
-
-        data = {"a": 20, "nested": {"b": 14}}
-
-        assert data == sb1.to_dict(include_defaults=True)
-
-    def test_serialization_no_default(self):
-        sb1 = ValidatedAttrs()
-        sb2 = ValidatedAttrs()
-        v = Validator()
-        sb1.add_validator(v)
-        sb2.add_validator(v)
-
-        sb1.a = 20
-        sb1.nested = sb2
-        sb1._TO_SERIALIZE = ["a", "nested"]
-        sb2.b = 14
-        sb2.nested = sb1
-        sb2._TO_SERIALIZE = ["b", "nested"]
-
-        class sb2Default:
-            B = 14
-        sb2._DEFAULTS = sb2Default
-
-        data = {"a": 20}
-
-        assert data == sb1.to_dict(include_defaults=False)
-
-class TestValidator:
-    def test_same_object_prime(self):
-        v = Validator()
-        dummy = DummyVA()
-        dummy.add_validator(v)
-        v.set_dependency("prime", "dependent", dummy)
-
-        primes = v.get_primes(dummy, "dependent")
-        assert primes[0][0] == dummy
-        assert primes[0][1] == "prime"
-
-    def test_other_object_prime(self):
-        v = Validator()
-        dummy1 = DummyVA()
-        dummy2 = DependentObjectVA()
-        v.set_dependency("prime", "dependent", dummy1, dummy2)
-
-        primes = v.get_primes(dummy2, "dependent")
-        assert primes[0][0] == dummy1
-        assert primes[0][1] == "prime"
 
 
 @pytest.fixture
@@ -436,7 +327,9 @@ class TestShapeOptions:
     commit #f2776c9b148dcb0c513932e268a996304288c313
     """
 
-    def test_dmin_waves(self, mocker: MockerFixture, options: Options, listener: Mock):
+    def test_dmin_waves(
+        self, mocker: MockerFixture, options: Options, listener: Mock
+    ):
         # 1159
         # if ishape == -2:
         #     inpPars.setMinDist(0.7)
@@ -504,7 +397,8 @@ class TestShapeOptions:
         options.shape.lring = 10
 
         assert (
-            options.shape.cavr == options.shape.dmin * abs(options.shape.lring) / TwoPi
+            options.shape.cavr
+            == options.shape.dmin * abs(options.shape.lring) / TwoPi
         )
 
         listener.update.assert_called_with(options.shape, "cavr")
@@ -545,7 +439,9 @@ class TestShapeOptions:
         # if abs(ishape) in {3,5}:
         #     if inpPars.getShapeFill()[:5]=='rings' and inpPars.getShapeNmols() > 0:
         #         inpPars.setShapeNmols(0)
-        options.shape.type = mocker.MagicMock(is_spherical=True, is_waves=False)
+        options.shape.type = mocker.MagicMock(
+            is_spherical=True, is_waves=False
+        )
         options.shape.fill = Fill.FIBO
 
         assert options.shape.nmols != 0
@@ -555,7 +451,9 @@ class TestShapeOptions:
         assert options.shape.nmols == 0
         listener.update.assert_any_call(options.shape, "nmols")
 
-    def test_nmol_validation_fill_fibo(self, mocker: MockerFixture, options: Options):
+    def test_nmol_validation_fill_fibo(
+        self, mocker: MockerFixture, options: Options
+    ):
         # 241, 252-260, 263, 264
         # if abs(ishape) == 3 or abs(ishape) == 5 or ishape in {1, 2}:
         #     elif inpPars.getShapeFill() == 'fibo' and inpPars.getShapeNmols() > 1:
@@ -829,7 +727,7 @@ class TestShapeOptions:
         #     inpPars.setShapeLayers(2)
 
         options.shape.type = mocker.MagicMock(
-            is_vesicle=ves, is_pinned=pin, is_ball=bal
+            is_vesicle=ves, is_pinned=pin, is_ball=bal,
         )
         options.shape.layers = layers
 
@@ -844,7 +742,9 @@ class TestShapeOptions:
         # assert options.shape.layers.quantity == expected
         # listener.update.assert_any_call(options.shape, "layers")
 
-    @pytest.mark.parametrize("is_vesicle, is_ball", [(True, False), (False, True)])
+    @pytest.mark.parametrize(
+        "is_vesicle, is_ball", [(True, False), (False, True)]
+    )
     def test_fill_ves_validation(
         self,
         mocker: MockerFixture,
@@ -871,7 +771,9 @@ class TestShapeOptions:
         #         print(f"\n{sname}::main(): Unsupported option '--fill={inpPars.getShapeFill()}' "
         #               f"- FULL STOP!!!")
         #         sys.exit(1)
-        options.shape.type = mocker.MagicMock(is_vesicle=is_vesicle, is_ball=is_ball)
+        options.shape.type = mocker.MagicMock(
+            is_vesicle=is_vesicle, is_ball=is_ball
+        )
         options.shape.cavr = options.shape.dmin + 0.1
 
         options.shape.fill = Fill.FIBO
@@ -883,13 +785,145 @@ class TestShapeOptions:
 
 
 @pytest.fixture
+def input_params_options() -> dict[str, Any]:  # -> dict[str, Any]:
+    # default dict of inputs from shapes.basics.input:175-247
+    _options: dict[str, Any] = {  # INPUT path/file
+        # AB: default: the full file name is expected
+        # AB: consider adding similar logic for dealing with base and extension as for OUTPUT
+        "input": {
+            "path": ".",  # 'inp'          # default
+            "file": "config_inp.gro",  # default
+            "base": "config_inp",  # 'config_inp'  # default
+            "ext": ".gro",  # '.gro'        # default
+            # "box": None,  # 'config.box'  # default
+            # "isbase": False,  # default (auxilary)
+        },
+        # OUTPUT path/file
+        # AB: if the full file name is given, use it as is, i.e. don't add any suffices
+        # AB: if the file name base and extension are given separately, add specs-inspired suffices
+        # AB: default - the file name base and extension are dealt with separately
+        "output": {
+            "path": ".",  # 'out'             # default
+            "file": None,  # 'config_out.gro'  # default
+            "base": "config_out",  # default => 'config_out_<suffices>.gro'
+            "ext": ".gro",  # default => 'config_out_<suffices>.gro'
+            "isbase": True,  # default (auxilary)
+        },
+        # MOLECULE(s) to pick up from the input and use for creating the shape
+        "molecule": {
+            "resnm": "ANY",  # default (auxilary) {'ANY', 'ALL'}
+            "names": [],  # names of molecules / species to pick up
+            "mint": [],  # indices of interior atoms (one per molecule)
+            "mext": [],  # indices of exterior atoms (one per molecule)
+            "fracs": [],  # None,  # fractions of molecular species in the shape
+            "molids": [],  # indices of molecules / species to pick up
+            "molid": 1,  # index of the first input molecule to pick up (deprecated?)
+            # "npick": 1,  # how many molecules to pick up (deprecated?) deprecated
+            #'smiles' : []  # AB: consider adding SMILES directly in YAML input
+        },
+        # SHAPE specs
+        "shape": {
+            "type": "ring",  # default (see _shapes above)
+            "radius": [ # 0.25,  # internal radius of the shape / nm
+                0.25,
+            ],
+            "lring": 0,  # number of molecules in the largest (equatorial) ring
+            "turns": 0,  # number of turns (rings) in ball and rod shapes
+            "nmols": 0,  # number of molecules in (inner) ball shape
+            "layers": [
+                1,
+                1.0,
+                1.0,
+            ],  # number of layers in vesicle and scaling factors for dmin and layers' radii {[4, 1.15, 0.975]}
+            # "nstep": 0,
+            "fill": "rings0",  # type of molecules' placement on the surface ['rings','area','fibo','mesh']
+            "origin": "cog",  # the origin is either COG, COM or COB (center of bounding box)
+            "offset": [],  # the origin is either COG, COM or COB (center of bounding box)
+        },
+        # PITCH ANGLES for molecules or other subunits within the shape
+        "angle": {"alpha": 0.0, "theta": 0.0},
+        # MEMBRANE parameters
+        "membrane": {"nside": 10, "zsep": 0.0},
+        # AUXILARY parameters
+        "other": {
+            "minDist": 0.5,  # default min distance between bone atoms / nm
+            "slvBuff": 1.0,  # default solvation buffer around the shape / nm
+            "nlatt": 0,
+            "nlatx": 0,
+            "nlaty": 0,
+            "nlatz": 0,
+            "ldpd": 0.1,  # DPD length unit / nm (defaults to 0.1 to assume angstroms in use)
+        },
+        # FLAGS
+        "flags": {
+            "fxz": False,
+            "rev": False,
+            "pin": False,
+            "wav": False,
+            "alignz": False,
+            "smiles": False,
+            "inpbox": False,
+            # "random": False,  # True
+        },
+        #'density': {'names' : []}  # default {'ANY', 'ALL'}
+        "density": {"names": "NONE"},  # default {'ANY', 'ALL'}
+    }
+    return _options
+
+
+class TestOptionsSerDes:
+    def test_serialize(self, input_params_options: dict[str, Any]):
+        # default dict of inputs from shapes.basics.input:175-247
+
+        serialize_output: dict[str, Any] = OptionsSerDes.serialize(Options())
+
+        # the requirements for lring and nmols were changed, so we're updating
+        input_params_options["shape"]["lring"] = 3
+        # Since densitynames is used as a list everywere, desided to change that
+        input_params_options["density"]["names"] = ["NONE"]
+        # Ammended the logic for these options according to their validations
+        input_params_options["molecule"]["names"] = [
+            input_params_options["molecule"]["resnm"]
+        ]
+        input_params_options["molecule"]["molids"] = [
+            input_params_options["molecule"]["molid"]
+        ]
+
+        assert input_params_options == serialize_output
+
+    def test_deserialize(self, input_params_options: dict[str, Any]):
+        # default dict of inputs from shapes.basics.input:175-247
+        # Ammended the logic for these options according to their validations
+        input_params_options["molecule"]["names"] = [
+            input_params_options["molecule"]["resnm"]
+        ]
+        input_params_options["molecule"]["molids"] = [
+            input_params_options["molecule"]["molid"]
+        ]
+
+        default_options = Options()
+
+        des_output = OptionsSerDes.deserialize(input_params_options)
+
+        assert default_options.shape == des_output.shape
+        assert vars(default_options.angle) == vars(des_output.angle)
+        assert vars(default_options.membrane) == vars(des_output.membrane)
+        assert vars(default_options.lattice) == vars(des_output.lattice)
+        assert vars(default_options.flag) == vars(des_output.flag)
+        assert vars(default_options.input) == vars(des_output.input)
+        assert vars(default_options.output) == vars(des_output.output)
+
+
+@pytest.fixture
 def output_options() -> OutputOptions:
     return OutputOptions()
 
 
 class TestOutputOptions:
     def test_default_full_path(self, output_options: OutputOptions):
-        assert output_options.full_path == os.path.sep.join([".", "config_out.gro"])
+        assert output_options.full_path == os.path.sep.join(
+            [".", "config_out.gro"]
+        )
 
     def test_ext_from_file(self, output_options: OutputOptions):
         output_options.file = "nondefaultfile.pdb"
@@ -949,7 +983,9 @@ class TestOutputOptions:
         "allowed_ext",
         OUTPUT_EXTENSIONS,
     )
-    def test_supported_ext(self, output_options: OutputOptions, allowed_ext: str):
+    def test_supported_ext(
+        self, output_options: OutputOptions, allowed_ext: str
+    ):
         output_options.ext = allowed_ext
         if allowed_ext == SDLP or allowed_ext == SDLM:
             expected_ext = ""

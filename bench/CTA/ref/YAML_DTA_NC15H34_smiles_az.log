@@ -1,14 +1,16 @@
 INFO! input.py.parseCLI:235:: Verbose mode is ON
-INFO! options.py.file:1293:: User-provided input file name 'DTA.sml'
-DEBUG! options.py.file:1295:: Input file extension: '.sml'
-INFO! options.py.ext:1463:: User-provided output file extension '.gro' (given separately or by default)
-INFO! options.py.file:1415:: User-provided output file name 'YAML_DTA.gro' => extension '.gro'
-
-INFO! utils.py.__init__:56:: Initial user-provided output name = YAML_DTA.gro
-INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'NC15H34'  based on unique names '['NC15H34']' ...
-INFO! utils.py.__init__:71:: input-based output file name = './YAML_DTA_NC15H34_smiles_az.gro'
-DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
-INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
+INFO! options.py.file:1598:: User-provided input file name 'DTA.sml'
+DEBUG! options.py.file:1600:: Input file extension: '.sml'
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.fracs:1442:: Species' fractions from input = []
+DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
+NOTE: Setting Layers[1] -> 1.0
+NOTE: Setting Layers[2] -> 1.0
+INFO! utils.py.__init__:62:: Initial user-provided output name = YAML_DTA.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'NC15H34'  based on unique names '['NC15H34']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './YAML_DTA_NC15H34_smiles_az.gro'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
 
 smlFile.readInSmiles(): Reading Smiles file 'inp/DTA.sml' from line # 0 (file is_open = True)...
 smlFile.readInSmiles(): reading in 1 SMILES strings ...
@@ -16,9 +18,9 @@ smlFile.readInSmiles(): reading in 1 SMILES strings ...
 smlFile.readInSmiles(): Read-in Mmols = 1, Msmiles = 1, MolNames = ['NC15H34']
 smlFile.readInSmiles(): File 'inp/DTA.sml' successfully read: lines = 9 & Mmols = 1
 
-INFO! utils.py.generate_smiles:1328:: Will generate molecules from scratch with SMILES: [[('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA', 'NC15H34')]] without double bond 'kinks'
+INFO! utils.py.generate_smiles:1304:: Will generate molecules from scratch with SMILES: [[('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA', 'NC15H34')]] without double bond 'kinks'
 
-DEBUG! utils.py.generate_smiles:1352:: 
+DEBUG! utils.py.generate_smiles:1328:: 
 Calling  Smiles().getMolecule('[N+](C)(C)(C)CCCCCCCCCCCC', 'DTA') ...
 
 Smiles.getTopology(): Elements = [('[N+]', [0, 3])] ... 1 in total
@@ -674,62 +676,55 @@ Smiles.genBranch(): Distance for atom pair (50, 47) 'C, H' = 1.0900000000000005
 Smiles.genBranch(): Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1) 
 
 Smiles.getMolecule(): Obtained molecule 'DTA' coords ...
-DEBUG! utils.py.generate_smiles:1366:: 
+DEBUG! utils.py.generate_smiles:1342:: 
  Added new molecule 0 based on SMILES '[N+](C)(C)(C)CCCCCCCCCCCC' 
  Molecule => { index: 0, name: 'DTA', type: 'smiles', mass: 228.43720000000005, charge: 0.0, nitems: 50;
  rvec: Vec3[0.02675056, 0.27563784, 9.82943997];
  rcog: Vec3[0.02521165, 0.27104569, 9.75192938] }', chemf = 'NC15H34', natoms = 50 ...
 
-function refresh() took: 0.00009 seconds
+function refresh() took: 0.00018 seconds
 
-MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
-CellParameters(a = 2.0, b = 2.0, c = 2.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 228 atoms -> 228.43720000000005 (isMassElems = True)
-function refreshScaled() took: 0.00014 seconds
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 228 atoms -> 228.43720000000005 (isMassElems = True)
+function refreshScaled() took: 0.00018 seconds
 
-INFO! utils.py.place:566:: 
+INFO! utils.py.place:560:: 
 MolSys initial Rcom = Vec3[0.00267506, 0.02756378, 0.982944]
-INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[0.00252117, 0.02710457, 0.97519294]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.00252117, 0.02710457, 0.97519294]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-0.16216076014557282, -0.18636916558607478, 0.0] @ (14, 12, 49)
 MolecularSystem.getDims(): max_xyz, max_ids = [0.19092769884897817, 0.18656837748560878, 1.7188072035368702] @ (3, 6, 10)
-DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [0.35308846 0.37293754 1.7188072 ]
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [0.35308846 0.37293754 1.7188072 ]
 
-DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [1.35308846 1.37293754 2.7188072 ]
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [1.35308846 1.37293754 2.7188072 ]
 
-DEBUG! utils.py._move_structure:628:: MolSys rcob = [0.014383469351702677, 9.960594976700377e-05, 0.8594036017684351]
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.014383469351702677, 9.960594976700377e-05, 0.8594036017684351]
 MolSys hbox = [0.67654423 0.68646877 1.3594036 ]
 MolSys orig = [0.67654423 0.68646877 1.3594036 ] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA':
-box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.00008 seconds
+function updateRvecs() took: 0.00012 seconds
 
-function updateRvecs() took: 0.00009 seconds
+function updateRvecs() took: 0.00013 seconds
 
-INFO! utils.py._move_structure:651:: MolSys placing structure COG at [0.67654423 0.68646877 1.3594036 ] ...
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [0.67654423 0.68646877 1.3594036 ] ...
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA':
-box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.00008 seconds
+function updateRvecs() took: 0.00011 seconds
 
-function updateRvecs() took: 0.00008 seconds
+function updateRvecs() took: 0.00012 seconds
 
-DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[0.00015389, 0.00045922, 0.00775106]
-DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0]
-DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[0.6909277, 0.68656838, 2.2188072]
-DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[0.67669812, 0.68692799, 1.36715466]
-DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[0.67654423, 0.68646877, 1.3594036]
-
-DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
-CellParameters(a = 1.353, b = 1.373, c = 2.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[0.00015389, 0.00045922, 0.00775106]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[0.6909277, 0.68656838, 2.2188072]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[0.67669812, 0.68692799, 1.36715466]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[0.67654423, 0.68646877, 1.3594036]
 
 groFile.writeOutMols(): Ready for writing GRO file './YAML_DTA_NC15H34_smiles_az.gro' ...
 groFile.writeOutMols(): Writing GRO file './YAML_DTA_NC15H34_smiles_az.gro' from line # 0 with 50 atoms in total ...
 groFile.writeOutMols(): Writing molecule '1DTA' into GRO file './YAML_DTA_NC15H34_smiles_az.gro' ...
 groFile.writeOutMols(): File './YAML_DTA_NC15H34_smiles_az.gro' successfully written: lines = 53, nmols = 1, natms = 50 / 50
 
-function writeOutMols() took: 0.00076 seconds
+function writeOutMols() took: 0.00111 seconds
 

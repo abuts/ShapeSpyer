@@ -1,15 +1,60 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  rev: false
+  smiles: true
+  wav: false
 input:
-  path: inp
+  base: CTA
+  ext: .sml
   file: CTA.sml
-output:
-  file: CLI_CTA.gro
+  path: inp
+membrane:
+  nside: 10
+  zsep: 0.0
 molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
   names:
   - C19H42N
+  resnm: C19H42N
+other:
+  ldpd: 0.1
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: CLI_CTA
+  ext: .gro
+  file: null
+  isbase: true
+  path: .
 shape:
-  type:
-    name: SMILES
-  dmin_list:
-  - 0.5
-  cavr_list:
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols: 0
+  offset: []
+  origin: cog
+  radius:
   - 0.25
+  turns: 0
+  type: smiles

@@ -12,13 +12,13 @@
 INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
 INFO! input.py.parseCLI:235:: Verbose mode is ON
 DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.ext:1317:: User provided an empty extension
-INFO! options.py.file:1293:: User-provided input file name 'FIELD_SDS_DPD'
+INFO! options.py.ext:1622:: User provided an empty extension
+INFO! options.py.file:1598:: User-provided input file name 'FIELD_SDS_DPD'
 DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_FIELD_SDS_DPD' (given separately)
-INFO! options.py.ext:1456:: User has provided the output file extension `.dlm` - will construct filename as 'CONFIG_' + 'base name'
+INFO! options.py.ext:1758:: User has provided the output file extension `.dlm` - will construct filename as 'CONFIG_' + 'base name'
 WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/ales/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='FIELD_SDS_DPD', out='CLI_FIELD_SDS_DPD', xout='.dlm', shape='ves', fill=None, lring='16', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='SDS', cavr=None, dmin=None, ldpd='0.564622', origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='FIELD_SDS_DPD', out='CLI_FIELD_SDS_DPD', xout='.dlm', shape='ves', fill=None, lring='16', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='SDS', cavr=None, dmin=None, ldpd='0.564622', origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=True, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
 INFO! shape_structure.py.main:116:: Check globals & defaults:
@@ -40,11 +40,11 @@ INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
 
 INFO! shape_structure.py.main:148:: Doing: input 'FIELD_SDS_DPD' => output 'CONFIG_CLI_FIELD_SDS_DPD'
 
-INFO! utils.py.__init__:56:: Initial user-provided output name = CONFIG_CLI_FIELD_SDS_DPD
-INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
-INFO! utils.py.__init__:71:: input-based output file name = './CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr16_cr12.73A_fxz_rev'
-DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
-INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:62:: Initial user-provided output name = CONFIG_CLI_FIELD_SDS_DPD
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_lr16_cr12.73A_fxz_rev'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
 
 FIELDFile.readInMols(): Ready for reading FIELD file 'inp/FIELD_SDS_DPD' ...
 FIELDFile.readInMols(): Reading FIELD file 'inp/FIELD_SDS_DPD' from line # 0 (file is_open = True)...
@@ -68,38 +68,23 @@ FIELDFile.readInMols(): Atom => { index: 6, name: 'CH2CH2', type: 'SDS', mass: 1
 FIELDFile.readInMols(): Atom => { index: 7, name: 'CH3', type: 'SDS', mass: 1.0, charge: 0.0;
  rvec: Vec3[0.03152228, 0.0, -0.72127057] }
 FIELDFile.readInMols(): Molecule type 'SDS' with 7 particle(s) found ... 
-
-FIELDFile.readInMols(): 
-CellParameters(a = 0.063, b = 0.0, c = 1.732; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) => proper: False; ortho: True
-
-FIELDFile.readInMols(): 
-CellParameters(a = 0.063, b = 0.0, c = 1.732; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) => proper: False; ortho: True
-
-FIELDFile.readInMols():
-{'header': ['Alkyl sulphate simulation (SDS)\n'], 'simcell': 
-CellParameters(a = 0.063, b = 0.0, c = 1.732; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False), 'molsinp': [MoleculeSet => { index: 1, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
- rvec: Vec3[0.0, 0.0, 0.0];
- rcog: Vec3[0.0, 0.0, 0.0] }], 'resnames': ('SDS',), 'resids': (), 'lscale': 0.564622}
 FIELDFile.readInMols(): File 'inp/FIELD_SDS_DPD' successfully read: lines = 53 & mspec = 1
 
-DEBUG! utils.py._read_field:460:: Read-in FIELD box:
-CellParameters(a = 0.063, b = 0.0, c = 1.732; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
-
-INFO! utils.py.generate_shape:1411:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:782:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:787:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:790:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [7], M_atms = 7
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [7], M_atms = 7
 
-WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [6] ... [0] ->  [0] ... [6] 
+WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [6] ... [0] ->  [0] ... [6] 
 
 Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
 Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
@@ -145,59 +130,52 @@ Ball.makeNew(info): Placing 18-th ring of 18 mols at zorg = 3.028930786100262, t
 Ball.makeNew(info): Placing 19-th ring of 12 mols at zorg = 3.2125015557355834, theta = 72.85714285714283, rmin = 0.9909254958099579
 Ball.makeNew(info): Placing 20-th ring of 6 mols at zorg = 3.324310349114793, theta = 81.4285714285714, rmin = 0.5010591647879887
 Ball.makeNew(info): Placing 21-th ring of 1 mols at zorg = 3.3618595425522693, theta = 89.99999999999997, rmin = 1.6988200742774113e-15
-INFO! utils.py._calc_mols_num:801:: 
+INFO! utils.py._calc_mols_num:792:: 
 Total number of molecules = 638
-INFO! utils.py._calc_mols_num:802:: Molecule distribution = [638]
-INFO! utils.py.update_nmr_suffix:262:: 
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [638]
+INFO! utils.py.update_nmr_suffix:240:: 
 Replacing '_ves' -> '_ves_nmr638' in the output file name ...
-function refresh() took: 0.01104 seconds
+function refresh() took: 0.01963 seconds
 
-MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
-CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 4466 atoms -> 66435.57800000049 (isMassElems = True)
-function refreshScaled() took: 0.01572 seconds
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 4466 atoms -> 66435.57800000049 (isMassElems = True)
+function refreshScaled() took: 0.03025 seconds
 
-INFO! utils.py.place:566:: 
+INFO! utils.py.place:560:: 
 MolSys initial Rcom = Vec3[-0.0, -0.0, -0.00359251]
-INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[-0.0, 0.0, -0.00444939]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[-0.0, 0.0, -0.00444939]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-8.74326008466284, -8.718812156168429, -8.767776566212063] @ (2366, 2436, 560)
 MolecularSystem.getDims(): max_xyz, max_ids = [8.74326008466284, 8.718812156168429, 8.767776566212065] @ (2219, 2289, 4459)
-DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [17.48652017 17.43762431 17.53555313]
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [17.48652017 17.43762431 17.53555313]
 
-DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [19.25761658 19.20872073 19.30664955]
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [19.25761658 19.20872073 19.30664955]
 
-DEBUG! utils.py._move_structure:628:: MolSys rcob = [0.0, 0.0, 8.881784197001252e-16]
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.0, 0.0, 8.881784197001252e-16]
 MolSys hbox = [9.62880829 9.60436036 9.65332477]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS':
-box = [19.25761658 19.20872073 19.30664955] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [19.25761658 19.20872073 19.30664955] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.03774 seconds
+function updateRvecs() took: 0.07025 seconds
 
-function updateRvecs() took: 0.03777 seconds
+function updateRvecs() took: 0.07028 seconds
 
-INFO! utils.py._move_structure:639:: 
+INFO! utils.py._move_structure:633:: 
 MolSys *PBC* Rcom = Vec3[-0.0, -0.0, -0.00359251]
-INFO! utils.py._move_structure:640:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.00444939]
-INFO! utils.py._move_structure:651:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.00444939]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [0. 0. 0.] ...
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS':
-box = [19.25761658 19.20872073 19.30664955] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [19.25761658 19.20872073 19.30664955] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.03730 seconds
+function updateRvecs() took: 0.07127 seconds
 
-function updateRvecs() took: 0.03733 seconds
+function updateRvecs() took: 0.07130 seconds
 
-DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.00085688]
-DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
-DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[0.0, -0.0, 0.00444939]
-DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[-0.0, -0.0, 0.00085688]
-DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[-0.0, 0.0, -0.0]
-
-DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
-CellParameters(a = 19.258, b = 19.209, c = 19.307; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.00085688]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[0.0, -0.0, 0.00444939]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[-0.0, -0.0, 0.00085688]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[-0.0, 0.0, -0.0]
 
 CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' ...
 CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' ...

@@ -15,10 +15,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -37,10 +37,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -59,10 +59,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -81,10 +81,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -103,10 +103,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
-removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 removed 'CLI_YAML.diff'
 
 
@@ -125,10 +125,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -147,10 +147,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
-removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'
 
 
@@ -169,10 +169,10 @@ TEST PASSED
 removed 'CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
 removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
-removed 'YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'input_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'CLI_YAML.diff'
 
 
@@ -191,10 +191,10 @@ TEST PASSED
 removed 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
 removed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
-removed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+removed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
 removed 'CLI_YAML.diff'
 
 
@@ -213,10 +213,10 @@ TEST PASSED
 removed 'CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
 removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
 removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
-removed 'YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
 removed 'dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 removed 'dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
+removed 'YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
 removed 'CLI_YAML.diff'
 
 
@@ -235,10 +235,10 @@ TEST PASSED
 removed 'CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
 removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
-removed 'YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'CLI_YAML.diff'
 
 
@@ -257,10 +257,10 @@ TEST PASSED
 removed 'CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -279,10 +279,10 @@ TEST PASSED
 removed 'CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'input_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -301,10 +301,10 @@ TEST PASSED
 removed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
 removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
 removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
 removed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 removed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
+removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
 removed 'CLI_YAML.diff'
 
 
@@ -323,8 +323,8 @@ TEST PASSED
 removed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
 removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
 removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
-removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
 removed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 removed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
+removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
 removed 'CLI_YAML.diff'

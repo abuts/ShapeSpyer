@@ -29,16 +29,12 @@ It creates a project environment using the python version from `.python-version`
 If `.python-version` does not exist, it will create it based on `pyproject.toml`.
 `uv sync` enforces the venv to use the python version specified in `.python-version`.
 
-> NOTE! Developers do not have to activate the virtual environment created by uv.
-> By default, `uv run` command uses the `project environment` automatically (if you're in the project directory)
-> and tools installed via `uv tool install` use the `tool environment` automatically.
-
 You can verify that the Shapespyer package is installed in the project environment by running:
 ```console
 uv run shape --help
 ```
 
-We can make the development a bit easier by making an editable user-wide installation of Shapespyer:
+We can make the development a bit easier by making an editable system-wide installation of Shapespyer:
 ```console
 uv tool install . -e
 ```
@@ -127,7 +123,7 @@ Python scripts have to be named according to PEP8.
 
 After new scripts are added to `pyproject.toml` they can be called and tested via `uv run <NAME>`.
 
-In order to make the tool usable user-wide reinstall the Shapespyer tools:
+In order to make the tool usable system-wide reinstall the Shapespyer tools:
 ```console
 uv tool install . -e --force
 ```
@@ -146,7 +142,7 @@ This may raise issues with dependencies, that do not support the specified pytho
 ### Testing new code
 
 In order to validate new code before it is pushed to the remote repository, make sure to install the tools.
-Reinstall the tools user-wide before running bench tests or any other bash scripts that call shapespyer tools by running:
+Reinstall the tools system-wide before running bench tests or any other bash scripts that call shapespyer tools by running:
 ```console
 uv tool install . -e --force
 ```

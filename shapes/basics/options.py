@@ -40,13 +40,15 @@ Creates an `*Options` container with values specified in a yaml file.
 
 import logging
 import os
-from enum import Enum
-from typing import Any, Optional, Union
+from abc import ABC, abstractmethod
+from collections import defaultdict
+from enum import Enum, auto
+from math import isclose
+from typing import Any, Union, Optional
 
 import numpy as np
 import yaml
 
-from shapes.basics.base import SerializableBase, ValidatedAttrs, Validator
 from shapes.basics.defaults import (
     CONFIG_BASE,
     FIELD_BASE,
@@ -63,9 +65,325 @@ from shapes.basics.defaults import (
     Fill,
     ShapeOrigin,
 )
+from shapes.basics.defaults import SerDesKeys as keys
 from shapes.basics.globals import TINY
 
 logger = logging.getLogger("__main__")
+
+
+class Listener(ABC):
+    """Interface to use to be registered as a `ValidatedAttrs` listener.
+
+    Derive from this class and implement the `update` method. If passed to
+    `ValidatedAttrs.add_listener` call, the `update` method will be called
+    upon `ValidatedAttrs` attributes auto-updates or validation fails.
+    """
+
+    @abstractmethod
+    def update(
+        self,
+        o: "ValidatedAttrs",
+        name: str,
+        error: Union[Exception, None] = None,
+    ) -> None:
+        """Called to send notifications from `ValidatedAttrs`
+
+        Called if `ValidatedAttrs` has a new attribute in an invalid state or
+        if the actual value of an attribute is different from what was passed
+        to it due to auto-update during validation.
+
+        Parameters
+        ----------
+        o : ValidatedAttrs
+            Object, which called the update method.
+        name : str
+            `o` attribute, which was autoupdated or failed its validation.
+        error : Exception, optional
+            Outlines what failed during validation of a dependent attribute
+            (usually a `ValueError`). If error is `None`, then `name` did not
+            fail validation, but was autoupdated.
+        """
+        pass
+
+
+class ValidatedAttrs:
+    """A parent for `*Options` classes to support validation functionality.
+
+    Inherit from this class to create properties with interdependent
+    validations (within respective setters), which raise ValueError in case
+    of a failed validation. The notification method should be called from
+    `*Options` classes property setters to notify listeners in case of an
+    autoupdate (if the value which was passed to the setter is different from
+    the value which was assigned).
+
+    Attributes
+    ----------
+    _invalid_attributes : dict[str, ValueError]
+        A map between the name of an attribute that raised an exception during
+        validation and the exception itself.
+    _validation_listeners : set[Listener]
+        Listeners that get an `update` call for implicit changes
+        or failed validations of attributes.
+    _validator : Validator, optional
+        A common validator that maps dependencies between attributes.
+    """
+
+    def __init__(self) -> None:
+        """Constructor method to instantiate default values for class attrs."""
+        self._invalid_attributes: dict[str, Exception] = dict()
+        self._validation_listeners: set[Listener] = set()
+        self._validator: Union[None, Validator] = None
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        """Override setattr to trigger validation of dependent attributes.
+
+        Makes sure to trigger validations of dependent attributes in case if
+        the prime attribute is changed (prime attribute is whatever the setattr
+        was called for). Cleans the changed attribute or property from
+        `_invalid_attributes`.
+
+        Parameters
+        ----------
+        name : str
+            An attribute name.
+        value : Any
+            A new attribute value.
+        """
+
+        if hasattr(self, "_invalid_attributes"):
+            self._invalid_attributes.pop(name, None)
+
+        prev_value = getattr(self, name) if hasattr(self, name) else None
+
+        object.__setattr__(self, name, value)
+
+        new_value = getattr(self, name)
+        if new_value != value:
+            self._notify_updated_attributes(name)
+
+        if (
+            hasattr(self, "_validator")
+            and hasattr(self, "_invalid_attributes")
+            and self._validator is not None
+            and (new_value != prev_value or value is None)
+        ):
+            self._validator.validate_dependencies(self, name)
+
+    def add_validator(self, val: "Validator") -> None:
+        """Add a reference to call to validate dependent attributes.
+
+        Parameters
+        ----------
+        val : Validator
+            A common validator that maps dependencies between attributes.
+        """
+        self._validator = val
+
+    def register_invalid_attributes(self, name: str, error: Exception) -> None:
+        """Register properties that have failed validation.
+
+        An exception (usually a `ValueError`) is raised when a property checks
+        it's value against another (prime) property with an invalid value to
+        set. If you set it directly, the exception is raised to the user who
+        tries to set it. But if it happens during validations from
+        `__setattr__`, the invalid property state is registered in the
+        `_invalid_attributes`.
+
+        Parameters
+        ----------
+        name : str
+            A property name.
+        error : Exception
+            An exception, raised from a property setter.
+        """
+        self._invalid_attributes[name] = error
+        for listener in self._validation_listeners:
+            listener.update(self, name, error)
+
+    def _notify_updated_attributes(self, name: str) -> None:
+        """Notify listeners of an autoupdate of a property.
+
+        Call this method when the actual value being set is different from
+        what was passed to the property setter.
+
+        Parameters
+        ----------
+        name : str
+            A name of a property which was auto-updated.
+        """
+        for listener in self._validation_listeners:
+            listener.update(self, name)
+
+    def add_listener(self, listener: Listener) -> None:
+        """Adds a class derived from `Listener` to the set of listeners
+
+        The listeners which were passed to this method get an update in case
+        of a failed property validation or a property autoupdate.
+
+        Parameters
+        ----------
+        listener : Listener
+            An instance of a class that implemented the `Listener` interface.
+        """
+        self._validation_listeners.add(listener)
+
+    @property
+    def invalid_attributes(self) -> dict[str, Exception]:
+        """A map of properties which are currently in an invalid state.
+
+        Provides a map between a property name to their respective exception
+        (usually `ValueError`) raised from the property setter and caught in
+        `Validator` dependencies validations.
+
+        Returns
+        -------
+        Dict[str, ValueError]
+            A copy of a map of property names and their respective exceptions.
+        """
+        return self._invalid_attributes.copy()
+
+
+class Validator:
+    """Triggers validations of dependent properties across multiple objects.
+
+    By holding references to multiple objects and holding a map of prime and
+    dependent properties, it is able to call setattrs of dependent properties
+    after a change was made to a prime attribute.
+
+    Attributes
+    ----------
+    _dependency_map : dict[str, set[str]]
+        Maps the name of a prime attribute (stored as class_name.attr) and
+        a set of properties names, which values depend on prime's value.
+    _object_refs : dict[str, Any]
+        Maps the name of a class which holds dependent properties and the
+        reference to it.
+    """
+
+    def __init__(self) -> None:
+        """Constructor method to instantiate default values for class attrs."""
+        self._dependency_map: dict[str, set[str]] = defaultdict(set)
+        self._object_refs: dict[str, Any] = {}
+
+    def _check_cyclic(self, key: str, path: list[str], visited: set[str]) -> bool:
+        """Recursive DFS to check if `_dependency_map` contains cycles.
+
+        Parameters
+        ----------
+        key : str
+            Name of a prime attribute
+        path : List[str]
+            Names of attributes that the algorithm walked through.
+        visited : Set[str]
+            Indicates if the attribute name was walked through.
+
+        Returns
+        -------
+        bool
+            True if contains a cyclic dependency.
+        """
+        if key in visited:
+            return False
+
+        path.append(key)
+        visited.add(key)
+
+        vals = self._dependency_map[key]
+        if len(vals) == 0:
+            return False
+
+        for val in vals:
+            if val in path:
+                return True
+            if self._check_cyclic(val, path, visited):
+                return True
+
+        return False
+
+    def set_dependency(
+        self,
+        prime_attr_name: str,
+        dependent_attr_name: str,
+        prime_object: ValidatedAttrs,
+        dependent_object: Any = None,
+    ) -> None:
+        """Register a dependency between attributes of different objects.
+
+        If any classes property's (dependent) value is checked agains a
+        `ValidatedAttrs` attribute (prime), register that dependency via this
+        method to trigger validation upon change of the prime attribute.
+
+        Parameters
+        ----------
+        prime_attr_name : str
+            Name of the attribute/property that has attributes, dependent
+            on its value.
+        dependent_attr_name : str
+            Name of the attribute/property dependent on the `prime_attr_name`
+            value.
+        prime_object : ValidatedAttrs
+            Reference to the object that contains `prime_attr_name` attribute.
+        dependent_object : Any, optional
+            Reference to the object that contains `dependent_attr_name`
+            property. If None, replaced with prime_object ref. By default None.
+
+        Raises
+        ------
+        ValueError
+            If a new prime:dependent pair creates a cyclic dependency.
+        """
+        if dependent_object is None:
+            dependent_object = prime_object
+        key = f"{type(prime_object).__name__}.{prime_attr_name}"
+        val = f"{type(dependent_object).__name__}.{dependent_attr_name}"
+
+        self._dependency_map[key].add(val)
+        if self._check_cyclic(key, [], set()):
+            raise ValueError(
+                f"The dependency pair {key}:{val} creates a cycle in a "
+                "dependency graph, which may freeze the application."
+            )
+        prime_object.add_validator(self)
+
+        self._object_refs[type(dependent_object).__name__] = dependent_object
+
+    def validate_dependencies(
+        self, prime_object: ValidatedAttrs, prime_attr_name: str
+    ) -> None:
+        """Triggers any dependencies registered for the prime attribute.
+
+        Parameters
+        ----------
+        prime_object : ValidatedAttrs
+            Reference to the object with the `prime_attr_name` attribute.
+        prime_attr_name : str
+            Name of the prime attribute.
+
+        Raises
+        ------
+        Exception
+            Propagates and exception from dependent attributes' setattr if it
+            does not belong to a `ValidatedAttrs` class.
+        """
+        key = f"{type(prime_object).__name__}.{prime_attr_name}"
+        dependent = self._dependency_map[key]
+        for dep_attr in dependent:
+            obj_name, attr_name = dep_attr.split(".")
+            if obj_name not in self._object_refs:
+                logger.debug(f"Could not find {obj_name} among references")
+                continue
+            dependent_object = self._object_refs[obj_name]
+            try:
+                setattr(
+                    dependent_object,
+                    attr_name,
+                    getattr(dependent_object, attr_name),
+                )
+            except Exception as e:
+                if isinstance(dependent_object, ValidatedAttrs):
+                    dependent_object.register_invalid_attributes(attr_name, e)
+                else:
+                    raise e
 
 
 class Layers(ValidatedAttrs):
@@ -84,9 +402,6 @@ class Layers(ValidatedAttrs):
         A coefficient for the scaling factor for the cavr shape property.
     """
 
-    _TO_SERIALIZE = ["quantity", "dmin_scaling", "cavr_scaling"]
-    _DEFAULTS = Defaults.Shape.Layers
-
     def __init__(self, *args: Union[float, int]) -> None:
         """Initializes attributes of the instance.
 
@@ -101,13 +416,7 @@ class Layers(ValidatedAttrs):
             If any of the first 3 provided values are negative.
         """
         super().__init__()
-
-        vals = [
-            Defaults.Shape.Layers.QUANTITY,
-            Defaults.Shape.Layers.DMIN_SCALING,
-            Defaults.Shape.Layers.CAVR_SCALING,
-        ]
-
+        vals: list[Union[float, int]] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             # if arg < 0:
             #     if idx > 0 and not (isclose(arg, -1.0)):
@@ -127,13 +436,35 @@ class Layers(ValidatedAttrs):
         self.dmin_scaling: float = float(vals[1])
         self.cavr_scaling: float = float(vals[2])
 
+    def __eq__(self, other: Any) -> bool:
+        """Compares the instances of the `Layers` class.
+
+        Parameters
+        ----------
+        other : Any
+            An instance of another class.
+
+        Returns
+        -------
+        bool
+            True if the other instance is `Layers` and its attributes are equal.
+        """
+        if not isinstance(other, Layers):
+            return False
+        else:
+            return (
+                self.quantity == other.quantity
+                and self.dmin_scaling == other.dmin_scaling
+                and self.cavr_scaling == other.cavr_scaling
+            )
+
     @property
     def as_list(self) -> list[Union[int, float]]:
         """Provides `Layers` attributes as a list for compatibility.
 
         Returns
         -------
-        list[Union[int, float]]
+        List[Union[int, float]]
             Quantity, dmin_scaling and cavr_scaling.
         """
         return [self.quantity, self.dmin_scaling, self.cavr_scaling]
@@ -177,7 +508,6 @@ class ShapeType(ValidatedAttrs, Enum):
     ishape : bool
         Numeric value for the shape type.
     """
-
     SMILES = 0
     RING = 1
     ROD = 2
@@ -268,7 +598,13 @@ class ShapeType(ValidatedAttrs, Enum):
             Is shape type not `mix`, `lat`, `lat2`, `lat3`,
             `bilayer` or `monolayer`.
         """
-        return self.name not in ("SMILES", "MIX", "LAT", "LAT2", "LAT3")
+        return self.name not in (
+            "SMILES",
+            "MIX",
+            "LAT",
+            "LAT2",
+            "LAT3"
+        )
 
     @property
     def is_spherical(self) -> bool:
@@ -290,7 +626,11 @@ class ShapeType(ValidatedAttrs, Enum):
         bool
             Is shape type `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`.
         """
-        return self.is_spherical or self.name == "RING" or self.name == "ROD"
+        return (
+            self.is_spherical
+            or self.name == "RING"
+            or self.name == "ROD"
+        )
 
     @property
     def is_bilayer(self) -> bool:
@@ -339,7 +679,11 @@ class ShapeType(ValidatedAttrs, Enum):
         bool
             Is shape type `lat`, `lat2` or `lat3`.
         """
-        return self.name == "LAT" or self.name == "LAT2" or self.name == "LAT3"
+        return (
+            self.name == "LAT"
+            or self.name == "LAT2"
+            or self.name == "LAT3"
+        )
 
     @property
     def is_backboned(self) -> bool:
@@ -350,7 +694,8 @@ class ShapeType(ValidatedAttrs, Enum):
         bool
             Is shape type `lat`, `lat2`, `lat3` or `mix`.
         """
-        return not (self.name == "MIX" or self.is_lattice)
+        return not (self.name == "MIX"
+                    or self.is_lattice)
 
     @property
     def is_waves(self) -> bool:
@@ -442,37 +787,54 @@ class ShapeOptions(ValidatedAttrs):
         A list of radii to pick up for the density workflow.
     """
 
-    _TO_SERIALIZE = [
-        "type",
-        "dmin_list",
-        "cavr_list",
-        "fill",
-        "layers",
-        "turns",
-        "density_names",
-        "offset",
-        "origin",
-        "slv_buff",
-        "ldpd",
-    ]
-    _DEFAULTS = Defaults.Shape
     MINIMUM_NMOLS = 10
     MINIMUM_LRING = 3
 
     def __init__(self) -> None:
         """Constructor method"""
         super().__init__()
-        self._type: ShapeType = ShapeType[Defaults.Shape.TYPE]
-        self._dmin: list[float] = [Defaults.Shape.DMIN]
+        self._type: ShapeType = ShapeType["RING"]
+        self._dmin: list[float] = [Defaults.Other.MIN_DIST]
         self._fill: Fill = Defaults.Shape.FILL
         self._layers: Layers = Layers()
         self._cavr: list[float] = [Defaults.Shape.CAVR]
-        self._density_names: list[str] = Defaults.Shape.DENSITY_NAMES
+        self._density_names: list[str] = Defaults.Density.NAMES
         self._turns: int = Defaults.Shape.TURNS
         self._offset = Defaults.Shape.OFFSET
-        self.origin: ShapeOrigin = Defaults.Shape.ORIGIN
-        self.slv_buff: float = Defaults.Shape.SLV_BUFF
-        self.ldpd: float = Defaults.Shape.LDPD
+        self.origin = Defaults.Shape.ORIGIN
+
+        self.slv_buff: float = Defaults.Other.SLV_BUFF
+        self.ldpd: float = Defaults.Other.LDPD
+
+    def __eq__(self, other: Any) -> bool:
+        """Compares the instances of the `ShapeOptions` class.
+
+        Parameters
+        ----------
+        other : Any
+            An instance of another class.
+
+        Returns
+        -------
+        bool
+            True if the other instance is `ShapeOptions` and their attributes
+            are equal.
+        """
+        if not isinstance(other, ShapeOptions):
+            return False
+        return (
+            self.type == other.type
+            and self.dmin == other.dmin
+            and self.fill == other.fill
+            and self.layers == other.layers
+            and self.cavr == other.cavr
+            and self.density_names == other.density_names
+            and self.turns == other.turns
+            and self.origin == other.origin
+            and self.offset == other.offset
+            and self.slv_buff == other.slv_buff
+            and self.ldpd == other.ldpd
+        )
 
     @property
     def type(self) -> ShapeType:
@@ -516,10 +878,6 @@ class ShapeOptions(ValidatedAttrs):
     def dmin_list(self) -> list[float]:
         return self._dmin[:]
 
-    @dmin_list.setter
-    def dmin_list(self, value: list[float]) -> None:
-        self._dmin = value
-
     @property
     def dmin_item(self, i: int = 0) -> float:
         if -1 < i < len(self._dmin):
@@ -551,6 +909,7 @@ class ShapeOptions(ValidatedAttrs):
         if self._dmin[0] != first_value:
             self._dmin[0] = first_value
 
+
     @property
     def cavr(self) -> float:
         """Radius of internal cavity in the centre of the generated structure.
@@ -565,10 +924,6 @@ class ShapeOptions(ValidatedAttrs):
     @property
     def cavr_list(self) -> list[float]:
         return self._cavr[:]
-
-    @cavr_list.setter
-    def cavr_list(self, value: list[float]) -> None:
-        self._cavr = value
 
     @property
     def cavr_item(self, i: int = 0) -> float:
@@ -802,7 +1157,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : Union[Layers, int, list]
+        value : Union[Layers, int, List]
             int to set only the number of `layer`s, iterable to set possibly
             other values in the following order: number of `layer`s, scaling
             factor for `dmin`, scaling factor for `cavr`.
@@ -821,21 +1176,21 @@ class ShapeOptions(ValidatedAttrs):
         else:
             new_layers: Layers = value
 
-        if (
-            new_layers.quantity > 1
-            and not (
-                self.type.is_vesicle
-                or self.type.is_ball
-                or self.type.is_bilayer
-                or self.type.is_monolayer
+        if (new_layers.quantity > 1 and
+            not ( self.type.is_vesicle or
+                  self.type.is_ball or
+                  self.type.is_bilayer or
+                  self.type.is_monolayer
             )
             # not (self.type.is_vesicle and not self.type.is_pinned)
             # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
-        elif (
-            new_layers.quantity < 2
-            and (self.type.is_vesicle or self.type.is_bilayer or self.type.is_monolayer)
+        elif (new_layers.quantity < 2
+            and ( self.type.is_vesicle or
+                self.type.is_bilayer or
+                self.type.is_monolayer
+            )
             # self.type.is_vesicle and not self.type.is_pinned
             # AB: the above condition does not make sense!
         ):
@@ -845,16 +1200,12 @@ class ShapeOptions(ValidatedAttrs):
         lcavr = len(self._cavr)
         if ldmin == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
-            logger.info(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to dmin = {self._dmin} given explicitly)"
-            )
+            logger.info(f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                  f"(due to dmin = {self._dmin} given explicitly)")
         if lcavr == new_layers.quantity > 1:
             new_layers.cavr_scaling = -1.0
-            logger.info(
-                f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                f"(due to cavr = {self._cavr} given explicitly)"
-            )
+            logger.info(f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                  f"(due to cavr = {self._cavr} given explicitly)")
         if new_layers.dmin_scaling < 0.0:
             if ldmin != new_layers.quantity:
                 raise ValueError(
@@ -909,7 +1260,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Returns
         -------
-        list[str]
+        List[str]
             A list of density names.
         """
         return self._density_names
@@ -920,7 +1271,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : Union[list[str], str]
+        value : Union[List[str], str]
             A list of density names or a single name.
         """
         if isinstance(value, str):
@@ -953,21 +1304,6 @@ class ShapeOptions(ValidatedAttrs):
 
 
 class MoleculeOptions(ValidatedAttrs):
-    """*Options class containing attributes related to molecules.
-
-    It is used both for picking molecules to read from the input, but also what to pass
-    to the generator.
-
-    Attributes
-    ----------
-    mint : list[int]
-    mext : list[int]
-    dbkinks : list[str]
-    """
-
-    _TO_SERIALIZE = ["names", "mint", "mext", "dbkinks", "ids", "fracs"]
-    _DEFAULTS = Defaults.Molecule
-
     def __init__(self, shape: ShapeOptions):
         super().__init__()
         self._shape = shape
@@ -977,8 +1313,8 @@ class MoleculeOptions(ValidatedAttrs):
         self._fracs: list[list[float]] = []
         self._norm_fracs: list[list[int]] = []
         self._cumulative_fracs: list[list[float]] = []
-        self._names: list[str] = Defaults.Molecule.NAMES
-        self._ids: list[int] = Defaults.Molecule.IDS
+        self._names: list[str] = [Defaults.Molecule.RESNM]
+        self._molids: list[int] = [Defaults.Molecule.MOLID]
         self.dbkinks: list[str] = []
 
     @property
@@ -1012,7 +1348,7 @@ class MoleculeOptions(ValidatedAttrs):
 
     @property
     def ids(self) -> list[int]:
-        return self._ids
+        return self._molids
 
     @ids.setter
     def ids(self, value: list[int]) -> None:
@@ -1022,7 +1358,7 @@ class MoleculeOptions(ValidatedAttrs):
             and len(self.ids) == 0
         ):
             raise ValueError("Either molids or rnames have to be specified")
-        self._ids = value
+        self._molids = value
 
     @property
     def names(self) -> list[str]:
@@ -1059,7 +1395,7 @@ class MoleculeOptions(ValidatedAttrs):
                 map(lambda frac: frac / sum(layer), layer)
             )
             # AB: 'normalised' implies summing up to 1.0 rather than 100%
-            # layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
+            #layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
             self._norm_fracs.append(layer_norm_fracs)
             self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
 
@@ -1089,7 +1425,7 @@ class MoleculeOptions(ValidatedAttrs):
         return value
 
 
-class LatticeOptions(SerializableBase):
+class LatticeOptions:
     """An Options class for lattice attributes.
 
     Attributes
@@ -1105,26 +1441,24 @@ class LatticeOptions(SerializableBase):
         rectangular 3D lattice
     """
 
-    _TO_SERIALIZE = ["nlatx", "nlaty", "nlatz"]
-    _DEFAULTS = Defaults.Lattice
-
     def __init__(self) -> None:
-        self.nlatx: int = Defaults.Lattice.NLATX
-        self.nlaty: int = Defaults.Lattice.NLATY
-        self.nlatz: int = Defaults.Lattice.NLATZ
+        self.nlatx: int = Defaults.Other.NLATX
+        self.nlaty: int = Defaults.Other.NLATY
+        self.nlatz: int = Defaults.Other.NLATZ
 
     @property
     def nlatt(self):
         return [self.nlatx, self.nlaty, self.nlatz]
-
+    
     @nlatt.setter
     def nlatt(self, value: list[int]):
         if len(value) != 3:
             raise ValueError("nlatt must contain exactly 3 numbers")
         self.nlatx, self.nlaty, self.nlatz = value
+        
 
 
-class MembraneOptions(SerializableBase):
+class MembraneOptions:
     """An Options class for membrane attributes.
 
     Attributes
@@ -1135,15 +1469,12 @@ class MembraneOptions(SerializableBase):
         Z distance between lipid heads
     """
 
-    _TO_SERIALIZE = ["nside", "zsep"]
-    _DEFAULTS = Defaults.Membrane
-
     def __init__(self):
         self.nside: int = Defaults.Membrane.NSIDE
         self.zsep: float = Defaults.Membrane.ZSEP
 
 
-class FlagOptions(SerializableBase):
+class FlagOptions:
     """An Options class for flag attributes.
 
     Attributes
@@ -1164,18 +1495,15 @@ class FlagOptions(SerializableBase):
         file 'shape.box'
     """
 
-    _TO_SERIALIZE = ["fxz", "rev", "wav", "alignz", "inpbox"]
-    _DEFAULTS = Defaults.Flag
-
     def __init__(self):
-        self.fxz: bool = Defaults.Flag.FXZ
-        self.rev: bool = Defaults.Flag.REV
-        self.wav: bool = Defaults.Flag.WAV
-        self.alignz: bool = Defaults.Flag.ALIGNZ
-        self.inpbox: bool = Defaults.Flag.INPBOX
+        self.fxz: bool = Defaults.Flags.FXZ
+        self.rev: bool = Defaults.Flags.REV
+        self.wav: bool = Defaults.Flags.WAV
+        self.alignz: bool = Defaults.Flags.ALIGNZ
+        self.inpbox: bool = Defaults.Flags.INPBOX
 
 
-class AngleOptions(SerializableBase):
+class AngleOptions:
     """An Options class for angle attributes.
 
     Attributes
@@ -1188,19 +1516,13 @@ class AngleOptions(SerializableBase):
         ring (0,...,180)
     """
 
-    _TO_SERIALIZE = ["alpha", "theta"]
-    _DEFAULTS = Defaults.Angle
-
     def __init__(self):
         self.alpha: float = Defaults.Angle.ALPHA
         self.theta: float = Defaults.Angle.THETA
 
 
-class InputOptions(SerializableBase):
+class InputOptions:
     """Class dedicated to storing options for input handling"""
-
-    _TO_SERIALIZE = ["path", "file"]
-    _DEFAULTS = Defaults.Input
 
     def __init__(self, file_path: Optional[str] = None) -> None:
         """Constructor method"""
@@ -1315,11 +1637,8 @@ class InputOptions(SerializableBase):
         return self.base[:5] == FIELD_BASE
 
 
-class OutputOptions(SerializableBase):
+class OutputOptions:
     """Class dedicated to storing options for output handling"""
-
-    _TO_SERIALIZE = ["path", "file", "base", "ext"]
-    _DEFAULTS = Defaults.Output
 
     def __init__(self) -> None:
         """Constructor method"""
@@ -1331,7 +1650,7 @@ class OutputOptions(SerializableBase):
 
     @property
     def full_path(self) -> str:
-        return os.path.join(self.path, f"{self._base}{self._ext}")
+        return os.path.join(self.path, self.file)
 
     @full_path.setter
     def full_path(self, value: str) -> None:
@@ -1349,34 +1668,25 @@ class OutputOptions(SerializableBase):
         self._path = value
 
     @property
-    def file(self) -> Optional[str]:
+    def file(self) -> str:
         # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_'
         # to beginning instead
-        if self.must_add_suffixes:
-            return None
         return f"{self.base}{self.ext}"
 
     @file.setter
-    def file(self, value: Optional[str]) -> None:
-        if value is None:
-            logger.info("None-value provided for file name in OutputOptions, ignored")
-            return
+    def file(self, value: str) -> None:
         if len(value) == 0:
             logger.info("Empty file name provided for OutputOptions, ignored")
             return
 
         self.base, self.ext = os.path.splitext(value)
-        self.must_add_mol_sfx = False
-        self.must_add_shape_sfx = False
 
         logger.info(
             f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
         )
 
     @property
-    def base(self) -> Optional[str]:
-        if not self.must_add_suffixes:
-            return None
+    def base(self) -> str:
         return self._base
 
     @base.setter
@@ -1390,9 +1700,7 @@ class OutputOptions(SerializableBase):
         self._base = value
 
     @property
-    def ext(self) -> Optional[str]:
-        if not self.must_add_suffixes:
-            return None
+    def ext(self) -> str:
         if self._ext == SDLP or self._ext == SDLM:
             return ""
         return self._ext
@@ -1454,11 +1762,8 @@ class OutputOptions(SerializableBase):
         return self.ext == SPDB
 
 
-class Options(SerializableBase):
+class Options:
     """A container for other *Options classes"""
-
-    _TO_SERIALIZE: list[str] = ["angle", "flag", "input", "membrane", "molecule",  
-                                "lattice", "output", "shape"]  # fmt: skip
 
     def __init__(
         self,
@@ -1510,6 +1815,94 @@ class Options(SerializableBase):
 class OptionsSerDes:
     """Serialize and deserialize options objects"""
 
+    @staticmethod
+    def serialize(
+        opts: Options,
+    ) -> dict[str, Any]:
+        """Serialize options objects
+
+        Parameters
+        ----------
+        opts : Options
+            container for Options classes
+
+        Returns
+        -------
+        Dict
+            Serealized data from options objects
+        """
+        #if opts.shape.cavr
+        return {
+            keys.INPUT: {
+                keys.Input.PATH: opts.input.path,
+                keys.Input.FILE: opts.input.file,
+                keys.Input.BASE: opts.input.base,
+                keys.Input.EXT: opts.input.ext,
+            },
+            keys.OUTPUT: {
+                keys.Output.PATH: opts.output.path,
+                keys.Output.FILE: opts.output.file
+                if not opts.output.must_add_suffixes
+                else None,
+                keys.Output.BASE: opts.output.base,
+                keys.Output.EXT: opts.output.ext,
+                keys.Output.IS_BASE: opts.output.must_add_suffixes,
+            },
+            keys.MOLECULE: {
+                keys.Molecule.RESNM: opts.molecule.resnm,
+                keys.Molecule.NAMES: opts.molecule.names,
+                keys.Molecule.MINT: opts.molecule.mint,
+                keys.Molecule.MEXT: opts.molecule.mext,
+                keys.Molecule.FRACS: opts.molecule.fracs,
+                keys.Molecule.MOLIDS: opts.molecule.ids,
+                keys.Molecule.MOLID: opts.molecule.id,
+            },
+            keys.SHAPE: {
+                keys.Shape.TYPE: str(opts.shape.type).lower(),
+                keys.Shape.CAVR: opts.shape.cavr_list
+                if len(opts.shape.cavr_list) < 2
+                else opts.shape.cavr_list,
+                keys.Shape.LRING: opts.shape.lring,
+                keys.Shape.TURNS: opts.shape.turns,
+                keys.Shape.NMOLS: opts.shape.nmols,
+                keys.Shape.LAYERS: opts.shape.layers.as_list,
+                keys.Shape.FILL: opts.shape.fill.name.lower(),
+                keys.Shape.ORIGIN: opts.shape.origin.name.lower(),
+                keys.Shape.OFFSET: opts.shape.offset,
+            },
+            keys.ANGLE: {
+                keys.Angle.ALPHA: opts.angle.alpha,
+                keys.Angle.THETA: opts.angle.theta,
+            },
+            keys.MEMBRANE: {
+                keys.Membrane.NSIDE: int(opts.membrane.nside),
+                keys.Membrane.ZSEP: float(opts.membrane.zsep),
+            },
+            keys.OTHER: {
+                keys.Other.MIN_DIST: opts.shape.dmin
+                if len(opts.shape.dmin_list) < 2
+                else opts.shape.dmin_list,
+                keys.Other.SLV_BUFF: opts.shape.slv_buff,
+                keys.Other.NLATT: opts.lattice.nlatx
+                if (opts.lattice.nlatx == opts.lattice.nlaty == opts.lattice.nlatz)
+                else Defaults.Other.NLATT,
+                keys.Other.NLATX: opts.lattice.nlatx,
+                keys.Other.NLATY: opts.lattice.nlaty,
+                keys.Other.NLATZ: opts.lattice.nlatz,
+                keys.Other.LDPD: opts.shape.ldpd,
+            },
+            keys.FLAGS: {
+                keys.Flags.FXZ: opts.flag.fxz,
+                keys.Flags.REV: opts.flag.rev,
+                keys.Flags.PIN: opts.shape.type.is_pinned,
+                keys.Flags.WAV: opts.flag.wav,
+                keys.Flags.ALIGNZ: opts.flag.alignz,
+                keys.Flags.SMILES: opts.input.is_smiles,
+                keys.Flags.INPBOX: opts.flag.inpbox,
+            },
+            keys.DENSITY: {keys.Density.NAMES: opts.shape.density_names},
+        }
+
     @classmethod
     def dump_validated_yaml(
         cls,
@@ -1525,13 +1918,134 @@ class OptionsSerDes:
         file_name : str, optional
             yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
         """
-        options = opts.to_dict(include_defaults=True)
+        options = cls.serialize(opts)
 
         if os.path.isfile(file_name):
             logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
 
         with open(file_name, "w", encoding="utf-8") as fstream:
-            yaml.dump(options, fstream, default_flow_style=False, sort_keys=False)
+            yaml.dump(options, fstream, default_flow_style=False)
+
+    @staticmethod
+    def deserialize(
+        options: dict[str, Any],
+    ) -> Options:
+        """Deserialize a dict into different options objects
+
+        Parameters
+        ----------
+        options : Dict
+            a dict with data for options that corresponds to the yaml structure
+
+        Returns
+        -------
+        Options
+            a container for options objects
+        """
+        opts = Options()
+
+        input = options.get(keys.INPUT, {})
+        input_path = input.get(keys.Input.PATH, Defaults.Input.PATH)
+        if input_path is not None:
+            opts.input.path = input_path
+        input_file = input.get(keys.Input.FILE, Defaults.Input.FILE)
+        if input_file is not None:
+            opts.input.file = input_file
+        input_base = input.get(keys.Input.BASE, Defaults.Input.BASE)
+        if input_base is not None:
+            opts.input.base = input_base
+        input_ext = input.get(keys.Input.EXT, Defaults.Input.EXT)
+        if input_ext is not None:
+            opts.input.ext = input_ext
+
+        output = options.get(keys.OUTPUT, {})
+        output_path = output.get(keys.Output.PATH, Defaults.Output.PATH)
+        if output_path is not None:
+            opts.output.path = output_path
+        output_base = output.get(keys.Output.BASE, Defaults.Output.BASE)
+        if output_base is not None:
+            opts.output.base = output_base
+        output_ext = output.get(keys.Output.EXT, Defaults.Output.EXT)
+        if output_ext is not None:
+            opts.output.ext = output_ext
+        file = output.get(keys.Output.FILE, Defaults.Output.FILE)
+        if file is not None:
+            opts.output.file = file
+            opts.output.must_add_suffixes = False
+        else:
+            opts.output.must_add_suffixes = output.get(
+                keys.Output.IS_BASE, Defaults.Output.IS_BASE
+            )
+
+        molecule: dict[str, Any] = options.get(keys.MOLECULE, {})
+        opts.molecule.names = molecule.get(
+            keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
+        )
+        opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
+        opts.molecule.mext = molecule.get(keys.Molecule.MEXT, Defaults.Molecule.MEXT)
+        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
+        opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
+
+        # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
+        # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
+        other = options.get(keys.OTHER, {})
+
+        shape = options.get(keys.SHAPE, {})
+        if shape.get(keys.Shape.TYPE):
+            opts.shape.type = ShapeType[shape.get(keys.Shape.TYPE).upper()]
+        opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
+        opts.shape.cavr = shape.get(keys.Shape.CAVR, Defaults.Shape.CAVR)
+        opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
+        layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
+        layers[1] = float(layers[1])
+        layers[2] = float(layers[2])
+        opts.shape.layers = layers
+        if shape.get(keys.Shape.FILL):
+            opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
+        if shape.get(keys.Shape.ORIGIN):
+            opts.shape.origin = ShapeOrigin[shape.get(keys.Shape.ORIGIN).upper()]
+        opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)
+
+        angle = options.get(keys.ANGLE, {})
+        opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
+        opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
+
+        membrane = options.get(keys.MEMBRANE, {})
+        opts.membrane.nside = int(
+            membrane.get(keys.Membrane.NSIDE, Defaults.Membrane.NSIDE)
+        )
+        opts.membrane.zsep = float(
+            membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)
+        )
+
+        # AB: here it is laready tto late to set 'dmin'
+        #other = options.get(keys.OTHER, {})
+        #opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
+        opts.shape.slv_buff = other.get(keys.Other.SLV_BUFF, Defaults.Other.SLV_BUFF)
+        if (nl := other.get(keys.Other.NLATT, Defaults.Other.NLATT)) > 0:
+            opts.lattice.nlatx = nl
+            opts.lattice.nlaty = nl
+            opts.lattice.nlatz = nl
+        else:
+            opts.lattice.nlatx = other.get(keys.Other.NLATX, Defaults.Other.NLATX)
+            opts.lattice.nlaty = other.get(keys.Other.NLATY, Defaults.Other.NLATY)
+            opts.lattice.nlatz = other.get(keys.Other.NLATZ, Defaults.Other.NLATZ)
+        opts.shape.ldpd = other.get(keys.Other.LDPD, Defaults.Other.LDPD)
+
+        flags = options.get(keys.FLAGS, {})
+        opts.flag.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
+        opts.flag.rev = flags.get(keys.Flags.REV, Defaults.Flags.REV)
+        opts.flag.wav = flags.get(keys.Flags.WAV, Defaults.Flags.WAV)
+        opts.flag.alignz = flags.get(keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
+        opts.flag.inpbox = flags.get(keys.Flags.INPBOX, Defaults.Flags.INPBOX)
+
+        density = options.get(keys.DENSITY, {})
+
+        opts.shape.density_names = density.get(
+            keys.Density.NAMES, Defaults.Density.NAMES
+        )
+
+        return opts
 
     @classmethod
     def read_validated_yaml(
@@ -1551,6 +2065,4 @@ class OptionsSerDes:
         """
         with open(file_name, "r") as fstream:
             saved_options = yaml.safe_load(fstream)
-        options = Options()
-        options.from_dict(saved_options)
-        return options
+        return cls.deserialize(saved_options)

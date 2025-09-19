@@ -12,13 +12,13 @@
 INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
 INFO! input.py.parseCLI:235:: Verbose mode is ON
 DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1293:: User-provided input file name 'NC15H34_smiles_az.gro'
-DEBUG! options.py.file:1295:: Input file extension: '.gro'
+INFO! options.py.file:1598:: User-provided input file name 'NC15H34_smiles_az.gro'
+DEBUG! options.py.file:1600:: Input file extension: '.gro'
 DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_NC15H34_smiles_az' (given separately)
-INFO! options.py.ext:1463:: User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
 WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
 DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/ales/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='NC15H34_smiles_az.gro', out='CLI_NC15H34_smiles_az', xout='.gro', shape='ves', fill=None, lring='16', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='DTA', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='NC15H34_smiles_az.gro', out='CLI_NC15H34_smiles_az', xout='.gro', shape='ves', fill=None, lring='16', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='DTA', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
 INFO! shape_structure.py.main:116:: Check globals & defaults:
@@ -40,42 +40,42 @@ INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
 
 INFO! shape_structure.py.main:148:: Doing: input 'NC15H34_smiles_az.gro' => output 'CLI_NC15H34_smiles_az.gro'
 
-INFO! utils.py.__init__:56:: Initial user-provided output name = CLI_NC15H34_smiles_az.gro
-INFO! utils.py._construct_mol_suffixes:81:: res-names suffix = 'DTA'  based on unique names '['DTA']' ...
-INFO! utils.py.__init__:71:: input-based output file name = './CLI_NC15H34_smiles_az_DTA_ves_lr16_cr12.73A_fxz.gro'
-DEBUG! utils.py.__init__:354:: Created [] - empty input list of species
-INFO! utils.py.__init__:692:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_NC15H34_smiles_az.gro
+INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'DTA'  based on unique names '['DTA']' ...
+INFO! utils.py.__init__:77:: input-based output file name = './CLI_NC15H34_smiles_az_DTA_ves_lr16_cr12.73A_fxz.gro'
+INFO! utils.py.__init__:327:: Created [] - empty input list of species
+INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
 
 groFile.readInMols(): Ready for reading GRO file 'inp/NC15H34_smiles_az.gro' ...
 groFile.readInMols(): Reading GRO file 'inp/NC15H34_smiles_az.gro' from line # 0 (file is_open = True)...
 groFile.readInMols(): GRO title: 'GRO coords for molecule set NC15H34 from SMILES'
 
 groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
-groFile.readInMols(): In total 1 'DTA' molecule(s) of 50 atom(s) found ... 
+groFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ... 
 
 groFile.readInMols(): Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
 groFile.readInMols(): File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52, natms = 50 / 50, frame = 1
 
-function readInMols() took: 0.00100 seconds
+function readInMols() took: 0.00085 seconds
 
-DEBUG! utils.py._read_sgro:402:: Read-in GRO box:
-CellParameters(a = 1.353, b = 1.373, c = 2.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
+DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
 
-INFO! utils.py.generate_shape:1411:: Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:782:: Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:787:: Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:790:: Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
 
-WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0] 
+WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0] 
 
 Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
 Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
@@ -120,65 +120,57 @@ Ball.makeNew(info): Placing 17-th ring of 18 mols at zorg = 2.8854607164904786, 
 Ball.makeNew(info): Placing 18-th ring of 12 mols at zorg = 3.07992830852919, theta = 72.0, rmin = 1.0007293704264335
 Ball.makeNew(info): Placing 19-th ring of 6 mols at zorg = 3.1985578439158915, theta = 81.0, rmin = 0.5066017939542741
 Ball.makeNew(info): Placing 20-th ring of 1 mols at zorg = 3.2384282697805062, theta = 90.0, rmin = 1.982965407427499e-16
-INFO! utils.py._calc_mols_num:801:: 
+INFO! utils.py._calc_mols_num:792:: 
 Total number of molecules = 588
-INFO! utils.py._calc_mols_num:802:: Molecule distribution = [588]
-INFO! utils.py.update_nmr_suffix:262:: 
+INFO! utils.py._calc_mols_num:793:: Molecule distribution = [588]
+INFO! utils.py.update_nmr_suffix:240:: 
 Replacing '_ves' -> '_ves_nmr588' in the output file name ...
-function refresh() took: 0.04286 seconds
+function refresh() took: 0.05575 seconds
 
-MolecularSystem.init(): Input <bound method CellParameters.dims_vec of 
-CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:522:: MolSys resetting mass (a.u.) of all 29400 atoms -> 134321.07359999995 (isMassElems = True)
+INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 29400 atoms -> 134321.07359999995 (isMassElems = True)
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA':
-box = None & isMolSetPBC = False & isMolPBC = False
+MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
 
-function updateRvecs() took: 0.04056 seconds
+function updateRvecs() took: 0.05378 seconds
 
-function updateRvecs() took: 0.04060 seconds
+function updateRvecs() took: 0.05381 seconds
 
-INFO! utils.py.place:566:: 
+INFO! utils.py.place:560:: 
 MolSys initial Rcom = Vec3[0.00011263, 4.581e-05, -0.02802278]
-INFO! utils.py.place:567:: MolSys initial Rcog = Vec3[0.00011226, 4.431e-05, -0.02781795]
+INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.00011226, 4.431e-05, -0.02781795]
 
 MolecularSystem.getDims(): min_xyz, min_ids = [-4.7931658684657705, -4.7931658684657705, -4.7931658684657705] @ (16749, 17249, 4049)
 MolecularSystem.getDims(): max_xyz, max_ids = [4.7931658684657705, 4.7931658684657705, 4.793165868465771] @ (15749, 16249, 29399)
-DEBUG! utils.py._move_structure:577:: MolSys cbox before solvbuffer = [9.58633174 9.58633174 9.58633174]
+DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [9.58633174 9.58633174 9.58633174]
 
-DEBUG! utils.py._move_structure:610:: MolSys cbox after solvbuffer = [10.58633174 10.58633174 10.58633174]
+DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [10.58633174 10.58633174 10.58633174]
 
-DEBUG! utils.py._move_structure:628:: MolSys rcob = [0.0, 0.0, 4.440892098500626e-16]
+DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.0, 0.0, 4.440892098500626e-16]
 MolSys hbox = [5.29316587 5.29316587 5.29316587]
 MolSys orig = [5.29316587 5.29316587 5.29316587] + [0.0, 0.0, 0.0]
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA':
-box = [10.58633174 10.58633174 10.58633174] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA': box = [10.58633174 10.58633174 10.58633174] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.16539 seconds
+function updateRvecs() took: 0.20819 seconds
 
-function updateRvecs() took: 0.16542 seconds
+function updateRvecs() took: 0.20821 seconds
 
-INFO! utils.py._move_structure:639:: 
+INFO! utils.py._move_structure:633:: 
 MolSys *PBC* Rcom = Vec3[0.00011263, 4.581e-05, -0.02802278]
-INFO! utils.py._move_structure:640:: MolSys *PBC* Rcog = Vec3[0.00011226, 4.431e-05, -0.02781795]
-INFO! utils.py._move_structure:651:: MolSys placing structure COG at [5.29316587 5.29316587 5.29316587] ...
+INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[0.00011226, 4.431e-05, -0.02781795]
+INFO! utils.py._move_structure:645:: MolSys placing structure COG at [5.29316587 5.29316587 5.29316587] ...
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA':
-box = [10.58633174 10.58633174 10.58633174] & isMolSetPBC = False & isMolPBC = True
+MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA': box = [10.58633174 10.58633174 10.58633174] & isMolSetPBC = False & isMolPBC = True
 
-function updateRvecs() took: 0.16400 seconds
+function updateRvecs() took: 0.21018 seconds
 
-function updateRvecs() took: 0.16403 seconds
+function updateRvecs() took: 0.21020 seconds
 
-DEBUG! utils.py._move_structure:666:: MolSys *PBC* Rcom = Vec3[3.7e-07, 1.5e-06, -0.00020484]
-DEBUG! utils.py._move_structure:667:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
-DEBUG! utils.py._move_structure:669:: MolSys final Rcob = Vec3[5.29305361, 5.29312156, 5.32098381]
-DEBUG! utils.py._move_structure:670:: MolSys final Rcom = Vec3[5.29316624, 5.29316737, 5.29296103]
-DEBUG! utils.py._move_structure:671:: MolSys final Rcog = Vec3[5.29316587, 5.29316587, 5.29316587]
-
-DEBUG! utils.py._move_structure:675:: MolSys cell after solvbuffer = 
-CellParameters(a = 10.586, b = 10.586, c = 10.586; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[3.7e-07, 1.5e-06, -0.00020484]
+DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[5.29305361, 5.29312156, 5.32098381]
+DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[5.29316624, 5.29316737, 5.29296103]
+DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[5.29316587, 5.29316587, 5.29316587]
 
 groFile.writeOutMols(): Ready for writing GRO file './CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
 groFile.writeOutMols(): Writing GRO file './CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' from line # 0 with 29400 atoms in total ...
@@ -208,5 +200,5 @@ groFile.writeOutMols(): Appending molecule '500DTA' to file './CLI_NC15H34_smile
 groFile.writeOutMols(): Appending molecule '588DTA' to file './CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' ...
 groFile.writeOutMols(): File './CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' successfully written: lines = 29403, nmols = 588, natms = 29400 / 29400
 
-function writeOutMols() took: 0.33112 seconds
+function writeOutMols() took: 0.46233 seconds
 

@@ -1,12 +1,11 @@
 import logging
 import os
 import random
-from typing import Optional, Union
+from typing import Union, Optional
 import sys
 
 import numpy as np
 
-from shapes.basics.base import Listener
 from shapes.basics.defaults import (
     FWAV,
     SPDB,
@@ -14,15 +13,15 @@ from shapes.basics.defaults import (
     Fill,
     ShapeOrigin,
 )
-from shapes.basics.functions import sfx_rval
 from shapes.basics.globals import HUGE, TINY
-from shapes.basics.options import InputOptions, Options
+from shapes.basics.functions import sfx_rval
+from shapes.basics.options import Listener, Options, InputOptions
 from shapes.designs.protolattice import Lattice
 from shapes.designs.protolayer import Layer
 from shapes.designs.protoshape import Ball, Ring, Rod
 from shapes.designs.smiles import Smiles, smlFile
 from shapes.ioports import ioconfig, iofield, iogro, iopdb
-from shapes.ioports.ioframe import CellParameters
+from shapes.ioports.ioframe import CellParameters  #, DCDFrame
 from shapes.ioports.ioxyz import read_mol_xyz
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecularsystem import MolecularSystem
@@ -32,7 +31,6 @@ from shapes.stage.protovector import Vec3
 
 logger = logging.getLogger("__main__")
 np.set_printoptions(legacy="1.21")
-
 
 class LogListener(Listener):
     """Dumps update messages to logger"""
@@ -98,35 +96,34 @@ class WriterHandler:
             for layer_fracs in m_opts.norm_fracs:
                 layer_fracs_pct = list(map(lambda x: int(100.0 * x), layer_fracs))
                 fracs_pct.append(layer_fracs_pct)
-            frac_strs: list[str] = ["x".join(map(str, f)) for f in fracs_pct]
+            frac_strs: list[str] = ["x".join(map(str, f))
+                                    for f in fracs_pct]
             frac_str: str = "-".join(frac_strs)
             suffixes.append(f"frc{frac_str}")
         return suffixes
 
     def _construct_shape_suffixes(self) -> list[str]:
+
         suffixes: list[str] = []
         s_opts = self.options.shape
 
 
         if s_opts.type.is_smiles:
-            # if (s_opts.lring + s_opts.nmols <
-            #       s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
-            #    ):
-            suffixes = ["smiles"]  # suffixes.append(str(s_opts.type))
+        # if (s_opts.lring + s_opts.nmols <
+        #       s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
+        #    ):
+            suffixes = ['smiles'] # suffixes.append(str(s_opts.type))
         else:
             # AB: add shape type as a suffix to the output file name
             suffixes.append(str(s_opts.type))
 
-            # AB: shifting everything below by 4 scapes
+        # AB: shifting everything below by 4 scapes
             if s_opts.type.is_waves:
                 pass
             elif s_opts.type.is_bilayer or s_opts.type.is_monolayer:
                 suffixes.append(f"ns{self.options.membrane.nside}")
                 sfx_zsep = str(f"{sfx_rval(self.options.membrane.zsep * 10)}A")
-                if (
-                    abs(self.options.membrane.zsep - int(self.options.membrane.zsep))
-                    < TINY
-                ):
+                if abs(self.options.membrane.zsep - int(self.options.membrane.zsep)) < TINY:
                     sfx_zsep = str(f"{int(self.options.membrane.zsep) * 10}A")
                 suffixes.append("zsep" + sfx_zsep)
 
@@ -136,8 +133,8 @@ class WriterHandler:
                 #     for dmin in s_opts.dmin_list:
                 #         sdmins += str(f"-{sfx_rval(dmin * 10.0)}")
                 #     suffixes.append(f"dm{sdmins[1:]}A")
-                # elif abs(s_opts.dmin - Defaults.Shape.DMIN) > TINY:
-                if abs(s_opts.dmin - Defaults.Shape.DMIN) > TINY:
+                # elif abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
+                if abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
                     suffixes.append(f"dm{sfx_rval(s_opts.dmin * 10.0)}A")
 
                 # if self.options.flag.rev:
@@ -158,31 +155,28 @@ class WriterHandler:
                 # AB: no need to use extra suffix for the fill method
                 # AB: since it's encoded in nmr/nmx/nmf suffix
 
-                sscales = ""
-                if (
-                    abs(abs(s_opts.layers.dmin_scaling) - 1.0) > TINY
-                    or abs(abs(s_opts.layers.cavr_scaling) - 1.0) > TINY
+                sscales = ''
+                if (abs(abs(s_opts.layers.dmin_scaling) - 1.0) > TINY or
+                    abs(abs(s_opts.layers.cavr_scaling) - 1.0) > TINY
                 ):
-                    sscales = str(
-                        f"x{abs(s_opts.layers.dmin_scaling)}"
-                        f"x{abs(s_opts.layers.cavr_scaling)}"
-                    )
+                    sscales = str(f"x{abs(s_opts.layers.dmin_scaling)}"
+                                  f"x{abs(s_opts.layers.cavr_scaling)}")
 
                 if sscales or s_opts.layers.quantity > 2:
                     suffixes.append(f"ml{s_opts.layers.quantity}{sscales}")
                 elif not s_opts.type.is_vesicle and s_opts.layers.quantity > 1:
                     suffixes.append(f"ml{s_opts.layers.quantity}{sscales}")
 
-                elif s_opts.lring >= s_opts.MINIMUM_LRING:
-                    # if (s_opts.lring + s_opts.nmols > s_opts.MINIMUM_LRING + s_opts.nmols >
-                    #     s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
-                    # ):
+                elif (s_opts.lring >= s_opts.MINIMUM_LRING):
+                # if (s_opts.lring + s_opts.nmols > s_opts.MINIMUM_LRING + s_opts.nmols >
+                #     s_opts.MINIMUM_NMOLS + s_opts.MINIMUM_LRING
+                # ):
                     suffixes.append(f"lr{s_opts.lring}")
 
                 if s_opts.cavr:  # non-default s_opts.cavr
-                    # if abs(s_opts.cavr - Defaults.Shape.CAVR) > TINY:  # non-default s_opts.cavr
+                #if abs(s_opts.cavr - Defaults.Shape.CAVR) > TINY:  # non-default s_opts.cavr
                     if len(s_opts.cavr_list) > 1:
-                        scavrs = ""
+                        scavrs = ''
                         for cavr in s_opts.cavr_list:
                             scavrs += str(f"-{sfx_rval(cavr * 10.0)}")
                         suffixes.append(f"cr{scavrs[1:]}A")
@@ -191,14 +185,14 @@ class WriterHandler:
 
                 # non-default s_opts.dmin
                 if len(s_opts.dmin_list) > 1:
-                    sdmins = ""
+                    sdmins = ''
                     for dmin in s_opts.dmin_list:
                         sdmins += str(f"-{sfx_rval(dmin * 10.0)}")
                     suffixes.append(f"dm{sdmins[1:]}A")
-                elif abs(s_opts.dmin - Defaults.Shape.DMIN) > TINY:
+                elif abs(s_opts.dmin - Defaults.Other.MIN_DIST) > TINY:
                     suffixes.append(f"dm{sfx_rval(s_opts.dmin * 10.0)}A")
 
-                # AB: shifting everything below by 4 scapes
+            # AB: shifting everything below by 4 scapes
                 if s_opts.turns > 1:  # non-default TURNS (for a 'rod')
                     suffixes.append(f"nt{s_opts.turns}")
 
@@ -233,11 +227,11 @@ class WriterHandler:
             logger.info(f"Required origin offset = {s_opts.offset}\n")
 
             # soff = "-".join([f"{ofs:.4g}" for ofs in s_opts.offset])
-            soff = "-".join([f"{sfx_rval(ofs, 3)}" for ofs in s_opts.offset])
+            soff = "-".join([f"{sfx_rval(ofs,3)}" for ofs in s_opts.offset])
             suffixes.append(f"off{soff}")
 
         # non-default s_opts.abs_slv_buff
-        if abs(s_opts.abs_slv_buff - Defaults.Shape.SLV_BUFF) > TINY:
+        if abs(s_opts.abs_slv_buff - Defaults.Other.SLV_BUFF) > TINY:
             suffixes.append(f"sb{sfx_rval(s_opts.abs_slv_buff * 10)}A")
 
         return suffixes
@@ -248,9 +242,7 @@ class WriterHandler:
         # if self.options.shape.fill is Fill.RINGS0:
         sfx = "nmr"  # filling with latitudinal rings - symmetric w.r.t. XY plane
         if self.options.shape.fill is Fill.RINGS:
-            sfx = (
-                "nmx"  # filling with latitudinal rings - possibly asymmetric and denser
-            )
+            sfx = "nmx"  # filling with latitudinal rings - possibly asymmetric and denser
         elif self.options.shape.fill is Fill.FIBO:
             sfx = "nmf"
 
@@ -263,9 +255,8 @@ class WriterHandler:
         )
 
     def update_cavr_suffix(self, new_rmin: float, rmin0: float):
-        if (
-            abs(new_rmin - rmin0) > TINY
-            and self.options.shape.lring < self.options.shape.MINIMUM_LRING
+        if (abs(new_rmin - rmin0) > TINY and
+            self.options.shape.lring < self.options.shape.MINIMUM_LRING
         ):
             # AB: in case '--cavr' option was provided and rmin changed
             subr = "_" + str(self.options.shape.type) + "_cr"
@@ -323,12 +314,11 @@ class WriterHandler:
         if self.options.input.is_smiles:
             self.rem += " from SMILES"
 
-    def write_output(
-        self,
-        mols_out: list[MoleculeSet] = None,
-        cell: CellParameters = None,
-        lenscale: float = 1.0,
-    ) -> None:
+    def write_output(self,
+                     mols_out: list[MoleculeSet] = None,
+                     cell: CellParameters = None,
+                     lenscale: float = 1.0,
+                     ) -> None:
         self._set_writer()
 
         self.output_data = {
@@ -342,7 +332,7 @@ class WriterHandler:
         # reconsider: it is more natural to rescale coordinates and box dimensions
         # at writing time (i.e. at a single place in the code).
         if self.writer is not None:
-            # self.writer.writeOutMols(self.rem, box.dims_nda(), mols_out)
+            #self.writer.writeOutMols(self.rem, box.dims_nda(), mols_out)
             self.writer.writeOutMols(self.output_data)
             self.writer.close()
 
@@ -385,63 +375,71 @@ class ReaderHandler:
         read_mol_xyz(dfinp, atms_inp, axyz_inp)
 
     def _read_sgro(
-        self,
-        dfinp: str,
-        mol_names: tuple[str, ...],
-        mol_ids: tuple[int, ...],
-    ) -> None:
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...],
+        ) -> None:
         fgro = iogro.groFile(dfinp)
-        self.input_data["molsinp"] = self.mols_in
+        self.input_data["molsinp"]  = self.mols_in
         self.input_data["resnames"] = mol_names
-        self.input_data["resids"] = mol_ids
-        # self.input_data["lscale"]   = 1.0  # lenscale
+        self.input_data["resids"]   = mol_ids
+        #self.input_data["lscale"]   = 1.0  # lenscale
 
-        fgro.readInMols(self.input_data)
+        fgro.readInMols( self.input_data )
         # print(f"NOTE: The data read in:\n{self.input_data}\n")
         logger.debug(f"Read-in GRO box:{self.input_data['simcell']}\n")
 
     def _read_spdb(
-        self,
-        dfinp: str,
-        mol_names: tuple[str, ...],
-        mol_ids: tuple[int, ...],
-        lenscale=0.1,
-    ) -> None:
+            self, 
+            dfinp: str, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale=0.1
+        ) -> None:
         fpdb = iopdb.pdbFile(dfinp)
-        self.input_data["molsinp"] = self.mols_in
+        self.input_data["molsinp"]  = self.mols_in
         self.input_data["resnames"] = mol_names
-        self.input_data["resids"] = mol_ids
-        self.input_data["lscale"] = lenscale
+        self.input_data["resids"]   = mol_ids
+        self.input_data["lscale"]   = lenscale
 
-        fpdb.readInMols(self.input_data)
+        fpdb.readInMols( self.input_data )
         # print(f"NOTE: The data read in:\n{self.input_data}\n")
         logger.debug(f"Read-in PDB box:{self.input_data['simcell']}\n")
 
     def _read_config(
-        self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
-    ) -> None:
+            self,
+            dfinp: str,
+            mol_names: tuple[str, ...],
+            lenscale: float
+        ) -> None:
         # MS: currently assumes entire CONFIG file contains a single template molecule
         # MS: molecule name either taken from user input (if provided) or given default name
         # TODO: REFACTOR to use after reading in FIELD file to separate out and name individual molecules
 
         fconf = ioconfig.CONFIGFile(dfinp)
-        mol_name = mol_names if len(mol_names) > 0 else ("MOLECULE")
+        mol_name = (
+            mol_names
+            if len(mol_names) > 0
+            else ("MOLECULE")
+        )
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
-        self.input_data["molsinp"] = self.mols_in
-        self.input_data["resnames"] = (
-            mol_name  # why singular (only reading a single molecule)?
-        )
-        # self.input_data["resids"]   = mol_ids  # not supported?
-        self.input_data["lscale"] = lenscale
+        self.input_data["molsinp"]  = self.mols_in
+        self.input_data["resnames"] = mol_name  # why singular (only reading a single molecule)?
+        #self.input_data["resids"]   = mol_ids  # not supported?
+        self.input_data["lscale"]   = lenscale
 
-        fconf.readInMols(self.input_data)
+        fconf.readInMols( self.input_data )
         # print(f"NOTE: The data read in:\n{self.input_data}\n")
         logger.debug(f"Read-in CONFIG box:{self.input_data['simcell']}\n")
 
     def _read_field(
-        self, dfinp: str, mol_names: tuple[str, ...], lenscale: float
-    ) -> None:
+            self,
+            dfinp: str,
+            mol_names: tuple[str, ...],
+            lenscale: float
+        ) -> None:
         # MS: reads DL_MESO FIELD file to find template molecule
         # MS: currently rejects DL_POLY FIELD files as these can only be used with a CONFIG file
         # TODO: REFACTOR to use contents of either type of FIELD file with a CONFIG file (see above)
@@ -449,38 +447,61 @@ class ReaderHandler:
         ffld = iofield.FIELDFile(dfinp)
 
         # rescale positions to nm according to user input (default 0.1 for angstroms in DL_POLY, user selects for DL_MESO/DPD)
-        self.input_data["molsinp"] = self.mols_in
+        self.input_data["molsinp"]  = self.mols_in
         self.input_data["resnames"] = mol_names
-        # self.input_data["resids"]   = mol_ids  # not supported?
-        self.input_data["lscale"] = lenscale
+        #self.input_data["resids"]   = mol_ids  # not supported?
+        self.input_data["lscale"]   = lenscale
 
-        ffld.readInMols(self.input_data)
+        ffld.readInMols( self.input_data )
         # print(f"NOTE: The data read in:\n{self.input_data}\n")
         logger.debug(f"Read-in FIELD box:{self.input_data['simcell']}\n")
 
     def read_input(
-        self,
-        cell: CellParameters,
-        input_options: InputOptions,
-        mol_names: tuple[str, ...],
-        mol_ids: tuple[int, ...],
-        lenscale: float,
-    ) -> list[MoleculeSet]:
-        if not os.path.isfile(input_options.full_path):
-            raise FileNotFoundError(f"input file not found: '{input_options.full_path}'")
+            self, 
+            cell: CellParameters,
+            input_options: InputOptions, 
+            mol_names: tuple[str, ...], 
+            mol_ids: tuple[int, ...], 
+            lenscale: float
+        ) -> list[MoleculeSet]:
 
+        if not os.path.isfile(input_options.full_path):
+            raise FileNotFoundError(
+                f"input file not found: '{input_options.full_path}'"
+            )
+        
         self.cell = cell
 
         if input_options.is_gro:
-            self._read_sgro(input_options.full_path, mol_names, mol_ids)
+            self._read_sgro(
+                input_options.full_path, 
+                mol_names, 
+                mol_ids
+            )
         elif input_options.is_xyz:
             self._read_sxyz(input_options.full_path)
-        elif input_options.is_config or input_options.is_dlp or input_options.is_dlm:
-            self._read_config(input_options.full_path, mol_names, lenscale)
+        elif (
+            input_options.is_config
+            or input_options.is_dlp
+            or input_options.is_dlm
+        ):
+            self._read_config(
+                input_options.full_path, 
+                mol_names, 
+                lenscale
+            )
         elif input_options.is_field:
-            self._read_field(input_options.full_path, mol_names, lenscale)
+            self._read_field(
+                input_options.full_path, 
+                mol_names, 
+                lenscale
+            )
         elif input_options.is_pdb:
-            self._read_spdb(input_options.full_path, mol_names, mol_ids)
+            self._read_spdb(
+                input_options.full_path, 
+                mol_names, 
+                mol_ids
+            )
         else:
             logger.error(
                 f"Unrecongnised input format: '{input_options.file}"
@@ -611,7 +632,7 @@ class StructurePlacer:
         hbox = cbox * 0.5
         obox = hbox  # set to [0.,0.,0.] in non-Gromacs cases
         if self.rlen > 1.0:
-            obox = np.array([0.0, 0.0, 0.0])
+            obox = np.array([0.0,0.,0.])
 
         if len(self.options.shape.offset) == 3:
             rvoff = self.options.shape.offset
@@ -677,8 +698,6 @@ class StructurePlacer:
 class Generator:
     def __init__(self, options: Options):
         if not options.attributes_are_valid:
-            logger.error(options.shape.invalid_attributes)
-            logger.error(options.molecule.invalid_attributes)
             raise ValueError(
                 "Cannot use options with invalid attributes to instantiate a Generator"
             )
@@ -689,6 +708,7 @@ class Generator:
         self.mols_out: list[MoleculeSet] = []
         self.mols_in: list[MoleculeSet] = []
         logger.info(f"Created {self.mols_out} - empty (output) list of species\n")
+
 
     def _guess_bonds(self) -> None:
         raise NotImplementedError
@@ -770,7 +790,7 @@ class Generator:
                 )
                 self.mols_out.append(new_set)
                 logger.info(f"Added {new_set} to the output list of species\n")
-
+   
         if len(self.mols_in) != len(mols_inp):
             names_inp = [mol.name for mol in self.mols_in]
             raise RuntimeError(
@@ -1068,14 +1088,14 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
-            layer_type="bilayer",
-            frcs=self.options.molecule.norm_fracs,
+            layer_type='bilayer',
+            frcs=self.options.molecule.norm_fracs
         )
         shape.make(
             zsep=self.options.membrane.zsep,
             dmin=self.options.shape.dmin,
-            layer_type="bilayer",
-            frcs=self.options.molecule.norm_fracs,
+            layer_type='bilayer',
+            frcs=self.options.molecule.norm_fracs
         )
 
     def _gen_monolayer(self) -> None:
@@ -1083,14 +1103,14 @@ class Generator:
             mols_inp=self.mols_in,
             mols_out=self.mols_out,
             nside=self.options.membrane.nside,
-            layer_type="monolayer",
+            layer_type='monolayer',
             frcs=self.options.molecule.norm_fracs,
         )
         shape.make(
             zsep=self.options.membrane.zsep,
             dmin=self.options.shape.dmin,
-            layer_type="monolayer",
-            frcs=self.options.molecule.norm_fracs,
+            layer_type='monolayer',
+            frcs=self.options.molecule.norm_fracs
         )
 
     def _gen_lattice(self) -> None:
@@ -1272,12 +1292,12 @@ class Generator:
         return self.mols_out
 
     def read_input(
-        self,
-        input_options: Optional[InputOptions] = None,
-        mol_names: Optional[tuple[str, ...]] = None,
-        mol_ids: Optional[tuple[int, ...]] = None,
-        lenscale: Optional[float] = None,
-    ) -> None:
+            self, 
+            input_options: Optional[InputOptions] = None, 
+            mol_names: Optional[tuple[str, ...]] = None, 
+            mol_ids: Optional[tuple[int, ...]] = None, 
+            lenscale: Optional[float] = None
+        ) -> None:
         if input_options is None:
             input_options = self.options.input
         if mol_names is None:
@@ -1288,8 +1308,13 @@ class Generator:
             lenscale = self.options.shape.ldpd
 
         self.mols_in = self.reader_handler.read_input(
-            self.cell, input_options, mol_names, mol_ids, lenscale
+            self.cell, 
+            input_options, 
+            mol_names, 
+            mol_ids, 
+            lenscale
         )
+
 
     def generate_smiles(self):
         """Modifies mols_out"""

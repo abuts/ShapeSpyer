@@ -1,23 +1,63 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: true
+  inpbox: false
+  pin: false
+  rev: true
+  smiles: false
+  wav: false
 input:
-  path: inp
+  base: SO4C12_smiles_az
+  ext: .gro
   file: SO4C12_smiles_az.gro
-output:
-  file: CLI_SO4C12_smiles_az.gro
+  path: inp
+membrane:
+  nside: 10
+  zsep: 0.0
 molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
   names:
   - SDS
-shape:
-  type:
-    name: VES
-  dmin_list:
+  resnm: SDS
+other:
+  ldpd: 0.1
+  minDist:
   - 0.5
   - 0.6
-  cavr_list:
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: CLI_SO4C12_smiles_az
+  ext: .gro
+  file: null
+  isbase: true
+  path: .
+shape:
+  fill: fibo
+  layers:
+  - 2
+  - 1.0
+  - 1.0
+  lring: 0
+  nmols: 62
+  offset: []
+  origin: cog
+  radius:
   - 1.274
   - 3.4033
-  fill: FIBO
-  layers:
-    quantity: 2
-flag:
-  fxz: true
-  rev: true
+  turns: 0
+  type: ves

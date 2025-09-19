@@ -1,18 +1,60 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  inpbox: false
+  pin: false
+  rev: false
+  smiles: false
+  wav: false
 input:
-  path: inp
+  base: POPC-single
+  ext: .pdb
   file: POPC-single.pdb
-output:
-  file: CLI_POPC-single.pdb
+  path: inp
+membrane:
+  nside: 10
+  zsep: 0.0
 molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molid: 1
+  molids:
+  - 1
   names:
   - POPC
+  resnm: POPC
+other:
+  ldpd: 0.1
+  minDist: 0.5
+  nlatt: 0
+  nlatx: 0
+  nlaty: 0
+  nlatz: 0
+  slvBuff: 1.0
+output:
+  base: CLI_POPC-single
+  ext: .pdb
+  file: null
+  isbase: true
+  path: .
 shape:
-  type:
-    name: BILAYER
-  dmin_list:
-  - 0.5
-  cavr_list:
-  - 0.25
+  fill: rings0
   layers:
-    quantity: 2
-  origin: COB
+  - 1
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols: 0
+  offset: []
+  origin: cob
+  radius:
+  - 0.25
+  turns: 0
+  type: bilayer

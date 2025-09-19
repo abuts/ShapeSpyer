@@ -93,10 +93,7 @@ shapes:
 bench:
   stage: bench
   script:
-    - uv sync
-    - PATH=/root/.local/bin:$PATH
-    - uv tool install . --force
-    - echo "$PATH"
+    - uv sync-no-cache
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."

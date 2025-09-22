@@ -19,7 +19,7 @@ def call_script(script_name: str, *args):
     sys.argv[0] = os.path.join(scripts_dir, script_name)
 
     all_args = sys.argv.copy()
-    if "jupyter/runtime/kernel" in all_args[1]:
+    if len(all_args) > 1 and "jupyter/runtime/kernel" in all_args[1]:
         all_args.pop(1)
     all_args.extend(args)
 

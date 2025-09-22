@@ -13,9 +13,9 @@ flags:
   smiles: false
   wav: false
 input:
-  base: inp_POPEPOPG
+  base: inp_POPE-POPG
   ext: .pdb
-  file: inp_POPEPOPG.pdb
+  file: inp_POPE-POPG.pdb
   path: inp
 membrane:
   nside: 10
@@ -42,7 +42,7 @@ other:
   nlatz: 0
   slvBuff: 1.0
 output:
-  base: YAML_inp_POPEPOPG
+  base: YAML_inp_POPE-POPG
   ext: .pdb
   file: null
   isbase: true

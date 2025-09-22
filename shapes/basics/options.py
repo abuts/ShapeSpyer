@@ -1258,10 +1258,10 @@ class ShapeOptions(ValidatedAttrs):
             # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
-        elif (new_layers.quantity < 2
-            and ( self.type.is_vesicle or
-                self.type.is_bilayer or
-                self.type.is_monolayer
+        elif (new_layers.quantity < 2 and 
+            ( self.type.is_vesicle or
+              self.type.is_bilayer or
+              self.type.is_monolayer
             )
             # self.type.is_vesicle and not self.type.is_pinned
             # AB: the above condition does not make sense!
@@ -2053,15 +2053,17 @@ class OptionsSerDes:
         opts.molecule.names = molecule.get(
             keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
         )
+        opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
         opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
         opts.molecule.mext = molecule.get(keys.Molecule.MEXT, Defaults.Molecule.MEXT)
-        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
-        opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
+
+        # AB: when reading YAML input it's important to set layers before fracs!
+        # opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
 
         # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
         other = options.get(keys.OTHER, {})
-        # print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
+        print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.TYPE):
@@ -2072,8 +2074,12 @@ class OptionsSerDes:
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
+        print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
         opts.shape.layers = layers
+
+        # AB: when reading YAML input it's important to set layers before fracs!
+        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
+
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
         if shape.get(keys.Shape.ORIGIN):

@@ -1,3 +1,5 @@
+HEADER    POPE, POPG template molecule coordinates
+REMARK
 ATOM      1  N   POPEX   1      57.909 -54.403 -20.611  1.00  0.00      MEMB  
 ATOM      2  HN1 POPEX   1      58.461 -53.616 -20.213  1.00  0.00      MEMB  
 ATOM      3  HN2 POPEX   1      58.508 -54.759 -21.383  1.00  0.00      MEMB  

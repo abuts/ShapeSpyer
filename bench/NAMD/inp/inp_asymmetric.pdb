@@ -1,3 +1,5 @@
+HEADER    POPC PSM CHL1 POPE POPG template molecule coordinates
+REMARK
 ATOM      1  N   POPC    1      -1.628  -1.762  11.597  1.00  0.00      A    N
 ATOM      2  C12 POPC    1      -2.376  -3.129  11.317  1.00  0.00      A    C
 ATOM      3 H12A POPC    1      -2.294  -3.725  12.214  1.00  0.00      A    H

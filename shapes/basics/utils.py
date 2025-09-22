@@ -2,7 +2,7 @@ import logging
 import os
 import random
 from dataclasses import dataclass
-from typing import List, Union, Optional
+from typing import Optional
 
 import numpy as np
 from numpy._core.multiarray import ndarray
@@ -36,7 +36,7 @@ np.set_printoptions(legacy="1.21")
 class LogListener(Listener):
     """Dumps update messages to logger"""
 
-    def update(self, o: object, name: str, error: Union[Exception, None] = None) -> None:
+    def update(self, o: object, name: str, error: Exception | None = None) -> None:
         """Log a message if an attribute validation in
         :class:`shapes.basics.options.ValidatedAttrs` updates or fails.
         """
@@ -1240,7 +1240,7 @@ class Generator:
 
     def _generate_from_molset(
         self,
-        ovec: Union[Vec3, None] = None,
+        ovec: Vec3 | None = None,
     ) -> list[MoleculeSet]:
         """Changes the state of mols_out"""
 

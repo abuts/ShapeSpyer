@@ -33,7 +33,7 @@ import struct
 import numpy as np
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import IO, Dict, Iterator, Union, List, Type, Tuple
+from typing import Iterator  #, IO
 
 from shapes.basics.globals import TINY
 from shapes.basics.functions import timing, pbc, pbc_rect, pbc_cube, nint
@@ -47,7 +47,7 @@ from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
 
 
-def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> (tuple, int, int):
+def read_fortran_rec(finp: ioFile, sfmt: str, prefix: str ='<') -> tuple[tuple, int, int]:
     prefxi = prefix + 'i'
     sfmt = prefix + sfmt
     ierr = 0
@@ -89,18 +89,18 @@ class Trajectory(ioFile, ABC):
 
     _trajectory_types = {}  # Registry for trajectory implementations
 
-    def __init__(self, fpath: Union[str, Path, None] = None, mode: str = "r"):
+    def __init__(self, fpath: str | Path | None = None, mode: str = "r"):
         """
         Initialize base trajectory attributes and iofile attributes.
 
         Parameters
         ----------
-        fpath : Union[str, Path, None], optional
+        fpath : str | Path | None, optional
             Path to the trajectory file. If None, creates an empty trajectory.
         mode : str, optional
             File mode ('r' for read, 'w' for write)
         """
-        self._frames: List[Frame] = []  # List to store Frame objects
+        self._frames: list[Frame] = []  # list to store Frame objects
         if fpath is not None:
             super().__init__(str(fpath), mode)
         else:
@@ -143,19 +143,19 @@ class Trajectory(ioFile, ABC):
         callable
             Decorator function that registers the trajectory class
         """
-        def decorator(trajectory_class: Type['Trajectory']):
+        def decorator(trajectory_class: type['Trajectory']):
             cls._trajectory_types[extension.lower()] = trajectory_class
             return trajectory_class
         return decorator
 
     @classmethod
-    def from_file(cls, fpath: Union[str, Path] = None, mode: str = "r") -> "Trajectory":
+    def from_file(cls, fpath: str | Path | None = None, mode: str = "r") -> "Trajectory":
         """
         Factory method to create trajectory from file.
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path | None
             Path to the trajectory file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -257,54 +257,53 @@ class Trajectory(ioFile, ABC):
         pass
 
     @abstractmethod
-    def write(self, frames: List[Frame]) -> None:
+    def write(self, frames: list[Frame]) -> None:
         """
         Write frames to trajectory file.
 
         Parameters
         ----------
-        frames : List[Frame]
+        frames : list[Frame]
             List of frames to write to file
         """
         pass
 
     @property
-    def frames(self) -> List[Frame]:
+    def frames(self) -> list[Frame]:
         """
         Get all frames in the trajectory.
 
         Returns
         -------
-        List[Frame]
+        list[Frame]
             List of all frames in the trajectory
         """
         return self._frames
 
-    #def __iter__(self) -> Iterator[Tuple[CellParameters, npt.NDArray]]:
-    def __iter__(self) -> Iterator[Tuple[CellParameters, np.ndarray]]:
+    def __iter__(self) -> Iterator[tuple[CellParameters, np.ndarray]]:
         """
         Iterate over frames, yielding tuples of (cell_parameters, coordinates).
 
         Returns
         -------
-        Iterator[Tuple[CellParameters, np.ndarray]]
+        Iterator[tuple[CellParameters, np.ndarray]]
             Iterator yielding cell parameters and coordinates for each frame
         """
         for frame in self._frames:
             yield frame.cell_params, frame.coordinates
 
-    def __getitem__(self, index: Union[int, slice]) -> Union[Frame, List[Frame]]:
+    def __getitem__(self, index: int | slice) -> Frame | list[Frame]:
         """
         Get frame(s) by index or slice.
 
         Parameters
         ----------
-        index : Union[int, slice]
+        index : int | slice
             Index or slice to retrieve
 
         Returns
         -------
-        Union[Frame, List[Frame]]
+        Frame | list[Frame]
             Single frame or list of frames
         """
         return self._frames[index]
@@ -326,13 +325,13 @@ class Trajectory(ioFile, ABC):
         return self._frames[index]
 
     @abstractmethod
-    def get_volume_statistics(self) -> Dict[str, float]:
+    def get_volume_statistics(self) -> dict[str, float]:
         """
         Calculate volume statistics across all frames.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Dictionary containing:
             - 'avr': Average volume
             - 'std': Standard deviation
@@ -378,8 +377,8 @@ class DCDTrajectory(Trajectory):
     CHARMM_VERSION_FLAG: int = 410
 
     def __init__(self,
-                 fpath: Union[str, Path] = None,
-                 fpath_ref: Union[str, Path] = None,
+                 fpath: str | Path | None = None,
+                 fpath_ref: str | Path | None = None,
                  mode: str = "h",
                  res_names: list[str] = None,
                  tryMassElems: bool = False
@@ -389,9 +388,9 @@ class DCDTrajectory(Trajectory):
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path | None
             Path to the trajectory file to open (.dcd)
-        fpath_ref : Union[str, Path]
+        fpath_ref : str | Path | None
             Path to the reference file to use (.gro or .pdb)
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -410,8 +409,8 @@ class DCDTrajectory(Trajectory):
     # end of __init__()
 
     def _initialize(self,
-                    fpath: Union[str, Path] = None,
-                    fpath_ref: Union[str, Path] = None,
+                    fpath: str | Path | None = None,
+                    fpath_ref: str | Path | None = None,
                     mode: str = "h",
                     res_names: list[str] = None,
                     tryMassElems: bool = False,
@@ -421,9 +420,9 @@ class DCDTrajectory(Trajectory):
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path | None
             Path to the trajectory file to open (.dcd)
-        fpath_ref : Union[str, Path]
+        fpath_ref : str | Path | None
             Path to the reference file to use (.gro or .pdb)
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -512,9 +511,8 @@ class DCDTrajectory(Trajectory):
 
     @cell_params.setter
     def cell_params(self,
-                    cell_pars: CellParameters or
-                               dict or list or
-                               np.ndarray or Vec3 = None) -> None:
+                    cell_pars: CellParameters | dict | list |
+                               np.ndarray | Vec3 = None) -> None:
         """
         Set the unit cell parameters.
         """
@@ -646,7 +644,7 @@ class DCDTrajectory(Trajectory):
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path
             Path to the reference configuration file
         """
         ref_is_gro = fpath_ref.lower().endswith(".gro")
@@ -660,9 +658,9 @@ class DCDTrajectory(Trajectory):
         else:
             raise ValueError(f"Unsupported file type: {fpath_ref}")
 
-        remarks: List[str] = []
-        molsets: List[MolSet] = []
-        box: List[float] = []
+        remarks: list[str] = []
+        molsets: list[MolSet] = []
+        box: list[float] = []
         res_names = self.res_names if self.res_names else ['ALL']
         print(f"\nDCDTrajectory(): "
               f"Preparing to read species {res_names} from file {fpath_ref} ...\n")
@@ -1311,7 +1309,7 @@ class DCDTrajectory(Trajectory):
         return nbytes
     # end of _calculate_frame_size()
 
-    def set_frames(self, frames: List[Frame]) -> None:
+    def set_frames(self, frames: list[Frame]) -> None:
         # Set number of frames
         self._number_of_frames = len(frames)
 
@@ -1325,13 +1323,13 @@ class DCDTrajectory(Trajectory):
     # end of set_frames()
 
     @timing
-    def write(self, frames: List[Frame]) -> None:
+    def write(self, frames: list[Frame]) -> None:
         """
         Write frames to DCD file.
 
         Parameters
         ----------
-        frames : List[Frame]
+        frames : list[Frame]
             List of Frame objects to write
 
         Raises
@@ -1505,7 +1503,7 @@ class DCDTrajectory(Trajectory):
             self._fio.close()
 
     @timing
-    def get_dim_stats(self, idim: int = 0) -> Dict[str, float]:
+    def get_dim_stats(self, idim: int = 0) -> dict[str, float]:
         dims = [frame.cell_params.dims()[idim]
                 for frame in self._frames]
         return {
@@ -1517,7 +1515,7 @@ class DCDTrajectory(Trajectory):
         }
 
     @timing
-    def get_dims_stats(self) -> Dict[str, float]:
+    def get_dims_stats(self) -> dict[str, float]:
         dims = [frame.cell_params.dims() for frame in self._frames]
         return {
             "avr": float(np.mean(dims)),
@@ -1527,17 +1525,17 @@ class DCDTrajectory(Trajectory):
             "dim": dims,
         }
 
-    def get_volume_statistics(self) -> Dict[str, float]:
+    def get_volume_statistics(self) -> dict[str, float]:
         return self.get_vol_stats()
 
     @timing
-    def get_vol_stats(self) -> Dict[str, float]:
+    def get_vol_stats(self) -> dict[str, float]:
         """
         Calculate volume statistics across all frames.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Dictionary containing volume statistics
         """
         volumes = [frame.get_volume() for frame in self._frames]
@@ -1549,7 +1547,7 @@ class DCDTrajectory(Trajectory):
             "vol": volumes,
         }
 
-    def save_cell_evolution(self, fname: str or Path = '') -> None:
+    def save_cell_evolution(self, fname: str | Path = '') -> None:
         if self._cell_params and self.is_cell_var:
             cell_as, cell_bs, cell_cs, cell_ab, cell_vol = (
                 zip(*[(
@@ -1639,13 +1637,13 @@ class DLMHISTORYTrajectory(Trajectory):
     SPECIES_NAME_LENGTH: int = 8
     MOLECULE_NAME_LENGTH: int = 8
 
-    def __init__(self, fpath: Union[str, Path], mode: str = 'r'):
+    def __init__(self, fpath: str | Path, mode: str = 'r'):
         """
         Initialise the DLM HISTORY trajectory with filepath and file mode.
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path
             Path to the HISTORY file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -1658,13 +1656,13 @@ class DLMHISTORYTrajectory(Trajectory):
         super().__init__()  # Initialize base class
         self._initialize(fpath, mode)
 
-    def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
+    def _initialize(self, fpath: str | Path, mode: str) -> None:
         """
         Initialise DLM HISTORY-specific attributes.
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path
             Path to the HISTORY file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -1672,14 +1670,14 @@ class DLMHISTORYTrajectory(Trajectory):
         self._fpath = Path(fpath)
         self._mode = mode
         self._number_of_atoms: int = 0  # Number of atoms per frame
-        self._atom_names: List = []
-        self._mol_names: List = []
-        self._atom_masses: List[float] = []
-        self._atom_sizes: List[float] = []
-        self._atom_charges: List[float] = []
-        self._atom_frozen: List[bool] = []
-        self._mol_numbers: List[int] = []
-        self._bonds: List[Tuple[int, int]] = []
+        self._atom_names: list = []
+        self._mol_names: list = []
+        self._atom_masses: list[float] = []
+        self._atom_sizes: list[float] = []
+        self._atom_charges: list[float] = []
+        self._atom_frozen: list[bool] = []
+        self._mol_numbers: list[int] = []
+        self._bonds: list[tuple[int, int]] = []
         self._fio = None  # File handle
         self._name = None # Name of simulation
         self._is_big_endian: bool = None  # Endianness flag
@@ -1709,42 +1707,42 @@ class DLMHISTORYTrajectory(Trajectory):
         return len(self._frames)
 
     @property
-    def atom_names(self) -> List:
+    def atom_names(self) -> list:
         """Returns names of atoms."""
         return self._atom_names
 
     @property
-    def mol_names(self) -> List:
+    def mol_names(self) -> list:
         """Returns names of molecules (residues) associated with atoms."""
         return self._mol_names
 
     @property
-    def mol_numbers(self) -> List[int]:
+    def mol_numbers(self) -> list[int]:
         """Returns molecule numbers for atoms."""
         return self._mol_numbers
 
     @property
-    def atom_masses(self) -> List[float]:
+    def atom_masses(self) -> list[float]:
         """Returns masses of atoms."""
         return self._atom_masses
 
     @property
-    def atom_sizes(self) -> List[float]:
+    def atom_sizes(self) -> list[float]:
         """Returns sizes (interaction lengths) of atoms."""
         return self._atom_sizes
 
     @property
-    def atom_charges(self) -> List[float]:
+    def atom_charges(self) -> list[float]:
         """Returns charges (valencies) of atoms."""
         return self._atom_charges
 
     @property
-    def atom_frozen(self) -> List[bool]:
+    def atom_frozen(self) -> list[bool]:
         """Returns frozen properties (whether or not frozen in position) for atoms."""
         return self._atom_frozen
 
     @property
-    def bonds(self) -> List[Tuple[int, int]]:
+    def bonds(self) -> list[tuple[int, int]]:
         """Returns bonds list as pairs of connected atoms."""
         return self._bonds
 
@@ -1759,13 +1757,13 @@ class DLMHISTORYTrajectory(Trajectory):
             self._read_header()
             self._read_frames()
 
-    def write(self, frames: List[Frame]) -> None:
+    def write(self, frames: list[Frame]) -> None:
         """
         Write frames to DLM HISTORY file.
 
         Parameters
         ----------
-        frames : List[Frame]
+        frames : list[Frame]
             List of Frame objects to write
 
         Raises
@@ -1938,13 +1936,13 @@ class DLMHISTORYTrajectory(Trajectory):
         if self._fio and not self._fio.closed:
             self._fio.close()
 
-    def get_volume_statistics(self) -> Dict[str, float]:
+    def get_volume_statistics(self) -> dict[str, float]:
         """
         Calculate volume statistics across all frames.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Dictionary containing volume statistics
         """
         volumes = [frame.get_volume() for frame in self._frames]
@@ -2251,13 +2249,13 @@ class DLPHISTORYTrajectory(Trajectory):
     # Title constants
     TITLE_LINE_LENGTH: int = 72
 
-    def __init__(self, fpath: Union[str, Path], mode: str = 'r'):
+    def __init__(self, fpath: str | Path, mode: str = 'r'):
         """
         Initialise the DLP HISTORY trajectory with filepath and file mode.
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path
             Path to the HISTORY file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -2270,13 +2268,13 @@ class DLPHISTORYTrajectory(Trajectory):
         super().__init__()  # Initialize base class
         self._initialize(fpath, mode)
 
-    def _initialize(self, fpath: Union[str, Path], mode: str) -> None:
+    def _initialize(self, fpath: str | Path, mode: str) -> None:
         """
         Initialise DLP HISTORY-specific attributes.
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path
             Path to the HISTORY file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -2284,10 +2282,10 @@ class DLPHISTORYTrajectory(Trajectory):
         self._fpath = Path(fpath)
         self._mode = mode
         self._number_of_atoms: int = 0  # Number of atoms per frame
-        self._atom_names: List = []
-        self._atom_masses: List[float] = []
-        self._atom_charges: List[float] = []
-        self._atom_disp: List = [] # Atom displacements (accumulates through frames)
+        self._atom_names: list = []
+        self._atom_masses: list[float] = []
+        self._atom_charges: list[float] = []
+        self._atom_disp: list = [] # Atom displacements (accumulates through frames)
         self._fio = None  # File handle
         self._name = None # Name of simulation
         self._periodic_key: int = 0 # Periodic boundary key (0 = none, 1 = cubic, 2 = orthorhombic, 3 = triclinic)
@@ -2318,17 +2316,17 @@ class DLPHISTORYTrajectory(Trajectory):
         return len(self._frames)
 
     @property
-    def atom_names(self) -> List:
+    def atom_names(self) -> list:
         """Returns names of atoms."""
         return self._atom_names
 
     @property
-    def atom_masses(self) -> List[float]:
+    def atom_masses(self) -> list[float]:
         """Returns masses of atoms."""
         return self._atom_masses
 
     @property
-    def atom_charges(self) -> List[float]:
+    def atom_charges(self) -> list[float]:
         """Returns charges (valencies) of atoms."""
         return self._atom_charges
 
@@ -2343,13 +2341,13 @@ class DLPHISTORYTrajectory(Trajectory):
             self._read_header()
             self._read_frames()
 
-    def write(self, frames: List[Frame]) -> None:
+    def write(self, frames: list[Frame]) -> None:
         """
         Write frames to DLP HISTORY file.
 
         Parameters
         ----------
-        frames : List[Frame]
+        frames : list[Frame]
             List of Frame objects to write
 
         Raises
@@ -2508,13 +2506,13 @@ class DLPHISTORYTrajectory(Trajectory):
         if self._fio and not self._fio.closed:
             self._fio.close()
 
-    def get_volume_statistics(self) -> Dict[str, float]:
+    def get_volume_statistics(self) -> dict[str, float]:
         """
         Calculate volume statistics across all frames.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Dictionary containing volume statistics
         """
         volumes = [frame.get_volume() for frame in self._frames]

@@ -46,7 +46,7 @@ def sfx_rval(arg: float, ndgt: int = 2) -> str:
     sfmt = "{:." + f"{ndgt}" + "f}"
     return sfmt.format(np.round(arg, ndgt)).strip().rstrip("0").rstrip(".")
 
-def sec2hms(secs: float = 0.0, is_num: bool = False) -> str or tuple[float]:
+def sec2hms(secs: float = 0.0, is_num: bool = False) -> str | tuple[float]:
     m, s = divmod(secs, 60)
     h, m = divmod(m, 60)
     if is_num:
@@ -164,12 +164,12 @@ def get_mins(axyz):
         mini = []
         vmin[0] = min(axyz, key=lambda x: x[0])[0]
         mini.append([i for i, xxx in enumerate(axyz) if vmin[0] == xxx[0]])
-        print("\nget_mins(0): Min(x) = "+str(vmin[0])+" @ "+str(mini[0])) #+"\n")
+        print("\nget_mins(0): Min(x) = "+str(vmin[0])+" @ "+str(mini[0]))
         # " @ " +str( [(i, xxx.index(xmin)) for i, xxx in enumerate(axyz) if xmin in xxx] )+"\n")
 
         vmin[1] = min(axyz, key=lambda y: y[1])[1]
         mini.append([i for i, yyy in enumerate(axyz) if vmin[1] == yyy[1]])
-        print("get_mins(1): Min(y) = "+str(vmin[1])+" @ "+str(mini[1])) #+"\n")
+        print("get_mins(1): Min(y) = "+str(vmin[1])+" @ "+str(mini[1]))
         # " @ " +str( [(i, yyy.index(ymin)) for i, yyy in enumerate(axyz) if ymin in yyy] )+"\n")
 
         vmin[2] = min(axyz, key=lambda z: z[2])[2]
@@ -192,12 +192,12 @@ def get_maxs(axyz):
         maxi = []
         vmax[0] = max(axyz, key=lambda x: x[0])[0]
         maxi.append([i for i, xxx in enumerate(axyz) if vmax[0] == xxx[0]])
-        print("\nget_maxs(0): Max(x) = "+str(vmax[0])+" @ "+str(maxi[0])) #+"\n")
+        print("\nget_maxs(0): Max(x) = "+str(vmax[0])+" @ "+str(maxi[0]))
         # " @ " +str( [(i, xxx.index(xmax)) for i, xxx in enumerate(axyz) if xmax in xxx] )+"\n")
 
         vmax[1] = max(axyz, key=lambda y: y[1])[1]
         maxi.append([i for i, yyy in enumerate(axyz) if vmax[1] == yyy[1]])
-        print("get_maxs(1): Max(y) = "+str(vmax[1])+" @ "+str(maxi[1])) #+"\n")
+        print("get_maxs(1): Max(y) = "+str(vmax[1])+" @ "+str(maxi[1]))
         # " @ " +str( [(i, yyy.index(ymax)) for i, yyy in enumerate(axyz) if ymax in yyy] )+"\n")
 
         vmax[2] = max(axyz, key=lambda z: z[2])[2]
@@ -244,4 +244,4 @@ def rnn(xyz, XYZ, dmax, **kwargs):
     Returns nearest neighbours of xyz in XYZ within specified distance (dmax)
     """
     dist = ssd.cdist(xyz.reshape(1,-1), XYZ, **kwargs).flatten()
-    return np.where(dist < dmax) #[0]
+    return np.where(dist < dmax)

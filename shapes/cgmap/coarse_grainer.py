@@ -37,15 +37,15 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-import sys, os
+import sys
+import os
 import time
 from itertools import combinations
 
-#import json
-#from pathlib import Path
+# import json
+# from pathlib import Path
 import numpy as np
 
-from shapes.basics.globals import TINY
 from shapes.basics.functions import timing, sec2hms, pbc  # , pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
@@ -59,7 +59,7 @@ from shapes.cgmap.molecule_mapper import MoleculeMapper
 from shapes.cgmap.martini_converter import MartiniMapConverter
 from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
-from shapes.ioports.ioframe import Frame, CellParameters  #, FrameMolSys
+from shapes.ioports.ioframe import Frame, CellParameters  # , FrameMolSys
 # from shapes.cgmap.watercg import water_cg_molset  # water_beads
 
 
@@ -78,15 +78,14 @@ class CoarseGrainer(object):
     def __init__(self, fpath_map: str, fpath_itp: str = None) -> None:
         if len(fpath_map) < 5:
             sys.exit(
-                f"CoarseGrainer:: ERROR: "
-                f"Too short file name: '{fpath_map}' - FULL STOP!"
+                f"CoarseGrainer:: ERROR: Too short file name: '{fpath_map}' - FULL STOP!"
             )
 
         fpdir = os.path.dirname(fpath_map)
         fname, fext = os.path.splitext(os.path.basename(fpath_map))
-        #fcgmap = os.path.join(fpdir, fname + ".json")
+        # fcgmap = os.path.join(fpdir, fname + ".json")
         fcgmap = os.path.join(fpdir, fname + "_cgmap.json")
-        #print(f"New cgmap name: {fcgmap}")
+        # print(f"New cgmap name: {fcgmap}")
 
         if fpath_map.endswith(".map") and not fpath_itp:
             with open(fpath_map, "r") as f:
@@ -120,17 +119,16 @@ class CoarseGrainer(object):
             sys.exit(
                 f"CoarseGrainer:: ERROR: Unsupported mapping file format: '{fpath_map}' - FULL STOP!"
             )
+
     # end of CoarseGrainer.__init__()
 
-
     def coarse_grain_trajectory(
-            self,
-            fpath_ref: str,
-            fpath_trj: str,
-            fpath_out: str,
-            water_pars: dict = None,
+        self,
+        fpath_ref: str,
+        fpath_trj: str,
+        fpath_out: str,
+        water_pars: dict = None,
     ) -> None:
-
         """
         Coarse grain atomistic trajectory.
 
@@ -171,20 +169,23 @@ class CoarseGrainer(object):
         frames = []
 
         if fpath_trj.endswith(".dcd"):
-
             # ref_out = os.path.splitext(fpath_out)[0] + '_ref' + ref_cg_ext
             # self.coarse_grain_structure(fpath_ref, ref_out)
 
             # dcd_inp = DCDTrajectory(fpath=fpath_trj, fpath_ref=fpath_ref, mode="r")
-            dcd_inp = DCDTrajectory(fpath=fpath_trj,
-                                    fpath_ref=fpath_ref,
-                                    mode="r",
-                                    res_names=res_names,
-                                    tryMassElems=True)
+            dcd_inp = DCDTrajectory(
+                fpath=fpath_trj,
+                fpath_ref=fpath_ref,
+                mode="r",
+                res_names=res_names,
+                tryMassElems=True,
+            )
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
-                print(f"\nProcessing frame {iframe} for {len(res_names)} "
-                      f"residues {res_names} ...\n")
+                print(
+                    f"\nProcessing frame {iframe} for {len(res_names)} "
+                    f"residues {res_names} ...\n"
+                )
 
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
                 molsys = dcd_inp.update_molsys(dcd_inp.frames[iframe], is_MolPBC=True)
@@ -228,13 +229,14 @@ class CoarseGrainer(object):
 
         else:
             raise ValueError("Unsupported trajectory format. Use .dcd files.")
+
     # end of CoarseGrainer.coarse_grain_trajectory()
 
     def coarse_grain_structure(
-            self,
-            fpath_inp: str = '',
-            fpath_out: str = '',
-            water_pars: dict = None,
+        self,
+        fpath_inp: str = "",
+        fpath_out: str = "",
+        water_pars: dict = None,
     ):
         """
         Coarse grain a single structure file.
@@ -270,7 +272,7 @@ class CoarseGrainer(object):
                 )
         else:
             raise ValueError(
-                f"Empty name of structure file - use either .gro or .pdb file!"
+                "Empty name of structure file - use either .gro or .pdb file!"
             )
 
         remarks = []
@@ -297,7 +299,7 @@ class CoarseGrainer(object):
             "resids": (0,),
             "lscale": lscale_inp,
         }
-        success = reader.readInMols( read_data ) if reader else False
+        success = reader.readInMols(read_data) if reader else False
 
         # success = reader.readInMols(
         #     remarks, molsets, readbox,
@@ -313,15 +315,14 @@ class CoarseGrainer(object):
         # readbox.extend(list(read_data["simcell"].angles()))
 
         vbox = read_data["simcell"].dims_vec()
-        print(f"coarse_grain_structure(): Read in vbox = {vbox} based on"
-              f"{read_data} ...")
+        print(f"coarse_grain_structure(): Read in vbox = {vbox} based on{read_data} ...")
 
         # vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
-        print(f"coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
+        print("coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
         if ref_is_gro:
-            box_half = vbox*0.5  # Vec3(*box[:3]) * 0.5
+            box_half = vbox * 0.5  # Vec3(*box[:3]) * 0.5
             molsys.moveBy(-box_half)
 
         cg_molsys = self.create_cg_system(
@@ -341,20 +342,22 @@ class CoarseGrainer(object):
             self._write_output(cg_molsys, read_data["simcell"], fpath_out, lscale_out)
 
         return cg_molsys
+
     # end of CoarseGrainer.coarse_grain_structure()
 
     @timing
-    def create_cg_system(self,
-                         molsets: list = None,
-                         box: Vec3 = None,
-                         wpars: dict = None,
-                         ) -> MolecularSystem:
+    def create_cg_system(
+        self,
+        molsets: list = None,
+        box: Vec3 = None,
+        wpars: dict = None,
+    ) -> MolecularSystem:
         """
         Create a CG molecular system from AA molecule sets.
 
         Parameters
         ----------
-        molsets : List[MoleculeSet]
+        molsets : list[MoleculeSet]
             List of AA molecule sets to be coarse-grained
         box : Vec3
             The box
@@ -382,8 +385,9 @@ class CoarseGrainer(object):
                 if wname in mol_names:
                     windx = mol_names.index(wname)
                 else:
-                    raise ValueError(f"Resname for water '{wname}' "
-                                     f"not found amongst input names!")
+                    raise ValueError(
+                        f"Resname for water '{wname}' not found amongst input names!"
+                    )
 
         box = Vec3(*box)
 
@@ -399,22 +403,30 @@ class CoarseGrainer(object):
                     cg_mol = self._coarse_grain_molecule(molecule, molecule.name)
                     if cg_mol.isMassElems and mcount < 1:
                         mcount += 1
-                        print(f"All bead masses in {cg_mol.name} "
-                              f"were set based on elements...")
+                        print(
+                            f"All bead masses in {cg_mol.name} "
+                            f"were set based on elements..."
+                        )
                     if cg_mol.isElemCSL and ncount < 1:
                         ncount += 1
-                        print(f"All bead CSL in {cg_mol.name} "
-                              f"were set based on elements...")
-                        isElemALL = all([ atm.elem is not None for atm in cg_mol.items])
+                        print(
+                            f"All bead CSL in {cg_mol.name} "
+                            f"were set based on elements..."
+                        )
+                        isElemALL = all([atm.elem is not None for atm in cg_mol.items])
                         if not isElemALL:
-                            raise RuntimeError(f"create_cg_system(): "
-                                               f"inconsistent isElemALL state!"
-                                               f"({self.isElemCSL} -> {isElemALL})!")
+                            raise RuntimeError(
+                                f"create_cg_system(): "
+                                f"inconsistent isElemALL state!"
+                                f"({self.isElemCSL} -> {isElemALL})!"
+                            )
                         isElemCSL = all([atm.isElemCSL for atm in cg_mol.items])
                         if not isElemCSL:
-                            raise RuntimeError(f"create_cg_system(): "
-                                               f"inconsistent isElemCSL state!"
-                                               f"({self.isElemCSL} -> {isElemCSL})!")
+                            raise RuntimeError(
+                                f"create_cg_system(): "
+                                f"inconsistent isElemCSL state!"
+                                f"({self.isElemCSL} -> {isElemCSL})!"
+                            )
 
                     cg_mol.refresh(box=box, isMolPBC=True)
                     cg_molset.addItem(cg_mol)
@@ -448,10 +460,12 @@ class CoarseGrainer(object):
         return MolecularSystem(
             sname="CG_System", stype="output", molsets=cg_molsets, vbox=box
         )
+
     # end of CoarseGrainer.create_cg_system()
 
-    def _update_coordinates(self, molsets: list = None,
-                            coordinates: np.ndarray = None) -> None:
+    def _update_coordinates(
+        self, molsets: list = None, coordinates: np.ndarray = None
+    ) -> None:
         atom_idx = 0
         for molset in molsets:
             for mol in molset:
@@ -459,11 +473,13 @@ class CoarseGrainer(object):
                     atom.setRvec(Vec3(*coordinates[atom_idx]))
                     atom_idx += 1
                 mol.getRvecs(isupdate=True)
+
     # end of CoarseGrainer._update_coordinates()
 
     @timing
-    def _create_frame(self, cg_molsys: MolecularSystem,
-                      cell_params: CellParameters) -> Frame:
+    def _create_frame(
+        self, cg_molsys: MolecularSystem, cell_params: CellParameters
+    ) -> Frame:
         box = Vec3(*cell_params.dims())
         cg_coords = []
         for molset in cg_molsys.items:
@@ -480,20 +496,25 @@ class CoarseGrainer(object):
             )
 
         return Frame.from_coordinates(cell_params, cg_coords_array, frame_type=".dcd")
+
     # end of CoarseGrainer._create_frame()
 
-    def _write_output(self, cg_molsys: MolecularSystem,
-                      cell: CellParameters, fpath_out: str, lscale_out: float) -> None:
-
+    def _write_output(
+        self,
+        cg_molsys: MolecularSystem,
+        cell: CellParameters,
+        fpath_out: str,
+        lscale_out: float,
+    ) -> None:
         output_data = {
-            "header":  f"Coarse Grained {cg_molsys.name} System",
+            "header": f"Coarse Grained {cg_molsys.name} System",
             "molsout": cg_molsys.items,
             "simcell": cell,
-            "lscale":  lscale_out,
+            "lscale": lscale_out,
         }
 
         if fpath_out.endswith(".gro"):
-            writer  = groFile(fpath_out, fmode="w")
+            writer = groFile(fpath_out, fmode="w")
         elif fpath_out.endswith(".pdb"):
             writer = pdbFile(fpath_out, fmode="w")
         else:
@@ -501,13 +522,14 @@ class CoarseGrainer(object):
 
         # remarks = f"Coarse Grained {cg_molsys.name} System"
 
-        success = writer.writeOutMols( output_data )
+        success = writer.writeOutMols(output_data)
         # success = writer.writeOutMols(
         #     remarks, box_out, cg_molsys.items, lenscale=lscale_out
         # )
         if not success:
             raise RuntimeError(f"Failed to write output file: {fpath_out}")
         writer.close()
+
     # end of _write_output()
 
     def set_cgmol_elems(self, cg_mol: Molecule) -> None:
@@ -525,9 +547,10 @@ class CoarseGrainer(object):
         that has been read from a previously coarse-grained configuration or trajectory frame.
 
         """
-        beads  = self.mapper.get_beads_for_residue(cg_mol.name)
-        bnames, batoms, bwghts = zip(*[ (bead["name"], bead["atoms"], bead["weights"])
-                                        for bead in beads ])
+        beads = self.mapper.get_beads_for_residue(cg_mol.name)
+        bnames, batoms, bwghts = zip(
+            *[(bead["name"], bead["atoms"], bead["weights"]) for bead in beads]
+        )
         nset = 0
         for bead in cg_mol.items:
             if bead.name not in bnames:
@@ -536,14 +559,13 @@ class CoarseGrainer(object):
             if bead.setElems(batoms[ib]) and bead.setElemCSL(bwghts[ib]):
                 bmass = 0.0
                 for iw, elem in enumerate(bead.getElems()):
-                    bmass += Chemistry.etable[elem]['mau']*bwghts[ib][iw]
+                    bmass += Chemistry.etable[elem]["mau"] * bwghts[ib][iw]
                 bead.setMass(bmass)
                 bead.isMassElems = True
                 nset += 1
-        cg_mol.isMassElem = ( nset == cg_mol.nitems )
+        cg_mol.isMassElem = nset == cg_mol.nitems
 
-    def _coarse_grain_molecule(self, molecule: Molecule,
-                               residue_name: str) -> Molecule:
+    def _coarse_grain_molecule(self, molecule: Molecule, residue_name: str) -> Molecule:
         """
         The method assigns beads to groups of atoms (if possible, based on their
         respective elements' masses and CSL) according to the CG map contained in
@@ -565,7 +587,7 @@ class CoarseGrainer(object):
         # AB: attempt to assign elements' masses to the atoms in `molecule`
         canSetElemCSL = molecule.setMassElems()
         # AB: all molecules COM's & COG's should have been updated beforehand
-        molecule.updateRvecs() # isupdate=True)
+        molecule.updateRvecs()  # isupdate=True)
         # print(f"\nCoarse-graining {molecule}\n")
 
         cg_mol = Molecule(mindx=molecule.indx)
@@ -576,14 +598,14 @@ class CoarseGrainer(object):
         n_mass_itp = 0
         n_elem_csl = 0
         for i, bead in enumerate(beads):
-            bead_name  = bead["name"]
+            bead_name = bead["name"]
             bead_atoms = bead["atoms"]
             bead_weights = bead["weights"]
-            bead_charge  = bead["charge"]
+            bead_charge = bead["charge"]
 
             # AB: what if the calculated bead mass differs from the one set here?
             bead_mass = bead["mass"]
-            is_mass_itp = ( bead_mass > 1.0 )
+            is_mass_itp = bead_mass > 1.0
             if is_mass_itp:
                 n_mass_itp += 1
             else:
@@ -595,7 +617,7 @@ class CoarseGrainer(object):
             # print(f"\nProcessing bead {bead_name} # {i+1} :")
             # print("----------------------------------------")
             # print(" Atom Index  Name | Type | Elem | Mass | Weight | Position")
-            #print("Atom contributions:")
+            # print("Atom contributions:")
             # print("Atom Name | Weight | Position | Mass | Weighted Position")
 
             bead_type = bead["type"]
@@ -605,7 +627,7 @@ class CoarseGrainer(object):
                 # if is_elem:
                 elem = Chemistry.getElement(bead_name)
                 if elem:
-                    bead_type = elem+'_CG'
+                    bead_type = elem + "_CG"
 
             bead_mol = Molecule(i, aname=bead_name, atype=bead_type)
 
@@ -618,7 +640,7 @@ class CoarseGrainer(object):
                     batom = atom.copy()
 
                     if not is_mass_itp:
-                        is_bead_elems = (atom.isMassElem and is_bead_elems)
+                        is_bead_elems = atom.isMassElem and is_bead_elems
                         if is_bead_elems:
                             belem = "None"
                             elem = Chemistry.getElement(batom.name)
@@ -630,7 +652,7 @@ class CoarseGrainer(object):
                             batom.setMass(atom.getMass() * weight)
                             batom.isMassElem = atom.isMassElem
                         else:
-                            raise ValueError(f"Bead mass could not be set!")
+                            raise ValueError("Bead mass could not be set!")
                     #
                     # need to set atom's mass if it has not been set beforehand (above)
                     # if atom.isMassElem:
@@ -645,7 +667,7 @@ class CoarseGrainer(object):
                     # reweigh bead's atom according to CG mapping
                     # this only works correctly if atoms' masses have been set beforehand (above)
                     #
-                    #batom.setMass(atom.getMass() * weight)
+                    # batom.setMass(atom.getMass() * weight)
                     bead_mol.addItem(batom)
                     #
                     # add new reweighed atom to the bead (sub-molecule)
@@ -654,15 +676,15 @@ class CoarseGrainer(object):
                     #             atom.mass, weight) + \
                     #             ''.join('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*atom.getRvec()))
                     # print(atom_props)
-                    #print(
+                    # print(
                     #    f"Added {batom} to CG bead {bead_name} # {i} weighed by {weight} "
                     #    f"(isMassElem = {batom.isMassElem})"
-                    #)
+                    # )
 
             # Molecule.getRvec(isupdate=True) updates Molecule's mass
             # while updating its COM and COG
             bead_mol.refresh()
-            bead_rvec = bead_mol.getRvec() #isupdate=True)
+            bead_rvec = bead_mol.getRvec()  # isupdate=True)
             bead_mass = bead_mol.getMass()
             # bead_charge = bead_mol.getCharge() # the charge comes from mapping!
             cg_atom = Atom(bead_name, bead_type, bead_mass, bead_charge, i, bead_rvec)
@@ -671,8 +693,10 @@ class CoarseGrainer(object):
             if canSetElemCSL and cg_atom.setElems(bead["atoms"]):
                 cg_atom.setElemCSL(bead["weights"])
                 if not cg_atom.isElemCSL:
-                    print(f"\nWARNING: Failed to set ElemCSL {bead_name} : "
-                          f"{cg_atom.getElemCSL()} ...")
+                    print(
+                        f"\nWARNING: Failed to set ElemCSL {bead_name} : "
+                        f"{cg_atom.getElemCSL()} ..."
+                    )
                 else:
                     n_elem_csl += 1
                 #     bead_csl = [ Chemistry.ecsl[Chemistry.getElement(atm)] for atm in bead['atoms'] ]
@@ -682,41 +706,44 @@ class CoarseGrainer(object):
                 #           f"{bead_csl} -> {sum(bead_csl)}\n "
                 #           f"{bead['weights']} -> {sum(bead['weights'])}")
             else:
-                print(f"\nWARNING: Failed to set atom Elems {bead_name} : "
-                      f"{bead_atoms} ...")
+                print(
+                    f"\nWARNING: Failed to set atom Elems {bead_name} : {bead_atoms} ..."
+                )
             cg_mol.addItem(cg_atom)
             # print(f"\nAdded CG {cg_atom}")
-            #print(f"\nAdded CG {cg_atom} with calculated mass {bead_mass}")
+            # print(f"\nAdded CG {cg_atom} with calculated mass {bead_mass}")
 
         if 0 < n_mass_itp < len(beads):
-            raise Exception(f"Bead masses are inconsistent: "
-                            f"only {n_mass_itp} / {len(beads)} "
-                            f"were set in .itp file)")
-        elif n_mass_itp == 0 :
+            raise Exception(
+                f"Bead masses are inconsistent: "
+                f"only {n_mass_itp} / {len(beads)} "
+                f"were set in .itp file)"
+            )
+        elif n_mass_itp == 0:
             cg_mol.isMassElems = molecule.isMassElems
             # print(f"All bead masses in {cg_mol.name} "
             #       f"were set based on elements...")
 
-        if n_elem_csl == len(beads) :
+        if n_elem_csl == len(beads):
             cg_mol.isElemCSL = True
             # print(f"All bead CSL in {cg_mol.name} "
             #       f"were set based on elements...")
         elif 0 < n_elem_csl < len(beads):
-            raise Exception(f"Bead CSL are inconsistent: "
-                            f"only { n_elem_csl} / {len(beads)} "
-                            f"were set based on elements)")
+            raise Exception(
+                f"Bead CSL are inconsistent: "
+                f"only {n_elem_csl} / {len(beads)} "
+                f"were set based on elements)"
+            )
 
         # cg_mol.getRvecs(isupdate=True)
         # print(f"\nCreated CG {cg_mol}\n")
         return cg_mol
+
     # end of coarse_grain_molecule()
 
-    def water_cg_molset(self,
-                        wmolset: MoleculeSet = None,
-                        wpars: dict = None,
-                        box: list or Vec3 = None
-                        ) -> MoleculeSet:  # (list[float], list[Vec3]):
-
+    def water_cg_molset(
+        self, wmolset: MoleculeSet = None, wpars: dict = None, box: list | Vec3 = None
+    ) -> MoleculeSet:  # (list[float], list[Vec3]):
         def unique_groups(all_groups, n_points):
             """
             Given a list of all valid molecule groups (indices),
@@ -743,9 +770,10 @@ class CoarseGrainer(object):
                     for i in group:
                         used[i] = True
             return selected_groups
+
         # end of unique_groups()
 
-        def compact_unique_groups(all_groups, points, box, nmax=3, mode='avr'):
+        def compact_unique_groups(all_groups, points, box, nmax=3, mode="avr"):
             """
             Collect unique molecule groups, sorted out by their compactness,
             where the selection criterion is based on either average (default)
@@ -766,17 +794,20 @@ class CoarseGrainer(object):
                 List of unique groups overlapping by one member at most
             """
 
-            def score_group(points, group, box, mode='avr'):
+            def score_group(points, group, box, mode="avr"):
                 """
                 Score a molecule group by average or maximum pairwise distance.
                 """
-                dists = [np.linalg.norm(pbc(points[i] - points[j], box))
-                         for i, j in combinations(group, 2)]
-                return sum(dists) / len(dists) if mode == 'avr' else max(dists)
+                dists = [
+                    np.linalg.norm(pbc(points[i] - points[j], box))
+                    for i, j in combinations(group, 2)
+                ]
+                return sum(dists) / len(dists) if mode == "avr" else max(dists)
                 # return max(dists) if mode == 'max' else sum(dists) / len(dists)
 
-            scored_groups = [(group, score_group(points, group, box, mode))
-                             for group in all_groups]
+            scored_groups = [
+                (group, score_group(points, group, box, mode)) for group in all_groups
+            ]
             scored_groups.sort(key=lambda x: x[1])  # sort by score (lower = tighter)
 
             selected_groups = []
@@ -794,6 +825,7 @@ class CoarseGrainer(object):
                         used[i] = True
 
             return selected_groups, selected_scores
+
         # end of compact_unique_groups()
 
         if wmolset is None:
@@ -813,8 +845,11 @@ class CoarseGrainer(object):
         # AB: restore whole water molecules and put their COMs back into the cell
         wmolset.refresh(box=box, isMolPBC=True)
 
-        print(f"\nwater_beads_coords(): Searching for neighbours "
-              f"in molset {wresname}: wdmax = {wdmax}, nbmax = {nbmax} ...", flush=True)
+        print(
+            f"\nwater_beads_coords(): Searching for neighbours "
+            f"in molset {wresname}: wdmax = {wdmax}, nbmax = {nbmax} ...",
+            flush=True,
+        )
 
         # AB: collect neighbour-list for each water molecule (within cutoff = wdmax)
         # mnbrs = wmolset.findNeighbours(box, dmax=wdmax, nmax=50)  # ultimate test for debugging!
@@ -831,11 +866,14 @@ class CoarseGrainer(object):
         #     num = nnbrs.count(nc)
         #     if num > 0:
         #         counts.append((nc, num))
-        print(f"\nwater_beads_coords(): Neighbours' stats for wmolset:"
-              f"\n min = {minnbs} ({nminnb}), "
-              f"max = {maxnbs} ({nmaxnb}), "
-              f"avr = {sum(nnbrs) / len(mnbrs)}; "
-              f"dmax = {wdmax}\n", flush=True)  # counts = {counts}\n", flush=True)
+        print(
+            f"\nwater_beads_coords(): Neighbours' stats for wmolset:"
+            f"\n min = {minnbs} ({nminnb}), "
+            f"max = {maxnbs} ({nmaxnb}), "
+            f"avr = {sum(nnbrs) / len(mnbrs)}; "
+            f"dmax = {wdmax}\n",
+            flush=True,
+        )  # counts = {counts}\n", flush=True)
 
         stime = time.time()
         nnbs = [list(annb) for annb in mnbrs]
@@ -843,8 +881,7 @@ class CoarseGrainer(object):
         Vmap = wmolset.Vmap
         Vkeys = Vmap.keys()
 
-        print(f"\nAdded {len(Vmap)} PBC-halo vectors "
-              f"to {wmolset.nitems} original ones")
+        print(f"\nAdded {len(Vmap)} PBC-halo vectors to {wmolset.nitems} original ones")
 
         groups = []
         skipped = []
@@ -866,34 +903,46 @@ class CoarseGrainer(object):
 
             groups.append(vnnb)
 
-        print(f"Found {len(groups)} molecule groups overall ({len(skipped)} excluded) "
-              f"in {sec2hms(time.time() - stime)}")
+        print(
+            f"Found {len(groups)} molecule groups overall ({len(skipped)} excluded) "
+            f"in {sec2hms(time.time() - stime)}"
+        )
 
         stime = time.time()
         unique_groups = unique_groups(groups, wmolset.nitems)
-        print(f"Found {len(unique_groups)} unique non-overlapping molecule groups "
-              f"in {sec2hms(time.time() - stime)}")
+        print(
+            f"Found {len(unique_groups)} unique non-overlapping molecule groups "
+            f"in {sec2hms(time.time() - stime)}"
+        )
 
         stime = time.time()
-        compact_groups, group_scores = compact_unique_groups(groups, Vecs, box, nbmax - 1, mode='avr')
-        print(f"Found {len(compact_groups)} unique compact molecule groups "
-              f"with min/max scores = {min(group_scores)} / {max(group_scores)} "
-              f"in {sec2hms(time.time() - stime)}")
+        compact_groups, group_scores = compact_unique_groups(
+            groups, Vecs, box, nbmax - 1, mode="avr"
+        )
+        print(
+            f"Found {len(compact_groups)} unique compact molecule groups "
+            f"with min/max scores = {min(group_scores)} / {max(group_scores)} "
+            f"in {sec2hms(time.time() - stime)}"
+        )
 
         bead_number = wmolset.nitems // wnmap
         if bead_number > len(compact_groups):
-            print(f"\nWARNING: number of molecule groups found "
-                  f"{len(compact_groups)} < {bead_number} "
-                  f"(the expected CG bead number)!\n")
+            print(
+                f"\nWARNING: number of molecule groups found "
+                f"{len(compact_groups)} < {bead_number} "
+                f"(the expected CG bead number)!\n"
+            )
         max_score_indx = group_scores.index(max(group_scores))
         if max(group_scores) > wdmax:
-            max_score_indx = min(group_scores.index(max(group_scores)),
-                                 bead_number - 1)
-            print(f"Group {max_score_indx} with the max score: "
-                  f"{compact_groups[max_score_indx]} "
-                  f"-> {group_scores[max_score_indx]}", flush=True)
+            max_score_indx = min(group_scores.index(max(group_scores)), bead_number - 1)
+            print(
+                f"Group {max_score_indx} with the max score: "
+                f"{compact_groups[max_score_indx]} "
+                f"-> {group_scores[max_score_indx]}",
+                flush=True,
+            )
 
-        bead_groups = compact_groups[:min(bead_number, len(compact_groups))]
+        bead_groups = compact_groups[: min(bead_number, len(compact_groups))]
 
         # Create CG water MoleculeSet based on bead_groups
         wbeads_molset = MoleculeSet(name=wresname + "_WCG", type="WCG")
@@ -902,17 +951,14 @@ class CoarseGrainer(object):
             bead_atoms = [atom for bidx in bgrp[:wnmap] for atom in wmolset.items[bidx]]
             # aacg_mol = Molecule(aname='WMP4',
             #                     atype='WMP4',
-            aacg_mol = Molecule(aname='WCG',
-                                atype='WCG',
-                                atoms=bead_atoms,
-                                box=box,
-                                isMolPBC=True
-                                )
+            aacg_mol = Molecule(
+                aname="WCG", atype="WCG", atoms=bead_atoms, box=box, isMolPBC=True
+            )
             wbead_atom = Atom(
                 # aname="W",
                 # atype="P4",
-                aname= watmname, # "WCG",
-                atype= watmname, # "WCG",
+                aname=watmname,  # "WCG",
+                atype=watmname,  # "WCG",
                 aindx=i,
                 amass=aacg_mol.getMass(),
                 achrg=0.0,
@@ -921,7 +967,7 @@ class CoarseGrainer(object):
             water_bead = Molecule(
                 aindx=i,
                 aname=wresname,
-                atype=wresname, # + '_CG',
+                atype=wresname,  # + '_CG',
                 # aname='WMP4',  # wresname,
                 # atype='WMP4',  # wresname + '_CG',
             )
@@ -930,6 +976,7 @@ class CoarseGrainer(object):
             wbeads_molset.addItem(water_bead)
 
         return wbeads_molset
+
     # end of CoarseGrainer.water_cg_molset()
 
     # def make_cg_system(self, fpath_inp: str, fpath_out: str) -> MolecularSystem:
@@ -1037,5 +1084,6 @@ class CoarseGrainer(object):
     #
     #     return cg_molsys
     # # end of make_cg_system()
+
 
 # end of class CoarseGrainer

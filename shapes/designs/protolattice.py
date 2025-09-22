@@ -63,9 +63,9 @@ class Lattice(object):
 
     def __init__(
         self,
-        nlat: [] = [0, 0, 0],
-        mols_inp: [] = None,
-        mols_out: [] = None,
+        nlat: list = [0, 0, 0],
+        mols_inp: list = None,
+        mols_out: list = None,
     ):
         self.nx = 1
         self.ny = 1
@@ -87,10 +87,10 @@ class Lattice(object):
 
     def make(
         self,
-        nlat: [] = [0, 0, 0],
-        gbox: [] = None,
-        mols_inp: [] = None,
-        mols_out: [] = None,
+        nlat: list = [0, 0, 0],
+        gbox: list = None,
+        mols_inp: list = None,
+        mols_out: list = None,
         alpha: float = 0.0,
         theta: float = 0.0,
         hbuf: float = 0.0,

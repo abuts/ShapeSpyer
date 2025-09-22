@@ -43,7 +43,7 @@ import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from math import isclose
-from typing import Any, Union, Optional
+from typing import Optional
 
 import numpy as np
 import yaml
@@ -84,7 +84,7 @@ class Listener(ABC):
         self,
         o: "ValidatedAttrs",
         name: str,
-        error: Union[Exception, None] = None,
+        error: Exception | None = None,
     ) -> None:
         """Called to send notifications from `ValidatedAttrs`
 
@@ -132,9 +132,9 @@ class ValidatedAttrs:
         """Constructor method to instantiate default values for class attrs."""
         self._invalid_attributes: dict[str, Exception] = dict()
         self._validation_listeners: set[Listener] = set()
-        self._validator: Union[None, Validator] = None
+        self._validator: Validator | None = None
 
-    def __setattr__(self, name: str, value: Any) -> None:
+    def __setattr__(self, name: str, value: any) -> None:
         """Override setattr to trigger validation of dependent attributes.
 
         Makes sure to trigger validations of dependent attributes in case if
@@ -146,7 +146,7 @@ class ValidatedAttrs:
         ----------
         name : str
             An attribute name.
-        value : Any
+        value : any
             A new attribute value.
         """
 
@@ -255,7 +255,7 @@ class Validator:
     _dependency_map : dict[str, set[str]]
         Maps the name of a prime attribute (stored as class_name.attr) and
         a set of properties names, which values depend on prime's value.
-    _object_refs : dict[str, Any]
+    _object_refs : dict[str, any]
         Maps the name of a class which holds dependent properties and the
         reference to it.
     """
@@ -263,7 +263,7 @@ class Validator:
     def __init__(self) -> None:
         """Constructor method to instantiate default values for class attrs."""
         self._dependency_map: dict[str, set[str]] = defaultdict(set)
-        self._object_refs: dict[str, Any] = {}
+        self._object_refs: dict[str, any] = {}
 
     def _check_cyclic(self, key: str, path: list[str], visited: set[str]) -> bool:
         """Recursive DFS to check if `_dependency_map` contains cycles.
@@ -305,7 +305,7 @@ class Validator:
         prime_attr_name: str,
         dependent_attr_name: str,
         prime_object: ValidatedAttrs,
-        dependent_object: Any = None,
+        dependent_object: any = None,
     ) -> None:
         """Register a dependency between attributes of different objects.
 
@@ -323,7 +323,7 @@ class Validator:
             value.
         prime_object : ValidatedAttrs
             Reference to the object that contains `prime_attr_name` attribute.
-        dependent_object : Any, optional
+        dependent_object : any, optional
             Reference to the object that contains `dependent_attr_name`
             property. If None, replaced with prime_object ref. By default None.
 
@@ -402,7 +402,7 @@ class Layers(ValidatedAttrs):
         A coefficient for the scaling factor for the cavr shape property.
     """
 
-    def __init__(self, *args: Union[float, int]) -> None:
+    def __init__(self, *args: float | int) -> None:
         """Initializes attributes of the instance.
 
         Sets the default values of `ValidatedAttrs` and takes in a list of
@@ -416,7 +416,7 @@ class Layers(ValidatedAttrs):
             If any of the first 3 provided values are negative.
         """
         super().__init__()
-        vals: list[Union[float, int]] = Defaults.Shape.LAYERS.copy()
+        vals: list[float | int] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             # if arg < 0:
             #     if idx > 0 and not (isclose(arg, -1.0)):
@@ -436,12 +436,12 @@ class Layers(ValidatedAttrs):
         self.dmin_scaling: float = float(vals[1])
         self.cavr_scaling: float = float(vals[2])
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: any) -> bool:
         """Compares the instances of the `Layers` class.
 
         Parameters
         ----------
-        other : Any
+        other : any
             An instance of another class.
 
         Returns
@@ -459,12 +459,12 @@ class Layers(ValidatedAttrs):
             )
 
     @property
-    def as_list(self) -> list[Union[int, float]]:
+    def as_list(self) -> list[float | int]:
         """Provides `Layers` attributes as a list for compatibility.
 
         Returns
         -------
-        List[Union[int, float]]
+        List[int | float]
             Quantity, dmin_scaling and cavr_scaling.
         """
         return [self.quantity, self.dmin_scaling, self.cavr_scaling]
@@ -509,19 +509,19 @@ class ShapeType(ValidatedAttrs):
         Numeric value for the shape type.
     """
 
-    def __init__(self, name: Union[str, ShapeName, None] = None) -> None:
+    def __init__(self, name: str | ShapeName | None = None) -> None:
         super().__init__()
         """Initializes the object with the default values."""
 
         #self.name = name if name is not None else ShapeName.SMILES
         self.name = name if name is not None else ShapeName.RING
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeType` class.
 
         Parameters
         ----------
-        other : Any
+        other : any
             Instance of another class.
 
         Returns
@@ -553,14 +553,14 @@ class ShapeType(ValidatedAttrs):
         return self._name
 
     @name.setter
-    def name(self, value: Union[ShapeName, str]) -> None:
+    def name(self, value: ShapeName | str) -> None:
         """Setter for a shape type name.
 
         Influences the logic check properties of `Shape`.
 
         Parameters
         ----------
-        value : Union[ShapeName, str]
+        value : ShapeName | str
             The shape type name.
 
         Raises
@@ -853,12 +853,12 @@ class ShapeOptions(ValidatedAttrs):
         self.slv_buff: float = Defaults.Other.SLV_BUFF
         self.ldpd: float = Defaults.Other.LDPD
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeOptions` class.
 
         Parameters
         ----------
-        other : Any
+        other : any
             An instance of another class.
 
         Returns
@@ -895,7 +895,7 @@ class ShapeOptions(ValidatedAttrs):
         return self._type
 
     @type.setter
-    def type(self, value: Union[ShapeType, str]) -> None:
+    def type(self, value: ShapeType | str) -> None:
         """Shape type property setter.
 
         Geometrical shape to create such as
@@ -903,7 +903,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : ShapeType
+        value : ShapeType | str
             New ShapeType instance.
         """
         if isinstance(value, str):
@@ -933,7 +933,7 @@ class ShapeOptions(ValidatedAttrs):
             raise IndexError(f"Dmin index out of range: {i} / {len(self._dmin)}")
 
     @dmin.setter
-    def dmin(self, value: Union[float, list[float], tuple[float, ...]]) -> None:
+    def dmin(self, value: float | list[float] | tuple[float, ...]) -> None:
         """Setter for the minimum distance between 'bone' atoms.
 
         Resets to 0.7 if shape is waves.
@@ -997,7 +997,7 @@ class ShapeOptions(ValidatedAttrs):
             raise IndexError(f"CavR index out of range: {i} / {len(self._cavr)}")
 
     @cavr.setter
-    def cavr(self, value: Union[float, list[float], tuple[float, ...]]) -> None:
+    def cavr(self, value: float | list[float] | tuple[float, ...]) -> None:
         """Setter for the radius of internal cavity.
 
         The cavity is in the centre of the generated structure. Can't be less
@@ -1067,14 +1067,14 @@ class ShapeOptions(ValidatedAttrs):
         return self._fill
 
     @fill.setter
-    def fill(self, value: Union[str, Fill]) -> None:
+    def fill(self, value: str | Fill) -> None:
         """Type of molecules' placement for filling in the shape.
 
         One of the following: {rings*/area/fibo/mesh}.
 
         Parameters
         ----------
-        value : Union[str, Fill]
+        value : str | Fill
             Fill instance or a corresponding name.
 
         Raises
@@ -1221,7 +1221,7 @@ class ShapeOptions(ValidatedAttrs):
         return self._layers
 
     @layers.setter
-    def layers(self, value: Union[Layers, int, list[Union[float, int]]]) -> None:
+    def layers(self, value: Layers | int | list[float | int]) -> None:
         """Setter for the parameters to create a layered structure.
 
         Anumber of (mono-)`layer`s in the output `ves` structure and scaling
@@ -1229,7 +1229,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : Union[Layers, int, List]
+        value : Layers | int | list[float | int]
             int to set only the number of `layer`s, iterable to set possibly
             other values in the following order: number of `layer`s, scaling
             factor for `dmin`, scaling factor for `cavr`.
@@ -1338,12 +1338,12 @@ class ShapeOptions(ValidatedAttrs):
         return self._density_names
 
     @density_names.setter
-    def density_names(self, value: Union[list[str], str]) -> None:
+    def density_names(self, value: list[str] | str) -> None:
         """A list of density names to calculate.
 
         Parameters
         ----------
-        value : Union[List[str], str]
+        value : list[str] | str
             A list of density names or a single name.
         """
         if isinstance(value, str):
@@ -1839,14 +1839,14 @@ class Options:
 
     def __init__(
         self,
-        shape: Union[None, ShapeOptions] = None,
-        mol: Union[None, MoleculeOptions] = None,
-        lat: Union[None, LatticeOptions] = None,
-        memb: Union[None, MembraneOptions] = None,
-        flag: Union[None, FlagOptions] = None,
-        ang: Union[None, AngleOptions] = None,
-        inp: Union[None, InputOptions] = None,
-        out: Union[None, OutputOptions] = None,
+        shape: None | ShapeOptions = None,
+        mol: None | MoleculeOptions = None,
+        lat: None | LatticeOptions = None,
+        memb: None | MembraneOptions = None,
+        flag: None | FlagOptions = None,
+        ang: None | AngleOptions = None,
+        inp: None | InputOptions = None,
+        out: None | OutputOptions = None,
     ) -> None:
         self.shape = ShapeOptions() if shape is None else shape
         self.molecule = MoleculeOptions(self.shape) if mol is None else mol
@@ -1890,7 +1890,7 @@ class OptionsSerDes:
     @staticmethod
     def serialize(
         opts: Options,
-    ) -> dict[str, Any]:
+    ) -> dict[str, any]:
         """Serialize options objects
 
         Parameters
@@ -2000,7 +2000,7 @@ class OptionsSerDes:
 
     @staticmethod
     def deserialize(
-        options: dict[str, Any],
+        options: dict[str, any],
     ) -> Options:
         """Deserialize a dict into different options objects
 
@@ -2049,7 +2049,7 @@ class OptionsSerDes:
                 keys.Output.IS_BASE, Defaults.Output.IS_BASE
             )
 
-        molecule: dict[str, Any] = options.get(keys.MOLECULE, {})
+        molecule: dict[str, any] = options.get(keys.MOLECULE, {})
         opts.molecule.names = molecule.get(
             keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
         )

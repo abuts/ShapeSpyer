@@ -1,51 +1,105 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="./">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examples &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
-    <title>Examples &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3ee1c6c6" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=0499e64e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example 1: SDS" href="example1.html" />
+    <link rel="next" title="Example 1: GROMACS Workflow for SDS micelles" href="example1.html" />
     <link rel="prev" title="shape" href="shape.html" /> 
-  </head><body>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="example1.html" title="Example 1: SDS"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="shape.html" title="shape"
-             accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Examples</strong></a></li> 
-      </ul>
-    </div>  
+</head>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Examples</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#exemplar-workflow-tasks">Exemplar workflow tasks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#usage-patterns">Usage patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gromacs-md-workflow">GROMACS (MD) workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#namd-workflow">NAMD workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dl-meso-dpd-workflow">DL_MESO (DPD) workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Examples</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/examples.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="shape.html" class="btn btn-neutral float-left" title="shape" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="example1.html" class="btn btn-neutral float-right" title="Example 1: GROMACS Workflow for SDS micelles" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="examples">
-<span id="id1"></span><h1><strong>Examples</strong><a class="headerlink" href="#examples" title="Link to this heading">¶</a></h1>
+<span id="id1"></span><h1><strong>Examples</strong><a class="headerlink" href="#examples" title="Link to this heading"></a></h1>
 <p>The provided hands-on examples can be found in directory <code class="docutils literal notranslate"><span class="pre">shapespyer/examples</span></code>.</p>
 <section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <p>In order to be able to successfully progress through the example (tutorial) cases,
 the user need to ensure that</p>
 <ul class="simple">
@@ -55,18 +109,11 @@ at least 8 logical CPU threads and RAM of at least 8 GB.</p></li>
 <li><p>Alternatively, the user might want to run simulations on a remote HPC cluster (perhaps, after
 the system preparation done on a local workstation), in which case the script <code class="docutils literal notranslate"><span class="pre">gmx-equilibrate</span></code>
 needs to be either called from the HPC queue submission script(s) or modified by the user accordingly.</p></li>
-<li><p>Upon downloading and unpacking the package, the user is advised to add the <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code> directory
-to user’s environment variable called <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so that all the scripts can be automatically found
-and launched by the system. For example, assuming that the package was unpacked into user’s <code class="docutils literal notranslate"><span class="pre">$HOME</span></code>
-directory, one can enter the following command in a terminal, or add it to user’s <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file:</p></li>
-<li><p>Advanced users who wish to use the objects and methods (API) provided by Shapespyer directly
-in their own Python scripts, are advised to also add to the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable the path to their
-local <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> installation, thereby enabling imports from the Shapespyer library.</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">PATH=$PATH:$HOME/shapespyer/scripts</span></code></p>
+<p>For installation guidance refer to section <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a></p>
 </section>
 <section id="exemplar-workflow-tasks">
-<h2>Exemplar workflow tasks<a class="headerlink" href="#exemplar-workflow-tasks" title="Link to this heading">¶</a></h2>
+<h2>Exemplar workflow tasks<a class="headerlink" href="#exemplar-workflow-tasks" title="Link to this heading"></a></h2>
 <p>The directory contains a number of subdirectories with exemplar case studies using
 the Shapespyer workflow with inputs and outputs for relatively simple surfactant systems,
 covering the following tasks:</p>
@@ -80,29 +127,9 @@ covering the following tasks:</p>
 <li><p>Staged equilibration and production runs followed by structure and solution analyses</p></li>
 </ol>
 </section>
-<section id="examples-sub-directory-structure">
-<h2>Examples’ (sub)directory structure<a class="headerlink" href="#examples-sub-directory-structure" title="Link to this heading">¶</a></h2>
-<p>Each case study is self-contained and resides in its own subdirectory wherein the user will
-find the following (or similar) subdirectories:</p>
-<p>‘<strong>inp</strong>’ containing the required input files:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">*.sml</span></code> - SMILES strings (e.g. <code class="docutils literal notranslate"><span class="pre">smiles.sml</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">*.gro</span></code> - molecule 3D coordinates (e.g. <code class="docutils literal notranslate"><span class="pre">SDS-single.gro</span></code>)</p></li>
-</ul>
-<p>‘<strong>ref-out</strong>’ containing sample output files generated based on inputs in ‘<strong>inp</strong>’ directory</p>
-<p>‘<strong>usr-equil</strong>’ where user can run a relatively short equilibration on pre-generated structures</p>
-<p>‘<strong>ref-equil</strong>’ containing reference files to compare with</p>
-<p>‘<strong>ref-equil/toppar</strong>’ providing Gromacs-formatted files that define topologies (<code class="docutils literal notranslate"><span class="pre">&lt;species&gt;.itp</span></code>),
-force-fields (<code class="docutils literal notranslate"><span class="pre">forcefield.itp</span></code>) and MD simulation parameters (<code class="docutils literal notranslate"><span class="pre">equil*.mdp</span></code>),
-but also seeding coordinate files for ionic species (<code class="docutils literal notranslate"><span class="pre">single_ion*.gro</span></code>).</p>
-<p>The workflow is illustrated with test-bed case studies on surfactants in aqueous solution.</p>
-<p><strong>Example1:</strong> <a class="reference internal" href="example1.html"><span class="doc">SDS</span></a></p>
-<p><strong>Example2:</strong> <a class="reference internal" href="example2.html"><span class="doc">CTAB</span></a></p>
-<p><strong>Example3:</strong> <a class="reference internal" href="example3.html"><span class="doc">mixed SDS-CTAB</span></a></p>
-</section>
 <section id="usage-patterns">
-<h2>Usage patterns<a class="headerlink" href="#usage-patterns" title="Link to this heading">¶</a></h2>
-<p>The main script <code class="docutils literal notranslate"><span class="pre">shape.py</span></code> accepts a number of options (or flags) and variable arguments
+<h2>Usage patterns<a class="headerlink" href="#usage-patterns" title="Link to this heading"></a></h2>
+<p>The main script <code class="docutils literal notranslate"><span class="pre">shape</span></code> accepts a number of options (or flags) and variable arguments
 which determine its function, inputs and outputs. The user is advised to refer to the
 <span class="xref std std-doc">Usage page &lt;shape&gt; or check the output of ``shape –help`</span> command.</p>
 <p>When <code class="docutils literal notranslate"><span class="pre">shape</span></code> is invoked from the command line (i.e. in a terminal window) it takes
@@ -122,8 +149,8 @@ experimental). The available output formats are as above.</p></li>
 </ol>
 </section>
 <section id="file-naming-convention">
-<h2>File naming convention<a class="headerlink" href="#file-naming-convention" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">shape.py</span></code> provides default values for most of its options and input parameters which
+<h2>File naming convention<a class="headerlink" href="#file-naming-convention" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">shape</span></code> provides default values for most of its options and input parameters which
 are designated by the asterisk (*) symbol next to the default values in the output of
 <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">--help</span></code>. In relation to the non-default parameter values, <code class="docutils literal notranslate"><span class="pre">shape</span></code> adopts
 the following file naming convention:</p>
@@ -140,82 +167,73 @@ file extension (e.g. ‘.gro’ or ‘.pdb’) is given, then the string that fo
 by a number of suffixes, reflecting any non-default parameter values used.</p></li>
 </ul>
 </section>
+<section id="examples-sub-directory-structure">
+<h2>Examples’ (sub)directory structure<a class="headerlink" href="#examples-sub-directory-structure" title="Link to this heading"></a></h2>
+<p>Each case study is self-contained and resides in its own subdirectory wherein the user will
+find the following (or similar) subdirectories:</p>
+<p>‘<strong>inp</strong>’ containing the required input files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*.sml</span></code> - SMILES strings (e.g. <code class="docutils literal notranslate"><span class="pre">smiles.sml</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*.gro</span></code> - molecule 3D coordinates (e.g. <code class="docutils literal notranslate"><span class="pre">SDS-single.gro</span></code>)</p></li>
+</ul>
+<p>‘<strong>ref-out</strong>’ containing sample output files generated based on inputs in ‘<strong>inp</strong>’ directory</p>
+<p>‘<strong>usr-equil</strong>’ where user can run a relatively short equilibration on pre-generated structures</p>
+<p>‘<strong>ref-equil</strong>’ containing reference files to compare with</p>
+<p>‘<strong>ref-equil/toppar</strong>’ providing Gromacs-formatted files that define topologies (<code class="docutils literal notranslate"><span class="pre">&lt;species&gt;.itp</span></code>),
+force-fields (<code class="docutils literal notranslate"><span class="pre">forcefield.itp</span></code>) and MD simulation parameters (<code class="docutils literal notranslate"><span class="pre">equil*.mdp</span></code>),
+but also seeding coordinate files for ionic species (<code class="docutils literal notranslate"><span class="pre">single_ion*.gro</span></code>).</p>
+</section>
+<section id="gromacs-md-workflow">
+<h2>GROMACS (MD) workflow<a class="headerlink" href="#gromacs-md-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case studies are provided for surfactants in aqueous solution:</p>
+<ul class="simple">
+<li><p><strong>Example 1:</strong> <a class="reference internal" href="example1.html"><span class="doc">SDS-GRO</span></a></p></li>
+<li><p><strong>Example 2:</strong> <a class="reference internal" href="example2.html"><span class="doc">CTAB-GRO</span></a></p></li>
+<li><p><strong>Example 3:</strong> <a class="reference internal" href="example3.html"><span class="doc">SDS-CTAB-GRO</span></a></p></li>
+</ul>
+</section>
+<section id="namd-workflow">
+<h2>NAMD workflow<a class="headerlink" href="#namd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for POPC bilayer in aqueous solution:</p>
+<ul class="simple">
+<li><p><strong>Example 4:</strong> <a class="reference internal" href="example4-namd.html"><span class="doc">POPC-NAMD</span></a></p></li>
+</ul>
+</section>
+<section id="dl-meso-dpd-workflow">
+<h2>DL_MESO (DPD) workflow<a class="headerlink" href="#dl-meso-dpd-workflow" title="Link to this heading"></a></h2>
+<p>Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:</p>
+<ul class="simple">
+<li><p><strong>Example1:</strong> <a class="reference internal" href="example1-dpd.html"><span class="doc">SDS-DPD</span></a></p></li>
+</ul>
+</section>
 </section>
 
 
-            <div class="clearer"></div>
+           </div>
           </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-  <div>
-    <h3><a href="index.html">Table of Contents</a></h3>
-    <ul>
-<li><a class="reference internal" href="#"><strong>Examples</strong></a><ul>
-<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
-<li><a class="reference internal" href="#exemplar-workflow-tasks">Exemplar workflow tasks</a></li>
-<li><a class="reference internal" href="#examples-sub-directory-structure">Examples’ (sub)directory structure</a></li>
-<li><a class="reference internal" href="#usage-patterns">Usage patterns</a></li>
-<li><a class="reference internal" href="#file-naming-convention">File naming convention</a></li>
-</ul>
-</li>
-</ul>
+          <footer>
 
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
   </div>
-  <div>
-    <h4>Previous topic</h4>
-    <p class="topless"><a href="shape.html"
-                          title="previous chapter"><strong>shape</strong></a></p>
-  </div>
-  <div>
-    <h4>Next topic</h4>
-    <p class="topless"><a href="example1.html"
-                          title="next chapter"><strong>Example 1: SDS</strong></a></p>
-  </div>
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/examples.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="example1.html" title="Example 1: SDS"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="shape.html" title="shape"
-             >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Examples</strong></a></li> 
-      </ul>
-    </div>
-    <div class="footer" role="contentinfo">
-    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
-    </div>
-  </body>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
 </html>

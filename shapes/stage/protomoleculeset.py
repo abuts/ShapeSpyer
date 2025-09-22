@@ -978,12 +978,12 @@ class MoleculeSet(object):
                 self.rcog /= self.nitems
     #end of updateRvecs()
 
-    def getRvecsRMSD(self, isupdate: bool = False, **kwargs) -> (Vec3, Vec3):
+    def getRvecsRMSD(self, isupdate: bool = False, **kwargs) -> tuple[Vec3, Vec3]:
         if isupdate:
             self.updateRvecsRMSD(**kwargs)
         return self.rvec, self.rcog
 
-    def getRvecs(self, isupdate: bool = False, **kwargs) -> (Vec3, Vec3):
+    def getRvecs(self, isupdate: bool = False, **kwargs) -> tuple[Vec3, Vec3]:
         if isupdate:
             self.updateRvecs(**kwargs)
         return self.rvec, self.rcog

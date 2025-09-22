@@ -219,7 +219,7 @@ class Chemistry(object):
                     SIsBR = dict( view = 'Si-Br', atoms = ('Si', 'Br'), rank = 1.0, dist = 2.16 ),
                     BRsBR = dict( view = 'Br-Br', atoms = ('Br', 'Br'), rank = 1.0, dist = 2.28 ), # Br-bonds ...
                     BRsI  = dict( view = 'Br-I',  atoms = ('Br', 'I'),  rank = 1.0, dist = 2.48 ),
-                    IsI   = dict( view = 'I-I',   atoms = ('I', 'I'),   rank = 1.0, dist = 2.66 ) #, # I-bonds ...
+                    IsI   = dict( view = 'I-I',   atoms = ('I', 'I'),   rank = 1.0, dist = 2.66 )
                     #Some  = dict( view = 'SoMe',  atoms = ('So', 'Me'), rank = 1.0, dist = 1.00 )
                    )
 
@@ -261,7 +261,7 @@ class Chemistry(object):
         # Add other components as needed
     }
 
-    def getElement(aname: str = '') -> str or None:
+    def getElement(aname: str = '') -> str | None:
         """
         **Checks** if the input string `aname` corresponds to an element in the periodic table
         based on the first two letters in the atom name (see shapes.basics.mendeleyev.Chemistry)

@@ -85,9 +85,9 @@ class Layer(object):
         dmin: float = 0.5,
         nside: int = 0,
         layer_type: str = None,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcs: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
     ):
         self.zsep = zsep
         self.dmin = dmin

@@ -1,24 +1,27 @@
 This package includes Python tools and Bash shell scripts for preparation,
 running and analyses of soft matter simulations.
 
-### [**The Shapespyer user guide is found here**](https://simnavi.gitlab.io/shapespyer_guide.io/)
-
+### [**Shapespyer documentation with examples and tutorials**](https://simnavi.gitlab.io/shapespyer.io/)
 
 Key functionality:
 ==================
-* Main toolkit: Python package for generation of various molecular aggregates 
-  and pre-assembled structures to seed molecular dynamics (MD) simulations
+* Main toolkit: Python package for generation of ordered molecular aggregates 
+  and pre-assembled composite structures to seed molecular dynamics (MD) simulations
   aimed at studying equilibration (relaxation) processes in soft matter and
   biomolecular systems.
 
 * Bash scripts for automated workflows for preparation and running simulations 
-  using Gromacs MD engine.
+  using *Gromacs, NAMD, DL_POLY or DL_MESO MD* engines (MC via DL_MONTE to be added).
 
 * Scripts (Python and Bash) for semi-automated analyses of cluster formation 
   and evolution, including cluster number and size distributions, but also 
-  gyration radii and momenta of inertia projected on the three principal axes.
+  radii of gyration and principal moments of inertia.
 
 * Parsing SMILES strings (from 'smiles.sml') and generating 3D chemical structures
+
+From the outset, the Shapespyer project has been kindly supported by 
+[the Ada Lovelace Centre](https://adalovelacecentre.ac.uk/) 
+for expertise in scientific software, research software engineering and data management.
 
 ![ALC-UKRI-SCD-ISIS-Diamond-logos](./docs/images/ALC-SCD-STFC-UKRI-ISIS-Diamond_790x110.png)
 

@@ -1,0 +1,547 @@
+
+
+> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r C12SO4 --alignz > SDS.log
+Looking for pattern: 'CONFIG_CLI_SDS_C12SO4*' -> CONFIG_CLI_SDS_C12SO4* ...
+CONFOUT = CONFIG_CLI_SDS_C12SO4_smiles_az
+SUFFIX = C12SO4_smiles_az
+renamed 'SDS.log' -> 'CLI_SDS_C12SO4_smiles_az.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
+
+Input file 'input_SDS_C12SO4_smiles_az.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
+
+'./dumpC_SDS_C12SO4_smiles_az.yaml' -> 'input_SDS_C12SO4_smiles_az.yaml'
+'input_SDS_C12SO4_smiles_az.yaml' -> 'inp/input_SDS_C12SO4_smiles_az.yaml'
+
+> smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
+
+TEST PASSED
+removed 'CLI_SDS_C12SO4_smiles_az.log'
+removed 'CONFIG_CLI_SDS_C12SO4_smiles_az'
+removed 'CONFIG_YAML_SDS_C12SO4_smiles_az'
+removed 'YAML_SDS_C12SO4_smiles_az.log'
+removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
+removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
+removed 'input_SDS_C12SO4_smiles_az.yaml'
+removed 'CLI_YAML.diff'
+
+
+> smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .dlp -r SO4C12 --alignz > SDS.log
+Looking for pattern: 'CONFIG_CLI_SDS_SO4C12*' -> CONFIG_CLI_SDS_SO4C12* ...
+CONFOUT = CONFIG_CLI_SDS_SO4C12_smiles_az
+SUFFIX = SO4C12_smiles_az
+renamed 'SDS.log' -> 'CLI_SDS_SO4C12_smiles_az.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
+
+Input file 'input_SDS_SO4C12_smiles_az.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS_smiles.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
+
+'./dumpC_SDS_SO4C12_smiles_az.yaml' -> 'input_SDS_SO4C12_smiles_az.yaml'
+'input_SDS_SO4C12_smiles_az.yaml' -> 'inp/input_SDS_SO4C12_smiles_az.yaml'
+
+> smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
+
+TEST PASSED
+removed 'CLI_SDS_SO4C12_smiles_az.log'
+removed 'CONFIG_CLI_SDS_SO4C12_smiles_az'
+removed 'CONFIG_YAML_SDS_SO4C12_smiles_az'
+removed 'YAML_SDS_SO4C12_smiles_az.log'
+removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
+removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
+removed 'input_SDS_SO4C12_smiles_az.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ring -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz
+SUFFIX = SDS_ring_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+
+Input file 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ring.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' found in ./' ...
+
+'./dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+
+> shape -v -y input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+removed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ball -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz
+SUFFIX = SDS_ball_nmr64_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+
+Input file 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ball.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' found in ./' ...
+
+'./dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+
+> shape -v -y input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s rod -l 15 -t 10 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz
+SUFFIX = SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+
+Input file 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_rod.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' found in ./' ...
+
+'./dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> 'inp/input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+
+> shape -v -y input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i SDS-single2.gro -o CLI_SDS-single2 -x .dlp -r SDS -s ves -l 15 --fxz > SDS-single2.log
+Looking for pattern: 'CONFIG_CLI_SDS-single2_SDS*' -> CONFIG_CLI_SDS-single2_SDS* ...
+CONFOUT = CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz
+SUFFIX = SDS_ves_nmr532_lr15_cr11.94A_fxz
+renamed 'SDS-single2.log' -> 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+
+Input file 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-single2_ves.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' found in ./' ...
+
+'./dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> 'inp/input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+
+> shape -v -y input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+removed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
+removed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
+removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ring -l 15 > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A
+SUFFIX = SDS_ring_lr15_cr11.94A
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+
+Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
+
+'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+
+> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ball -l 16 --fxz > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz
+SUFFIX = SDS_ball_nmr80_lr16_cr12.73A_fxz
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+
+Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+
+'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+
+> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s ves -l 16 --fxz --rev > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
+SUFFIX = SDS_ves_nmr644_lr16_cr12.73A_fxz_rev
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+
+Input file 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' found in ./' ...
+
+'./dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+
+> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_SO4C12_smiles_az -o CLI_CONFIG_SO4C12_smiles_az -x .dlp -r SDS -s rod -l 15 -t 10 --mint=41 --mext=5 --dmin=0.4 --sbuff=2.0 > CONFIG_SO4C12_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS*' -> CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS* ...
+CONFOUT = CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
+SUFFIX = SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A
+renamed 'CONFIG_SO4C12_smiles_az.log' -> 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+Input file 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_SO4C12_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' found in ./' ...
+
+'./dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> 'inp/input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+> shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -r POPC -s bilayer --nside 10 --origin=cob > POPC-single.log
+Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' -> CONFIG_CLI_POPC-single_POPC* ...
+CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A
+SUFFIX = POPC_bilayer_ns10_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+
+Input file 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' not found in ./ nor './inp'!
+Input file 'input_POPC-single_bilayer.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' found in ./' ...
+
+'./dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> 'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+
+> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+
+Output file 'ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_POPC-single_POPC_bilayer_ns10_zsep0A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A'
+renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A'
+renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'CLI_YAML.diff'
+
+
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r NC15H34  > DTA.log
+Looking for pattern: 'CONFIG_CLI_DTA_NC15H34*' -> CONFIG_CLI_DTA_NC15H34* ...
+CONFOUT = CONFIG_CLI_DTA_NC15H34_smiles
+SUFFIX = NC15H34_smiles
+renamed 'DTA.log' -> 'CLI_DTA_NC15H34_smiles.log'
+renamed 'input-dump.yaml' -> 'dumpC_DTA_NC15H34_smiles.yaml'
+
+Input file 'input_DTA_NC15H34_smiles.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_DTA_NC15H34_smiles.yaml' found in ./' ...
+
+'./dumpC_DTA_NC15H34_smiles.yaml' -> 'input_DTA_NC15H34_smiles.yaml'
+'input_DTA_NC15H34_smiles.yaml' -> 'inp/input_DTA_NC15H34_smiles.yaml'
+
+> smiles -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
+renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
+
+TEST PASSED
+removed 'CLI_DTA_NC15H34_smiles.log'
+removed 'CONFIG_CLI_DTA_NC15H34_smiles'
+removed 'CONFIG_YAML_DTA_NC15H34_smiles'
+removed 'YAML_DTA_NC15H34_smiles.log'
+removed 'dumpC_DTA_NC15H34_smiles.yaml'
+removed 'dumpY_DTA_NC15H34_smiles.yaml'
+removed 'input_DTA_NC15H34_smiles.yaml'
+removed 'CLI_YAML.diff'
+
+
+> smiles -v --dio=inp,. -i DTA.sml -o CLI_DTA -x .dlp -r C15H34N --alignz > DTA.log
+Looking for pattern: 'CONFIG_CLI_DTA_C15H34N*' -> CONFIG_CLI_DTA_C15H34N* ...
+CONFOUT = CONFIG_CLI_DTA_C15H34N_smiles_az
+SUFFIX = C15H34N_smiles_az
+renamed 'DTA.log' -> 'CLI_DTA_C15H34N_smiles_az.log'
+renamed 'input-dump.yaml' -> 'dumpC_DTA_C15H34N_smiles_az.yaml'
+
+Input file 'input_DTA_C15H34N_smiles_az.yaml' not found in ./ nor './inp'!
+Input file 'input_DTA_smiles.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_DTA_C15H34N_smiles_az.yaml' found in ./' ...
+
+'./dumpC_DTA_C15H34N_smiles_az.yaml' -> 'input_DTA_C15H34N_smiles_az.yaml'
+'input_DTA_C15H34N_smiles_az.yaml' -> 'inp/input_DTA_C15H34N_smiles_az.yaml'
+
+> smiles -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
+renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
+
+TEST PASSED
+removed 'CLI_DTA_C15H34N_smiles_az.log'
+removed 'CONFIG_CLI_DTA_C15H34N_smiles_az'
+removed 'CONFIG_YAML_DTA_C15H34N_smiles_az'
+removed 'YAML_DTA_C15H34N_smiles_az.log'
+removed 'dumpC_DTA_C15H34N_smiles_az.yaml'
+removed 'dumpY_DTA_C15H34N_smiles_az.yaml'
+removed 'input_DTA_C15H34N_smiles_az.yaml'
+removed 'CLI_YAML.diff'
+
+
+> smiles -v --dio=inp,. -i SDS-DTA.sml -o CLI_SDS-DTA -x .dlp -r SDS,DTA  > SDS-DTA.log
+Looking for pattern: 'CONFIG_CLI_SDS-DTA_SDS,DTA*' -> CONFIG_CLI_SDS-DTA_SDS-DTA* ...
+CONFOUT = CONFIG_CLI_SDS-DTA_SDS-DTA_smiles
+SUFFIX = SDS-DTA_smiles
+renamed 'SDS-DTA.log' -> 'CLI_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'input-dump.yaml' -> 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+
+Input file 'input_SDS-DTA_SDS-DTA_smiles.yaml' not found in ./ nor './inp'!
+Input file 'input_SDS-DTA_smiles.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' found in ./' ...
+
+'./dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> 'input_SDS-DTA_SDS-DTA_smiles.yaml'
+'input_SDS-DTA_SDS-DTA_smiles.yaml' -> 'inp/input_SDS-DTA_SDS-DTA_smiles.yaml'
+
+> smiles -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
+renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+
+TEST PASSED
+removed 'CLI_SDS-DTA_SDS-DTA_smiles.log'
+removed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
+removed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
+removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
+removed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s ring -l 15 > CONFIG_NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A
+SUFFIX = DTA_ring_lr15_cr11.94A
+renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+
+Input file 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_NC15H34_smiles_az_ring.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' found in ./' ...
+
+'./dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+
+> shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
+removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s ball -l 15 --rev > CONFIG_NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev
+SUFFIX = DTA_ball_nmr64_lr15_cr11.94A_rev
+renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+
+Input file 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_NC15H34_smiles_az_ball.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' found in ./' ...
+
+'./dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+
+> shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
+removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i CONFIG_NC15H34_smiles_az -o CLI_CONFIG_NC15H34_smiles_az -x .dlp -r DTA -s rod -l 16 --fxz  --mint=0 --mext=46 > CONFIG_NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
+SUFFIX = DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz
+renamed 'CONFIG_NC15H34_smiles_az.log' -> 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+
+Input file 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_CONFIG_NC15H34_smiles_az_rod.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' found in ./' ...
+
+'./dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> 'inp/input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+
+> shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
+removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
+removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+removed 'CLI_YAML.diff'
+
+
+> shape -v --dio=inp,. -i NC15H34_smiles_az.gro -o CLI_NC15H34_smiles_az -x .dlp -r DTA -s ves -l 16 --fxz > NC15H34_smiles_az.log
+Looking for pattern: 'CONFIG_CLI_NC15H34_smiles_az_DTA*' -> CONFIG_CLI_NC15H34_smiles_az_DTA* ...
+CONFOUT = CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz
+SUFFIX = DTA_ves_nmr588_lr16_cr12.73A_fxz
+renamed 'NC15H34_smiles_az.log' -> 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'input-dump.yaml' -> 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+
+Input file 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' not found in ./ nor './inp'!
+Input file 'input_NC15H34_smiles_az_ves.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' found in ./' ...
+
+'./dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> 'inp/input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+
+> shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
+renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+
+TEST PASSED
+removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+removed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+removed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+removed 'CLI_YAML.diff'

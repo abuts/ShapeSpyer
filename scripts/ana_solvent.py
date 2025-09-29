@@ -5,13 +5,13 @@
 #  Shapespyer - soft matter structure generator  #
 #  Solvation analysis for a cluster of solute(s) #
 #                                                #
-#  Author: Andrey Brukhno (c) 2020 - 2023        #
+#  Author: Andrey Brukhno (c) 2020 - 2025        #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 # system modules (for parsing arguments, options, handling I/O files etc)
-import os, sys, getopt, glob
+import os, sys, getopt #, glob
 
 import numpy as np
 #from numpy import exp, log, sin, cos, random
@@ -22,7 +22,7 @@ print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
 print("#  Solvation analysis for a cluster of solute(s) #")
 print("#                                                #")
-print("#  Author: Andrey Brukhno (c) 2020-23            #")
+print("#  Author: Andrey Brukhno (c) 2020-25            #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
@@ -38,7 +38,7 @@ sname = sys.argv[0]
 nargs = len(sys.argv)-1
 
 if nargs < 1:
-   print(sys.argv[0]+": at least one argument is expected - FULL STOP!\n")
+   print(sys.argv[0]+": at least one argument is expected (try '-h' or '--help') - FULL STOP!\n")
    sys.exit(1)
 
 

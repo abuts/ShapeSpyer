@@ -1,16 +1,5 @@
 #!/bin/bash
 
-# ///////////////////////////////////////////////////////////////////////////////////
-# //                                                                               //
-# //   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
-# //   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
-# //                                                                               //
-# ///////////////////////////////////////////////////////////////////////////////////
-# 
-# - Radius of gyration and its components for solute species based on .gro or .xtc files
-
-# The script assumes that the trajectory pieces and index files are already prepared
-
 CLUST="0"
 NPART="1"
 EXT="xtc"
@@ -23,12 +12,19 @@ NATMS="42"
 # check the options
 if [ $# -eq 1 ]; then
   HELP=$1
-  HELP="${HELP,,}"
+  help="${HELP,,}"
 fi
 
-if [ $# -lt 1 ] || [ "$HELP" == "-h" ] || [ "$HELP" == "--help" ]; then
+if [ "$1" == "" ] || [ "$help" == "-h" ] || [ "$help" == "--help" ]; then
 
 cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
 
 This is a helper script to calculate radius of gyration (Rg) and its components
 for the largest cluster of solute molecules in a Gromacs MD simulation trajectory 

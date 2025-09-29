@@ -366,7 +366,8 @@ def ana_traj(
 # def list_of_floats(arg: str) -> list[float]:
 #     return [float(x) for x in InputParser.list_of_strings(arg)]
 
-def main(argv: list[str]):
+def main(argv: list[str]=sys.argv):
+#def main(argv: list[str]):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
@@ -644,10 +645,15 @@ def main(argv: list[str]):
                         "nor vice versa!")
 # end of main()
 
+
 if __name__ == "__main__":
-    # main()
-    try:
-        main(sys.argv)
-    except Exception as e:
-        raise Exception(f"Could not execute '{sys.argv}'")
-        sys.exit(2)
+   main()
+   sys.exit(0)
+
+# if __name__ == "__main__":
+#     # main()
+#     try:
+#         main(sys.argv)
+#     except Exception as e:
+#         raise Exception(f"Could not execute '{sys.argv}'")
+#         sys.exit(2)

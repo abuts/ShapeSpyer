@@ -78,8 +78,10 @@ class WriterHandler:
 
         # AB: add unique solute (residue) names as a suffix to the output file name
         setname = "-".join(m_opts.resnames)
-        logger.info(f"res-names suffix = '{setname}'  based on unique names "
-                    f"'{m_opts.resnames}' ...")
+        logger.info(
+            f"res-names suffix = '{setname}'  based on unique names "
+            f"'{m_opts.resnames}' ..."
+        )
         suffixes.append(setname)
 
         if m_opts.mint:
@@ -798,9 +800,9 @@ class Generator:
 
     def _gen_waves(self) -> None:
         # surface placement
-        # TODO: rework to use any input file (not just .xyz) for atom coordinates 
+        # TODO: rework to use any input file (not just .xyz) for atom coordinates
         # (and put into shapes.designs/protoshapes.py as a class)
-        # TODO: coordinate with reworking of shapes.ioports/ioxyz.py into similar 
+        # TODO: coordinate with reworking of shapes.ioports/ioxyz.py into similar
         # form as other input files
 
         atms_inp = []

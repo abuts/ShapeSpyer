@@ -1717,7 +1717,7 @@ class OutputOptions:
                 f"User-provided output file extension "
                 f"'{self._ext}' (given separately or by default)"
             )
-        
+
         self._ext = value
 
     @property

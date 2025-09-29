@@ -1,7 +1,7 @@
 """
 .. module:: input
    :platform: Linux - tested, Windows (WSL Ubuntu) - tested
-   :synopsis: abstraction class for reading in input options and arguments in YAML 
+   :synopsis: abstraction class for reading in input options and arguments in YAML
    format (for shape)
 
 .. moduleauthor:: MSc Mariam Demir <mariam.demir[@]stfc.ac.uk>
@@ -9,9 +9,9 @@
 The module contains class InputParser(object)
 """
 
-# This software is provided under The Modified BSD-3-Clause License 
+# This software is provided under The Modified BSD-3-Clause License
 # (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root 
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root
 # directory of the library!
 
 ##################################################
@@ -27,20 +27,19 @@ The module contains class InputParser(object)
 ##################################################
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.2.0 (Beta)"
 
 # TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables 
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables
 # (where meaningful)
 # TODO: hint on method/function return data type(s), same for the interface arguments
 # TODO: one empty line between functions/methods & groups of interrelated imports
 # TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: 
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment:
 # '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of 
+# TODO: meaningful DocStrings right after the definition (def) of
 # Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by developer's 
+# TODO: insightful, especially lengthy, comments must be prefixed by developer's
 # initials as follows:
 # AB: TODO - reading the box/cell specs from a separate file?
 
@@ -73,30 +72,12 @@ class InputParser(object):
 
     ARGUMENTS: dict[tuple[str, ...], dict[str, Any]] = {
         ("-y", "--yaml"): {"help": help.YAML},
-        ("-v", "--verbose"): {
-            "action": "store_true",
-            "help": help.VERBOSE,
-        },
-        ("-d", "--dio"): {
-            "metavar": "IODIR",
-            "help": help.DIRIO,
-        },
-        ("-b", "--box"): {
-            "metavar": "IBOX",
-            "help": help.BOXINP,
-        },
-        ("-i", "--inp"): {
-            "metavar": "IFILE",
-            "help": help.FINAME,
-        },
-        ("-o", "--out"): {
-            "metavar": "ONAME",
-            "help": help.FONAME,
-        },
-        ("-x", "--xout"): {
-            "metavar": "OEXT",
-            "help": help.FOEXT,
-        },
+        ("-v", "--verbose"): {"action": "store_true", "help": help.VERBOSE,},
+        ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO,},
+        ("-b", "--box"): {"metavar": "IBOX", "help": help.BOXINP,},
+        ("-i", "--inp"): {"metavar": "IFILE", "help": help.FINAME,},
+        ("-o", "--out"): {"metavar": "ONAME", "help": help.FONAME,},
+        ("-x", "--xout"): {"metavar": "OEXT", "help": help.FOEXT,},
         ("--shape",): {"help": help.SHAPE},
         ("-s", "--stype"): {"help": help.STYPE},
         ("-f", "--fill"): {"help": help.FILL},
@@ -118,14 +99,8 @@ class InputParser(object):
         ("--alpha",): {"help": help.ALPHA},
         ("--theta",): {"help": help.THETA},
         ("--sbuff",): {"help": help.SBUFF},
-        ("--fxz",): {
-            "action": "store_true",
-            "help": help.FLATTEN,
-        },
-        ("--rev",): {
-            "action": "store_true",
-            "help": help.REVERSE,
-        },
+        ("--fxz",): {"action": "store_true", "help": help.FLATTEN,},
+        ("--rev",): {"action": "store_true", "help": help.REVERSE,},
         ("--frc",): {"help": help.FRC},
         ("--fracs",): {"help": help.FRACS},
         ("--mint",): {"help": help.MINT},
@@ -140,17 +115,20 @@ class InputParser(object):
         ("--dnames",): {"help": help.DNAMES},
     }
     SHAPE_ARGS = [
-        "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--shape", 
-        "--stype", "--fill", "--lring", "--turns", "--nmols", "--layers", "--nside", 
-        "--zsep", "--molids", "--rnames", "--resnames", "--cavr", "--rmin", "--dmin", 
-        "--ldpd", "--origin", "--offset", "--alpha", "--theta", "--sbuff", "--fxz", 
-        "--rev", "--frc", "--fracs", "--mint", "--mext", "--nl", "--nx", "--ny", "--nz",]
+        "--yaml", "--verbose", "--dio", "--box", "--inp", "--out", "--xout", "--shape",
+        "--stype", "--fill", "--lring", "--turns", "--nmols", "--layers", "--nside",
+        "--zsep", "--molids", "--rnames", "--resnames", "--cavr", "--rmin", "--dmin",
+        "--ldpd", "--origin", "--offset", "--alpha", "--theta", "--sbuff", "--fxz",
+        "--rev", "--frc", "--fracs", "--mint", "--mext", "--nl", "--nx", "--ny", "--nz",
+    ] # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--dbkinks", "--cis", "--origin", "--alignz",]
+        "--rnames", "--resnames", "--dbkinks", "--cis", "--origin", "--alignz",
+    ] # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--dnames", "--cavr", "--rmin",]
+        "--rnames", "--resnames", "--dnames", "--cavr", "--rmin",
+    ] # fmt: skip
 
     @staticmethod
     def list_of_strings(arg: str) -> list[str]:
@@ -234,7 +212,7 @@ class InputParser(object):
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).
 
-        :param argv: a list of user-specified command-line arguments 
+        :param argv: a list of user-specified command-line arguments
         (ref ``shape --help``)
         :return: None
         """
@@ -302,7 +280,7 @@ class InputParser(object):
                 options.output.file = fout
                 options.output.must_add_suffixes = False
             else:
-                # AB: user provided the file name base 
+                # AB: user provided the file name base
                 # (make sure the '-x/--xout' is not used)
                 options.output.base = fout  # OutBase + OutExt = OutFile
                 options.output.must_add_suffixes = True
@@ -322,9 +300,9 @@ class InputParser(object):
 
         if getattr(args, "shape", False):
             options.shape.stype = ShapeType[args.shape.rstrip().upper()]
-        
+
         if getattr(args, "stype", False):
-            options.shape.stype = ShapeType[args.shape.strip().upper()]
+            options.shape.stype = ShapeType[args.stype.strip().upper()]
 
         if getattr(args, "fill", False):
             try:

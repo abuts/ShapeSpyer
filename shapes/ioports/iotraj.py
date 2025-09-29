@@ -32,6 +32,7 @@ import os, sys
 import struct
 import numpy as np
 from abc import ABC, abstractmethod
+import logging
 from pathlib import Path
 from typing import IO, Dict, Iterator, Union, List, Type, Tuple
 
@@ -45,6 +46,8 @@ from shapes.ioports.ioframe import Frame, DCDFrame, CellParameters, FrameMolSys
 from shapes.ioports.iofiles import ioFile
 from shapes.ioports.iogro import groFile
 from shapes.ioports.iopdb import pdbFile
+
+logger = logging.getLogger("__main__")
 
 
 def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> (tuple, int, int):
@@ -70,8 +73,9 @@ def read_fortran_rec(finp: IO, sfmt: str, prefix: str ='<') -> (tuple, int, int)
 
     if int(endr) != int(recl) :
         ierr = -1
-        print("fort_read_bin(): unexpected end of record ",
-              "or data size mismatch?",recl,endr,"'",sfmt,"'")
+        logger.warning(
+            "unexpected end of record or data size mismatch? {recl} {endr} '{sfmt}'"
+        )
         sys.exit(0)
 
     return (data, recl, ierr)
@@ -467,11 +471,11 @@ class DCDTrajectory(Trajectory):
         # Read file if in read mode
         if "h" in mode:
             self.read_header(is_close=True)
-            print(f"\nOnly DCD header was read, closing the file.")
+            logger.info("Only DCD header was read, closing the file.")
         elif "r" in mode:
             if fpath_ref:
                 self._read_ref_config(fpath_ref)
-                print(f"\nDCD header was read, now reading the file...")
+                logger.info("DCD header was read, now reading the file...")
             self.read()
 
         # # Read file if in read mode
@@ -664,8 +668,9 @@ class DCDTrajectory(Trajectory):
         molsets: List[MolSet] = []
         box: List[float] = []
         res_names = self.res_names if self.res_names else ['ALL']
-        print(f"\nDCDTrajectory(): "
-              f"Preparing to read species {res_names} from file {fpath_ref} ...\n")
+        logger.info(
+            f"Preparing to read species {res_names} from file {fpath_ref} ...\n"
+        )
 
         read_data = {
             "header": remarks,
@@ -687,8 +692,8 @@ class DCDTrajectory(Trajectory):
             raise IOError(f"Failed to read reference configuration: {fpath_ref}")
 
         vbox = read_data["simcell"].dims_vec()
-        print(f"read_ref_config(): Read in vbox = {vbox} based on"
-              f"{read_data} ...")
+        logger.info(f"Read in vbox = {vbox} based on"
+                    f"{read_data} ...")
 
         self._molsys = MolSys(molsets=molsets)
 
@@ -697,7 +702,7 @@ class DCDTrajectory(Trajectory):
         if self.tryMassElems:
             self._molsys.setMassElems()
         etime = time.time()
-        print(f"Elapsed time in setMassElems(): {etime-stime}\n")
+        logger.info(f"Elapsed time in setMassElems(): {etime-stime}\n")
 
         stime = etime
         if ref_is_gro:
@@ -716,10 +721,10 @@ class DCDTrajectory(Trajectory):
             self._molsys.refresh(box=vbox, isMolPBC=True)
             # self._molsys.refresh(box=Vec3(*box[:3]), isMolPBC=True)
         etime = time.time()
-        print(f"Elapsed time upon refreshing system: {etime-stime}\n")
+        logger.info(f"Elapsed time upon refreshing system: {etime-stime}\n")
 
-        print(f"Read-in cell_params = {self._cell_params}\n")
-        print(f"Successfully loaded reference config from {fpath_ref}\n", flush=True)
+        logger.info(f"Read-in cell_params = {self._cell_params}\n")
+        logger.info(f"Successfully loaded reference config from {fpath_ref}\n")
     # end of  _read_ref_config()
 
     @timing
@@ -984,11 +989,11 @@ class DCDTrajectory(Trajectory):
         nframes = tsize // fsize
 
         if nframes != rec1[1][0]:
-            print(f"Warning: Number of frames in the header: "
+            logger.warning(f"Number of frames in the header: "
                   f"{rec1[1][0]} =/= {nframes} frames found in the file!\n")
 
         if tsize != nframes*fsize:
-            print(f"Warning: Mismatch in total size of frames: "
+            logger.warning(f"Mismatch in total size of frames: "
                   f"{tsize} =/= {nframes*fsize} (bytes)!\n")
 
         self._is_cell_var       = (rec1[3][0] > 0)
@@ -1186,7 +1191,7 @@ class DCDTrajectory(Trajectory):
                     self.cell_params = cell_params
                     self.cell_params.populated = True
                     if iframe < 4:
-                        print(f"Read-in cell_params = {self.cell_params}\n")
+                        logger.info(f"Read-in cell_params = {self.cell_params}\n")
                 coords = self._read_coordinates()
 
                 # Create and store frame object
@@ -1197,7 +1202,7 @@ class DCDTrajectory(Trajectory):
                     frame_type=".dcd")
                 )
             except struct.error as e:
-                print(f"Error reading frame: {e}")
+                logger.error(f"Error reading frame: {e}")
                 break
     # end of _read_frames()
 
@@ -1357,7 +1362,9 @@ class DCDTrajectory(Trajectory):
         if any(len(frame.coordinates) != self._number_of_atoms for frame in frames):
             raise ValueError("All frames must have the same number of atoms")
 
-        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
+        logger.info(
+            f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each"
+        )
 
         # Open file and write data
         with open(self._fpath, "wb") as fout:
@@ -1592,8 +1599,7 @@ class DCDTrajectory(Trajectory):
                                 #f"{frame.get_volume():12.5E}\n")
         else:
             volume = 0.0
-            print("DCDTrajectory.save_cell_evolution(): Warning! "
-                  "CellParameters are not available - nothing to save.")
+            logger.warning("CellParameters are not available - nothing to save.")
 
     def print_statistics(self) -> None:
         """Print trajectory statistics."""
@@ -1794,7 +1800,9 @@ class DLMHISTORYTrajectory(Trajectory):
         # Verify atoms have defined properties (names, molecule names/numbers,
         # masses, charges, sizes, frozen property)
 
-        print(f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each")
+        logger.info(
+            f"Writing {len(frames)} frames with {self._number_of_atoms} atoms each"
+        )
 
         # Open file and write data
         with open(self._fpath, 'wb') as fout:
@@ -2038,7 +2046,7 @@ class DLMHISTORYTrajectory(Trajectory):
         if file_size > file_size_actual:
             raise IOError("File smaller than expected, imcomplete and likely corrupted")
         elif file_size < file_size_actual:
-            print("WARNING: Incomplete last frame will be ignored")
+            logger.warning("Incomplete last frame will be ignored")
 
         # Set real number label for struct operations
         real_read = endian_prefix+"f" if self._is_single_prec else endian_prefix+"d"
@@ -2060,9 +2068,9 @@ class DLMHISTORYTrajectory(Trajectory):
             raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
 
         # Print debug info
-        print(f"Reading DL_MESO_DPD HISTORY file with {self._number_of_atoms} atoms")
-        print("DL_MESO_DPD HISTORY Title:")
-        print(f"  {self._title}")
+        logger.debug(f"Reading DL_MESO_DPD HISTORY file with {self._number_of_atoms} atoms")
+        logger.debug("DL_MESO_DPD HISTORY Title:")
+        logger.debug(f"  {self._title}")
 
         # Read in names of particle (species) and molecule types
         species_names = []
@@ -2580,9 +2588,9 @@ class DLPHISTORYTrajectory(Trajectory):
             raise ValueError(f"Invalid number of atoms: {self._number_of_atoms}")
 
         # Print debug info
-        print(f"Reading DL_POLY HISTORY file with {self._number_of_atoms} atoms")
-        print("DL_POLY HISTORY Title:")
-        print(f"  {self._title}")
+        logger.info(f"Reading DL_POLY HISTORY file with {self._number_of_atoms} atoms")
+        logger.info("DL_POLY HISTORY Title:")
+        logger.info(f"  {self._title}")
 
     def _read_frames(self) -> None:
         """
@@ -2626,7 +2634,7 @@ class DLPHISTORYTrajectory(Trajectory):
                     frame_type='.dlp'
                 ))
             except struct.error as e:
-                print(f"Error reading frame: {e}")
+                logger.error(f"Error reading frame: {e}")
                 break
 
     def _read_cell_parameters(self) -> CellParameters:

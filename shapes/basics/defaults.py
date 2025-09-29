@@ -2,25 +2,6 @@ from enum import Enum, auto
 from typing import Union
 
 
-class ShapeName(Enum):
-    """For internal use in :class:`shapes.basics.options.Shape` class."""
-
-    SMILES = auto()
-    RING = auto()
-    ROD = auto()
-    BALL = auto()
-    BALP = auto()
-    VES = auto()
-    VESP = auto()
-    LAT = auto()
-    LAT2 = auto()
-    LAT3 = auto()
-    WAVES = auto()
-    BILAYER = auto()
-    MONOLAYER = auto()
-    MIX = auto()
-
-
 class Fill(Enum):
     """Describes the options for available patterns for filling the shape"""
 
@@ -65,7 +46,7 @@ class Defaults:
         NPICK = 1
 
     class Shape:
-        TYPE = ShapeName.SMILES
+        TYPE = "SMILES"
         CAVR = 0.25
         LRING = 0
         TURNS = 0

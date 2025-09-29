@@ -93,6 +93,7 @@ __version__ = "0.1.7 (Beta)"
 from docopt import docopt
 from tqdm import tqdm
 import os
+import logging
 import sys
 import math
 import numpy as np
@@ -101,6 +102,9 @@ import matplotlib.pyplot as plt
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 @timing
@@ -162,7 +166,7 @@ def read_config(filename):
         nsyst = (len(content) - headersize) // (levcfg+2)
     
         if nbeads>0 and nbeads!=nsyst:
-            print("WARNING: Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
+            logger.warning("Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
     
     # read in particle data
     
@@ -203,7 +207,7 @@ def read_config(filename):
             dimz = L[2]
 
     except FileNotFoundError:
-        print("ERROR: Cannot open CONFIG file")
+        logger.error("Cannot open CONFIG file")
     
     return dimx, dimy, dimz, particledata
 # end of read_config()
@@ -262,7 +266,7 @@ def read_export_prepare(filename,byteswap):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open export file")
+        logger.error("Cannot open export file")
 
     return bo, ri, rd, intsize, realsize, text, nsyst, nusyst
 # end of read_export_prepare()
@@ -501,7 +505,7 @@ def read_field(filename):
                     break
 
     except FileNotFoundError:
-        print("ERROR: Cannot open FIELD file")
+        logger.error("Cannot open FIELD file")
 
     return speciesprop, moleculeprop
 # end of read_field()
@@ -580,7 +584,7 @@ def read_history_prepare(filename):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open HISTORY file")
+        logger.error("Cannot open HISTORY file")
     
     return bo, ri, rd, intsize, longintsize, realsize, filesize, numframe, nsteplast
 # end of read_history_prepare()
@@ -745,10 +749,11 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
+    configure_logging()
 
-    print("\nDL_MESO_DPD Solvation Analysis")
-    print("==============================")
-    print("\nCalculates solvation profile from DL_MESO_DPD simulation results\n")
+    logger.info("DL_MESO_DPD Solvation Analysis\n"
+                "==============================\n"
+                "Calculates solvation profile from DL_MESO_DPD simulation results\n")
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -1118,7 +1123,7 @@ def main():
     for i in range(numbins):
         so += "{0:14.7f}{1:14.7f}\n".format(r[i], rdfall[i])
     open(output,"w").write(so)
-    print("\nSolvation profile written to {0:s}".format(output))
+    logger.info("\nSolvation profile written to {0:s}".format(output))
 
     # optionally create PDF of density profile plot
 
@@ -1133,9 +1138,9 @@ def main():
         plt.xlim(rmin, rmax)
         plt.savefig(plotname)
         plt.close()
-        print("Solvation profile plotted in {0:s}".format(plotname))
+        logger.info("Solvation profile plotted in {0:s}".format(plotname))
 
-    print("ALL DONE!\n")
+    logger.info("ALL DONE!\n")
 # end of main()
 
 if __name__ == "__main__":

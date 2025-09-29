@@ -39,15 +39,14 @@ __version__ = "0.1.7 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
 
-import logging
 import os
 import sys
 
-from shapes.basics.defaults import Fill, ShapeName
+from shapes.basics.defaults import Fill
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
-from shapes.basics.utils import Generator, LogListener
+from shapes.basics.utils import Generator, LogListener, configure_logging
 
 print("\n##################################################")
 print("#                                                #")
@@ -61,13 +60,7 @@ print("##################################################\n")
 
 ### MAIN ###
 def main(argv: list[str] = sys.argv):
-    
-    logging.basicConfig(
-        level=logging.DEBUG,
-        format="%(levelname)s! %(filename)s.%(funcName)s:%(lineno)s:: %(message)s",
-        stream=sys.stdout,
-    )
-    logger = logging.getLogger(__name__)
+    logger = configure_logging()
 
     ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
@@ -93,7 +86,7 @@ def main(argv: list[str] = sys.argv):
     # options.shape.abs_slv_buff = abs(options.shape.slv_buff) # nm - rescale for Angstroems!
 
     if (
-        options.shape.type.name is ShapeName.BALL
+        options.shape.type.is_ball
         and options.shape.fill is not Fill.RINGS0
     ):
         if options.shape.fill is Fill.RINGS:

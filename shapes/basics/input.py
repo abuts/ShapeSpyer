@@ -53,7 +53,7 @@ from shapes.basics.defaults import (
     ShapeOrigin,
 )
 from shapes.basics.help import beauty, help
-from shapes.basics.options import Options, OptionsSerDes, ShapeType, ShapeName
+from shapes.basics.options import Options, OptionsSerDes, ShapeType
 
 logger = logging.getLogger("__main__")
 
@@ -305,9 +305,9 @@ class InputParser(object):
             options.shape.inpbox = True
             options.input.box = args.box.strip()
 
-        options.shape.type =  ShapeType(ShapeName.SMILES)
+        options.shape.type =  ShapeType["SMILES"]
         if getattr(args, "shape", False):
-            options.shape.type = ShapeType(args.shape.rstrip())
+            options.shape.type = ShapeType[args.shape.rstrip().upper()]
 
         if getattr(args, "fill", False):
             try:

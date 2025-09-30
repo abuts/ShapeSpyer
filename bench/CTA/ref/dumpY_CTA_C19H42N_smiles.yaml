@@ -1,22 +1,26 @@
 angle:
   alpha: 0.0
   theta: 0.0
+base:
+  ldpd: 0.1
+  origin: cog
 density:
   names:
   - NONE
 flags:
   alignz: false
   fxz: false
-  inpbox: false
-  pin: false
   rev: false
-  smiles: true
-  wav: false
 input:
   base: CTA
   ext: .sml
   file: CTA.sml
   path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
 membrane:
   nside: 10
   zsep: 0.0
@@ -24,27 +28,18 @@ molecule:
   fracs: []
   mext: []
   mint: []
-  molid: 1
   molids:
   - 1
-  names:
+  resnames:
   - C19H42N
-  resnm: C19H42N
-other:
-  ldpd: 0.1
-  minDist: 0.5
-  nlatt: 0
-  nlatx: 0
-  nlaty: 0
-  nlatz: 0
-  slvBuff: 1.0
 output:
   base: YAML_CTA
   ext: .gro
   file: null
-  isbase: true
   path: .
 shape:
+  dmin:
+  - 0.5
   fill: rings0
   layers:
   - 1
@@ -53,8 +48,8 @@ shape:
   lring: 3
   nmols: 0
   offset: []
-  origin: cog
-  radius:
+  rmin:
   - 0.25
+  sbuff: 1.0
+  stype: smiles
   turns: 0
-  type: smiles

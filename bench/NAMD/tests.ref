@@ -13,11 +13,11 @@ renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A
 TEST PASSED
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
 removed 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
 removed 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
 removed 'input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i GRO_SO4C12_smiles_az.gro -o CLI_GRO_SO4C12_smiles_az -x .pdb -r SDS -s monolayer --nside=10 > GRO_SO4C12_smiles_az.log
@@ -34,11 +34,11 @@ renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep
 TEST PASSED
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
 removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
 removed 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
 removed 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
 removed 'input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
+removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .gro -r POPC -s bilayer --nside=10 --dmin=0.6 --zsep=4.0 > POPC-single.log
@@ -55,11 +55,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.y
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
 removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 > POPC-single.log
@@ -76,11 +76,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 TEST PASSED
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
 removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
@@ -113,11 +113,11 @@ renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml
 TEST PASSED
 removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.log'
 removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
 removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
 removed 'input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log'
+removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb --out POPC_monolayer.psf

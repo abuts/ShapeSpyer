@@ -19,13 +19,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' found in ./' ...
 > shape -v -y input_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -49,13 +56,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' found in ./
 > shape -v -y input_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'input_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -79,13 +93,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' found 
 > shape -v -y input_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'input_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -109,13 +130,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' found in ./
 > shape -v -y input_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
 removed 'input_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -139,13 +167,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' found in ./
 > shape -v -y input_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml > YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
-removed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 removed 'input_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -169,13 +204,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' found in ./
 > shape -v -y input_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'input_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -199,13 +241,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' found i
 > shape -v -y input_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml > YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
-removed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
 removed 'input_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -229,13 +278,20 @@ Will use 'dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20
 > shape -v -y input_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
-removed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
-removed 'YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'input_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -271,8 +327,8 @@ renamed 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_FIELD_POPC_P
 renamed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A'
 renamed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A'
 renamed 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
-renamed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
 renamed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+renamed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
 removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -296,13 +352,20 @@ Will use 'dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' found in ./' ...
 > shape -v -y input_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml > YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
-removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
-removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
-removed 'YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
-removed 'dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
+renamed 'dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
 removed 'input_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -326,13 +389,20 @@ Will use 'dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' found in ./
 > shape -v -y input_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml > YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
-removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
-removed 'YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-removed 'dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-removed 'dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+renamed 'dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'input_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -356,13 +426,20 @@ Will use 'dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' foun
 > shape -v -y input_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'input_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -386,13 +463,20 @@ Will use 'dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' found in ./
 > shape -v -y input_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'input_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -416,13 +500,20 @@ Will use 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' found in ./
 > shape -v -y input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml > YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
-removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
-removed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
+renamed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -446,12 +537,19 @@ Will use 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' found i
 > shape -v -y input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml > YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
-removed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
-removed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
-removed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
-removed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
+renamed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
 removed 'input_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'

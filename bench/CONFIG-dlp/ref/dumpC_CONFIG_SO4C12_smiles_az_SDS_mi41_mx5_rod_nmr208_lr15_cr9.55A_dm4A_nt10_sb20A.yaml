@@ -1,22 +1,26 @@
 angle:
   alpha: 0.0
   theta: 0.0
+base:
+  ldpd: 0.1
+  origin: cog
 density:
   names:
   - NONE
 flags:
   alignz: false
   fxz: false
-  inpbox: false
-  pin: false
   rev: false
-  smiles: false
-  wav: false
 input:
   base: CONFIG_SO4C12_smiles_az
   ext: ''
   file: CONFIG_SO4C12_smiles_az
   path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
 membrane:
   nside: 10
   zsep: 0.0
@@ -26,27 +30,18 @@ molecule:
   - 5
   mint:
   - 41
-  molid: 1
   molids:
   - 1
-  names:
+  resnames:
   - SDS
-  resnm: SDS
-other:
-  ldpd: 0.1
-  minDist: 0.4
-  nlatt: 0
-  nlatx: 0
-  nlaty: 0
-  nlatz: 0
-  slvBuff: 2.0
 output:
   base: CONFIG_CLI_CONFIG_SO4C12_smiles_az
   ext: ''
   file: null
-  isbase: true
   path: .
 shape:
+  dmin:
+  - 0.4
   fill: rings0
   layers:
   - 1
@@ -55,8 +50,8 @@ shape:
   lring: 15
   nmols: 0
   offset: []
-  origin: cog
-  radius:
+  rmin:
   - 0.954929658551372
+  sbuff: 2.0
+  stype: rod
   turns: 10
-  type: rod

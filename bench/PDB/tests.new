@@ -18,13 +18,20 @@ Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zsep50A.yaml' found in ./' ...
 > shape -v -y input_POPC-single_POPC_monolayer_ns10_zsep50A.yaml > YAML_POPC-single_POPC_monolayer_ns10_zsep50A.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
 
-TEST PASSED
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep50A.log'
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
-removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
-removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
+Output file 'ref/CLI_POPC-single_POPC_monolayer_ns10_zsep50A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_POPC-single_POPC_monolayer_ns10_zsep50A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_POPC-single_POPC_monolayer_ns10_zsep50A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zsep50A.log' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zsep50A.log'
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zsep50A.pdb' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
+renamed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep50A.yaml' -> './ref/dumpC_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
+renamed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep50A.yaml' -> './ref/dumpY_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.log' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zsep50A.log'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zsep50A.pdb' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zsep50A.pdb'
 removed 'input_POPC-single_POPC_monolayer_ns10_zsep50A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -47,13 +54,20 @@ Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zsep0A.yaml' found in ./' ...
 > shape -v -y input_POPC-single_POPC_monolayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_monolayer_ns10_zsep0A.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
 
-TEST PASSED
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep0A.log'
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
-removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
-removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
+Output file 'ref/CLI_POPC-single_POPC_monolayer_ns10_zsep0A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_POPC-single_POPC_monolayer_ns10_zsep0A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_POPC-single_POPC_monolayer_ns10_zsep0A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zsep0A.log' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zsep0A.log'
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zsep0A.pdb' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
+renamed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
+renamed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zsep0A.log'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zsep0A.pdb' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zsep0A.pdb'
 removed 'input_POPC-single_POPC_monolayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -87,9 +101,9 @@ Output files 'ref/*_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' not found! - NEW T
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -123,9 +137,9 @@ Output files 'ref/*_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb' not found! - N
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb'
 renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -159,9 +173,9 @@ Output files 'ref/*_POPC-single_POPC_bilayer_ns12_zsep0A.pdb' not found! - NEW T
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zsep0A.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zsep0A.pdb'
 renamed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zsep0A.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zsep0A.pdb'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -195,9 +209,9 @@ Output files 'ref/*_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb' not found! - 
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb'
 renamed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -231,9 +245,9 @@ Output files 'ref/*_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' not found! - NEW 
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zsep40A.log'
 renamed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns12_zsep40A.pdb'
 renamed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zsep40A.log'
 renamed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb'
-renamed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
 removed 'input_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -267,9 +281,9 @@ Output files 'ref/*_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb' not foun
 renamed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log' -> './ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log'
 renamed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb' -> './ref/CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb'
 renamed 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
+renamed 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
 renamed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log' -> './ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log'
 renamed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb' -> './ref/YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb'
-renamed 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
 removed 'input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -303,9 +317,9 @@ Output files 'ref/*_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb' not found
 renamed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log' -> './ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log'
 renamed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb' -> './ref/CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb'
 renamed 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
+renamed 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
 renamed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log' -> './ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log'
 renamed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb' -> './ref/YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb'
-renamed 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
 removed 'input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -328,13 +342,20 @@ Will use 'dumpC_SDS_C12SO4_smiles.yaml' found in ./' ...
 > smiles -v -y input_SDS_C12SO4_smiles.yaml > YAML_SDS_C12SO4_smiles.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles.yaml'
 
-TEST PASSED
-removed 'CLI_SDS_C12SO4_smiles.log'
-removed 'CLI_SDS_C12SO4_smiles.pdb'
-removed 'YAML_SDS_C12SO4_smiles.log'
-removed 'YAML_SDS_C12SO4_smiles.pdb'
-removed 'dumpC_SDS_C12SO4_smiles.yaml'
-removed 'dumpY_SDS_C12SO4_smiles.yaml'
+Output file 'ref/CLI_SDS_C12SO4_smiles.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_SDS_C12SO4_smiles.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_SDS_C12SO4_smiles.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS_C12SO4_smiles.log' -> './ref/CLI_SDS_C12SO4_smiles.log'
+renamed 'CLI_SDS_C12SO4_smiles.pdb' -> './ref/CLI_SDS_C12SO4_smiles.pdb'
+renamed 'dumpC_SDS_C12SO4_smiles.yaml' -> './ref/dumpC_SDS_C12SO4_smiles.yaml'
+renamed 'dumpY_SDS_C12SO4_smiles.yaml' -> './ref/dumpY_SDS_C12SO4_smiles.yaml'
+renamed 'YAML_SDS_C12SO4_smiles.log' -> './ref/YAML_SDS_C12SO4_smiles.log'
+renamed 'YAML_SDS_C12SO4_smiles.pdb' -> './ref/YAML_SDS_C12SO4_smiles.pdb'
 removed 'input_SDS_C12SO4_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -357,13 +378,20 @@ Will use 'dumpC_SDS_SO4C12_smiles.yaml' found in ./' ...
 > smiles -v -y input_SDS_SO4C12_smiles.yaml > YAML_SDS_SO4C12_smiles.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles.yaml'
 
-TEST PASSED
-removed 'CLI_SDS_SO4C12_smiles.log'
-removed 'CLI_SDS_SO4C12_smiles.pdb'
-removed 'YAML_SDS_SO4C12_smiles.log'
-removed 'YAML_SDS_SO4C12_smiles.pdb'
-removed 'dumpC_SDS_SO4C12_smiles.yaml'
-removed 'dumpY_SDS_SO4C12_smiles.yaml'
+Output file 'ref/CLI_SDS_SO4C12_smiles.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_SDS_SO4C12_smiles.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_SDS_SO4C12_smiles.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS_SO4C12_smiles.log' -> './ref/CLI_SDS_SO4C12_smiles.log'
+renamed 'CLI_SDS_SO4C12_smiles.pdb' -> './ref/CLI_SDS_SO4C12_smiles.pdb'
+renamed 'dumpC_SDS_SO4C12_smiles.yaml' -> './ref/dumpC_SDS_SO4C12_smiles.yaml'
+renamed 'dumpY_SDS_SO4C12_smiles.yaml' -> './ref/dumpY_SDS_SO4C12_smiles.yaml'
+renamed 'YAML_SDS_SO4C12_smiles.log' -> './ref/YAML_SDS_SO4C12_smiles.log'
+renamed 'YAML_SDS_SO4C12_smiles.pdb' -> './ref/YAML_SDS_SO4C12_smiles.pdb'
 removed 'input_SDS_SO4C12_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -386,13 +414,20 @@ Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
 > smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
 
-TEST PASSED
-removed 'CLI_SDS_C12SO4_smiles_az.log'
-removed 'CLI_SDS_C12SO4_smiles_az.pdb'
-removed 'YAML_SDS_C12SO4_smiles_az.log'
-removed 'YAML_SDS_C12SO4_smiles_az.pdb'
-removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
-removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
+Output file 'ref/CLI_SDS_C12SO4_smiles_az.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_SDS_C12SO4_smiles_az.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_SDS_C12SO4_smiles_az.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS_C12SO4_smiles_az.log' -> './ref/CLI_SDS_C12SO4_smiles_az.log'
+renamed 'CLI_SDS_C12SO4_smiles_az.pdb' -> './ref/CLI_SDS_C12SO4_smiles_az.pdb'
+renamed 'dumpC_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpC_SDS_C12SO4_smiles_az.yaml'
+renamed 'dumpY_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpY_SDS_C12SO4_smiles_az.yaml'
+renamed 'YAML_SDS_C12SO4_smiles_az.log' -> './ref/YAML_SDS_C12SO4_smiles_az.log'
+renamed 'YAML_SDS_C12SO4_smiles_az.pdb' -> './ref/YAML_SDS_C12SO4_smiles_az.pdb'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -415,13 +450,20 @@ Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
 > smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
 
-TEST PASSED
-removed 'CLI_SDS_SO4C12_smiles_az.log'
-removed 'CLI_SDS_SO4C12_smiles_az.pdb'
-removed 'YAML_SDS_SO4C12_smiles_az.log'
-removed 'YAML_SDS_SO4C12_smiles_az.pdb'
-removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
-removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
+Output file 'ref/CLI_SDS_SO4C12_smiles_az.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_SDS_SO4C12_smiles_az.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_SDS_SO4C12_smiles_az.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS_SO4C12_smiles_az.log' -> './ref/CLI_SDS_SO4C12_smiles_az.log'
+renamed 'CLI_SDS_SO4C12_smiles_az.pdb' -> './ref/CLI_SDS_SO4C12_smiles_az.pdb'
+renamed 'dumpC_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpC_SDS_SO4C12_smiles_az.yaml'
+renamed 'dumpY_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpY_SDS_SO4C12_smiles_az.yaml'
+renamed 'YAML_SDS_SO4C12_smiles_az.log' -> './ref/YAML_SDS_SO4C12_smiles_az.log'
+renamed 'YAML_SDS_SO4C12_smiles_az.pdb' -> './ref/YAML_SDS_SO4C12_smiles_az.pdb'
 removed 'input_SDS_SO4C12_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -444,13 +486,20 @@ Will use 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
 > shape -v -y input_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml > YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
-removed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
-removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
-removed 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
+renamed 'CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' -> './ref/CLI_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log' -> './ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
+renamed 'YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb' -> './ref/YAML_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.pdb'
 removed 'input_GRO_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -473,13 +522,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' found in ./' ...
 > shape -v -y input_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml > YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.log'
 removed 'input_PDB_SO4C12_smiles_SDS_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -502,13 +558,20 @@ Will use 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' .
 > shape -v -y input_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml > YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
-removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
-removed 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
 removed 'input_PDB_C12SO4_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -531,13 +594,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./' .
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -560,13 +630,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' found in .
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -589,13 +666,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' f
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -618,13 +702,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' found
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -647,13 +738,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' found
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -676,13 +774,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' f
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -705,13 +810,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' foun
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -734,13 +846,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' foun
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -763,13 +882,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.y
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -792,13 +918,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' 
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -821,13 +954,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.y
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -850,13 +990,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_r
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -879,13 +1026,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_r
 > shape -v -y input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
-removed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/CLI_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
+renamed 'dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb' -> './ref/YAML_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.pdb'
 removed 'input_PDB_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -908,13 +1062,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' fou
 > shape -v -y input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -937,13 +1098,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml
 > shape -v -y input_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi0_mx38_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -966,13 +1134,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' found i
 > shape -v -y input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'input_PDB_SO4C12_smiles_SDS_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -995,13 +1170,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml
 > shape -v -y input_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml > YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi38_mx0_ves_nmr644_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -1024,13 +1206,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 > shape -v -y input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -1053,13 +1242,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 > shape -v -y input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -1082,13 +1278,20 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 > shape -v -y input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -1111,12 +1314,19 @@ Will use 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10
 > shape -v -y input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml > YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 
-TEST PASSED
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
-removed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
-removed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
-removed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
-removed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+Output file 'ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log' -> './ref/CLI_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
+renamed 'dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpC_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+renamed 'dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml' -> './ref/dumpY_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.gro'
+renamed 'YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log' -> './ref/YAML_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.log'
 removed 'input_PDB_SO4C12_smiles_SDS_mi5_mx41_rod_nmr208_lr15_cr9.55A_dm4A_nt10_rev_sb20A.yaml'
 removed 'CLI_YAML.diff'

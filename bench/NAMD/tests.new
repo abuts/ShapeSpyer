@@ -18,13 +18,20 @@ Will use 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml' found in ./' 
 > shape -v -y input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log
 renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
 
-TEST PASSED
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
-removed 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+Output file 'ref/CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro' -> './ref/CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
+renamed 'CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log' -> './ref/CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
+renamed 'dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+renamed 'dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
+renamed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro' -> './ref/YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.gro'
+renamed 'YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log' -> './ref/YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.log'
 removed 'input_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -47,13 +54,20 @@ Will use 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml' found in ./
 > shape -v -y input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml > YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log
 renamed 'input-dump.yaml' -> 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
 
-TEST PASSED
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
-removed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
-removed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
-removed 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
-removed 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+Output file 'ref/CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log' -> './ref/CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
+renamed 'CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' -> './ref/CLI_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
+renamed 'dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml' -> './ref/dumpC_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+renamed 'dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml' -> './ref/dumpY_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
+renamed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log' -> './ref/YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.log'
+renamed 'YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb' -> './ref/YAML_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.pdb'
 removed 'input_GRO_SO4C12_smiles_az_SDS_monolayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -76,13 +90,20 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml' found in ./' ..
 > shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
 
-TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
-removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+Output file 'ref/CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
+renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.gro'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.log'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep40A_dm6A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -105,31 +126,42 @@ Will use 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' found in ./' ...
 > shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
-TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+Output file 'ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' -> './ref/CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
+renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp inp/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb --out POPC_bilayer.psf
 
-TEST PASSED
-removed 'POPC_bilayer.psf'
+Output file 'ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf' not found! - NEW TEST CASE CREATED
+
+renamed './POPC_bilayer.psf' -> 'ref/POPC-single_POPC_bilayer_ns10_zsep0A.psf'
 
 > namd-setup-equil --struct inp/ionized --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10
 
-TEST 1 PASSED - min.conf
-removed 'min.conf'
+Output file 'ref/min.conf' not found! - NEW TEST CASE CREATED
 
-TEST 2 PASSED - equil.conf
-removed 'equil.conf'
+renamed './min.conf' -> 'ref/min.conf'
 
-TEST 3 PASSED - prod_1.conf
-removed 'prod_1.conf'
+Output file 'ref/equil.conf' not found! - NEW TEST CASE CREATED
+
+renamed './equil.conf' -> 'ref/equil.conf'
+
+Output file 'ref/prod_1.conf' not found! - NEW TEST CASE CREATED
+
+renamed './prod_1.conf' -> 'ref/prod_1.conf'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s monolayer --nside=10 --zsep 2 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
@@ -150,28 +182,40 @@ Will use 'dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml' found in ./' ...
 > shape -v -y input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml > YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log
 renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
 
-TEST PASSED
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.log'
-removed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log'
-removed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
-removed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
-removed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+Output file 'ref/CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_POPC-single_POPC_monolayer_ns10_zsep20A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.log' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zsep20A.log'
+renamed 'CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb' -> './ref/CLI_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
+renamed 'dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml' -> './ref/dumpC_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+renamed 'dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml' -> './ref/dumpY_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.log'
+renamed 'YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb' -> './ref/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb'
 removed 'input_POPC-single_POPC_monolayer_ns10_zsep20A.yaml'
 removed 'CLI_YAML.diff'
 
 > namd-setup-psf --inp inp/YAML_POPC-single_POPC_monolayer_ns10_zsep20A.pdb --out POPC_monolayer.psf
 
-TEST PASSED
-removed 'POPC_monolayer.psf'
+Output file 'ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf' not found! - NEW TEST CASE CREATED
+
+renamed './POPC_monolayer.psf' -> 'ref/POPC-single_POPC_monolayer_ns10_zsep20A.psf'
 
 > shape -v --dio=inp,. -i input.pdb -o random_mix -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
-
-TEST PASSED
+NEW REFERENCE (TEST?) ADDED: Reference PDB file not found: ref/random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb
+renamed 'random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' -> './ref/random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb'
+renamed 'shape.log' -> './ref/shape.log'
+renamed 'input-dump.yaml' -> './ref/input-dump.yaml'
 POPC count: 140, DMPC count: 60
 
 TEST PASSED: Molecule numbers are correct
 
 > namd-setup-psf --inp ref/random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb --out POPC-DMPC_monolayer.psf
 
-TEST PASSED
+Output file 'ref/POPC-DMPC_monolayer.psf' not found! - NEW TEST CASE CREATED
+
+renamed './POPC-DMPC_monolayer.psf' -> 'ref/POPC-DMPC_monolayer.psf'

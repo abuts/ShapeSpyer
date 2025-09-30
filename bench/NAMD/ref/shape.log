@@ -9,162 +9,1130 @@
 #                                                #
 ##################################################
 
-INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:235:: Verbose mode is ON
-DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1598:: User-provided input file name 'input.pdb'
-DEBUG! options.py.file:1600:: Input file extension: '.pdb'
-DEBUG! input.py.parseCLI:293:: User-provided output file name base 'random_mix' (given separately)
-INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
-INFO! options.py.fracs:1442:: Species' fractions from input = [[0.7, 0.3]]
-WARNING! utils.py.update:44:: Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
-DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 1 -> [[0.7, 0.3]] ...
-INFO! input.py.parseCLI:386:: Species' fractions = [[0.7, 0.3]]
-DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='input.pdb', out='random_mix', xout='.pdb', shape='monolayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep='2', molids=None, rnames='POPC,DMPC', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc='0.7,0.3', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+INFO! input.py.parseCLI:228::
+    Verbose mode is ON
+DEBUG! input.py.parseCLI:255::
+    Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1526::
+    User-provided input file name 'input.pdb'
+DEBUG! options.py.file:1528::
+    Input file extension: '.pdb'
+DEBUG! input.py.parseCLI:287::
+    User-provided output file name base 'random_mix' (given separately)
+INFO! options.py.ext:1716::
+    User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.fracs:1324::
+    Species' fractions from input = [[0.7, 0.3]]
+INFO! options.py.fracs:1338::
+    Species' normalised fractions = [[0.7, 0.3]]
+INFO! options.py.fracs:1339::
+    Species' cumulative fractions = [[0.7, 1.0]]
+WARNING! utils.py.update:44::
+    Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
+DEBUG! options.py.fracs:1342::
+    Number of layers to generate mol_msurf = 1 1 -> [[0.7, 0.3]] ...
+WARNING! input.py.parseCLI:387::
+    DEPRECATED flag 'frc' used.
+INFO! input.py.parseCLI:388::
+    Species' fractions = [[0.7, 0.3]]
+DEBUG! input.py.parseCLI:416::
+    (parse_args):
+Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='input.pdb', out='random_mix', xout='.pdb', shape=None, stype='monolayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep='2', molids=None, rnames=None, resnames='POPC,DMPC', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc='0.7,0.3', fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
-INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
-INFO! shape_structure.py.main:116:: Check globals & defaults:
+INFO! shape_structure.py.main:86::
+    Parsing input parameters - DONE
+INFO! shape_structure.py.main:115::
+    Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 0.25,
 
-INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['POPC', 'DMPC'] -> POPC & [1] -> 1
+INFO! shape_structure.py.main:121::
+    Requested molecule names and ids: ['POPC', 'DMPC'] -> POPC & [1] -> 1
 
-INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+INFO! shape_structure.py.main:126::
+    Requested shape 'bone' indices: [] ... []
 
-INFO! shape_structure.py.main:131:: Using Nmol = 3
-INFO! shape_structure.py.main:134:: Using Nlay = 1
-INFO! shape_structure.py.main:138:: Using Nlay = 1
-INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
-INFO! shape_structure.py.main:142:: Using Rmin = 0.25 for target internal radius (if applicable)
-INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+INFO! shape_structure.py.main:130::
+    Using Nmol = 3
+INFO! shape_structure.py.main:133::
+    Using Nlay = 2
+INFO! shape_structure.py.main:135::
+    Dmin scale = 1.0
+INFO! shape_structure.py.main:136::
+    Rcav scale = 1.0
+INFO! shape_structure.py.main:137::
+    Using Nlay = 2
+INFO! shape_structure.py.main:138::
+    Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:141::
+    Using Rmin = 0.25 for target internal radius (if applicable)
+INFO! shape_structure.py.main:144::
+    Using Rbuf = 1.0 for solvation buffer
 
-INFO! shape_structure.py.main:148:: Doing: input 'input.pdb' => output 'random_mix.pdb'
+INFO! shape_structure.py.main:147::
+    Doing: input 'input.pdb' => output 'None'
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = random_mix.pdb
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'POPC-DMPC'  based on unique names '['POPC', 'DMPC']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb'
-INFO! utils.py.__init__:331:: Created [] - empty input list of species
-INFO! utils.py.__init__:687:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56::
+    Initial user-provided output name = None
+INFO! utils.py._construct_mol_suffixes:81::
+    res-names suffix = 'POPC-DMPC'  based on unique names '['POPC', 'DMPC']' ...
+INFO! utils.py.__init__:71::
+    input-based output file name = './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb'
+DEBUG! utils.py.__init__:352::
+    Created [] - empty input list of species
+INFO! utils.py.__init__:688::
+    Created [] - empty (output) list of species
 
-pdbFile.readInMols(): Ready for reading PDB file 'inp/input.pdb' ...
-pdbFile.readInMols(): Reading PDB file 'inp/input.pdb' from line # 0 (file is_open = True)...
-pdbFile.readInMols(): PDB title: 'POPC and DMPC single molecules coordinates '
+DEBUG! iopdb.py.readInMols:124::
+     Ready for reading PDB file 'inp/input.pdb' ...
+INFO! iopdb.py.readInMols:136::
+    Reading PDB file 'inp/input.pdb' from line # 0 (file is_open = True)...
+DEBUG! iopdb.py.readInMols:151::
+    PDB title: 'POPC and DMPC single molecules coordinates '
 
-pdbFile.readInMols(): PDB title: 'POPC and DMPC single molecules coordinates  '
+DEBUG! iopdb.py.readInMols:151::
+    PDB title: 'POPC and DMPC single molecules coordinates  '
 
-pdbFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
-pdbFile.readInMols(): Adding new molecular species - 2, mspec = 2, nmols = 0
-pdbFile.readInMols(): In total 1 'DMPC' of 118 atom(s) found ... 
+DEBUG! iopdb.py.readInMols:265::
+    Adding new molecular species - 0, mspec = 0, nmols = 0
+DEBUG! iopdb.py.readInMols:277::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! iopdb.py.readInMols:265::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+DEBUG! iopdb.py.readInMols:277::
+    Adding new molecular species - 2, mspec = 2, nmols = 0
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'DMPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! iopdb.py.readInMols:341::
+    In total 1 'DMPC' molecule(s) of 118 atom(s) found ... 
+DEBUG! iopdb.py.readInMols:347::
+    
+ Read-in Mmols = 2, Matms = [134, 118], MolNames = ['POPC', 'DMPC']
+INFO! iopdb.py.readInMols:372::
+    File 'inp/input.pdb' successfully read: lines = 254 & natms = 252
 
-pdbFile.readInMols(): Read-in Mmols = 2, Matms = [134, 118], MolNames = ['POPC', 'DMPC']
-pdbFile.readInMols(): File 'inp/input.pdb' successfully read: lines = 254 & natms = 252
+DEBUG! utils.py._read_spdb:417::
+    Read-in PDB box:
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-INFO! utils.py.generate_shape:1391:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-INFO! utils.py.generate_shape:1391:: Added MoleculeSet => { index: 1, name: 'DMPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 1, name: 'DMPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:777:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:779::
+    Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'DMPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:782:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:784::
+    Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }, MoleculeSet => { index: 1, name: 'DMPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:785:: Read-in M_mols = 2, Mol_Names = ['POPC', 'DMPC'], N_mols = [1, 1], N_atms = [134, 118], M_atms = 252
+INFO! utils.py.order_species:787::
+    Read-in M_mols = 2, Mol_Names = ['POPC', 'DMPC'], N_mols = [1, 1], N_atms = [134, 118], M_atms = 252
 
-WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 2 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 2 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [130, 114] ... [0, 0] ->  [130, 114] ... [0, 0] 
+WARNING! utils.py._backbone_director:1137::
+    The number of mint indices 0 < 2 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1145::
+    The number of mext indices 0 < 2 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1212::
+    Setting molecule 'bone' indices: [130, 114] ... [0, 0] ->  [130, 114] ... [0, 0] 
 
-Z-aligned molecule Rvec() = Vec3[-0.67619267, -0.76975881, 4.34500513] 
-Z-aligned molecule Rvec() = Vec3[32.13457026, -29.56911336, -8.33860507] 
-Z-aligned molecule' Rvec() = Vec3[-0.80119267, -0.89475881, 0.78400067] 
-Z-aligned molecule' Rvec() = Vec3[32.00957026, -29.69411336, -11.19504784] 
-INFO! utils.py._calc_mols_num:796:: 
+INFO! protolayer.py.make:179::
+    
+NOTE: The given list of fractions: [[0.7, 0.3]]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(130 -> 0): Rvec[0] = Vec3[0.1852, -0.1735, 2.5484]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.46177408 -1.13068625]; Pmax = 1.2213462662017787
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(130 -> 0): Rvec[0] = Vec3[0.1852, -0.1735, 2.5484]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(114 -> 0): Rvec[0] = Vec3[0.3505, -0.3777, -1.7835]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [0.         0.61119016 0.61809573]; Pmax = 0.8692501044508361
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(114 -> 0): Rvec[0] = Vec3[0.3505, -0.3777, -1.7835]
+INFO! protolayer.py.make:272::
+    
+NOTE: Fractions in leaflet 1: [0.7, 0.3]
+INFO! protolayer.py.create_monolayer:328::
+    NOTE: using fractions (given): [0.7, 0.3]
+
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[2.28002572, 2.3657591, -7.10642931];
+ rcog: Vec3[0.46705994, 0.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[2.28002572, 5.04182489, -7.10642931];
+ rcog: Vec3[0.46705994, 1.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[2.41547385, 7.59292219, -7.47528353];
+ rcog: Vec3[0.6216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 2, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[2.28002572, 10.39395649, -7.10642931];
+ rcog: Vec3[0.46705994, 2.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[2.41547385, 13.07170436, -7.47528353];
+ rcog: Vec3[0.6216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 2, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[2.41547385, 15.81109544, -7.47528353];
+ rcog: Vec3[0.6216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 3, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[2.41547385, 18.55048652, -7.47528353];
+ rcog: Vec3[0.6216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 4, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[2.41547385, 21.28987761, -7.47528353];
+ rcog: Vec3[0.6216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 5, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[2.41547385, 24.02926869, -7.47528353];
+ rcog: Vec3[0.6216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 3, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[2.28002572, 26.45035126, -7.10642931];
+ rcog: Vec3[0.46705994, 5.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 6, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 2.11414002, -7.47528353];
+ rcog: Vec3[1.1216507, 0.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 4, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[4.95609151, 5.04182489, -7.10642931];
+ rcog: Vec3[0.96705994, 1.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 7, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 7.59292219, -7.47528353];
+ rcog: Vec3[1.1216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 5, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[4.95609151, 10.39395649, -7.10642931];
+ rcog: Vec3[0.96705994, 2.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 8, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 13.07170436, -7.47528353];
+ rcog: Vec3[1.1216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 9, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 15.81109544, -7.47528353];
+ rcog: Vec3[1.1216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 10, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 18.55048652, -7.47528353];
+ rcog: Vec3[1.1216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 11, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 21.28987761, -7.47528353];
+ rcog: Vec3[1.1216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 6, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[4.95609151, 23.77428547, -7.10642931];
+ rcog: Vec3[0.96705994, 4.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 12, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.15486494, 26.76865977, -7.47528353];
+ rcog: Vec3[1.1216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 13, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 2.11414002, -7.47528353];
+ rcog: Vec3[1.6216507, 0.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 14, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 4.85353111, -7.47528353];
+ rcog: Vec3[1.6216507, 0.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 15, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 7.59292219, -7.47528353];
+ rcog: Vec3[1.6216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 16, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 10.33231327, -7.47528353];
+ rcog: Vec3[1.6216507, 1.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 17, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 13.07170436, -7.47528353];
+ rcog: Vec3[1.6216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 18, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 15.81109544, -7.47528353];
+ rcog: Vec3[1.6216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 19, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 18.55048652, -7.47528353];
+ rcog: Vec3[1.6216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 7, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[7.63215731, 21.09821967, -7.10642931];
+ rcog: Vec3[1.46705994, 4.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 20, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[7.89425602, 24.02926869, -7.47528353];
+ rcog: Vec3[1.6216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 8, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[7.63215731, 26.45035126, -7.10642931];
+ rcog: Vec3[1.46705994, 5.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 21, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 2.11414002, -7.47528353];
+ rcog: Vec3[2.1216507, 0.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 9, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[10.30822311, 5.04182489, -7.10642931];
+ rcog: Vec3[1.96705994, 1.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 22, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 7.59292219, -7.47528353];
+ rcog: Vec3[2.1216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 23, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 10.33231327, -7.47528353];
+ rcog: Vec3[2.1216507, 1.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 24, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 13.07170436, -7.47528353];
+ rcog: Vec3[2.1216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 25, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 15.81109544, -7.47528353];
+ rcog: Vec3[2.1216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 26, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 18.55048652, -7.47528353];
+ rcog: Vec3[2.1216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 27, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[10.6336471, 21.28987761, -7.47528353];
+ rcog: Vec3[2.1216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 10, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[10.30822311, 23.77428547, -7.10642931];
+ rcog: Vec3[1.96705994, 4.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 11, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[10.30822311, 26.45035126, -7.10642931];
+ rcog: Vec3[1.96705994, 5.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 12, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[12.9842889, 2.3657591, -7.10642931];
+ rcog: Vec3[2.46705994, 0.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 28, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 4.85353111, -7.47528353];
+ rcog: Vec3[2.6216507, 0.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 29, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 7.59292219, -7.47528353];
+ rcog: Vec3[2.6216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 30, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 10.33231327, -7.47528353];
+ rcog: Vec3[2.6216507, 1.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 13, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[12.9842889, 13.07002228, -7.10642931];
+ rcog: Vec3[2.46705994, 2.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 31, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 15.81109544, -7.47528353];
+ rcog: Vec3[2.6216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 32, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 18.55048652, -7.47528353];
+ rcog: Vec3[2.6216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 14, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[12.9842889, 21.09821967, -7.10642931];
+ rcog: Vec3[2.46705994, 4.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 33, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 24.02926869, -7.47528353];
+ rcog: Vec3[2.6216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 34, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[13.37303819, 26.76865977, -7.47528353];
+ rcog: Vec3[2.6216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 15, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[15.6603547, 2.3657591, -7.10642931];
+ rcog: Vec3[2.96705994, 0.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 35, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.11242927, 4.85353111, -7.47528353];
+ rcog: Vec3[3.1216507, 0.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 16, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[15.6603547, 7.71789069, -7.10642931];
+ rcog: Vec3[2.96705994, 1.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 17, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[15.6603547, 10.39395649, -7.10642931];
+ rcog: Vec3[2.96705994, 2.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 36, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.11242927, 13.07170436, -7.47528353];
+ rcog: Vec3[3.1216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 37, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.11242927, 15.81109544, -7.47528353];
+ rcog: Vec3[3.1216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 18, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[15.6603547, 18.42215387, -7.10642931];
+ rcog: Vec3[2.96705994, 3.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 38, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.11242927, 21.28987761, -7.47528353];
+ rcog: Vec3[3.1216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 19, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[15.6603547, 23.77428547, -7.10642931];
+ rcog: Vec3[2.96705994, 4.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 39, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.11242927, 26.76865977, -7.47528353];
+ rcog: Vec3[3.1216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 40, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 2.11414002, -7.47528353];
+ rcog: Vec3[3.6216507, 0.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 41, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 4.85353111, -7.47528353];
+ rcog: Vec3[3.6216507, 0.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 42, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 7.59292219, -7.47528353];
+ rcog: Vec3[3.6216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 20, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[18.3364205, 10.39395649, -7.10642931];
+ rcog: Vec3[3.46705994, 2.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 43, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 13.07170436, -7.47528353];
+ rcog: Vec3[3.6216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 44, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 15.81109544, -7.47528353];
+ rcog: Vec3[3.6216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 45, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 18.55048652, -7.47528353];
+ rcog: Vec3[3.6216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 46, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 21.28987761, -7.47528353];
+ rcog: Vec3[3.6216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 47, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 24.02926869, -7.47528353];
+ rcog: Vec3[3.6216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 48, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[18.85182036, 26.76865977, -7.47528353];
+ rcog: Vec3[3.6216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 21, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.01248629, 2.3657591, -7.10642931];
+ rcog: Vec3[3.96705994, 0.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 49, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 4.85353111, -7.47528353];
+ rcog: Vec3[4.1216507, 0.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 22, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.01248629, 7.71789069, -7.10642931];
+ rcog: Vec3[3.96705994, 1.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 23, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.01248629, 10.39395649, -7.10642931];
+ rcog: Vec3[3.96705994, 2.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 50, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 13.07170436, -7.47528353];
+ rcog: Vec3[4.1216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 51, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 15.81109544, -7.47528353];
+ rcog: Vec3[4.1216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 52, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 18.55048652, -7.47528353];
+ rcog: Vec3[4.1216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 53, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 21.28987761, -7.47528353];
+ rcog: Vec3[4.1216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 54, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 24.02926869, -7.47528353];
+ rcog: Vec3[4.1216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 55, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[21.59121144, 26.76865977, -7.47528353];
+ rcog: Vec3[4.1216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 24, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[23.68855209, 2.3657591, -7.10642931];
+ rcog: Vec3[4.46705994, 0.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 56, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 4.85353111, -7.47528353];
+ rcog: Vec3[4.6216507, 0.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 25, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[23.68855209, 7.71789069, -7.10642931];
+ rcog: Vec3[4.46705994, 1.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 57, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 10.33231327, -7.47528353];
+ rcog: Vec3[4.6216507, 1.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 58, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 13.07170436, -7.47528353];
+ rcog: Vec3[4.6216507, 2.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 59, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 15.81109544, -7.47528353];
+ rcog: Vec3[4.6216507, 2.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 26, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[23.68855209, 18.42215387, -7.10642931];
+ rcog: Vec3[4.46705994, 3.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 60, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 21.28987761, -7.47528353];
+ rcog: Vec3[4.6216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 61, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 24.02926869, -7.47528353];
+ rcog: Vec3[4.6216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 62, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.33060252, 26.76865977, -7.47528353];
+ rcog: Vec3[4.6216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 63, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 2.11414002, -7.47528353];
+ rcog: Vec3[5.1216507, 0.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 27, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[26.36461789, 5.04182489, -7.10642931];
+ rcog: Vec3[4.96705994, 1.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 64, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 7.59292219, -7.47528353];
+ rcog: Vec3[5.1216507, 1.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 65, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 10.33231327, -7.47528353];
+ rcog: Vec3[5.1216507, 1.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 28, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[26.36461789, 13.07002228, -7.10642931];
+ rcog: Vec3[4.96705994, 2.53237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 29, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[26.36461789, 15.74608808, -7.10642931];
+ rcog: Vec3[4.96705994, 3.03237357, -2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 66, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 18.55048652, -7.47528353];
+ rcog: Vec3[5.1216507, 3.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 67, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 21.28987761, -7.47528353];
+ rcog: Vec3[5.1216507, 3.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 68, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 24.02926869, -7.47528353];
+ rcog: Vec3[5.1216507, 4.47267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 69, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.06999361, 26.76865977, -7.47528353];
+ rcog: Vec3[5.1216507, 4.97267008, -2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protolayer.py.make:300::
+    NOTE: Molecules in leaflet 1: [70, 30]
+INFO! protolayer.py.make:302::
+    
+NOTE: Fractions in leaflet 2: [0.7, 0.3]
+INFO! protolayer.py.create_monolayer:328::
+    NOTE: using fractions (given): [0.7, 0.3]
+
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 70, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[3.06330831, 3.36464214, 7.47528353];
+ rcog: Vec3[0.3783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 71, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[3.06330831, 6.10403323, 7.47528353];
+ rcog: Vec3[0.3783493, 1.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 72, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[3.06330831, 8.84342431, 7.47528353];
+ rcog: Vec3[0.3783493, 1.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 30, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[3.07210587, 11.01456989, 7.10642931];
+ rcog: Vec3[0.53294006, 1.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 73, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[3.06330831, 14.32220648, 7.47528353];
+ rcog: Vec3[0.3783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 31, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[3.07210587, 16.36670148, 7.10642931];
+ rcog: Vec3[0.53294006, 2.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 32, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[3.07210587, 19.04276727, 7.10642931];
+ rcog: Vec3[0.53294006, 3.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 74, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[3.06330831, 22.54037973, 7.47528353];
+ rcog: Vec3[0.3783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 33, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[3.07210587, 24.39489887, 7.10642931];
+ rcog: Vec3[0.53294006, 4.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 75, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[3.06330831, 28.0191619, 7.47528353];
+ rcog: Vec3[0.3783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 76, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 3.36464214, 7.47528353];
+ rcog: Vec3[0.8783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 34, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[5.74817167, 5.66243829, 7.10642931];
+ rcog: Vec3[1.03294006, 0.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 77, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 8.84342431, 7.47528353];
+ rcog: Vec3[0.8783493, 1.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 78, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 11.5828154, 7.47528353];
+ rcog: Vec3[0.8783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 79, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 14.32220648, 7.47528353];
+ rcog: Vec3[0.8783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 80, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 17.06159756, 7.47528353];
+ rcog: Vec3[0.8783493, 3.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 81, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 19.80098865, 7.47528353];
+ rcog: Vec3[0.8783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 82, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 22.54037973, 7.47528353];
+ rcog: Vec3[0.8783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 83, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 25.27977081, 7.47528353];
+ rcog: Vec3[0.8783493, 4.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 84, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[5.8026994, 28.0191619, 7.47528353];
+ rcog: Vec3[0.8783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 85, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 3.36464214, 7.47528353];
+ rcog: Vec3[1.3783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 35, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[8.42423747, 5.66243829, 7.10642931];
+ rcog: Vec3[1.53294006, 0.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 36, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[8.42423747, 8.33850409, 7.10642931];
+ rcog: Vec3[1.53294006, 1.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 86, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 11.5828154, 7.47528353];
+ rcog: Vec3[1.3783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 87, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 14.32220648, 7.47528353];
+ rcog: Vec3[1.3783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 88, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 17.06159756, 7.47528353];
+ rcog: Vec3[1.3783493, 3.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 89, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 19.80098865, 7.47528353];
+ rcog: Vec3[1.3783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 90, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 22.54037973, 7.47528353];
+ rcog: Vec3[1.3783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 91, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[8.54209048, 25.27977081, 7.47528353];
+ rcog: Vec3[1.3783493, 4.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 37, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[8.42423747, 27.07096466, 7.10642931];
+ rcog: Vec3[1.53294006, 4.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 92, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 3.36464214, 7.47528353];
+ rcog: Vec3[1.8783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 38, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[11.10030326, 5.66243829, 7.10642931];
+ rcog: Vec3[2.03294006, 0.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 39, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[11.10030326, 8.33850409, 7.10642931];
+ rcog: Vec3[2.03294006, 1.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 93, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 11.5828154, 7.47528353];
+ rcog: Vec3[1.8783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 94, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 14.32220648, 7.47528353];
+ rcog: Vec3[1.8783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 95, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 17.06159756, 7.47528353];
+ rcog: Vec3[1.8783493, 3.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 96, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 19.80098865, 7.47528353];
+ rcog: Vec3[1.8783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 97, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 22.54037973, 7.47528353];
+ rcog: Vec3[1.8783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 40, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[11.10030326, 24.39489887, 7.10642931];
+ rcog: Vec3[2.03294006, 4.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 98, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[11.28148156, 28.0191619, 7.47528353];
+ rcog: Vec3[1.8783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 99, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[14.02087265, 3.36464214, 7.47528353];
+ rcog: Vec3[2.3783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 41, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[13.77636906, 5.66243829, 7.10642931];
+ rcog: Vec3[2.53294006, 0.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 42, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[13.77636906, 8.33850409, 7.10642931];
+ rcog: Vec3[2.53294006, 1.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 100, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[14.02087265, 11.5828154, 7.47528353];
+ rcog: Vec3[2.3783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 43, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[13.77636906, 13.69063568, 7.10642931];
+ rcog: Vec3[2.53294006, 2.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 101, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[14.02087265, 17.06159756, 7.47528353];
+ rcog: Vec3[2.3783493, 3.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 44, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[13.77636906, 19.04276727, 7.10642931];
+ rcog: Vec3[2.53294006, 3.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 102, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[14.02087265, 22.54037973, 7.47528353];
+ rcog: Vec3[2.3783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 103, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[14.02087265, 25.27977081, 7.47528353];
+ rcog: Vec3[2.3783493, 4.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 104, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[14.02087265, 28.0191619, 7.47528353];
+ rcog: Vec3[2.3783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 105, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 3.36464214, 7.47528353];
+ rcog: Vec3[2.8783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 106, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 6.10403323, 7.47528353];
+ rcog: Vec3[2.8783493, 1.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 107, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 8.84342431, 7.47528353];
+ rcog: Vec3[2.8783493, 1.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 108, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 11.5828154, 7.47528353];
+ rcog: Vec3[2.8783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 45, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[16.45243486, 13.69063568, 7.10642931];
+ rcog: Vec3[3.03294006, 2.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 46, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[16.45243486, 16.36670148, 7.10642931];
+ rcog: Vec3[3.03294006, 2.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 109, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 19.80098865, 7.47528353];
+ rcog: Vec3[2.8783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 110, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 22.54037973, 7.47528353];
+ rcog: Vec3[2.8783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 47, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[16.45243486, 24.39489887, 7.10642931];
+ rcog: Vec3[3.03294006, 4.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 111, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[16.76026373, 28.0191619, 7.47528353];
+ rcog: Vec3[2.8783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 48, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[19.12850065, 2.9863725, 7.10642931];
+ rcog: Vec3[3.53294006, 0.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 112, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 6.10403323, 7.47528353];
+ rcog: Vec3[3.3783493, 1.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 113, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 8.84342431, 7.47528353];
+ rcog: Vec3[3.3783493, 1.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 49, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[19.12850065, 11.01456989, 7.10642931];
+ rcog: Vec3[3.53294006, 1.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 114, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 14.32220648, 7.47528353];
+ rcog: Vec3[3.3783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 115, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 17.06159756, 7.47528353];
+ rcog: Vec3[3.3783493, 3.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 116, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 19.80098865, 7.47528353];
+ rcog: Vec3[3.3783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 117, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 22.54037973, 7.47528353];
+ rcog: Vec3[3.3783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 118, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 25.27977081, 7.47528353];
+ rcog: Vec3[3.3783493, 4.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 119, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[19.49965481, 28.0191619, 7.47528353];
+ rcog: Vec3[3.3783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 50, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.80456645, 2.9863725, 7.10642931];
+ rcog: Vec3[4.03294006, 0.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 120, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[22.2390459, 6.10403323, 7.47528353];
+ rcog: Vec3[3.8783493, 1.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 121, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[22.2390459, 8.84342431, 7.47528353];
+ rcog: Vec3[3.8783493, 1.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 51, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.80456645, 11.01456989, 7.10642931];
+ rcog: Vec3[4.03294006, 1.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 122, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[22.2390459, 14.32220648, 7.47528353];
+ rcog: Vec3[3.8783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 52, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.80456645, 16.36670148, 7.10642931];
+ rcog: Vec3[4.03294006, 2.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 123, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[22.2390459, 19.80098865, 7.47528353];
+ rcog: Vec3[3.8783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 53, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[21.80456645, 21.71883307, 7.10642931];
+ rcog: Vec3[4.03294006, 3.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 124, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[22.2390459, 25.27977081, 7.47528353];
+ rcog: Vec3[3.8783493, 4.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 125, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[22.2390459, 28.0191619, 7.47528353];
+ rcog: Vec3[3.8783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 126, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 3.36464214, 7.47528353];
+ rcog: Vec3[4.3783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 127, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 6.10403323, 7.47528353];
+ rcog: Vec3[4.3783493, 1.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 54, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[24.48063225, 8.33850409, 7.10642931];
+ rcog: Vec3[4.53294006, 1.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 128, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 11.5828154, 7.47528353];
+ rcog: Vec3[4.3783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 129, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 14.32220648, 7.47528353];
+ rcog: Vec3[4.3783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 130, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 17.06159756, 7.47528353];
+ rcog: Vec3[4.3783493, 3.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 131, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 19.80098865, 7.47528353];
+ rcog: Vec3[4.3783493, 3.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 132, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 22.54037973, 7.47528353];
+ rcog: Vec3[4.3783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 133, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[24.97843698, 25.27977081, 7.47528353];
+ rcog: Vec3[4.3783493, 4.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 55, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[24.48063225, 27.07096466, 7.10642931];
+ rcog: Vec3[4.53294006, 4.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 134, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.71782807, 3.36464214, 7.47528353];
+ rcog: Vec3[4.8783493, 0.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 135, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.71782807, 6.10403323, 7.47528353];
+ rcog: Vec3[4.8783493, 1.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 56, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[27.15669804, 8.33850409, 7.10642931];
+ rcog: Vec3[5.03294006, 1.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 136, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.71782807, 11.5828154, 7.47528353];
+ rcog: Vec3[4.8783493, 2.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 137, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.71782807, 14.32220648, 7.47528353];
+ rcog: Vec3[4.8783493, 2.52732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 57, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[27.15669804, 16.36670148, 7.10642931];
+ rcog: Vec3[5.03294006, 2.96762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 58, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[27.15669804, 19.04276727, 7.10642931];
+ rcog: Vec3[5.03294006, 3.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 138, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.71782807, 22.54037973, 7.47528353];
+ rcog: Vec3[4.8783493, 4.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 59, name: 'DMPC', type: 'output', mass: 118.0, charge: 0.0, nitems: 118;
+ rvec: Vec3[27.15669804, 24.39489887, 7.10642931];
+ rcog: Vec3[5.03294006, 4.46762643, 2.05015049] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 139, name: 'POPC', type: 'output', mass: 134.0, charge: 0.0, nitems: 134;
+ rvec: Vec3[27.71782807, 28.0191619, 7.47528353];
+ rcog: Vec3[4.8783493, 5.02732992, 2.15413812] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protolayer.py.make:312::
+    NOTE: Molecules in leaflet 2: [70, 30]
+
+INFO! utils.py._calc_mols_num:798::
+    
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:797:: Molecule distribution = [140, 60]
-function refresh() took: 0.04770 seconds
+INFO! utils.py._calc_mols_num:799::
+    Molecule distribution = [140, 60]
+DEBUG! functions.py.wrap:71::
+    function refresh() took: 0.04618 seconds
 
-MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:520:: MolSys resetting mass (a.u.) of all 25840 atoms -> 147086.2799999995 (isMassElems = True)
-function refreshScaled() took: 0.07806 seconds
+INFO! protomolecularsystem.py.__init__:86::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:520::
+    MolSys resetting mass (a.u.) of all 25840 atoms -> 147086.2799999995 (isMassElems = True)
+DEBUG! functions.py.wrap:71::
+    function refreshScaled() took: 0.07539 seconds
 
-INFO! utils.py.place:564:: 
+INFO! utils.py.place:564::
+    
 MolSys initial Rcom = Vec3[27.5, 27.58097886, -0.0]
-INFO! utils.py.place:565:: MolSys initial Rcog = Vec3[27.5, 26.80952381, 0.0]
+INFO! utils.py.place:565::
+    MolSys initial Rcog = Vec3[27.5, 26.80952381, 0.0]
+DEBUG! protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-5.334920258372158, -0.5864611611435611, -36.30760329480308] @ (9469, 24504, 133)
+DEBUG! protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [60.33492025837216, 55.58646116114356, 36.30760329480308] @ (8531, 19194, 9513)
+DEBUG! utils.py._move_structure:575::
+    MolSys cbox before solvbuffer = [65.66984052 56.17292232 72.61520659]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-5.334920258372158, -0.5864611611435611, -36.30760329480308] @ (9469, 24504, 133)
-MolecularSystem.getDims(): max_xyz, max_ids = [60.33492025837216, 55.58646116114356, 36.30760329480308] @ (8531, 19194, 9513)
-DEBUG! utils.py._move_structure:575:: MolSys cbox before solvbuffer = [65.66984052 56.17292232 72.61520659]
+DEBUG! utils.py._move_structure:608::
+    MolSys cbox after solvbuffer = [50.         50.         82.61520659]
 
-DEBUG! utils.py._move_structure:608:: MolSys cbox after solvbuffer = [50.         50.         82.61520659]
-
-DEBUG! utils.py._move_structure:626:: MolSys rcob = [27.5, 27.5, 0.0]
+DEBUG! utils.py._move_structure:626::
+    MolSys rcob = [27.5, 27.5, 0.0]
 MolSys hbox = [25.         25.         41.30760329]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'POPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.12386 seconds
 
-function updateRvecs() took: 0.12897 seconds
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'DMPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.04685 seconds
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DMPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.17083 seconds
 
-function updateRvecs() took: 0.04882 seconds
-
-function updateRvecs() took: 0.17782 seconds
-
-INFO! utils.py._move_structure:637:: 
+INFO! utils.py._move_structure:637::
+    
 MolSys *PBC* Rcom = Vec3[-0.23045338, -0.08656361, -0.0]
-INFO! utils.py._move_structure:638:: MolSys *PBC* Rcog = Vec3[-0.41666667, 0.73809524, 0.0]
-INFO! utils.py._move_structure:649:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:638::
+    MolSys *PBC* Rcog = Vec3[-0.41666667, 0.73809524, 0.0]
+INFO! protomoleculeset.py.moveBy:1003::
+    Input Vec3[-27.5, -26.80952381, -0.0] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! protomoleculeset.py.moveBy:1003::
+    Input Vec3[-27.5, -26.80952381, -0.0] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:649::
+    MolSys placing structure COG at [0. 0. 0.] ...
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'POPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.12442 seconds
 
-function updateRvecs() took: 0.13117 seconds
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'DMPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.04759 seconds
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DMPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.17214 seconds
 
-function updateRvecs() took: 0.04874 seconds
+DEBUG! utils.py._move_structure:664::
+    MolSys *PBC* Rcom = Vec3[-0.0, 0.77145506, -0.0]
+DEBUG! utils.py._move_structure:665::
+    MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:667::
+    MolSys final Rcob = Vec3[0.0, 0.69047619, -0.0]
+DEBUG! utils.py._move_structure:668::
+    MolSys final Rcom = Vec3[-0.0, 0.77145506, -0.0]
+DEBUG! utils.py._move_structure:669::
+    MolSys final Rcog = Vec3[0.0, -0.0, 0.0]
 
-function updateRvecs() took: 0.17994 seconds
+DEBUG! utils.py._move_structure:673::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 50.0, b = 50.0, c = 82.615; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-DEBUG! utils.py._move_structure:664:: MolSys *PBC* Rcom = Vec3[-0.0, 0.77145506, -0.0]
-DEBUG! utils.py._move_structure:665:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
-DEBUG! utils.py._move_structure:667:: MolSys final Rcob = Vec3[0.0, 0.69047619, -0.0]
-DEBUG! utils.py._move_structure:668:: MolSys final Rcom = Vec3[-0.0, 0.77145506, -0.0]
-DEBUG! utils.py._move_structure:669:: MolSys final Rcog = Vec3[0.0, -0.0, 0.0]
-
-pdbFile.writeOutMols(): Ready for writing PDB file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Writing PDB file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' from line # 0 ...
-pdbFile.writeOutMols(): Writing molecule '1POPC' into PDB file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '2POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '3POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '4POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '5POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '6POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '7POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '8POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '9POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '10POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '20POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '30POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '40POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '50POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '60POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '70POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '80POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '90POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '100POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '200DMPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
-pdbFile.writeOutMols(): File './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' successfully written: lines = 25842 : n_mols = 200 & n_atms = 25840 / 25840
+INFO! iopdb.py.writeOutMols:412::
+    
+output cell: 
+CellParameters(a = 50.0, b = 50.0, c = 82.615; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+INFO! iopdb.py.writeOutMols:414::
+    
+output dims: [50.0, 50.0, 82.61520658960616, 90.0, 90.0, 90.0]
+DEBUG! iopdb.py.writeOutMols:431::
+    Ready for writing PDB file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+INFO! iopdb.py.writeOutMols:442::
+    Writing PDB file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' from line # 0 ...
+DEBUG! iopdb.py.writeOutMols:475::
+    Writing molecule '1POPC' into PDB file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '2POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '3POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '4POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '5POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '6POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '7POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '8POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '9POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '10POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '20POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '30POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '40POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '50POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '60POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '70POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '80POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '90POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '100POPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '200DMPC' to file './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' ...
+INFO! iopdb.py.writeOutMols:544::
+    File './random_mix_POPC-DMPC_frc70x30_monolayer_ns10_zsep20A.pdb' successfully written: lines = 25842 : n_mols = 200 & n_atms = 25840 / 25840
 

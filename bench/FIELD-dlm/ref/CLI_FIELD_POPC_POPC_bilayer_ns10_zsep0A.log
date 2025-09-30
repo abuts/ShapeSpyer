@@ -23,7 +23,7 @@ INFO! options.py.ext:1708::
     User has provided the output file extension `.dlm` - will construct filename as 'CONFIG_' + 'base name'
 DEBUG! input.py.parseCLI:416::
     (parse_args):
-Namespace(sname='/home/ales/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='FIELD_POPC', out='CLI_FIELD_POPC', xout='.dlm', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames=None, resnames='POPC', cavr=None, rmin=None, dmin=None, ldpd='0.711431', origin='cob', offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='FIELD_POPC', out='CLI_FIELD_POPC', xout='.dlm', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames=None, resnames='POPC', cavr=None, rmin=None, dmin=None, ldpd='0.711431', origin='cob', offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:86::
     Parsing input parameters - DONE
@@ -992,7 +992,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:799::
     Molecule distribution = [200]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.00512 seconds
+    function refresh() took: 0.00514 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -1000,7 +1000,7 @@ CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90
 INFO! utils.py.__init__:520::
     MolSys resetting mass (a.u.) of all 2400 atoms -> 34613.3999999999 (isMassElems = True)
 DEBUG! functions.py.wrap:71::
-    function refreshScaled() took: 0.00793 seconds
+    function refreshScaled() took: 0.00968 seconds
 
 INFO! utils.py.place:564::
     
@@ -1025,10 +1025,10 @@ INFO! protomoleculeset.py.updateRvecs:965::
     Undoing PBC for molecules in set 'POPC': box = [7.02808846 7.02808846 8.927365  ] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.01971 seconds
+    function updateRvecs() took: 0.01807 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.01979 seconds
+    function updateRvecs() took: 0.01812 seconds
 
 INFO! utils.py._move_structure:637::
     
@@ -1043,10 +1043,10 @@ INFO! protomoleculeset.py.updateRvecs:965::
     Undoing PBC for molecules in set 'POPC': box = [7.02808846 7.02808846 8.927365  ] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.02017 seconds
+    function updateRvecs() took: 0.01911 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.02028 seconds
+    function updateRvecs() took: 0.01916 seconds
 
 DEBUG! utils.py._move_structure:664::
     MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]

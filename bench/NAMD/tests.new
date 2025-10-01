@@ -219,3 +219,147 @@ TEST PASSED: Molecule numbers are correct
 Output file 'ref/POPC-DMPC_monolayer.psf' not found! - NEW TEST CASE CREATED
 
 renamed './POPC-DMPC_monolayer.psf' -> 'ref/POPC-DMPC_monolayer.psf'
+
+> shape -v --dio=inp,. -i inp_POPC-POPG.pdb -o CLI_inp_POPC-POPG -x .pdb -r POPC,POPG -s monolayer --zsep 2 --frc [0.75,0.25] > inp_POPC-POPG.log
+Looking for pattern: 'CLI_inp_POPC-POPG_POPC,POPG*.pdb' -> CLI_inp_POPC-POPG_POPC-POPG*.pdb ...
+CONFOUT = CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb
+SUFFIX = POPC-POPG_frc75x25_monolayer_ns10_zsep20A
+renamed 'inp_POPC-POPG.log' -> 'CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.log'
+renamed 'input-dump.yaml' -> 'dumpC_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+
+Input file 'input_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml' not found in ./ nor './inp'!
+Input file 'input_inp_POPC-POPG_monolayer.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml' found in ./' ...
+
+'./dumpC_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml' -> 'input_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+'input_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml' -> 'inp/input_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+
+> shape -v -y input_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml > YAML_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.log
+renamed 'input-dump.yaml' -> 'dumpY_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+
+Output file 'ref/CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.log' -> './ref/CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.log'
+renamed 'CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb' -> './ref/CLI_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb'
+renamed 'dumpC_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml' -> './ref/dumpC_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+renamed 'dumpY_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml' -> './ref/dumpY_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+renamed 'YAML_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.log' -> './ref/YAML_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.log'
+renamed 'YAML_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb' -> './ref/YAML_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.pdb'
+removed 'input_inp_POPC-POPG_POPC-POPG_frc75x25_monolayer_ns10_zsep20A.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i inp_POPE-POPG.pdb -o CLI_inp_POPE-POPG -x .pdb -r POPE,POPG -s bilayer --zsep 3 --frc [0.75,0.25] > inp_POPE-POPG.log
+Looking for pattern: 'CLI_inp_POPE-POPG_POPE,POPG*.pdb' -> CLI_inp_POPE-POPG_POPE-POPG*.pdb ...
+CONFOUT = CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb
+SUFFIX = POPE-POPG_frc75x25_bilayer_ns10_zsep30A
+renamed 'inp_POPE-POPG.log' -> 'CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.log'
+renamed 'input-dump.yaml' -> 'dumpC_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+
+Input file 'input_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml' not found in ./ nor './inp'!
+Input file 'input_inp_POPE-POPG_bilayer.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml' found in ./' ...
+
+'./dumpC_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml' -> 'input_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+'input_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml' -> 'inp/input_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+
+> shape -v -y input_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml > YAML_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.log
+renamed 'input-dump.yaml' -> 'dumpY_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+
+Output file 'ref/CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.log' -> './ref/CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.log'
+renamed 'CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb' -> './ref/CLI_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb'
+renamed 'dumpC_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml' -> './ref/dumpC_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+renamed 'dumpY_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml' -> './ref/dumpY_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+renamed 'YAML_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.log' -> './ref/YAML_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.log'
+renamed 'YAML_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb' -> './ref/YAML_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.pdb'
+removed 'input_inp_POPE-POPG_POPE-POPG_frc75x25_bilayer_ns10_zsep30A.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i inp_POPC-CHOL-PSM.pdb -o CLI_inp_POPC-CHOL-PSM -x .pdb -r POPC,CHL1,PSM -s bilayer --zsep 3 --frc [0.34,0.33,0.33] > inp_POPC-CHOL-PSM.log
+Looking for pattern: 'CLI_inp_POPC-CHOL-PSM_POPC,CHL1,PSM*.pdb' -> CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM*.pdb ...
+CONFOUT = CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb
+SUFFIX = POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A
+renamed 'inp_POPC-CHOL-PSM.log' -> 'CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.log'
+renamed 'input-dump.yaml' -> 'dumpC_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+
+Input file 'input_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml' not found in ./ nor './inp'!
+Input file 'input_inp_POPC-CHOL-PSM_bilayer.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml' found in ./' ...
+
+'./dumpC_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml' -> 'input_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+'input_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml' -> 'inp/input_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+
+> shape -v -y input_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml > YAML_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.log
+renamed 'input-dump.yaml' -> 'dumpY_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+
+Output file 'ref/CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.log' -> './ref/CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.log'
+renamed 'CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb' -> './ref/CLI_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb'
+renamed 'dumpC_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml' -> './ref/dumpC_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+renamed 'dumpY_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml' -> './ref/dumpY_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+renamed 'YAML_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.log' -> './ref/YAML_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.log'
+renamed 'YAML_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb' -> './ref/YAML_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.pdb'
+removed 'input_inp_POPC-CHOL-PSM_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zsep30A.yaml'
+removed 'CLI_YAML.diff'
+
+> shape -v --dio=inp,. -i inp_asymmetric.pdb -o CLI_inp_asymmetric -x .pdb -r POPC,PSM,CHL1,POPE,POPG -s bilayer --zsep 3 --frc [[0.34,0.33,0.33,0.0,0.0][0.0,0.0,0.17,0.66,0.17]] > inp_asymmetric.log
+Looking for pattern: 'CLI_inp_asymmetric_POPC,PSM,CHL1,POPE,POPG*.pdb' -> CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG*.pdb ...
+CONFOUT = CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb
+SUFFIX = POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A
+renamed 'inp_asymmetric.log' -> 'CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.log'
+renamed 'input-dump.yaml' -> 'dumpC_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+
+Input file 'input_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml' not found in ./ nor './inp'!
+Input file 'input_inp_asymmetric_bilayer.yaml'  not found in ./ neither!
+
+
+Will use 'dumpC_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml' found in ./' ...
+
+'./dumpC_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml' -> 'input_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+'input_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml' -> 'inp/input_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+
+> shape -v -y input_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml > YAML_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.log
+renamed 'input-dump.yaml' -> 'dumpY_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+
+Output file 'ref/CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/YAML_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/*_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.log' -> './ref/CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.log'
+renamed 'CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb' -> './ref/CLI_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb'
+renamed 'dumpC_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml' -> './ref/dumpC_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+renamed 'dumpY_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml' -> './ref/dumpY_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+renamed 'YAML_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.log' -> './ref/YAML_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.log'
+renamed 'YAML_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb' -> './ref/YAML_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.pdb'
+removed 'input_inp_asymmetric_POPC-PSM-CHL1-POPE-POPG_frc34x33x33x0x0-0x0x17x66x17_bilayer_ns10_zsep30A.yaml'
+removed 'CLI_YAML.diff'

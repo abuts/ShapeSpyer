@@ -1,0 +1,55 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.564622
+  origin: cog
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: FIELD_CTA_DTA
+  ext: ''
+  file: FIELD_CTA_DTA
+  path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - DTA
+output:
+  base: CONFIG_YAML_FIELD_CTA_DTA
+  ext: ''
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 15
+  nmols: 0
+  offset: []
+  rmin:
+  - 1.1936620731892151
+  sbuff: 1.0
+  stype: ring
+  turns: 0

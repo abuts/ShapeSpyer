@@ -200,6 +200,7 @@ class MoleculeSet(object):
             self.rcog += mol.getRcog()
             self.mass += mol.getMass()
             self.chrg += mol.getCharge()
+        elif be_verbose:
             logger.debug(f"Input {mol} does not qualify as "
                          f"Molecule(AtomSet) - skipped (item not added)!")
 
@@ -212,11 +213,11 @@ class MoleculeSet(object):
                 self.name = mol.name
             if self.type == "empty":
                 self.type = mol.type
-
-        logger.info(
-            f"Input {mol} does not qualify as "
-            f"Molecule(AtomSet) - skipped (sample not set)!"
-        )
+        elif be_verbose:
+            logger.info(
+                f"Input {mol} does not qualify as "
+                f"Molecule(AtomSet) - skipped (sample not set)!"
+            )
 
     def setMass(self, isupdate=False) -> None:
         self.mass = 0.0

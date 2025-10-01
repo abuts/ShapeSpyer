@@ -1986,8 +1986,8 @@ class OptionsSerDes:
             opts.output.must_add_suffixes = False
 
         molecule: dict[str, any] = options.get(keys.MOLECULE, {})
-        opts.molecule.names = molecule.get(
-            keys.Molecule.NAMES, [Defaults.Molecule.RESNM]
+        opts.molecule.resnames = molecule.get(
+            keys.Molecule.RESNAMES, [Defaults.Molecule.RESNM]
         )
         opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
         opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
@@ -1998,7 +1998,7 @@ class OptionsSerDes:
 
         # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
         # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
-        other = options.get(keys.OTHER, {})
+        other = options.get(keys.BASE, {})
         print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
 
         shape = options.get(keys.SHAPE, {})

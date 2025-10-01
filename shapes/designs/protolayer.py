@@ -89,9 +89,9 @@ class Layer(object):
         dmin: float = 0.5,
         nside: int = 0,
         layer_type: str = None,
-        mols_inp: [] = None,
-        mols_out: [] = None,
-        frcs: [] = None,
+        mols_inp: list = None,
+        mols_out: list = None,
+        frcs: list = None,
     ):
         self.zsep = zsep
         self.dmin = dmin
@@ -180,6 +180,15 @@ class Layer(object):
             # If frcs is nested, flatten it
             if self.frcs and isinstance(self.frcs[0], list):
                 frcs = self.frcs[0]
+
+            # AB: the below is erroneous
+            # If the list is flattened, re-compose it into top (first half) and bottom (second half)
+            # if len(mols_inp) == len(frcs) // 2: 
+            #     half = len(frcs) // 2
+            #     frcs_upper = [frc * 2 for frc in frcs[0:half]]
+            #     frcs_lower = [frc * 2 for frc in frcs[half:len(frcs)]] 
+            # else: # if there is same composition for top and bottom
+            #     frcs_upper = frcs_lower = frcs
 
         # zsep == 0 => default (dmin) separation between 'interior' atoms
         # zsep > 0  => separation between 'exterior' atoms (exposed to solution)
@@ -317,7 +326,8 @@ class Layer(object):
         natms = 0
         total_mols = nside * nside
         if len(mols_inp) > 1:
-            # If there is more than one molecule type, create a random list of indices based on their proportion
+            # If there is more than one molecule type, create a random list of indices 
+            # based on their proportion
             if frcs is None or len(frcs) == 0:
                 frcs = [1.0 / len(mols_inp)] * len(mols_inp)
                 logger.info(f"NOTE: using fractions (uniform): {frcs}\n")

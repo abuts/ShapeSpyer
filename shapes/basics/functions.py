@@ -50,7 +50,7 @@ def sfx_rval(arg: float, ndgt: int = 2) -> str:
     sfmt = "{:." + f"{ndgt}" + "f}"
     return sfmt.format(np.round(arg, ndgt)).strip().rstrip("0").rstrip(".")
 
-def sec2hms(secs: float = 0.0, is_num: bool = False) -> str or tuple[float]:
+def sec2hms(secs: float = 0.0, is_num: bool = False) -> str | tuple[float]:
     m, s = divmod(secs, 60)
     h, m = divmod(m, 60)
     if is_num:
@@ -266,4 +266,4 @@ def rnn(xyz, XYZ, dmax, **kwargs):
     Returns nearest neighbours of xyz in XYZ within specified distance (dmax)
     """
     dist = ssd.cdist(xyz.reshape(1,-1), XYZ, **kwargs).flatten()
-    return np.where(dist < dmax) #[0]
+    return np.where(dist < dmax)

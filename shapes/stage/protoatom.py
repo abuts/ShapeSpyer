@@ -134,7 +134,7 @@ class Atom(object):
     def getType(self) -> str:
         return self.type
 
-    def setElems(self, anames: list[str] or tuple[str] = None ) -> bool:
+    def setElems(self, anames: list[str] | tuple[str] = None ) -> bool:
         if anames:
             self.elem = []
             for aname in anames:
@@ -157,7 +157,7 @@ class Atom(object):
     def getElems(self) -> list:
         return self.elem
 
-    def setElemCSL(self, weights: [list or tuple] = None) -> bool:
+    def setElemCSL(self, weights: list | tuple = None) -> bool:
         self.isElemCSL = False
         if self.elem:
             if weights is None:
@@ -220,7 +220,7 @@ class Atom(object):
     def getCharge(self) -> float:
         return self.chrg
 
-    # def setRvec(self, arvec: [] * 3):
+    # def setRvec(self, arvec: list * 3):
     #    self.rvec = Vec3(arvec[0], arvec[1], arvec[2])
 
     def setRvec(self, arvec=None, be_verbose=False) -> None:

@@ -1438,8 +1438,8 @@ class Smiles(object):
         # Order is important below!
         if self._parseProperty(type="elements") > 0:
             logger.debug(
-                f"Elements = {self.elements} ...",
-                f"{len(self.elements)} in total\n",
+                f"Elements = {self.elements} ..."
+                f"{len(self.elements)} in total\n"
             )
             atoms = [(ia, self.atoms[ia]) for ia in range(len(self.atoms))]
             str_atoms = "\n".join(map(str, atoms))

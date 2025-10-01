@@ -9,192 +9,2712 @@
 #                                                #
 ##################################################
 
-INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:235:: Verbose mode is ON
-INFO! options.py.ext:1622:: User provided an empty extension
-INFO! options.py.file:1598:: User-provided input file name 'FIELD_CTA_DTA'
-INFO! options.py.ext:1622:: User provided an empty extension
-INFO! options.py.fracs:1442:: Species' fractions from input = []
-DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
-NOTE: Setting Layers[1] -> 1.0
-NOTE: Setting Layers[2] -> 1.0
-INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
-INFO! shape_structure.py.main:116:: Check globals & defaults:
+INFO! input.py.parseCLI:228::
+    Verbose mode is ON
+INFO! options.py.ext:1550::
+    User provided an empty extension
+INFO! options.py.file:1526::
+    User-provided input file name 'FIELD_CTA_DTA'
+INFO! options.py.ext:1550::
+    User provided an empty extension
+INFO! options.py.fracs:1324::
+    Species' fractions from input = []
+INFO! options.py.fracs:1338::
+    Species' normalised fractions = []
+INFO! options.py.fracs:1339::
+    Species' cumulative fractions = []
+DEBUG! options.py.fracs:1342::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
+INFO! options.py.__init__:427::
+    NOTE: Setting Layers[1] -> 1.0
+INFO! options.py.__init__:427::
+    NOTE: Setting Layers[2] -> 1.0
+INFO! shape_structure.py.main:86::
+    Parsing input parameters - DONE
+INFO! shape_structure.py.main:115::
+    Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 1.2732395447351628,
 
-INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['CTA'] -> CTA & [1] -> 1
+INFO! shape_structure.py.main:121::
+    Requested molecule names and ids: ['CTA'] -> CTA & [1] -> 1
 
-INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+INFO! shape_structure.py.main:126::
+    Requested shape 'bone' indices: [] ... []
 
-INFO! shape_structure.py.main:131:: Using Nmol = 16
-INFO! shape_structure.py.main:134:: Using Nlay = 2
-INFO! shape_structure.py.main:136:: Dmin scale = 1.0
-INFO! shape_structure.py.main:137:: Rcav scale = 1.0
-INFO! shape_structure.py.main:138:: Using Nlay = 2
-INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
-INFO! shape_structure.py.main:142:: Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
-INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+INFO! shape_structure.py.main:130::
+    Using Nmol = 16
+INFO! shape_structure.py.main:133::
+    Using Nlay = 2
+INFO! shape_structure.py.main:135::
+    Dmin scale = 1.0
+INFO! shape_structure.py.main:136::
+    Rcav scale = 1.0
+INFO! shape_structure.py.main:137::
+    Using Nlay = 2
+INFO! shape_structure.py.main:138::
+    Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:141::
+    Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
+INFO! shape_structure.py.main:144::
+    Using Rbuf = 1.0 for solvation buffer
 
-INFO! shape_structure.py.main:148:: Doing: input 'FIELD_CTA_DTA' => output 'CONFIG_YAML_FIELD_CTA_DTA'
+INFO! shape_structure.py.main:147::
+    Doing: input 'FIELD_CTA_DTA' => output 'None'
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = CONFIG_YAML_FIELD_CTA_DTA
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'CTA'  based on unique names '['CTA']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_cr12.73A_fxz'
-INFO! utils.py.__init__:327:: Created [] - empty input list of species
-INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56::
+    Initial user-provided output name = None
+INFO! utils.py._construct_mol_suffixes:81::
+    res-names suffix = 'CTA'  based on unique names '['CTA']' ...
+INFO! utils.py.__init__:71::
+    input-based output file name = './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_lr16_cr12.73A_fxz'
+DEBUG! utils.py.__init__:352::
+    Created [] - empty input list of species
+INFO! utils.py.__init__:688::
+    Created [] - empty (output) list of species
 
-FIELDFile.readInMols(): Ready for reading FIELD file 'inp/FIELD_CTA_DTA' ...
-FIELDFile.readInMols(): Reading FIELD file 'inp/FIELD_CTA_DTA' from line # 0 (file is_open = True)...
-FIELDFile.readInMols(): FIELD title: 'Mixture of CTAC and DTAC (molecules defined without Cl ions)
+INFO! iofield.py.readInMols:125::
+    Ready for reading FIELD file 'inp/FIELD_CTA_DTA' ...
+INFO! iofield.py.readInMols:132::
+    Reading FIELD file 'inp/FIELD_CTA_DTA' from line # 0 (file is_open = True)...
+INFO! iofield.py.readInMols:148::
+    FIELD title: 'Mixture of CTAC and DTAC (molecules defined without Cl ions)
 '
 
-FIELDFile.readInMols(): FIELD file formatted for DL_MESO - using molecular coordinates supplied
-FIELDFile.readInMols(): Adding new molecular species - 0, mspec = 0
-FIELDFile.readInMols(): Atom => { index: 1, name: 'NC3CH2', type: 'CTA', mass: 1.0, charge: 1.0;
+INFO! iofield.py.readInMols:184::
+    FIELD file formatted for DL_MESO - using molecular coordinates supplied
+INFO! iofield.py.readInMols:232::
+    Adding new molecular species - 0, mspec = 0
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! iofield.py.readInMols:272::
+    Atom => { index: 1, name: 'NC3CH2', type: 'CTA', mass: 1.0, charge: 1.0;
  rvec: Vec3[0.14291712, -0.02891617, -0.64116875] }
-FIELDFile.readInMols(): Atom => { index: 2, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
+INFO! iofield.py.readInMols:272::
+    Atom => { index: 2, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
  rvec: Vec3[-0.04708383, 0.01148253, -0.35796564] }
-FIELDFile.readInMols(): Atom => { index: 3, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
+INFO! iofield.py.readInMols:272::
+    Atom => { index: 3, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
  rvec: Vec3[-0.06958402, 0.01748446, -0.11396425] }
-FIELDFile.readInMols(): Atom => { index: 4, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
+INFO! iofield.py.readInMols:272::
+    Atom => { index: 4, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
  rvec: Vec3[-0.01658295, -0.0140158, 0.13353216] }
-FIELDFile.readInMols(): Atom => { index: 5, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
+INFO! iofield.py.readInMols:272::
+    Atom => { index: 5, name: 'CH2CH2', type: 'CTA', mass: 1.0, charge: 0.0;
  rvec: Vec3[-0.02458364, 0.00248245, 0.3805317] }
-FIELDFile.readInMols(): Atom => { index: 6, name: 'CH3', type: 'CTA', mass: 1.0, charge: 0.0;
+INFO! iofield.py.readInMols:272::
+    Atom => { index: 6, name: 'CH3', type: 'CTA', mass: 1.0, charge: 0.0;
  rvec: Vec3[0.01491731, 0.01148253, 0.59903477] }
-FIELDFile.readInMols(): Molecule type 'CTA' with 6 particle(s) found ... 
-FIELDFile.readInMols(): File 'inp/FIELD_CTA_DTA' successfully read: lines = 74 & mspec = 1
+INFO! iofield.py.readInMols:283::
+    Molecule type 'CTA' with 6 particle(s) found ... 
+INFO! iofield.py.readInMols:330::
+    
+CellParameters(a = 0.286, b = 0.058, c = 1.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False) => proper: True; ortho: True
+INFO! iofield.py.readInMols:336::
+    
+FIELDFile.readInMols():
+{'header': ['Mixture of CTAC and DTAC (molecules defined without Cl ions)\n'], 'simcell': 
+CellParameters(a = 0.286, b = 0.058, c = 1.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False), 'molsinp': [MoleculeSet => { index: 1, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }], 'resnames': ('CTA',), 'resids': (), 'lscale': 0.564622}
+INFO! iofield.py.readInMols:339::
+    File 'inp/FIELD_CTA_DTA' successfully read: lines = 74 & mspec = 1
 
-INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+DEBUG! utils.py._read_field:458::
+    Read-in FIELD box:
+CellParameters(a = 0.286, b = 0.058, c = 1.282; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 0, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:779::
+    Read-in [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:784::
+    Ordered [MoleculeSet => { index: 0, name: 'CTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['CTA'], N_mols = [1], N_atms = [6], M_atms = 6
+INFO! utils.py.order_species:787::
+    Read-in M_mols = 1, Mol_Names = ['CTA'], N_mols = [1], N_atms = [6], M_atms = 6
 
-WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [5] ... [0] ->  [5] ... [0] 
+WARNING! utils.py._backbone_director:1137::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1145::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1212::
+    Setting molecule 'bone' indices: [5] ... [0] ->  [5] ... [0] 
 
-Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
-Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
-Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 0 / 2
+INFO! protoshape.py.makeRings:1218::
+    Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.2732395447351628
+INFO! protoshape.py.makeRings:1222::
+    Number of rings (turns) in a ball: turns = 9
+INFO! protoshape.py.makeRings:1223::
+    Number of (mono-)layers in a ball: layers = 0 / 2
+INFO! protoshape.py.makeRings:1253::
+    Estimated molecule number = 80
+INFO! protoshape.py.makeRings:1287::
+    Placing 0-th ring of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 7.796343665038751e-17
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.12799981, -0.0403987, -1.24020352]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.12799981, -0.0403987, -1.24020352]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.0259373  -0.16074884]; Pmax = 0.16282792251086667
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.12799981, -0.15767251, -1.23080307]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 1-th ring of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.0, 0.0, -1.2474457]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.0, 0.0, -1.2474457]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.03220526 -0.15961126]; Pmax = 0.1628279225108667
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.0, -0.24672863, -1.22280242]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 2, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 3, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 4, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 5, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 6, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 2-th ring of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.4773768, 0.0, -1.15248955]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.4773768, 0.0, -1.15248955]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.02584023 -0.16076447]; Pmax = 0.1628279225108667
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.4773768, -0.18289611, -1.13788451]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 7, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 8, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 9, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 10, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 11, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 12, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 13, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 14, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 15, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 16, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 17, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 3-th ring of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.88207731, -0.0, -0.88207731]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.88207731, -0.0, -0.88207731]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.04024898 -0.157775  ]; Pmax = 0.16282792251086667
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.88207731, -0.21803824, -0.85470446]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 18, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 19, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 20, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 21, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 22, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 23, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 24, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 25, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 26, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 27, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 28, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 29, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 30, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 31, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.15248955, 0.0, -0.4773768]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.15248955, 0.0, -0.4773768]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.00613987 -0.16271212]; Pmax = 0.1628279225108667
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.15248955, -0.01800078, -0.4770373]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 32, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 33, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 34, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 35, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 36, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 37, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 38, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 39, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 40, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 41, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 42, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 43, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 44, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 45, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 46, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 47, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 5-th ring of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.2474457, 0.0, 0.0]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.2474457, 0.0, 0.0]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.012271   -0.16236488]; Pmax = 0.16282792251070394
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.2474457, 0.0, 0.0]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 48, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 49, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 50, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 51, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 52, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 53, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 54, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 55, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 56, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 57, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 58, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 59, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 60, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 61, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 6-th ring of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.15248955, -0.0, 0.4773768]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.15248955, -0.0, 0.4773768]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251086672
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[1.15248955, 0.0, 0.4773768]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 62, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 63, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 64, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 65, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 66, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 67, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 68, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 69, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 70, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 71, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 72, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 7-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.88207731, 0.0, 0.88207731]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.88207731, 0.0, 0.88207731]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.1628279225108668
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.88207731, -0.0, 0.88207731]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 73, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 74, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 75, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 76, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 77, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 78, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 8-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.4773768, -0.0, 1.15248955]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.4773768, -0.0, 1.15248955]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251086678
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.4773768, 0.0, 1.15248955]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 79, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(5 -> 0): Rvec[1] = Vec3[0.0, 0.0, 1.2474457]
+INFO! protoshape.py.makeRings:1365::
+    Outer layer (1) rmin -> (1.2732395447351628 + 1.247445696492288 + 0.5) * 1.0 = 3.0206852412274507
 
-Ball.makeNew(info): Estimated molecule number = 80
-Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 7.796343665038751e-17
-Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
-Ball.makeNew(info): Placing 2-th ring of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
-Ball.makeNew(info): Placing 3-th ring of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
-Ball.makeNew(info): Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
-Ball.makeNew(info): Placing 5-th ring of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
-Ball.makeNew(info): Placing 6-th ring of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
-Ball.makeNew(info): Placing 7-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
-Ball.makeNew(info): Placing 8-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
-
-Ball.makeRings(info): Outer layer (1) rmin -> (1.2732395447351628 + 1.247445696492288 + 0.5) * 1.0 = 3.0206852412274507
-
-Ball.makeNew(info): Number of molecules on 'equator':  lring = 37 <-> Rmin = 3.0206852412274507
-Ball.makeNew(info): Number of rings (turns) in a ball: turns = 19
-Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
-
-Ball.makeNew(info): Estimated molecule number = 425
-Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.0206852412274507, theta = -90.0, rmin = 1.849636255950424e-16
-Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -2.9747942449703455, theta = -80.0, rmin = 0.524536487444539
-Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -2.838515630898337, theta = -70.0, rmin = 1.033135199146345
-Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -2.615990155739697, theta = -60.0, rmin = 1.5103426206137258
-Ball.makeNew(info): Placing 4-th ring of 24 mols at zorg = -2.3139791434537984, theta = -50.0, rmin = 1.9416590458240006
-Ball.makeNew(info): Placing 5-th ring of 29 mols at zorg = -1.9416590458240002, theta = -40.0, rmin = 2.3139791434537984
-Ball.makeNew(info): Placing 6-th ring of 32 mols at zorg = -1.5103426206137252, theta = -30.0, rmin = 2.6159901557396976
-Ball.makeNew(info): Placing 7-th ring of 35 mols at zorg = -1.0331351991463449, theta = -20.0, rmin = 2.8385156308983372
-Ball.makeNew(info): Placing 8-th ring of 37 mols at zorg = -0.5245364874445386, theta = -10.0, rmin = 2.9747942449703455
-Ball.makeNew(info): Placing 9-th ring of 37 mols at zorg = 0.0, theta = 0.0, rmin = 3.0206852412274507
-Ball.makeNew(info): Placing 10-th ring of 37 mols at zorg = 0.5245364874445386, theta = 10.0, rmin = 2.9747942449703455
-Ball.makeNew(info): Placing 11-th ring of 35 mols at zorg = 1.0331351991463449, theta = 20.0, rmin = 2.8385156308983372
-Ball.makeNew(info): Placing 12-th ring of 32 mols at zorg = 1.5103426206137252, theta = 30.0, rmin = 2.6159901557396976
-Ball.makeNew(info): Placing 13-th ring of 29 mols at zorg = 1.9416590458240002, theta = 40.0, rmin = 2.3139791434537984
-Ball.makeNew(info): Placing 14-th ring of 24 mols at zorg = 2.3139791434537984, theta = 50.0, rmin = 1.9416590458240006
-Ball.makeNew(info): Placing 15-th ring of 18 mols at zorg = 2.615990155739697, theta = 60.0, rmin = 1.5103426206137258
-Ball.makeNew(info): Placing 16-th ring of 12 mols at zorg = 2.838515630898337, theta = 70.0, rmin = 1.033135199146345
-Ball.makeNew(info): Placing 17-th ring of 6 mols at zorg = 2.9747942449703455, theta = 80.0, rmin = 0.524536487444539
-Ball.makeNew(info): Placing 18-th ring of 1 mols at zorg = 3.0206852412274507, theta = 90.0, rmin = 1.849636255950424e-16
-INFO! utils.py._calc_mols_num:792:: 
+INFO! protoshape.py.makeRings:1218::
+    Number of molecules on 'equator':  lring = 37 <-> Rmin = 3.0206852412274507
+INFO! protoshape.py.makeRings:1222::
+    Number of rings (turns) in a ball: turns = 19
+INFO! protoshape.py.makeRings:1223::
+    Number of (mono-)layers in a ball: layers = 1 / 2
+INFO! protoshape.py.makeRings:1253::
+    Estimated molecule number = 425
+INFO! protoshape.py.makeRings:1287::
+    Placing 0-th ring of 1 mols at zorg = -3.0206852412274507, theta = -90.0, rmin = 1.849636255950424e-16
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[-0.0, -0.0, -1.2474457]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[-0.0, -0.0, -1.2474457]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [0.00000000e+00 5.38944511e-17 1.62827923e-01]; Pmax = 0.16282792251086678
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[-0.0, -0.0, 1.2474457]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 80, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 1-th ring of 6 mols at zorg = -2.9747942449703455, theta = -80.0, rmin = 0.524536487444539
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.0, -0.0, -1.2474457]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.0, -0.0, -1.2474457]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070397
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.0, 0.0, -1.2474457]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 81, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 82, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 83, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 84, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 85, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 86, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 2-th ring of 12 mols at zorg = -2.838515630898337, theta = -70.0, rmin = 1.033135199146345
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.21661667, -0.0, -1.22849419]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.21661667, -0.0, -1.22849419]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070397
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.21661667, 0.0, -1.22849419]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 87, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 88, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 89, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 90, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 91, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 92, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 93, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 94, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 95, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 96, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 97, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 98, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 3-th ring of 18 mols at zorg = -2.615990155739697, theta = -60.0, rmin = 1.5103426206137258
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.42665156, -0.0, -1.17221552]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.42665156, -0.0, -1.17221552]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.162827922510704
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.42665156, 0.0, -1.17221552]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 99, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 100, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 101, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 102, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 103, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 104, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 105, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 106, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 107, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 108, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 109, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 110, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 111, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 112, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 113, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 114, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 115, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 116, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 4-th ring of 24 mols at zorg = -2.3139791434537984, theta = -50.0, rmin = 1.9416590458240006
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.62372285, 0.0, -1.08031966]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.62372285, 0.0, -1.08031966]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.62372285, -0.0, -1.08031966]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 117, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 118, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 119, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 120, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 121, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 122, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 123, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 124, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 125, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 126, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 127, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 128, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 129, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 130, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 131, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 132, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 133, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 134, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 135, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 136, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 137, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 138, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 139, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 140, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 5-th ring of 29 mols at zorg = -1.9416590458240002, theta = -40.0, rmin = 2.3139791434537984
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.80184264, -0.0, -0.95559884]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.80184264, -0.0, -0.95559884]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.162827922510704
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.80184264, 0.0, -0.95559884]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 141, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 142, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 143, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 144, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 145, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 146, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 147, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 148, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 149, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 150, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 151, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 152, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 153, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 154, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 155, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 156, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 157, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 158, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 159, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 160, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 161, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 162, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 163, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 164, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 165, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 166, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 167, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 168, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 169, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 6-th ring of 32 mols at zorg = -1.5103426206137252, theta = -30.0, rmin = 2.6159901557396976
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.95559884, -0.0, -0.80184264]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.95559884, -0.0, -0.80184264]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.95559884, 0.0, -0.80184264]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 170, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 171, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 172, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 173, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 174, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 175, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 176, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 177, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 178, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 179, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 180, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 181, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 182, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 183, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 184, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 185, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 186, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 187, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 188, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 189, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 190, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 191, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 192, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 193, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 194, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 195, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 196, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 197, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 198, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 199, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 200, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 201, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 7-th ring of 35 mols at zorg = -1.0331351991463449, theta = -20.0, rmin = 2.8385156308983372
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.08031966, -0.0, -0.62372285]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.08031966, -0.0, -0.62372285]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.162827922510704
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.08031966, 0.0, -0.62372285]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 202, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 203, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 204, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 205, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 206, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 207, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 208, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 209, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 210, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 211, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 212, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 213, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 214, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 215, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 216, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 217, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 218, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 219, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 220, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 221, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 222, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 223, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 224, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 225, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 226, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 227, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 228, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 229, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 230, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 231, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 232, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 233, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 234, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 235, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 236, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 8-th ring of 37 mols at zorg = -0.5245364874445386, theta = -10.0, rmin = 2.9747942449703455
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.17221552, 0.0, -0.42665156]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.17221552, 0.0, -0.42665156]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.17221552, -0.0, -0.42665156]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 237, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 238, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 239, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 240, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 241, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 242, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 243, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 244, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 245, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 246, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 247, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 248, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 249, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 250, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 251, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 252, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 253, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 254, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 255, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 256, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 257, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 258, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 259, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 260, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 261, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 262, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 263, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 264, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 265, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 266, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 267, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 268, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 269, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 270, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 271, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 272, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 273, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 9-th ring of 37 mols at zorg = 0.0, theta = 0.0, rmin = 3.0206852412274507
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.22849419, 0.0, -0.21661667]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.22849419, 0.0, -0.21661667]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.22849419, -0.0, -0.21661667]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 274, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 275, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 276, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 277, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 278, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 279, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 280, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 281, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 282, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 283, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 284, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 285, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 286, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 287, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 288, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 289, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 290, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 291, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 292, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 293, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 294, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 295, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 296, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 297, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 298, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 299, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 300, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 301, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 302, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 303, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 304, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 305, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 306, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 307, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 308, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 309, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 310, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 10-th ring of 37 mols at zorg = 0.5245364874445386, theta = 10.0, rmin = 2.9747942449703455
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.2474457, -0.0, 0.0]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.2474457, -0.0, 0.0]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.1628279225105412
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.2474457, 0.0, 0.0]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 311, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 312, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 313, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 314, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 315, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 316, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 317, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 318, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 319, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 320, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 321, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 322, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 323, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 324, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 325, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 326, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 327, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 328, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 329, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 330, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 331, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 332, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 333, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 334, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 335, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 336, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 337, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 338, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 339, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 340, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 341, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 342, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 343, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 344, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 345, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 346, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 347, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 11-th ring of 35 mols at zorg = 1.0331351991463449, theta = 20.0, rmin = 2.8385156308983372
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.22849419, -0.0, 0.21661667]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.22849419, -0.0, 0.21661667]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.22849419, 0.0, 0.21661667]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 348, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 349, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 350, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 351, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 352, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 353, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 354, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 355, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 356, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 357, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 358, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 359, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 360, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 361, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 362, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 363, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 364, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 365, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 366, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 367, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 368, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 369, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 370, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 371, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 372, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 373, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 374, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 375, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 376, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 377, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 378, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 379, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 380, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 381, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 382, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 12-th ring of 32 mols at zorg = 1.5103426206137252, theta = 30.0, rmin = 2.6159901557396976
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.17221552, -0.0, 0.42665156]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.17221552, -0.0, 0.42665156]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.17221552, 0.0, 0.42665156]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 383, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 384, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 385, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 386, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 387, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 388, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 389, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 390, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 391, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 392, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 393, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 394, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 395, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 396, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 397, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 398, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 399, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 400, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 401, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 402, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 403, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 404, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 405, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 406, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 407, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 408, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 409, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 410, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 411, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 412, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 413, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 414, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 13-th ring of 29 mols at zorg = 1.9416590458240002, theta = 40.0, rmin = 2.3139791434537984
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.08031966, -0.0, 0.62372285]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.08031966, -0.0, 0.62372285]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.162827922510704
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[1.08031966, 0.0, 0.62372285]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 415, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 416, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 417, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 418, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 419, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 420, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 421, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 422, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 423, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 424, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 425, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 426, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 427, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 428, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 429, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 430, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 431, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 432, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 433, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 434, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 435, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 436, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 437, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 438, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 439, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 440, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 441, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 442, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 443, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 14-th ring of 24 mols at zorg = 2.3139791434537984, theta = 50.0, rmin = 1.9416590458240006
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.95559884, -0.0, 0.80184264]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.95559884, -0.0, 0.80184264]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070405
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.95559884, 0.0, 0.80184264]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 444, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 445, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 446, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 447, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 448, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 449, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 450, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 451, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 452, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 453, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 454, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 455, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 456, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 457, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 458, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 459, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 460, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 461, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 462, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 463, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 464, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 465, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 466, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 467, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 15-th ring of 18 mols at zorg = 2.615990155739697, theta = 60.0, rmin = 1.5103426206137258
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.80184264, -0.0, 0.95559884]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.80184264, -0.0, 0.95559884]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070402
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.80184264, 0.0, 0.95559884]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 468, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 469, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 470, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 471, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 472, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 473, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 474, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 475, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 476, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 477, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 478, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 479, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 480, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 481, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 482, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 483, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 484, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 485, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 16-th ring of 12 mols at zorg = 2.838515630898337, theta = 70.0, rmin = 1.033135199146345
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.62372285, -0.0, 1.08031966]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.62372285, -0.0, 1.08031966]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.16282792251070405
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.62372285, 0.0, 1.08031966]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 486, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 487, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 488, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 489, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 490, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 491, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 492, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 493, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 494, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 495, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 496, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 497, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 17-th ring of 6 mols at zorg = 2.9747942449703455, theta = 80.0, rmin = 0.524536487444539
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.42665156, 0.0, 1.17221552]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.42665156, 0.0, 1.17221552]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -5.38944511e-17 -1.62827923e-01]; Pmax = 0.1628279225107041
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.42665156, 0.0, 1.17221552]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 498, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 499, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 500, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 501, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 502, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 503, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 18-th ring of 1 mols at zorg = 3.0206852412274507, theta = 90.0, rmin = 1.849636255950424e-16
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.21661667, 0.0, 1.22849419]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.21661667, 0.0, 1.22849419]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  5.38944511e-17 -1.62827923e-01]; Pmax = 0.1628279225107041
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 5): Rvec[1] = Vec3[0.21661667, 0.0, 1.22849419]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 504, name: 'CTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! utils.py._calc_mols_num:798::
+    
 Total number of molecules = 505
-INFO! utils.py._calc_mols_num:793:: Molecule distribution = [505]
-INFO! utils.py.update_nmr_suffix:240:: 
+INFO! utils.py._calc_mols_num:799::
+    Molecule distribution = [505]
+INFO! utils.py.update_nmr_suffix:260::
+    
 Replacing '_ves' -> '_ves_nmr505' in the output file name ...
-function refresh() took: 0.00734 seconds
+DEBUG! functions.py.wrap:71::
+    function refresh() took: 0.00691 seconds
 
-INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 3030 atoms -> 37401.31000000024 (isMassElems = True)
-function refreshScaled() took: 0.01088 seconds
+INFO! protomolecularsystem.py.__init__:86::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:520::
+    MolSys resetting mass (a.u.) of all 3030 atoms -> 37401.31000000024 (isMassElems = True)
+DEBUG! functions.py.wrap:71::
+    function refreshScaled() took: 0.01072 seconds
 
-INFO! utils.py.place:560:: 
+INFO! utils.py.place:564::
+    
 MolSys initial Rcom = Vec3[6.1e-07, -5.205e-05, -0.10347822]
-INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[6.3e-07, -5.349e-05, -0.10634424]
+INFO! utils.py.place:565::
+    MolSys initial Rcog = Vec3[6.3e-07, -5.349e-05, -0.10634424]
+DEBUG! protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-7.532039040479054, -7.552460243314578, -7.559271402316049] @ (1757, 1817, 485)
+DEBUG! protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [7.5592714023160505, 7.552460243314576, 7.5592714023160505] @ (1649, 1703, 3029)
+DEBUG! utils.py._move_structure:575::
+    MolSys cbox before solvbuffer = [15.09131044 15.10492049 15.1185428 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-7.532039040479054, -7.552460243314578, -7.559271402316049] @ (1757, 1817, 485)
-MolecularSystem.getDims(): max_xyz, max_ids = [7.5592714023160505, 7.552460243314576, 7.5592714023160505] @ (1649, 1703, 3029)
-DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [15.09131044 15.10492049 15.1185428 ]
+DEBUG! utils.py._move_structure:608::
+    MolSys cbox after solvbuffer = [16.86240686 16.8760169  16.88963922]
 
-DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [16.86240686 16.8760169  16.88963922]
-
-DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.013616180918498255, -8.881784197001252e-16, 8.881784197001252e-16]
+DEBUG! utils.py._move_structure:626::
+    MolSys rcob = [0.013616180918498255, -8.881784197001252e-16, 8.881784197001252e-16]
 MolSys hbox = [8.43120343 8.43800845 8.44481961]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'CTA': box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'CTA': box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02480 seconds
 
-function updateRvecs() took: 0.02622 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02485 seconds
 
-function updateRvecs() took: 0.02623 seconds
-
-INFO! utils.py._move_structure:633:: 
+INFO! utils.py._move_structure:637::
+    
 MolSys *PBC* Rcom = Vec3[6.1e-07, -5.205e-05, -0.10347822]
-INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[6.3e-07, -5.349e-05, -0.10634424]
-INFO! utils.py._move_structure:645:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:638::
+    MolSys *PBC* Rcog = Vec3[6.3e-07, -5.349e-05, -0.10634424]
+INFO! protomoleculeset.py.moveBy:1003::
+    Input Vec3[-6.3e-07, 5.349e-05, 0.10634424] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:649::
+    MolSys placing structure COG at [0. 0. 0.] ...
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'CTA': box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'CTA': box = [16.86240686 16.8760169  16.88963922] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02463 seconds
 
-function updateRvecs() took: 0.02612 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02468 seconds
 
-function updateRvecs() took: 0.02613 seconds
+DEBUG! utils.py._move_structure:664::
+    MolSys *PBC* Rcom = Vec3[-2e-08, 1.44e-06, 0.00286602]
+DEBUG! utils.py._move_structure:665::
+    MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:667::
+    MolSys final Rcob = Vec3[0.01361555, 5.349e-05, 0.10634424]
+DEBUG! utils.py._move_structure:668::
+    MolSys final Rcom = Vec3[-2e-08, 1.44e-06, 0.00286602]
+DEBUG! utils.py._move_structure:669::
+    MolSys final Rcog = Vec3[-0.0, 0.0, -0.0]
 
-DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[-2e-08, 1.44e-06, 0.00286602]
-DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
-DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[0.01361555, 5.349e-05, 0.10634424]
-DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[-2e-08, 1.44e-06, 0.00286602]
-DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:673::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 16.862, b = 16.876, c = 16.89; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-CONFIGFile.writeOutMols(): Ready for writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Writing molecule 1 ('CTA') into CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 2 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 3 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 4 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 5 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 6 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 7 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 8 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 9 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 10 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 20 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 30 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 40 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 50 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 60 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 70 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 80 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 90 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 100 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 200 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 300 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 400 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 500 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): Appending molecule 505 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
-CONFIGFile.writeOutMols(): File './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' successfully written: lines = 6065 : n_mols = 505 & n_atms = 3030 / 3030
+DEBUG! ioconfig.py.writeOutMols:303::
+    Ready for writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+INFO! ioconfig.py.writeOutMols:314::
+    Writing CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:364::
+    Writing molecule 1 ('CTA') into CONFIG file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 2 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 3 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 4 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 5 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 6 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 7 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 8 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 9 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 10 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 20 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 30 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 40 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 50 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 60 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 70 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 80 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 90 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 100 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 200 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 300 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 400 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 500 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+DEBUG! ioconfig.py.writeOutMols:375::
+    Appending molecule 505 ('CTA') to file './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' ...
+INFO! ioconfig.py.writeOutMols:397::
+    File './CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' successfully written: lines = 6065 : n_mols = 505 & n_atms = 3030 / 3030
 

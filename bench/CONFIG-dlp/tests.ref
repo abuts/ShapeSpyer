@@ -222,23 +222,23 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .dlp -r POPC -s bilayer --nside 10 --origin=cob > POPC-single.log
 Looking for pattern: 'CONFIG_CLI_POPC-single_POPC*' -> CONFIG_CLI_POPC-single_POPC* ...
-CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob
-SUFFIX = POPC_bilayer_ns10_zsep0A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
+CONFOUT = CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A
+SUFFIX = POPC_bilayer_ns10_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
-removed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob'
-removed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob'
-removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+removed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A'
+removed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
 removed 'CLI_YAML.diff'
 
 

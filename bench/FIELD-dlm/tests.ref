@@ -178,23 +178,23 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -r POPC -s bilayer --nside 10 --origin=cob --ldpd=0.711431 > FIELD_POPC.log
 Looking for pattern: 'CONFIG_CLI_FIELD_POPC_POPC*' -> CONFIG_CLI_FIELD_POPC_POPC* ...
-CONFOUT = CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob
-SUFFIX = POPC_bilayer_ns10_zsep0A_cob
-renamed 'FIELD_POPC.log' -> 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
-'inp/input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+CONFOUT = CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A
+SUFFIX = POPC_bilayer_ns10_zsep0A
+renamed 'FIELD_POPC.log' -> 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+'inp/input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> './input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
 
-> shape -v -y input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml > YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+> shape -v -y input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml > YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
-removed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
-removed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
-removed 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
+removed 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
+removed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A'
+removed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A'
+removed 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
 removed 'CLI_YAML.diff'
 
 

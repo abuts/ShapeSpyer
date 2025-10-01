@@ -43,149 +43,149 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.pdb
-SUFFIX = POPC_bilayer_ns10_zsep0A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb
+SUFFIX = POPC_bilayer_ns10_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_cob.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=10 --origin=cob --rev > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.pdb
-SUFFIX = POPC_bilayer_ns10_zsep0A_rev_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb
+SUFFIX = POPC_bilayer_ns10_zsep0A_rev
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml' -> './input_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
+> shape -v -y input_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml > YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev_cob.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A_rev.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A_rev.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep0A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zsep0A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep0A.pdb
+SUFFIX = POPC_bilayer_ns12_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns12_zsep0A.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_bilayer_ns12_zsep0A.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_cob.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --dmin=0.4 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zsep0A_dm4A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb
+SUFFIX = POPC_bilayer_ns12_zsep0A_dm4A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A_cob.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep0A_dm4A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --zsep=4 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb
-SUFFIX = POPC_bilayer_ns12_zsep40A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
-'inp/input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_bilayer_ns12_zsep40A.pdb
+SUFFIX = POPC_bilayer_ns12_zsep40A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
+'inp/input_POPC-single_POPC_bilayer_ns12_zsep40A.yaml' -> './input_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
 
-> shape -v -y input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_bilayer_ns12_zsep40A.yaml > YAML_POPC-single_POPC_bilayer_ns12_zsep40A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
-removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
-removed 'input_POPC-single_POPC_bilayer_ns12_zsep40A_cob.yaml'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.log'
-removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A_cob.pdb'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A.log'
+removed 'CLI_POPC-single_POPC_bilayer_ns12_zsep40A.pdb'
+removed 'dumpC_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
+removed 'dumpY_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
+removed 'input_POPC-single_POPC_bilayer_ns12_zsep40A.yaml'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A.log'
+removed 'YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=130 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.pdb
-SUFFIX = POPC_mi130_mx0_bilayer_ns12_zsep0A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
-'inp/input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml' -> './input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb
+SUFFIX = POPC_mi130_mx0_bilayer_ns12_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
+'inp/input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml' -> './input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
 
-> shape -v -y input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml > YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log'
-removed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A_cob.pdb'
+removed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log'
+removed 'CLI_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb'
+removed 'dumpC_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
+removed 'dumpY_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
+removed 'input_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.log'
+removed 'YAML_POPC-single_POPC_mi130_mx0_bilayer_ns12_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i POPC-single.pdb -o CLI_POPC-single -x .pdb -r POPC -s bilayer --nside=12 --origin=cob --mext=0 --mint=87 > POPC-single.log
 Looking for pattern: 'CLI_POPC-single_POPC*.pdb' -> CLI_POPC-single_POPC*.pdb ...
-CONFOUT = CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.pdb
-SUFFIX = POPC_mi87_mx0_bilayer_ns12_zsep0A_cob
-renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log'
-renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
-'inp/input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml' -> './input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
+CONFOUT = CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb
+SUFFIX = POPC_mi87_mx0_bilayer_ns12_zsep0A
+renamed 'POPC-single.log' -> 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log'
+renamed 'input-dump.yaml' -> 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
+'inp/input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml' -> './input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
 
-> shape -v -y input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log
-renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
+> shape -v -y input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml > YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log
+renamed 'input-dump.yaml' -> 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
 
 TEST PASSED
-removed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log'
-removed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.pdb'
-removed 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.yaml'
-removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.log'
-removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A_cob.pdb'
+removed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log'
+removed 'CLI_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb'
+removed 'dumpC_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
+removed 'dumpY_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
+removed 'input_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.yaml'
+removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.log'
+removed 'YAML_POPC-single_POPC_mi87_mx0_bilayer_ns12_zsep0A.pdb'
 removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .pdb -r C12SO4  > SDS.log

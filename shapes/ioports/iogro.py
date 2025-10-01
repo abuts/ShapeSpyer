@@ -88,7 +88,7 @@ class groFile(ioFile):
 
     @timing
     def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> None:
-    # def readInMolsTot(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
+    # def readInMolsTot(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
     #                   lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
@@ -618,7 +618,7 @@ class groFile(ioFile):
     # end of readInMols()
 
     @timing
-    # def writeOutMols(self, rems: str = None, dims: list or Vec3 or np.ndarray = None,
+    # def writeOutMols(self, rems: str = None, dims: list | Vec3 or np.ndarray = None,
     #                  mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
 

@@ -169,6 +169,7 @@ def main():
     """
     Main function to parse command line arguments and run the grouping process.
     """
+
     args = docopt(__doc__)  # Parse arguments using docopt
 
     # define main system molecule

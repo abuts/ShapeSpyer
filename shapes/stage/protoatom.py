@@ -39,9 +39,13 @@ __version__ = "0.2.0 (Beta)"
 #from numpy import array, dot, sum #, cross, random, double
 #from numpy.linalg import norm
 
+import logging
+
 from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
+
+logger = logging.getLogger("__main__")
 
 
 class Atom(object):
@@ -130,7 +134,7 @@ class Atom(object):
     def getType(self) -> str:
         return self.type
 
-    def setElems(self, anames: list[str] or tuple[str] = None ) -> bool:
+    def setElems(self, anames: list[str] | tuple[str] = None ) -> bool:
         if anames:
             self.elem = []
             for aname in anames:
@@ -153,7 +157,7 @@ class Atom(object):
     def getElems(self) -> list:
         return self.elem
 
-    def setElemCSL(self, weights: [list or tuple] = None) -> bool:
+    def setElemCSL(self, weights: list | tuple = None) -> bool:
         self.isElemCSL = False
         if self.elem:
             if weights is None:
@@ -216,7 +220,7 @@ class Atom(object):
     def getCharge(self) -> float:
         return self.chrg
 
-    # def setRvec(self, arvec: [] * 3):
+    # def setRvec(self, arvec: list * 3):
     #    self.rvec = Vec3(arvec[0], arvec[1], arvec[2])
 
     def setRvec(self, arvec=None, be_verbose=False) -> None:
@@ -229,18 +233,19 @@ class Atom(object):
                 try:
                     iterator = iter(arvec)
                 except TypeError:
-                    print(f"{self.__class__.__name__}.setRvec(): Attempted to assign rvec='scalar' "
-                          f"to atom - skipped!")
+                    logger.warning("Attempted to assign rvec='scalar' to atom - "
+                                   "skipped!")
                 else:
-                    print(f"{self.__class__.__name__}.setRvec(): Attempted to assign rvec=[]*{len(arvec)} "
-                          f"to atom - use list [float, float, float] or Vec3(float, float, float)")
-        elif be_verbose:
-            print(f"{self.__class__.__name__}.setRvec(): Attempted to assign rvec=None "
-                  f"to atom '{self.name}' - skipped!")
+                    logger.info(f"Attempted to assign rvec=[]*{len(arvec)} to atom - "
+                                f"use list [float, float, float] or Vec3(float, float, "
+                                "float)")
+        if be_verbose:
+            logger.debug(f"Attempted to assign rvec=None "
+                        f"to atom '{self.name}' - skipped!")
 
     def getRvec(self, be_verbose=False) -> Vec3:
-        if self.rvec is None and be_verbose:
-            print(f"{self.__class__.__name__}.getRvec(): position vector not set yet - skipped!")
+        if self.rvec is None:
+            logger.info("position vector not set yet - skipped!")
         return self.rvec
 
     def getRvecPBC(self, box = Vec3(1.0, 1.0, 1.0)):

@@ -34,22 +34,23 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#import os
-#import sys
-#import time
+import logging
+import sys
 
-from shapes.basics.globals import *
+import numpy as np
+
 from shapes.basics.functions import timing
+from shapes.basics.globals import TINY
 from shapes.ioports.iofiles import ioFile
-from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 from shapes.stage.protomoleculeset import MoleculeSet as MolSet
-#from shapes.stage.protomolecularsystem import MolecularSystem as MolSys
+from shapes.stage.protovector import Vec3
+
+logger = logging.getLogger("__main__")
 
 
 class groFile(ioFile):
-
     """
     Class **groFile(ioFile)** abstracts I/O operations on Gromacs files.
 
@@ -66,23 +67,28 @@ class groFile(ioFile):
     # AB: do not remove the commented out line below - it's for reference!
     # def __init__(self, fname: str, fmode='r', try_open=False):
     def __init__(self, *args, **keys):
-        super(groFile, self).__init__( *args, **keys)
-        if self._ext != '.gro':
-            print("{self.__class__.__name__}:: Wrong extension '" +
-                  self._ext + "' for GRO file '" + self._fname + "' - FULL STOP!!!")
+        super(groFile, self).__init__(*args, **keys)
+        if self._ext != ".gro":
+            logger.error(
+                f"Wrong extension '{self._ext}' for GRO file '{self._fname}"
+                "' - FULL STOP!!!"
+            )
             sys.exit(1)
         self._lnum = 0
         self._lfrm = 0
-        self._remark = ''
-        if self._fmode not in ['r','w','a']:
-            print(f"{self.__class__.__name__}.readInMols(): Oops! Unknown mode '{self._fmode}' "
-                  f"for file '{self._fname}' - FULL STOP!!!")
+        self._remark = ""
+        if self._fmode not in ["r", "w", "a"]:
+            logger.error(
+                f"Oops! Unknown mode '{self._fmode}' "
+                f"for file '{self._fname}' - FULL STOP!!!"
+            )
             sys.exit(1)
+
     # end of __init__()
 
     @timing
     def readInMolsTot(self, inp_data: dict = None, is_close: bool = True) -> None:
-    # def readInMolsTot(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
+    # def readInMolsTot(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
     #                   lenscale=1.0, is_close=True):
         # AB: read in all species from the entire .gro file
         # AB: here the entire .gro file is first read as a string into the memory
@@ -114,20 +120,25 @@ class groFile(ioFile):
             raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
 
         if not self.is_open():
-            self.open(fmode='r')
-            print(f"{self.__class__.__name__}.readInMolsTot(): Ready for reading GRO file '{self._fname}' ...")
+            self.open(fmode="r")
+            logger.debug(f"Ready for reading GRO file '{self._fname}' ...")
         if not self.is_rmode():
-            print(f"{self.__class__.__name__}.readInMolsTot(): Oops! Wrong mode '{self._fmode}' "
-                  f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!")
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"(file in rmode = {self._is_rmode}) for reading file "
+                f"'{self._fname}' - FULL STOP!!!"
+            )
             sys.exit(1)
 
-        print(f"{self.__class__.__name__}.readInMolsTot(): Reading GRO file '{self._fname}' "
-              f"from line # {str(self._lnum)} (file is_open = {self.is_open()})...", flush=True)
+        logger.info(
+            f"Reading GRO file '{self._fname}' "
+            f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
+        )
 
         fstr = self.read().split("\n")
 
         ierr = 0
-        nout = 1
+        # nout = 1
         nrems = 1
         mlast = 0
         matms = 0
@@ -140,26 +151,26 @@ class groFile(ioFile):
         resnp = "none"
         resnm = "none"
 
-        for line in fstr[:nrems+1]:
+        for line in fstr[: nrems + 1]:
             if self._lnum == 0:
                 self._remark = line.strip()
                 self._lnum += 1
-                print(f"{self.__class__.__name__}.readInMolsTot(): GRO title: '{self._remark}'\n", flush=True)
+                logger.debug(f"GRO title: '{self._remark}'\n")
                 rems.append(line)
                 continue
-            elif self._lnum < nrems+1:
+            elif self._lnum < nrems + 1:
                 self._lnum += 1
                 control = line.strip().split()
                 matms = int(control[0])
-                print(f"{self.__class__.__name__}.readInMolsTot(): Number of atoms to read: '{matms}'\n", flush=True)
+                logger.debug(f"Number of atoms to read: '{matms}'\n")
 
         # AB: helper lists for molecular species
         mnatm = []  # helper list of atom numbers per molecule
         molnm = []  # helper list of molecule names
         mnmol = []  # helper list of molecular species to be read in
 
-        nbeg = nrems+1;
-        nend = nbeg+matms
+        nbeg = nrems + 1
+        nend = nbeg + matms
         for line in fstr[nbeg:nend]:
             self._lnum += 1
             resip = resix
@@ -167,61 +178,62 @@ class groFile(ioFile):
             resnp = resnm
             resnm = line[5:10].strip()
 
-            # print(f"{self.__class__.__name__}.readInMolsTot(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
+            # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}\n")
 
             if resix != resip:
                 if resnm != resnp:
                     if nmols > 0:
                         # AB: assuming that the species is finished when resname changes
-                        print(f"{self.__class__.__name__}.readInMolsTot(): "
-                              f"In total {nmols + 1} '{resnp}' "
-                              f"molecule(s) of {natms} atom(s) found ... ",
-                              flush=True)
+                        logger.debug(
+                            f"In total {nmols + 1} '{resnp}' "
+                            f"molecule(s) of {natms} atom(s) found ... "
+                        )
                     if len(molnm) > 0 and resnm in molnm:
                         # AB: a previously encountered molecular species
                         mspec = molnm.index(resnm)
                         nmols = mnmol[mspec]
-                        print(f"{self.__class__.__name__}.readInMolsTot(): "
-                              f"WARNING: It's not a new species "
-                              f"- {len(mols)}, mspec = {mspec}, nmols = {nmols} "
-                              f"(check the molecule order in the input)",
-                              flush=True)
+                        logger.warning(
+                            f"It's not a new species "
+                            f"- {len(mols)}, mspec = {mspec}, nmols = {nmols} "
+                            f"(check the molecule order in the input)"
+                        )
                     else:
-                    # AB: a new molecular species encountered
-                        print(f"{self.__class__.__name__}.readInMolsTot(): "
-                              f"Adding new molecular species "
-                              f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}",
-                              flush=True)
+                        # AB: a new molecular species encountered
+                        logger.debug(
+                            f"Adding new molecular species "
+                            f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
+                        )
                         molnm.append(resnm)
                         if natms > 0:
                             mnatm.append(natms)
                         mnmol.append(nmols)
                         nmols = 0
                         mspec += 1
-                        mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
+                        mols.append(
+                            MolSet(mspec, 0, sname=resnm, stype="input")
+                        )
                 else:
                     # AB: a previously encountered and *active* molecular species
                     nmols += 1
 
-                mols[mspec-1].addItem(Molecule(nmols, resnm, 'input'))
+                mols[mspec - 1].addItem(Molecule(nmols, resnm, "input"))
                 mlast = len(mols[mspec - 1].items) - 1
                 mmols += 1
                 natms = 0
 
             natms += 1
 
-            #atmix = int(line[15:20].strip())
-            # print(f"{self.__class__.__name__}.readInMolsTot(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
-            #      ", atmid = "+str(atmix)+"\n")
+            # atmix = int(line[15:20].strip())
+            # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}, atnm = {atms[i]}, atmid = {atmix}\n")
 
             latm = line[20:].split()
-            # print(f"{self.__class__.__name__}.readInMolsTot(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+            # logger.debug(f"{self.__class__.__name__}.readInMolsTot(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
             #       ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
             atype = line[5:10].strip()
             aname = line[10:15].strip()
-            #aname, aindx = line[10:20].strip().split()
-            #aindx = line[15:20].strip()
+            # aname, aindx = line[10:20].strip().split()
+            # aindx = line[15:20].strip()
 
             mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                     arvec=lenscale*Vec3(float(latm[0]),
@@ -230,31 +242,32 @@ class groFile(ioFile):
 
             # AB: the outputs below were mostly for testing purposes
             # if nmols <= nout:
-            #     print(f"{self.__class__.__name__}.readInMolsTot(): "
+            #     logger.debug(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
             # elif nmols == nout+1 and natms < 2:
-            #     print(f"{self.__class__.__name__}.readInMolsTot(): "
+            #     logger.debug(f"{self.__class__.__name__}.readInMolsTot(): "
             #           f"More than {nout} '{resnm}' molecule(s) ... ")
-            #continue
+            # continue
 
         if mmols > 0:
-            mnmol[0] =  sum(mnmol[1:])
-            if natms > 0 :
+            mnmol[0] = sum(mnmol[1:])
+            if natms > 0:
                 mnatm.append(natms)
-                print(f"{self.__class__.__name__}.readInMolsTot(): "
-                      f"In total {nmols+1} '{resnp}' "
-                      f"of {natms} atom(s) found ... ",
-                      flush=True)
+                logger.debug(
+                    f"In total {nmols+1} '{resnp}' "
+                    f"of {natms} atom(s) found ... "
+                )
             natms = sum(mnatm)
 
-            print(f"\n{self.__class__.__name__}.readInMolsTot(): "
-                  f"Read-in Mmols = {str(mmols)}, "
-                  f"Matms = {str(mnatm)}, MolNames = {str(molnm)}",
-                  flush=True)
+            logger.debug(
+                f"Read-in Mmols = {str(mmols)}, "
+                f"Matms = {str(mnatm)}, MolNames = {str(molnm)}"
+            )
         else:
-            print(f"\n{self.__class__.__name__}.readInMolsTot(): "
-                  f"Read-in Mmols = {str(mmols)}, "
-                  f"no molecule found - FULL STOP!!!")
+            logger.error(
+                f"Read-in Mmols = {str(mmols)}, "
+                f"no molecule found - FULL STOP!!!"
+            )
             sys.exit(2)
 
         self._lnum += 1
@@ -268,18 +281,33 @@ class groFile(ioFile):
         # dims.append(float(ldims[2])*lenscale)
 
         # arrange for abnormal EOF handling
-        if self._lnum != nend+1:
+        if self._lnum != nend + 1:
             ierr = 1
-            print(f"\n{self.__class__.__name__}.readInMolsTot(): "
-                  f"Oops! Unexpected EOF or format in '{self._fname}' "
-                  f"(line {str(self._lnum+1)}) - FULL STOP!!!")
+            logger.error(
+                f"Oops! Unexpected EOF or format in '{self._fname}' "
+                f"(line {str(self._lnum+1)}) - FULL STOP!!!"
+            )
             sys.exit(4)
 
-        natms = len([a for mset in mols for mol in mset.items for a in mol.items])
+        natms = len(
+            [a for mset in mols for mol in mset.items for a in mol.items]
+        )
         if matms != natms:
-            print(f"\n{self.__class__.__name__}.readInMolsTot(): "
-                  f"Total number of atoms: {matms} =/= {natms} number of atoms kept...",
-                  flush=True)
+            logger.debug(
+                f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
+            )
+
+        cell.dims_from_vec(dims)
+        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+        #       f"=> proper: {cell.is_proper()}; "
+        #       f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+            #       f"=> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+
+        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
 
         cell.dims_from_vec(dims)
         # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
@@ -295,12 +323,10 @@ class groFile(ioFile):
 
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
-            print(f"{self.__class__.__name__}.readInMolsTot(): "
-                  f"File '{self._fname}' successfully read: "
-                  f"lines = {self._lnum}, "
-                  f"natms = {natms} / {matms}, "
-                  f"frame = {self._lfrm}\n",
-                  flush=True)
+            logger.info(
+                f"File '{self._fname}' successfully read: lines = {self._lnum}, "
+                f"natms = {natms} / {matms}, frame = {self._lfrm}\n"
+            )
         if is_close:
             self.close()
         return (ierr == 0)
@@ -340,37 +366,38 @@ class groFile(ioFile):
             raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
 
         if not self.is_open():
-            self.open(fmode='r')
-            print(f"{self.__class__.__name__}.readInMols(): "
-                  f"Ready for reading GRO file '{self._fname}' ...")
+            self.open(fmode="r")
+            logger.debug(f"Ready for reading GRO file '{self._fname}' ...")
         if not self.is_rmode():
-            print(f"{self.__class__.__name__}.readInMols(): "
-                  f"Oops! Wrong mode '{self._fmode}' "
-                  f"(file in rmode = {self._is_rmode}) "
-                  f"for reading file '{self._fname}' - FULL STOP!!!")
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"(file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
+        if self._fio is None:
+            logger.error("_fio attribute was not defined")
             sys.exit(1)
 
-        print(f"{self.__class__.__name__}.readInMols(): "
-              f"Reading GRO file '{self._fname}' "
-              f"from line # {str(self._lnum)} "
-              f"(file is_open = {self.is_open()})...",
-              flush=True)
+        logger.info(
+            f"Reading GRO file '{self._fname}' "
+            f"from line # {str(self._lnum)} "
+            f"(file is_open = {self.is_open()})..."
+        )
 
         if self._lnum == 0:
             line = self._fio.readline().strip()
             self._remark = line
             self._lnum += 1
-            print(f"{self.__class__.__name__}.readInMols(): "
-                  f"GRO title: '{self._remark}'\n",
-                  flush=True)
+            logger.debug(f"GRO title: '{self._remark}'\n")
             rems.append(line)
         line = self._fio.readline().strip()
         self._lnum += 1
         control = line.split()
         matms = int(control[0])
 
-        ierr  = 0
-        nout  = 1
+        ierr = 0
+        # nout = 1
         nrems = 1
         natms = 0
         mmols = 0
@@ -382,7 +409,7 @@ class groFile(ioFile):
         resnm = "none"
 
         resname = resnames[0]
-        resid   = resids[0]
+        # resid = resids[0]
 
         # AB: helper lists for molecular species
         mnatm = []  # helper list of atom numbers per molecule
@@ -393,7 +420,7 @@ class groFile(ioFile):
         if self._lnum == nrems + 1:
             is_molin = False
             mlast = 0
-            for i in range(matms):
+            for _ in range(matms):
                 # do not lstrip here - relying on field widths in GRO files!
                 line = self._fio.readline().rstrip()
                 if not line:  # or len(line.split())!=4 :
@@ -404,15 +431,18 @@ class groFile(ioFile):
                 resix = int(line[0:5].strip())
                 resnp = resnm
                 resnm = line[5:10].strip()
-                is_another = (resnm != resnp)
+                is_another = resnm != resnp
 
-                # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
+                # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
 
                 if is_another or resix != resip:
                     # another molecule / residue found in input
-                    #is_molin = ((resnm in resnames or resname == 'ANY') or resix in resids) \
-                    is_molin = resnm in resnames or resname == 'ALL' or \
-                               (resname == 'ANY' and resix in resids)
+                    # is_molin = ((resnm in resnames or resname == 'ANY') or resix in resids) \
+                    is_molin = (
+                        resnm in resnames
+                        or resname == "ALL"
+                        or (resname == "ANY" and resix in resids)
+                    )
 
                     if is_molin:
 
@@ -420,18 +450,16 @@ class groFile(ioFile):
                         # AB: a species with a name different from the previous one
 
                             if nmols > 0:
-                                print(f"{self.__class__.__name__}.readInMols(): "
-                                      f"In total {nmols + 1} '{resnp}' "
-                                      f"molecule(s) of {natms} atom(s) found ... ")
-
+                                logger.info(f"In total {nmols + 1} '{resnp}' molecule(s)"
+                                            f" of {natms} atom(s) found ... ")
                             if len(molnm) > 0 and resnm in molnm:
                                 # AB: a previously encountered molecular species
                                 mspec = molnm.index(resnm)
                                 nmols = mnmol[mspec]
-                                print(f"{self.__class__.__name__}.readInMols(): "
-                                      f"It's not a new species "
-                                      f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}",
-                                      flush=True)
+                                logger.debug(
+                                    f"It's not a new species "
+                                    f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}"
+                                )
                             else:
                             # AB: another molecular species encountered
                                 molnm.append(resnm)
@@ -442,14 +470,16 @@ class groFile(ioFile):
                                 nmols = 0
                                 mspec += 1
                                 mols.append(MolSet(mspec, 0, sname=resnm, stype='input'))
-                                print(f"{self.__class__.__name__}.readInMols(): "
-                                      f"Adding new molecular species "
-                                      f"- {len(mols)}, mspec = {mspec}, nmols = {nmols}",
-                                      flush=True)
+                                logger.info(
+                                    f"Adding new molecular species - {len(mols)}, "
+                                    f"mspec = {mspec}, nmols = {nmols}"
+                                )
                         else:
                             nmols += 1
-                        mols[mspec-1].addItem(Molecule(nmols, resnm, 'input'))
-                        mlast  = len(mols[mspec-1].items)-1
+                        mols[mspec - 1].addItem(
+                            Molecule(nmols, resnm, "input")
+                        )
+                        mlast = len(mols[mspec - 1].items) - 1
                         mmols += 1
 
                     # if is_another and natms > 0:
@@ -464,18 +494,18 @@ class groFile(ioFile):
                 if is_molin:
                     natms += 1
 
-                    #atmix = int(line[15:20].lstrip().rstrip())
-                    # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    # atmix = int(line[15:20].lstrip().rstrip())
+                    # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", atmid = "+str(atmix)+"\n")
 
                     latm = line[20:].split()
-                    # print(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
                     #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
 
                     atype = resnm  # line[5:10].strip()
                     aname = line[10:15].strip()
-                    #aname, aindx = line[10:20].strip().split()
-                    #aindx = line[15:20].strip()
+                    # aname, aindx = line[10:20].strip().split()
+                    # aindx = line[15:20].strip()
 
                     mols[mspec-1].items[mlast].addItem(Atom(aname, atype, aindx=natms,
                                                             arvec=lenscale*Vec3(float(latm[0]),
@@ -484,32 +514,32 @@ class groFile(ioFile):
 
                     # AB: the outputs below were mostly for testing purposes
                     # if nmols <= nout:
-                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #     logger.debug(f"{self.__class__.__name__}.readInMols(): "
                     #           f"{mols[mspec-1].items[mlast].items[len(mols[mspec-1].items[mlast].items)-1]}")
                     # elif nmols == nout+1 and natms < 2:
-                    #     print(f"{self.__class__.__name__}.readInMols(): "
+                    #     logger.debug(f"{self.__class__.__name__}.readInMols(): "
                     #           f"More than {nout} '{resnm}' molecule(s) ... ")
 
             if mmols > 0:
-                mnmol[0] =  sum(mnmol[1:])
-                if natms > 0 :
+                mnmol[0] = sum(mnmol[1:])
+                if natms > 0:
                     mnatm.append(natms)
-                    print(f"{self.__class__.__name__}.readInMols(): "
-                          f"In total {nmols+1} '{resnp}' "
-                          f"molecule(s) of {natms} atom(s) found ... ",
-                          flush=True)
+                    logger.debug(
+                        f"In total {nmols+1} '{resnp}' molecule(s) of {natms} atom(s) "
+                        "found ... "
+                    )
                 natms = sum(mnatm)
 
-                print(f"\n{self.__class__.__name__}.readInMols(): "
-                      f"Read-in Mmols = {str(mmols)}, "
-                      f"Matms = {mnatm}, MolNames = {str(molnm)}",
-                      #f"Matms = {str(mnatm)}, MolNames = {str(molnm)}",
-                      flush=True)
+                logger.debug(
+                    f"Read-in Mmols = {str(mmols)}, "
+                    f"Matms = {mnatm}, MolNames = {molnm}"
+                )
             else:
-                print(f"\n{self.__class__.__name__}.readInMols(): "
-                      f"Read-in Mmols = {str(mmols)}, "
-                      f"no molecule '{resname}' with resid "
-                      f"in {str(resids)} found - FULL STOP!!!")
+                logger.error(
+                    f"Read-in Mmols = {str(mmols)}, "
+                    f"no molecule '{resname}' with resid "
+                    f"in {resids} found - FULL STOP!!!"
+                )
                 sys.exit(2)
 
             line = self._fio.readline().rstrip()
@@ -524,25 +554,41 @@ class groFile(ioFile):
             # arrange for abnormal EOF handling
             if self._lnum != nrems + matms + 1:
                 ierr = 1
-                print(f"\n{self.__class__.__name__}.readInMols(): "
-                      f"Oops! Unexpected EOF or format in '{self._fname}' "
-                      f"(line {str(self._lnum + 1)}) - FULL STOP!!!")
+                logger.error(
+                    f"Oops! Unexpected EOF or format in '{self._fname}' "
+                    f"(line {self._lnum + 1}) - FULL STOP!!!"
+                )
                 sys.exit(4)
         else:
             ierr = 1
-            print(f"\n{self.__class__.__name__}.readInMols(): "
-                  f"Oops! Unexpected EOF or empty line in '{self._fname}' "
-                  f"(line {str(self._lnum + 1)}) - FULL STOP!!!")
+            logger.error(
+                f"Oops! Unexpected EOF or empty line in '{self._fname}' "
+                f"(line {self._lnum + 1}) - FULL STOP!!!"
+            )
             sys.exit(4)
 
-        natms = len([a for mset in mols  for mol in mset.items for a in mol.items])
+        natms = len(
+            [a for mset in mols for mol in mset.items for a in mol.items]
+        )
         if matms != natms:
-            print(f"\n{self.__class__.__name__}.readInMols(): "
-                  f"Total number of atoms: {matms} =/= {natms} number of atoms kept...",
-                  flush=True)
-            #print(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            logger.debug(
+                f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
+            )
+            # logger.error(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
             #      f" - FULL STOP!!!")
-            #sys.exit(4)
+            # sys.exit(4)
+
+        cell.dims_from_vec(dims)
+        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+        #       f"=> proper: {cell.is_proper()}; "
+        #       f"ortho: {cell.is_orthorhombic()}")
+        if not cell.is_proper():
+            cell.angs_from_vec(Vec3(90.0,90.0,90.0))
+            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
+            #       f"=> proper: {cell.is_proper()}; "
+            #       f"ortho: {cell.is_orthorhombic()}")
+
+        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
 
         cell.dims_from_vec(dims)
         # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
@@ -558,20 +604,21 @@ class groFile(ioFile):
 
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
-            print(f"{self.__class__.__name__}.readInMols(): "
-                  f"File '{self._fname}' successfully read: "
-                  f"lines = {self._lnum}, "
-                  f"natms = {natms} / {matms}, "
-                  f"frame = {self._lfrm}\n",
-                  flush=True)
-
+            logger.info(
+                f"File '{self._fname}' successfully read: lines = {self._lnum}, "
+                f"natms = {natms} / {matms}, frame = {self._lfrm}\n"
+            )
+            # logger.debug(f"{self.__class__.__name__}.readInMols(): "
+            #       f"File '{self._fname}' successfully read: "
+            #       f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
+            #       flush=True)
         if is_close:
             self.close()
         return (ierr == 0)
     # end of readInMols()
 
     @timing
-    # def writeOutMols(self, rems: str = None, dims: list or Vec3 or np.ndarray = None,
+    # def writeOutMols(self, rems: str = None, dims: list | Vec3 or np.ndarray = None,
     #                  mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
 
@@ -602,24 +649,35 @@ class groFile(ioFile):
             raise TypeError(f"Invalid type for 'mols' list ; {type(mols)}")
 
         if not self._is_open:
-            self.open(fmode='w')
-            print(f"{self.__class__.__name__}.writeOutMols(): Ready for writing GRO file '{self._fname}' ...")
+            self.open(fmode="w")
+            logger.debug(f"Ready for writing GRO file '{self._fname}' ...")
         if not self._is_wmode:
-            print(f"{self.__class__.__name__}.writeOutMols(): Oops! Wrong mode '{self._fmode}' "
-                  f"for writing file '{self._fname}' - FULL STOP!!!")
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' "
+                f"for writing file '{self._fname}' - FULL STOP!!!"
+            )
+            sys.exit(1)
+        if self._fio is None:
+            logger.error("_fio attribute was not defined")
             sys.exit(1)
 
-        imols = len(mols)                    # mnmol[0] - number of molecule types / sets of unique molecules
-        mmols = sum(len(ms) for ms in mols)  # mnmol[len(mnmol) - 1] - total number of molecules in all sets
+        imols = len(
+            mols
+        )  # mnmol[0] - number of molecule types / sets of unique molecules
+        mmols = sum(
+            len(ms) for ms in mols
+        )  # mnmol[len(mnmol) - 1] - total number of molecules in all sets
 
         nout = 0  # total number of atoms to output
         for mts in mols:
             for mol in mts:
                 nout += len(mol)
 
-        print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
-              f"from line # {str(self._lnum)} with {nout} atoms in total ...")
-        # print(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
+        logger.info(
+            f"Writing GRO file '{self._fname}' "
+            f"from line # {str(self._lnum)} with {nout} atoms in total ..."
+        )
+        # logger.debug(f"{self.__class__.__name__}.writeOutMols(): Writing GRO file '{self._fname}' "
         #       f"from line # {str(self._lnum)} for species {mols} - {nout} atoms in total ...")
 
         odims = Vec3()
@@ -631,18 +689,19 @@ class groFile(ioFile):
         hdims  = odims*0.5
         ierr  = 0
         nlines = 0
-        natms  = 0
-        resid  = 0
+        natms = 0
+        resid = 0
         is_fin = False
         for m in range(imols):
-            nmols = len(mols[m])         # number of molecules of type / in set m
+            nmols = len(mols[m])  # number of molecules of type / in set m
             for k in range(nmols):
-                resnm = mols[m][k].name  # molnm[m] - name of molecules of type m / in set m
+                resnm = mols[m][
+                    k
+                ].name  # molnm[m] - name of molecules of type m / in set m
                 resid += 1
                 if resid == 1:
-                    print(f"{self.__class__.__name__}.writeOutMols(): "
-                          f"Writing molecule '{str(resid)+resnm}' "
-                          f"into GRO file '{self._fname}' ...")
+                    logger.debug(f"Writing molecule '{str(resid)+resnm}' "
+                                 f"into GRO file '{self._fname}' ...")
                     self._fio.write(rems + "\n")
                     self._fio.write(str(nout) + "\n")
                     nlines += 2
@@ -652,15 +711,14 @@ class groFile(ioFile):
                      (resid < 10000 and resid % 1000 == 0) or
                      (resid < 100000 and resid % 10000 == 0) or
                      (resid % 100000 == 0) or resid == mmols):
-                     print(f"{self.__class__.__name__}.writeOutMols(): "
-                           f"Appending molecule '{str(resid)+resnm}' "
-                           f"to file '" + self._fname + "' ...")
+                    logger.debug(f"Appending molecule '{str(resid)+resnm}' "
+                                 f"to file '{self._fname}' ...")
 
                 matms = len(mols[m][k])
                 for i in range(matms):
                     nlines += 1
                     natms += 1
-                    #iprn = natms % 100000
+                    # iprn = natms % 100000
 
                     # rvec = mols[m][k][i].rvec*lenscale + hdims
                     # round tiny negative coordinates up to zero and avoid printing -0.0
@@ -672,7 +730,7 @@ class groFile(ioFile):
 
                     self._fio.write(line + "\n")
 
-                    # print("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
+                    # logger.debug("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
                     #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
 
                 if resid == mmols:
@@ -681,22 +739,26 @@ class groFile(ioFile):
                     is_fin = True
 
         if ierr == 0 and is_fin:
-            print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' "
-                  f"successfully written: lines = {nlines}, "
-                  f"nmols = {resid}, "
-                  f"natms = {natms} / {nout}\n")
+            logger.debug(
+                f"File '{self._fname}' "
+                f"successfully written: lines = {nlines}, "
+                f"nmols = {resid}, "
+                f"natms = {natms} / {nout}\n"
+            )
         self.close()
-        return (ierr == 0)
+        return ierr == 0
+
     # end of writeOutMols()
 
     def close(self):
         super(groFile, self).close()
         self._lnum = 0
         self._lfrm = 0
-        self._remark = ''
-        #print(f"{self.__class__.__name__}.writeOutMols(): File '{self._fname}' closed")
+        self._remark = ""
+        # logger.debug(f"File '{self._fname}' closed")
 
     def __del__(self):
         self.close()
+
 
 # end of Class groFile

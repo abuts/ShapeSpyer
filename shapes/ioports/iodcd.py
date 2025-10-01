@@ -39,17 +39,17 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 
-import textwrap
+import os
+import struct
+import warnings
+import numpy as np
+import logging
+
+from typing import BinaryIO
+from dataclasses import dataclass
 
 from shapes.basics.globals import *
 from shapes.ioports.iofiles import ioFile
-from dataclasses import dataclass
-from typing import BinaryIO, Tuple, List, Optional, Union
-import struct
-import numpy as np
-#import numpy.typing as npt
-import warnings
-import os
 
 
 @dataclass
@@ -114,9 +114,8 @@ class DCDFile(ioFile):
         super(DCDFile, self).__init__(*args, **keys)
 
         self._number_of_atoms: int = 0
-        #self._frames: List[Tuple[CellParameters, npt.NDArray]] = []
-        self._frames: List[Tuple[CellParameters, np.ndarray]] = []
-        self._is_big_endian: Optional[bool] = None
+        self._frames: list[tuple[CellParameters, np.ndarray]] = []
+        self._is_big_endian: bool | None = None
         self._lnum = 0
         self.input_file = None
 
@@ -127,20 +126,16 @@ class DCDFile(ioFile):
             DCDFile._warning_shown = True
 
         if self._ext != ".dcd":
-            print(
-                f"{self.__class__.__name__}:: Wrong extension '{self._ext}' for DCD file '{self._fname}' - FULL STOP!!!"
-            )
+            logger.error(f"Wrong extension '{self._ext}' for DCD file '{self._fname}' - "
+                         "FULL STOP!!!")
             sys.exit(1)
 
         if self._fmode not in ["r", "w", "a"]:
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Oops! Unknown mode '{self._fmode}' "
-                f"for file '{self._fname}' - FULL STOP!!!"
-            )
+            logger.error(f"Oops! Unknown mode '{self._fmode}' "
+                         f"for file '{self._fname}' - FULL STOP!!!")
             sys.exit(1)
 
         self.read_trajectory()
-
     # end of __init__()
 
     def get_frame_volume(self, frame_idx: int) -> float:
@@ -270,7 +265,6 @@ class DCDFile(ioFile):
         print(f"Minimum x-coordinate: {bounds['x_min']:.3f}")
         print(f"Minimum y-coordinate: {bounds['y_min']:.3f}")
         print(f"Minimum z-coordinate: {bounds['z_min']:.3f}")
-
     # end of print_frame_details()
 
     def print_trajectory_statistics(self) -> None:
@@ -285,22 +279,18 @@ class DCDFile(ioFile):
         print(f"Standard deviation: {vol_stats['std']:.2f}")
         print(f"Minimum volume: {vol_stats['min']:.2f}")
         print(f"Maximum volume: {vol_stats['max']:.2f}")
-
     # end of print_trajectory_statistics()
 
     @property
     def number_of_atoms(self) -> int:
         """Get the number of atoms in the system."""
         return self._number_of_atoms
-
     # end of number_of_atoms
 
     @property
-    #def frames(self) -> List[Tuple[CellParameters, npt.NDArray]]:
-    def frames(self) -> List[Tuple[CellParameters, np.ndarray]]:
+    def frames(self) -> list[tuple[CellParameters, np.ndarray]]:
         """Get the trajectory frames data."""
         return self._frames
-
     # end of frames
 
     @property
@@ -309,33 +299,29 @@ class DCDFile(ioFile):
         if self._is_big_endian is None:
             self._is_big_endian = not self._check_endianness()
         return self._is_big_endian
-
     # end of is_big_endian
 
     def read_trajectory(self) -> None:
         """Read and process the entire DCD trajectory file."""
         if not self.is_open():
             self.open(fmode="r")
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Ready for reading DCD file '{self._fname}' ..."
-            )
+            logger.info(f"Ready for reading DCD file '{self._fname}' ...")
 
         if not self.is_rmode():
-            print(
-                f"{self.__class__.__name__}.read_trajectory(): Oops! Wrong mode '{self._fmode}' "
-                f"(file in rmode = {self._is_rmode}) for reading file '{self._fname}' - FULL STOP!!!"
+            logger.error(
+                f"Oops! Wrong mode '{self._fmode}' (file in rmode = {self._is_rmode}) "
+                f"for reading file '{self._fname}' - FULL STOP!!!"
             )
             sys.exit(1)
 
-        print(
-            f"{self.__class__.__name__}.read_trajectory(): Reading DCD file '{self._fname}' "
+        logger.info(
+            f"Reading DCD file '{self._fname}' "
             f"from line # {str(self._lnum)} (file is_open = {self.is_open()})..."
         )
 
         with open(self._fname, "rb") as self.input_file:
             self._read_header()
             self._read_frames()
-
     # end of read_trajectory()
 
     def _read_header(self) -> None:
@@ -360,7 +346,6 @@ class DCDFile(ioFile):
         self._number_of_atoms = int(
             atoms_data[0] if isinstance(atoms_data, tuple) else atoms_data
         )
-
     # end of _read_header()
 
     def _read_frames(self) -> None:
@@ -375,16 +360,13 @@ class DCDFile(ioFile):
         for _ in range(num_frames):
             cell_params, coordinates = self._read_frame()
             self._frames.append((cell_params, coordinates))
-
     # end of _read_frames()
 
-    #def _read_frame(self) -> Tuple[CellParameters, npt.NDArray]:
-    def _read_frame(self) -> Tuple[CellParameters, np.ndarray]:
+    def _read_frame(self) -> tuple[CellParameters, np.ndarray]:
         """Read a single trajectory frame."""
         cell_params = self._read_cell_parameters()
         coordinates = self._read_coordinates()
         return cell_params, coordinates
-
     # end of _read_frame()
 
     def _read_cell_parameters(self) -> CellParameters:
@@ -420,7 +402,6 @@ class DCDFile(ioFile):
             coords[i] = data
 
         return coords.T  # Return in shape (num_atoms, 3)
-
     # end of _read_coordinates()
 
     def _check_endianness(self) -> bool:
@@ -428,7 +409,6 @@ class DCDFile(ioFile):
         with open(self._fname, "rb") as f:
             value = struct.unpack("<i", f.read(4))[0]
         return value == DCDConstants.EXPECTED_ENDIAN_VALUE
-
     # end of _check_endianness()
 
     def _calculate_frame_size(self) -> int:
@@ -439,7 +419,6 @@ class DCDFile(ioFile):
             * DCDConstants.BYTES_PER_FLOAT
             + DCDConstants.CELL_RECORD_SIZE
         )
-
     # end of _calculate_frame_size()
 
     def _calculate_header_size(self) -> int:
@@ -454,7 +433,7 @@ class DCDFile(ioFile):
 
     def _fort_read_bin(
         self, input_file: BinaryIO, format_string: str
-    ) -> Tuple[Union[tuple, np.ndarray], int, int]:
+    ) -> tuple[tuple | np.ndarray, int, int]:
         """
         Read binary data from a Fortran-style record.
 
@@ -534,14 +513,15 @@ class DCDFile(ioFile):
             )
 
         return data, record_length, 0
-
     # end of _fort_read_bin()
 
 # end of class DCDFile
 
+
 def _format_warning_message() -> str:
+    from textwrap import dedent
     """Format the beta warning message."""
-    return textwrap.dedent(
+    return dedent(
         """
     ⚠️  BETA SOFTWARE WARNING - DCD READER  ⚠️
     =========================================
@@ -572,5 +552,4 @@ def _format_warning_message() -> str:
         warnings.filterwarnings('ignore', category=DCDFileWarning)
     """
     )
-
     # end of _format_warning_message()

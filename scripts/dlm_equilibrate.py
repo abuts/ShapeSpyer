@@ -85,6 +85,7 @@ from pathlib import Path
 from datetime import datetime
 from tqdm import tqdm
 import os
+import logging
 import sys
 import subprocess
 import shutil
@@ -98,6 +99,9 @@ from statistics import mode
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 @timing
@@ -157,7 +161,7 @@ def read_config(filename):
         nsyst = (len(content) - headersize) // (levcfg+2)
     
         if nbeads>0 and nbeads!=nsyst:
-            print("WARNING: Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
+            logger.warning("Mismatch in reported number of particles - {0:d} != {1:d}".format(nbeads, nsyst))
     
     # read in particle data
     
@@ -198,7 +202,7 @@ def read_config(filename):
             dimz = L[2]
 
     except FileNotFoundError:
-        print("ERROR: Cannot open CONFIG file")
+        logger.error("Cannot open CONFIG file")
     
     return calcname, dimx, dimy, dimz
     
@@ -255,7 +259,7 @@ def read_export_prepare(filename,byteswap):
         fr.close()
     
     except OSError:
-        print("ERROR: Cannot open export file")
+        logger.info("Cannot open export file")
 
     return bo, ri, rd, intsize, realsize, nsyst, nusyst
 
@@ -535,7 +539,7 @@ def read_field(filename):
 
 
     except FileNotFoundError:
-        print("ERROR: Cannot open FIELD file")
+        logger.error("Cannot open FIELD file")
 
     return speciesprop, moleculeprop, interactprop
 
@@ -756,10 +760,11 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
+    configure_logging()
 
-    print("\nDL_MESO_DPD System Equilibration")
-    print("================================")
-    print("\nEquilibrating a newly-created DPD simulation using DL_MESO\n")
+    logger.info("DL_MESO_DPD System Equilibration\n"
+                "================================\n"
+                "Equilibrating a newly-created DPD simulation using DL_MESO\n")
 
     args = docopt(__doc__)
     solvate = args["--in"]
@@ -774,27 +779,27 @@ def main():
     restart = False
     if args["--restart"]:
         if not os.path.isdir(equil) or not os.path.isfile(equil+"/CONFIG") or not os.path.isfile(equil+"/FIELD") or not os.path.isfile(equil+"/CONTROL"):
-            print("WARNING: No simulation run directory ({0:s}) or input files found!".format(equil))
-            print("         Will continue as though running a new calculation")
+            logger.warning("No simulation run directory ({0:s}) or input files found!".format(equil))
+            logger.info("         Will continue as though running a new calculation")
         elif not os.path.isfile(equil+"/OUTPUT") or not os.path.isfile(equil+"/export") or not os.path.isfile(equil+"/REVIVE"):
-            print("WARNING: Missing simulation run output files required for restart in directory ({0:s})!".format(equil))
-            print("         Will continue as though running a new calculation")
+            logger.warning("Missing simulation run output files required for restart in directory ({0:s})!".format(equil))
+            logger.info("         Will continue as though running a new calculation")
         else:
         # get information about previous calculation from OUTPUT file
         # before renaming to avoid overwriting
             _, startrun, startstep, termstep, numstep, terminate, datanames = read_output_prepare(equil+"/OUTPUT")
             rundata, _, _, _ = read_output_run(equil+"/OUTPUT", startrun, terminate)
             if startrun<0 or len(rundata)<1:
-                print("WARNING: Previously attempted simulation in directory {0:s} did not start!".format(equil))
-                print("         Will continue as though running a new calculation")
+                logger.warning("Previously attempted simulation in directory {0:s} did not start!".format(equil))
+                logger.info("         Will continue as though running a new calculation")
             elif not terminate:
                 laststep = int(rundata[-1][0])
                 restart = True
-                print("Restarting simulation previously terminated unexpectedly after timestep {0:d}".format(laststep))
-                print("(assuming simulation will restart from timestep {0:d})".format((laststep//1000)*1000))
+                logger.info("Restarting simulation previously terminated unexpectedly after timestep {0:d}".format(laststep))
+                logger.info("(assuming simulation will restart from timestep {0:d})".format((laststep//1000)*1000))
             else:
                 restart = True
-                print("Restarting simulation previously terminated expectedly at timestep {0:d}".format(termstep))
+                logger.info("Restarting simulation previously terminated expectedly at timestep {0:d}".format(termstep))
             if restart:
                 renamed = False
                 numrestart = 0
@@ -842,9 +847,9 @@ def main():
             elif interactprop[i][2][0:4] == 'gmdp' :
                 rcut = max(rcut, interactprop[i][7])
     except FileNotFoundError:
-        print("ERROR: Cannot open/find FIELD file")
+        logger.error("Cannot open/find FIELD file")
     
-    print("Found bead species, molecule and interaction data in file: {0:s}".format(fin))
+    logger.info("Found bead species, molecule and interaction data in file: {0:s}".format(fin))
 
     # now read in simulation box size from CONFIG file:
     # get hold of volume for density calculation and,
@@ -854,9 +859,9 @@ def main():
     try:
         calcname, dimx, dimy, dimz = read_config(cin)
     except FileNotFoundError:
-        print("ERROR: Cannot open/find CONFIG file")
+        logger.error("Cannot open/find CONFIG file")
 
-    print("Found system configuration in file: {0:s}".format(cin))
+    logger.info("Found system configuration in file: {0:s}".format(cin))
 
     rho = float(numbeads) / (dimx*dimy*dimz)
     if charged:
@@ -978,8 +983,7 @@ def main():
     
     # launch DL_MESO_DPD to carry out calculation
 
-    print("\nRunning DL_MESO_DPD")
-    print("-------------------\n")
+    logger.info("Running DL_MESO_DPD\n-------------------\n")
     
     maxthreads = psutil.cpu_count()
     maxcores = psutil.cpu_count(logical=False)
@@ -987,15 +991,15 @@ def main():
 
     command = str(Path(args["--dlmeso"]).resolve()) if args["--dlmeso"] != None else None
     if command==None: 
-        print("ERROR: No DL_MESO_DPD (dpd.exe) executable given - need to compile code first!")
-        print("(Run DL_MESO_DPD in {0:s} directory to equilibrate system.)".format(currentdir+"/"+equil))
+        logger.error("No DL_MESO_DPD (dpd.exe) executable given - need to compile code first!")
+        logger.info("(Run DL_MESO_DPD in {0:s} directory to equilibrate system.)".format(currentdir+"/"+equil))
     elif not os.path.isfile(command):
-        print("ERROR: No DL_MESO_DPD (dpd.exe) executable found at {0:s}}!".format(command))
-        print("(Run DL_MESO_DPD in {0:s} directory to equilibrate system.)".format(currentdir+"/"+equil))
+        logger.error("No DL_MESO_DPD (dpd.exe) executable found at {0:s}}!".format(command))
+        logger.info("(Run DL_MESO_DPD in {0:s} directory to equilibrate system.)".format(currentdir+"/"+equil))
     else:
-        print("DL_MESO_DPD executable provided: {0:s}".format(command))
+        logger.info("DL_MESO_DPD executable provided: {0:s}".format(command))
         numcore = int(args["--numcore"])
-        print("Number of cores requested = {0:d}, maximum number of cores (threads) available = {1:d} ({2:d})".format(numcore, maxcores, maxthreads))
+        logger.info("Number of cores requested = {0:d}, maximum number of cores (threads) available = {1:d} ({2:d})".format(numcore, maxcores, maxthreads))
         if numcore>maxthreads:
         # safe default to refuse to oversubscribe (run on more cores than available):
         # could be overridden with mpirun command-line options or system settings by
@@ -1014,9 +1018,9 @@ def main():
             rundlmeso = command
         dlmesorun = subprocess.Popen(rundlmeso, shell=True, cwd=equil)
         if numcore==1:
-            print("Running DL_MESO_DPD simulation on one core ... starting at {0:s}\n".format(datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Running DL_MESO_DPD simulation on one core ... starting at {0:s}\n".format(datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
         else:
-            print("Running DL_MESO_DPD simulation on {0:d} cores ... starting at {1:s}\n".format(numcore, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Running DL_MESO_DPD simulation on {0:d} cores ... starting at {1:s}\n".format(numcore, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
         terminate = False
         output_file = False
         names_avail = False
@@ -1062,12 +1066,12 @@ def main():
         # write message depending on how much of the simulation
         # DL_MESO_DPD was able to complete
         if not terminate and stepnumber<numsteps:
-            print("DL_MESO_DPD not started or prematurely closed down: check screen and {0:s} for more details".format(equil+"/OUTPUT"))
+            logger.info("DL_MESO_DPD not started or prematurely closed down: check screen and {0:s} for more details".format(equil+"/OUTPUT"))
         elif stepnumber<numsteps:
-            print("DL_MESO_DPD closed down early after {0:d} timesteps ({1:f} seconds at {2:s})".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
-            print("Will need to restart simulation to complete equilibration (use '--restart' option)")
+            logger.info("DL_MESO_DPD closed down early after {0:d} timesteps ({1:f} seconds at {2:s})".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Will need to restart simulation to complete equilibration (use '--restart' option)")
         else:
-            print("Finished DL_MESO_DPD simulation after {0:d} timesteps ({1:f} seconds at {2:s}):\n".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+            logger.info("Finished DL_MESO_DPD simulation after {0:d} timesteps ({1:f} seconds at {2:s}):\n".format(numsteps, simtime, datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
 
         # print out/plot/visualise information if any obtainable from OUTPUT file (and export file)
         if stepnumber>0:
@@ -1079,17 +1083,17 @@ def main():
             pe_total_fl = float(fluctuations[pe_total_name])
             pe_total_init = float(rundata[0,2+pe_total_name])
             pe_total_final = float(rundata[-1,2+pe_total_name])
-            print("Potential energy = {0:.2f} +/- {1:.2f} kJ/mol (initial value: {2:.2f} kJ/mol, final value: {3:.2f} kJ/mol)".format(pe_total_av*pe_scale, pe_total_fl*pe_scale, pe_total_init*pe_scale, pe_total_final*pe_scale))
+            logger.info("Potential energy = {0:.2f} +/- {1:.2f} kJ/mol (initial value: {2:.2f} kJ/mol, final value: {3:.2f} kJ/mol)".format(pe_total_av*pe_scale, pe_total_fl*pe_scale, pe_total_init*pe_scale, pe_total_final*pe_scale))
             pressure_av = float(averages[pressure_name])
             pressure_fl = float(fluctuations[pressure_name])
             pressure_init = float(rundata[0,2+pressure_name])
             pressure_final = float(rundata[-1,2+pressure_name])
-            print("Pressure = {0:.2f} +/- {1:.2f} MPa (initial value: {2:.2f} MPa, final value: {3:.2f} MPa)".format(pressure_av*pressure_scale, pressure_fl*pressure_scale, pressure_init*pressure_scale, pressure_final*pressure_scale))
+            logger.info("Pressure = {0:.2f} +/- {1:.2f} MPa (initial value: {2:.2f} MPa, final value: {3:.2f} MPa)".format(pressure_av*pressure_scale, pressure_fl*pressure_scale, pressure_init*pressure_scale, pressure_final*pressure_scale))
             temperature_av = float(averages[temperature_name])
             temperature_fl = float(fluctuations[temperature_name])
             temperature_init = float(rundata[0,2+temperature_name])
             temperature_final = float(rundata[-1,2+temperature_name])
-            print("Temperature = {0:.2f} +/- {1:.2f} K (initial value: {2:.2f} K, final value: {3:.2f} K)\n".format(temperature_av*temperature_scale, temperature_fl*temperature_scale, temperature_init*temperature_scale, temperature_final*temperature_scale))
+            logger.info("Temperature = {0:.2f} +/- {1:.2f} K (initial value: {2:.2f} K, final value: {3:.2f} K)\n".format(temperature_av*temperature_scale, temperature_fl*temperature_scale, temperature_init*temperature_scale, temperature_final*temperature_scale))
 
             # if requested, plot time progressions of potential energy,
             # pressure and temperature as graphs in PDF files
@@ -1109,7 +1113,7 @@ def main():
                 plt.legend()
                 plt.savefig(equil+'/potentialenergy.pdf')
                 plt.close()
-                print("Saved potential energy plot in {0:s}".format(equil+"/potentialenergy.pdf"))
+                logger.info("Saved potential energy plot in {0:s}".format(equil+"/potentialenergy.pdf"))
                 plt.scatter(xtime, ypress, marker='.', color='r', label='instantaneous')
                 plt.plot(xtime, ypressav, color='b', label='rolling average')
                 plt.xlabel("Time [ns]")
@@ -1117,7 +1121,7 @@ def main():
                 plt.legend()
                 plt.savefig(equil+'/pressure.pdf')
                 plt.close()
-                print("Saved pressure plot in {0:s}".format(equil+"/pressure.pdf"))
+                logger.info("Saved pressure plot in {0:s}".format(equil+"/pressure.pdf"))
                 plt.scatter(xtime, ytemp, marker='.', color='r', label='instantaneous')
                 plt.plot(xtime, ytempav, color='b', label='rolling average')
                 plt.axhline(y=temperature_scale, color='k', linestyle='--')
@@ -1126,7 +1130,7 @@ def main():
                 plt.ylabel("Temperature [K]")
                 plt.savefig(equil+'/temperature.pdf')
                 plt.close()
-                print("Saved temperature plot in {0:s}\n".format(equil+"/temperature.pdf"))
+                logger.info("Saved temperature plot in {0:s}\n".format(equil+"/temperature.pdf"))
 
             # if requested, take DL_MESO_DPD simulation restart configuration file
             # (export) and produce VTF file of system state (with filename based on timestep number)
@@ -1217,10 +1221,10 @@ def main():
                     fw.write('{0:10d} {1:12.6f} {2:12.6f} {3:12.6f}\n'.format(i, 10.0*(particledata[i][3]+halfx)*lscale, 10.0*(particledata[i][4]+halfy)*lscale, 10.0*(particledata[i][5]+halfz)*lscale))
                 # close VTF file
                 fw.close()
-                print("Written final snapshot to {0:s} (open in VMD to visualise)\n".format(equil+"/equilibrated-{0:d}ps.vtf".format(round(tscale*tstep*float(stepnumber)))))
+                logger.info("Written final snapshot to {0:s} (open in VMD to visualise)\n".format(equil+"/equilibrated-{0:d}ps.vtf".format(round(tscale*tstep*float(stepnumber)))))
 
             
-            print("ALL DONE!\n")
+            logger.info("ALL DONE!\n")
 # end of main()
 
 if __name__ == "__main__":

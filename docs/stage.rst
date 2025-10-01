@@ -1,5 +1,5 @@
-stage package
-=============
+shapes.stage package
+====================
 
 ..
     Submodules
@@ -45,8 +45,8 @@ shapes.stage.protomolecularsystem module
     :undoc-members:
     :show-inheritance:
 
-stage.protovector module
-------------------------
+shapes.stage.protovector module
+-------------------------------
 
 .. automodule:: shapes.stage.protovector
     :members:

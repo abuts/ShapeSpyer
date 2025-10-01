@@ -34,17 +34,19 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
-#import os
-#import sys
+import os
+import sys
 #import time
+
+# AB: what is good about using Path rather than os.path?
 from pathlib import Path
 from typing import Union
+import logging
 
-from shapes.basics.globals import *
+logger = logging.getLogger("__main__")
 
 
 class ioFile(object):
-
     """
     Class ioFile(object) abstracts basic file operations, to be inherited by specific I/O file objects
 
@@ -58,55 +60,67 @@ class ioFile(object):
         Flag to open the file upon creating the file object
     """
 
-    #def __init__(self, fname: str, fmode: str ='r', try_open=False):
-    def __init__(self, fname: Union[str, Path], fmode: str ='r', try_open=False):
+    def __init__(self, fname: str | Path, fmode: str ='r', try_open=False):
         self._fio = None
         self._fname = str(fname)
+        # AB: this is inconsistent: pathlib.Path object would be used as a string?
         self._name, self._ext = os.path.splitext(os.path.basename(self._fname))
         self._fmode = fmode
-        self._is_open  = False
+        self._is_open = False
         self._is_rmode = False
         self._is_wmode = False
         self._is_amode = False
         if try_open:
             self.open(fmode)
-    #end of __init__()
 
-    def open(self, fmode: str = 'r'):
-        if fmode not in ['r','w','a', 'rb', 'wb', 'ab']:
-            print(f"{self.__class__.__name__}:: Oops! Unknown mode '{fmode}' "
-                  f"while trying to open file '{self._fname}' - FULL STOP!!!")
+    # end of __init__()
+
+    def open(self, fmode: str = "r"):
+        if fmode not in ["r", "w", "a", "rb", "wb", "ab"]:
+            logger.error(
+                f"Oops! Unknown mode '{fmode}' "
+                f"while trying to open file '{self._fname}' - FULL STOP!!!"
+            )
             sys.exit(1)
         if self._is_open:
-            print(f"{self.__class__.__name__}:: Warning: Reopening I/O file '{self._fname}' "
-                  f"in '{fmode}' mode ...")
+            logger.warning(
+                f"Reopening I/O file '{self._fname}' in '{fmode}' mode ..."
+            )
             self.close()
         try:
-            if fmode.endswith('b'):
+            if fmode.endswith("b"):
                 self._fio = open(self._fname, fmode)
             else:
-                self._fio = open(self._fname, fmode, encoding='utf-8')
-        except (IOError, EOFError) as err:
-            print(f"{self.__class__.__name__}:: Oops! Could not open file '{self._fname}'"
-                  f" in mode '{fmode}' - FULL STOP!!!\n")
+                self._fio = open(self._fname, fmode, encoding="utf-8")
+        except (IOError, EOFError):
+            logger.error(
+                f"Oops! Could not open file '{self._fname}'"
+                f" in mode '{fmode}' - FULL STOP!!!\n"
+            )
             sys.exit(2)
-        except:
-            print(f"{self.__class__.__name__}:: Oops! Unknown error while opening file '{self._fname}' "
-                  f"in mode '{fmode}' - FULL STOP!!!\n")
+        except Exception as e:
+            logger.exception(e)
+            logger.error(
+                f"Oops! Unknown error while opening file '{self._fname}' "
+                f"in mode '{fmode}' - FULL STOP!!!\n"
+            )
             sys.exit(3)
         self._is_open = True
         self._fmode = fmode
-        if self._fmode == 'r':
+        if self._fmode == "r":
             self._is_rmode = True
-        elif self._fmode == 'w':
+        elif self._fmode == "w":
             self._is_wmode = True
-        elif self._fmode == 'a':
+        elif self._fmode == "a":
             self._is_amode = True
         else:
-            print(f"{self.__class__.__name__}:: Oops! Unknown mode '{self._fmode}' "
-                  f"for file '{self._fname}' upon opening - FULL STOP!!!")
+            logger.error(
+                f"Oops! Unknown mode '{self._fmode}' "
+                f"for file '{self._fname}' upon opening - FULL STOP!!!"
+            )
             sys.exit(1)
-    #end of open()
+
+    # end of open()
 
     # def read(self, *args, **keys):
     #     return self._fio.read( *args, **keys)
@@ -136,8 +150,9 @@ class ioFile(object):
         return self._ext
 
     def close(self):
-        self._fio.close()
-        self._is_open  = False
+        if self._fio is not None:
+            self._fio.close()
+        self._is_open = False
         self._is_rmode = False
         self._is_wmode = False
         self._is_amode = False
@@ -145,4 +160,5 @@ class ioFile(object):
     def __del__(self):
         self.close()
 
-#end of Class ioFile()
+
+# end of Class ioFile()

@@ -6,13 +6,10 @@ variables:
   # so we need to copy instead of using hard links.
   UV_LINK_MODE: copy
   UV_CACHE_DIR: .uv-cache
-  BASE_LAYER: bookworm #-slim
+  BASE_LAYER: bookworm
   VERSION_KEY: patch
   CI_BOT_NAME: CI_bot
   CI_BOT_PATTERN: '/CI_bot/i'
-  UV_PUBLISH_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi"  
-  UV_PUBLISH_USERNAME: "gitlab-ci-token"  
-  UV_PUBLISH_PASSWORD: "${CI_JOB_TOKEN}"
   REPOSITORY_URL: "https://shapes_ci:${ACCESS_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git"
 
 default:
@@ -42,25 +39,65 @@ shapes:
     - env
     # simple check if everything went OK
     - time shape -h
-    - uv run shape -h 2>&1 > shape-help.log
-    - cat shape-help.log
-    - uv run ana-solvent --help 2>&1 > ana-solvent-help.log
-    - cat ana-solvent-help.log
+    - mkdir logs
+    - uv run shape -h 2>&1 > logs/shape-help.log
+    - cat logs/shape-help.log
+    # The scripts below should be replaced with a loop on uv tool list
+    # when all scripts work properly with --help
+    - uv run ana-solvent --help 2>&1 > logs/ana-solvent-help.log
+    - uv run ana-solution --help 2>&1 > logs/ana-solution-help.log
+    - uv run ana-solvent --help 2>&1 > logs/ana-solvent.log
+    - uv run convert-aa2cg --help 2>&1 > logs/convert-aa2cg.log
+    - uv run dlm-ana-density --help 2>&1 > logs/dlm-ana-density.log
+    - uv run dlm-ana-gyration --help 2>&1 > logs/dlm-ana-gyration.log
+    - uv run dlm-ana-solvation --help 2>&1 > logs/dlm-ana-solvation.log
+    - uv run dlm-atoms2beads --help 2>&1 > logs/dlm-atoms2beads.log
+    - uv run dlm-equilibrate --help 2>&1 > logs/dlm-equilibrate.log
+    - uv run dlm-production-run --help 2>&1 > logs/dlm-production-run.log
+    - uv run dlm-solvate --help 2>&1 > logs/dlm-solvate.log
+    - uv run dlm-visualise-dcd --help 2>&1 > logs/lm-visualise-dcd.log
+    - uv run dlm-visualise-vmd --help 2>&1 > logs/dlm-visualise-vmd.log
+    - uv run gmx-add-ions-solv --help 2>&1 > logs/gmx-add-ions-solv.log
+    - uv run gmx-ana-clusters-for --help 2>&1 > logs/gmx-ana-clusters-for.log
+    - uv run gmx-ana-clusters-prl --help 2>&1 > logs/gmx-ana-clusters-prl.log
+    - uv run gmx-ana-clusters --help 2>&1 > logs/gmx-ana-clusters.log
+    - uv run gmx-ana-gyration-dirs --help 2>&1 > logs/gmx-ana-gyration-dirs.log
+    - uv run gmx-ana-gyration --help 2>&1 > logs/gmx-ana-gyration.log
+    - uv run gmx-ana-solvation --help 2>&1 > logs/gmx-ana-solvation.log
+    - uv run gmx-center-cluster --help 2>&1 > logs/gmx-center-cluster.log
+    - uv run gmx-equilibrate --help 2>&1 > logs/gmx-equilibrate.log
+    - uv run gmx-run-for --help 2>&1 > logs/gmx-run-for.log
+    - uv run gmx-setup-equil --help 2>&1 > logs/gmx-setup-equil.log
+    - uv run gmx-setup-multi --help 2>&1 > logs/gmx-setup-multi.log
+    - uv run namd-bilayer-calculate-ndens --help 2>&1 > logs/namd-bilayer-calculate-ndens.log
+    - uv run namd-bilayer-postprocessing --help 2>&1 > logs/namd-bilayer-postprocessing.log
+    - uv run namd-setup-equil --help 2>&1 > logs/namd-setup-equil.log
+    - uv run namd-setup-psf --help 2>&1 > logs/namd-setup-psf.log
+    - uv run namd-solvate --help 2>&1 > logs/namd-solvate.log
+    - uv run smiles --help 2>&1 > logs/smiles.log
+    - uv run densities --help 2>&1 > logs/densities.log
     - uv cache prune --ci
   artifacts:
     paths:
       - "build.log"
-      - "shape-help.log"
-      - "ana-solvent-help.log"
+      - "logs"
     expire_in: 1 hour
   rules:
+    - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/
+      when: never
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: never
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 # acceptance tests
 bench:
   stage: bench
   script:
-    - uv sync-no-cache
+    - uv sync
+    - PATH=/root/.local/bin:$PATH
+    - uv tool install . --force
     - echo "Acceptance tests (bench) ..."
     - cd bench
     - echo "Now in '$(pwd)' ..."
@@ -71,6 +108,10 @@ bench:
       - "bench/*/*txt"
     expire_in: 1 hour
   rules:
+    - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/
+      when: never
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: never
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 pytest:
@@ -81,6 +122,12 @@ pytest:
     - uv run pytest -v
     - uv cache prune --ci
   rules:
+    - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/
+      when: never
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_COMMIT_BRANCH == "develop"
+      when: never
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 # sast:
@@ -140,7 +187,8 @@ build:
     - if: $CI_COMMIT_TAG
   script:
     - uv build
-    - uv publish dist/*.whl 
+    - uv publish --username "gitlab-ci-token" --password "${CI_JOB_TOKEN}" --publish-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" dist/*.whl 
+    - uv publish --token "${PYPI_TOKEN}" dist/*.whl
     - uv cache prune --ci
 
 release_job:

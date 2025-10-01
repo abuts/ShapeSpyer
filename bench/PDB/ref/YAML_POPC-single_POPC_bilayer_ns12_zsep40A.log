@@ -1,0 +1,1436 @@
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.0 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+INFO! input.py.parseCLI:228::
+    Verbose mode is ON
+INFO! options.py.file:1526::
+    User-provided input file name 'POPC-single.pdb'
+DEBUG! options.py.file:1528::
+    Input file extension: '.pdb'
+INFO! options.py.ext:1716::
+    User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.fracs:1324::
+    Species' fractions from input = []
+INFO! options.py.fracs:1338::
+    Species' normalised fractions = []
+INFO! options.py.fracs:1339::
+    Species' cumulative fractions = []
+DEBUG! options.py.fracs:1342::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
+INFO! options.py.__init__:427::
+    NOTE: Setting Layers[1] -> 1.0
+INFO! options.py.__init__:427::
+    NOTE: Setting Layers[2] -> 1.0
+INFO! shape_structure.py.main:86::
+    Parsing input parameters - DONE
+INFO! shape_structure.py.main:115::
+    Check globals & defaults:
+Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
+BUFF = 1.0, DMIN = 0.5, RMIN = 0.25,
+
+INFO! shape_structure.py.main:121::
+    Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
+
+INFO! shape_structure.py.main:126::
+    Requested shape 'bone' indices: [] ... []
+
+INFO! shape_structure.py.main:130::
+    Using Nmol = 3
+INFO! shape_structure.py.main:133::
+    Using Nlay = 2
+INFO! shape_structure.py.main:135::
+    Dmin scale = 1.0
+INFO! shape_structure.py.main:136::
+    Rcav scale = 1.0
+INFO! shape_structure.py.main:137::
+    Using Nlay = 2
+INFO! shape_structure.py.main:138::
+    Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:141::
+    Using Rmin = 0.25 for target internal radius (if applicable)
+INFO! shape_structure.py.main:144::
+    Using Rbuf = 1.0 for solvation buffer
+
+INFO! shape_structure.py.main:147::
+    Doing: input 'POPC-single.pdb' => output 'None'
+
+INFO! utils.py.__init__:56::
+    Initial user-provided output name = None
+INFO! utils.py._construct_mol_suffixes:81::
+    res-names suffix = 'POPC'  based on unique names '['POPC']' ...
+INFO! utils.py.__init__:71::
+    input-based output file name = './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb'
+DEBUG! utils.py.__init__:352::
+    Created [] - empty input list of species
+INFO! utils.py.__init__:688::
+    Created [] - empty (output) list of species
+
+DEBUG! iopdb.py.readInMols:124::
+     Ready for reading PDB file 'inp/POPC-single.pdb' ...
+INFO! iopdb.py.readInMols:136::
+    Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
+DEBUG! iopdb.py.readInMols:151::
+    PDB title: 'POPC single molecule coordinates '
+
+DEBUG! iopdb.py.readInMols:151::
+    PDB title: 'POPC single molecule coordinates  '
+
+DEBUG! iopdb.py.readInMols:265::
+    Adding new molecular species - 0, mspec = 0, nmols = 0
+DEBUG! iopdb.py.readInMols:277::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! iopdb.py.readInMols:341::
+    In total 1 'POPC' molecule(s) of 134 atom(s) found ... 
+DEBUG! iopdb.py.readInMols:347::
+    
+ Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
+INFO! iopdb.py.readInMols:372::
+    File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
+
+DEBUG! utils.py._read_spdb:417::
+    Read-in PDB box:
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: None;
+ rcog: None } to the output list of species
+
+DEBUG! utils.py.order_species:779::
+    Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+DEBUG! utils.py.order_species:784::
+    Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] }]
+INFO! utils.py.order_species:787::
+    Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+
+WARNING! utils.py._backbone_director:1137::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1145::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1212::
+    Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
+
+INFO! protolayer.py.make:179::
+    
+NOTE: The given list of fractions: []
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(130 -> 0): Rvec[0] = Vec3[0.1852, -0.1735, 2.5484]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.46177408 -1.13068625]; Pmax = 1.2213462662017787
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(130 -> 0): Rvec[0] = Vec3[0.1852, -0.1735, 2.5484]
+INFO! protolayer.py.make:272::
+    
+NOTE: Fractions in leaflet 1: []
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 2, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 3, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 4, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 5, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 6, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 7, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 8, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 9, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 10, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 11, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 12, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 13, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 14, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 15, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 16, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 17, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 18, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 19, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 20, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 21, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 22, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 23, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 24, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 25, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 26, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 27, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 28, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 29, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 30, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 31, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 32, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 33, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 34, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 35, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 36, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 37, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 38, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 39, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 40, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 41, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 42, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 43, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 44, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 45, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 46, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 47, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 48, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 49, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 50, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 51, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 52, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 53, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 54, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 55, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 56, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 57, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 58, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 59, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 60, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 61, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 62, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 63, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 64, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 65, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 66, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 67, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 68, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 69, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 70, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 71, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 72, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 73, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 74, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 75, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 76, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 77, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 78, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 79, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 80, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 81, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 82, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 83, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 84, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 85, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 86, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 87, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 88, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 89, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 90, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 91, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 92, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 93, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 94, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 95, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 96, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 97, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 98, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 99, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 100, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 101, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 102, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 103, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 104, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 105, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 106, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 107, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 108, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 109, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 110, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 111, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 112, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 113, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 114, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 115, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 116, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 117, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 118, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 119, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 120, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 121, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 122, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 123, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 124, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 125, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 126, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 127, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 128, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 129, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 130, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 131, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 132, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 133, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 134, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 135, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 136, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 137, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 138, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 139, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 140, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 141, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 142, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 143, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protolayer.py.make:300::
+    NOTE: Molecules in leaflet 1: [144]
+INFO! protolayer.py.make:302::
+    
+NOTE: Fractions in leaflet 2: []
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 144, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 145, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 146, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 147, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 148, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 149, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 150, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 151, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 152, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 153, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 154, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 155, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 156, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 157, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 158, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 159, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 160, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 161, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 162, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 163, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 164, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 165, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 166, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 167, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 168, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 169, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 170, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 171, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 172, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 173, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 174, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 175, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 176, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 177, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 178, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 179, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 180, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 181, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 182, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 183, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 184, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 185, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 186, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 187, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 188, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 189, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 190, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 191, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 192, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 193, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 194, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 195, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 196, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 197, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 198, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 199, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 200, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 201, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 202, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 203, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 204, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 205, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 206, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 207, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 208, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 209, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 210, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 211, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 212, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 213, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 214, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 215, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 216, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 217, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 218, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 219, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 220, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 221, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 222, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 223, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 224, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 225, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 226, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 227, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 228, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 229, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 230, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 231, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 232, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 233, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 234, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 235, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 236, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 237, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 238, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 239, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 240, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 241, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 242, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 243, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 244, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 245, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 246, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 247, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 248, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 249, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 250, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 251, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 252, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 253, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 254, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 255, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 256, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 257, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 258, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 259, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 260, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 261, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 262, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 263, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 264, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 265, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 266, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 267, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 268, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 269, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 270, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 271, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 272, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 273, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 274, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 275, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 276, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 277, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 278, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 279, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 280, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 281, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 282, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 283, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 284, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 285, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 286, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 287, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protolayer.py.make:312::
+    NOTE: Molecules in leaflet 2: [144]
+
+INFO! utils.py._calc_mols_num:798::
+    
+Total number of molecules = 288
+INFO! utils.py._calc_mols_num:799::
+    Molecule distribution = [288]
+DEBUG! functions.py.wrap:71::
+    function refresh() took: 0.06870 seconds
+
+INFO! protomolecularsystem.py.__init__:86::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:520::
+    MolSys resetting mass (a.u.) of all 38592 atoms -> 218901.4847999985 (isMassElems = True)
+DEBUG! functions.py.wrap:71::
+    function refreshScaled() took: 0.11197 seconds
+
+INFO! utils.py.place:564::
+    
+MolSys initial Rcom = Vec3[32.5, 27.5, 0.0]
+INFO! utils.py.place:565::
+    MolSys initial Rcog = Vec3[32.5, 27.5, -0.0]
+DEBUG! protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-5.334920258372158, -5.072020694978444, -22.08766508653855] @ (19385, 19361, 19310)
+DEBUG! protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [70.33492025837216, 60.07202069497844, 22.08766508653855] @ (17777, 1539, 14)
+DEBUG! utils.py._move_structure:575::
+    MolSys cbox before solvbuffer = [75.66984052 65.14404139 44.17533017]
+
+DEBUG! utils.py._move_structure:608::
+    MolSys cbox after solvbuffer = [60.         60.         54.17533017]
+
+DEBUG! utils.py._move_structure:626::
+    MolSys rcob = [32.5, 27.5, 0.0]
+MolSys hbox = [30.         30.         27.08766509]
+MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'POPC': box = [60.         60.         54.17533017] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.25143 seconds
+
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.25150 seconds
+
+INFO! utils.py._move_structure:637::
+    
+MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
+INFO! utils.py._move_structure:638::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
+INFO! protomoleculeset.py.moveBy:1003::
+    Input Vec3[-32.5, -27.5, 0.0] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:649::
+    MolSys placing structure COG at [0. 0. 0.] ...
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'POPC': box = [60.         60.         54.17533017] & isMolSetPBC = False & isMolPBC = True
+
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.25543 seconds
+
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.25549 seconds
+
+DEBUG! utils.py._move_structure:664::
+    MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:665::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:667::
+    MolSys final Rcob = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:668::
+    MolSys final Rcom = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:669::
+    MolSys final Rcog = Vec3[-0.0, -0.0, -0.0]
+
+DEBUG! utils.py._move_structure:673::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 60.0, b = 60.0, c = 54.175; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+
+INFO! iopdb.py.writeOutMols:412::
+    
+output cell: 
+CellParameters(a = 60.0, b = 60.0, c = 54.175; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+INFO! iopdb.py.writeOutMols:414::
+    
+output dims: [60.0, 60.0, 54.1753301730771, 90.0, 90.0, 90.0]
+DEBUG! iopdb.py.writeOutMols:431::
+    Ready for writing PDB file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+INFO! iopdb.py.writeOutMols:442::
+    Writing PDB file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' from line # 0 ...
+DEBUG! iopdb.py.writeOutMols:475::
+    Writing molecule '1POPC' into PDB file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '2POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '3POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '4POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '5POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '6POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '7POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '8POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '9POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '10POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '20POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '30POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '40POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '50POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '60POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '70POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '80POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '90POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '100POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '200POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '288POPC' to file './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' ...
+INFO! iopdb.py.writeOutMols:544::
+    File './YAML_POPC-single_POPC_bilayer_ns12_zsep40A.pdb' successfully written: lines = 38594 : n_mols = 288 & n_atms = 38592 / 38592
+

@@ -107,6 +107,7 @@ import argparse
 
 from pathlib import Path
 from shapes.basics.input import InputParser
+from shapes.basics.utils import configure_logging
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 
 
@@ -114,6 +115,8 @@ def main():
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
+    logger = configure_logging()
+
     parser = argparse.ArgumentParser(
         description="Coarse-grain a molecular system using either "
                     ".map [+ .itp] or .json mapping file(s)."
@@ -175,8 +178,8 @@ def main():
                         "to be able to use .itp file.")
 
     if args.map and not args.itp:
-        print("WARNING: Only .map file provided - "
-              "bonds and angles details will be omitted.")
+        logger.warning("Only .map file provided - bonds and angles details will be "
+                       "omitted.")
 
     wpars = None
     if args.wname:
@@ -191,7 +194,7 @@ def main():
                  "nmax": int(args.wnmax),
                  "dmax": float(args.wdmax),
                 }
-        print(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
+        logger.info(f"{sys.argv[0]}::\nExtra options for water:\n{wpars}\n")
 
     # Initialise CoarseGrainer
     cg = None

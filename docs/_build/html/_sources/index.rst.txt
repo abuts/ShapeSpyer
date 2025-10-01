@@ -10,16 +10,19 @@
    Table of Contents:
 
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 2
    :caption: Contents:
 
    intro
+   installation
    workflow
    shape
    examples
    example1
    example2
    example3
+   example4-namd
+   example1-dpd
    modules
 
 ..

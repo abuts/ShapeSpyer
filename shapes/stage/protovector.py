@@ -134,11 +134,14 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+import logging
 from math import sqrt, acos, pi
 from numpy import array, dot, cross, double
 from numpy.linalg import norm
 
 from shapes.basics.globals import TINY, UnitM, InvM0, InvM1
+
+logger = logging.getLogger("__main__")
 
 
 class Vec3(list):
@@ -175,35 +178,35 @@ class Vec3(list):
         """
         **Empty** method to block the underlying `list.pop()` with a warning
         """
-        print(f"{self.__class__.__name__}.pop(): Number of components cannot be changed!")
+        logger.warning("Number of components cannot be changed!")
         return self
 
     def remove(self, *arg, **kwarg):
         """
         **Empty** method to block the underlying `list.remove()` with a warning
         """
-        print(f"{self.__class__.__name__}.remove(): Number of components cannot be changed!")
+        logger.warning("Number of components cannot be changed!")
         return self
 
     def append(self, *arg, **kwarg):
         """
         **Empty** method to block the underlying `list.append()` with a warning
         """
-        print(f"{self.__class__.__name__}.append(): Number of components cannot be changed!")
+        logger.warning("Number of components cannot be changed!")
         return self
 
     def insert(self, *arg, **kwarg):
         """
         **Empty** method to block the underlying `list.insert()` with a warning
         """
-        print(f"{self.__class__.__name__}.insert(): Number of components cannot be changed!")
+        logger.warning("Number of components cannot be changed!")
         return self
 
     def extend(self, *arg, **kwarg):
         """
         **Empty** method to block the underlying `list.extend()` with a warning
         """
-        print(f"{self.__class__.__name__}.extend(): Number of components cannot be changed!")
+        logger.warning("Number of components cannot be changed!")
         return self
 
     def __neg__(self):

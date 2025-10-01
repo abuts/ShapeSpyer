@@ -167,9 +167,7 @@ int quantity
 float dmin_scaling
 float cavr_scaling
 }
-class ShapeType{
-ShapeName name
-}
+class ShapeType{}
 class Validator{
 set_dependency()
 validate_dependencies()

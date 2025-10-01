@@ -24,15 +24,19 @@ The module contains classes Frame(ABC) and DCDFrame
 #                                                #
 ##################################################
 
+
 import numpy as np
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Dict, Any, Union, Type, List, Optional
 
 from shapes.basics.globals import TINY, Rad2Degs, Degs2Rad
-#from shapes.basics.functions import pbc_dim
 from shapes.stage.protovector import Vec3
 from shapes.stage.protomolecularsystem import MolecularSystem  # as MolSys
+
+import logging
+
+logger = logging.getLogger("__main__")
 
 
 @dataclass
@@ -114,7 +118,7 @@ class CellParameters:
         if not self._populated:
             self._populated = True
             if be_verbose:
-                print(f"CellParameters.validate(): populated as {self}")
+                logger.info(f"Populated as {self}")
             return
 
     @property
@@ -273,10 +277,12 @@ class CellParameters:
         ----------
         cell_matrix : list[Vec3] or np.ndarray
             Cell matrix given in either of the following formats:
-            1. List[Vec3, Vec3, Vec3] or List[Vec3, Vec3, Vec3, float]
-            where Vec3 stand for the cell vectors and an optional float is the simulation time
+            1. list[Vec3, Vec3, Vec3] or list[Vec3, Vec3, Vec3, float]
+               where Vec3 stand for the cell vectors and an optional float 
+               is the simulation time
             2. numpy.array([[float]*3, [float]*3, [float]*3, float])
             3. numpy.array([[float]*9, float])
+
             In all three cases a flattened (1D) matrix of either 9 or 10 elements
             is created and then converted to the triclinic (P1) representation:
             (a, b, c, alpha, beta, gamma, stime).
@@ -397,13 +403,13 @@ class CellParameters:
         print(f"\nThe cell converted to matrix -> {cmatrix}")
         return cmatrix  # [avec, bvec, cvec]
 
-    def to_dict(self) -> Dict[str, float]:
+    def to_dict(self) -> dict[str, float]:
         """
         Convert to dictionary representation.
         
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Dictionary containing cell parameters
         """
         return {
@@ -417,7 +423,7 @@ class CellParameters:
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, float] = None) -> 'CellParameters':
+    def from_dict(cls, data: dict[str, float] = None) -> 'CellParameters':
         """
         Create an instance of CellParameters from the given dictionary
         (for reference see `self.to_dict`).
@@ -459,7 +465,7 @@ class Frame(ABC):
         extension : str
             File extension to associate with this frame type
         """
-        def decorator(frame_class: Type['Frame']):
+        def decorator(frame_class: type['Frame']):
             cls._frame_types[extension.lower()] = frame_class
             return frame_class
         return decorator
@@ -468,7 +474,7 @@ class Frame(ABC):
     def from_coordinates(cls,
         cell_parameters: CellParameters,
         coordinates: np.ndarray,
-        frame_type: Optional[str] = None
+        frame_type: str = None
         ) -> 'Frame':
         """
         Factory method to create frames from coordinates.
@@ -580,13 +586,13 @@ class Frame(ABC):
         pass
 
     @abstractmethod
-    def get_coordinate_bounds(self) -> Dict[str, float]:
+    def get_coordinate_bounds(self) -> dict[str, float]:
         """
         Get coordinate bounds in each dimension.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Min/max coordinates in each dimension
         """
         pass
@@ -597,26 +603,26 @@ class Frame(ABC):
         pass
 
     @abstractmethod
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, any]:
         """
         Convert frame to dictionary representation.
 
         Returns
         -------
-        Dict[str, Any]
+        dict[str, any]
             Dictionary representation of frame
         """
         pass
 
     @classmethod
     @abstractmethod
-    def from_dict(cls, data: Dict[str, Any]) -> 'Frame':
+    def from_dict(cls, data: dict[str, any]) -> 'Frame':
         """
         Create frame from dictionary representation.
 
         Parameters
         ----------
-        data : Dict[str, Any]
+        data : dict[str, any]
             Dictionary representation of frame
 
         Returns
@@ -863,9 +869,8 @@ class DCDFrame(Frame):
 
     @cell_params.setter
     def cell_params(self,
-                    cell_pars: CellParameters or
-                               dict or list or
-                               np.ndarray or Vec3 = None) -> None:
+                    cell_pars: CellParameters | dict | list |
+                               np.ndarray | Vec3 = None) -> None:
         """
         Set the unit cell parameters.
         """
@@ -955,13 +960,13 @@ class DCDFrame(Frame):
                   "has not been populated properly yet.")
         return float(volume)  # Ensure float output
 
-    def get_coordinate_bounds(self) -> Dict[str, float]:
+    def get_coordinate_bounds(self) -> dict[str, float]:
         """
         Get coordinate bounds in each dimension.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Min/max coordinates in each dimension
         """
         coords_min = np.min(self._coordinates, axis=0)
@@ -1002,13 +1007,13 @@ class DCDFrame(Frame):
         # Basic coordinate statistics
         print(f"\nNumber of atoms: {len(self._coordinates)}")
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, any]:
         """
         Convert frame to dictionary representation.
 
         Returns
         -------
-        Dict[str, Any]
+        dict[str, any]
             Dictionary containing cell parameters and coordinates
         """
         return {
@@ -1017,13 +1022,13 @@ class DCDFrame(Frame):
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> 'DCDFrame':
+    def from_dict(cls, data: dict[str, any]) -> 'DCDFrame':
         """
         Create frame from dictionary representation.
 
         Parameters
         ----------
-        data : Dict[str, Any]
+        data : dict[str, any]
             Dictionary containing cell parameters and coordinates
 
         Returns
@@ -1113,13 +1118,13 @@ class DLMFrame(Frame):
         )
         return float(volume)  # Ensure float output
 
-    def get_coordinate_bounds(self) -> Dict[str, float]:
+    def get_coordinate_bounds(self) -> dict[str, float]:
         """
         Get coordinate bounds in each dimension.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Min/max coordinates in each dimension
         """
         coords_min = np.min(self._coordinates, axis=0)
@@ -1161,13 +1166,13 @@ class DLMFrame(Frame):
         # Basic coordinate statistics
         print(f"\nNumber of atoms: {len(self._coordinates)}")
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, any]:
         """
         Convert frame to dictionary representation.
 
         Returns
         -------
-        Dict[str, Any]
+        dict[str, any]
             Dictionary containing cell parameters and coordinates
         """
         return {
@@ -1176,13 +1181,13 @@ class DLMFrame(Frame):
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> 'DLMFrame':
+    def from_dict(cls, data: dict[str, any]) -> 'DLMFrame':
         """
         Create frame from dictionary representation.
 
         Parameters
         ----------
-        data : Dict[str, Any]
+        data : dict[str, any]
             Dictionary containing cell parameters and coordinates
 
         Returns
@@ -1280,13 +1285,13 @@ class DLPFrame(Frame):
         )
         return float(volume)  # Ensure float output
 
-    def get_coordinate_bounds(self) -> Dict[str, float]:
+    def get_coordinate_bounds(self) -> dict[str, float]:
         """
         Get coordinate bounds in each dimension.
 
         Returns
         -------
-        Dict[str, float]
+        dict[str, float]
             Min/max coordinates in each dimension
         """
         coords_min = np.min(self._coordinates, axis=0)
@@ -1328,13 +1333,13 @@ class DLPFrame(Frame):
         # Basic coordinate statistics
         print(f"\nNumber of atoms: {len(self._coordinates)}")
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, any]:
         """
         Convert frame to dictionary representation.
 
         Returns
         -------
-        Dict[str, Any]
+        dict[str, any]
             Dictionary containing cell parameters and coordinates
         """
         return {
@@ -1343,13 +1348,13 @@ class DLPFrame(Frame):
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> 'DCDFrame':
+    def from_dict(cls, data: dict[str, any]) -> 'DCDFrame':
         """
         Create frame from dictionary representation.
 
         Parameters
         ----------
-        data : Dict[str, Any]
+        data : dict[str, any]
             Dictionary containing cell parameters and coordinates
 
         Returns

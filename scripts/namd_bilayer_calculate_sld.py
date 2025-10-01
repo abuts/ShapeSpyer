@@ -27,6 +27,7 @@ Required inputs:
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
+import logging
 
 import numpy as np
 
@@ -34,7 +35,9 @@ import numpy as np
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
 from shapes.basics.mendeleyev import Chemistry
+from shapes.basics.utils import configure_logging
 
+logger = logging.getLogger("__main__")
 
 # Scattering lengths for each atom type
 scattering_lengths = Chemistry.ecsl
@@ -66,6 +69,8 @@ def calculate_sld(density_files):
 # end of calculate_sld()
 
 def main():
+    configure_logging()
+
     # Read .dat files for each component
     density_files = {component: f"{component.lower()}.dat" for component in component_composition.keys()}
 
@@ -76,7 +81,7 @@ def main():
     for component, sld in sld_profiles.items():
         output_file = f"{component.lower()}_sld.dat"
         np.savetxt(output_file, np.column_stack((z_bins, sld)))
-        print(f"Saved SLD profile for {component} to {output_file}")
+        logger.info(f"Saved SLD profile for {component} to {output_file}")
 
 if __name__ == "__main__":
     main()

@@ -38,10 +38,13 @@ __version__ = "0.2.0 (Beta)"
 #from math import sqrt, sin, cos #, acos
 #from numpy import array, dot, sum #, cross, random, double
 #from numpy.linalg import norm
+import logging
 
 from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
+
+logger = logging.getLogger("__main__")
 
 
 class AtomSet(Atom):
@@ -196,14 +199,14 @@ class AtomSet(Atom):
         self.bone_beg = 0
         self.bone_end = self.nitems-1
         if be_verbose:
-            print(f"{self.__class__.__name__}('{aname}', '{atype}'):"
-                  f" Check: "
-                  f" mass = {self.mass},"
-                  f" charge = {self.chrg};"
-                  f" beg = {self.bone_beg},"
-                  f" end = {self.bone_end}\n"
-                  f" Rcom = {self.rvec}\n"
-                  f" Rcog = {self.rcog}\n")
+            logger.debug(f"('{aname}', '{atype}'):"
+                         f" Check: "
+                         f" mass = {self.mass},"
+                         f" charge = {self.chrg};"
+                         f" beg = {self.bone_beg},"
+                         f" end = {self.bone_end}\n"
+                         f" Rcom = {self.rvec}\n"
+                         f" Rcog = {self.rcog}\n")
     # end of Atom.__init__
 
     def __repr__(self):
@@ -229,8 +232,8 @@ class AtomSet(Atom):
             for k in range(len(self.items[i:j+1])):
                 self.popItem(i, do_refresh)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.delslice(): cannot remove items [{i}:{j}] "
-                  f"outside range [0,{len(self.items)-1}] - skipped!" )
+            logger.debug(f"cannot remove items [{i}:{j}] "
+                         f"outside range [0,{len(self.items)-1}] - skipped!" )
 
     def copy(self):
         """
@@ -309,8 +312,9 @@ class AtomSet(Atom):
         return self.items.pop(indx)
 
     def setElemCSL(self,
-                   sanames: [list[str] or tuple[str]] or (list[str] or tuple[str]) = None,
-                   weights: [list or tuple] or (list or tuple) = None
+                   sanames: list[list[str] | tuple[str]] | 
+                            tuple[list[str] | tuple[str]] = None,
+                   weights: list | tuple = None
                    ) -> bool:
         if not self.isElemCSL:
             if self.nitems > 0:
@@ -588,9 +592,9 @@ class AtomSet(Atom):
         if -1 < j < lmax and -1 < i < lmax:
             rvec = self.items[j].getRvec(be_verbose) - self.items[i].getRvec(be_verbose)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.getRvecBetween(): cannot calculate Rvec "
-                  f"between items {i} & {j} outside range [0,{len(self.items)-1}]"
-                  f" - skipped!" )
+            logger.debug("cannot calculate Rvec "
+                         f"between items {i} & {j} outside range [0,{len(self.items)-1}]"
+                         " - skipped!" )
         return rvec
 
     def getBoneRvec(self, be_verbose=False) -> Vec3:
@@ -602,8 +606,7 @@ class AtomSet(Atom):
         if len(self.items) > 0:
             rvec = self.items[self.bone_end].getRvec(be_verbose) - self.items[self.bone_beg].getRvec(be_verbose)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.getBoneRvec(): no items set yet"
-                  f" - skipped!" )
+            logger.debug("no items set yet - skipped!" )
         return rvec
 
     def moveBy(self, dvec: Vec3 =Vec3(), be_verbose: bool = False) -> None:
@@ -635,8 +638,8 @@ class AtomSet(Atom):
             #           f"Dev(Rcom) = {abs(self.rvec - rvec)} & "
             #           f"Dev(Rcog) = {abs(self.rcog - rcog)}")
         elif be_verbose:
-            print(f"{self.__class__.__name__}.moveBy(): Input {dvec} does not qualify "
-                  f"as Vec3(float, float, float) - skipped (no change)!")
+            logger.debug(f"Input {dvec} does not qualify "
+                         f"as Vec3(float, float, float) - skipped (no change)!")
 
     def setRvecAt(self, arvec=None, be_verbose=False) -> None:
         """
@@ -646,8 +649,8 @@ class AtomSet(Atom):
         if isinstance(arvec, Vec3) and isinstance(self.rvec, Vec3):
                 self.moveBy(arvec-self.rvec, be_verbose)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.setRvecAt(): Input {arvec} does not qualify "
-                  f"as Vec3(float, float, float) - skipped (no change)!")
+            logger.debug(f"Input {arvec} does not qualify "
+                         "as Vec3(float, float, float) - skipped (no change)!")
 
     def setRcogAt(self, arcog=None, be_verbose=False) -> None:
         """
@@ -657,8 +660,8 @@ class AtomSet(Atom):
         if isinstance(arcog, Vec3) and isinstance(self.rcog, Vec3):
                 self.moveBy(arcog-self.rcog, be_verbose)
         elif be_verbose:
-            print(f"{self.__class__.__name__}.setRcogAt(): Input {arcog} does not qualify "
-                  f"as Vec3(float, float, float) - skipped (no change)!")
+            logger.debug(f"Input {arcog} does not qualify "
+                         "as Vec3(float, float, float) - skipped (no change)!")
 
     def setRvecForAtom(self, ai, arvec=None, be_verbose=False) -> None:
         """
@@ -670,8 +673,8 @@ class AtomSet(Atom):
                 self.items[ai].setRvec(arvec, be_verbose)
                 self.updateRvecs()
         elif be_verbose:
-            print(f"{self.__class__.__name__}.setRvecFor(): Input {arvec} for atom # {ai} "
-                  f"does not qualify as Vec3(float, float, float) - skipped (no change)!")
+            logger.debug(f"Input {arvec} for atom # {ai} does not qualify as Vec3(float,"
+                         " float, float) - skipped (no change)!")
 
     def setRvecsForAtoms(self, first, last, arvecs=None, be_verbose=False) -> None:
         """
@@ -683,7 +686,8 @@ class AtomSet(Atom):
                 self.items[first + i].setRvec(arvecs[i], be_verbose)
             self.updateRvecs()
         elif be_verbose:
-            print(f"{self.__class__.__name__}.setRvecsFor(): Input {arvecs} for atoms # {first} ... {last} "
-                  f"does not qualify as [Vec3(float, float, float)]*{last-first+1} - skipped (no change)!")
+            logger.debug(f"Input {arvecs} for atoms # {first} ... {last} "
+                         f"does not qualify as [Vec3(float, float, float)]*"
+                         f"{last-first+1} - skipped (no change)!")
 
 # end of class AtomSet

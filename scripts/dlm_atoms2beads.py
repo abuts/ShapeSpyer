@@ -77,6 +77,7 @@ __version__ = "0.1.7 (Beta)"
 
 
 from docopt import docopt
+import logging
 import numpy as np
 import os
 import sys
@@ -91,6 +92,9 @@ import sys
 from shapes.basics.functions import timing
 from shapes.ioports import iogro, iopdb, ioconfig
 from shapes.basics.mendeleyev import Chemistry
+from shapes.basics.utils import configure_logging
+
+logger = logging.getLogger("__main__")
 
 
 # Function to parse the mapping file (courtesy of Valeria Losasso)
@@ -119,15 +123,16 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
+    configure_logging()
 
-    print("\nCoarse-graining bead mapping")
-    print("============================")
-    print("\nConverts atoms in molecule configuration to beads using supplied mapping and")
-    print("outputs coordinates of beads (for CG structure building)\n")
+    logger.info("Coarse-graining bead mapping\n"
+                "============================\n"
+                "Converts atoms in molecule configuration to beads using supplied "
+                "mapping and outputs coordinates of beads (for CG structure building)\n")
 
     args = docopt(__doc__)
     map = args["--map"]
-    print(args["--com"])
+    logger.debug(args["--com"])
 
 # parse the mapping file
 
@@ -147,9 +152,9 @@ def main():
     com_xi = np.zeros(3)
     com_zeta = np.zeros(3)
 
-    print("Information from mapping file ({0:s}):\n".format(map))
-    print("Number of atoms in molecule = {0:d}".format(len(mapping)))
-    print("Number of CG beads in molecule = {0:d}".format(num_beads))
+    logger.info("Information from mapping file ({0:s}):\n".format(map))
+    logger.info("Number of atoms in molecule = {0:d}".format(len(mapping)))
+    logger.info("Number of CG beads in molecule = {0:d}".format(num_beads))
 
 # find and read atomic configuration file (using nm as length units:
 # note that .pdb and DL_POLY CONFIG use angstroms but readInMols converts to nm),
@@ -169,21 +174,21 @@ def main():
     else:
         sys.exit("ERROR: Cannot find atomic configuration file {0:s}".format(configin))
 
-    print("\nObtaining atomic configuration from file {0:s}".format(configin))
+    logger.info("Obtaining atomic configuration from file {0:s}".format(configin))
     if gro:
-        print("Input configuration in .gro format")
+        logger.info("Input configuration in .gro format")
     elif pdb:
-        print("Input configuration in .pdb format")
+        logger.info("Input configuration in .pdb format")
     else:
-        print("Input configuration in DL_POLY CONFIG format")
+        logger.info("Input configuration in DL_POLY CONFIG format")
 
     mole = args["--molecule"]
     molenum = int(args["--molenum"])
 
     if gro or pdb:
-        print("Looking for molecule named {0:s}, molecule number {1:d}\n".format(mole, molenum))
+        logger.info("Looking for molecule named {0:s}, molecule number {1:d}\n".format(mole, molenum))
     else:
-        print("Assuming configuration consists of one instance of molecule named {0:s}\n".format(mole))
+        logger.info("Assuming configuration consists of one instance of molecule named {0:s}\n".format(mole))
     
     rems_inp = []
     mols_in = []
@@ -225,7 +230,7 @@ def main():
         else:
             element_name = atom_name[0]
             if not element_name in Chemistry.etable.keys():
-                print("WARNING: Cannot find element for atom {0:d} ({1:s})".format(atom+1, atom_name))
+                logger.warning("Cannot find element for atom {0:d} ({1:s})".format(atom+1, atom_name))
             else:
                 atom_mass = Chemistry.etable[element_name]['mau']
         # accumulate centre-of-mass for molecule to adjust
@@ -253,7 +258,7 @@ def main():
                 bead_zeta[bead][1] += np.sin(theta_y)*value*atom_mass
                 bead_zeta[bead][2] += np.sin(theta_z)*value*atom_mass
         else:
-            print("WARNING: Cannot find bead(s) for atom {0:d} ({1:s})".format(atom+1, atom_name))
+            logger.warning("Cannot find bead(s) for atom {0:d} ({1:s})".format(atom+1, atom_name))
 
 # work out molecule centre-of-mass
 
@@ -290,11 +295,11 @@ def main():
             bead_positions[bead][1] = 0.5 * gbox[1] * (omega_y / np.pi - 1.0)
             bead_positions[bead][2] = 0.5 * gbox[2] * (omega_z / np.pi - 1.0)
 
-    print("\nBead masses and positions (nm):\n")
+    logger.info("\nBead masses and positions (nm):\n")
     for i in range(num_beads):
-        print("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0], bead_positions[i][1], bead_positions[i][2]))
+        logger.info("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0], bead_positions[i][1], bead_positions[i][2]))
 
-    print("\nCentre-of-mass for molecule: ({0:f}, {1:f}, {2:f})".format(com[0], com[1], com[2]))
+    logger.info("Centre-of-mass for molecule: ({0:f}, {1:f}, {2:f})".format(com[0], com[1], com[2]))
 
 # adjust bead positions to centre molecule around its
 # centre-of-mass, sorting out any periodic boundaries
@@ -335,9 +340,9 @@ def main():
             rrn = box @ Gn
             bead_positions[bead] = bead_positions[bead-1] + rrn
 
-        print("\nBead masses and positions adjusted for centre-of-mass (nm):\n")
+        logger.info("\nBead masses and positions adjusted for centre-of-mass (nm):\n")
         for i in range(num_beads):
-            print("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0], bead_positions[i][1], bead_positions[i][2]))
+            logger.info("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0], bead_positions[i][1], bead_positions[i][2]))
 
 # now adjust positions for required length scale
 # if specified by user: note that we will not
@@ -359,23 +364,23 @@ def main():
         mscale = 1.0
 
     if lscale == 1.0:
-        print("\nChosen length scale equal to nanometres: no further conversion of bead positions")
+        logger.info("Chosen length scale equal to nanometres: no further conversion of bead positions")
     elif lscale == 0.1:
-        print("\nChosen length scale of 0.1 nm = 1 angstrom")
+        logger.info("Chosen length scale of 0.1 nm = 1 angstrom")
     else:
-        print("\nChosen length scale of {0:f} nm (equivalent to {1:f} molecules of water per bead)".format(lscale, water))
+        logger.info("Chosen length scale of {0:f} nm (equivalent to {1:f} molecules of water per bead)".format(lscale, water))
 
     if mscale != 1.0:
-        print("Mass of water bead (mass scale), m_w = {0:f} u".format(mscale))
+        logger.info("Mass of water bead (mass scale), m_w = {0:f} u".format(mscale))
 
     if lscale != 1.0:
-        print("\nBead masses and positions in requested length units ({0:f} nm):\n".format(lscale))
+        logger.info("Bead masses and positions in requested length units ({0:f} nm):\n".format(lscale))
         if mscale != 1.0:
             for i in range(num_beads):
-                print("Bead {0:d}, name {1:s}, mass {2:f} m_w, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i]/mscale, bead_positions[i][0]/lscale, bead_positions[i][1]/lscale, bead_positions[i][2]/lscale))
+                logger.info("Bead {0:d}, name {1:s}, mass {2:f} m_w, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i]/mscale, bead_positions[i][0]/lscale, bead_positions[i][1]/lscale, bead_positions[i][2]/lscale))
         else:
             for i in range(num_beads):
-                print("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0]/lscale, bead_positions[i][1]/lscale, bead_positions[i][2]/lscale))
+                logger.info("Bead {0:d}, name {1:s}, mass {2:f} u, position = ({3:f}, {4:f}, {5:f})".format(i+1, bead_list[i], bead_mass[i], bead_positions[i][0]/lscale, bead_positions[i][1]/lscale, bead_positions[i][2]/lscale))
 
 # if requested by user, write CG molecule configuration
 # to XYZ-formatted file in required length units
@@ -390,9 +395,9 @@ def main():
             bead_name = bead_name[0:name_len_max]
             fout += '{0:s} {1:16.8f} {2:16.8f} {3:16.8f}\n'.format(bead_name, bead_positions[bead][0]/lscale, bead_positions[bead][1]/lscale, bead_positions[bead][2]/lscale)
         open(output, "w").write(fout)
-        print("\nWritten coarse-grained configuration of {0:s} molecule to {1:s}".format(mole, output))
+        logger.info("Written coarse-grained configuration of {0:s} molecule to {1:s}".format(mole, output))
     
-    print("\nALL DONE!")
+    logger.info("ALL DONE!")
 # end of main()
 
 if __name__ == "__main__":

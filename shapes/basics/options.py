@@ -43,7 +43,8 @@ import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
 from enum import Enum
-from typing import Any, Optional, Union
+from typing import Optional
+# from math import isclose
 
 import numpy as np
 import yaml
@@ -83,7 +84,7 @@ class Listener(ABC):
         self,
         o: "ValidatedAttrs",
         name: str,
-        error: Union[Exception, None] = None,
+        error: Exception | None = None,
     ) -> None:
         """Called to send notifications from `ValidatedAttrs`
 
@@ -131,9 +132,9 @@ class ValidatedAttrs:
         """Constructor method to instantiate default values for class attrs."""
         self._invalid_attributes: dict[str, Exception] = dict()
         self._validation_listeners: set[Listener] = set()
-        self._validator: Union[None, Validator] = None
+        self._validator: Validator | None = None
 
-    def __setattr__(self, name: str, value: Any) -> None:
+    def __setattr__(self, name: str, value: any) -> None:
         """Override setattr to trigger validation of dependent attributes.
 
         Makes sure to trigger validations of dependent attributes in case if
@@ -145,7 +146,7 @@ class ValidatedAttrs:
         ----------
         name : str
             An attribute name.
-        value : Any
+        value : any
             A new attribute value.
         """
 
@@ -254,7 +255,7 @@ class Validator:
     _dependency_map : dict[str, set[str]]
         Maps the name of a prime attribute (stored as class_name.attr) and
         a set of properties names, which values depend on prime's value.
-    _object_refs : dict[str, Any]
+    _object_refs : dict[str, any]
         Maps the name of a class which holds dependent properties and the
         reference to it.
     """
@@ -262,7 +263,7 @@ class Validator:
     def __init__(self) -> None:
         """Constructor method to instantiate default values for class attrs."""
         self._dependency_map: dict[str, set[str]] = defaultdict(set)
-        self._object_refs: dict[str, Any] = {}
+        self._object_refs: dict[str, any] = {}
 
     def _check_cyclic(self, key: str, path: list[str], visited: set[str]) -> bool:
         """Recursive DFS to check if `_dependency_map` contains cycles.
@@ -304,7 +305,7 @@ class Validator:
         prime_attr_name: str,
         dependent_attr_name: str,
         prime_object: ValidatedAttrs,
-        dependent_object: Any = None,
+        dependent_object: any = None,
     ) -> None:
         """Register a dependency between attributes of different objects.
 
@@ -322,7 +323,7 @@ class Validator:
             value.
         prime_object : ValidatedAttrs
             Reference to the object that contains `prime_attr_name` attribute.
-        dependent_object : Any, optional
+        dependent_object : any, optional
             Reference to the object that contains `dependent_attr_name`
             property. If None, replaced with prime_object ref. By default None.
 
@@ -401,7 +402,7 @@ class Layers(ValidatedAttrs):
         A coefficient for the scaling factor for the cavr shape property.
     """
 
-    def __init__(self, *args: Union[float, int]) -> None:
+    def __init__(self, *args: float | int) -> None:
         """Initializes attributes of the instance.
 
         Sets the default values of `ValidatedAttrs` and takes in a list of
@@ -415,7 +416,7 @@ class Layers(ValidatedAttrs):
             If any of the first 3 provided values are negative.
         """
         super().__init__()
-        vals: list[Union[float, int]] = Defaults.Shape.LAYERS.copy()
+        vals: list[float | int] = Defaults.Shape.LAYERS.copy()
         for idx, arg in enumerate(args):
             # if arg < 0:
             #     if idx > 0 and not (isclose(arg, -1.0)):
@@ -435,12 +436,12 @@ class Layers(ValidatedAttrs):
         self.dmin_scaling: float = float(vals[1])
         self.cavr_scaling: float = float(vals[2])
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: any) -> bool:
         """Compares the instances of the `Layers` class.
 
         Parameters
         ----------
-        other : Any
+        other : any
             An instance of another class.
 
         Returns
@@ -458,12 +459,12 @@ class Layers(ValidatedAttrs):
             )
 
     @property
-    def as_list(self) -> list[Union[int, float]]:
+    def as_list(self) -> list[float | int]:
         """Provides `Layers` attributes as a list for compatibility.
 
         Returns
         -------
-        List[Union[int, float]]
+        List[int | float]
             Quantity, dmin_scaling and cavr_scaling.
         """
         return [self.quantity, self.dmin_scaling, self.cavr_scaling]
@@ -527,12 +528,12 @@ class ShapeType(ValidatedAttrs, Enum):
         """Initializes the object with the default values."""
         super().__init__()
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeType` class.
 
         Parameters
         ----------
-        other : Any
+        other : any
             Instance of another class.
 
         Returns
@@ -731,7 +732,7 @@ class ShapeType(ValidatedAttrs, Enum):
 
 
 class ShapeOptions(ValidatedAttrs):
-    """Conatainer for options related to the shape generation.
+    """Container for options related to the shape generation.
 
     Attributes
     ----------
@@ -784,12 +785,12 @@ class ShapeOptions(ValidatedAttrs):
         self._offset = Defaults.Shape.OFFSET
         self.sbuff: float = Defaults.Shape.SBUFF
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeOptions` class.
 
         Parameters
         ----------
-        other : Any
+        other : any
             An instance of another class.
 
         Returns
@@ -823,7 +824,7 @@ class ShapeOptions(ValidatedAttrs):
         return self._stype
 
     @stype.setter
-    def stype(self, value: Union[ShapeType, str]) -> None:
+    def stype(self, value: ShapeType | str) -> None:
         """Shape type property setter.
 
         Geometrical shape to create such as
@@ -831,7 +832,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : ShapeType
+        value : ShapeType | str
             New ShapeType instance.
         """
         if isinstance(value, str):
@@ -861,7 +862,7 @@ class ShapeOptions(ValidatedAttrs):
             raise IndexError(f"Dmin index out of range: {i} / {len(self._dmin)}")
 
     @dmin.setter
-    def dmin(self, value: Union[float, list[float], tuple[float, ...]]) -> None:
+    def dmin(self, value: float | list[float] | tuple[float, ...]) -> None:
         """Setter for the minimum distance between 'bone' atoms.
 
         Resets to 0.7 if shape is waves.
@@ -969,14 +970,14 @@ class ShapeOptions(ValidatedAttrs):
         return self._fill
 
     @fill.setter
-    def fill(self, value: Union[str, Fill]) -> None:
+    def fill(self, value: str | Fill) -> None:
         """Type of molecules' placement for filling in the shape.
 
         One of the following: {rings*/area/fibo/mesh}.
 
         Parameters
         ----------
-        value : Union[str, Fill]
+        value : str | Fill
             Fill instance or a corresponding name.
 
         Raises
@@ -1123,7 +1124,7 @@ class ShapeOptions(ValidatedAttrs):
         return self._layers
 
     @layers.setter
-    def layers(self, value: Union[Layers, int, list[Union[float, int]]]) -> None:
+    def layers(self, value: Layers | int | list[float | int]) -> None:
         """Setter for the parameters to create a layered structure.
 
         Anumber of (mono-)`layer`s in the output `ves` structure and scaling
@@ -1131,7 +1132,7 @@ class ShapeOptions(ValidatedAttrs):
 
         Parameters
         ----------
-        value : Union[Layers, int, List]
+        value : Layers | int | list[float | int]
             int to set only the number of `layer`s, iterable to set possibly
             other values in the following order: number of `layer`s, scaling
             factor for `dmin`, scaling factor for `cavr`.
@@ -1163,9 +1164,10 @@ class ShapeOptions(ValidatedAttrs):
         ):
             new_layers.quantity = 1
         elif (
-            new_layers.quantity < 2
-            and (
-                self.stype.is_vesicle or self.stype.is_bilayer or self.stype.is_monolayer
+            new_layers.quantity < 2 and (
+                self.stype.is_vesicle or 
+                self.stype.is_bilayer or 
+                self.stype.is_monolayer
             )
             # self.type.is_vesicle and not self.type.is_pinned
             # AB: the above condition does not make sense!
@@ -1845,7 +1847,7 @@ class OptionsSerDes:
     @staticmethod
     def serialize(
         opts: Options,
-    ) -> dict[str, Any]:
+    ) -> dict[str, any]:
         """Serialize options objects
 
         Parameters
@@ -1938,7 +1940,7 @@ class OptionsSerDes:
 
     @staticmethod
     def deserialize(
-        options: dict[str, Any],
+        options: dict[str, any],
     ) -> Options:
         """Deserialize a dict into different options objects
 
@@ -1983,19 +1985,21 @@ class OptionsSerDes:
             opts.output.file = file
             opts.output.must_add_suffixes = False
 
-        molecule: dict[str, Any] = options.get(keys.MOLECULE, {})
+        molecule: dict[str, any] = options.get(keys.MOLECULE, {})
         opts.molecule.resnames = molecule.get(
             keys.Molecule.RESNAMES, [Defaults.Molecule.RESNM]
         )
+        opts.molecule.ids = molecule.get(keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID])
         opts.molecule.mint = molecule.get(keys.Molecule.MINT, Defaults.Molecule.MINT)
         opts.molecule.mext = molecule.get(keys.Molecule.MEXT, Defaults.Molecule.MEXT)
-        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
-        opts.molecule.molids = molecule.get(
-            keys.Molecule.MOLIDS, [Defaults.Molecule.MOLID]
-        )
 
-        # AB: To read 'dmin'/'rmin' as lists and not trigger errors in Layer.__init__()
-        # AB: we need to set opts.shape.dmin and opts.shape.rmin before opts.shape.layers
+        # AB: when reading YAML input it's important to set layers before fracs!
+        # opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
+
+        # AB: To read 'dmin'/'cavr' as lists and not trigger errors in Layer.__init__()
+        # AB: we need to set opts.shape.dmin and opts.shape.cavr before opts.shape.layers
+        other = options.get(keys.BASE, {})
+        print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
 
         shape = options.get(keys.SHAPE, {})
         if shape.get(keys.Shape.STYPE):
@@ -2006,7 +2010,12 @@ class OptionsSerDes:
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
+        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
         opts.shape.layers = layers
+
+        # AB: when reading YAML input it's important to set layers before fracs!
+        opts.molecule.fracs = molecule.get(keys.Molecule.FRACS, Defaults.Molecule.FRACS)
+
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
         opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)

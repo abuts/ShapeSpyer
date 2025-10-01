@@ -23,7 +23,7 @@ INFO! options.py.ext:1716::
     User-provided output file extension '.gro' (given separately or by default)
 DEBUG! input.py.parseCLI:416::
     (parse_args):
-Namespace(sname='/home/ales/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='12', zsep='4', molids=None, rnames=None, resnames='POPC', cavr=None, rmin=None, dmin=None, ldpd=None, origin='cob', offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='12', zsep='4', molids=None, rnames=None, resnames='POPC', cavr=None, rmin=None, dmin=None, ldpd=None, origin='cob', offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:86::
     Parsing input parameters - DONE
@@ -1303,7 +1303,7 @@ Total number of molecules = 288
 INFO! utils.py._calc_mols_num:799::
     Molecule distribution = [288]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.05768 seconds
+    function refresh() took: 0.08338 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -1311,7 +1311,7 @@ CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90
 INFO! utils.py.__init__:520::
     MolSys resetting mass (a.u.) of all 38592 atoms -> 218901.4847999985 (isMassElems = True)
 DEBUG! functions.py.wrap:71::
-    function refreshScaled() took: 0.10161 seconds
+    function refreshScaled() took: 0.11303 seconds
 
 INFO! utils.py.place:564::
     
@@ -1336,10 +1336,10 @@ INFO! protomoleculeset.py.updateRvecs:965::
     Undoing PBC for molecules in set 'POPC': box = [60.         60.         54.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.22076 seconds
+    function updateRvecs() took: 0.25119 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.22086 seconds
+    function updateRvecs() took: 0.25124 seconds
 
 INFO! utils.py._move_structure:637::
     
@@ -1354,10 +1354,10 @@ INFO! protomoleculeset.py.updateRvecs:965::
     Undoing PBC for molecules in set 'POPC': box = [60.         60.         54.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.22713 seconds
+    function updateRvecs() took: 0.25063 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.22720 seconds
+    function updateRvecs() took: 0.25069 seconds
 
 DEBUG! utils.py._move_structure:664::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]

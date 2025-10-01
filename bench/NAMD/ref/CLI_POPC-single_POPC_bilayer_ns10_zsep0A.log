@@ -9,137 +9,266 @@
 #                                                #
 ##################################################
 
-INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:235:: Verbose mode is ON
-DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1598:: User-provided input file name 'POPC-single.pdb'
-DEBUG! options.py.file:1600:: Input file extension: '.pdb'
-DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_POPC-single' (given separately)
-INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
-DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.pdb', shape='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames='POPC', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+INFO! input.py.parseCLI:227::
+    Verbose mode is ON
+DEBUG! input.py.parseCLI:254::
+    Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1528::
+    User-provided input file name 'POPC-single.pdb'
+DEBUG! options.py.file:1530::
+    Input file extension: '.pdb'
+DEBUG! input.py.parseCLI:286::
+    User-provided output file name base 'CLI_POPC-single' (given separately)
+INFO! options.py.ext:1718::
+    User-provided output file extension '.gro' (given separately or by default)
+DEBUG! input.py.parseCLI:415::
+    (parse_args):
+Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-single.pdb', out='CLI_POPC-single', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames=None, resnames='POPC', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
-INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
-INFO! shape_structure.py.main:116:: Check globals & defaults:
+INFO! shape_structure.py.main:86::
+    Parsing input parameters - DONE
+INFO! shape_structure.py.main:115::
+    Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 0.25,
 
-INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
+INFO! shape_structure.py.main:121::
+    Requested molecule names and ids: ['POPC'] -> POPC & [1] -> 1
 
-INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+INFO! shape_structure.py.main:126::
+    Requested shape 'bone' indices: [] ... []
 
-INFO! shape_structure.py.main:131:: Using Nmol = 3
-INFO! shape_structure.py.main:134:: Using Nlay = 1
-INFO! shape_structure.py.main:138:: Using Nlay = 1
-INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
-INFO! shape_structure.py.main:142:: Using Rmin = 0.25 for target internal radius (if applicable)
-INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+INFO! shape_structure.py.main:130::
+    Using Nmol = 3
+INFO! shape_structure.py.main:133::
+    Using Nlay = 2
+INFO! shape_structure.py.main:135::
+    Dmin scale = 1.0
+INFO! shape_structure.py.main:136::
+    Rcav scale = 1.0
+INFO! shape_structure.py.main:137::
+    Using Nlay = 2
+INFO! shape_structure.py.main:138::
+    Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:141::
+    Using Rmin = 0.25 for target internal radius (if applicable)
+INFO! shape_structure.py.main:144::
+    Using Rbuf = 1.0 for solvation buffer
 
-INFO! shape_structure.py.main:148:: Doing: input 'POPC-single.pdb' => output 'CLI_POPC-single.pdb'
+INFO! shape_structure.py.main:147::
+    Doing: input 'POPC-single.pdb' => output 'None'
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_POPC-single.pdb
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'POPC'  based on unique names '['POPC']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
-INFO! utils.py.__init__:331:: Created [] - empty input list of species
-INFO! utils.py.__init__:687:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56::
+    Initial user-provided output name = None
+INFO! utils.py._construct_mol_suffixes:81::
+    res-names suffix = 'POPC'  based on unique names '['POPC']' ...
+INFO! utils.py.__init__:71::
+    input-based output file name = './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb'
+DEBUG! utils.py.__init__:352::
+    Created [] - empty input list of species
+INFO! utils.py.__init__:688::
+    Created [] - empty (output) list of species
 
-pdbFile.readInMols(): Ready for reading PDB file 'inp/POPC-single.pdb' ...
-pdbFile.readInMols(): Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
-pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates '
+DEBUG! iopdb.py.readInMols:124::
+     Ready for reading PDB file 'inp/POPC-single.pdb' ...
+INFO! iopdb.py.readInMols:136::
+    Reading PDB file 'inp/POPC-single.pdb' from line # 0 (file is_open = True)...
+DEBUG! iopdb.py.readInMols:151::
+    PDB title: 'POPC single molecule coordinates '
 
-pdbFile.readInMols(): PDB title: 'POPC single molecule coordinates  '
+DEBUG! iopdb.py.readInMols:151::
+    PDB title: 'POPC single molecule coordinates  '
 
-pdbFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
-pdbFile.readInMols(): In total 1 'POPC' of 134 atom(s) found ... 
+DEBUG! iopdb.py.readInMols:265::
+    Adding new molecular species - 0, mspec = 0, nmols = 0
+DEBUG! iopdb.py.readInMols:277::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+DEBUG! iopdb.py.readInMols:341::
+    In total 1 'POPC' molecule(s) of 134 atom(s) found ... 
+DEBUG! iopdb.py.readInMols:347::
+    
+ Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
+INFO! iopdb.py.readInMols:372::
+    File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
 
-pdbFile.readInMols(): Read-in Mmols = 1, Matms = [134], MolNames = ['POPC']
-pdbFile.readInMols(): File 'inp/POPC-single.pdb' successfully read: lines = 136 & natms = 134
+DEBUG! utils.py._read_spdb:417::
+    Read-in PDB box:
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-INFO! utils.py.generate_shape:1391:: Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 0, name: 'POPC', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:777:: Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:779::
+    Read-in [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:782:: Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:784::
+    Ordered [MoleculeSet => { index: 0, name: 'POPC', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:785:: Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
+INFO! utils.py.order_species:787::
+    Read-in M_mols = 1, Mol_Names = ['POPC'], N_mols = [1], N_atms = [134], M_atms = 134
 
-WARNING! utils.py._backbone_director:1138:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1146:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1213:: Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
+WARNING! utils.py._backbone_director:1137::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1145::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1212::
+    Setting molecule 'bone' indices: [130] ... [0] ->  [130] ... [0] 
 
-Z-aligned molecule Rvec() = Vec3[-0.67619267, -0.76975881, 4.34500513] 
-Z-aligned molecule' Rvec() = Vec3[-0.80119267, -0.89475881, 4.59500513] 
-INFO! utils.py._calc_mols_num:796:: 
+INFO! protolayer.py.make:179::
+    
+NOTE: The given list of fractions: []
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(130 -> 0): Rvec[0] = Vec3[0.1852, -0.1735, 2.5484]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.46177408 -1.13068625]; Pmax = 1.2213462662017787
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(130 -> 0): Rvec[0] = Vec3[0.1852, -0.1735, 2.5484]
+INFO! protolayer.py.make:281::
+    
+NOTE: Fractions in leaflet 1: []
+INFO! protolayer.py.make:309::
+    NOTE: Molecules in leaflet 1: [100]
+INFO! protolayer.py.make:311::
+    
+NOTE: Fractions in leaflet 2: []
+INFO! protolayer.py.make:321::
+    NOTE: Molecules in leaflet 2: [100]
+
+INFO! utils.py._calc_mols_num:798::
+    
 Total number of molecules = 200
-INFO! utils.py._calc_mols_num:797:: Molecule distribution = [200]
-function refresh() took: 0.05172 seconds
+INFO! utils.py._calc_mols_num:799::
+    Molecule distribution = [200]
+DEBUG! functions.py.wrap:71::
+    function refresh() took: 0.04671 seconds
 
-MolecularSystem.init(): Input [] for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:520:: MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
-function refreshScaled() took: 0.08365 seconds
+INFO! protomolecularsystem.py.__init__:86::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:520::
+    MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassElems = True)
+DEBUG! functions.py.wrap:71::
+    function refreshScaled() took: 0.07698 seconds
 
-INFO! utils.py.place:564:: 
+INFO! utils.py.place:564::
+    
 MolSys initial Rcom = Vec3[27.5, 22.5, -0.0]
-INFO! utils.py.place:565:: MolSys initial Rcog = Vec3[27.5, 22.5, -0.0]
+INFO! utils.py.place:565::
+    MolSys initial Rcog = Vec3[27.5, 22.5, -0.0]
+DEBUG! protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-5.334920258372158, -5.072020694978444, -30.197709697979583] @ (13489, 13465, 13414)
+DEBUG! protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [60.33492025837216, 50.07202069497844, 30.197709697979583] @ (12149, 1271, 14)
+DEBUG! utils.py._move_structure:575::
+    MolSys cbox before solvbuffer = [65.66984052 55.14404139 60.3954194 ]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-5.334920258372158, -5.072020694978444, -30.197709697979583] @ (13489, 13465, 13414)
-MolecularSystem.getDims(): max_xyz, max_ids = [60.33492025837216, 50.07202069497844, 30.197709697979583] @ (12149, 1271, 14)
-DEBUG! utils.py._move_structure:575:: MolSys cbox before solvbuffer = [65.66984052 55.14404139 60.3954194 ]
+DEBUG! utils.py._move_structure:608::
+    MolSys cbox after solvbuffer = [50.        50.        70.3954194]
 
-DEBUG! utils.py._move_structure:608:: MolSys cbox after solvbuffer = [50.        50.        70.3954194]
-
-DEBUG! utils.py._move_structure:626:: MolSys rcob = [27.5, 22.5, 0.0]
+DEBUG! utils.py._move_structure:626::
+    MolSys rcob = [27.5, 22.5, 0.0]
 MolSys hbox = [25.        25.        35.1977097]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:966::
+    Undoing PBC for molecules in set 'POPC': box = [50.        50.        70.3954194] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [50.        50.        70.3954194] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.17872 seconds
 
-function updateRvecs() took: 0.17894 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.17878 seconds
 
-function updateRvecs() took: 0.17896 seconds
-
-INFO! utils.py._move_structure:637:: 
+INFO! utils.py._move_structure:637::
+    
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, -0.0]
-INFO! utils.py._move_structure:638:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
-INFO! utils.py._move_structure:649:: MolSys placing structure COG at [0. 0. 0.] ...
+INFO! utils.py._move_structure:638::
+    MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
+INFO! protomoleculeset.py.moveBy:1004::
+    Input Vec3[-27.5, -22.5, 0.0] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:649::
+    MolSys placing structure COG at [0. 0. 0.] ...
+INFO! protomoleculeset.py.updateRvecs:966::
+    Undoing PBC for molecules in set 'POPC': box = [50.        50.        70.3954194] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'POPC': box = [50.        50.        70.3954194] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.17860 seconds
 
-function updateRvecs() took: 0.17721 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.17865 seconds
 
-function updateRvecs() took: 0.17723 seconds
+DEBUG! utils.py._move_structure:664::
+    MolSys *PBC* Rcom = Vec3[-0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:665::
+    MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:667::
+    MolSys final Rcob = Vec3[0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:668::
+    MolSys final Rcom = Vec3[-0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:669::
+    MolSys final Rcog = Vec3[0.0, -0.0, -0.0]
 
-DEBUG! utils.py._move_structure:664:: MolSys *PBC* Rcom = Vec3[-0.0, -0.0, -0.0]
-DEBUG! utils.py._move_structure:665:: MolSys *PBC* Rcog = Vec3[0.0, -0.0, -0.0]
-DEBUG! utils.py._move_structure:667:: MolSys final Rcob = Vec3[0.0, -0.0, 0.0]
-DEBUG! utils.py._move_structure:668:: MolSys final Rcom = Vec3[-0.0, -0.0, -0.0]
-DEBUG! utils.py._move_structure:669:: MolSys final Rcog = Vec3[0.0, -0.0, -0.0]
+DEBUG! utils.py._move_structure:673::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 50.0, b = 50.0, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-pdbFile.writeOutMols(): Ready for writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' from line # 0 ...
-pdbFile.writeOutMols(): Writing molecule '1POPC' into PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '2POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '3POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '4POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '5POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '6POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '7POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '8POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '9POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '10POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '20POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '30POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '40POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '50POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '60POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '70POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '80POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '90POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '100POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): Appending molecule '200POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
-pdbFile.writeOutMols(): File './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
+INFO! iopdb.py.writeOutMols:412::
+    
+output cell: 
+CellParameters(a = 50.0, b = 50.0, c = 70.395; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+INFO! iopdb.py.writeOutMols:414::
+    
+output dims: [50.0, 50.0, 70.39541939595917, 90.0, 90.0, 90.0]
+DEBUG! iopdb.py.writeOutMols:431::
+    Ready for writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+INFO! iopdb.py.writeOutMols:442::
+    Writing PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' from line # 0 ...
+DEBUG! iopdb.py.writeOutMols:475::
+    Writing molecule '1POPC' into PDB file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '2POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '3POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '4POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '5POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '6POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '7POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '8POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '9POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '10POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '20POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '30POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '40POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '50POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '60POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '70POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '80POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '90POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '100POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+DEBUG! iopdb.py.writeOutMols:518::
+    Appending molecule '200POPC' to file './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' ...
+INFO! iopdb.py.writeOutMols:544::
+    File './CLI_POPC-single_POPC_bilayer_ns10_zsep0A.pdb' successfully written: lines = 26802 : n_mols = 200 & n_atms = 26800 / 26800
 

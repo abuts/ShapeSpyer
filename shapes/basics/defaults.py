@@ -1,5 +1,4 @@
 from enum import Enum, auto
-from typing import Union
 
 
 class Fill(Enum):
@@ -60,7 +59,7 @@ class Defaults:
         LRING = 0
         TURNS = 0
         NMOLS = 0
-        LAYERS: list[Union[int, float]] = [1, 1.0, 1.0]
+        LAYERS: list[int | float] = [1, 1.0, 1.0]
         NSTEP = 0
         FILL = Fill.RINGS0
         OFFSET: list[float] = []

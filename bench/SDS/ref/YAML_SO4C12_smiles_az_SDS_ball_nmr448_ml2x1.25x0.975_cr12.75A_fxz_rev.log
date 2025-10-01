@@ -9,192 +9,2459 @@
 #                                                #
 ##################################################
 
-INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:235:: Verbose mode is ON
-INFO! options.py.file:1598:: User-provided input file name 'SO4C12_smiles_az.gro'
-DEBUG! options.py.file:1600:: Input file extension: '.gro'
-INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
-INFO! options.py.fracs:1442:: Species' fractions from input = []
-DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
-NOTE: Setting Layers[1] -> 1.25
-NOTE: Setting Layers[2] -> 0.975
-INFO! options.py.fracs:1442:: Species' fractions from input = []
-DEBUG! options.py.fracs:1456:: Number of layers to generate mol_msurf = 1 0 -> [] ...
-INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
-INFO! shape_structure.py.main:116:: Check globals & defaults:
+INFO! input.py.parseCLI:228::
+    Verbose mode is ON
+INFO! options.py.file:1526::
+    User-provided input file name 'SO4C12_smiles_az.gro'
+DEBUG! options.py.file:1528::
+    Input file extension: '.gro'
+INFO! options.py.ext:1716::
+    User-provided output file extension '.gro' (given separately or by default)
+INFO! options.py.fracs:1324::
+    Species' fractions from input = []
+INFO! options.py.fracs:1338::
+    Species' normalised fractions = []
+INFO! options.py.fracs:1339::
+    Species' cumulative fractions = []
+DEBUG! options.py.fracs:1342::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
+INFO! options.py.__init__:427::
+    NOTE: Setting Layers[1] -> 1.25
+INFO! options.py.__init__:427::
+    NOTE: Setting Layers[2] -> 0.975
+INFO! options.py.fracs:1324::
+    Species' fractions from input = []
+INFO! options.py.fracs:1338::
+    Species' normalised fractions = []
+INFO! options.py.fracs:1339::
+    Species' cumulative fractions = []
+DEBUG! options.py.fracs:1342::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
+INFO! shape_structure.py.main:86::
+    Parsing input parameters - DONE
+INFO! shape_structure.py.main:115::
+    Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 1.275,
 
-INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
+INFO! shape_structure.py.main:121::
+    Requested molecule names and ids: ['SDS'] -> SDS & [1] -> 1
 
-INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+INFO! shape_structure.py.main:126::
+    Requested shape 'bone' indices: [] ... []
 
-INFO! shape_structure.py.main:131:: Using Nmol = 16
-INFO! shape_structure.py.main:134:: Using Nlay = 2
-INFO! shape_structure.py.main:136:: Dmin scale = 1.25
-INFO! shape_structure.py.main:137:: Rcav scale = 0.975
-INFO! shape_structure.py.main:138:: Using Nlay = 2
-INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
-INFO! shape_structure.py.main:142:: Using Rmin = 1.275 for target internal radius (if applicable)
-INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+INFO! shape_structure.py.main:130::
+    Using Nmol = 16
+INFO! shape_structure.py.main:133::
+    Using Nlay = 2
+INFO! shape_structure.py.main:135::
+    Dmin scale = 1.25
+INFO! shape_structure.py.main:136::
+    Rcav scale = 0.975
+INFO! shape_structure.py.main:137::
+    Using Nlay = 2
+INFO! shape_structure.py.main:138::
+    Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:141::
+    Using Rmin = 1.275 for target internal radius (if applicable)
+INFO! shape_structure.py.main:144::
+    Using Rbuf = 1.0 for solvation buffer
 
-INFO! shape_structure.py.main:148:: Doing: input 'SO4C12_smiles_az.gro' => output 'YAML_SO4C12_smiles_az.gro'
+INFO! shape_structure.py.main:147::
+    Doing: input 'SO4C12_smiles_az.gro' => output 'None'
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = YAML_SO4C12_smiles_az.gro
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'SDS'  based on unique names '['SDS']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './YAML_SO4C12_smiles_az_SDS_ball_ml2x1.25x0.975_cr12.75A_fxz_rev.gro'
-INFO! utils.py.__init__:327:: Created [] - empty input list of species
-INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56::
+    Initial user-provided output name = None
+INFO! utils.py._construct_mol_suffixes:81::
+    res-names suffix = 'SDS'  based on unique names '['SDS']' ...
+INFO! utils.py.__init__:71::
+    input-based output file name = './YAML_SO4C12_smiles_az_SDS_ball_ml2x1.25x0.975_cr12.75A_fxz_rev.gro'
+DEBUG! utils.py.__init__:352::
+    Created [] - empty input list of species
+INFO! utils.py.__init__:688::
+    Created [] - empty (output) list of species
 
-groFile.readInMols(): Ready for reading GRO file 'inp/SO4C12_smiles_az.gro' ...
-groFile.readInMols(): Reading GRO file 'inp/SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
-groFile.readInMols(): GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
+DEBUG! iogro.py.readInMols:370::
+    Ready for reading GRO file 'inp/SO4C12_smiles_az.gro' ...
+INFO! iogro.py.readInMols:382::
+    Reading GRO file 'inp/SO4C12_smiles_az.gro' from line # 0 (file is_open = True)...
+DEBUG! iogro.py.readInMols:392::
+    GRO title: 'GRO coords for molecule set SO4C12 from SMILES'
 
-groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
-groFile.readInMols(): In total 1 'SDS' of 42 atom(s) found ... 
+INFO! iogro.py.readInMols:473::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! iogro.py.readInMols:527::
+    In total 1 'SDS' molecule(s) of 42 atom(s) found ... 
+DEBUG! iogro.py.readInMols:533::
+    Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
+INFO! iogro.py.readInMols:607::
+    File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
-groFile.readInMols(): Read-in Mmols = 1, Matms = [42], MolNames = ['SDS']
-groFile.readInMols(): File 'inp/SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
+DEBUG! functions.py.wrap:71::
+    function readInMols() took: 0.00063 seconds
 
-function readInMols() took: 0.00041 seconds
+DEBUG! utils.py._read_sgro:400::
+    Read-in GRO box:
+CellParameters(a = 1.241, b = 1.253, c = 2.841; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   1.241   1.253   2.841); (   0.621   0.627   1.420)
-DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   1.241   1.253   2.841); (   0.621   0.627   1.420)
-
-INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:779::
+    Read-in [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:784::
+    Ordered [MoleculeSet => { index: 0, name: 'SDS', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
+INFO! utils.py.order_species:787::
+    Read-in M_mols = 1, Mol_Names = ['SDS'], N_mols = [1], N_atms = [42], M_atms = 42
 
-WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [38] ... [0] ->  [0] ... [38] 
+WARNING! utils.py._backbone_director:1137::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1145::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1212::
+    Setting molecule 'bone' indices: [38] ... [0] ->  [0] ... [38] 
 
-Ball.makeNew(info): Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.275
-Ball.makeNew(info): Number of rings (turns) in a ball: turns = 9
-Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 0 / 2
+INFO! protoshape.py.makeRings:1218::
+    Number of molecules on 'equator':  lring = 16 <-> Rmin = 1.275
+INFO! protoshape.py.makeRings:1222::
+    Number of rings (turns) in a ball: turns = 9
+INFO! protoshape.py.makeRings:1223::
+    Number of (mono-)layers in a ball: layers = 0 / 2
+INFO! protoshape.py.makeRings:1253::
+    Estimated molecule number = 80
+INFO! protoshape.py.makeRings:1287::
+    Placing 0-th ring of 1 mols at zorg = -1.275, theta = -90.0, rmin = 7.807123344564376e-17
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.065, 0.0, -1.628]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.065, 0.0, -1.628]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.089      -0.14473419]; Pmax = 0.16990876014813613
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.065, -0.85276356, -1.38678704]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 1-th ring of 6 mols at zorg = -1.1779464039518905, theta = -67.5, rmin = 0.4879213762654895
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.0, 0.0, -1.62929709]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.0, 0.0, -1.62929709]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.09062819 -0.14372028]; Pmax = 0.16990876014813602
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.0, -0.86905612, -1.37816925]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 2, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 3, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 4, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 5, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 6, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 2-th ring of 11 mols at zorg = -0.901561146012848, theta = -45.0, rmin = 0.9015611460128481
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.623505, -0.0, -1.50527423]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.623505, -0.0, -1.50527423]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.07356395 -0.15315787]; Pmax = 0.16990876014813605
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.623505, -0.65172574, -1.3568729]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 7, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 8, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 9, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 10, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 11, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 12, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 13, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 14, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 15, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 16, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 17, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 3-th ring of 14 mols at zorg = -0.4879213762654894, theta = -22.5, rmin = 1.1779464039518905
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.15208702, -0.0, -1.15208702]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.15208702, -0.0, -1.15208702]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.11001968 -0.1294784 ]; Pmax = 0.169908760148136
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.15208702, -0.74600183, -0.87794406]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 18, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 19, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 20, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 21, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 22, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 23, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 24, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 25, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 26, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 27, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 28, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 29, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 30, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 31, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.275
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.50527423, -0.0, -0.623505]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.50527423, -0.0, -0.623505]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.0170156  -0.16905459]; Pmax = 0.16990876014813594
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.50527423, -0.06244124, -0.62037052]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 32, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 33, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 34, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 35, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 36, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 37, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 38, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 39, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 40, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 41, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 42, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 43, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 44, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 45, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 46, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 47, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 5-th ring of 14 mols at zorg = 0.4879213762654894, theta = 22.5, rmin = 1.1779464039518905
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.62929709, -0.0, -0.0]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.62929709, -0.0, -0.0]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.03386012 -0.16650069]; Pmax = 0.16990876014796605
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.62929709, 0.0, -0.0]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 48, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 49, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 50, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 51, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 52, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 53, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 54, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 55, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 56, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 57, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 58, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 59, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 60, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 61, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 6-th ring of 11 mols at zorg = 0.901561146012848, theta = 45.0, rmin = 0.9015611460128481
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.50527423, 0.0, 0.623505]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.50527423, 0.0, 0.623505]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014813586
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.50527423, -0.0, 0.623505]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 62, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 63, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 64, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 65, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 66, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 67, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 68, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 69, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 70, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 71, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 72, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 7-th ring of 6 mols at zorg = 1.1779464039518905, theta = 67.5, rmin = 0.4879213762654895
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.15208702, -0.0, 1.15208702]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.15208702, -0.0, 1.15208702]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014813586
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[1.15208702, 0.0, 1.15208702]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 73, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 74, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 75, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 76, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 77, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 78, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 8-th ring of 1 mols at zorg = 1.275, theta = 90.0, rmin = 7.807123344564376e-17
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.623505, 0.0, 1.50527423]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.623505, 0.0, 1.50527423]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.1699087601481357
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.623505, -0.0, 1.50527423]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 79, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(0 -> 38): Rvec[0] = Vec3[0.0, 0.0, 1.62929709]
+INFO! protoshape.py.makeRings:1365::
+    Outer layer (1) rmin -> (1.275 + 1.6292970877037745 + 0.625) * 0.975 = 3.4410646605111803
 
-Ball.makeNew(info): Estimated molecule number = 80
-Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -1.275, theta = -90.0, rmin = 7.807123344564376e-17
-Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -1.1779464039518905, theta = -67.5, rmin = 0.4879213762654895
-Ball.makeNew(info): Placing 2-th ring of 11 mols at zorg = -0.901561146012848, theta = -45.0, rmin = 0.9015611460128481
-Ball.makeNew(info): Placing 3-th ring of 14 mols at zorg = -0.4879213762654894, theta = -22.5, rmin = 1.1779464039518905
-Ball.makeNew(info): Placing 4-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.275
-Ball.makeNew(info): Placing 5-th ring of 14 mols at zorg = 0.4879213762654894, theta = 22.5, rmin = 1.1779464039518905
-Ball.makeNew(info): Placing 6-th ring of 11 mols at zorg = 0.901561146012848, theta = 45.0, rmin = 0.9015611460128481
-Ball.makeNew(info): Placing 7-th ring of 6 mols at zorg = 1.1779464039518905, theta = 67.5, rmin = 0.4879213762654895
-Ball.makeNew(info): Placing 8-th ring of 1 mols at zorg = 1.275, theta = 90.0, rmin = 7.807123344564376e-17
-
-Ball.makeRings(info): Outer layer (1) rmin -> (1.275 + 1.6292970877037745 + 0.625) * 0.975 = 3.4410646605111803
-
-Ball.makeNew(info): Number of molecules on 'equator':  lring = 34 <-> Rmin = 3.4410646605111803
-Ball.makeNew(info): Number of rings (turns) in a ball: turns = 18
-Ball.makeNew(info): Number of (mono-)layers in a ball: layers = 1 / 2
-
-Ball.makeNew(info): Estimated molecule number = 368
-Ball.makeNew(info): Placing 0-th ring of 1 mols at zorg = -3.4410646605111803, theta = -90.0, rmin = 2.1070444110770452e-16
-Ball.makeNew(info): Placing 1-th ring of 6 mols at zorg = -3.382473995555408, theta = -79.41176470588235, rmin = 0.6322939721445704
-Ball.makeNew(info): Placing 2-th ring of 12 mols at zorg = -3.208697235511403, theta = -68.8235294117647, rmin = 1.243055931420789
-Ball.makeNew(info): Placing 3-th ring of 18 mols at zorg = -2.925652139520212, theta = -58.23529411764705, rmin = 1.8114871118337357
-Ball.makeNew(info): Placing 4-th ring of 23 mols at zorg = -2.542977468850642, theta = -47.647058823529406, rmin = 2.318230271292502
-Ball.makeNew(info): Placing 5-th ring of 27 mols at zorg = -2.073704750444664, theta = -37.05882352941176, rmin = 2.746028879273151
-Ball.makeNew(info): Placing 6-th ring of 30 mols at zorg = -1.533814503897005, theta = -26.470588235294116, rmin = 3.0803147672687783
-Ball.makeNew(info): Placing 7-th ring of 33 mols at zorg = -0.9416920440268662, theta = -15.88235294117647, rmin = 3.309704230295424
-Ball.makeNew(info): Placing 8-th ring of 34 mols at zorg = -0.31750139103251074, theta = -5.2941176470588225, rmin = 3.426385685312053
-Ball.makeNew(info): Placing 9-th ring of 34 mols at zorg = 0.31750139103251085, theta = 5.294117647058824, rmin = 3.4263856853120527
-Ball.makeNew(info): Placing 10-th ring of 33 mols at zorg = 0.9416920440268662, theta = 15.882352941176471, rmin = 3.309704230295424
-Ball.makeNew(info): Placing 11-th ring of 30 mols at zorg = 1.533814503897005, theta = 26.470588235294116, rmin = 3.0803147672687783
-Ball.makeNew(info): Placing 12-th ring of 27 mols at zorg = 2.073704750444664, theta = 37.05882352941176, rmin = 2.746028879273151
-Ball.makeNew(info): Placing 13-th ring of 23 mols at zorg = 2.542977468850642, theta = 47.647058823529406, rmin = 2.318230271292502
-Ball.makeNew(info): Placing 14-th ring of 18 mols at zorg = 2.925652139520212, theta = 58.23529411764705, rmin = 1.8114871118337357
-Ball.makeNew(info): Placing 15-th ring of 12 mols at zorg = 3.208697235511403, theta = 68.8235294117647, rmin = 1.243055931420789
-Ball.makeNew(info): Placing 16-th ring of 6 mols at zorg = 3.382473995555408, theta = 79.41176470588235, rmin = 0.6322939721445704
-Ball.makeNew(info): Placing 17-th ring of 1 mols at zorg = 3.4410646605111803, theta = 90.0, rmin = 2.1070444110770452e-16
-INFO! utils.py._calc_mols_num:792:: 
+INFO! protoshape.py.makeRings:1218::
+    Number of molecules on 'equator':  lring = 34 <-> Rmin = 3.4410646605111803
+INFO! protoshape.py.makeRings:1222::
+    Number of rings (turns) in a ball: turns = 18
+INFO! protoshape.py.makeRings:1223::
+    Number of (mono-)layers in a ball: layers = 1 / 2
+INFO! protoshape.py.makeRings:1253::
+    Estimated molecule number = 368
+INFO! protoshape.py.makeRings:1287::
+    Placing 0-th ring of 1 mols at zorg = -3.4410646605111803, theta = -90.0, rmin = 2.1070444110770452e-16
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[-0.0, -0.0, -1.62929709]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[-0.0, -0.0, -1.62929709]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [0.0000000e+00 5.2664942e-17 1.6990876e-01]; Pmax = 0.16990876014813566
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[-0.0, -0.0, 1.62929709]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 80, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 1-th ring of 6 mols at zorg = -3.382473995555408, theta = -79.41176470588235, rmin = 0.6322939721445704
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.0, -0.0, -1.62929709]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.0, -0.0, -1.62929709]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.0, 0.0, -1.62929709]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 81, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 82, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 83, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 84, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 85, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 86, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 2-th ring of 12 mols at zorg = -3.208697235511403, theta = -68.8235294117647, rmin = 1.243055931420789
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.29938255, -0.0, -1.60155521]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.29938255, -0.0, -1.60155521]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.1699087601479658
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.29938255, 0.0, -1.60155521]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 87, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 88, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 89, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 90, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 91, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 92, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 93, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 94, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 95, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 96, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 97, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 98, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 3-th ring of 18 mols at zorg = -2.925652139520212, theta = -58.23529411764705, rmin = 1.8114871118337357
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.58856999, 0.0, -1.51927429]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.58856999, 0.0, -1.51927429]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.1699087601479658
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.58856999, -0.0, -1.51927429]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 99, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 100, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 101, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 102, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 103, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 104, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 105, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 106, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 107, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 108, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 109, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 110, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 111, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 112, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 113, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 114, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 115, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 116, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 4-th ring of 23 mols at zorg = -2.542977468850642, theta = -47.647058823529406, rmin = 2.318230271292502
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.85771439, 0.0, -1.3852563]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.85771439, 0.0, -1.3852563]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.1699087601479658
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.85771439, -0.0, -1.3852563]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 117, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 118, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 119, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 120, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 121, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 122, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 123, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 124, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 125, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 126, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 127, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 128, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 129, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 130, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 131, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 132, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 133, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 134, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 135, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 136, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 137, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 138, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 139, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 5-th ring of 27 mols at zorg = -2.073704750444664, theta = -37.05882352941176, rmin = 2.746028879273151
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.09765035, 0.0, -1.20406508]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.09765035, 0.0, -1.20406508]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.1699087601479658
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.09765035, -0.0, -1.20406508]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 140, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 141, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 142, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 143, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 144, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 145, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 146, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 147, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 148, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 149, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 150, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 151, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 152, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 153, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 154, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 155, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 156, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 157, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 158, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 159, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 160, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 161, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 162, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 163, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 164, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 165, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 166, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 6-th ring of 30 mols at zorg = -1.533814503897005, theta = -26.470588235294116, rmin = 3.0803147672687783
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.30020714, 0.0, -0.98187086]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.30020714, 0.0, -0.98187086]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796574
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.30020714, -0.0, -0.98187086]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 167, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 168, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 169, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 170, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 171, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 172, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 173, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 174, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 175, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 176, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 177, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 178, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 179, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 180, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 181, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 182, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 183, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 184, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 185, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 186, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 187, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 188, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 189, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 190, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 191, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 192, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 193, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 194, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 195, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 196, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 7-th ring of 33 mols at zorg = -0.9416920440268662, theta = -15.88235294117647, rmin = 3.309704230295424
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.45848694, 0.0, -0.7262402]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.45848694, 0.0, -0.7262402]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796574
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.45848694, -0.0, -0.7262402]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 197, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 198, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 199, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 200, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 201, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 202, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 203, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 204, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 205, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 206, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 207, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 208, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 209, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 210, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 211, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 212, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 213, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 214, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 215, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 216, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 217, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 218, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 219, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 220, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 221, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 222, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 223, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 224, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 225, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 226, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 227, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 228, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 229, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 8-th ring of 34 mols at zorg = -0.31750139103251074, theta = -5.2941176470588225, rmin = 3.426385685312053
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.56709972, -0.0, -0.44587831]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.56709972, -0.0, -0.44587831]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796574
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.56709972, 0.0, -0.44587831]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 230, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 231, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 232, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 233, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 234, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 235, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 236, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 237, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 238, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 239, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 240, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 241, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 242, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 243, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 244, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 245, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 246, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 247, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 248, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 249, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 250, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 251, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 252, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 253, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 254, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 255, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 256, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 257, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 258, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 259, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 260, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 261, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 262, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 263, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 9-th ring of 34 mols at zorg = 0.31750139103251085, theta = 5.294117647058824, rmin = 3.4263856853120527
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.62234679, 0.0, -0.15033257]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.62234679, 0.0, -0.15033257]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.62234679, -0.0, -0.15033257]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 264, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 265, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 266, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 267, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 268, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 269, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 270, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 271, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 272, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 273, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 274, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 275, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 276, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 277, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 278, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 279, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 280, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 281, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 282, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 283, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 284, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 285, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 286, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 287, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 288, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 289, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 290, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 291, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 292, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 293, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 294, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 295, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 296, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 297, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 10-th ring of 33 mols at zorg = 0.9416920440268662, theta = 15.882352941176471, rmin = 3.309704230295424
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.62234679, 0.0, 0.15033257]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.62234679, 0.0, 0.15033257]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.62234679, -0.0, 0.15033257]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 298, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 299, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 300, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 301, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 302, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 303, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 304, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 305, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 306, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 307, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 308, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 309, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 310, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 311, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 312, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 313, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 314, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 315, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 316, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 317, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 318, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 319, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 320, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 321, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 322, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 323, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 324, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 325, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 326, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 327, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 328, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 329, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 330, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 11-th ring of 30 mols at zorg = 1.533814503897005, theta = 26.470588235294116, rmin = 3.0803147672687783
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.56709972, 0.0, 0.44587831]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.56709972, 0.0, 0.44587831]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.56709972, -0.0, 0.44587831]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 331, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 332, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 333, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 334, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 335, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 336, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 337, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 338, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 339, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 340, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 341, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 342, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 343, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 344, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 345, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 346, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 347, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 348, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 349, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 350, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 351, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 352, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 353, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 354, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 355, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 356, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 357, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 358, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 359, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 360, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 12-th ring of 27 mols at zorg = 2.073704750444664, theta = 37.05882352941176, rmin = 2.746028879273151
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.45848694, -0.0, 0.7262402]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.45848694, -0.0, 0.7262402]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.45848694, 0.0, 0.7262402]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 361, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 362, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 363, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 364, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 365, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 366, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 367, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 368, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 369, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 370, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 371, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 372, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 373, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 374, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 375, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 376, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 377, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 378, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 379, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 380, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 381, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 382, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 383, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 384, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 385, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 386, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 387, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 13-th ring of 23 mols at zorg = 2.542977468850642, theta = 47.647058823529406, rmin = 2.318230271292502
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.30020714, 0.0, 0.98187086]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.30020714, 0.0, 0.98187086]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.1699087601479658
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.30020714, -0.0, 0.98187086]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 388, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 389, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 390, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 391, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 392, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 393, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 394, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 395, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 396, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 397, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 398, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 399, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 400, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 401, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 402, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 403, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 404, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 405, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 406, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 407, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 408, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 409, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 410, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 14-th ring of 18 mols at zorg = 2.925652139520212, theta = 58.23529411764705, rmin = 1.8114871118337357
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.09765035, 0.0, 1.20406508]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.09765035, 0.0, 1.20406508]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796574
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[1.09765035, -0.0, 1.20406508]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 411, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 412, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 413, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 414, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 415, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 416, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 417, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 418, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 419, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 420, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 421, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 422, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 423, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 424, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 425, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 426, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 427, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 428, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 15-th ring of 12 mols at zorg = 3.208697235511403, theta = 68.8235294117647, rmin = 1.243055931420789
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.85771439, -0.0, 1.3852563]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.85771439, -0.0, 1.3852563]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796574
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.85771439, 0.0, 1.3852563]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 429, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 430, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 431, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 432, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 433, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 434, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 435, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 436, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 437, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 438, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 439, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 440, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 16-th ring of 6 mols at zorg = 3.382473995555408, theta = 79.41176470588235, rmin = 0.6322939721445704
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.58856999, -0.0, 1.51927429]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.58856999, -0.0, 1.51927429]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00  5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.58856999, 0.0, 1.51927429]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 441, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 442, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 443, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 444, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 445, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 446, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeRings:1287::
+    Placing 17-th ring of 1 mols at zorg = 3.4410646605111803, theta = 90.0, rmin = 2.1070444110770452e-16
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.29938255, 0.0, 1.60155521]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.29938255, 0.0, 1.60155521]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.0000000e+00 -5.2664942e-17 -1.6990876e-01]; Pmax = 0.16990876014796577
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(38 -> 0): Rvec[0] = Vec3[0.29938255, 0.0, 1.60155521]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 447, name: 'SDS', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! utils.py._calc_mols_num:798::
+    
 Total number of molecules = 448
-INFO! utils.py._calc_mols_num:793:: Molecule distribution = [448]
-INFO! utils.py.update_nmr_suffix:240:: 
+INFO! utils.py._calc_mols_num:799::
+    Molecule distribution = [448]
+INFO! utils.py.update_nmr_suffix:260::
+    
 Replacing '_ball' -> '_ball_nmr448' in the output file name ...
-function refresh() took: 0.03668 seconds
+DEBUG! functions.py.wrap:71::
+    function refresh() took: 0.03459 seconds
 
-INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 18816 atoms -> 118893.82400000111 (isMassElems = True)
+INFO! protomolecularsystem.py.__init__:86::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:520::
+    MolSys resetting mass (a.u.) of all 18816 atoms -> 118893.82400000111 (isMassElems = True)
+INFO! protomoleculeset.py.updateRvecs:969::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.03328 seconds
 
-function updateRvecs() took: 0.03452 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.03333 seconds
 
-function updateRvecs() took: 0.03454 seconds
-
-INFO! utils.py.place:560:: 
+INFO! utils.py.place:564::
+    
 MolSys initial Rcom = Vec3[-1e-06, 3.48e-06, -0.00187961]
-INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[-1.7e-06, 5.9e-06, -0.00341206]
+INFO! utils.py.place:565::
+    MolSys initial Rcog = Vec3[-1.7e-06, 5.9e-06, -0.00341206]
+DEBUG! protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-5.1770626796470545, -5.159662186297395, -5.1915919409697455] @ (10375, 10711, 3361)
+DEBUG! protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [5.1770626796470545, 5.159662186297394, 5.1915919409697455] @ (9661, 9997, 18775)
+DEBUG! utils.py._move_structure:575::
+    MolSys cbox before solvbuffer = [10.35412536 10.31932437 10.38318388]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-5.1770626796470545, -5.159662186297395, -5.1915919409697455] @ (10375, 10711, 3361)
-MolecularSystem.getDims(): max_xyz, max_ids = [5.1770626796470545, 5.159662186297394, 5.1915919409697455] @ (9661, 9997, 18775)
-DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [10.35412536 10.31932437 10.38318388]
+DEBUG! utils.py._move_structure:608::
+    MolSys cbox after solvbuffer = [11.35412536 11.31932437 11.38318388]
 
-DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [11.35412536 11.31932437 11.38318388]
-
-DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.0, -4.440892098500626e-16, 0.0]
+DEBUG! utils.py._move_structure:626::
+    MolSys rcob = [0.0, -4.440892098500626e-16, 0.0]
 MolSys hbox = [5.67706268 5.65966219 5.69159194]
 MolSys orig = [5.67706268 5.65966219 5.69159194] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'SDS': box = [11.35412536 11.31932437 11.38318388] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [11.35412536 11.31932437 11.38318388] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.13245 seconds
 
-function updateRvecs() took: 0.12978 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.13252 seconds
 
-function updateRvecs() took: 0.12979 seconds
-
-INFO! utils.py._move_structure:633:: 
+INFO! utils.py._move_structure:637::
+    
 MolSys *PBC* Rcom = Vec3[-1e-06, 3.48e-06, -0.00187961]
-INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[-1.7e-06, 5.9e-06, -0.00341206]
-INFO! utils.py._move_structure:645:: MolSys placing structure COG at [5.67706268 5.65966219 5.69159194] ...
+INFO! utils.py._move_structure:638::
+    MolSys *PBC* Rcog = Vec3[-1.7e-06, 5.9e-06, -0.00341206]
+INFO! protomoleculeset.py.moveBy:1003::
+    Input Vec3[1.7e-06, -5.9e-06, 0.00341206] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:649::
+    MolSys placing structure COG at [5.67706268 5.65966219 5.69159194] ...
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'SDS': box = [11.35412536 11.31932437 11.38318388] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'SDS': box = [11.35412536 11.31932437 11.38318388] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.13352 seconds
 
-function updateRvecs() took: 0.12892 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.13358 seconds
 
-function updateRvecs() took: 0.12893 seconds
+DEBUG! utils.py._move_structure:664::
+    MolSys *PBC* Rcom = Vec3[7e-07, -2.42e-06, 0.00153245]
+DEBUG! utils.py._move_structure:665::
+    MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:667::
+    MolSys final Rcob = Vec3[5.67706438, 5.65965629, 5.695004]
+DEBUG! utils.py._move_structure:668::
+    MolSys final Rcom = Vec3[5.67706338, 5.65965976, 5.69312439]
+DEBUG! utils.py._move_structure:669::
+    MolSys final Rcog = Vec3[5.67706268, 5.65966219, 5.69159194]
 
-DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[7e-07, -2.42e-06, 0.00153245]
-DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, -0.0, 0.0]
-DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[5.67706438, 5.65965629, 5.695004]
-DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[5.67706338, 5.65965976, 5.69312439]
-DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[5.67706268, 5.65966219, 5.69159194]
+DEBUG! utils.py._move_structure:673::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 11.354, b = 11.319, c = 11.383; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-groFile.writeOutMols(): Ready for writing GRO file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Writing GRO file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' from line # 0 with 18816 atoms in total ...
-groFile.writeOutMols(): Writing molecule '1SDS' into GRO file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '2SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '3SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '4SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '5SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '6SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '7SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '8SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '9SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '10SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '20SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '30SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '40SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '50SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '60SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '70SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '80SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '90SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '100SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '200SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '300SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '400SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): Appending molecule '448SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
-groFile.writeOutMols(): File './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' successfully written: lines = 18819, nmols = 448, natms = 18816 / 18816
+DEBUG! iogro.py.writeOutMols:653::
+    Ready for writing GRO file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+INFO! iogro.py.writeOutMols:676::
+    Writing GRO file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' from line # 0 with 18816 atoms in total ...
+DEBUG! iogro.py.writeOutMols:703::
+    Writing molecule '1SDS' into GRO file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '2SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '3SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '4SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '5SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '6SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '7SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '8SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '9SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '10SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '20SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '30SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '40SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '50SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '60SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '70SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '80SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '90SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '100SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '200SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '300SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '400SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '448SDS' to file './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' ...
+DEBUG! iogro.py.writeOutMols:742::
+    File './YAML_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.975_cr12.75A_fxz_rev.gro' successfully written: lines = 18819, nmols = 448, natms = 18816 / 18816
 
-function writeOutMols() took: 0.29464 seconds
+DEBUG! functions.py.wrap:71::
+    function writeOutMols() took: 0.29828 seconds
 

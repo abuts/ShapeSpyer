@@ -1,0 +1,69 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  origin: cog
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: false
+input:
+  base: inp_asymmetric
+  ext: .pdb
+  file: inp_asymmetric.pdb
+  path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 3.0
+molecule:
+  fracs:
+  - - 0.34
+    - 0.33
+    - 0.33
+    - 0.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.17
+    - 0.66
+    - 0.17
+  mext: []
+  mint: []
+  molids:
+  - 1
+  resnames:
+  - POPC
+  - PSM
+  - CHL1
+  - POPE
+  - POPG
+output:
+  base: YAML_inp_asymmetric
+  ext: .pdb
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.5
+  fill: rings0
+  layers:
+  - 2
+  - 1.0
+  - 1.0
+  lring: 3
+  nmols: 0
+  offset: []
+  rmin:
+  - 0.25
+  sbuff: 1.0
+  stype: bilayer
+  turns: 0

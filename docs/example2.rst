@@ -1,7 +1,7 @@
-.. _CTAB:
+.. _CTAB-GRO:
 
-**Example 2: CTAB**
-===================
+**Example 2: GROMACS Workflow for CTAB micelles**
+=================================================
 
 First, change to ``shapespyer/examples/CTAB``. If starting from ``shapespyer`` directory:
 

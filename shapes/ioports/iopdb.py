@@ -92,7 +92,7 @@ class pdbFile(ioFile):
 
     # end of __init__()
 
-    # def readInMols(self, rems: list = None, mols: list = None, dims: list or Vec3 = None,
+    # def readInMols(self, rems: list = None, mols: list = None, dims: list | Vec3 = None,
     #                resnames=(), resids=(), lenscale=1.0, is_close=True):
     def readInMols(self, inp_data: dict = None, is_close: bool = True) -> None:
 
@@ -392,7 +392,7 @@ class pdbFile(ioFile):
         return (ierr == 0)
 #   end of readInMols(...)
 
-    # def writeOutMols(self, rems: str or list = None, dims: list or Vec3 or np.ndarray = None,
+    # def writeOutMols(self, rems: str or list = None, dims: list | Vec3 or np.ndarray = None,
     #                  mols: list = None, lenscale=1.0):
     ### NEED TO REFACTOR - ??? ###
     def writeOutMols(self, out_data: dict = None):

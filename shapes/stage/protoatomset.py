@@ -312,8 +312,9 @@ class AtomSet(Atom):
         return self.items.pop(indx)
 
     def setElemCSL(self,
-                   sanames: [list[str] or tuple[str]] or (list[str] or tuple[str]) = None,
-                   weights: [list or tuple] or (list or tuple) = None
+                   sanames: list[list[str] | tuple[str]] | 
+                            tuple[list[str] | tuple[str]] = None,
+                   weights: list | tuple = None
                    ) -> bool:
         if not self.isElemCSL:
             if self.nitems > 0:

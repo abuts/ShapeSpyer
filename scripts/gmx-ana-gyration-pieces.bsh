@@ -1,22 +1,52 @@
 #!/bin/bash
 
-# radius of gyration (Rg) analysis using Gromacs tools
+# ///////////////////////////////////////////////////////////////////////////////////
+# //                                                                               //
+# //   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+# //   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
+# //                                                                               //
+# ///////////////////////////////////////////////////////////////////////////////////
+# 
+# - Radius of gyration and its components for solute species based on .gro or .xtc files
+
+# The script assumes that the trajectory pieces and index files are already prepared
 
 CLUST="0"
 NPART="1"
 EXT="xtc"
 
-# number of atoms per molecule (62 for CTA[B] by CHARMM FF)
-NATMS="62"
+# number of atoms per molecule (42 for SDS in CHARMM FF)
+NATMS="42"
+# number of atoms per molecule (62 for CTA[B] in CHARMM FF)
+# NATMS="62"
 
 # check the options
-if [ $# -lt 1 ]; then
+if [ $# -eq 1 ]; then
+  HELP=$1
+  HELP="${HELP,,}"
+fi
 
-  echo
-  echo "Provide the simulation task name at least (plus cluster # of trajectory pieces & file extension)"
-  echo "No options were given - FULL STOP!"
-  echo
-  exit 1
+if [ $# -lt 1 ] || [ "$HELP" == "-h" ] || [ "$HELP" == "--help" ]; then
+
+cat <<EOF
+
+This is a helper script to calculate radius of gyration (Rg) and its components
+for the largest cluster of solute molecules in a Gromacs MD simulation trajectory 
+that has been split into pieces for parallel piecewise analysis.
+
+The script assumes that the trajectory pieces and index files have been prepared.
+
+------
+Usage:
+------
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} <task_name> [<number_of_trajectory_pieces> <trajectory_files_extension>]
+
+NOTE: The script uses 'bc' for arithmetic operations.
+
+EOF
+   exit 0
 
 elif [ $# -gt 3 ]; then
 

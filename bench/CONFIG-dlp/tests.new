@@ -19,13 +19,20 @@ Will use 'dumpC_SDS_C12SO4_smiles_az.yaml' found in ./' ...
 > smiles -v -y input_SDS_C12SO4_smiles_az.yaml > YAML_SDS_C12SO4_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
 
-TEST PASSED
-removed 'CLI_SDS_C12SO4_smiles_az.log'
-removed 'CONFIG_CLI_SDS_C12SO4_smiles_az'
-removed 'CONFIG_YAML_SDS_C12SO4_smiles_az'
-removed 'YAML_SDS_C12SO4_smiles_az.log'
-removed 'dumpC_SDS_C12SO4_smiles_az.yaml'
-removed 'dumpY_SDS_C12SO4_smiles_az.yaml'
+Output file 'ref/CONFIG_CLI_SDS_C12SO4_smiles_az' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS_C12SO4_smiles_az' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS_C12SO4_smiles_az' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS_C12SO4_smiles_az.log' -> './ref/CLI_SDS_C12SO4_smiles_az.log'
+renamed 'CONFIG_CLI_SDS_C12SO4_smiles_az' -> './ref/CONFIG_CLI_SDS_C12SO4_smiles_az'
+renamed 'CONFIG_YAML_SDS_C12SO4_smiles_az' -> './ref/CONFIG_YAML_SDS_C12SO4_smiles_az'
+renamed 'dumpC_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpC_SDS_C12SO4_smiles_az.yaml'
+renamed 'dumpY_SDS_C12SO4_smiles_az.yaml' -> './ref/dumpY_SDS_C12SO4_smiles_az.yaml'
+renamed 'YAML_SDS_C12SO4_smiles_az.log' -> './ref/YAML_SDS_C12SO4_smiles_az.log'
 removed 'input_SDS_C12SO4_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -49,13 +56,20 @@ Will use 'dumpC_SDS_SO4C12_smiles_az.yaml' found in ./' ...
 > smiles -v -y input_SDS_SO4C12_smiles_az.yaml > YAML_SDS_SO4C12_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
 
-TEST PASSED
-removed 'CLI_SDS_SO4C12_smiles_az.log'
-removed 'CONFIG_CLI_SDS_SO4C12_smiles_az'
-removed 'CONFIG_YAML_SDS_SO4C12_smiles_az'
-removed 'YAML_SDS_SO4C12_smiles_az.log'
-removed 'dumpC_SDS_SO4C12_smiles_az.yaml'
-removed 'dumpY_SDS_SO4C12_smiles_az.yaml'
+Output file 'ref/CONFIG_CLI_SDS_SO4C12_smiles_az' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS_SO4C12_smiles_az' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS_SO4C12_smiles_az' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS_SO4C12_smiles_az.log' -> './ref/CLI_SDS_SO4C12_smiles_az.log'
+renamed 'CONFIG_CLI_SDS_SO4C12_smiles_az' -> './ref/CONFIG_CLI_SDS_SO4C12_smiles_az'
+renamed 'CONFIG_YAML_SDS_SO4C12_smiles_az' -> './ref/CONFIG_YAML_SDS_SO4C12_smiles_az'
+renamed 'dumpC_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpC_SDS_SO4C12_smiles_az.yaml'
+renamed 'dumpY_SDS_SO4C12_smiles_az.yaml' -> './ref/dumpY_SDS_SO4C12_smiles_az.yaml'
+renamed 'YAML_SDS_SO4C12_smiles_az.log' -> './ref/YAML_SDS_SO4C12_smiles_az.log'
 removed 'input_SDS_SO4C12_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -79,13 +93,20 @@ Will use 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' found in ./' ...
 > shape -v -y input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
-removed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
-removed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
-removed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
-removed 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+renamed 'dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
+renamed 'YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/YAML_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.log'
 removed 'input_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -109,13 +130,20 @@ Will use 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' found in ./' 
 > shape -v -y input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
-removed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
-removed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
-removed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
-removed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+renamed 'dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
+renamed 'YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/YAML_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 removed 'input_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -139,13 +167,20 @@ Will use 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' found in
 > shape -v -y input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml > YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
-removed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
-removed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
-removed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
-removed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+Output file 'ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+renamed 'dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
+renamed 'YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/YAML_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 removed 'input_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -169,13 +204,20 @@ Will use 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' found in ./' 
 > shape -v -y input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml > YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
-removed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
-removed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
-removed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
-removed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
-removed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log' -> './ref/CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
+renamed 'CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz'
+renamed 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+renamed 'dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
+renamed 'YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log' -> './ref/YAML_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.log'
 removed 'input_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -199,13 +241,20 @@ Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' found in ./
 > shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
-removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
-removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A'
+renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.log'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -229,13 +278,20 @@ Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' f
 > shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
-removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -259,13 +315,20 @@ Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yam
 > shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
-removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
-removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
-removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
-removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev'
+renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
+renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.log'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -289,13 +352,20 @@ Will use 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4
 > shape -v -y input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml > YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
-removed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
-removed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
-removed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
-removed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
+renamed 'CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_CLI_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
+renamed 'YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/YAML_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 removed 'input_CONFIG_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -331,8 +401,8 @@ renamed 'CLI_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_POPC-single
 renamed 'CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_CLI_POPC-single_POPC_bilayer_ns10_zsep0A'
 renamed 'CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_YAML_POPC-single_POPC_bilayer_ns10_zsep0A'
 renamed 'dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
-renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
 renamed 'dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
+renamed 'YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_POPC-single_POPC_bilayer_ns10_zsep0A.log'
 removed 'input_POPC-single_POPC_bilayer_ns10_zsep0A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -356,13 +426,20 @@ Will use 'dumpC_DTA_NC15H34_smiles.yaml' found in ./' ...
 > smiles -v -y input_DTA_NC15H34_smiles.yaml > YAML_DTA_NC15H34_smiles.log
 renamed 'input-dump.yaml' -> 'dumpY_DTA_NC15H34_smiles.yaml'
 
-TEST PASSED
-removed 'CLI_DTA_NC15H34_smiles.log'
-removed 'CONFIG_CLI_DTA_NC15H34_smiles'
-removed 'CONFIG_YAML_DTA_NC15H34_smiles'
-removed 'YAML_DTA_NC15H34_smiles.log'
-removed 'dumpC_DTA_NC15H34_smiles.yaml'
-removed 'dumpY_DTA_NC15H34_smiles.yaml'
+Output file 'ref/CONFIG_CLI_DTA_NC15H34_smiles' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_DTA_NC15H34_smiles' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_DTA_NC15H34_smiles' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_DTA_NC15H34_smiles.log' -> './ref/CLI_DTA_NC15H34_smiles.log'
+renamed 'CONFIG_CLI_DTA_NC15H34_smiles' -> './ref/CONFIG_CLI_DTA_NC15H34_smiles'
+renamed 'CONFIG_YAML_DTA_NC15H34_smiles' -> './ref/CONFIG_YAML_DTA_NC15H34_smiles'
+renamed 'dumpC_DTA_NC15H34_smiles.yaml' -> './ref/dumpC_DTA_NC15H34_smiles.yaml'
+renamed 'dumpY_DTA_NC15H34_smiles.yaml' -> './ref/dumpY_DTA_NC15H34_smiles.yaml'
+renamed 'YAML_DTA_NC15H34_smiles.log' -> './ref/YAML_DTA_NC15H34_smiles.log'
 removed 'input_DTA_NC15H34_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -386,13 +463,20 @@ Will use 'dumpC_DTA_C15H34N_smiles_az.yaml' found in ./' ...
 > smiles -v -y input_DTA_C15H34N_smiles_az.yaml > YAML_DTA_C15H34N_smiles_az.log
 renamed 'input-dump.yaml' -> 'dumpY_DTA_C15H34N_smiles_az.yaml'
 
-TEST PASSED
-removed 'CLI_DTA_C15H34N_smiles_az.log'
-removed 'CONFIG_CLI_DTA_C15H34N_smiles_az'
-removed 'CONFIG_YAML_DTA_C15H34N_smiles_az'
-removed 'YAML_DTA_C15H34N_smiles_az.log'
-removed 'dumpC_DTA_C15H34N_smiles_az.yaml'
-removed 'dumpY_DTA_C15H34N_smiles_az.yaml'
+Output file 'ref/CONFIG_CLI_DTA_C15H34N_smiles_az' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_DTA_C15H34N_smiles_az' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_DTA_C15H34N_smiles_az' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_DTA_C15H34N_smiles_az.log' -> './ref/CLI_DTA_C15H34N_smiles_az.log'
+renamed 'CONFIG_CLI_DTA_C15H34N_smiles_az' -> './ref/CONFIG_CLI_DTA_C15H34N_smiles_az'
+renamed 'CONFIG_YAML_DTA_C15H34N_smiles_az' -> './ref/CONFIG_YAML_DTA_C15H34N_smiles_az'
+renamed 'dumpC_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpC_DTA_C15H34N_smiles_az.yaml'
+renamed 'dumpY_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpY_DTA_C15H34N_smiles_az.yaml'
+renamed 'YAML_DTA_C15H34N_smiles_az.log' -> './ref/YAML_DTA_C15H34N_smiles_az.log'
 removed 'input_DTA_C15H34N_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -416,13 +500,20 @@ Will use 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' found in ./' ...
 > smiles -v -y input_SDS-DTA_SDS-DTA_smiles.yaml > YAML_SDS-DTA_SDS-DTA_smiles.log
 renamed 'input-dump.yaml' -> 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
 
-TEST PASSED
-removed 'CLI_SDS-DTA_SDS-DTA_smiles.log'
-removed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
-removed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
-removed 'YAML_SDS-DTA_SDS-DTA_smiles.log'
-removed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
-removed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+Output file 'ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_SDS-DTA_SDS-DTA_smiles' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' -> './ref/CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
+renamed 'CONFIG_YAML_SDS-DTA_SDS-DTA_smiles' -> './ref/CONFIG_YAML_SDS-DTA_SDS-DTA_smiles'
+renamed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
+renamed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
+renamed 'YAML_SDS-DTA_SDS-DTA_smiles.log' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.log'
 removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -446,13 +537,20 @@ Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' found in .
 > shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
-removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
-removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
-removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A'
+renamed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+renamed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
+renamed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/YAML_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -476,13 +574,20 @@ Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' 
 > shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
-removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
-removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
-removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+renamed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
+renamed 'YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/YAML_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -506,13 +611,20 @@ Will use 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fx
 > shape -v -y input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml > YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
-removed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
-removed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
 removed 'input_CONFIG_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -536,12 +648,19 @@ Will use 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' found i
 > shape -v -y input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml > YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log
 renamed 'input-dump.yaml' -> 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 
-TEST PASSED
-removed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
-removed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
-removed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
-removed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
-removed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+Output file 'ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW CLI TEST PENDING
+
+
+Output file 'ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW YAML TEST PENDING
+
+
+Output files 'ref/CONFIG_*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'

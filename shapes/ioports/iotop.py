@@ -37,14 +37,15 @@ __version__ = "0.2.0 (Beta)"
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
+
 from abc import ABC, abstractmethod
-import logging
-from pathlib import Path
-from typing import Any, Dict, List, Union, Tuple, Type #, Optional #, ClassVar
 from dataclasses import dataclass, fields, asdict #, InitVar #, field, Field
+from pathlib import Path
 from math import fmod
 
 from shapes.ioports.iofiles import ioFile
+
+import logging
 
 logger = logging.getLogger("__main__")
 
@@ -78,10 +79,10 @@ logger = logging.getLogger("__main__")
 
 # AB: check input dictionary before creating a data-class instance from it
 # unfortunately, isinstance(prop_dict[fld.name], fld.type) below does not work on
-# subscribed types like Tuple[int, ...], so restricted to simplified attributes' typing
-def is_valid_dict_for_cls(cls: Type[dataclass],
-                          prop_dict: Dict = None,
-                          optional: List[str] = None) -> bool:
+# subscribed types like tuple[int, ...], so restricted to simplified attributes' typing
+def is_valid_dict_for_cls(cls: type[dataclass],
+                          prop_dict: dict = None,
+                          optional: list[str] = None) -> bool:
     """Check for the correspondence between the given dictionary and dataclass fields"""
     if not isinstance(prop_dict, Dict):
         logger.info(f"Not a dictionary:\n{prop_dict}\n")
@@ -90,7 +91,7 @@ def is_valid_dict_for_cls(cls: Type[dataclass],
         return False
     prop_keys = prop_dict.keys()
     dict_valid = True
-    # cls_fields: Tuple[Field, ...] = fields(cls)
+    # cls_fields: tuple[Field, ...] = fields(cls)
     cls_fields = fields(cls)
     skip_optional = isinstance(optional, list)
     for fld in cls_fields:
@@ -115,9 +116,9 @@ def is_valid_dict_for_cls(cls: Type[dataclass],
     return dict_valid
 
 # AB: another way of creating a particular data-class
-def create_from_dict(cls:  Type[dataclass],
-                     prop_dict: Dict = None,
-                     optional: List[str] = None) -> dataclass:
+def create_from_dict(cls: type[dataclass],
+                     prop_dict: dict = None,
+                     optional: list[str] = None) -> dataclass:
     """Create a dataclass instance from the given dictionary if it qualifies"""
     if is_valid_dict_for_cls(cls, prop_dict, optional):
         return cls(**prop_dict)
@@ -126,10 +127,10 @@ def create_from_dict(cls:  Type[dataclass],
         # return None
 
 def update_from_dict(cin: dataclass,
-                     prop_dict: Dict = None,
-                     optional: List[str] = None) -> dataclass:
+                     prop_dict: dict = None,
+                     optional: list[str] = None) -> dataclass:
     """Updates a dataclass instance from the given dictionary if the latter qualifies"""
-    if not isinstance(prop_dict, Dict):
+    if not isinstance(prop_dict, dict):
         raise ValueError(f"\nNot a dictionary:\n{prop_dict}\n")
     prop_keys  = prop_dict.keys()
     dict_valid = True
@@ -171,32 +172,32 @@ class TopProperty(ABC):
 
     # AB: a method to validate a dictionary before using it in TopProperty constructor
     @classmethod
-    def is_valid_dict(cls, prop_dict: Dict = None, optional: List[str] = None):
+    def is_valid_dict(cls, prop_dict: dict = None, optional: list[str] = None):
         return is_valid_dict_for_cls(cls, prop_dict, optional)
 
     # AB: convert to dictionary
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> dict:
         #from dataclasses import asdict
         return asdict(self)
 
     # AB: the methods below allow for dictionary-like access to data-class attributes
 
     # enabling square brackets: topProp['attr_name']
-    def __getitem__(self, key: str) -> Any:
+    def __getitem__(self, key: str) -> any:
         return getattr(self, key)
 
-    def __setitem__(self, key: str, value: Any = None) -> None:
+    def __setitem__(self, key: str, value: any = None) -> None:
         setattr(self, key, value)
 
     # enabling topProp.get('attr_name', default)
-    def get(self, key: str, default: Any = None) -> Any:
+    def get(self, key: str, default: any = None) -> any:
         item = getattr(self, key)
         if item:
             return item
         else:
             return default
 
-    def set(self, key: str, value: Any = None) -> None:
+    def set(self, key: str, value: any = None) -> None:
         setattr(self, key, value)
 
 # end of class TopProperty(ABC)
@@ -213,7 +214,7 @@ class TopAtom(TopProperty):
     residue: dict = None  # {resname: str, resid: int}
     segment: str = ""     # can only be present in PSF files (but not always!)
 
-    def __setattr__(self, prop: str, val: Any) -> None:
+    def __setattr__(self, prop: str, val: any) -> None:
         if prop in {"mass", "charge"}:
             val = float(val)
         elif prop == "group":
@@ -231,13 +232,13 @@ class TopAtom(TopProperty):
 @dataclass
 class TopIndices(TopProperty):
     """Dataclass to store sets of bonded atom indices for bonds, angles and dihedrals"""
-    indx: Tuple [int, ...] # indices of bonded atoms
+    indx: tuple [int, ...] # indices of bonded atoms
     func: int = -1  # function index
-    fprm: Union[Tuple [float, ...], None] = None # function parameters
+    fprm: tuple [float, ...] | None = None # function parameters
     name: str = ""  # hyphen-delimited atom names
     type: str = ""  # hyphen-delimited atom types
 
-    def __setattr__(self, prop: str, val: Any) -> None:
+    def __setattr__(self, prop: str, val: any) -> None:
         if prop == "indx":
             if self._check_len(val):
                 val = tuple(map(int, val))
@@ -255,7 +256,7 @@ class TopIndices(TopProperty):
         super().__setattr__(prop, val)
 
     @staticmethod
-    def _check_len(value: Any) -> bool:
+    def _check_len(value: any) -> bool:
         return ( hasattr(value, '__len__') and len(value) > 0 )
 
     # def getNindx(self) -> int:
@@ -270,9 +271,9 @@ class TopIndices(TopProperty):
     #     else:
     #         return 0
 
-    # def __init__(self, indx: Tuple[int, ...],
+    # def __init__(self, indx: tuple[int, ...],
     #              func: int = -1,
-    #              fprm: Union[Tuple[float, ...], None] = None,
+    #              fprm: tuple[float, ...] | None = None,
     #              name: str = "", type: str = "") -> None:
     #     self.indx = indx
     #     self.fprm = fprm # function pamameters
@@ -281,11 +282,11 @@ class TopIndices(TopProperty):
     #     self.type = type
     #
     # @property
-    # def fprm(self) -> Union[Tuple[float, ...], None]:
+    # def fprm(self) -> tuple[float, ...] | None:
     #     return self._fprm
     #
     # @fprm.setter
-    # def fprm(self, value: Any) -> None:
+    # def fprm(self, value: any) -> None:
     #     if value is None:
     #         self._fprm = None
     #     elif hasattr(value, '__len__') and len(value) > 0:
@@ -294,11 +295,11 @@ class TopIndices(TopProperty):
     #         raise TypeError(f"Invalid container for function parameters 'fprm': {value}")
     #
     # @property
-    # def indx(self) -> Tuple[int, ...]:
+    # def indx(self) -> tuple[int, ...]:
     #     return self._indx
     #
     # @indx.setter
-    # def indx(self, value: Any) -> None:
+    # def indx(self, value: any) -> None:
     #     if hasattr(value, '__len__') and len(value) > 0:
     #         self._indx = tuple(map(int, value))
     #     else:
@@ -317,12 +318,12 @@ class TopologyParameters:
     #segment: str = ""
     molecule: str = ""
     nrexcl: int = 3
-    remarks: List[str] = None
-    atoms: List[TopAtom] = None
-    bonds: List[TopIndices] = None
-    angles: List[TopIndices] = None
-    dihedrals: List[TopIndices] = None
-    impropers: List[TopIndices] = None
+    remarks: list[str] = None
+    atoms: list[TopAtom] = None
+    bonds: list[TopIndices] = None
+    angles: list[TopIndices] = None
+    dihedrals: list[TopIndices] = None
+    impropers: list[TopIndices] = None
 
     def __post_init__(self):
         """Initialise empty containers if None so can write to an empty file."""
@@ -419,7 +420,7 @@ class Topology(ioFile, ABC):
 
     _topology_types = {}  # Registry for topology implementations
 
-    def __init__(self, fpath: Union[str, Path, None] = None, mode: str = "r"):
+    def __init__(self, fpath: str | Path | None = None, mode: str = "r"):
         """Initialise base topology attributes and iofile attributes"""
 
         self.parameters = TopologyParameters()
@@ -445,7 +446,7 @@ class Topology(ioFile, ABC):
             del self.parameters
 
     @property
-    def residues(self) -> List[Dict]:
+    def residues(self) -> list[dict]:
         """Get residues list."""
         unique_residues = {}
         for atom in self.parameters.atoms:
@@ -459,8 +460,8 @@ class Topology(ioFile, ABC):
         return list(unique_residues.values())
 
     @property
-    def residue_names(self) -> List[str]:
-        """Return a list of unique residue names in order of appearance."""
+    def residue_names(self) -> list[str]:
+        """Returns a list of unique residue names in order of appearance."""
         seen = set()
         names = []
         for atom in self.parameters.atoms:
@@ -471,28 +472,28 @@ class Topology(ioFile, ABC):
         return names
 
     @property
-    def atoms(self) -> List[TopAtom]:
+    def atoms(self) -> list[TopAtom]:
         """Get atoms list."""
         return self.parameters.atoms
 
     @atoms.setter
-    def atoms(self, vatoms: Union[List[TopAtom], List[Dict]]):
+    def atoms(self, vatoms: list[TopAtom] | list[dict]):
         """Set atoms list."""
         if self.is_valid_atom_list(vatoms):
             self.parameters.atoms = vatoms
 
     @property
-    def beads(self) -> List[TopAtom]:
+    def beads(self) -> list[TopAtom]:
         """Get beads list (alias -> atoms)."""
         return self.parameters.atoms
 
     @beads.setter
-    def beads(self, vatoms: Union[List[TopAtom], List[Dict]]):
+    def beads(self, vatoms: list[TopAtom] | list[dict]):
         """Set atoms list."""
         self.parameters.atoms = vatoms
 
     def is_valid_atom_list(self,
-                           props: Union[List[TopAtom], List[Dict]]) -> bool:
+                           props: list[TopAtom] | list[dict]) -> bool:
         is_valid = (isinstance(props, list) and len(props) > 0)
         if is_valid:
             for vprop in props:
@@ -509,7 +510,7 @@ class Topology(ioFile, ABC):
     @staticmethod
     def is_valid_atom(self,
                       topAtom: TopAtom = None,
-                      topAtoms: List[Union[TopAtom, Dict]] = None) -> bool:
+                      topAtoms: list[TopAtom | dict] = None) -> bool:
         is_valid = isinstance(topAtom, TopAtom)
         if not is_valid:
             raise TypeError(f"Not a TopAtom object: {topAtom}")
@@ -525,53 +526,53 @@ class Topology(ioFile, ABC):
         return is_valid
 
     @property
-    def bonds(self) -> List[TopIndices]:
+    def bonds(self) -> list[TopIndices]:
         """Get bonds list."""
         return self.parameters.bonds
 
     @bonds.setter
-    def bonds(self, vbonds: Union[List[TopIndices], List[Dict]]) -> None:
+    def bonds(self, vbonds: list[TopIndices] | list[dict]) -> None:
         """Set bonds list."""
         if self.is_valid_indx_list(vbonds, 2):
                 self.parameters.bonds = vbonds
 
     @property
-    def angles(self) -> List[TopIndices]:
+    def angles(self) -> list[TopIndices]:
         """Get angles list."""
         return self.parameters.angles
 
     @angles.setter
-    def angles(self, vangles: Union[List[TopIndices], List[Dict]]) -> None:
+    def angles(self, vangles: list[TopIndices] | list[dict]) -> None:
         """Set angles list."""
         if self.is_valid_indx_list(vangles, 3):
             self.parameters.angles = vangles
 
     @property
-    #def dihedrals(self) -> List[Dict]:
-    def dihedrals(self) -> List[TopIndices]:
+    #def dihedrals(self) -> list[dict]:
+    def dihedrals(self) -> list[TopIndices]:
         """Get dihedrals list."""
         return self.parameters.dihedrals
 
     @dihedrals.setter
-    def dihedrals(self, vangles: Union[List[TopIndices], List[Dict]]) -> None:
+    def dihedrals(self, vangles: list[TopIndices] | list[dict]) -> None:
         """Set dihedrals list."""
         if self.is_valid_indx_list(vangles, 4):
             self.parameters.angles = vangles
 
     @property
-    #def impropers(self) -> List[Dict]:
-    def impropers(self) -> List[TopIndices]:
+    #def impropers(self) -> list[dict]:
+    def impropers(self) -> list[TopIndices]:
         """Get impropers list."""
         return self.parameters.impropers
 
     @impropers.setter
-    def impropers(self, vangles: Union[List[TopIndices], List[Dict]]) -> None:
+    def impropers(self, vangles: list[TopIndices] | list[dict]) -> None:
         """Set impropers list."""
         if self.is_valid_indx_list(vangles, 4):
             self.parameters.angles = vangles
 
     def is_valid_indx_list(self,
-                           props: Union[List[TopIndices], List[Dict]],
+                           props: list[TopIndices] | list[dict],
                            nidx: int = 2) -> bool:
         is_valid = ( isinstance(props, list) and len(props) > 0 )
         if is_valid:
@@ -630,7 +631,7 @@ class Topology(ioFile, ABC):
             Decorator function that registers the topology class
         """
 
-        def decorator(topology_class: Type["Topology"]):
+        def decorator(topology_class: type["Topology"]):
             cls._topology_types[fext.lower()] = topology_class
             return topology_class
 
@@ -638,13 +639,13 @@ class Topology(ioFile, ABC):
     # end of Topology.register_topology_type()
 
     @classmethod
-    def from_file(cls, fpath: Union[str, Path], mode: str = "r") -> "Topology":
+    def from_file(cls, fpath: str | Path, mode: str = "r") -> "Topology":
         """
         Factory method to create topology from file.
 
         Parameters
         ----------
-        fpath : Union[str, Path]
+        fpath : str | Path
             Path to the topology file
         mode : str
             File mode ('r' for read, 'w' for write)
@@ -703,13 +704,13 @@ class ITPTopology(Topology):
     PROPERDIHS = (1,3,5,8,9,10,11)
     IMPROPDIHS = (2,4)
 
-    def __init__(self, fpath: Union[str, Path, None] = None, mode: str = "r"):
+    def __init__(self, fpath: str | Path | None = None, mode: str = "r"):
         """
         Initialise the ITP topology.
 
         Parameters
         ----------
-        fpath : Union[str, Path, None], optional
+        fpath : str | Path | None, optional
             Path to the ITP file. If None, creates an empty topology.
         mode : str, optional
             File mode ('r' for read, 'w' for write)
@@ -924,7 +925,7 @@ class ITPTopology(Topology):
 
     def _parse_indices(self,
                        line: str = "",
-                       container: List[TopIndices] = None,
+                       container: list[TopIndices] = None,
                        nids: int = 0
                        ) -> None:
         """
@@ -935,8 +936,8 @@ class ITPTopology(Topology):
         ----------
         line : str
             Input line containing indices and function parameters
-        container : List[TopIndices]
-            A uniform list of `TopIndices` objects corresponding
+        container : list[TopIndices]
+            Uniform list of `TopIndices` objects corresponding
             to bonds, angles or dihedrals
         nids : int
             Expected number of indices on the input line to fill in
@@ -1133,13 +1134,13 @@ class ITPTopology(Topology):
 
     def _fparams_str(self, func: int = -1, fparams: tuple = None) -> str:
         fline = f"{func:>3} "
-        if fparams and isinstance(fparams, tuple): # Union[Tuple, List]):
+        if fparams and isinstance(fparams, tuple):
             for p in fparams:
                 fline += "".join('{:>10.4f}'.format(p))
         fline += "\n"
         return fline
 
-    def _write_indices(self, items: List[TopIndices] = None, nids: int = 0) -> None:
+    def _write_indices(self, items: list[TopIndices] = None, nids: int = 0) -> None:
         """
         Writes indices for the following sections in ITP file:
         [bonds], [angles], or [dihedrals].
@@ -1283,13 +1284,13 @@ class PSFTopology(Topology):
 
     """
 
-    def __init__(self, fpath: Union[str, Path, None] = None, mode: str = "r"):
+    def __init__(self, fpath: str | Path | None = None, mode: str = "r"):
         """
         Initialise the PSF topology.
 
         Parameters
         ----------
-        fpath : Union[str, Path, None], optional
+        fpath : str | Path | None, optional
             Path to the PSF file. If None, creates an empty topology.
         mode : str, optional
             File mode ('r' for read, 'w' for write)
@@ -1631,7 +1632,7 @@ class PSFTopology(Topology):
 
     def _parse_indices(self,
                        line: str,
-                       container: List[TopIndices] = None,
+                       container: list[TopIndices] = None,
                        nids: int = 0
                        ) -> None:
         """
@@ -1644,8 +1645,8 @@ class PSFTopology(Topology):
             Input line containing indices and function parameters
         nids : int
             Expected number of indices on the input line
-        container : List[Dict]
-            A list of dictionaries
+        container : list[dict]
+            List of dictionaries
 
         Raises
         ------
@@ -1813,7 +1814,7 @@ class PSFTopology(Topology):
             self._fio.write(atom_line)
     # end of PSFTopology._write_atoms()
 
-    def _write_indices(self, items: List[TopIndices], items_per_line: int) -> None:
+    def _write_indices(self, items: list[TopIndices], items_per_line: int) -> None:
         """Write grouped items (bonds, angles, dihedrals or impropers) to PSF file."""
 
         line_buffer = []
@@ -1860,13 +1861,13 @@ class PSFTopology(Topology):
             self._fio.write("\n")
     # end of PSFTopology._write_indices()
 
-    def _write_indices_dihedrals(self, dihedrals: List[TopIndices]) -> None:
+    def _write_indices_dihedrals(self, dihedrals: list[TopIndices]) -> None:
         """
         Write dihedral angles (proper or improper) to PSF file.
 
         Parameters
         ----------
-        dihedrals : List[List]
+        dihedrals : list[list]
             List of dihedral angles to write
 
         Raises

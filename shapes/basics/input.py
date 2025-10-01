@@ -47,7 +47,6 @@ import argparse
 import logging
 import os
 import re
-from typing import Any, Union
 
 from shapes.basics.defaults import (
     CONFIG_BASE,
@@ -70,7 +69,7 @@ class InputParser(object):
     from CLI or Yaml file.
     """
 
-    ARGUMENTS: dict[tuple[str, ...], dict[str, Any]] = {
+    ARGUMENTS: dict[tuple[str, ...], dict[str, any]] = {
         ("-y", "--yaml"): {"help": help.YAML},
         ("-v", "--verbose"): {"action": "store_true", "help": help.VERBOSE,},
         ("-d", "--dio"): {"metavar": "IODIR", "help": help.DIRIO,},
@@ -207,7 +206,7 @@ class InputParser(object):
 
         return parser
 
-    def parseCLI(self, argv: list[str], options: Union[Options, None] = None) -> Options:
+    def parseCLI(self, argv: list[str], options: Options | None = None) -> Options:
         """
         Takes a set of command-line arguments, and updates the options dictionary
         with parameters accordingly (see ``self._options``).

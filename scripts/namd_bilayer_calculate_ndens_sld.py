@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-The script calculates the number densities for every atom found in the input
+The script calculates the number densities and scattering length densities (SLD) for every atom found in the input
 topology file (.psf), by averaging over the input trajectory file (.dcd).
 
 Usage:
-  namd-bilayer-calculate-ndens -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>]
-  namd-bilayer-calculate-ndens (-h | --help)
+  namd-bilayer-calculate-ndens-sld -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>]
+  namd-bilayer-calculate-ndens-sld (-h | --help)
 
 Options:
   -h --help                Show this help page
@@ -14,6 +14,7 @@ Options:
   -t <top_file>            Input topology file (.psf)
   -b <z_bin_size>          The bin size along OZ axis (Angstrom)
   -s <evolution.dat>       Save evolution for the cell to a file (cell_evolution.dat)
+  -o DIR --outdir DIR      Output directory for NDENS & SLD files [default: ND_SLD].
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -34,11 +35,12 @@ Options:
 __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
-import os.path
+import os, os.path
 import logging
 
 import numpy as np
 from pathlib import Path
+from collections import defaultdict
 
 # from shapes.ioports.iogro import groFile
 # from shapes.ioports.iopdb import pdbFile
@@ -54,9 +56,9 @@ from docopt import docopt
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+from shapes.basics.mendeleyev import Chemistry
 
 logger = logging.getLogger("__main__")
-
 
 class NumberDensityCalculator:
     """
@@ -300,7 +302,7 @@ class NumberDensityCalculator:
     # end of calculate_number_densities()
 
     @timing
-    def save_results(self):
+    def save_results(self, out_dir):
         """
         Save the averaged number densities for each atom-residue pair into separate files.
         The results are averaged across all frames and written to .dat files for each atom-residue pair.
@@ -335,7 +337,7 @@ class NumberDensityCalculator:
             z_values = np.linspace(-z_mid+h_bin, z_mid-h_bin, len(average_density))
 
             # Save the data to a file
-            file_name = f"{atom_name}_{residue_name}.dat"
+            file_name = out_dir / f"{atom_name}_{residue_name}.dat"
             with open(file_name, 'w') as f:
                 # z1 = None
                 for z, d in zip(z_values, average_density):
@@ -414,11 +416,147 @@ def main():
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              bin_size=bsize)
 
+    out_dir = Path(args.get('--outdir') or args.get('-o') or 'ND_SLD').expanduser()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     # calculate the densities
     calculator.calculate_number_densities()
 
     # Save the results to files
-    calculator.save_results()
+    calculator.save_results(out_dir)
+
+    compute_element_slds_from_ndens(out_dir)
+
+def compute_element_slds_from_ndens(
+    out_dir: Path,
+    water_resnames = None,
+    write_nonwater_elements = True) :
+
+    """
+    Scan number density .dat files produced by this script and write per-element SLD profiles.
+
+    Outputs (saved into out_dir):
+      - SLD_<Elem>.dat            (e.g., SLD_C.dat, SLD_P.dat) -- SLD_H.dat and SLD_O.dat exclude water
+      - SLD_O_water.dat
+      - SLD_H_water.dat
+
+    Assumptions:
+      * All input *.dat files share the same z-grid.
+      * Filenames are of the form "<ATOMNAME>_<RESNAME>.dat", e.g. "P_DPPC.dat", "OH2_TIP3.dat".
+      * Each file has at least two columns: z and number_density, separated by a white space.
+      * Chemistry.ecsl provides a dict of scattering length where keys are element symbols
+        (e.g., 'H', 'C', 'N', 'O', 'P', 'Na', 'Cl', ...).
+    """
+
+    out_dir = Path(out_dir)
+    if water_resnames is None:
+        water_resnames = {"TIP3", "SOL", "WAT", "HOH", "TIP3P"}
+
+    # Collect all number-density files (skip SLD outputs if re-running)
+    ndens_files = sorted(
+        f for f in out_dir.glob("*.dat")
+        if "_" in f.stem and not f.stem.startswith("SLD_") # exclude previous SLD files
+    )
+    if not ndens_files:
+        print(f"[SLD] No number-density .dat files found in {out_dir}")
+        return
+
+    # element inference from atom name using Chemistry.ecsl keys
+    EC_ELEMS = set(Chemistry.ecsl.keys())  # canonical element symbols, e.g., 'H','C','Na','Cl'
+    def infer_element(atom_name):
+        # strip digits and punctuation suffixes
+        raw = "".join(ch for ch in atom_name.strip() if ch.isalpha()) # get only letters
+        if not raw:
+            return atom_name[:1].upper()  # fallback
+        # try 2-letter then 1-letter match against Chemistry.ecsl
+        cand2 = raw[:2].capitalize()
+        cand1 = raw[:1].upper()
+        if cand2 in EC_ELEMS:
+            return cand2
+        if cand1 in EC_ELEMS:
+            return cand1
+        # final fallback: uppercase first letter
+        return cand1
+
+    # Initialise
+    z_ref = None
+    sld_nonwater_by_elem = {}
+    sld_water: dict = {"O": None, "H": None}  # we only split O/H water
+
+    # Main loop over atom-density files
+    for f in ndens_files:
+        stem = f.stem  # e.g., "P_DPPC" or "OH2_TIP3"
+        try:
+            atom_name, resname = stem.split("_", 1)
+        except ValueError:
+            # unexpected filename -> skip
+            continue
+
+        # Load z and number density
+        data = np.loadtxt(f, comments="#")
+        if data.ndim != 2 or data.shape[1] < 2:
+            print(f"[SLD] Skipping malformed file (need at least 2 columns): {f}")
+            continue
+        z = data[:, 0]
+        nd = data[:, 1]
+
+        # Ensure all datasets share the same z-grid
+        if z_ref is None:
+            z_ref = z
+        else:
+            if z.shape != z_ref.shape or not np.allclose(z, z_ref, rtol=1e-6, atol=1e-8):
+                raise ValueError(
+                    f"[SLD] z-grid mismatch in {f.name}: got {z.shape} that doesn't match reference {z_ref.shape}"
+                )
+
+        elem = infer_element(atom_name)
+        b = Chemistry.ecsl.get(elem)
+        if b is None:
+            # No scattering length for this inferred element; skip
+            print(f"[SLD] No scattering length for element '{elem}' (from atom '{atom_name}'); skipping {f.name}")
+            continue
+
+        # Contribution = number_density * scattering_length
+        contrib = nd * b
+
+        if resname.upper() in water_resnames and elem in ("O", "H"):
+            # calculate water SLD profiles
+            if sld_water[elem] is None:
+                sld_water[elem] = contrib.copy()
+            else:
+                sld_water[elem] += contrib
+        else:
+            if not write_nonwater_elements:
+                continue
+            # calculate non-water SLD profiles
+            acc = sld_nonwater_by_elem.get(elem)
+            if acc is None:
+                sld_nonwater_by_elem[elem] = contrib.copy()
+            else:
+                sld_nonwater_by_elem[elem] += contrib
+
+    if z_ref is None:
+        print("[SLD] No usable NDENS files were processed.")
+        return
+
+    # Function to write profiles
+    def write_profile(path, profile):
+        arr = np.column_stack((z_ref, profile))
+        np.savetxt(path, arr, fmt="%.6f\t%.8e")
+
+    # Write non-water per-element SLDs (e.g., SLD_C.dat, SLD_P.dat, ...)
+    for elem, prof in sorted(sld_nonwater_by_elem.items()):
+        write_profile(out_dir / f"SLD_{elem}.dat", prof)
+
+    # Write water O/H SLDs (if present)
+    if sld_water["O"] is not None:
+        write_profile(out_dir / "SLD_O_water.dat", sld_water["O"])
+    if sld_water["H"] is not None:
+        write_profile(out_dir / "SLD_H_water.dat", sld_water["H"])
+
+    print("[SLD] Wrote per-element SLD profiles to", out_dir)
+
+
 
 if __name__ == "__main__":
     main()

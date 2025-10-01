@@ -127,7 +127,7 @@ class InputParser(object):
     ] # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--dnames", "--cavr", "--rmin",
+        "--rnames", "--resnames", "--dnames", "--cavr", "--rmin", "--origin",
     ] # fmt: skip
 
     @staticmethod

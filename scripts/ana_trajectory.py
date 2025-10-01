@@ -24,6 +24,7 @@ __version__ = "0.2.0 (Beta)"
 
 import sys, os
 import argparse
+import logging
 from pathlib import Path
 from numpy import arange, column_stack, sqrt, savetxt
 from time import time
@@ -32,6 +33,7 @@ from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
+from shapes.basics.utils import configure_logging
 # from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
@@ -47,6 +49,9 @@ from shapes.ioports.iotraj import DCDTrajectory
 # from shapes.ioports.iopdb import pdbFile
 
 from shapes.basics.help import beauty #, help
+
+logger = logging.getLogger("__main__")
+
 
 def ana_traj(
         fpath_ref: str,
@@ -123,7 +128,7 @@ def ana_traj(
         if isinstance(origin, tuple):
             origin = Vec3(*list(origin))
 
-    print(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
+    logger.info(f"ana_traj(): Reading residues {res_names} from file {fpath_ref} centred at {origin} ...")
 
     grid = None
     if "grid" in scheme_keys:
@@ -138,9 +143,9 @@ def ana_traj(
                 den_names = scheme["dnames"]
         if den_names:
             if scheme["zbin"] > TINY:
-                print(f"\nana_traj(): Will calculate Z-densities: {den_names} ...")
+                logger.info(f"\nana_traj(): Will calculate Z-densities: {den_names} ...")
             else:
-                print(f"\nana_traj(): Will calculate R-densities: {den_names} ...")
+                logger.info(f"\nana_traj(): Will calculate R-densities: {den_names} ...")
             den_error = 'nerr' in den_names
             if den_error:
                 den_names.pop(den_names.index('nerr'))
@@ -187,8 +192,8 @@ def ana_traj(
             nframes += 1
             stime = time()
 
-            print(f"\nProcessing frame {iframe} for {len(res_names)} "
-                  f"residues {res_names} ...\n", flush= True)
+            logger.info(f"\nProcessing frame {iframe} for {len(res_names)} "
+                  f"residues {res_names} ...\n")
 
             box_out = Vec3(cell_params.a, cell_params.b, cell_params.c)
             cg_molsys = None
@@ -233,7 +238,7 @@ def ana_traj(
                             solutes.addItem(mol)
 
             if origin:
-                print(f"\nElapsed time before moving solutes of length {len(solutes.items)} "
+                logger.info(f"\nElapsed time before moving solutes of length {len(solutes.items)} "
                       f"to the origin = {origin}: "
                       f"{sec2hms(time()-stime)}\n")
                 sstime = time()
@@ -242,13 +247,13 @@ def ana_traj(
                                               #isMolPBC = False,
                                               dmax=1.5,  # nm
                                               nmax=8)
-                print(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
+                logger.info(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                print(f"\nElapsed time moving solutes to the origin = {origin}: "
+                logger.debug(f"\nElapsed time moving solutes to the origin = {origin}: "
                       f"{sec2hms(time()-sstime)}\n")
 
-            print(f"\nElapsed time preparing the frame for analysis: "
+            logger.debug(f"\nElapsed time preparing the frame for analysis: "
                   f"{sec2hms(time()-stime)}\n")
 
             area = 0.0
@@ -291,7 +296,7 @@ def ana_traj(
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            print(f"\nTotal time working on the frame: "
+            logger.debug(f"\nTotal time working on the frame: "
                   f"{sec2hms(time()-stime)}\n")
 
         dcd_inp.close()
@@ -318,7 +323,7 @@ def ana_traj(
                             hsquare[hkey] += hist[hkey]**2
                     #print(f"\nHistograms {ih} '{hist.keys()}'")
                 else:
-                    print(f"\nHistogram {ih} (None?) :{hist}")
+                    logger.info(f"\nHistogram {ih} (None?) :{hist}")
 
             rmin = grid[0]
             rmax = grid[1]
@@ -370,6 +375,7 @@ def main(argv: list[str]):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
+    configure_logging()
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:
@@ -518,7 +524,7 @@ def main(argv: list[str]):
                             "to be able to use .itp file.")
 
         if args.map and not args.itp:
-            print("\nWARNING: Only .map file provided - "
+            logger.warning("Only .map file provided - "
                   "bonds and angles details will be omitted.")
 
     wname = ""
@@ -539,7 +545,7 @@ def main(argv: list[str]):
                      "nmax": int(args.wnmax),
                      "dmax": float(args.wdmax),
                     }
-            print(f"{sname}:: Extra options for CG water:\n{wpars}\n")
+            logger.info(f"{sname}:: Extra options for CG water:\n{wpars}\n")
                  # f" is_cg = {args.cg} / is_wnmap = {args.wnmap}")
 
     # Initialise CoarseGrainer
@@ -564,7 +570,7 @@ def main(argv: list[str]):
     grid = None
     dnames = None,
     if not args.dtypes:
-        print(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
+        logger.info(f"\n{sname}:: No density types specified: {dnames} - skipping ...\n")
         args.grid = None
         #args.zbin = 0.0
         # if args.zbin or args.grid:
@@ -573,7 +579,7 @@ def main(argv: list[str]):
         #                      f"or do not use --grid nor --zbin options.")
     else:
         dnames = InputParser.list_of_strings(args.dtypes)
-        print(f"\n{sname}:: Specified density types: {dnames}\n")
+        logger.info(f"\n{sname}:: Specified density types: {dnames}\n")
 
         # grid = None
         if float(args.zbin) > TINY:
@@ -581,7 +587,7 @@ def main(argv: list[str]):
             # grid[0] = '-zmid'
             # grid[1] = '+zmid'
             # grid[2] = args.zbin
-            print(f"\n{sname}:: Will use Z-grid: {grid}\n")
+            logger.info(f"\n{sname}:: Will use Z-grid: {grid}\n")
         elif args.grid:
             grid = InputParser.list_of_floats(args.grid)
             if grid[0] > grid[1]:
@@ -589,7 +595,7 @@ def main(argv: list[str]):
                 grid1   = grid[0]
                 grid[0] = grid[1]
                 grid[1] = grid1
-            print(f"\n{sname}:: Will use R-grid: {grid}\n")
+            logger.info(f"\n{sname}:: Will use R-grid: {grid}\n")
         elif dnames:  # and not args.zbin:
             raise ValueError(f"\n{sname}:: "
                              f"Need to specify --grid or --zbin for density calculations!")

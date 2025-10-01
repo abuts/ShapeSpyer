@@ -1,22 +1,14 @@
-import logging
 import os
 import sys
 
 from shapes.basics.input import InputParser
-from shapes.basics.options import Options
-from shapes.basics.utils import Generator, LogListener
+from shapes.basics.utils import Generator, LogListener, configure_logging
 from shapes.basics.options import Options, OptionsSerDes
-
-logger = logging.getLogger(__name__)
 
 
 def main(argv: list[str] = sys.argv):
 
-    logging.basicConfig(
-        level=logging.DEBUG,
-        format="%(levelname)s! %(filename)s.%(funcName)s:%(lineno)s:: %(message)s",
-        stream=sys.stdout,
-    )
+    logger = configure_logging()
 
     options = Options()
     inpPars = InputParser()

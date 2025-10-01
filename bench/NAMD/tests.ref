@@ -146,6 +146,10 @@ removed 'POPC_monolayer.psf'
 > shape -v --dio=inp,. -i input.pdb -o random_mix -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
 
 TEST PASSED
+
+> shape -v --dio=inp,. -i input.pdb -o random_mix -x .pdb -s monolayer -r POPC,DMPC --nside 10 --zsep 2 --frc 0.7,0.3 > shape.log
+
+TEST PASSED
 POPC count: 140, DMPC count: 60
 
 TEST PASSED: Molecule numbers are correct

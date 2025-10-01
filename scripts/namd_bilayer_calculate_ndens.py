@@ -35,6 +35,7 @@ __author__ = "Andrey Brukhno"
 __version__ = "0.1.7 (Beta)"
 
 import os.path
+import logging
 
 import numpy as np
 from pathlib import Path
@@ -43,6 +44,7 @@ from pathlib import Path
 # from shapes.ioports.iopdb import pdbFile
 from shapes.basics.globals import TINY
 from shapes.basics.functions import pbc_dim, nint
+from shapes.basics.utils import configure_logging
 from shapes.stage.protovector import Vec3
 from shapes.ioports.iotop import ITPTopology, PSFTopology
 from shapes.ioports.ioframe import Frame
@@ -52,6 +54,8 @@ from docopt import docopt
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
+
+logger = logging.getLogger("__main__")
 
 
 class NumberDensityCalculator:
@@ -122,12 +126,12 @@ class NumberDensityCalculator:
         if self.ref_topology:
             for atom in self.ref_topology.atoms:
                 atom_residue_pairs.append((atom['residue']['name'], atom['name']))
-            print(f"(Residue, Atom) pairs = {atom_residue_pairs} from topology.")
+            logger.info(f"(Residue, Atom) pairs = {atom_residue_pairs} from topology.")
         else:
             for molset in self.dcd_traj.molsys.items:
                 for atom in molset[0]:
                     atom_residue_pairs.append((molset[0].name, atom.name))
-            print(f"(Residue, Atom) pairs = {atom_residue_pairs} from configiration.")
+            logger.info(f"(Residue, Atom) pairs = {atom_residue_pairs} from configiration.")
         return atom_residue_pairs
 
     @timing
@@ -163,8 +167,8 @@ class NumberDensityCalculator:
         This function bins atom positions in the z-dimension and normalises the counts by the volume of the bin slice.
         """
         num_atoms = self.dcd_traj.number_of_atoms
-        print(f"Number of species in dcd file = {len(self.dcd_traj.molsys.items)}")
-        print(f"Number of atoms in dcd file = {num_atoms}")
+        logger.info(f"Number of species in dcd file = {len(self.dcd_traj.molsys.items)}")
+        logger.info(f"Number of atoms in dcd file = {num_atoms}")
 
         areas, zdims = zip(*[(frame.cell_params.a * frame.cell_params.b,
                               frame.cell_params.c) for frame in self.dcd_traj.frames])
@@ -188,7 +192,7 @@ class NumberDensityCalculator:
 
         self.z_lengths = zdims
         self.total_bins = num_bins
-        print(f"Total number of bins = {num_bins} of {self.bin_size} (A) "
+        logger.info(f"Total number of bins = {num_bins} of {self.bin_size} (A) "
               f"in Z-max range [-{z_mid}, {z_mid}], z_min/max = {z_min} / {z_max}\n")
 
         self.atom_residue_pairs = self.get_atom_residue_pairs()
@@ -224,7 +228,7 @@ class NumberDensityCalculator:
                 zorg = 0.0
                 if zmax > 1.5*hdim:
                     zorg = hdim
-                print(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
+                logger.info(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
                       f"=> {zmax - zmin} (of {len(zcoords)} atoms)\n")
                 npbc = 0
                 ncrd = 0
@@ -235,7 +239,7 @@ class NumberDensityCalculator:
                         npbc += 1
                     zcoords[icrd] = zcrd
                     ncrd += 1
-                print(f"Number of atoms put back: "
+                logger.info(f"Number of atoms put back: "
                       f"{npbc} / {ncrd} atoms")
                 # zmin = min(zcoords)
                 # zmax = max(zcoords)
@@ -247,7 +251,7 @@ class NumberDensityCalculator:
 
             zmin = min(zcoords)
             zmax = max(zcoords)
-            print(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
+            logger.info(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
                   f"=> {zmax-zmin}, zmid = {zmid} (updated)\n")
 
             # AB: is_MolPBC=True puts whole molecules back into the primary cell
@@ -276,7 +280,7 @@ class NumberDensityCalculator:
                         if bin < num_bins:
                             frame_densities[(residue_name, atom.name)][bin] += binc
                         else:
-                            print(f"Z-coord ({atom.name}) = {z_atom} >? {z_max} => bin = {bin}")
+                            logger.info(f"Z-coord ({atom.name}) = {z_atom} >? {z_max} => bin = {bin}")
                         aidx += 1
 
             # AB: This adds noticeable overhead! So doing it in-place above...
@@ -341,7 +345,7 @@ class NumberDensityCalculator:
                     # if z != z1:
                     #    f.write(f"{z:.8f} {d:.8f}\n")
                     #    z1 = z
-            print(f"Saved {file_name}")
+            logger.info(f"Saved {file_name}")
     # end of save_results()
 
 # end of class NumberDensityCalculator
@@ -352,6 +356,8 @@ def main():
     """
     Main function to parse command line arguments and run the number density calculation.
     """
+    configure_logging()
+
     args = docopt(__doc__)  # Parse arguments using docopt
 
     bsize = 0.5
@@ -398,12 +404,12 @@ def main():
         else:
             raise IOError(f"Topology in either PSF or ITP format is expected "
                           f"(*.psf or *.itp), got '{top_fname}'")
-        print(f"Using topology from file: {top_fname} -> {top_input}")
+        logger.info(f"Using topology from file: {top_fname} -> {top_input}")
         # Initialise the number density calculator
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              top_file=top_input, bin_size=bsize)
     else:
-        print(f"No topology file specified!\n")
+        logger.info(f"No topology file specified!\n")
         # Initialise the number density calculator
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              bin_size=bsize)

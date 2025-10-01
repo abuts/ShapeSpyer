@@ -31,9 +31,12 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from shapes.basics.globals import TINY, Rad2Degs, Degs2Rad
-#from shapes.basics.functions import pbc_dim
 from shapes.stage.protovector import Vec3
-from shapes.stage.protomolecularsystem import MolecularSystem
+from shapes.stage.protomolecularsystem import MolecularSystem  # as MolSys
+
+import logging
+
+logger = logging.getLogger("__main__")
 
 
 @dataclass
@@ -115,7 +118,7 @@ class CellParameters:
         if not self._populated:
             self._populated = True
             if be_verbose:
-                print(f"CellParameters.validate(): populated as {self}")
+                logger.info(f"Populated as {self}")
             return
 
     @property

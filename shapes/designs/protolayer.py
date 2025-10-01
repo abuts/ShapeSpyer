@@ -39,6 +39,7 @@ __version__ = "0.2.0 (Beta)"
 # TODO: insightful, especially lengthy, comments must be prefixed by develoer's initials as follows:
 
 # from math import sqrt, sin, cos  #, acos, asin
+import logging
 from numpy import array, ndarray  # , arange, dot, random, arccos  #, cross, double
 from shapes.basics.globals import TINY  # , Pi, TwoPi, Degs2Rad, PiOver2  #, Rad2Degs
 from shapes.stage.protovector import Vec3
@@ -46,6 +47,9 @@ from shapes.stage.protoatom import Atom
 from shapes.stage.protomolecule import Molecule
 # from shapes.stage.protomoleculeset import MoleculeSet #as MolSet
 import random
+
+logger = logging.getLogger("__main__")
+
 
 class Layer(object):
     """
@@ -172,8 +176,8 @@ class Layer(object):
                 self.frcs = frcs
             elif isinstance(self.frcs, list):
                 frcs = self.frcs
-            print(f"\nNOTE: The given list of fractions: {self.frcs}")
-            # If frcs is nested as [[frcs1], [frcs2]], flatten it   
+            logger.info(f"\nNOTE: The given list of fractions: {self.frcs}")
+            # If frcs is nested, flatten it
             if self.frcs and isinstance(self.frcs[0], list):
                 frcs = self.frcs[0]
 
@@ -274,8 +278,7 @@ class Layer(object):
                 # AB: this works in general:
                 # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
 
-        # print(f"\nNOTE: Fractions in leaflet 1: {frcs_upper}")
-        print(f"\nNOTE: Fractions in leaflet 1: {frcs}")
+        logger.info(f"\nNOTE: Fractions in leaflet 1: {frcs}")
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
@@ -303,9 +306,9 @@ class Layer(object):
             frcs = self.frcs[1]
 
         nmols1 = [ len(mols) for mols in mols_out]
-        print(f"NOTE: Molecules in leaflet 1: {nmols1}")
+        logger.info(f"NOTE: Molecules in leaflet 1: {nmols1}")
 
-        print(f"\nNOTE: Fractions in leaflet 2: {frcs}")
+        logger.info(f"\nNOTE: Fractions in leaflet 2: {frcs}")
 
         # create second layer
         # AB: this relies on full inversion:
@@ -315,7 +318,7 @@ class Layer(object):
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
         nmols2 = [ len(mols)-nmols1[im] for im, mols in enumerate(mols_out)]
-        print(f"NOTE: Molecules in leaflet 2: {nmols2}\n")
+        logger.info(f"NOTE: Molecules in leaflet 2: {nmols2}\n")
 
     # end of make()
 
@@ -327,12 +330,12 @@ class Layer(object):
             # based on their proportion
             if frcs is None or len(frcs) == 0:
                 frcs = [1.0 / len(mols_inp)] * len(mols_inp)
-                print(f"NOTE: using fractions (uniform): {frcs}\n")
+                logger.info(f"NOTE: using fractions (uniform): {frcs}\n")
             else:
                 # ensure flat list
                 # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
                 #     frcs = frcs[0]
-                print(f"NOTE: using fractions (given): {frcs}\n")
+                logger.info(f"NOTE: using fractions (given): {frcs}\n")
 
             # counts that sum exactly to total_mols
             mol_counts = [round(f * total_mols) for f in frcs]

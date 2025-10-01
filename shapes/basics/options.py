@@ -42,8 +42,9 @@ import logging
 import os
 from abc import ABC, abstractmethod
 from collections import defaultdict
-from math import isclose
+from enum import Enum
 from typing import Optional
+# from math import isclose
 
 import numpy as np
 import yaml
@@ -62,7 +63,6 @@ from shapes.basics.defaults import (
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
-    ShapeName,
     ShapeOrigin,
 )
 from shapes.basics.defaults import SerDesKeys as keys
@@ -425,7 +425,7 @@ class Layers(ValidatedAttrs):
                 if float(arg) < 0.0 and abs(float(arg) + 1.0) > TINY:
                     raise ValueError("Layers cannot have negative input")
                 else:
-                    print(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
+                    logger.info(f"NOTE: Setting Layers[{idx}] -> {float(arg)}")
                     vals[idx] = float(arg)
                     if idx == 2:
                         break
@@ -470,15 +470,15 @@ class Layers(ValidatedAttrs):
         return [self.quantity, self.dmin_scaling, self.cavr_scaling]
 
 
-class ShapeType(ValidatedAttrs):
+class ShapeType(ValidatedAttrs, Enum):
     """Dedicated for shape attributes checks based on the shape type.
-
-    The possible shape types are listed in a `ShapeName` class.
 
     Attributes
     ----------
-    name : ShapeName
+    name : str
         Name of the shape type.
+    value : int
+        Numerical value of the shape type.
     is_ball : bool
         Is shape type `ball` or `balp`.
     is_vesicle : bool
@@ -509,12 +509,24 @@ class ShapeType(ValidatedAttrs):
         Numeric value for the shape type.
     """
 
-    def __init__(self, name: str | ShapeName | None = None) -> None:
-        super().__init__()
-        """Initializes the object with the default values."""
+    SMILES = 0
+    RING = 1
+    ROD = 2
+    BALL = 3
+    BALP = -3
+    VES = 5
+    VESP = -5
+    LAT = 6
+    LAT2 = -6
+    LAT3 = 7
+    WAVES = -2
+    BILAYER = 8
+    MONOLAYER = -8
+    MIX = 4
 
-        #self.name = name if name is not None else ShapeName.SMILES
-        self.name = name if name is not None else ShapeName.RING
+    def __init__(self, *args) -> None:
+        """Initializes the object with the default values."""
+        super().__init__()
 
     def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeType` class.
@@ -538,51 +550,11 @@ class ShapeType(ValidatedAttrs):
 
     def __hash__(self):
         """Hashing mehtod override."""
-        return hash(vars(self).values())
-
-    @property
-    def name(self) -> ShapeName:
-        """Shape type name.
-
-        Returns
-        -------
-        ShapeName
-            One of the allowed shape types.
-        """
-
-        return self._name
-
-    @name.setter
-    def name(self, value: ShapeName | str) -> None:
-        """Setter for a shape type name.
-
-        Influences the logic check properties of `Shape`.
-
-        Parameters
-        ----------
-        value : ShapeName | str
-            The shape type name.
-
-        Raises
-        ------
-        ValueError
-            If the provided str value cannot be mapped to a valid ShapeName.
-        """
-
-        if isinstance(value, str):
-            try:
-                value = ShapeName[value.upper()]
-            except KeyError:
-                raise ValueError(f"Input value {value} is not a valid Shape")
-        self._name = value
-
-    def __repr__(self) -> str:
-        """Representation mehtod override."""
-        return f"<{self.__class__.__name__}:{self.name}>"
+        return hash(str(self.name) + str(self.value))
 
     def __str__(self) -> str:
         """String mehtod override."""
-        return self.name.name.lower()
+        return self.name.lower()
 
     @property
     def is_smiles(self) -> bool:
@@ -593,7 +565,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `smiles`.
         """
-        return self.name is ShapeName.SMILES
+        return self.name == "SMILES"
 
     @property
     def is_ball(self) -> bool:
@@ -604,7 +576,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ball` or `balp`.
         """
-        return self.name is ShapeName.BALL or self.name is ShapeName.BALP
+        return self.name == "BALL" or self.name == "BALP"
 
     @property
     def is_vesicle(self) -> bool:
@@ -615,7 +587,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ves` or `vesp`.
         """
-        return self.name is ShapeName.VES or self.name is ShapeName.VESP
+        return self.name == "VES" or self.name == "VESP"
 
     @property
     def can_have_fracs(self) -> bool:
@@ -627,15 +599,7 @@ class ShapeType(ValidatedAttrs):
             Is shape type not `mix`, `lat`, `lat2`, `lat3`,
             `bilayer` or `monolayer`.
         """
-        return self.name not in (
-            ShapeName.SMILES,
-            ShapeName.MIX,
-            ShapeName.LAT,
-            ShapeName.LAT2,
-            ShapeName.LAT3,
-            # ShapeName.BILAYER,
-            # ShapeName.MONOLAYER,
-        )
+        return self.name not in ("SMILES", "MIX", "LAT", "LAT2", "LAT3")
 
     @property
     def is_spherical(self) -> bool:
@@ -657,11 +621,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ball`, `balp`, `ves`, `vesp`, `ring` or `rod`.
         """
-        return (
-            self.is_spherical
-            or self.name is ShapeName.RING
-            or self.name is ShapeName.ROD
-        )
+        return self.is_spherical or self.name == "RING" or self.name == "ROD"
 
     @property
     def is_bilayer(self) -> bool:
@@ -672,7 +632,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `bilayer`.
         """
-        return self.name is ShapeName.BILAYER
+        return self.name == "BILAYER"
 
     @property
     def is_monolayer(self) -> bool:
@@ -683,7 +643,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `monolayer`.
         """
-        return self.name is ShapeName.MONOLAYER
+        return self.name == "MONOLAYER"
 
     @property
     def is_pinned(self) -> bool:
@@ -695,10 +655,10 @@ class ShapeType(ValidatedAttrs):
             Is shape type `balp`, `vesp`, `lat2`, `waves` or `smiles`.
         """
         return self.name in (
-            ShapeName.BALP,
-            ShapeName.VESP,
-            ShapeName.LAT2,
-            ShapeName.WAVES,
+            "BALP",
+            "VESP",
+            "LAT2",
+            "WAVES",
         )
 
     @property
@@ -710,11 +670,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `lat`, `lat2` or `lat3`.
         """
-        return (
-            self.name is ShapeName.LAT
-            or self.name is ShapeName.LAT2
-            or self.name is ShapeName.LAT3
-        )
+        return self.name == "LAT" or self.name == "LAT2" or self.name == "LAT3"
 
     @property
     def is_backboned(self) -> bool:
@@ -725,8 +681,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `lat`, `lat2`, `lat3` or `mix`.
         """
-        return not (self.name is ShapeName.MIX
-                    or self.is_lattice)
+        return not (self.name == "MIX" or self.is_lattice)
 
     @property
     def is_waves(self) -> bool:
@@ -737,7 +692,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `waves`.
         """
-        return self.name is ShapeName.WAVES
+        return self.name == "WAVES"
 
     @property
     def is_rod(self) -> bool:
@@ -748,7 +703,7 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `rod`.
         """
-        return self.name is ShapeName.ROD
+        return self.name == "ROD"
 
     @property
     def is_ring(self) -> bool:
@@ -759,41 +714,25 @@ class ShapeType(ValidatedAttrs):
         bool
             Is shape type `ring`.
         """
-        return self.name is ShapeName.RING
+        return self.name == "RING"
 
     @property
     def ishape(self) -> int:
         """Numerical value of the shape type.
 
-        Deprecated. Used for backwards compatability.
+        Used for backwards compatability.
 
         Returns
         -------
         int
             Numerical value of the shape type.
         """
-        ishape_map = {
-            ShapeName.WAVES: -2,
-            ShapeName.SMILES: 0,
-            ShapeName.RING: 1,
-            ShapeName.ROD: 2,
-            ShapeName.BALL: 3,
-            ShapeName.BALP: -3,
-            ShapeName.MIX: 4,
-            ShapeName.VES: 5,
-            ShapeName.VESP: -5,
-            ShapeName.LAT: 6,
-            ShapeName.LAT2: -6,
-            ShapeName.LAT3: 7,
-            ShapeName.BILAYER: 8,
-            ShapeName.MONOLAYER: -8,
-        }
 
-        return ishape_map[self.name]
+        return self.value
 
 
 class ShapeOptions(ValidatedAttrs):
-    """Conatainer for options related to the shape generation.
+    """Container for options related to the shape generation.
 
     Attributes
     ----------
@@ -805,7 +744,7 @@ class ShapeOptions(ValidatedAttrs):
         Geometrical shape type to create.
     dmin : float
         Minimum distance between 'bone' atoms in the generated structure.
-    cavr : float
+    rmin : float
         Radius of internal cavity in the centre of the generated structure.
     fill : Fill
         Type of molecules' placement for filling in the shape.
@@ -818,9 +757,6 @@ class ShapeOptions(ValidatedAttrs):
         factors for dmin and layer radii.
     turns : int
         Number of full turns in a 'rod', i.e. stack of rings, or a band spiral
-    origin : ShapeOrigin
-        Either COG, COM or COB (center of bounding box) is placed at
-        the origin.
     offset : list
         Offset (shift) for the structure's origin.
     slv_buff : float
@@ -840,18 +776,14 @@ class ShapeOptions(ValidatedAttrs):
     def __init__(self) -> None:
         """Constructor method"""
         super().__init__()
-        self._type: ShapeType = ShapeType()
-        self._dmin: list[float] = [Defaults.Other.MIN_DIST]
+        self._stype: ShapeType = ShapeType[Defaults.Shape.STYPE]
+        self._dmin: list[float] = [Defaults.Shape.DMIN]
         self._fill: Fill = Defaults.Shape.FILL
         self._layers: Layers = Layers()
-        self._cavr: list[float] = [Defaults.Shape.CAVR]
-        self._density_names: list[str] = Defaults.Density.NAMES
+        self._rmin: list[float] = [Defaults.Shape.RMIN]
         self._turns: int = Defaults.Shape.TURNS
         self._offset = Defaults.Shape.OFFSET
-        self.origin = Defaults.Shape.ORIGIN
-
-        self.slv_buff: float = Defaults.Other.SLV_BUFF
-        self.ldpd: float = Defaults.Other.LDPD
+        self.sbuff: float = Defaults.Shape.SBUFF
 
     def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeOptions` class.
@@ -870,21 +802,18 @@ class ShapeOptions(ValidatedAttrs):
         if not isinstance(other, ShapeOptions):
             return False
         return (
-            self.type == other.type
-            and self.dmin == other.dmin
+            self.stype == other.stype
+            and self.dmin_list == other.dmin_list
             and self.fill == other.fill
             and self.layers == other.layers
-            and self.cavr == other.cavr
-            and self.density_names == other.density_names
+            and self.rmin_list == other.rmin_list
             and self.turns == other.turns
-            and self.origin == other.origin
             and self.offset == other.offset
-            and self.slv_buff == other.slv_buff
-            and self.ldpd == other.ldpd
+            and self.sbuff == other.sbuff
         )
 
     @property
-    def type(self) -> ShapeType:
+    def stype(self) -> ShapeType:
         """Shape type property.
 
         Returns
@@ -892,10 +821,10 @@ class ShapeOptions(ValidatedAttrs):
         ShapeType
             ShapeType instance.
         """
-        return self._type
+        return self._stype
 
-    @type.setter
-    def type(self, value: ShapeType | str) -> None:
+    @stype.setter
+    def stype(self, value: ShapeType | str) -> None:
         """Shape type property setter.
 
         Geometrical shape to create such as
@@ -907,8 +836,8 @@ class ShapeOptions(ValidatedAttrs):
             New ShapeType instance.
         """
         if isinstance(value, str):
-            value = ShapeType(value)
-        self._type = value
+            value = ShapeType[value.upper()]
+        self._stype = value
 
     @property
     def dmin(self) -> float:
@@ -944,38 +873,20 @@ class ShapeOptions(ValidatedAttrs):
             Minimum distance between 'bone' atoms in the generated structure.
         """
 
-        update = False
         if isinstance(value, list) or isinstance(value, tuple):
             first_value = value[0]
-        elif self.type.is_waves:
+        elif self.stype.is_waves:
             first_value = 0.7
         else:
             first_value = value
-
-        # if (len(value) != self._layers[0] and
-        #     isclose(self._layers[1], -1.0, abs_tol=TINY) and
-        #     isclose(self._layers[2], -1.0, abs_tol=TINY)
-        # ):
-        #     raise ValueError(
-        #   f"Number of Dmin values does not match layers = {self._layers} "
-        #)
 
         if isinstance(value, list) or isinstance(value, tuple):
             self._dmin = list(value[:])
         if self._dmin[0] != first_value:
             self._dmin[0] = first_value
 
-        if update:
-            if((self._type is ShapeName.VES or
-                self._type is ShapeName.BILAYER or
-                self._type is ShapeName.MONOLAYER)
-                and len(value) > 2
-            ):
-            #if self._type is ShapeName.VES and len(value) > 2:
-                self._notify_updated_attributes("layers")
-
     @property
-    def cavr(self) -> float:
+    def rmin(self) -> float:
         """Radius of internal cavity in the centre of the generated structure.
 
         Returns
@@ -983,21 +894,21 @@ class ShapeOptions(ValidatedAttrs):
         float
             Radius of internal cavity in the centre of the generated structure.
         """
-        return self._cavr[0]
+        return self._rmin[0]
 
     @property
-    def cavr_list(self) -> list[float]:
-        return self._cavr[:]
+    def rmin_list(self) -> list[float]:
+        return self._rmin[:]
 
     @property
-    def cavr_item(self, i: int = 0) -> float:
-        if -1 < i < len(self._cavr):
-            return self._cavr[i]
+    def rmin_item(self, i: int = 0) -> float:
+        if -1 < i < len(self._rmin):
+            return self._rmin[i]
         else:
-            raise IndexError(f"CavR index out of range: {i} / {len(self._cavr)}")
+            raise IndexError(f"Rmin index out of range: {i} / {len(self._rmin)}")
 
-    @cavr.setter
-    def cavr(self, value: float | list[float] | tuple[float, ...]) -> None:
+    @rmin.setter
+    def rmin(self, value: float | list[float] | tuple[float, ...]) -> None:
         """Setter for the radius of internal cavity.
 
         The cavity is in the centre of the generated structure. Can't be less
@@ -1020,7 +931,7 @@ class ShapeOptions(ValidatedAttrs):
         if self.fill is Fill.FIBO and first_value < self.dmin:
             first_value = self.dmin
             logger.info(
-                f"WARNING: Input cavity radius {self.cavr} < dmin {self.dmin} nm "
+                f"WARNING: Input cavity radius {self.rmin} < dmin {self.dmin} nm "
                 f"for fill FIBO - reset to dmin!"
             )
             update = True
@@ -1029,25 +940,17 @@ class ShapeOptions(ValidatedAttrs):
         ) and first_value < 0.5 * self.dmin:
             first_value = 0.5 * self.dmin
             logger.info(
-                f"Input cavity radius {self.cavr} < 0.5 dmin = {self.dmin} nm "
+                f"Input cavity radius {self.rmin} < 0.5 dmin = {self.dmin} nm "
                 "for RINGS / RINGS0 Fill - reset to 0.5*dmin!"
             )
             update = True
 
         if isinstance(value, list) or isinstance(value, tuple):
-            self._cavr = list(value[:])
-        if self._cavr[0] != first_value:
-            self._cavr[0] = first_value
+            self._rmin = list(value[:])
+        if self._rmin[0] != first_value:
+            self._rmin[0] = first_value
 
         if update:
-            # if self._type is ShapeName.VES and len(value) > 2:
-            if((self._type is ShapeName.VES or
-                self._type is ShapeName.BILAYER or
-                self._type is ShapeName.MONOLAYER)
-                and len(value) > 2
-            ):
-                self._notify_updated_attributes("layers")
-
             if self.fill is Fill.RINGS or self.fill is Fill.RINGS0:
                 self._notify_updated_attributes("lring")
             if self.fill is Fill.FIBO:
@@ -1085,7 +988,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if isinstance(value, str):
             value = Fill[value.upper()]
-        if self.type.is_spherical and value not in (
+        if self.stype.is_spherical and value not in (
             Fill.RINGS,
             Fill.RINGS0,
             Fill.FIBO,
@@ -1108,7 +1011,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if self.fill is not Fill.FIBO:
             return 0
-        return int(TINY + 3.04 * np.pi * self.cavr**2 / self.dmin**2)
+        return int(TINY + 3.04 * np.pi * self.rmin**2 / self.dmin**2)
 
     @nmols.setter
     def nmols(self, value: int) -> None:
@@ -1140,15 +1043,15 @@ class ShapeOptions(ValidatedAttrs):
         if self.fill is not Fill.FIBO:
             raise ValueError("Nmols cannot be set for Fill values other than FIBO.")
 
-        if not self.type.is_partially_spherical:
+        if not self.stype.is_partially_spherical:
             raise ValueError(
                 "Nmols can only be set for a spherical or a partially spherical shape."
             )
 
         new_cavr = np.sqrt(self.dmin**2 * value / (3.04 * np.pi))
-        if self.cavr != new_cavr:
-            self.cavr = new_cavr
-            self._notify_updated_attributes("cavr")
+        if self.rmin != new_cavr:
+            self.rmin = new_cavr
+            self._notify_updated_attributes("rmin")
 
     @property
     def lring(self) -> int:
@@ -1162,7 +1065,7 @@ class ShapeOptions(ValidatedAttrs):
         """
         if self.fill is not Fill.RINGS and self.fill is not Fill.RINGS0:
             return 0
-        return int(0.5 + TINY + self.cavr * 2 * np.pi / self.dmin)
+        return int(0.5 + TINY + self.rmin * 2 * np.pi / self.dmin)
 
     @lring.setter
     def lring(self, value: int) -> None:
@@ -1195,15 +1098,15 @@ class ShapeOptions(ValidatedAttrs):
                 "Lring cannot be set for Fill values other than Rings or Rings0."
             )
 
-        if not self.type.is_partially_spherical:
+        if not self.stype.is_partially_spherical:
             raise ValueError(
                 "Lring can only be set for a spherical or a partially spherical shape."
             )
 
         new_cavr = self.dmin * value / (2 * np.pi)
-        if self.cavr != new_cavr:
-            self.cavr = new_cavr
-            self._notify_updated_attributes("cavr")
+        if self.rmin != new_cavr:
+            self.rmin = new_cavr
+            self._notify_updated_attributes("rmin")
 
     @property
     def layers(self) -> Layers:
@@ -1248,20 +1151,23 @@ class ShapeOptions(ValidatedAttrs):
         else:
             new_layers: Layers = value
 
-        if (new_layers.quantity > 1 and
-            not ( self.type.is_vesicle or
-                  self.type.is_ball or
-                  self.type.is_bilayer or
-                  self.type.is_monolayer
+        if (
+            new_layers.quantity > 1
+            and not (
+                self.stype.is_vesicle
+                or self.stype.is_ball
+                or self.stype.is_bilayer
+                or self.stype.is_monolayer
             )
             # not (self.type.is_vesicle and not self.type.is_pinned)
             # AB: the above condition does not make sense!
         ):
             new_layers.quantity = 1
-        elif (new_layers.quantity < 2 and 
-            ( self.type.is_vesicle or
-              self.type.is_bilayer or
-              self.type.is_monolayer
+        elif (
+            new_layers.quantity < 2 and (
+                self.stype.is_vesicle or 
+                self.stype.is_bilayer or 
+                self.stype.is_monolayer
             )
             # self.type.is_vesicle and not self.type.is_pinned
             # AB: the above condition does not make sense!
@@ -1269,15 +1175,19 @@ class ShapeOptions(ValidatedAttrs):
             new_layers.quantity = 2
 
         ldmin = len(self._dmin)
-        lcavr = len(self._cavr)
+        lcavr = len(self._rmin)
         if ldmin == new_layers.quantity > 1:
             new_layers.dmin_scaling = -1.0
-            print(f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                  f"(due to dmin = {self._dmin} given explicitly)")
+            logger.info(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to dmin = {self._dmin} given explicitly)"
+            )
         if lcavr == new_layers.quantity > 1:
             new_layers.cavr_scaling = -1.0
-            print(f"NOTE: Resetting Layers -> {new_layers.as_list} "
-                  f"(due to cavr = {self._cavr} given explicitly)")
+            logger.info(
+                f"NOTE: Resetting Layers -> {new_layers.as_list} "
+                f"(due to rmin = {self._rmin} given explicitly)"
+            )
         if new_layers.dmin_scaling < 0.0:
             if ldmin != new_layers.quantity:
                 raise ValueError(
@@ -1287,7 +1197,7 @@ class ShapeOptions(ValidatedAttrs):
         if new_layers.cavr_scaling < 0.0:
             if lcavr != new_layers.quantity:
                 raise ValueError(
-                    f"Number of CavR values {self._cavr} does not match "
+                    f"Number of Rmin values {self._rmin} does not match "
                     f"layers = {new_layers.as_list} "
                 )
 
@@ -1325,39 +1235,13 @@ class ShapeOptions(ValidatedAttrs):
         self._turns = value
 
     @property
-    def density_names(self) -> list[str]:
-        """A list of density names to calculate using `dens` `ShapeType`.
-
-        Default value is {NONE*}. Example: '[CH2,C,H,O]'.
-
-        Returns
-        -------
-        List[str]
-            A list of density names.
-        """
-        return self._density_names
-
-    @density_names.setter
-    def density_names(self, value: list[str] | str) -> None:
-        """A list of density names to calculate.
-
-        Parameters
-        ----------
-        value : list[str] | str
-            A list of density names or a single name.
-        """
-        if isinstance(value, str):
-            value = [value]
-        self._density_names = value
-
-    @property
     def dens_range(self) -> list[float]:
-        if len(self._cavr) > 2:
-            return self._cavr[:3]
-        elif len(self._cavr) == 2:
-            return [self._cavr[0], 0.0, self._cavr[1]]
+        if len(self._rmin) > 2:
+            return self._rmin[:3]
+        elif len(self._rmin) == 2:
+            return [self._rmin[0], 0.0, self._rmin[1]]
         else:
-            return [self._cavr[0], 0.0, 0.1]
+            return [self._rmin[0], 0.0, 0.1]
 
     @property
     def offset(self) -> list[float]:
@@ -1372,7 +1256,7 @@ class ShapeOptions(ValidatedAttrs):
 
     @property
     def abs_slv_buff(self) -> float:
-        return abs(self.slv_buff)
+        return abs(self.sbuff)
 
 
 class MoleculeOptions(ValidatedAttrs):
@@ -1383,68 +1267,50 @@ class MoleculeOptions(ValidatedAttrs):
         self.mint: list[int] = []
         self.mext: list[int] = []
         self._fracs: list[list[float]] = []
-        self._norm_fracs: list[list[int]] = []
+        self._norm_fracs: list[list[float]] = []
         self._cumulative_fracs: list[list[float]] = []
-        self._names: list[str] = [Defaults.Molecule.RESNM]
+        self._resnames: list[str] = [Defaults.Molecule.RESNM]
         self._molids: list[int] = [Defaults.Molecule.MOLID]
-        self.dbkinks: list[str] = []
 
     @property
-    def id(self) -> int:
-        if not self.ids:
+    def molid(self) -> int:
+        if not self.molids:
             raise RuntimeError("molids is empty, no molid to return")
-        return self.ids[0]
-
-    @id.setter
-    def id(self, value: int) -> None:
-        if self.ids:
-            self.ids[0] = value
-        else:
-            self.ids.append(value)
+        return self.molids[0]
 
     @property
     def resnm(self) -> str:
-        if not self.names:
+        if not self.resnames:
             raise RuntimeError("The list of names is empty, no resnm to return")
-        return self.names[0]
-
-    @resnm.setter
-    def resnm(self, value: str) -> None:
-        if value == "":
-            logger.warning("Empty value provided for resnm, nothing was changed")
-            return
-        if self.names:
-            self.names[0] = value
-        else:
-            self.names.append(value)
+        return self.resnames[0]
 
     @property
-    def ids(self) -> list[int]:
+    def molids(self) -> list[int]:
         return self._molids
 
-    @ids.setter
-    def ids(self, value: list[int]) -> None:
+    @molids.setter
+    def molids(self, value: list[int]) -> None:
         if (
-            not self._shape.type.is_lattice
-            and len(self.names) == 0
-            and len(self.ids) == 0
+            not self._shape.stype.is_lattice
+            and len(self.resnames) == 0
+            and len(self.molids) == 0
         ):
             raise ValueError("Either molids or rnames have to be specified")
         self._molids = value
 
     @property
-    def names(self) -> list[str]:
-        return self._names
+    def resnames(self) -> list[str]:
+        return self._resnames
 
-    @names.setter
-    def names(self, value: list[str]) -> None:
+    @resnames.setter
+    def resnames(self, value: list[str]) -> None:
         unique: list[str] = []
         for rnm in value:
             if rnm not in unique:
                 unique.append(rnm)
         if unique != value:
             logger.info("Duplicate names were removed from the names input")
-        self._names = unique
+        self._resnames = unique
 
     @property
     def fracs(self) -> list[list[float]]:
@@ -1467,7 +1333,7 @@ class MoleculeOptions(ValidatedAttrs):
                 map(lambda frac: frac / sum(layer), layer)
             )
             # AB: 'normalised' implies summing up to 1.0 rather than 100%
-            #layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
+            # layer_norm_fracs_pct = list(map(lambda x: int(100 * x), layer_norm_fracs))
             self._norm_fracs.append(layer_norm_fracs)
             self._cumulative_fracs.append(list(np.cumsum(layer_norm_fracs)))
 
@@ -1481,7 +1347,7 @@ class MoleculeOptions(ValidatedAttrs):
         )
 
     @property
-    def norm_fracs(self) -> list[list[int]]:
+    def norm_fracs(self) -> list[list[float]]:
         return self._norm_fracs
 
     @property
@@ -1498,36 +1364,66 @@ class MoleculeOptions(ValidatedAttrs):
 
 
 class LatticeOptions:
-    """An Options class for lattice attributes.
-
-    Attributes
-    ----------
-    nlatx : int
-        lattice number in X, i.e. number of nodes in X dimension on a
-        rectangular 3D lattice
-    nlaty : int
-        lattice number in Y, i.e. number of nodes in Y dimension on a
-        rectangular 3D lattice
-    nlatz : int
-        lattice number in Z, i.e. number of nodes in Z dimension on a
-        rectangular 3D lattice
-    """
+    """An Options class for lattice attributes."""
 
     def __init__(self) -> None:
-        self.nlatx: int = Defaults.Other.NLATX
-        self.nlaty: int = Defaults.Other.NLATY
-        self.nlatz: int = Defaults.Other.NLATZ
+        self._nlatt = Defaults.Lattice.NLATT.copy()
 
     @property
-    def nlatt(self):
-        return [self.nlatx, self.nlaty, self.nlatz]
-    
+    def nlatt(self) -> list[int]:
+        """lattice numbers in X, Y, Z, i.e. number of nodes on a rectangular 3D lattice.
+
+        Returns
+        -------
+        list[int]
+            list of node numbers in a lattice
+        """
+        return self._nlatt
+
     @nlatt.setter
-    def nlatt(self, value: list[int]):
-        if len(value) != 3:
-            raise ValueError("nlatt must contain exactly 3 numbers")
-        self.nlatx, self.nlaty, self.nlatz = value
-        
+    def nlatt(self, value: list[int] | int) -> None:
+        if isinstance(value, int):
+            self._nlatt = [value, value, value]
+        else:
+            if len(value) != 3:
+                raise ValueError("nlatt as list must contain exactly 3 numbers")
+            self._nlatt = value
+
+    @property
+    def nlatx(self) -> int:
+        """lattice number in X, i.e. number of nodes in X dimension on a rectangular
+        3D lattice
+
+        Returns
+        -------
+        int
+            lattice number in X
+        """
+        return self._nlatt[0]
+
+    @property
+    def nlaty(self) -> int:
+        """lattice number in Y, i.e. number of nodes in Y dimension on a rectangular
+        3D lattice
+
+        Returns
+        -------
+        int
+            lattice number in Y
+        """
+        return self._nlatt[1]
+
+    @property
+    def nlatz(self) -> int:
+        """lattice number in Z, i.e. number of nodes in Z dimension on a rectangular
+        3D lattice
+
+        Returns
+        -------
+        int
+            lattice number in Z
+        """
+        return self._nlatt[2]
 
 
 class MembraneOptions:
@@ -1546,8 +1442,8 @@ class MembraneOptions:
         self.zsep: float = Defaults.Membrane.ZSEP
 
 
-class FlagOptions:
-    """An Options class for flag attributes.
+class FlagsOptions:
+    """An Options class for flags attributes.
 
     Attributes
     ----------
@@ -1557,22 +1453,15 @@ class FlagOptions:
     rev : bool
         reverse 'internal' <-> 'external' atom indexing in each of the
         picked-up molecules
-    wav : bool
-        Reserved (to be defined)
     alignz : bool
         Align initial molecule configuration along Z axis (only valid with
         'smiles' input for shape)
-    inpbox : bool
-        Flag for box dimensions or a cell matrix read from a separate input
-        file 'shape.box'
     """
 
     def __init__(self):
         self.fxz: bool = Defaults.Flags.FXZ
         self.rev: bool = Defaults.Flags.REV
-        self.wav: bool = Defaults.Flags.WAV
         self.alignz: bool = Defaults.Flags.ALIGNZ
-        self.inpbox: bool = Defaults.Flags.INPBOX
 
 
 class AngleOptions:
@@ -1607,6 +1496,8 @@ class InputOptions:
             self._ext: str = Defaults.Input.EXT
             self._base: str = Defaults.Input.BASE
             self._path: str = Defaults.Input.PATH
+        self.is_cell = Defaults.Input.IS_CELL
+        self.is_waves = Defaults.Input.IS_WAVES
 
     @property
     def full_path(self) -> str:
@@ -1720,9 +1611,18 @@ class OutputOptions:
         self.must_add_mol_sfx: bool = Defaults.Output.MUST_ADD_MOL_SUFFIXES
         self.must_add_shape_sfx: bool = Defaults.Output.MUST_ADD_SHAPE_SUFFIXES
 
+    def __eq__(self, other):
+        return (
+            isinstance(other, type(self))
+            and self.ext == other.ext
+            and self.base == other.base
+            and self.file == other.file
+            and self.path == other.path
+        )
+
     @property
     def full_path(self) -> str:
-        return os.path.join(self.path, self.file)
+        return os.path.join(self.path, f"{self._base}{self._ext}")
 
     @full_path.setter
     def full_path(self, value: str) -> None:
@@ -1740,25 +1640,34 @@ class OutputOptions:
         self._path = value
 
     @property
-    def file(self) -> str:
+    def file(self) -> Optional[str]:
         # MS: omit file extension if .dlp or .dlm is selected and add 'CONFIG_'
         # to beginning instead
-        return f"{self.base}{self.ext}"
+        if self.must_add_suffixes:
+            return None
+        return f"{self._base}{self._ext}"
 
     @file.setter
-    def file(self, value: str) -> None:
+    def file(self, value: Optional[str]) -> None:
+        if value is None:
+            logger.info("None-value provided for file name in OutputOptions, ignored")
+            return
         if len(value) == 0:
             logger.info("Empty file name provided for OutputOptions, ignored")
             return
 
         self.base, self.ext = os.path.splitext(value)
+        self.must_add_mol_sfx = False
+        self.must_add_shape_sfx = False
 
         logger.info(
             f"User-provided output file name '{self.file}' => extension '{self._ext}'\n"
         )
 
     @property
-    def base(self) -> str:
+    def base(self) -> Optional[str]:
+        if not self.must_add_suffixes:
+            return None
         return self._base
 
     @base.setter
@@ -1769,10 +1678,13 @@ class OutputOptions:
                     f"Inconsistent input for output file name base"
                     f" and extension: '{value}' + '{self._ext}'"
                 )
+        self.must_add_suffixes = True
         self._base = value
 
     @property
-    def ext(self) -> str:
+    def ext(self) -> Optional[str]:
+        if not self.must_add_suffixes:
+            return None
         if self._ext == SDLP or self._ext == SDLM:
             return ""
         return self._ext
@@ -1793,6 +1705,7 @@ class OutputOptions:
         if value not in OUTPUT_EXTENSIONS:
             raise ValueError(f"Output file extension `{value}` is not supported")
 
+        self.must_add_suffixes = True
         if value == SDLP or value == SDLM:
             logger.info(
                 f"User has provided the output file extension `{value}` - will"
@@ -1800,6 +1713,7 @@ class OutputOptions:
             )
             if not self.has_config_prefix:
                 self.base = f"CONFIG_{self.base}"
+            value = ""
         else:
             logger.info(
                 f"User-provided output file extension "
@@ -1810,7 +1724,7 @@ class OutputOptions:
 
     @property
     def has_config_prefix(self) -> bool:
-        return self.base[:6] == "CONFIG"
+        return self.base[:6] == "CONFIG" if self.base else False
 
     @property
     def must_add_suffixes(self) -> bool:
@@ -1834,46 +1748,89 @@ class OutputOptions:
         return self.ext == SPDB
 
 
+class DensityOptions:
+    def __init__(self) -> None:
+        """Constructor method"""
+        self._names = Defaults.Density.NAMES
+
+    @property
+    def names(self) -> list[str]:
+        """A list of density names to calculate using `dens`.
+
+        Default value is {NONE*}. Example: '[CH2,C,H,O]'.
+
+        Returns
+        -------
+        List[str]
+            A list of density names.
+        """
+        return self._names
+
+    @names.setter
+    def names(self, value: list[str] | str) -> None:
+        """A list of density names to calculate.
+
+        Parameters
+        ----------
+        value : list[str] | str
+            A list of density names or a single name.
+        """
+        if isinstance(value, str):
+            value = [value]
+        self._names = value
+
+
+class BaseOptions:
+    def __init__(self):
+        self.ldpd = Defaults.Base.LDPD
+        self.origin = Defaults.Base.ORIGIN
+        self.cis: list[str] = []
+
+
 class Options:
     """A container for other *Options classes"""
 
     def __init__(
         self,
-        shape: None | ShapeOptions = None,
-        mol: None | MoleculeOptions = None,
-        lat: None | LatticeOptions = None,
-        memb: None | MembraneOptions = None,
-        flag: None | FlagOptions = None,
-        ang: None | AngleOptions = None,
-        inp: None | InputOptions = None,
-        out: None | OutputOptions = None,
+        shape: ShapeOptions | None = None,
+        mol: MoleculeOptions | None = None,
+        lat: LatticeOptions | None = None,
+        memb: MembraneOptions | None = None,
+        flags: FlagsOptions | None = None,
+        ang: AngleOptions | None = None,
+        inp: InputOptions | None = None,
+        out: OutputOptions | None = None,
+        dens: DensityOptions | None = None,
+        base: BaseOptions | None = None,
     ) -> None:
         self.shape = ShapeOptions() if shape is None else shape
         self.molecule = MoleculeOptions(self.shape) if mol is None else mol
         self.lattice = LatticeOptions() if lat is None else lat
         self.membrane = MembraneOptions() if memb is None else memb
-        self.flag = FlagOptions() if flag is None else flag
+        self.flags = FlagsOptions() if flags is None else flags
         self.angle = AngleOptions() if ang is None else ang
         self.input = InputOptions() if inp is None else inp
         self.output = OutputOptions() if out is None else out
+        self.density = DensityOptions() if dens is None else dens
+        self.base = BaseOptions() if base is None else base
 
         val = Validator()
-        val.set_dependency("name", "type", self.shape.type, self.shape)
-        val.set_dependency("type", "dmin", self.shape)
-        val.set_dependency("type", "cavr", self.shape)
+        val.set_dependency("name", "stype", self.shape.stype, self.shape)
+        val.set_dependency("stype", "dmin", self.shape)
+        val.set_dependency("stype", "rmin", self.shape)
         val.set_dependency("quantity", "layers", self.shape.layers, self.shape)
         val.set_dependency("cavr_scaling", "layers", self.shape.layers, self.shape)
         val.set_dependency("dmin_scaling", "layers", self.shape.layers, self.shape)
-        val.set_dependency("type", "layers", self.shape)
-        val.set_dependency("type", "fill", self.shape)
-        val.set_dependency("type", "names", self.shape, self.molecule)
-        val.set_dependency("type", "ids", self.shape, self.molecule)
+        val.set_dependency("stype", "layers", self.shape)
+        val.set_dependency("stype", "fill", self.shape)
+        val.set_dependency("stype", "resnames", self.shape, self.molecule)
+        val.set_dependency("stype", "molids", self.shape, self.molecule)
         val.set_dependency("layers", "fracs", self.shape, self.molecule)
         val.set_dependency("layers", "dmin", self.shape)
-        val.set_dependency("layers", "cavr", self.shape)
-        val.set_dependency("fill", "cavr", self.shape)
-        val.set_dependency("dmin", "cavr", self.shape)
-        val.set_dependency("names", "ids", self.molecule)
+        val.set_dependency("layers", "rmin", self.shape)
+        val.set_dependency("fill", "rmin", self.shape)
+        val.set_dependency("dmin", "rmin", self.shape)
+        val.set_dependency("resnames", "molids", self.molecule)
         self.validator = val
 
     @property
@@ -1903,7 +1860,6 @@ class OptionsSerDes:
         Dict
             Serealized data from options objects
         """
-        #if opts.shape.cavr
         return {
             keys.INPUT: {
                 keys.Input.PATH: opts.input.path,
@@ -1913,34 +1869,28 @@ class OptionsSerDes:
             },
             keys.OUTPUT: {
                 keys.Output.PATH: opts.output.path,
-                keys.Output.FILE: opts.output.file
-                if not opts.output.must_add_suffixes
-                else None,
+                keys.Output.FILE: opts.output.file,
                 keys.Output.BASE: opts.output.base,
                 keys.Output.EXT: opts.output.ext,
-                keys.Output.IS_BASE: opts.output.must_add_suffixes,
             },
             keys.MOLECULE: {
-                keys.Molecule.RESNM: opts.molecule.resnm,
-                keys.Molecule.NAMES: opts.molecule.names,
+                keys.Molecule.RESNAMES: opts.molecule.resnames,
                 keys.Molecule.MINT: opts.molecule.mint,
                 keys.Molecule.MEXT: opts.molecule.mext,
                 keys.Molecule.FRACS: opts.molecule.fracs,
-                keys.Molecule.MOLIDS: opts.molecule.ids,
-                keys.Molecule.MOLID: opts.molecule.id,
+                keys.Molecule.MOLIDS: opts.molecule.molids,
             },
             keys.SHAPE: {
-                keys.Shape.TYPE: str(opts.shape.type).lower(),
-                keys.Shape.CAVR: opts.shape.cavr_list
-                if len(opts.shape.cavr_list) < 2
-                else opts.shape.cavr_list,
+                keys.Shape.STYPE: str(opts.shape.stype),
+                keys.Shape.DMIN: opts.shape.dmin_list,
+                keys.Shape.RMIN: opts.shape.rmin_list,
                 keys.Shape.LRING: opts.shape.lring,
                 keys.Shape.TURNS: opts.shape.turns,
                 keys.Shape.NMOLS: opts.shape.nmols,
                 keys.Shape.LAYERS: opts.shape.layers.as_list,
-                keys.Shape.FILL: opts.shape.fill.name.lower(),
-                keys.Shape.ORIGIN: opts.shape.origin.name.lower(),
+                keys.Shape.FILL: str(opts.shape.fill),
                 keys.Shape.OFFSET: opts.shape.offset,
+                keys.Shape.SBUFF: opts.shape.sbuff,
             },
             keys.ANGLE: {
                 keys.Angle.ALPHA: opts.angle.alpha,
@@ -1950,29 +1900,19 @@ class OptionsSerDes:
                 keys.Membrane.NSIDE: int(opts.membrane.nside),
                 keys.Membrane.ZSEP: float(opts.membrane.zsep),
             },
-            keys.OTHER: {
-                keys.Other.MIN_DIST: opts.shape.dmin
-                if len(opts.shape.dmin_list) < 2
-                else opts.shape.dmin_list,
-                keys.Other.SLV_BUFF: opts.shape.slv_buff,
-                keys.Other.NLATT: opts.lattice.nlatx
-                if (opts.lattice.nlatx == opts.lattice.nlaty == opts.lattice.nlatz)
-                else Defaults.Other.NLATT,
-                keys.Other.NLATX: opts.lattice.nlatx,
-                keys.Other.NLATY: opts.lattice.nlaty,
-                keys.Other.NLATZ: opts.lattice.nlatz,
-                keys.Other.LDPD: opts.shape.ldpd,
+            keys.LATTICE: {
+                keys.Lattice.NLATT: opts.lattice.nlatt,
+            },
+            keys.BASE: {
+                keys.Base.LDPD: opts.base.ldpd,
+                keys.Base.ORIGIN: str(opts.base.origin),
             },
             keys.FLAGS: {
-                keys.Flags.FXZ: opts.flag.fxz,
-                keys.Flags.REV: opts.flag.rev,
-                keys.Flags.PIN: opts.shape.type.is_pinned,
-                keys.Flags.WAV: opts.flag.wav,
-                keys.Flags.ALIGNZ: opts.flag.alignz,
-                keys.Flags.SMILES: opts.input.is_smiles,
-                keys.Flags.INPBOX: opts.flag.inpbox,
+                keys.Flags.FXZ: opts.flags.fxz,
+                keys.Flags.REV: opts.flags.rev,
+                keys.Flags.ALIGNZ: opts.flags.alignz,
             },
-            keys.DENSITY: {keys.Density.NAMES: opts.shape.density_names},
+            keys.DENSITY: {keys.Density.NAMES: opts.density.names},
         }
 
     @classmethod
@@ -2044,10 +1984,6 @@ class OptionsSerDes:
         if file is not None:
             opts.output.file = file
             opts.output.must_add_suffixes = False
-        else:
-            opts.output.must_add_suffixes = output.get(
-                keys.Output.IS_BASE, Defaults.Output.IS_BASE
-            )
 
         molecule: dict[str, any] = options.get(keys.MOLECULE, {})
         opts.molecule.names = molecule.get(
@@ -2066,15 +2002,15 @@ class OptionsSerDes:
         print(f"\nDEBUG: Yaml read options.other = {other} ...\n" )
 
         shape = options.get(keys.SHAPE, {})
-        if shape.get(keys.Shape.TYPE):
-            opts.shape.type = ShapeType(shape.get(keys.Shape.TYPE))
-        opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
-        opts.shape.cavr = shape.get(keys.Shape.CAVR, Defaults.Shape.CAVR)
+        if shape.get(keys.Shape.STYPE):
+            opts.shape.stype = ShapeType[shape.get(keys.Shape.STYPE).upper()]
+        opts.shape.dmin = shape.get(keys.Shape.DMIN, Defaults.Shape.DMIN)
+        opts.shape.rmin = shape.get(keys.Shape.RMIN, Defaults.Shape.RMIN)
         opts.shape.turns = shape.get(keys.Shape.TURNS, Defaults.Shape.TURNS)
         layers = shape.get(keys.Shape.LAYERS, Defaults.Shape.LAYERS)
         layers[1] = float(layers[1])
         layers[2] = float(layers[2])
-        print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
+        # print(f"\nDEBUG: Yaml read options.shape.layers = {layers} ...\n" )
         opts.shape.layers = layers
 
         # AB: when reading YAML input it's important to set layers before fracs!
@@ -2082,9 +2018,8 @@ class OptionsSerDes:
 
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
-        if shape.get(keys.Shape.ORIGIN):
-            opts.shape.origin = ShapeOrigin[shape.get(keys.Shape.ORIGIN).upper()]
         opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)
+        opts.shape.sbuff = shape.get(keys.Shape.SBUFF, Defaults.Shape.SBUFF)
 
         angle = options.get(keys.ANGLE, {})
         opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
@@ -2098,32 +2033,21 @@ class OptionsSerDes:
             membrane.get(keys.Membrane.ZSEP, Defaults.Membrane.ZSEP)
         )
 
-        # AB: here it is laready tto late to set 'dmin'
-        #other = options.get(keys.OTHER, {})
-        #opts.shape.dmin = other.get(keys.Other.MIN_DIST, Defaults.Other.MIN_DIST)
-        opts.shape.slv_buff = other.get(keys.Other.SLV_BUFF, Defaults.Other.SLV_BUFF)
-        if (nl := other.get(keys.Other.NLATT, Defaults.Other.NLATT)) > 0:
-            opts.lattice.nlatx = nl
-            opts.lattice.nlaty = nl
-            opts.lattice.nlatz = nl
-        else:
-            opts.lattice.nlatx = other.get(keys.Other.NLATX, Defaults.Other.NLATX)
-            opts.lattice.nlaty = other.get(keys.Other.NLATY, Defaults.Other.NLATY)
-            opts.lattice.nlatz = other.get(keys.Other.NLATZ, Defaults.Other.NLATZ)
-        opts.shape.ldpd = other.get(keys.Other.LDPD, Defaults.Other.LDPD)
+        lattice = options.get(keys.LATTICE, {})
+        opts.lattice.nlatt = lattice.get(keys.Lattice.NLATT, Defaults.Lattice.NLATT)
+
+        base = options.get(keys.BASE, {})
+        opts.base.ldpd = base.get(keys.Base.LDPD, Defaults.Base.LDPD)
+        if base.get(keys.Base.ORIGIN):
+            opts.base.origin = ShapeOrigin[base.get(keys.Base.ORIGIN).upper()]
 
         flags = options.get(keys.FLAGS, {})
-        opts.flag.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
-        opts.flag.rev = flags.get(keys.Flags.REV, Defaults.Flags.REV)
-        opts.flag.wav = flags.get(keys.Flags.WAV, Defaults.Flags.WAV)
-        opts.flag.alignz = flags.get(keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
-        opts.flag.inpbox = flags.get(keys.Flags.INPBOX, Defaults.Flags.INPBOX)
+        opts.flags.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
+        opts.flags.rev = flags.get(keys.Flags.REV, Defaults.Flags.REV)
+        opts.flags.alignz = flags.get(keys.Flags.ALIGNZ, Defaults.Flags.ALIGNZ)
 
         density = options.get(keys.DENSITY, {})
-
-        opts.shape.density_names = density.get(
-            keys.Density.NAMES, Defaults.Density.NAMES
-        )
+        opts.density.names = density.get(keys.Density.NAMES, Defaults.Density.NAMES)
 
         return opts
 

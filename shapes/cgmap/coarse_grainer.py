@@ -41,6 +41,7 @@ import sys
 import os
 import time
 from itertools import combinations
+import logging
 
 # import json
 # from pathlib import Path
@@ -61,6 +62,8 @@ from shapes.ioports.iotop import ITPTopology
 from shapes.ioports.iotraj import DCDTrajectory
 from shapes.ioports.ioframe import Frame, CellParameters  # , FrameMolSys
 # from shapes.cgmap.watercg import water_cg_molset  # water_beads
+
+logger = logging.getLogger("__main__")
 
 
 class CoarseGrainer(object):
@@ -164,7 +167,7 @@ class CoarseGrainer(object):
                     # convert to Angstroms since CG-ing is done on original DCD coordinates
                     water_pars["dmax"] *= 10.0
 
-        print(f"Reading residues {res_names} from file {fpath_ref}...")
+        logger.info(f"Reading residues {res_names} from file {fpath_ref}...")
 
         frames = []
 
@@ -182,7 +185,7 @@ class CoarseGrainer(object):
             )
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
-                print(
+                logger.info(
                     f"\nProcessing frame {iframe} for {len(res_names)} "
                     f"residues {res_names} ...\n"
                 )
@@ -289,7 +292,7 @@ class CoarseGrainer(object):
                     # convert to Angstroms since CG-ing is done on original DCD coordinates
                     water_pars["dmax"] *= 10.0
 
-        print(f"Reading residues {res_names} from file {fpath_inp}...")
+        logger.info(f"Reading residues {res_names} from file {fpath_inp}...")
 
         read_data = {
             "header": remarks,
@@ -315,11 +318,12 @@ class CoarseGrainer(object):
         # readbox.extend(list(read_data["simcell"].angles()))
 
         vbox = read_data["simcell"].dims_vec()
-        print(f"coarse_grain_structure(): Read in vbox = {vbox} based on{read_data} ...")
+        logger.info(f"Read in vbox = {vbox} based on"
+              f"{read_data} ...")
 
         # vbox = Vec3(*readbox[:3])
         molsys = MolecularSystem(molsets=molsets)
-        print("coarse_grain_structure(): Refreshing Molsys with Mol.COM.PBC ...")
+        logger.info(f"Refreshing Molsys with Mol.COM.PBC ...")
         molsys.refresh(box=vbox, isMolPBC=True)
         if ref_is_gro:
             box_half = vbox * 0.5  # Vec3(*box[:3]) * 0.5
@@ -403,17 +407,17 @@ class CoarseGrainer(object):
                     cg_mol = self._coarse_grain_molecule(molecule, molecule.name)
                     if cg_mol.isMassElems and mcount < 1:
                         mcount += 1
-                        print(
+                        logger.info(
                             f"All bead masses in {cg_mol.name} "
                             f"were set based on elements..."
                         )
                     if cg_mol.isElemCSL and ncount < 1:
                         ncount += 1
-                        print(
+                        logger.info(
                             f"All bead CSL in {cg_mol.name} "
                             f"were set based on elements..."
                         )
-                        isElemALL = all([atm.elem is not None for atm in cg_mol.items])
+                        isElemALL = all([ atm.elem is not None for atm in cg_mol.items])
                         if not isElemALL:
                             raise RuntimeError(
                                 f"create_cg_system(): "
@@ -693,8 +697,8 @@ class CoarseGrainer(object):
             if canSetElemCSL and cg_atom.setElems(bead["atoms"]):
                 cg_atom.setElemCSL(bead["weights"])
                 if not cg_atom.isElemCSL:
-                    print(
-                        f"\nWARNING: Failed to set ElemCSL {bead_name} : "
+                    logger.warning(
+                        f"Failed to set ElemCSL {bead_name} : "
                         f"{cg_atom.getElemCSL()} ..."
                     )
                 else:
@@ -706,8 +710,8 @@ class CoarseGrainer(object):
                 #           f"{bead_csl} -> {sum(bead_csl)}\n "
                 #           f"{bead['weights']} -> {sum(bead['weights'])}")
             else:
-                print(
-                    f"\nWARNING: Failed to set atom Elems {bead_name} : {bead_atoms} ..."
+                logger.warning(
+                    f"Failed to set atom Elems {bead_name} : {bead_atoms} ..."
                 )
             cg_mol.addItem(cg_atom)
             # print(f"\nAdded CG {cg_atom}")
@@ -845,10 +849,9 @@ class CoarseGrainer(object):
         # AB: restore whole water molecules and put their COMs back into the cell
         wmolset.refresh(box=box, isMolPBC=True)
 
-        print(
-            f"\nwater_beads_coords(): Searching for neighbours "
-            f"in molset {wresname}: wdmax = {wdmax}, nbmax = {nbmax} ...",
-            flush=True,
+        logger.info(
+            f"water_beads_coords(): Searching for neighbours "
+            f"in molset {wresname}: wdmax = {wdmax}, nbmax = {nbmax} ..."
         )
 
         # AB: collect neighbour-list for each water molecule (within cutoff = wdmax)
@@ -866,14 +869,13 @@ class CoarseGrainer(object):
         #     num = nnbrs.count(nc)
         #     if num > 0:
         #         counts.append((nc, num))
-        print(
-            f"\nwater_beads_coords(): Neighbours' stats for wmolset:"
+        logger.info(
+            f"Neighbours' stats for wmolset:"
             f"\n min = {minnbs} ({nminnb}), "
             f"max = {maxnbs} ({nmaxnb}), "
             f"avr = {sum(nnbrs) / len(mnbrs)}; "
-            f"dmax = {wdmax}\n",
-            flush=True,
-        )  # counts = {counts}\n", flush=True)
+            f"dmax = {wdmax}\n"
+        )
 
         stime = time.time()
         nnbs = [list(annb) for annb in mnbrs]
@@ -881,7 +883,10 @@ class CoarseGrainer(object):
         Vmap = wmolset.Vmap
         Vkeys = Vmap.keys()
 
-        print(f"\nAdded {len(Vmap)} PBC-halo vectors to {wmolset.nitems} original ones")
+        logger.info(
+            f"Added {len(Vmap)} PBC-halo vectors "
+            f"to {wmolset.nitems} original ones"
+        )
 
         groups = []
         skipped = []
@@ -894,7 +899,7 @@ class CoarseGrainer(object):
                         vnnb[ix] = Vmap[str(indx)]
                     elif ic < 6:
                         ic += 1
-                        print(f"Index {indx} not found in Vmap!")
+                        logger.info(f"Index {indx} not found in Vmap!")
             # skip (peripheral) molecules with less than (nbmax - 1) neighbours
             # they can still be included as neighbours in clusters seeded on other molecules
             if len(vnnb) < nbmax - 1:
@@ -903,23 +908,21 @@ class CoarseGrainer(object):
 
             groups.append(vnnb)
 
-        print(
+        logger.info(
             f"Found {len(groups)} molecule groups overall ({len(skipped)} excluded) "
             f"in {sec2hms(time.time() - stime)}"
         )
 
         stime = time.time()
         unique_groups = unique_groups(groups, wmolset.nitems)
-        print(
+        logger.info(
             f"Found {len(unique_groups)} unique non-overlapping molecule groups "
             f"in {sec2hms(time.time() - stime)}"
         )
 
         stime = time.time()
-        compact_groups, group_scores = compact_unique_groups(
-            groups, Vecs, box, nbmax - 1, mode="avr"
-        )
-        print(
+        compact_groups, group_scores = compact_unique_groups(groups, Vecs, box, nbmax - 1, mode='avr')
+        logger.info(
             f"Found {len(compact_groups)} unique compact molecule groups "
             f"with min/max scores = {min(group_scores)} / {max(group_scores)} "
             f"in {sec2hms(time.time() - stime)}"
@@ -927,19 +930,19 @@ class CoarseGrainer(object):
 
         bead_number = wmolset.nitems // wnmap
         if bead_number > len(compact_groups):
-            print(
-                f"\nWARNING: number of molecule groups found "
+            logger.warning(
+                f"WARNING: number of molecule groups found "
                 f"{len(compact_groups)} < {bead_number} "
-                f"(the expected CG bead number)!\n"
+                f"(the expected CG bead number)!"
             )
         max_score_indx = group_scores.index(max(group_scores))
         if max(group_scores) > wdmax:
-            max_score_indx = min(group_scores.index(max(group_scores)), bead_number - 1)
-            print(
+            max_score_indx = min(group_scores.index(max(group_scores)),
+                                 bead_number - 1)
+            logger.info(
                 f"Group {max_score_indx} with the max score: "
                 f"{compact_groups[max_score_indx]} "
-                f"-> {group_scores[max_score_indx]}",
-                flush=True,
+                f"-> {group_scores[max_score_indx]}"
             )
 
         bead_groups = compact_groups[: min(bead_number, len(compact_groups))]

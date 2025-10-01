@@ -45,6 +45,10 @@ from math import fmod
 
 from shapes.ioports.iofiles import ioFile
 
+import logging
+
+logger = logging.getLogger("__main__")
+
 
 # TODO - Add / Fix docstrings
 # TODO - Format / clean up code
@@ -80,8 +84,8 @@ def is_valid_dict_for_cls(cls: type[dataclass],
                           prop_dict: dict = None,
                           optional: list[str] = None) -> bool:
     """Check for the correspondence between the given dictionary and dataclass fields"""
-    if not isinstance(prop_dict, dict):
-        print(f"\n{cls.__name__}:: Not a dictionary:\n{prop_dict}\n")
+    if not isinstance(prop_dict, Dict):
+        logger.info(f"Not a dictionary:\n{prop_dict}\n")
         # raise ValueError(f"Invalid input for dictionary: {prop_dict}\n")
         # let errors be processed outside
         return False
@@ -96,17 +100,17 @@ def is_valid_dict_for_cls(cls: type[dataclass],
                 # if type(prop_dict[fld.name]) != fld.type:
                 # if type(prop_dict[fld.name]) != type(fld):
                 # print(f"{cls.__name__}:: Invalid type for key '{fld.name}' in dictionary:\n{prop_dict}\n")
-                print(f"\n{cls.__name__}:: Invalid type {type(prop_dict[fld.name])} =/= {fld.type} "
+                logger.info(f"\nInvalid type {type(prop_dict[fld.name])} =/= {fld.type} "
                       f"for key '{fld.name}' in dictionary:\n{prop_dict}\n")
                 dict_valid = False
                 break
         elif skip_optional and fld.name not in optional:
             # else:
-            print(f"\n{cls.__name__}:: Key '{fld.name}' not found in dictionary:\n{prop_dict}\n")
+            logger.info(f"\nKey '{fld.name}' not found in dictionary:\n{prop_dict}\n")
             dict_valid = False
             break
     if not dict_valid:
-        print(f"\n{cls.__name__}:: Invalid dictionary:\n{prop_dict}\n")
+        logger.info(f"\nInvalid dictionary:\n{prop_dict}\n")
         # raise ValueError(f"Invalid dictionary: {prop_dict}\n")
         # let errors be processed outside
     return dict_valid
@@ -775,33 +779,33 @@ class ITPTopology(Topology):
                 if current_section == "atoms":
                     try:
                         self._parse_atoms(line)
-                    except ValueError:
-                        print(f"Warning: Error processing section "
-                              f"{current_section}: {str(ValueError)}")
+                    except ValueError as ve:
+                        logger.warning(f"Error processing section "
+                              f"{current_section}: {ve}")
                         continue
                 elif current_section == "bonds":
                     try:
                         self._parse_indices(line,
                                             self.parameters.bonds, 2)
-                    except ValueError:
-                        print(f"Warning! ValueError processing section "
-                              f"{current_section}: {str(ValueError)}")
+                    except ValueError as ve:
+                        logger.warning(f"ValueError processing section "
+                              f"{current_section}: {ve}")
                         continue
                 elif current_section == "angles":
                     try:
                         self._parse_indices(line,
                                             self.parameters.angles, 3)
-                    except ValueError:
-                        print(f"Warning! ValueError processing section "
-                              f"{current_section}: {str(ValueError)}")
+                    except ValueError as ve:
+                        logger.warning(f"ValueError processing section "
+                              f"{current_section}: {ve}")
                         continue
                 elif current_section == "dihedrals":
                     try:
                         self._parse_indices(line,
                                             self.parameters.dihedrals, 4)
-                    except ValueError:
-                        print(f"Warning! ValueError processing section "
-                              f"{current_section} {count_dihsec}: {str(ValueError)}")
+                    except ValueError as ve:
+                        logger.warning(f"ValueError processing section "
+                              f"{current_section} {count_dihsec}: {ve}")
                         continue
 
                 # AB: ITP format does not provide 'impropers' section, so below
@@ -852,7 +856,7 @@ class ITPTopology(Topology):
                 nrexcl = int(parts[NREXCLD_IDX])
                 self.parameters.nrexcl = nrexcl
             except ValueError:
-                print(f"Warning! Setting default Nrexcl = {DEFAULT_NRX}")
+                logger.warning(f"Setting default Nrexcl = {DEFAULT_NRX}")
                 self.parameters.nrexcl = DEFAULT_NRX
     # end of ITPTopology._parse_moleculetype()
 
@@ -916,7 +920,7 @@ class ITPTopology(Topology):
             )
 
         if is_default_mass_used:
-            print("No masses were found in the ITP file... Defaulted to a mass of 1.0")
+            logger.info("No masses were found in the ITP file... Defaulted to a mass of 1.0")
     # end of ITPTopology._parse_atoms()
 
     def _parse_indices(self,
@@ -1013,7 +1017,7 @@ class ITPTopology(Topology):
                               f"for writing: {str(e)}")
 
         elif self.is_open() and self.is_rmode():
-            print(f"Closing and re-opening ITP file for writing ...")
+            logger.info("Closing and re-opening ITP file for writing ...")
             self.close()
 
         if not self.is_open():
@@ -1388,49 +1392,49 @@ class PSFTopology(Topology):
                             if atom_name:
                                 atom_names.append(atom_name)
                                 atoms_seen += 1
-                        except ValueError:
-                            print(f"Warning: Error processing section "
-                                  f"{current_section}: {str(ValueError)}")
+                        except ValueError as ve:
+                            logger.warning(f"Warning: Error processing section "
+                                  f"{current_section}: {ve}")
                             continue
 
                     elif current_section == "NBOND":
                         try:
                             self._parse_indices(line,
                                                 self.parameters.bonds, 2)
-                        except ValueError:
-                            print(f"Warning: Error processing section "
-                                  f"{current_section}: {str(ValueError)}")
+                        except ValueError as ve:
+                            logger.warning(f"Error processing section "
+                                  f"{current_section}: {ve}")
                             continue
 
                     elif current_section == "NTHETA":
                         try:
                             self._parse_indices(line,
                                                 self.parameters.angles, 3)
-                        except ValueError:
-                            print(f"Warning: Error processing section "
-                                  f"{current_section}: {str(ValueError)}")
+                        except ValueError as ve:
+                            logger.warning(f"Error processing section "
+                                  f"{current_section}: {ve}")
                             continue
 
                     elif current_section == "NPHI":
                         try:
                             self._parse_indices(line,
                                                 self.parameters.dihedrals, 4)
-                        except ValueError:
-                            print(f"Warning: Error processing section "
-                                  f"{current_section}: {str(ValueError)}")
+                        except ValueError as ve:
+                            logger.warning(f"Error processing section "
+                                  f"{current_section}: {ve}")
                             continue
 
                     elif current_section == "NIMPHI":
                         try:
                             self._parse_indices(line,
                                                 self.parameters.impropers, 4)
-                        except ValueError:
-                            print(f"Warning: Error processing section "
-                                  f"{current_section}: {str(ValueError)}")
+                        except ValueError as ve:
+                            logger.warning(f"Error processing section "
+                                  f"{current_section}: {ve}")
                             continue
 
                 except Exception as err:
-                    print(f"Warning: Error processing line in section "
+                    logger.info(f"Warning: Error processing line in section "
                           f"'{current_section}': {str(err)}")
                     continue
 
@@ -1714,7 +1718,7 @@ class PSFTopology(Topology):
                               f"for writing: {str(e)}")
 
         elif self.is_open() and self.is_rmode():
-            print(f"Closing and re-opening PSF file for writing ...")
+            logger.info("Closing and re-opening PSF file for writing ...")
             self.close()
 
         if not self.is_open():
@@ -1826,14 +1830,14 @@ class PSFTopology(Topology):
                         #indices = [idx + 1 for idx in item_dict["indx"]]
                         indices = [idx + 1 for idx in item["indx"]]
                     except ValueError:
-                        print(f"PSFTopology._write_indices(): Warning! "
-                              f"Invalid index value '{item_dict[key]}' "
-                              f"for key '{key}' in item: {item_dict}")
+                        logger.warning(
+                            f"Invalid index value '{item_dict[key]}' "
+                            f"for key '{key}' in item: {item_dict}"
+                        )
                         continue
 
             if not indices:
-                print(f"PSFTopology._write_indices(): Warning! "
-                      f"No valid indices found for: {item_dict}")
+                logger.warning(f"No valid indices found for: {item_dict}")
                 continue
 
             line_buffer.extend(indices)

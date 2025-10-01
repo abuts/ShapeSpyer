@@ -35,9 +35,11 @@ __version__ = "0.1.0 (Beta)"
 
 
 #from shapes.stage.protoatomset import AtomSet
-
+import logging
 from pathlib import Path
 from pprint import pprint
+
+logger = logging.getLogger("__main__")
 
 
 def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
@@ -115,7 +117,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    print(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!\n")
                     break
                 idx1, idx2 = int(parts[0]) - 1, int(parts[1]) - 1
                 bfunc = int(parts[2])    # function to restrain the bond
@@ -135,7 +137,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    print(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!\n")
                     break
                 idx1, idx2, idx3 = int(parts[0]) - 1, int(parts[1]) - 1, int(parts[2]) - 1
                 afunc = int(parts[3])     # function topar_all36_prot.prm restrain the angle
@@ -159,7 +161,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    print(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!\n")
                     break
                 idx1, idx2, idx3, idx4 = int(parts[0]) - 1, \
                                          int(parts[1]) - 1, \
@@ -286,7 +288,7 @@ def parse_psf_file(psf_content: str):
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    print(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!\n")
                     break
                 for ib in range(int(len(parts)/2)):
                     ip = ib*2
@@ -311,7 +313,7 @@ def parse_psf_file(psf_content: str):
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    print(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!\n")
                     break
                 for it in range(int(len(parts)/3)):
                     ip = it*3
@@ -341,7 +343,7 @@ def parse_psf_file(psf_content: str):
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    print(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!\n")
                     break
                 af0 = -2 if is_impropers else -1
                 for iq in range(int(len(parts)/4)):
@@ -404,14 +406,14 @@ class MoleculeTopology(object):
 
         with open(fname, 'r') as f:
             if fname.suffix.lower() in ['.itp']:
-                print(f"\nReading file: '{fname}' ...\n")
+                logger.info(f"\nReading file: '{fname}' ...\n")
                 try:
                     top_dict = parse_itp_file(f.read())
                 except ValueError as e:
                     strERROR = f"Error parsing GROMACS .itp file '{fname}': {e}"
                     raise ValueError(strERROR)
             elif fname.suffix.lower() == '.psf':
-                print(f"\nReading file: '{fname}' ...\n")
+                logger.info(f"\nReading file: '{fname}' ...\n")
                 try:
                     top_dict = parse_psf_file(f.read())
                 except ValueError as e:
@@ -437,7 +439,7 @@ class MoleculeTopology(object):
         self.bonds = top_dict.get("bonds", [])
         self.angles = top_dict.get("angles", [])
         self.diheds = top_dict.get("diheds", [])
-        print(f"{self}")
+        logger.debug(f"{self}")
 
     def __repr__(self, order = True):
         indt = '  '

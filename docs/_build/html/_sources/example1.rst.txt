@@ -1,23 +1,23 @@
-.. _SDS-GRO:
+.. _GRO_SDS_Ball:
 
-**Example 1: GROMACS Workflow for SDS micelles**
-================================================
+**Example 1: GROMACS Workflow for SDS micelle**
+===============================================
 
 .. note::
-  **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/SDS``.
+  **Interactive Jupyter notebooks** for this example can be found in ``shapespyer/examples/GRO_SDS_Ball``.
   In case the user alters and/or breaks the code in iPython code blocks, **reference HTML pages**
   can be found in the same folder or here: Part1_ and Part2_
   
-.. _part1: ./SDS_Tutorial_1w.html
+.. _part1: ./GMX_SDS_Ball_Tutorial_1w.html
 
-.. _part2: ./SDS_Tutorial_2w.html
+.. _part2: ./GMX_SDS_Ball_Tutorial_2w.html
 
 
-First, change to ``shapespyer/examples/SDS``. If starting from ``shapespyer`` directory:
+First, change to ``shapespyer/examples/GRO_SDS_Ball``. If starting from ``shapespyer`` directory:
 
 .. code-block:: text
 
-  $ cd examples/SDS
+  $ cd examples/GRO_SDS_Ball
   $ ls inp
   config_C12SO4_smiles.gro  config_SDS_smiles.gro  config_SO4C12_smiles.gro  config_SO4C12_smiles_az.gro  
   SDS-single1.gro  SDS-single2.gro  smiles_SDS.sml

@@ -50,9 +50,11 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: SDS</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: CTAB</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: mixed SDS-CTAB</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">shapes.basics package</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#module-shapes.basics.input">shapes.basics.input module</a><ul>
@@ -69,16 +71,17 @@
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.MoleculeOptions"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.LatticeOptions"><code class="docutils literal notranslate"><span class="pre">LatticeOptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.MembraneOptions"><code class="docutils literal notranslate"><span class="pre">MembraneOptions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.FlagOptions"><code class="docutils literal notranslate"><span class="pre">FlagOptions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.FlagsOptions"><code class="docutils literal notranslate"><span class="pre">FlagsOptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.AngleOptions"><code class="docutils literal notranslate"><span class="pre">AngleOptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.InputOptions"><code class="docutils literal notranslate"><span class="pre">InputOptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.OutputOptions"><code class="docutils literal notranslate"><span class="pre">OutputOptions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.DensityOptions"><code class="docutils literal notranslate"><span class="pre">DensityOptions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.BaseOptions"><code class="docutils literal notranslate"><span class="pre">BaseOptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.Options"><code class="docutils literal notranslate"><span class="pre">Options</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.options.OptionsSerDes"><code class="docutils literal notranslate"><span class="pre">OptionsSerDes</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#module-shapes.basics.defaults">shapes.basics.defaults module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#shapes.basics.defaults.ShapeName"><code class="docutils literal notranslate"><span class="pre">ShapeName</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.defaults.Fill"><code class="docutils literal notranslate"><span class="pre">Fill</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.defaults.ShapeOrigin"><code class="docutils literal notranslate"><span class="pre">ShapeOrigin</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.defaults.Defaults"><code class="docutils literal notranslate"><span class="pre">Defaults</span></code></a></li>
@@ -91,6 +94,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.utils.ReaderHandler"><code class="docutils literal notranslate"><span class="pre">ReaderHandler</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.utils.StructurePlacer"><code class="docutils literal notranslate"><span class="pre">StructurePlacer</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#shapes.basics.utils.Generator"><code class="docutils literal notranslate"><span class="pre">Generator</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shapes.basics.utils.configure_logging"><code class="docutils literal notranslate"><span class="pre">configure_logging</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -135,7 +139,7 @@
 <h1>shapes.basics package<a class="headerlink" href="#shapes-basics-package" title="Link to this heading"></a></h1>
 <section id="module-shapes.basics.input">
 <span id="shapes-basics-input-module"></span><h2>shapes.basics.input module<a class="headerlink" href="#module-shapes.basics.input" title="Link to this heading"></a></h2>
-<p id="module-input">The module contains class InputParser(object)</p>
+<p>The module contains class InputParser(object)</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="shapes.basics.input.InputParser">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.input.</span></span><span class="sig-name descname"><span class="pre">InputParser</span></span><a class="headerlink" href="#shapes.basics.input.InputParser" title="Link to this definition"></a></dt>
@@ -144,22 +148,22 @@
 from CLI or Yaml file.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.input.InputParser.ARGUMENTS">
-<span class="sig-name descname"><span class="pre">ARGUMENTS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{('--alignz',):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">&quot;align</span> <span class="pre">initial</span> <span class="pre">molecule</span> <span class="pre">configuration</span> <span class="pre">along</span> <span class="pre">Z</span> <span class="pre">axis</span> <span class="pre">(only</span> <span class="pre">valid</span> <span class="pre">with</span> <span class="pre">'smiles'</span> <span class="pre">input)&quot;},</span> <span class="pre">('--alpha',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;initial</span> <span class="pre">azimuth</span> <span class="pre">angle</span> <span class="pre">(in</span> <span class="pre">XY</span> <span class="pre">plane),</span> <span class="pre">for</span> <span class="pre">molecules</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">'equator'</span> <span class="pre">ring</span> <span class="pre">(0,...,360)</span> <span class="pre">{0.0*</span> <span class="pre">degrees}&quot;},</span> <span class="pre">('--dbkinks',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;double</span> <span class="pre">bond</span> <span class="pre">'kinks'</span> <span class="pre">for</span> <span class="pre">atoms&quot;},</span> <span class="pre">('--dmin',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;minimum</span> <span class="pre">distance</span> <span class="pre">between</span> <span class="pre">'bone'</span> <span class="pre">atoms</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{0.5</span> <span class="pre">*</span> <span class="pre">nm}&quot;},</span> <span class="pre">('--dnames',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;list</span> <span class="pre">of</span> <span class="pre">density</span> <span class="pre">names</span> <span class="pre">to</span> <span class="pre">calculate</span> <span class="pre">{NONE*}</span> <span class="pre">(using</span> <span class="pre">'--shape=dens');</span> <span class="pre">example:</span> <span class="pre">'[CH2,C,H,O]'&quot;},</span> <span class="pre">('--frc',):</span> <span class="pre">{'help':</span> <span class="pre">'average</span> <span class="pre">fractions</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">compounds</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">structure;</span> <span class="pre">example:</span> <span class="pre">[0.4,0.6]'},</span> <span class="pre">('--fxz',):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">&quot;use</span> <span class="pre">'XZ-flattened'</span> <span class="pre">initial</span> <span class="pre">molecule</span> <span class="pre">orientation</span> <span class="pre">to</span> <span class="pre">minimise</span> <span class="pre">its</span> <span class="pre">'spread'</span> <span class="pre">along</span> <span class="pre">Y</span> <span class="pre">axis&quot;},</span> <span class="pre">('--layers',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;number</span> <span class="pre">of</span> <span class="pre">(mono-)layers</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">'ves'</span> <span class="pre">structure</span> <span class="pre">and</span> <span class="pre">scaling</span> <span class="pre">factors</span> <span class="pre">for</span> <span class="pre">dmin</span> <span class="pre">and</span> <span class="pre">layer</span> <span class="pre">radii</span> <span class="pre">{1*}&quot;},</span> <span class="pre">('--ldpd',):</span> <span class="pre">{'help':</span> <span class="pre">'DPD</span> <span class="pre">length</span> <span class="pre">scale</span> <span class="pre">of</span> <span class="pre">input/output</span> <span class="pre">configuration</span> <span class="pre">files</span> <span class="pre">in</span> <span class="pre">nm</span> <span class="pre">{0.1</span> <span class="pre">nm};</span> <span class="pre">only</span> <span class="pre">needed</span> <span class="pre">for</span> <span class="pre">DL_MESO'},</span> <span class="pre">('--mext',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;'exterior'</span> <span class="pre">atom</span> <span class="pre">indices</span> <span class="pre">(one</span> <span class="pre">per</span> <span class="pre">input</span> <span class="pre">species),</span> <span class="pre">farther</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">{2*};</span> <span class="pre">example:</span> <span class="pre">'0,16'&quot;},</span> <span class="pre">('--mint',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;'interior'</span> <span class="pre">atom</span> <span class="pre">indices</span> <span class="pre">(one</span> <span class="pre">per</span> <span class="pre">input</span> <span class="pre">species),</span> <span class="pre">closer</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">{1*};</span> <span class="pre">example:</span> <span class="pre">'41,40'&quot;},</span> <span class="pre">('--nl',):</span> <span class="pre">{'help':</span> <span class="pre">'3D</span> <span class="pre">lattice</span> <span class="pre">number,</span> <span class="pre">i.e.</span> <span class="pre">same</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">each</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">cubic</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--nside',):</span> <span class="pre">{'help':</span> <span class="pre">'number</span> <span class="pre">of</span> <span class="pre">molecules</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">side</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">bilayer'},</span> <span class="pre">('--nx',):</span> <span class="pre">{'help':</span> <span class="pre">'lattice</span> <span class="pre">number</span> <span class="pre">in</span> <span class="pre">X,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">X</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">rectangular</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--ny',):</span> <span class="pre">{'help':</span> <span class="pre">'lattice</span> <span class="pre">number</span> <span class="pre">in</span> <span class="pre">Y,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">Y</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">rectangular</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--nz',):</span> <span class="pre">{'help':</span> <span class="pre">'lattice</span> <span class="pre">number</span> <span class="pre">in</span> <span class="pre">Z,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">Z</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">rectangular</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--offset',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;offset</span> <span class="pre">(shift)</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">structure's</span> <span class="pre">origin</span> <span class="pre">{[0,0,0]*}&quot;},</span> <span class="pre">('--origin',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;either</span> <span class="pre">COG,</span> <span class="pre">COM</span> <span class="pre">or</span> <span class="pre">COB</span> <span class="pre">(center</span> <span class="pre">of</span> <span class="pre">bounding</span> <span class="pre">box)</span> <span class="pre">is</span> <span class="pre">placed</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">origin</span> <span class="pre">{'cog'*,'com','cob'}&quot;},</span> <span class="pre">('--rev',):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">&quot;reverse</span> <span class="pre">'internal'</span> <span class="pre">&lt;-&gt;</span> <span class="pre">'external'</span> <span class="pre">atom</span> <span class="pre">indexing</span> <span class="pre">in</span> <span class="pre">each</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">picked-up</span> <span class="pre">molecules&quot;},</span> <span class="pre">('--sbuff',):</span> <span class="pre">{'help':</span> <span class="pre">'solvation</span> <span class="pre">buffer</span> <span class="pre">size</span> <span class="pre">around</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{1.0*</span> <span class="pre">nm}'},</span> <span class="pre">('--theta',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;initial</span> <span class="pre">altitude</span> <span class="pre">angle</span> <span class="pre">(w.r.t.</span> <span class="pre">OZ</span> <span class="pre">axis),</span> <span class="pre">for</span> <span class="pre">molecules</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">'equator'</span> <span class="pre">ring</span> <span class="pre">(0,...,180)</span> <span class="pre">{0.0*</span> <span class="pre">degrees}&quot;},</span> <span class="pre">('--zsep',):</span> <span class="pre">{'help':</span> <span class="pre">'xy</span> <span class="pre">distance</span> <span class="pre">between</span> <span class="pre">molecules</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">bilayer'},</span> <span class="pre">('-b',</span> <span class="pre">'--box'):</span> <span class="pre">{'help':</span> <span class="pre">'input</span> <span class="pre">file</span> <span class="pre">specifying</span> <span class="pre">box</span> <span class="pre">dimensions</span> <span class="pre">(3</span> <span class="pre">values)</span> <span class="pre">or</span> <span class="pre">cell</span> <span class="pre">matrix</span> <span class="pre">(9</span> <span class="pre">values)</span> <span class="pre">{shape.box*/&lt;name&gt;.box}',</span> <span class="pre">'metavar':</span> <span class="pre">'IBOX'},</span> <span class="pre">('-c',</span> <span class="pre">'--cavr'):</span> <span class="pre">{'help':</span> <span class="pre">'radius</span> <span class="pre">of</span> <span class="pre">internal</span> <span class="pre">cavity</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{0.25*</span> <span class="pre">nm}'},</span> <span class="pre">('-d',</span> <span class="pre">'--dio'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;directory</span> <span class="pre">or</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">(two)</span> <span class="pre">directories</span> <span class="pre">for</span> <span class="pre">input/output</span> <span class="pre">files</span> <span class="pre">{'.'*};</span> <span class="pre">example:</span> <span class="pre">'input,output'&quot;,</span> <span class="pre">'metavar':</span> <span class="pre">'IODIR'},</span> <span class="pre">('-f',</span> <span class="pre">'--fill'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;type</span> <span class="pre">of</span> <span class="pre">molecules'</span> <span class="pre">placement</span> <span class="pre">for</span> <span class="pre">filling</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">shape</span> <span class="pre">{rings*/area/fibo/mesh}&quot;},</span> <span class="pre">('-i',</span> <span class="pre">'--inp'):</span> <span class="pre">{'help':</span> <span class="pre">'input</span> <span class="pre">configuration</span> <span class="pre">file</span> <span class="pre">containing</span> <span class="pre">molecule(s)</span> <span class="pre">coordinates</span> <span class="pre">{config_inp.gro*/&lt;name&gt;.gro/&lt;name&gt;.xyz/CONFIG(*)/FIELD(*)}',</span> <span class="pre">'metavar':</span> <span class="pre">'IFILE'},</span> <span class="pre">('-l',</span> <span class="pre">'--lring'):</span> <span class="pre">{'help':</span> <span class="pre">'number</span> <span class="pre">of</span> <span class="pre">molecules</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">largest</span> <span class="pre">ring</span> <span class="pre">within</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">structure</span> <span class="pre">(&gt;9)</span> <span class="pre">{0*}'},</span> <span class="pre">('-m',</span> <span class="pre">'--molids'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;list</span> <span class="pre">of</span> <span class="pre">molecule</span> <span class="pre">(residue)</span> <span class="pre">indices</span> <span class="pre">to</span> <span class="pre">pick</span> <span class="pre">up</span> <span class="pre">from</span> <span class="pre">input</span> <span class="pre">{1*};</span> <span class="pre">example:</span> <span class="pre">'1,3'&quot;},</span> <span class="pre">('-n',</span> <span class="pre">'--nmols'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;number</span> <span class="pre">of</span> <span class="pre">molecules</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">(inner)</span> <span class="pre">ball</span> <span class="pre">for</span> <span class="pre">'ball'</span> <span class="pre">or</span> <span class="pre">'ves'</span> <span class="pre">structures</span> <span class="pre">(&gt;9)</span> <span class="pre">{0*}&quot;},</span> <span class="pre">('-o',</span> <span class="pre">'--out'):</span> <span class="pre">{'help':</span> <span class="pre">'base</span> <span class="pre">name</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">configuration</span> <span class="pre">file</span> <span class="pre">without</span> <span class="pre">extension</span> <span class="pre">{config_out*}',</span> <span class="pre">'metavar':</span> <span class="pre">'ONAME'},</span> <span class="pre">('-r',</span> <span class="pre">'--rnames'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;list</span> <span class="pre">of</span> <span class="pre">residue</span> <span class="pre">(molecule)</span> <span class="pre">names</span> <span class="pre">to</span> <span class="pre">pick</span> <span class="pre">up</span> <span class="pre">from</span> <span class="pre">input</span> <span class="pre">{ANY*};</span> <span class="pre">example:</span> <span class="pre">'SDS,CTAB'&quot;},</span> <span class="pre">('-s',</span> <span class="pre">'--shape'):</span> <span class="pre">{'help':</span> <span class="pre">'geometrical</span> <span class="pre">shape</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">{ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}'},</span> <span class="pre">('-t',</span> <span class="pre">'--turns'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;number</span> <span class="pre">of</span> <span class="pre">full</span> <span class="pre">turns</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">'rod',</span> <span class="pre">i.e.</span> <span class="pre">stack</span> <span class="pre">of</span> <span class="pre">rings,</span> <span class="pre">or</span> <span class="pre">a</span> <span class="pre">band</span> <span class="pre">spiral</span> <span class="pre">(&gt;0)</span> <span class="pre">{0*}&quot;},</span> <span class="pre">('-v',</span> <span class="pre">'--verbose'):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">'switch</span> <span class="pre">to</span> <span class="pre">verbose</span> <span class="pre">output</span> <span class="pre">with</span> <span class="pre">additional</span> <span class="pre">info'},</span> <span class="pre">('-x',</span> <span class="pre">'--xout'):</span> <span class="pre">{'help':</span> <span class="pre">'output</span> <span class="pre">configuration</span> <span class="pre">file</span> <span class="pre">extension</span> <span class="pre">{.gro*/.xyz/.pdb/.dlp/.dlm};</span> <span class="pre">.dlp/.dlm</span> <span class="pre">not</span> <span class="pre">used</span> <span class="pre">in</span> <span class="pre">filename',</span> <span class="pre">'metavar':</span> <span class="pre">'OEXT'},</span> <span class="pre">('-y',</span> <span class="pre">'--yaml'):</span> <span class="pre">{'help':</span> <span class="pre">'use</span> <span class="pre">a</span> <span class="pre">.yaml</span> <span class="pre">file</span> <span class="pre">to</span> <span class="pre">configure</span> <span class="pre">options'}}</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.ARGUMENTS" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ARGUMENTS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{('--alignz',):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">&quot;align</span> <span class="pre">initial</span> <span class="pre">molecule</span> <span class="pre">configuration</span> <span class="pre">along</span> <span class="pre">Z</span> <span class="pre">axis</span> <span class="pre">(only</span> <span class="pre">valid</span> <span class="pre">with</span> <span class="pre">'smiles'</span> <span class="pre">input)&quot;},</span> <span class="pre">('--alpha',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;initial</span> <span class="pre">azimuth</span> <span class="pre">angle</span> <span class="pre">(in</span> <span class="pre">XY</span> <span class="pre">plane),</span> <span class="pre">for</span> <span class="pre">molecules</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">'equator'</span> <span class="pre">ring</span> <span class="pre">(0,...,360)</span> <span class="pre">{0.0*</span> <span class="pre">degrees}&quot;},</span> <span class="pre">('--cis',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;double</span> <span class="pre">bond</span> <span class="pre">'kinks'</span> <span class="pre">for</span> <span class="pre">atoms&quot;},</span> <span class="pre">('--dbkinks',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;double</span> <span class="pre">bond</span> <span class="pre">'kinks'</span> <span class="pre">for</span> <span class="pre">atoms&quot;},</span> <span class="pre">('--dmin',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;minimum</span> <span class="pre">distance</span> <span class="pre">between</span> <span class="pre">'bone'</span> <span class="pre">atoms</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{0.5</span> <span class="pre">*</span> <span class="pre">nm}&quot;},</span> <span class="pre">('--dnames',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;list</span> <span class="pre">of</span> <span class="pre">density</span> <span class="pre">names</span> <span class="pre">to</span> <span class="pre">calculate</span> <span class="pre">{NONE*}</span> <span class="pre">(using</span> <span class="pre">'--shape=dens');</span> <span class="pre">example:</span> <span class="pre">'[CH2,C,H,O]'&quot;},</span> <span class="pre">('--fracs',):</span> <span class="pre">{'help':</span> <span class="pre">'average</span> <span class="pre">fractions</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">compounds</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">structure;</span> <span class="pre">example:</span> <span class="pre">[0.4,0.6]'},</span> <span class="pre">('--frc',):</span> <span class="pre">{'help':</span> <span class="pre">'DEPRECATED</span> <span class="pre">(use</span> <span class="pre">--fracs</span> <span class="pre">instead)</span> <span class="pre">average</span> <span class="pre">fractions</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">compounds</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">structure;</span> <span class="pre">example:</span> <span class="pre">[0.4,0.6]'},</span> <span class="pre">('--fxz',):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">&quot;use</span> <span class="pre">'XZ-flattened'</span> <span class="pre">initial</span> <span class="pre">molecule</span> <span class="pre">orientation</span> <span class="pre">to</span> <span class="pre">minimise</span> <span class="pre">its</span> <span class="pre">'spread'</span> <span class="pre">along</span> <span class="pre">Y</span> <span class="pre">axis&quot;},</span> <span class="pre">('--layers',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;number</span> <span class="pre">of</span> <span class="pre">(mono-)layers</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">'ves'</span> <span class="pre">structure</span> <span class="pre">and</span> <span class="pre">scaling</span> <span class="pre">factors</span> <span class="pre">for</span> <span class="pre">dmin</span> <span class="pre">and</span> <span class="pre">layer</span> <span class="pre">radii</span> <span class="pre">{1*}&quot;},</span> <span class="pre">('--ldpd',):</span> <span class="pre">{'help':</span> <span class="pre">'DPD</span> <span class="pre">length</span> <span class="pre">scale</span> <span class="pre">of</span> <span class="pre">input/output</span> <span class="pre">configuration</span> <span class="pre">files</span> <span class="pre">in</span> <span class="pre">nm</span> <span class="pre">{0.1</span> <span class="pre">nm};</span> <span class="pre">only</span> <span class="pre">needed</span> <span class="pre">for</span> <span class="pre">DL_MESO'},</span> <span class="pre">('--mext',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;'exterior'</span> <span class="pre">atom</span> <span class="pre">indices</span> <span class="pre">(one</span> <span class="pre">per</span> <span class="pre">input</span> <span class="pre">species),</span> <span class="pre">farther</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">{2*};</span> <span class="pre">example:</span> <span class="pre">'0,16'&quot;},</span> <span class="pre">('--mint',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;'interior'</span> <span class="pre">atom</span> <span class="pre">indices</span> <span class="pre">(one</span> <span class="pre">per</span> <span class="pre">input</span> <span class="pre">species),</span> <span class="pre">closer</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">{1*};</span> <span class="pre">example:</span> <span class="pre">'41,40'&quot;},</span> <span class="pre">('--nl',):</span> <span class="pre">{'help':</span> <span class="pre">'3D</span> <span class="pre">lattice</span> <span class="pre">number</span> <span class="pre">or</span> <span class="pre">a</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">3</span> <span class="pre">numbers,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">each</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">cubic</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--nside',):</span> <span class="pre">{'help':</span> <span class="pre">'number</span> <span class="pre">of</span> <span class="pre">molecules</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">side</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">bilayer'},</span> <span class="pre">('--nx',):</span> <span class="pre">{'help':</span> <span class="pre">'DEPRECATED.</span> <span class="pre">Use</span> <span class="pre">--nl</span> <span class="pre">instead.</span> <span class="pre">lattice</span> <span class="pre">number</span> <span class="pre">in</span> <span class="pre">X,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">X</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">rectangular</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--ny',):</span> <span class="pre">{'help':</span> <span class="pre">'DEPRECATED.</span> <span class="pre">Use</span> <span class="pre">--nl</span> <span class="pre">instead.</span> <span class="pre">lattice</span> <span class="pre">number</span> <span class="pre">in</span> <span class="pre">Y,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">Y</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">rectangular</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--nz',):</span> <span class="pre">{'help':</span> <span class="pre">'DEPRECATED.</span> <span class="pre">Use</span> <span class="pre">--nl</span> <span class="pre">instead.</span> <span class="pre">lattice</span> <span class="pre">number</span> <span class="pre">in</span> <span class="pre">Z,</span> <span class="pre">i.e.</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">nodes</span> <span class="pre">in</span> <span class="pre">Z</span> <span class="pre">dimension</span> <span class="pre">on</span> <span class="pre">a</span> <span class="pre">rectangular</span> <span class="pre">3D</span> <span class="pre">lattice</span> <span class="pre">{1*}'},</span> <span class="pre">('--offset',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;offset</span> <span class="pre">(shift)</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">structure's</span> <span class="pre">origin</span> <span class="pre">{[0,0,0]*}&quot;},</span> <span class="pre">('--origin',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;either</span> <span class="pre">COG,</span> <span class="pre">COM</span> <span class="pre">or</span> <span class="pre">COB</span> <span class="pre">(center</span> <span class="pre">of</span> <span class="pre">bounding</span> <span class="pre">box)</span> <span class="pre">is</span> <span class="pre">placed</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">origin</span> <span class="pre">{'cog'*,'com','cob'}&quot;},</span> <span class="pre">('--rev',):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">&quot;reverse</span> <span class="pre">'internal'</span> <span class="pre">&lt;-&gt;</span> <span class="pre">'external'</span> <span class="pre">atom</span> <span class="pre">indexing</span> <span class="pre">in</span> <span class="pre">each</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">picked-up</span> <span class="pre">molecules&quot;},</span> <span class="pre">('--rmin',):</span> <span class="pre">{'help':</span> <span class="pre">'radius</span> <span class="pre">of</span> <span class="pre">internal</span> <span class="pre">cavity</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{0.25*</span> <span class="pre">nm}'},</span> <span class="pre">('--rnames',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;DEPRECATED.</span> <span class="pre">Use</span> <span class="pre">--resnames</span> <span class="pre">instead.</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">residue</span> <span class="pre">(molecule)</span> <span class="pre">names</span> <span class="pre">to</span> <span class="pre">pick</span> <span class="pre">up</span> <span class="pre">from</span> <span class="pre">input</span> <span class="pre">{ANY*};</span> <span class="pre">example:</span> <span class="pre">'SDS,CTAB'&quot;},</span> <span class="pre">('--sbuff',):</span> <span class="pre">{'help':</span> <span class="pre">'solvation</span> <span class="pre">buffer</span> <span class="pre">size</span> <span class="pre">around</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{1.0*</span> <span class="pre">nm}'},</span> <span class="pre">('--shape',):</span> <span class="pre">{'help':</span> <span class="pre">'DEPRECATED.</span> <span class="pre">Use</span> <span class="pre">--stype</span> <span class="pre">instead.</span> <span class="pre">geometrical</span> <span class="pre">shape</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">{ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}'},</span> <span class="pre">('--theta',):</span> <span class="pre">{'help':</span> <span class="pre">&quot;initial</span> <span class="pre">altitude</span> <span class="pre">angle</span> <span class="pre">(w.r.t.</span> <span class="pre">OZ</span> <span class="pre">axis),</span> <span class="pre">for</span> <span class="pre">molecules</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">'equator'</span> <span class="pre">ring</span> <span class="pre">(0,...,180)</span> <span class="pre">{0.0*</span> <span class="pre">degrees}&quot;},</span> <span class="pre">('--zsep',):</span> <span class="pre">{'help':</span> <span class="pre">'xy</span> <span class="pre">distance</span> <span class="pre">between</span> <span class="pre">molecules</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">bilayer'},</span> <span class="pre">('-b',</span> <span class="pre">'--box'):</span> <span class="pre">{'help':</span> <span class="pre">'input</span> <span class="pre">file</span> <span class="pre">specifying</span> <span class="pre">box</span> <span class="pre">dimensions</span> <span class="pre">(3</span> <span class="pre">values)</span> <span class="pre">or</span> <span class="pre">cell</span> <span class="pre">matrix</span> <span class="pre">(9</span> <span class="pre">values)</span> <span class="pre">{shape.box*/&lt;name&gt;.box}',</span> <span class="pre">'metavar':</span> <span class="pre">'IBOX'},</span> <span class="pre">('-c',</span> <span class="pre">'--cavr'):</span> <span class="pre">{'help':</span> <span class="pre">'DEPRECATED.</span> <span class="pre">Use</span> <span class="pre">--rmin</span> <span class="pre">instead.</span> <span class="pre">radius</span> <span class="pre">of</span> <span class="pre">internal</span> <span class="pre">cavity</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">centre</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">generated</span> <span class="pre">structure</span> <span class="pre">{0.25*</span> <span class="pre">nm}'},</span> <span class="pre">('-d',</span> <span class="pre">'--dio'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;directory</span> <span class="pre">or</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">(two)</span> <span class="pre">directories</span> <span class="pre">for</span> <span class="pre">input/output</span> <span class="pre">files</span> <span class="pre">{'.'*};</span> <span class="pre">example:</span> <span class="pre">'input,output'&quot;,</span> <span class="pre">'metavar':</span> <span class="pre">'IODIR'},</span> <span class="pre">('-f',</span> <span class="pre">'--fill'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;type</span> <span class="pre">of</span> <span class="pre">molecules'</span> <span class="pre">placement</span> <span class="pre">for</span> <span class="pre">filling</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">shape</span> <span class="pre">{rings*/area/fibo/mesh}&quot;},</span> <span class="pre">('-i',</span> <span class="pre">'--inp'):</span> <span class="pre">{'help':</span> <span class="pre">'input</span> <span class="pre">configuration</span> <span class="pre">file</span> <span class="pre">containing</span> <span class="pre">molecule(s)</span> <span class="pre">coordinates</span> <span class="pre">{config_inp.gro*/&lt;name&gt;.gro/&lt;name&gt;.xyz/CONFIG(*)/FIELD(*)}',</span> <span class="pre">'metavar':</span> <span class="pre">'IFILE'},</span> <span class="pre">('-l',</span> <span class="pre">'--lring'):</span> <span class="pre">{'help':</span> <span class="pre">'number</span> <span class="pre">of</span> <span class="pre">molecules</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">largest</span> <span class="pre">ring</span> <span class="pre">within</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">structure</span> <span class="pre">(&gt;9)</span> <span class="pre">{0*}'},</span> <span class="pre">('-m',</span> <span class="pre">'--molids'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;list</span> <span class="pre">of</span> <span class="pre">molecule</span> <span class="pre">(residue)</span> <span class="pre">indices</span> <span class="pre">to</span> <span class="pre">pick</span> <span class="pre">up</span> <span class="pre">from</span> <span class="pre">input</span> <span class="pre">{1*};</span> <span class="pre">example:</span> <span class="pre">'1,3'&quot;},</span> <span class="pre">('-n',</span> <span class="pre">'--nmols'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;number</span> <span class="pre">of</span> <span class="pre">molecules</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">(inner)</span> <span class="pre">ball</span> <span class="pre">for</span> <span class="pre">'ball'</span> <span class="pre">or</span> <span class="pre">'ves'</span> <span class="pre">structures</span> <span class="pre">(&gt;9)</span> <span class="pre">{0*}&quot;},</span> <span class="pre">('-o',</span> <span class="pre">'--out'):</span> <span class="pre">{'help':</span> <span class="pre">'base</span> <span class="pre">name</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">output</span> <span class="pre">configuration</span> <span class="pre">file</span> <span class="pre">without</span> <span class="pre">extension</span> <span class="pre">{config_out*}',</span> <span class="pre">'metavar':</span> <span class="pre">'ONAME'},</span> <span class="pre">('-r',</span> <span class="pre">'--resnames'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;list</span> <span class="pre">of</span> <span class="pre">residue</span> <span class="pre">(molecule)</span> <span class="pre">names</span> <span class="pre">to</span> <span class="pre">pick</span> <span class="pre">up</span> <span class="pre">from</span> <span class="pre">input</span> <span class="pre">{ANY*};</span> <span class="pre">example:</span> <span class="pre">'SDS,CTAB'&quot;},</span> <span class="pre">('-s',</span> <span class="pre">'--stype'):</span> <span class="pre">{'help':</span> <span class="pre">'geometrical</span> <span class="pre">shape</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">{ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}'},</span> <span class="pre">('-t',</span> <span class="pre">'--turns'):</span> <span class="pre">{'help':</span> <span class="pre">&quot;number</span> <span class="pre">of</span> <span class="pre">full</span> <span class="pre">turns</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">'rod',</span> <span class="pre">i.e.</span> <span class="pre">stack</span> <span class="pre">of</span> <span class="pre">rings,</span> <span class="pre">or</span> <span class="pre">a</span> <span class="pre">band</span> <span class="pre">spiral</span> <span class="pre">(&gt;0)</span> <span class="pre">{0*}&quot;},</span> <span class="pre">('-v',</span> <span class="pre">'--verbose'):</span> <span class="pre">{'action':</span> <span class="pre">'store_true',</span> <span class="pre">'help':</span> <span class="pre">'switch</span> <span class="pre">to</span> <span class="pre">verbose</span> <span class="pre">output</span> <span class="pre">with</span> <span class="pre">additional</span> <span class="pre">info'},</span> <span class="pre">('-x',</span> <span class="pre">'--xout'):</span> <span class="pre">{'help':</span> <span class="pre">'output</span> <span class="pre">configuration</span> <span class="pre">file</span> <span class="pre">extension</span> <span class="pre">{.gro*/.xyz/.pdb/.dlp/.dlm};</span> <span class="pre">.dlp/.dlm</span> <span class="pre">not</span> <span class="pre">used</span> <span class="pre">in</span> <span class="pre">filename',</span> <span class="pre">'metavar':</span> <span class="pre">'OEXT'},</span> <span class="pre">('-y',</span> <span class="pre">'--yaml'):</span> <span class="pre">{'help':</span> <span class="pre">'use</span> <span class="pre">a</span> <span class="pre">.yaml</span> <span class="pre">file</span> <span class="pre">to</span> <span class="pre">configure</span> <span class="pre">options'}}</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.ARGUMENTS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.input.InputParser.SHAPE_ARGS">
-<span class="sig-name descname"><span class="pre">SHAPE_ARGS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['--yaml',</span> <span class="pre">'--verbose',</span> <span class="pre">'--dio',</span> <span class="pre">'--box',</span> <span class="pre">'--inp',</span> <span class="pre">'--out',</span> <span class="pre">'--xout',</span> <span class="pre">'--shape',</span> <span class="pre">'--fill',</span> <span class="pre">'--lring',</span> <span class="pre">'--turns',</span> <span class="pre">'--nmols',</span> <span class="pre">'--layers',</span> <span class="pre">'--nside',</span> <span class="pre">'--zsep',</span> <span class="pre">'--molids',</span> <span class="pre">'--rnames',</span> <span class="pre">'--cavr',</span> <span class="pre">'--dmin',</span> <span class="pre">'--ldpd',</span> <span class="pre">'--origin',</span> <span class="pre">'--offset',</span> <span class="pre">'--alpha',</span> <span class="pre">'--theta',</span> <span class="pre">'--sbuff',</span> <span class="pre">'--fxz',</span> <span class="pre">'--rev',</span> <span class="pre">'--frc',</span> <span class="pre">'--mint',</span> <span class="pre">'--mext',</span> <span class="pre">'--nl',</span> <span class="pre">'--nx',</span> <span class="pre">'--ny',</span> <span class="pre">'--nz']</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.SHAPE_ARGS" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SHAPE_ARGS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['--yaml',</span> <span class="pre">'--verbose',</span> <span class="pre">'--dio',</span> <span class="pre">'--box',</span> <span class="pre">'--inp',</span> <span class="pre">'--out',</span> <span class="pre">'--xout',</span> <span class="pre">'--shape',</span> <span class="pre">'--stype',</span> <span class="pre">'--fill',</span> <span class="pre">'--lring',</span> <span class="pre">'--turns',</span> <span class="pre">'--nmols',</span> <span class="pre">'--layers',</span> <span class="pre">'--nside',</span> <span class="pre">'--zsep',</span> <span class="pre">'--molids',</span> <span class="pre">'--rnames',</span> <span class="pre">'--resnames',</span> <span class="pre">'--cavr',</span> <span class="pre">'--rmin',</span> <span class="pre">'--dmin',</span> <span class="pre">'--ldpd',</span> <span class="pre">'--origin',</span> <span class="pre">'--offset',</span> <span class="pre">'--alpha',</span> <span class="pre">'--theta',</span> <span class="pre">'--sbuff',</span> <span class="pre">'--fxz',</span> <span class="pre">'--rev',</span> <span class="pre">'--frc',</span> <span class="pre">'--fracs',</span> <span class="pre">'--mint',</span> <span class="pre">'--mext',</span> <span class="pre">'--nl',</span> <span class="pre">'--nx',</span> <span class="pre">'--ny',</span> <span class="pre">'--nz']</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.SHAPE_ARGS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.input.InputParser.SMILES_ARGS">
-<span class="sig-name descname"><span class="pre">SMILES_ARGS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['--yaml',</span> <span class="pre">'--verbose',</span> <span class="pre">'--dio',</span> <span class="pre">'--inp',</span> <span class="pre">'--out',</span> <span class="pre">'--xout',</span> <span class="pre">'--molids',</span> <span class="pre">'--rnames',</span> <span class="pre">'--dbkinks',</span> <span class="pre">'--origin',</span> <span class="pre">'--alignz']</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.SMILES_ARGS" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SMILES_ARGS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['--yaml',</span> <span class="pre">'--verbose',</span> <span class="pre">'--dio',</span> <span class="pre">'--inp',</span> <span class="pre">'--out',</span> <span class="pre">'--xout',</span> <span class="pre">'--molids',</span> <span class="pre">'--rnames',</span> <span class="pre">'--resnames',</span> <span class="pre">'--dbkinks',</span> <span class="pre">'--cis',</span> <span class="pre">'--origin',</span> <span class="pre">'--alignz']</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.SMILES_ARGS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.input.InputParser.DENSITIES_ARGS">
-<span class="sig-name descname"><span class="pre">DENSITIES_ARGS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['--yaml',</span> <span class="pre">'--verbose',</span> <span class="pre">'--dio',</span> <span class="pre">'--inp',</span> <span class="pre">'--out',</span> <span class="pre">'--xout',</span> <span class="pre">'--molids',</span> <span class="pre">'--rnames',</span> <span class="pre">'--dnames',</span> <span class="pre">'--cavr']</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.DENSITIES_ARGS" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">DENSITIES_ARGS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['--yaml',</span> <span class="pre">'--verbose',</span> <span class="pre">'--dio',</span> <span class="pre">'--inp',</span> <span class="pre">'--out',</span> <span class="pre">'--xout',</span> <span class="pre">'--molids',</span> <span class="pre">'--rnames',</span> <span class="pre">'--resnames',</span> <span class="pre">'--dnames',</span> <span class="pre">'--cavr',</span> <span class="pre">'--rmin']</span></em><a class="headerlink" href="#shapes.basics.input.InputParser.DENSITIES_ARGS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -194,12 +198,11 @@ from CLI or Yaml file.</p>
 with parameters accordingly (see <code class="docutils literal notranslate"><span class="pre">self._options</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>argv</strong> – a list of user-specified command-line arguments (ref <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">--help</span></code>)</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-odd"><p><strong>argv</strong> – a list of user-specified command-line arguments</p>
 </dd>
 </dl>
+<p>(ref <code class="docutils literal notranslate"><span class="pre">shape</span> <span class="pre">--help</span></code>)
+:return: None</p>
 </dd></dl>
 
 </dd></dl>
@@ -362,14 +365,14 @@ after a change was made to a prime attribute.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>_dependency_map</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>set</em><em>[</em><em>str</em><em>]</em><em>]</em>) – Maps the name of a prime attribute (stored as class_name.attr) and
 a set of properties names, which values depend on prime’s value.</p></li>
-<li><p><strong>_object_refs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Maps the name of a class which holds dependent properties and the
+<li><p><strong>_object_refs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>any</em><em>]</em>) – Maps the name of a class which holds dependent properties and the
 reference to it.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.basics.options.Validator.set_dependency">
-<span class="sig-name descname"><span class="pre">set_dependency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prime_attr_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependent_attr_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prime_object</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><span class="pre">ValidatedAttrs</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependent_object</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.basics.options.Validator.set_dependency" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_dependency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prime_attr_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependent_attr_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prime_object</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><span class="pre">ValidatedAttrs</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependent_object</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.basics.options.Validator.set_dependency" title="Link to this definition"></a></dt>
 <dd><p>Register a dependency between attributes of different objects.</p>
 <p>If any classes property’s (dependent) value is checked agains a
 <cite>ValidatedAttrs</cite> attribute (prime), register that dependency via this
@@ -382,7 +385,7 @@ on its value.</p></li>
 <li><p><strong>dependent_attr_name</strong> (<em>str</em>) – Name of the attribute/property dependent on the <cite>prime_attr_name</cite>
 value.</p></li>
 <li><p><strong>prime_object</strong> (<a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><em>ValidatedAttrs</em></a>) – Reference to the object that contains <cite>prime_attr_name</cite> attribute.</p></li>
-<li><p><strong>dependent_object</strong> (<em>Any</em><em>, </em><em>optional</em>) – Reference to the object that contains <cite>dependent_attr_name</cite>
+<li><p><strong>dependent_object</strong> (<em>any</em><em>, </em><em>optional</em>) – Reference to the object that contains <cite>dependent_attr_name</cite>
 property. If None, replaced with prime_object ref. By default None.</p></li>
 </ul>
 </dd>
@@ -430,14 +433,14 @@ of shape.layers property and more complicated layer creation logic.</p>
 </dl>
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.Layers.as_list">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">as_list</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.Layers.as_list" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">as_list</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.Layers.as_list" title="Link to this definition"></a></dt>
 <dd><p>Provides <cite>Layers</cite> attributes as a list for compatibility.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Quantity, dmin_scaling and cavr_scaling.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>List[Union[int, float]]</p>
+<dd class="field-even"><p>List[int | float]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -446,14 +449,14 @@ of shape.layers property and more complicated layer creation logic.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="shapes.basics.options.ShapeType">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">ShapeType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.defaults.ShapeName" title="shapes.basics.defaults.ShapeName"><span class="pre">ShapeName</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.options.ShapeType" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValidatedAttrs</span></code></a></p>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">ShapeType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.options.ShapeType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValidatedAttrs</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
 <p>Dedicated for shape attributes checks based on the shape type.</p>
-<p>The possible shape types are listed in a <cite>ShapeName</cite> class.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<a class="reference internal" href="#shapes.basics.defaults.ShapeName" title="shapes.basics.defaults.ShapeName"><em>ShapeName</em></a>) – Name of the shape type.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Name of the shape type.</p></li>
+<li><p><strong>value</strong> (<em>int</em>) – Numerical value of the shape type.</p></li>
 <li><p><strong>is_ball</strong> (<em>bool</em>) – Is shape type <cite>ball</cite> or <cite>balp</cite>.</p></li>
 <li><p><strong>is_vesicle</strong> (<em>bool</em>) – Is shape type <cite>ves</cite> or <cite>vesp</cite>.</p></li>
 <li><p><strong>can_have_fracs</strong> (<em>bool</em>) – Is shape type not <cite>smiles</cite>, <cite>mix</cite>, <cite>lat</cite>, <cite>lat2</cite>, <cite>lat3</cite>, <cite>bilayer</cite>, <cite>monolayer</cite>.</p></li>
@@ -471,19 +474,75 @@ of shape.layers property and more complicated layer creation logic.</p>
 </ul>
 </dd>
 </dl>
-<dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.name">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.defaults.ShapeName" title="shapes.basics.defaults.ShapeName"><span class="pre">ShapeName</span></a></em><a class="headerlink" href="#shapes.basics.options.ShapeType.name" title="Link to this definition"></a></dt>
-<dd><p>Shape type name.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>One of the allowed shape types.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#shapes.basics.defaults.ShapeName" title="shapes.basics.defaults.ShapeName">ShapeName</a></p>
-</dd>
-</dl>
-</dd></dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.SMILES">
+<span class="sig-name descname"><span class="pre">SMILES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.SMILES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.RING">
+<span class="sig-name descname"><span class="pre">RING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.RING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.ROD">
+<span class="sig-name descname"><span class="pre">ROD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.ROD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.BALL">
+<span class="sig-name descname"><span class="pre">BALL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.BALL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.BALP">
+<span class="sig-name descname"><span class="pre">BALP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-3</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.BALP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.VES">
+<span class="sig-name descname"><span class="pre">VES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.VES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.VESP">
+<span class="sig-name descname"><span class="pre">VESP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-5</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.VESP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.LAT">
+<span class="sig-name descname"><span class="pre">LAT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.LAT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.LAT2">
+<span class="sig-name descname"><span class="pre">LAT2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-6</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.LAT2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.LAT3">
+<span class="sig-name descname"><span class="pre">LAT3</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.LAT3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.WAVES">
+<span class="sig-name descname"><span class="pre">WAVES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-2</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.WAVES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.BILAYER">
+<span class="sig-name descname"><span class="pre">BILAYER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.BILAYER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.MONOLAYER">
+<span class="sig-name descname"><span class="pre">MONOLAYER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-8</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.MONOLAYER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeType.MIX">
+<span class="sig-name descname"><span class="pre">MIX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.MIX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.ShapeType.is_smiles">
@@ -686,7 +745,7 @@ of shape.layers property and more complicated layer creation logic.</p>
 <dt class="sig sig-object py" id="shapes.basics.options.ShapeType.ishape">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ishape</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.basics.options.ShapeType.ishape" title="Link to this definition"></a></dt>
 <dd><p>Numerical value of the shape type.</p>
-<p>Deprecated. Used for backwards compatability.</p>
+<p>Used for backwards compatability.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Numerical value of the shape type.</p>
@@ -703,7 +762,7 @@ of shape.layers property and more complicated layer creation logic.</p>
 <dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">ShapeOptions</span></span><a class="headerlink" href="#shapes.basics.options.ShapeOptions" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValidatedAttrs</span></code></a></p>
-<p>Conatainer for options related to the shape generation.</p>
+<p>Container for options related to the shape generation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -711,15 +770,13 @@ of shape.layers property and more complicated layer creation logic.</p>
 <li><p><strong>MINIMUM_LRING</strong> (<em>int</em>) – The lower bound of the number of molecules for the rings fill.</p></li>
 <li><p><strong>type</strong> (<a class="reference internal" href="#shapes.basics.options.ShapeType" title="shapes.basics.options.ShapeType"><em>ShapeType</em></a>) – Geometrical shape type to create.</p></li>
 <li><p><strong>dmin</strong> (<em>float</em>) – Minimum distance between ‘bone’ atoms in the generated structure.</p></li>
-<li><p><strong>cavr</strong> (<em>float</em>) – Radius of internal cavity in the centre of the generated structure.</p></li>
+<li><p><strong>rmin</strong> (<em>float</em>) – Radius of internal cavity in the centre of the generated structure.</p></li>
 <li><p><strong>fill</strong> (<a class="reference internal" href="#shapes.basics.defaults.Fill" title="shapes.basics.defaults.Fill"><em>Fill</em></a>) – Type of molecules’ placement for filling in the shape.</p></li>
 <li><p><strong>nmols</strong> (<em>int</em>) – Number of molecules in the (inner) ball for ‘ball’ or ‘ves’ structures.</p></li>
 <li><p><strong>lring</strong> (<em>int</em>) – Number of molecules in the largest ring within the output structure.</p></li>
 <li><p><strong>layers</strong> (<a class="reference internal" href="#shapes.basics.options.Layers" title="shapes.basics.options.Layers"><em>Layers</em></a>) – Number of (mono-)layers in the output ‘ves’ structure and scaling
 factors for dmin and layer radii.</p></li>
 <li><p><strong>turns</strong> (<em>int</em>) – Number of full turns in a ‘rod’, i.e. stack of rings, or a band spiral</p></li>
-<li><p><strong>origin</strong> (<a class="reference internal" href="#shapes.basics.defaults.ShapeOrigin" title="shapes.basics.defaults.ShapeOrigin"><em>ShapeOrigin</em></a>) – Either COG, COM or COB (center of bounding box) is placed at
-the origin.</p></li>
 <li><p><strong>offset</strong> (<em>list</em>) – Offset (shift) for the structure’s origin.</p></li>
 <li><p><strong>slv_buff</strong> (<em>float</em>) – Solvation buffer size around the generated structure.</p></li>
 <li><p><strong>ldpd</strong> (<em>float</em>) – DPD length scale of input/output configuration files in nm; only needed
@@ -739,9 +796,14 @@ for DL_MESO.</p></li>
 <span class="sig-name descname"><span class="pre">MINIMUM_LRING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.MINIMUM_LRING" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.sbuff">
+<span class="sig-name descname"><span class="pre">sbuff</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.sbuff" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.type">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.ShapeType" title="shapes.basics.options.ShapeType"><span class="pre">ShapeType</span></a></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.type" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.stype">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stype</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.ShapeType" title="shapes.basics.options.ShapeType"><span class="pre">ShapeType</span></a></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.stype" title="Link to this definition"></a></dt>
 <dd><p>Shape type property.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -778,18 +840,18 @@ for DL_MESO.</p></li>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.cavr_list">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cavr_list</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.cavr_list" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.rmin_list">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rmin_list</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.rmin_list" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.cavr_item">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cavr_item</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.cavr_item" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.rmin_item">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rmin_item</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.rmin_item" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.cavr">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cavr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.cavr" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.rmin">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rmin</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.rmin" title="Link to this definition"></a></dt>
 <dd><p>Radius of internal cavity in the centre of the generated structure.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -879,21 +941,6 @@ structure and scaling factors for dmin and layer radii {1*}.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.density_names">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">density_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.density_names" title="Link to this definition"></a></dt>
-<dd><p>A list of density names to calculate using <cite>dens</cite> <cite>ShapeType</cite>.</p>
-<p>Default value is {NONE*}. Example: ‘[CH2,C,H,O]’.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A list of density names.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>List[str]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.ShapeOptions.dens_range">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dens_range</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.ShapeOptions.dens_range" title="Link to this definition"></a></dt>
 <dd></dd></dl>
@@ -915,8 +962,8 @@ structure and scaling factors for dmin and layer radii {1*}.</p>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">MoleculeOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.ShapeOptions" title="shapes.basics.options.ShapeOptions"><span class="pre">ShapeOptions</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.options.MoleculeOptions" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#shapes.basics.options.ValidatedAttrs" title="shapes.basics.options.ValidatedAttrs"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValidatedAttrs</span></code></a></p>
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.id">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.id" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.molid">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">molid</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.molid" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -925,13 +972,13 @@ structure and scaling factors for dmin and layer radii {1*}.</p>
 <dd></dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.ids">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ids</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.ids" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.molids">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">molids</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.molids" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.names">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.names" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.resnames">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">resnames</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.resnames" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -941,7 +988,7 @@ structure and scaling factors for dmin and layer radii {1*}.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.MoleculeOptions.norm_fracs">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">norm_fracs</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.norm_fracs" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">norm_fracs</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.MoleculeOptions.norm_fracs" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -961,22 +1008,64 @@ structure and scaling factors for dmin and layer radii {1*}.</p>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">LatticeOptions</span></span><a class="headerlink" href="#shapes.basics.options.LatticeOptions" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>An Options class for lattice attributes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>nlatx</strong> (<em>int</em>) – lattice number in X, i.e. number of nodes in X dimension on a
-rectangular 3D lattice</p></li>
-<li><p><strong>nlaty</strong> (<em>int</em>) – lattice number in Y, i.e. number of nodes in Y dimension on a
-rectangular 3D lattice</p></li>
-<li><p><strong>nlatz</strong> (<em>int</em>) – lattice number in Z, i.e. number of nodes in Z dimension on a
-rectangular 3D lattice</p></li>
-</ul>
-</dd>
-</dl>
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.LatticeOptions.nlatt">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nlatt</span></span><a class="headerlink" href="#shapes.basics.options.LatticeOptions.nlatt" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nlatt</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.LatticeOptions.nlatt" title="Link to this definition"></a></dt>
+<dd><p>lattice numbers in X, Y, Z, i.e. number of nodes on a rectangular 3D lattice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of node numbers in a lattice</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.basics.options.LatticeOptions.nlatx">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nlatx</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.basics.options.LatticeOptions.nlatx" title="Link to this definition"></a></dt>
+<dd><p>lattice number in X, i.e. number of nodes in X dimension on a rectangular
+3D lattice</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>lattice number in X</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.basics.options.LatticeOptions.nlaty">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nlaty</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.basics.options.LatticeOptions.nlaty" title="Link to this definition"></a></dt>
+<dd><p>lattice number in Y, i.e. number of nodes in Y dimension on a rectangular
+3D lattice</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>lattice number in Y</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.basics.options.LatticeOptions.nlatz">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nlatz</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#shapes.basics.options.LatticeOptions.nlatz" title="Link to this definition"></a></dt>
+<dd><p>lattice number in Z, i.e. number of nodes in Z dimension on a rectangular
+3D lattice</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>lattice number in Z</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -996,10 +1085,10 @@ rectangular 3D lattice</p></li>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="shapes.basics.options.FlagOptions">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">FlagOptions</span></span><a class="headerlink" href="#shapes.basics.options.FlagOptions" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.options.FlagsOptions">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">FlagsOptions</span></span><a class="headerlink" href="#shapes.basics.options.FlagsOptions" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>An Options class for flag attributes.</p>
+<p>An Options class for flags attributes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1007,11 +1096,8 @@ rectangular 3D lattice</p></li>
 along Y axis</p></li>
 <li><p><strong>rev</strong> (<em>bool</em>) – reverse ‘internal’ &lt;-&gt; ‘external’ atom indexing in each of the
 picked-up molecules</p></li>
-<li><p><strong>wav</strong> (<em>bool</em>) – Reserved (to be defined)</p></li>
 <li><p><strong>alignz</strong> (<em>bool</em>) – Align initial molecule configuration along Z axis (only valid with
 ‘smiles’ input for shape)</p></li>
-<li><p><strong>inpbox</strong> (<em>bool</em>) – Flag for box dimensions or a cell matrix read from a separate input
-file ‘shape.box’</p></li>
 </ul>
 </dd>
 </dl>
@@ -1123,17 +1209,17 @@ ring (0,…,180)</p></li>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.OutputOptions.file">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">file</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#shapes.basics.options.OutputOptions.file" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">file</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#shapes.basics.options.OutputOptions.file" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.OutputOptions.base">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">base</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#shapes.basics.options.OutputOptions.base" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">base</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#shapes.basics.options.OutputOptions.base" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="shapes.basics.options.OutputOptions.ext">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ext</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#shapes.basics.options.OutputOptions.ext" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ext</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#shapes.basics.options.OutputOptions.ext" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -1164,8 +1250,35 @@ ring (0,…,180)</p></li>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="shapes.basics.options.DensityOptions">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">DensityOptions</span></span><a class="headerlink" href="#shapes.basics.options.DensityOptions" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py property">
+<dt class="sig sig-object py" id="shapes.basics.options.DensityOptions.names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#shapes.basics.options.DensityOptions.names" title="Link to this definition"></a></dt>
+<dd><p>A list of density names to calculate using <cite>dens</cite>.</p>
+<p>Default value is {NONE*}. Example: ‘[CH2,C,H,O]’.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A list of density names.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="shapes.basics.options.BaseOptions">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">BaseOptions</span></span><a class="headerlink" href="#shapes.basics.options.BaseOptions" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="shapes.basics.options.Options">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">Options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.ShapeOptions" title="shapes.basics.options.ShapeOptions"><span class="pre">ShapeOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.MoleculeOptions" title="shapes.basics.options.MoleculeOptions"><span class="pre">MoleculeOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.LatticeOptions" title="shapes.basics.options.LatticeOptions"><span class="pre">LatticeOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">memb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.MembraneOptions" title="shapes.basics.options.MembraneOptions"><span class="pre">MembraneOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.FlagOptions" title="shapes.basics.options.FlagOptions"><span class="pre">FlagOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.AngleOptions" title="shapes.basics.options.AngleOptions"><span class="pre">AngleOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.InputOptions" title="shapes.basics.options.InputOptions"><span class="pre">InputOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.OutputOptions" title="shapes.basics.options.OutputOptions"><span class="pre">OutputOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.options.Options" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.options.</span></span><span class="sig-name descname"><span class="pre">Options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.ShapeOptions" title="shapes.basics.options.ShapeOptions"><span class="pre">ShapeOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.MoleculeOptions" title="shapes.basics.options.MoleculeOptions"><span class="pre">MoleculeOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.LatticeOptions" title="shapes.basics.options.LatticeOptions"><span class="pre">LatticeOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">memb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.MembraneOptions" title="shapes.basics.options.MembraneOptions"><span class="pre">MembraneOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.FlagsOptions" title="shapes.basics.options.FlagsOptions"><span class="pre">FlagsOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.AngleOptions" title="shapes.basics.options.AngleOptions"><span class="pre">AngleOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.InputOptions" title="shapes.basics.options.InputOptions"><span class="pre">InputOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.OutputOptions" title="shapes.basics.options.OutputOptions"><span class="pre">OutputOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dens</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.DensityOptions" title="shapes.basics.options.DensityOptions"><span class="pre">DensityOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.BaseOptions" title="shapes.basics.options.BaseOptions"><span class="pre">BaseOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.options.Options" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>A container for other <a href="#id1"><span class="problematic" id="id2">*</span></a>Options classes</p>
 <dl class="py property">
@@ -1182,7 +1295,7 @@ ring (0,…,180)</p></li>
 <p>Serialize and deserialize options objects</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.basics.options.OptionsSerDes.serialize">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">serialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.Options" title="shapes.basics.options.Options"><span class="pre">Options</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.basics.options.OptionsSerDes.serialize" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">serialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.Options" title="shapes.basics.options.Options"><span class="pre">Options</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#shapes.basics.options.OptionsSerDes.serialize" title="Link to this definition"></a></dt>
 <dd><p>Serialize options objects</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1213,7 +1326,7 @@ ring (0,…,180)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.basics.options.OptionsSerDes.deserialize">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">deserialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.basics.options.Options" title="shapes.basics.options.Options"><span class="pre">Options</span></a></span></span><a class="headerlink" href="#shapes.basics.options.OptionsSerDes.deserialize" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">deserialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#shapes.basics.options.Options" title="shapes.basics.options.Options"><span class="pre">Options</span></a></span></span><a class="headerlink" href="#shapes.basics.options.OptionsSerDes.deserialize" title="Link to this definition"></a></dt>
 <dd><p>Deserialize a dict into different options objects</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1250,83 +1363,6 @@ ring (0,…,180)</p></li>
 </section>
 <section id="module-shapes.basics.defaults">
 <span id="shapes-basics-defaults-module"></span><h2>shapes.basics.defaults module<a class="headerlink" href="#module-shapes.basics.defaults" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.defaults.</span></span><span class="sig-name descname"><span class="pre">ShapeName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.defaults.ShapeName" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
-<p>For internal use in <code class="xref py py-class docutils literal notranslate"><span class="pre">shapes.basics.options.Shape</span></code> class.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.SMILES">
-<span class="sig-name descname"><span class="pre">SMILES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.SMILES" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.RING">
-<span class="sig-name descname"><span class="pre">RING</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.RING" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.ROD">
-<span class="sig-name descname"><span class="pre">ROD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.ROD" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.BALL">
-<span class="sig-name descname"><span class="pre">BALL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.BALL" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.BALP">
-<span class="sig-name descname"><span class="pre">BALP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.BALP" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.VES">
-<span class="sig-name descname"><span class="pre">VES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.VES" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.VESP">
-<span class="sig-name descname"><span class="pre">VESP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.VESP" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.LAT">
-<span class="sig-name descname"><span class="pre">LAT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.LAT" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.LAT2">
-<span class="sig-name descname"><span class="pre">LAT2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.LAT2" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.LAT3">
-<span class="sig-name descname"><span class="pre">LAT3</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.LAT3" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.WAVES">
-<span class="sig-name descname"><span class="pre">WAVES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.WAVES" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.BILAYER">
-<span class="sig-name descname"><span class="pre">BILAYER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.BILAYER" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.MONOLAYER">
-<span class="sig-name descname"><span class="pre">MONOLAYER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.MONOLAYER" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.ShapeName.MIX">
-<span class="sig-name descname"><span class="pre">MIX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></em><a class="headerlink" href="#shapes.basics.defaults.ShapeName.MIX" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="shapes.basics.defaults.Fill">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">shapes.basics.defaults.</span></span><span class="sig-name descname"><span class="pre">Fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.defaults.Fill" title="Link to this definition"></a></dt>
@@ -1412,6 +1448,16 @@ ring (0,…,180)</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Input.IS_BASE">
 <span class="sig-name descname"><span class="pre">IS_BASE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Input.IS_BASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Input.IS_CELL">
+<span class="sig-name descname"><span class="pre">IS_CELL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Input.IS_CELL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Input.IS_WAVES">
+<span class="sig-name descname"><span class="pre">IS_WAVES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Input.IS_WAVES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1508,13 +1554,18 @@ ring (0,…,180)</p></li>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Shape</span></span><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.TYPE">
-<span class="sig-name descname"><span class="pre">TYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.TYPE" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.STYPE">
+<span class="sig-name descname"><span class="pre">STYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SMILES'</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.STYPE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.CAVR">
-<span class="sig-name descname"><span class="pre">CAVR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.25</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.CAVR" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.DMIN">
+<span class="sig-name descname"><span class="pre">DMIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.5</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.DMIN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.RMIN">
+<span class="sig-name descname"><span class="pre">RMIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.25</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.RMIN" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1548,13 +1599,13 @@ ring (0,…,180)</p></li>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.ORIGIN">
-<span class="sig-name descname"><span class="pre">ORIGIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.ORIGIN" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.OFFSET">
+<span class="sig-name descname"><span class="pre">OFFSET</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.OFFSET" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.OFFSET">
-<span class="sig-name descname"><span class="pre">OFFSET</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.OFFSET" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Shape.SBUFF">
+<span class="sig-name descname"><span class="pre">SBUFF</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Shape.SBUFF" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1592,42 +1643,12 @@ ring (0,…,180)</p></li>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Other</span></span><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Lattice">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Lattice</span></span><a class="headerlink" href="#shapes.basics.defaults.Defaults.Lattice" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.MIN_DIST">
-<span class="sig-name descname"><span class="pre">MIN_DIST</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.5</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.MIN_DIST" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.SLV_BUFF">
-<span class="sig-name descname"><span class="pre">SLV_BUFF</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.SLV_BUFF" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.NLATT">
-<span class="sig-name descname"><span class="pre">NLATT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.NLATT" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.NLATX">
-<span class="sig-name descname"><span class="pre">NLATX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.NLATX" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.NLATY">
-<span class="sig-name descname"><span class="pre">NLATY</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.NLATY" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.NLATZ">
-<span class="sig-name descname"><span class="pre">NLATZ</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.NLATZ" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Other.LDPD">
-<span class="sig-name descname"><span class="pre">LDPD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Other.LDPD" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Lattice.NLATT">
+<span class="sig-name descname"><span class="pre">NLATT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Lattice.NLATT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1647,33 +1668,8 @@ ring (0,…,180)</p></li>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Flags.PIN">
-<span class="sig-name descname"><span class="pre">PIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Flags.PIN" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Flags.WAV">
-<span class="sig-name descname"><span class="pre">WAV</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Flags.WAV" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Flags.ALIGNZ">
 <span class="sig-name descname"><span class="pre">ALIGNZ</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Flags.ALIGNZ" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Flags.SMILES">
-<span class="sig-name descname"><span class="pre">SMILES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Flags.SMILES" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Flags.INPBOX">
-<span class="sig-name descname"><span class="pre">INPBOX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Flags.INPBOX" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Flags.RANDOM">
-<span class="sig-name descname"><span class="pre">RANDOM</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Flags.RANDOM" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1685,6 +1681,22 @@ ring (0,…,180)</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Density.NAMES">
 <span class="sig-name descname"><span class="pre">NAMES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['NONE']</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Density.NAMES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Base">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Base</span></span><a class="headerlink" href="#shapes.basics.defaults.Defaults.Base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Base.LDPD">
+<span class="sig-name descname"><span class="pre">LDPD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Base.LDPD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.Defaults.Base.ORIGIN">
+<span class="sig-name descname"><span class="pre">ORIGIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#shapes.basics.defaults.Defaults.Base.ORIGIN" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1765,11 +1777,6 @@ ring (0,…,180)</p></li>
 <span class="sig-name descname"><span class="pre">EXT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ext'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Output.EXT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Output.IS_BASE">
-<span class="sig-name descname"><span class="pre">IS_BASE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'isbase'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Output.IS_BASE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py attribute">
@@ -1787,8 +1794,8 @@ ring (0,…,180)</p></li>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Molecule.NAMES">
-<span class="sig-name descname"><span class="pre">NAMES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'names'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Molecule.NAMES" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Molecule.RESNAMES">
+<span class="sig-name descname"><span class="pre">RESNAMES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'resnames'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Molecule.RESNAMES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1828,13 +1835,18 @@ ring (0,…,180)</p></li>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Shape</span></span><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.TYPE">
-<span class="sig-name descname"><span class="pre">TYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'type'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.TYPE" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.STYPE">
+<span class="sig-name descname"><span class="pre">STYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'stype'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.STYPE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.CAVR">
-<span class="sig-name descname"><span class="pre">CAVR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'radius'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.CAVR" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.DMIN">
+<span class="sig-name descname"><span class="pre">DMIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dmin'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.DMIN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.RMIN">
+<span class="sig-name descname"><span class="pre">RMIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'rmin'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.RMIN" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1863,13 +1875,13 @@ ring (0,…,180)</p></li>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.ORIGIN">
-<span class="sig-name descname"><span class="pre">ORIGIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'origin'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.ORIGIN" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.OFFSET">
+<span class="sig-name descname"><span class="pre">OFFSET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'offset'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.OFFSET" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.OFFSET">
-<span class="sig-name descname"><span class="pre">OFFSET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'offset'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.OFFSET" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Shape.SBUFF">
+<span class="sig-name descname"><span class="pre">SBUFF</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'sbuff'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Shape.SBUFF" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1917,47 +1929,17 @@ ring (0,…,180)</p></li>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.OTHER">
-<span class="sig-name descname"><span class="pre">OTHER</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'other'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.OTHER" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.LATTICE">
+<span class="sig-name descname"><span class="pre">LATTICE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'lattice'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.LATTICE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Other</span></span><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Lattice">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Lattice</span></span><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Lattice" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.MIN_DIST">
-<span class="sig-name descname"><span class="pre">MIN_DIST</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'minDist'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.MIN_DIST" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.SLV_BUFF">
-<span class="sig-name descname"><span class="pre">SLV_BUFF</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'slvBuff'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.SLV_BUFF" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.NLATT">
-<span class="sig-name descname"><span class="pre">NLATT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nlatt'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.NLATT" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.NLATX">
-<span class="sig-name descname"><span class="pre">NLATX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nlatx'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.NLATX" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.NLATY">
-<span class="sig-name descname"><span class="pre">NLATY</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nlaty'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.NLATY" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.NLATZ">
-<span class="sig-name descname"><span class="pre">NLATZ</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nlatz'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.NLATZ" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Other.LDPD">
-<span class="sig-name descname"><span class="pre">LDPD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ldpd'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Other.LDPD" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Lattice.NLATT">
+<span class="sig-name descname"><span class="pre">NLATT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nlatt'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Lattice.NLATT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2025,6 +2007,27 @@ ring (0,…,180)</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Density.NAMES">
 <span class="sig-name descname"><span class="pre">NAMES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'names'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Density.NAMES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.BASE">
+<span class="sig-name descname"><span class="pre">BASE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'base'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.BASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Base">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Base</span></span><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Base" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Base.LDPD">
+<span class="sig-name descname"><span class="pre">LDPD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ldpd'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Base.LDPD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="shapes.basics.defaults.SerDesKeys.Base.ORIGIN">
+<span class="sig-name descname"><span class="pre">ORIGIN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'origin'</span></em><a class="headerlink" href="#shapes.basics.defaults.SerDesKeys.Base.ORIGIN" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2102,7 +2105,7 @@ ring (0,…,180)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="shapes.basics.utils.Generator.read_input">
-<span class="sig-name descname"><span class="pre">read_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#shapes.basics.options.InputOptions" title="shapes.basics.options.InputOptions"><span class="pre">InputOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.basics.utils.Generator.read_input" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">read_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#shapes.basics.options.InputOptions" title="shapes.basics.options.InputOptions"><span class="pre">InputOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mol_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lenscale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#shapes.basics.utils.Generator.read_input" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -2127,6 +2130,11 @@ ring (0,…,180)</p></li>
 <dd></dd></dl>
 
 </dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="shapes.basics.utils.configure_logging">
+<span class="sig-prename descclassname"><span class="pre">shapes.basics.utils.</span></span><span class="sig-name descname"><span class="pre">configure_logging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#shapes.basics.utils.configure_logging" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </section>
 </section>

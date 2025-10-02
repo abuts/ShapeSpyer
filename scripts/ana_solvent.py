@@ -5,13 +5,13 @@
 #  Shapespyer - soft matter structure generator  #
 #  Solvation analysis for a cluster of solute(s) #
 #                                                #
-#  Author: Andrey Brukhno (c) 2020 - 2023        #
+#  Author: Andrey Brukhno (c) 2020 - 2025        #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
 # system modules (for parsing arguments, options, handling I/O files etc)
-import os, sys, getopt, glob
+import os, sys, getopt #, glob
 import logging
 
 import numpy as np
@@ -25,7 +25,7 @@ print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
 print("#  Solvation analysis for a cluster of solute(s) #")
 print("#                                                #")
-print("#  Author: Andrey Brukhno (c) 2020-23            #")
+print("#  Author: Andrey Brukhno (c) 2020-25            #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")

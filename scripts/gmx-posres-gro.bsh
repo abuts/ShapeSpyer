@@ -1,12 +1,32 @@
 #!/bin/bash
 
-sname=$(basename "$0")
+# check the options
+if [ $# -eq 1 ]; then
+  HELP=$1
+  help="${HELP,,}"
+fi
 
-if [ $# -lt 1 ]; then
-  echo
-  echo "$sname: At least a .gro file name must be provided!"
-  echo
-  exit 0
+if [ "$1" == "" ] || [ "$help" == "-h" ] || [ "$help" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
+//   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+- Helper script used by gmx-equil to setup a POSRES input file (not supposed to be run separately)
+
+------
+Usage:
+------
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} <config_gro_file> [ <solute_name(s)> <atom_name(s)> <posres_coordinates> ]
+
+EOF
+   exit 0
 fi
 
 FNAME="$1"

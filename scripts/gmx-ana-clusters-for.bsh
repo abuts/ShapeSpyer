@@ -1,20 +1,30 @@
 #!/bin/bash
-#
-# Author: Dr Andrey V Brukhno (c) 2020-2023 (Daresbury Laboratory, SCD, STFC, UKRI)
-# Batch script for Gromacs staged equilibration workflow
 
-if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+# check the options
+if [ $# -eq 1 ]; then
+  HELP=$1
+  help="${HELP,,}"
+fi
+
+if [ "$1" == "" ] || [ "$help" == "-h" ] || [ "$help" == "--help" ]; then
 cat <<EOF
 
 ///////////////////////////////////////////////////////////////////////////////////
 //                                                                               //
 //   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
-//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 
 - Parallel cluster analysis for solute species based on .gro and .xtc files
 - Helper script used by gmx-ana-clusters-prl (not supposed to be run separately)
+
+------
+Usage:
+------
+> ${0##*/} -h
+> ${0##*/} --help
+> ${0##*/} <solutes_in_cluster> <task_name> <trajectory_pattern> [<start_time> <end_time> [<cutoff>]]
 
 EOF
    exit 0
@@ -28,7 +38,7 @@ ETIME="$5"
 
 RCUT="0.5"
 if [ $# -gt 5 ]; then
-  RCUT="$5"
+  RCUT="$6"
 fi
 
 if [[ ! -f ${TNAME}_noSOL.tpr ]]; then

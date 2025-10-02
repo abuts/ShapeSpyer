@@ -1,12 +1,19 @@
 #!/bin/bash
 
-if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+# check the options
+if [ $# -eq 1 ]; then
+  HELP=$1
+  help="${HELP,,}"
+fi
+
+if [ "$1" == "" ] || [ "$help" == "-h" ] || [ "$help" == "--help" ]; then
+#if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
 ///////////////////////////////////////////////////////////////////////////////////
 //                                                                               //
 //   Workflow for running Gromacs MD jobs for complex multicomponent systems     //
-//   by Dr Andrey Brukhno (c) 2020-2023, Daresbury Laboratory, SCD, STFC, UKRI   //
+//   by Dr Andrey Brukhno (c) 2020-2025, Daresbury Laboratory, SCD, STFC, UKRI   //
 //                                                                               //
 ///////////////////////////////////////////////////////////////////////////////////
 

@@ -8,9 +8,9 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.1.7 (beta)                #
+#               ver. 0.2.2 (beta)                #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
@@ -29,6 +29,7 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
+__version__ = "0.2.3 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables 
@@ -56,9 +57,9 @@ from shapes.basics.utils import Generator, LogListener, configure_logging
 print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
-print("#               ver. 0.2.0 (beta)                #")
+print("#               ver. 0.2.2 (beta)                #")
 print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #")
+print("#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")

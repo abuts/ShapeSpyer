@@ -4,7 +4,7 @@ The script calculates the number densities and scattering length densities (SLD)
 topology file (.psf), by averaging over the input trajectory file (.dcd).
 
 Usage:
-  namd-bilayer-calculate-ndens-sld -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>]
+  namd-bilayer-calculate-ndens-sld -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>] [--sld]
   namd-bilayer-calculate-ndens-sld (-h | --help)
 
 Options:
@@ -15,6 +15,7 @@ Options:
   -b <z_bin_size>          The bin size along OZ axis (Angstrom)
   -s <evolution.dat>       Save evolution for the cell to a file (cell_evolution.dat)
   -o DIR --outdir DIR      Output directory for NDENS & SLD files [default: ND_SLD].
+  --sld                    Calculate scattering length densities. 
 """
 
 # This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
@@ -425,7 +426,10 @@ def main():
     # Save the results to files
     calculator.save_results(out_dir)
 
-    compute_element_slds_from_ndens(out_dir)
+    sld = args['--sld']
+
+    if sld: # calculate sld if defined in the command line 
+        compute_element_slds_from_ndens(out_dir)
 
 def compute_element_slds_from_ndens(
     out_dir: Path,

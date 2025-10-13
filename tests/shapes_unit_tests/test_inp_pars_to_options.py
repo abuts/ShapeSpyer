@@ -18,7 +18,7 @@ class TestCLItoOutputOptions:
 
         assert options.output.base == test_base
         assert options.output.ext == Defaults.Output.EXT
-        assert options.output.file == f"{test_base}{Defaults.Output.EXT}"
+        assert options.output.file is None
         assert options.output.must_add_suffixes
 
     def test_inp_pars_ext(self, inp_pars: InputParser) -> None:
@@ -29,7 +29,7 @@ class TestCLItoOutputOptions:
 
         assert options.output.base == Defaults.Output.BASE
         assert options.output.ext == test_ext
-        assert options.output.file == f"{Defaults.Output.BASE}{test_ext}"
+        assert options.output.file is None
         assert options.output.must_add_suffixes
 
     def test_inp_pars_base_ext(self, inp_pars: InputParser) -> None:
@@ -41,7 +41,7 @@ class TestCLItoOutputOptions:
 
         assert options.output.base == test_base
         assert options.output.ext == test_ext
-        assert options.output.file == f"{test_base}{test_ext}"
+        assert options.output.file is None
         assert options.output.must_add_suffixes
 
     def test_inp_pars_file(self, inp_pars: InputParser) -> None:
@@ -50,8 +50,8 @@ class TestCLItoOutputOptions:
 
         options = inp_pars.parseCLI(cli_opts)
 
-        assert options.output.base == test_file.split(".")[0]
-        assert options.output.ext == f".{test_file.split('.')[1]}"
+        assert options.output.base is None
+        assert options.output.ext is None
         assert options.output.file == test_file
         assert not options.output.must_add_suffixes
 
@@ -64,7 +64,7 @@ class TestCLItoOutputOptions:
 
         assert options.output.base == test_file.split(".")[0]
         assert options.output.ext == test_ext
-        assert options.output.file == f"{test_file.split('.')[0]}{test_ext}"
+        assert options.output.file is None
         assert options.output.must_add_suffixes
 
     def test_inp_pars_config_ext(self, inp_pars: InputParser) -> None:
@@ -75,7 +75,7 @@ class TestCLItoOutputOptions:
 
         assert options.output.base == "CONFIG_config_out"
         assert options.output.ext == ""
-        assert options.output.file == "CONFIG_config_out"
+        assert options.output.file is None
         assert options.output.must_add_suffixes
 
     def test_inp_pars_config_file(self, inp_pars: InputParser) -> None:
@@ -84,8 +84,8 @@ class TestCLItoOutputOptions:
 
         options = inp_pars.parseCLI(cli_opts)
 
-        assert options.output.base == "CONFIGnondefaultfile"
-        assert options.output.ext == ""
+        assert options.output.base is None
+        assert options.output.ext is None
         assert options.output.file == "CONFIGnondefaultfile"
         assert not options.output.must_add_suffixes
 
@@ -98,7 +98,7 @@ class TestCLItoOutputOptions:
 
         assert options.output.base == "CONFIGnondefaultfile"
         assert options.output.ext == ""
-        assert options.output.file == "CONFIGnondefaultfile"
+        assert options.output.file is None
         assert options.output.must_add_suffixes
 
 

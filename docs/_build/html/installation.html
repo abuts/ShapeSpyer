@@ -1,0 +1,208 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Workflow" href="workflow.html" />
+    <link rel="prev" title="Introduction" href="intro.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Installation</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#package-management-with-uv">Package management with <cite>uv</cite></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#environment-setup">Environment setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installation-of-tools">Installation of tools</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Installation</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/installation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="intro.html" class="btn btn-neutral float-left" title="Introduction" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="workflow.html" class="btn btn-neutral float-right" title="Workflow" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<span id="install"></span><h1><strong>Installation</strong><a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>This section provides information about the Shapespyer package installation and management.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Gromacs version 2018+ (using modern <code class="docutils literal notranslate"><span class="pre">gmx</span></code> wrapper) is installed</p></li>
+<li><p>Sufficient computational resources are available on the system:
+at least 8 logical CPU threads and RAM of at least 8 GB.</p></li>
+<li><p>Alternatively, the user might want to run simulations on a remote HPC cluster (perhaps, after
+the system preparation done on a local workstation), in which case the script <code class="docutils literal notranslate"><span class="pre">gmx-equilibrate</span></code>
+needs to be either called from the HPC queue submission script(s) or modified by the user accordingly.</p></li>
+<li><p>Upon downloading and unpacking the package, the user is advised to add the <code class="docutils literal notranslate"><span class="pre">shapespyer/scripts</span></code> directory
+to user’s environment variable called <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so that all the scripts can be automatically found
+and launched by the system. For example, assuming that the package was unpacked into user’s <code class="docutils literal notranslate"><span class="pre">$HOME</span></code>
+directory, one can enter the following command in a terminal, or add it to user’s <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> file:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>export PATH=$PATH:$HOME/shapespyer/scripts
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To install Shapespyer in user’s local Python environment run the following command
+from within <code class="docutils literal notranslate"><span class="pre">$HOME/shapespyer/</span></code>:</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source ./pip-install.bsh $(pwd)
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is important to type <code class="docutils literal notranslate"><span class="pre">$(pwd)</span></code> (not . nor ./), because it needs to expand into
+the absolute path so that all the scritps can be found from anywhere within your workspace!</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above command automatically adds <code class="docutils literal notranslate"><span class="pre">$HOME/shapespyer/scripts</span></code> to
+<code class="docutils literal notranslate"><span class="pre">$PATH</span></code> variable.</p>
+</div>
+</section>
+<section id="package-management-with-uv">
+<h2>Package management with <cite>uv</cite><a class="headerlink" href="#package-management-with-uv" title="Link to this heading"></a></h2>
+<p>As a very efficient and flexible <strong>alternative to pip</strong>, we recommend using <strong>uv</strong> (<a class="reference external" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a>)
+for Shapespyer installation and management.</p>
+<p>You can read about <em>installation of uv</em> here: <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a>
+and about how uv manages projects here: <a class="reference external" href="https://docs.astral.sh/uv/guides/projects/">https://docs.astral.sh/uv/guides/projects/</a>.</p>
+<p>In the following subsections we use <em>uv commands</em> (<a class="reference external" href="https://docs.astral.sh/uv/reference/cli/#uv">https://docs.astral.sh/uv/reference/cli/#uv</a>).</p>
+<section id="environment-setup">
+<h3>Environment setup<a class="headerlink" href="#environment-setup" title="Link to this heading"></a></h3>
+<p>After cloning the Shapespyer repository and navigating to the repository directory run:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv sync
+</pre></div>
+</div>
+<p>This will install Shapespyer and all its standard dependenies in local environment <cite>.venv</cite>.</p>
+<p>To setup the environment with optional dependencies (e.g. <cite>mdtraj</cite>), use the following command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv sync --extra cg
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> enforces the <cite>venv</cite> to use the python version specified in <cite>.python-version</cite> or <cite>pyproject.toml</cite>.</p>
+</div>
+</section>
+<section id="installation-of-tools">
+<h3>Installation of tools<a class="headerlink" href="#installation-of-tools" title="Link to this heading"></a></h3>
+<p>In order to install Shapespyer as a <strong>set of tools</strong> from GitLab repository, run the following command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv tool install git+https://gitlab.com/simnavi/shapespyer.git@main
+</pre></div>
+</div>
+<p>You can get the same effect upon downloading and unpacking the package by running (from <code class="docutils literal notranslate"><span class="pre">$HOME/shapespyer</span></code>):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>uv tool install .
+</pre></div>
+</div>
+<p>To verify that the Shapespyer package is installed as a <cite>tool</cite> in the <em>user-wide environmemt</em> run:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>shape --help
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Installing Shapespyer as <cite>uv tools</cite> allows user to access all its Python and Bash scripts
+from any directory and without <cite>.py</cite> or <cite>.bsh</cite> extensions.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

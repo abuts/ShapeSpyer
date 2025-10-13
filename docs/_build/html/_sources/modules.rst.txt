@@ -6,5 +6,6 @@
 
    basics
    designs
-   ioports
    stage
+   cgmap
+   ioports

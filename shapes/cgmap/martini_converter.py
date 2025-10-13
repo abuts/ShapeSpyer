@@ -39,7 +39,6 @@ __version__ = "0.2.0 (Beta)"
 
 import logging
 from pathlib import Path
-from typing import Dict, List, Tuple, Union
 from shapes.ioports.iotop import Topology
 
 logger = logging.getLogger("__main__")
@@ -55,12 +54,12 @@ class MartiniMapConverter:
 
     Attributes
     ----------
-    beads : List[Dict]
-        List of bead dictionaries, each containing bead information
-    bonds : List[Dict]
-        List of bond definitions between beads
-    angles : List[Dict]
-        List of angle definitions between beads
+    beads : list[dict]
+        list of bead dictionaries, each containing bead information
+    bonds : list[dict]
+        list of bond definitions between beads
+    angles : list[dict]
+        list of angle definitions between beads
     residue : str
         Name of the residue being mapped
     molecule : str
@@ -77,7 +76,7 @@ class MartiniMapConverter:
         self.martini = ""
 
     @classmethod
-    def from_file(cls, fpath: Union[str, Path]) -> "MartiniMapConverter":
+    def from_file(cls, fpath: str | Path) -> "MartiniMapConverter":
         """
         Create a MartiniMapConverter instance from either a MAP file.
 
@@ -126,7 +125,7 @@ class MartiniMapConverter:
             raise ValueError("Map file content is empty")
 
         current_section = ""
-        atom_to_beads: Dict[str, List[str]] = {}
+        atom_to_beads: dict[str, list[str]] = {}
 
         for line in map_content.split("\n"):
             line = line.strip()
@@ -149,9 +148,9 @@ class MartiniMapConverter:
                     bead_assignments = parts[2:]
                     atom_to_beads[atom_name] = bead_assignments
 
-        bead_map: Dict[str, List[Tuple[str, float]]] = {}  # (atom, weight)
+        bead_map: dict[str, list[tuple[str, float]]] = {}  # (atom, weight)
         for atom_name, bead_assignments in atom_to_beads.items():
-            bead_counts: Dict[str, int] = {}
+            bead_counts: dict[str, int] = {}
             for bead_name in bead_assignments:
                 bead_counts[bead_name] = bead_counts.get(bead_name, 0) + 1
 
@@ -231,7 +230,7 @@ class MartiniMapConverter:
         # self.bonds = topology.bonds.copy()
         # self.angles = topology.angles.copy()
 
-        # AB: convert TopIndices -> Dict
+        # AB: convert TopIndices -> dict
         self.bonds = []
         for bond in topology.bonds:
             self.bonds.append(bond.to_dict())
@@ -240,7 +239,7 @@ class MartiniMapConverter:
             self.angles.append(angle.to_dict())
     # end of update_from_itp()
 
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> dict:
         """
         Convert the parsed data to dictionary format (equivalent to JSON).
 

@@ -36,6 +36,9 @@ __version__ = "0.2.0 (Beta)"
 
 import os
 import sys
+#import time
+
+# AB: what is good about using Path rather than os.path?
 from pathlib import Path
 from typing import Union
 import logging
@@ -57,12 +60,10 @@ class ioFile(object):
         Flag to open the file upon creating the file object
     """
 
-    # def __init__(self, fname: str, fmode: str ='r', try_open=False):
-    def __init__(
-        self, fname: Union[str, Path], fmode: str = "r", try_open: bool = False
-    ):
+    def __init__(self, fname: str | Path, fmode: str ='r', try_open=False):
         self._fio = None
         self._fname = str(fname)
+        # AB: this is inconsistent: pathlib.Path object would be used as a string?
         self._name, self._ext = os.path.splitext(os.path.basename(self._fname))
         self._fmode = fmode
         self._is_open = False

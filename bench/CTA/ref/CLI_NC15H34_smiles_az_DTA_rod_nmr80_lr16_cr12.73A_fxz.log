@@ -9,157 +9,693 @@
 #                                                #
 ##################################################
 
-INFO! shape_structure.py.main:80:: Parsing input parameters (from CLI or YAML) ...
-INFO! input.py.parseCLI:235:: Verbose mode is ON
-DEBUG! input.py.parseCLI:262:: Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1598:: User-provided input file name 'NC15H34_smiles_az.gro'
-DEBUG! options.py.file:1600:: Input file extension: '.gro'
-DEBUG! input.py.parseCLI:293:: User-provided output file name base 'CLI_NC15H34_smiles_az' (given separately)
-INFO! options.py.ext:1765:: User-provided output file extension '.gro' (given separately or by default)
-WARNING! utils.py.update:44:: Attribute cavr was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
-DEBUG! input.py.parseCLI:419:: (parse_args):
-Namespace(sname='/home/andrey/PycharmProjects/shapespyer/.venv/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='NC15H34_smiles_az.gro', out='CLI_NC15H34_smiles_az', xout='.gro', shape='rod', fill=None, lring='16', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames='DTA', cavr=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+INFO! input.py.parseCLI:228::
+    Verbose mode is ON
+DEBUG! input.py.parseCLI:255::
+    Got inp_path = 'inp'; out_path = '.'
+INFO! options.py.file:1526::
+    User-provided input file name 'NC15H34_smiles_az.gro'
+DEBUG! options.py.file:1528::
+    Input file extension: '.gro'
+DEBUG! input.py.parseCLI:287::
+    User-provided output file name base 'CLI_NC15H34_smiles_az' (given separately)
+INFO! options.py.ext:1716::
+    User-provided output file extension '.gro' (given separately or by default)
+WARNING! utils.py.update:44::
+    Attribute rmin was auto-updated to 1.2732395447351628 due to the changes in one of it's prime attributes
+DEBUG! input.py.parseCLI:416::
+    (parse_args):
+Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='NC15H34_smiles_az.gro', out='CLI_NC15H34_smiles_az', xout='.gro', shape=None, stype='rod', fill=None, lring='16', turns=None, nmols=None, layers=None, nside=None, zsep=None, molids=None, rnames=None, resnames='DTA', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=True, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
-INFO! shape_structure.py.main:88:: Parsing input parameters - DONE
-INFO! shape_structure.py.main:116:: Check globals & defaults:
+INFO! shape_structure.py.main:86::
+    Parsing input parameters - DONE
+INFO! shape_structure.py.main:115::
+    Check globals & defaults:
 Pi = 3.141592653589793, 2*pi = 6.283185307179586, TINY = 1e-12, HUGE = 1e+100
 BUFF = 1.0, DMIN = 0.5, RMIN = 1.2732395447351628,
 
-INFO! shape_structure.py.main:122:: Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1
+INFO! shape_structure.py.main:121::
+    Requested molecule names and ids: ['DTA'] -> DTA & [1] -> 1
 
-INFO! shape_structure.py.main:127:: Requested shape 'bone' indices: [] ... []
+INFO! shape_structure.py.main:126::
+    Requested shape 'bone' indices: [] ... []
 
-INFO! shape_structure.py.main:131:: Using Nmol = 16
-INFO! shape_structure.py.main:134:: Using Nlay = 1
-INFO! shape_structure.py.main:138:: Using Nlay = 1
-INFO! shape_structure.py.main:139:: Using Dmin = 0.5 for min separation between heavy atoms
-INFO! shape_structure.py.main:142:: Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
-INFO! shape_structure.py.main:145:: Using Rbuf = 1.0 for solvation buffer
+INFO! shape_structure.py.main:130::
+    Using Nmol = 16
+INFO! shape_structure.py.main:133::
+    Using Nlay = 1
+INFO! shape_structure.py.main:137::
+    Using Nlay = 1
+INFO! shape_structure.py.main:138::
+    Using Dmin = 0.5 for min separation between heavy atoms
+INFO! shape_structure.py.main:141::
+    Using Rmin = 1.2732395447351628 for target internal radius (if applicable)
+INFO! shape_structure.py.main:144::
+    Using Rbuf = 1.0 for solvation buffer
 
-INFO! shape_structure.py.main:148:: Doing: input 'NC15H34_smiles_az.gro' => output 'CLI_NC15H34_smiles_az.gro'
+INFO! shape_structure.py.main:147::
+    Doing: input 'NC15H34_smiles_az.gro' => output 'None'
 
-INFO! utils.py.__init__:62:: Initial user-provided output name = CLI_NC15H34_smiles_az.gro
-INFO! utils.py._construct_mol_suffixes:87:: res-names suffix = 'DTA'  based on unique names '['DTA']' ...
-INFO! utils.py.__init__:77:: input-based output file name = './CLI_NC15H34_smiles_az_DTA_rod_lr16_cr12.73A_fxz.gro'
-INFO! utils.py.__init__:327:: Created [] - empty input list of species
-INFO! utils.py.__init__:683:: Created [] - empty (output) list of species
+INFO! utils.py.__init__:56::
+    Initial user-provided output name = None
+INFO! utils.py._construct_mol_suffixes:81::
+    res-names suffix = 'DTA'  based on unique names '['DTA']' ...
+INFO! utils.py.__init__:71::
+    input-based output file name = './CLI_NC15H34_smiles_az_DTA_rod_lr16_cr12.73A_fxz.gro'
+DEBUG! utils.py.__init__:352::
+    Created [] - empty input list of species
+INFO! utils.py.__init__:688::
+    Created [] - empty (output) list of species
 
-groFile.readInMols(): Ready for reading GRO file 'inp/NC15H34_smiles_az.gro' ...
-groFile.readInMols(): Reading GRO file 'inp/NC15H34_smiles_az.gro' from line # 0 (file is_open = True)...
-groFile.readInMols(): GRO title: 'GRO coords for molecule set NC15H34 from SMILES'
+DEBUG! iogro.py.readInMols:370::
+    Ready for reading GRO file 'inp/NC15H34_smiles_az.gro' ...
+INFO! iogro.py.readInMols:382::
+    Reading GRO file 'inp/NC15H34_smiles_az.gro' from line # 0 (file is_open = True)...
+DEBUG! iogro.py.readInMols:392::
+    GRO title: 'GRO coords for molecule set NC15H34 from SMILES'
 
-groFile.readInMols(): Adding new molecular species - 1, mspec = 1, nmols = 0
-groFile.readInMols(): In total 1 'DTA' of 50 atom(s) found ... 
+INFO! iogro.py.readInMols:473::
+    Adding new molecular species - 1, mspec = 1, nmols = 0
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! iogro.py.readInMols:527::
+    In total 1 'DTA' molecule(s) of 50 atom(s) found ... 
+DEBUG! iogro.py.readInMols:533::
+    Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
+INFO! iogro.py.readInMols:607::
+    File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52, natms = 50 / 50, frame = 1
 
-groFile.readInMols(): Read-in Mmols = 1, Matms = [50], MolNames = ['DTA']
-groFile.readInMols(): File 'inp/NC15H34_smiles_az.gro' successfully read: lines = 52, natms = 50 / 50, frame = 1
+DEBUG! functions.py.wrap:71::
+    function readInMols() took: 0.00076 seconds
 
-function readInMols() took: 0.00071 seconds
+DEBUG! utils.py._read_sgro:400::
+    Read-in GRO box:
+CellParameters(a = 1.353, b = 1.373, c = 2.719; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-DEBUG! utils.py._read_sgro:342:: Read-in GRO box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
-DEBUG! utils.py._read_sgro:356:: Read-in INI box: (   1.353   1.373   2.719); (   0.677   0.686   1.359)
-
-INFO! utils.py.generate_shape:1387:: Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+INFO! utils.py.generate_shape:1410::
+    Added MoleculeSet => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
  rvec: None;
  rcog: None } to the output list of species
 
-DEBUG! utils.py.order_species:773:: Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:779::
+    Read-in [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-DEBUG! utils.py.order_species:778:: Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
+DEBUG! utils.py.order_species:784::
+    Ordered [MoleculeSet => { index: 0, name: 'DTA', type: 'input', mass: 0.0, charge: 0.0, nitems: 1;
  rvec: Vec3[0.0, 0.0, 0.0];
  rcog: Vec3[0.0, 0.0, 0.0] }]
-INFO! utils.py.order_species:781:: Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
+INFO! utils.py.order_species:787::
+    Read-in M_mols = 1, Mol_Names = ['DTA'], N_mols = [1], N_atms = [50], M_atms = 50
 
-WARNING! utils.py._backbone_director:1134:: The number of mint indices 0 < 1 (number of species read in) - resetting ...
-WARNING! utils.py._backbone_director:1142:: The number of mext indices 0 < 1 (number of species read in) - resetting ...
-DEBUG! utils.py._backbone_director:1209:: Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0] 
+WARNING! utils.py._backbone_director:1137::
+    The number of mint indices 0 < 1 (number of species read in) - resetting ...
+WARNING! utils.py._backbone_director:1145::
+    The number of mext indices 0 < 1 (number of species read in) - resetting ...
+DEBUG! utils.py._backbone_director:1212::
+    Setting molecule 'bone' indices: [46] ... [0] ->  [46] ... [0] 
 
-Rod.makeNew(warn): Number of turns in rod caps 0 too small - reset to 8
-Rod.makeNew(warn): Number of rings in a rod 0 too small - reset to 1
-
-Rod.makeNew(info): Estimated molecule number in the rod = 80 = 64 + 16
-Rod.makeNew(cap1): Placing 0-th ring of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 0.0
-Rod.makeNew(cap1): Placing 1-th ring of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
-Rod.makeNew(cap1): Placing 2-th ring of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
-Rod.makeNew(cap1): Placing 3-th ring of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
-Rod.makeNew(tube): Placing 0-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
-Rod.makeNew(cap2): Placing 0-th ring of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
-Rod.makeNew(cap2): Placing 1-th ring of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
-Rod.makeNew(cap2): Placing 2-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
-Rod.makeNew(cap2): Placing 3-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
-INFO! utils.py._calc_mols_num:792:: 
+WARNING! protoshape.py.makeNew:1982::
+    Number of turns per cap in a rod 0 too small - reset to 9
+WARNING! protoshape.py.makeNew:1994::
+    Number of rings in a rod 0 too small - reset to 1
+INFO! protoshape.py.makeNew:2035::
+    Estimated molecule number in the rod = 80 = 64 + 16
+INFO! protoshape.py.makeNew:2063::
+    (cap1): Placing 0-th ring of 1 mols at zorg = -1.2732395447351628, theta = -90.0, rmin = 0.0
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.059, -0.001, 1.464]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.059, -0.001, 1.464]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.15086022 -0.15736212]; Pmax = 0.21799459171719152
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.059, 1.01386334, 1.05611464]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 0, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2063::
+    (cap1): Placing 1-th ring of 6 mols at zorg = -1.1763199553648058, theta = -67.5, rmin = 0.48724767920221645
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.0, 0.0, -1.46518873]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.0, 0.0, -1.46518873]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [0.         0.13427085 0.1717352 ]; Pmax = 0.21799459171719138
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.0, -0.9024634, 1.15426939]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 1, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 2, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 3, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 4, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 5, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 6, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2063::
+    (cap1): Placing 2-th ring of 11 mols at zorg = -0.9003163161571061, theta = -45.0, rmin = 0.9003163161571062
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.56070345, -0.0, -1.35365787]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.56070345, -0.0, -1.35365787]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [0.         0.08159335 0.20214888]; Pmax = 0.21799459171719146
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.56070345, -0.50666154, 1.25526241]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 7, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 8, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 9, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 10, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 11, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 12, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 13, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 14, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 15, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 16, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 17, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2063::
+    (cap1): Placing 3-th ring of 14 mols at zorg = -0.48724767920221634, theta = -22.5, rmin = 1.1763199553648058
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.03604488, 0.0, -1.03604488]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.03604488, 0.0, -1.03604488]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.          0.18846091 -0.10956334]; Pmax = 0.21799459171719135
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.03604488, -0.89568261, -0.52071264]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 18, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 19, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 20, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 21, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 22, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 23, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 24, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 25, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 26, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 27, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 28, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 29, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 30, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 31, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2087::
+    (tube): Placing 0-th ring of 16 mols at zorg = 0.0, theta = 0.0, rmin = 1.2732395447351628
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.35365787, 0.0, -0.56070345]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.35365787, 0.0, -0.56070345]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.         -0.20236171  0.08106405]; Pmax = 0.21799459171719143
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.35365787, -0.52049415, 0.20850468]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 32, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 33, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 34, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 35, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 36, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 37, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 38, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 39, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 40, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 41, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 42, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 43, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 44, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 45, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 46, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 47, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2112::
+    (cap2): Placing 0-th ring of 14 mols at zorg = 0.48724767920221634, theta = 22.5, rmin = 1.1763199553648058
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.46518873, -0.0, -0.0]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.46518873, -0.0, -0.0]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  1.23175509e-17 -2.17994592e-01]; Pmax = 0.21799459171697347
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.46518873, 0.0, -0.0]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 48, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 49, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 50, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 51, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 52, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 53, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 54, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 55, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 56, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 57, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 58, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 59, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 60, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 61, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2112::
+    (cap2): Placing 1-th ring of 11 mols at zorg = 0.9003163161571061, theta = 45.0, rmin = 0.9003163161571062
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.35365787, -0.0, 0.56070345]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.35365787, -0.0, 0.56070345]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -1.18810674e-17 -2.17994592e-01]; Pmax = 0.2179945917171914
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.35365787, 0.0, 0.56070345]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 62, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 63, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 64, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 65, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 66, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 67, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 68, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 69, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 70, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 71, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 72, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2112::
+    (cap2): Placing 2-th ring of 6 mols at zorg = 1.1763199553648058, theta = 67.5, rmin = 0.48724767920221645
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.03604488, 0.0, 1.03604488]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.03604488, 0.0, 1.03604488]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00  1.18810674e-17 -2.17994592e-01]; Pmax = 0.2179945917171914
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[1.03604488, -0.0, 1.03604488]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 73, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 74, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 75, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 76, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 77, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 78, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! protoshape.py.makeNew:2112::
+    (cap2): Placing 3-th ring of 1 mols at zorg = 1.2732395447351628, theta = 90.0, rmin = 7.796343665038751e-17
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.56070345, -0.0, 1.35365787]
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.56070345, -0.0, 1.35365787]
+DEBUG! protomolecule.py.alignBoneToVec:449::
+    
+Vmax = [ 0.00000000e+00 -1.18810674e-17 -2.17994592e-01]; Pmax = 0.21799459171719132
+DEBUG! protomolecule.py.getBoneRvecIntToExt:383::
+    
+(46 -> 0): Rvec[0] = Vec3[0.56070345, 0.0, 1.35365787]
+DEBUG! protomoleculeset.py.addItem:203::
+    Input Molecule => { index: 79, name: 'DTA', type: 'output', mass: 0.0, charge: 0.0, nitems: 0;
+ rvec: Vec3[0.0, 0.0, 0.0];
+ rcog: Vec3[0.0, 0.0, 0.0] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
+INFO! utils.py._calc_mols_num:798::
+    
 Total number of molecules = 80
-INFO! utils.py._calc_mols_num:793:: Molecule distribution = [80]
-INFO! utils.py.update_nmr_suffix:240:: 
+INFO! utils.py._calc_mols_num:799::
+    Molecule distribution = [80]
+INFO! utils.py.update_nmr_suffix:260::
+    
 Replacing '_rod' -> '_rod_nmr80' in the output file name ...
-function refresh() took: 0.00773 seconds
+DEBUG! functions.py.wrap:71::
+    function refresh() took: 0.00718 seconds
 
-INFO! utils.py.__init__:516:: MolSys resetting mass (a.u.) of all 4000 atoms -> 18274.976000000017 (isMassElems = True)
+INFO! protomolecularsystem.py.__init__:86::
+    Input <bound method CellParameters.dims_vec of 
+CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
+INFO! utils.py.__init__:520::
+    MolSys resetting mass (a.u.) of all 4000 atoms -> 18274.976000000017 (isMassElems = True)
+INFO! protomoleculeset.py.updateRvecs:969::
+    Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
 
-MoleculeSet.updateRvecs(): Skipping 'undo PBC' for molecules in set 'DTA': box = None & isMolSetPBC = False & isMolPBC = False
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.00684 seconds
 
-function updateRvecs() took: 0.00726 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.00689 seconds
 
-function updateRvecs() took: 0.00727 seconds
-
-INFO! utils.py.place:560:: 
+INFO! utils.py.place:564::
+    
 MolSys initial Rcom = Vec3[0.00082783, 0.00028521, -0.01743894]
-INFO! utils.py.place:561:: MolSys initial Rcog = Vec3[0.00082513, 0.00028428, -0.01723167]
+INFO! utils.py.place:565::
+    MolSys initial Rcog = Vec3[0.00082513, 0.00028428, -0.01723167]
+DEBUG! protomolecularsystem.py.getDims:355::
+    min_xyz, min_ids = [-2.8974507875061937, -2.8974507875061937, -2.8974507875061937] @ (2010, 2210, 10)
+DEBUG! protomolecularsystem.py.getDims:356::
+    max_xyz, max_ids = [2.8974507875061937, 2.8974507875061937, 2.8974507875061932] @ (1610, 1810, 3960)
+DEBUG! utils.py._move_structure:575::
+    MolSys cbox before solvbuffer = [5.79490158 5.79490158 5.79490158]
 
-MolecularSystem.getDims(): min_xyz, min_ids = [-2.8974507875061937, -2.8974507875061937, -2.8974507875061937] @ (2010, 2210, 10)
-MolecularSystem.getDims(): max_xyz, max_ids = [2.8974507875061937, 2.8974507875061937, 2.8974507875061932] @ (1610, 1810, 3960)
-DEBUG! utils.py._move_structure:571:: MolSys cbox before solvbuffer = [5.79490158 5.79490158 5.79490158]
+DEBUG! utils.py._move_structure:608::
+    MolSys cbox after solvbuffer = [6.79490158 6.79490158 6.79490158]
 
-DEBUG! utils.py._move_structure:604:: MolSys cbox after solvbuffer = [6.79490158 6.79490158 6.79490158]
-
-DEBUG! utils.py._move_structure:622:: MolSys rcob = [0.0, 0.0, -2.220446049250313e-16]
+DEBUG! utils.py._move_structure:626::
+    MolSys rcob = [0.0, 0.0, -2.220446049250313e-16]
 MolSys hbox = [3.39745079 3.39745079 3.39745079]
 MolSys orig = [3.39745079 3.39745079 3.39745079] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'DTA': box = [6.79490158 6.79490158 6.79490158] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA': box = [6.79490158 6.79490158 6.79490158] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02670 seconds
 
-function updateRvecs() took: 0.02870 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02677 seconds
 
-function updateRvecs() took: 0.02871 seconds
-
-INFO! utils.py._move_structure:633:: 
+INFO! utils.py._move_structure:637::
+    
 MolSys *PBC* Rcom = Vec3[0.00082783, 0.00028521, -0.01743894]
-INFO! utils.py._move_structure:634:: MolSys *PBC* Rcog = Vec3[0.00082513, 0.00028428, -0.01723167]
-INFO! utils.py._move_structure:645:: MolSys placing structure COG at [3.39745079 3.39745079 3.39745079] ...
+INFO! utils.py._move_structure:638::
+    MolSys *PBC* Rcog = Vec3[0.00082513, 0.00028428, -0.01723167]
+INFO! protomoleculeset.py.moveBy:1003::
+    Input Vec3[-0.00082513, -0.00028428, 0.01723167] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:649::
+    MolSys placing structure COG at [3.39745079 3.39745079 3.39745079] ...
+INFO! protomoleculeset.py.updateRvecs:965::
+    Undoing PBC for molecules in set 'DTA': box = [6.79490158 6.79490158 6.79490158] & isMolSetPBC = False & isMolPBC = True
 
-MoleculeSet.updateRvecs(): Undoing PBC for molecules in set 'DTA': box = [6.79490158 6.79490158 6.79490158] & isMolSetPBC = False & isMolPBC = True
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02660 seconds
 
-function updateRvecs() took: 0.02853 seconds
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.02665 seconds
 
-function updateRvecs() took: 0.02854 seconds
+DEBUG! utils.py._move_structure:664::
+    MolSys *PBC* Rcom = Vec3[2.7e-06, 9.3e-07, -0.00020727]
+DEBUG! utils.py._move_structure:665::
+    MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
+DEBUG! utils.py._move_structure:667::
+    MolSys final Rcob = Vec3[3.39662565, 3.39716651, 3.41468245]
+DEBUG! utils.py._move_structure:668::
+    MolSys final Rcom = Vec3[3.39745348, 3.39745172, 3.39724351]
+DEBUG! utils.py._move_structure:669::
+    MolSys final Rcog = Vec3[3.39745079, 3.39745079, 3.39745079]
 
-DEBUG! utils.py._move_structure:660:: MolSys *PBC* Rcom = Vec3[2.7e-06, 9.3e-07, -0.00020727]
-DEBUG! utils.py._move_structure:661:: MolSys *PBC* Rcog = Vec3[-0.0, 0.0, -0.0]
-DEBUG! utils.py._move_structure:663:: MolSys final Rcob = Vec3[3.39662565, 3.39716651, 3.41468245]
-DEBUG! utils.py._move_structure:664:: MolSys final Rcom = Vec3[3.39745348, 3.39745172, 3.39724351]
-DEBUG! utils.py._move_structure:665:: MolSys final Rcog = Vec3[3.39745079, 3.39745079, 3.39745079]
+DEBUG! utils.py._move_structure:673::
+    MolSys cell after solvbuffer = 
+CellParameters(a = 6.795, b = 6.795, c = 6.795; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
-groFile.writeOutMols(): Ready for writing GRO file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Writing GRO file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' from line # 0 with 4000 atoms in total ...
-groFile.writeOutMols(): Writing molecule '1DTA' into GRO file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '2DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '3DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '4DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '5DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '6DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '7DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '8DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '9DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '10DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '20DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '30DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '40DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '50DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '60DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '70DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): Appending molecule '80DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
-groFile.writeOutMols(): File './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' successfully written: lines = 4003, nmols = 80, natms = 4000 / 4000
+DEBUG! iogro.py.writeOutMols:653::
+    Ready for writing GRO file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+INFO! iogro.py.writeOutMols:676::
+    Writing GRO file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' from line # 0 with 4000 atoms in total ...
+DEBUG! iogro.py.writeOutMols:703::
+    Writing molecule '1DTA' into GRO file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '2DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '3DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '4DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '5DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '6DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '7DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '8DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '9DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '10DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '20DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '30DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '40DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '50DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '60DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '70DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:714::
+    Appending molecule '80DTA' to file './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' ...
+DEBUG! iogro.py.writeOutMols:742::
+    File './CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' successfully written: lines = 4003, nmols = 80, natms = 4000 / 4000
 
-function writeOutMols() took: 0.09178 seconds
+DEBUG! functions.py.wrap:71::
+    function writeOutMols() took: 0.06266 seconds
 

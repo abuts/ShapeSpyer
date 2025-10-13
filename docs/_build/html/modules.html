@@ -1,53 +1,108 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="./">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library / API &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
-    <title>Library / API &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3ee1c6c6" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=0499e64e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="shapes.basics package" href="basics.html" />
-    <link rel="prev" title="Example 3: mixed SDS-CTAB" href="example3.html" /> 
-  </head><body>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="basics.html" title="shapes.basics package"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="example3.html" title="Example 3: mixed SDS-CTAB"
-             accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Library / API</strong></a></li> 
-      </ul>
-    </div>  
+    <link rel="prev" title="Example 1: DL_MESO DPD Workflow for SDS micelles" href="example1-dpd.html" /> 
+</head>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Library / API</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basics.html">shapes.basics package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="designs.html">shapes.designs package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html">shapes.stage package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cgmap.html">shapes.cgmap package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ioports.html">shapes.ioports package</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Library / API</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/modules.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="example1-dpd.html" class="btn btn-neutral float-left" title="Example 1: DL_MESO DPD Workflow for SDS micelles" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="basics.html" class="btn btn-neutral float-right" title="shapes.basics package" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="library-api">
-<h1><strong>Library / API</strong><a class="headerlink" href="#library-api" title="Link to this heading">¶</a></h1>
+<h1><strong>Library / API</strong><a class="headerlink" href="#library-api" title="Link to this heading"></a></h1>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="basics.html">shapes.basics package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.input">shapes.basics.input module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser"><code class="docutils literal notranslate"><span class="pre">InputParser</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.ARGUMENTS"><code class="docutils literal notranslate"><span class="pre">InputParser.ARGUMENTS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.SHAPE_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.SHAPE_ARGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.SMILES_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.SMILES_ARGS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.DENSITIES_ARGS"><code class="docutils literal notranslate"><span class="pre">InputParser.DENSITIES_ARGS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_strings"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_strings</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_ints"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_ints</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.input.InputParser.list_of_abs_ints"><code class="docutils literal notranslate"><span class="pre">InputParser.list_of_abs_ints</span></code></a></li>
@@ -80,18 +135,30 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType"><code class="docutils literal notranslate"><span class="pre">ShapeType</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.name"><code class="docutils literal notranslate"><span class="pre">ShapeType.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.SMILES"><code class="docutils literal notranslate"><span class="pre">ShapeType.SMILES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.RING"><code class="docutils literal notranslate"><span class="pre">ShapeType.RING</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.ROD"><code class="docutils literal notranslate"><span class="pre">ShapeType.ROD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALL"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BALP"><code class="docutils literal notranslate"><span class="pre">ShapeType.BALP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VES"><code class="docutils literal notranslate"><span class="pre">ShapeType.VES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.VESP"><code class="docutils literal notranslate"><span class="pre">ShapeType.VESP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT2"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.LAT3"><code class="docutils literal notranslate"><span class="pre">ShapeType.LAT3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.WAVES"><code class="docutils literal notranslate"><span class="pre">ShapeType.WAVES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.BILAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.BILAYER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MONOLAYER"><code class="docutils literal notranslate"><span class="pre">ShapeType.MONOLAYER</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.MIX"><code class="docutils literal notranslate"><span class="pre">ShapeType.MIX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_smiles"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_smiles</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_ball"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_ball</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_vesicle"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_vesicle</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.can_have_fracs"><code class="docutils literal notranslate"><span class="pre">ShapeType.can_have_fracs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_spherical"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_spherical</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_partially_spherical"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_partially_spherical</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_smiles"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_smiles</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_bilayer"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_bilayer</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_monolayer"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_monolayer</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_pinned"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_pinned</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_lattice"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_lattice</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_dens"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_dens</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_backboned"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_backboned</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_waves"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_waves</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeType.is_rod"><code class="docutils literal notranslate"><span class="pre">ShapeType.is_rod</span></code></a></li>
@@ -102,34 +169,44 @@
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions"><code class="docutils literal notranslate"><span class="pre">ShapeOptions</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.MINIMUM_NMOLS"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.MINIMUM_NMOLS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.MINIMUM_LRING"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.MINIMUM_LRING</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.type"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.sbuff"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.sbuff</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.stype"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.stype</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin_item</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dmin"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dmin</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.cavr"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.cavr</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin_list"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin_list</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin_item"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin_item</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.rmin"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.rmin</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.fill"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.fill</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.nmols"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.nmols</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.lring"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.lring</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.layers"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.layers</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.turns"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.turns</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.density_names"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.density_names</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.dens_range"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.dens_range</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.offset"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.offset</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.ShapeOptions.abs_slv_buff"><code class="docutils literal notranslate"><span class="pre">ShapeOptions.abs_slv_buff</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.id"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.molid"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.molid</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.resnm"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.resnm</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.ids"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.ids</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.names"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.molids"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.molids</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.resnames"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.resnames</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.fracs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.norm_fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.norm_fracs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.cumulative_fracs"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.cumulative_fracs</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.MoleculeOptions.msurf"><code class="docutils literal notranslate"><span class="pre">MoleculeOptions.msurf</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions"><code class="docutils literal notranslate"><span class="pre">LatticeOptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions"><code class="docutils literal notranslate"><span class="pre">LatticeOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatt"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatx"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlaty"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlaty</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.LatticeOptions.nlatz"><code class="docutils literal notranslate"><span class="pre">LatticeOptions.nlatz</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.MembraneOptions"><code class="docutils literal notranslate"><span class="pre">MembraneOptions</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.FlagOptions"><code class="docutils literal notranslate"><span class="pre">FlagOptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.FlagsOptions"><code class="docutils literal notranslate"><span class="pre">FlagsOptions</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.AngleOptions"><code class="docutils literal notranslate"><span class="pre">AngleOptions</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions"><code class="docutils literal notranslate"><span class="pre">InputOptions</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.InputOptions.full_path"><code class="docutils literal notranslate"><span class="pre">InputOptions.full_path</span></code></a></li>
@@ -154,11 +231,17 @@
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.base"><code class="docutils literal notranslate"><span class="pre">OutputOptions.base</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.ext"><code class="docutils literal notranslate"><span class="pre">OutputOptions.ext</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.has_config_prefix"><code class="docutils literal notranslate"><span class="pre">OutputOptions.has_config_prefix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.must_add_suffixes"><code class="docutils literal notranslate"><span class="pre">OutputOptions.must_add_suffixes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_gro"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_gro</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_xyz"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_xyz</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.OutputOptions.is_pdb"><code class="docutils literal notranslate"><span class="pre">OutputOptions.is_pdb</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.DensityOptions"><code class="docutils literal notranslate"><span class="pre">DensityOptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.DensityOptions.names"><code class="docutils literal notranslate"><span class="pre">DensityOptions.names</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.BaseOptions"><code class="docutils literal notranslate"><span class="pre">BaseOptions</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.options.Options"><code class="docutils literal notranslate"><span class="pre">Options</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.options.Options.attributes_are_valid"><code class="docutils literal notranslate"><span class="pre">Options.attributes_are_valid</span></code></a></li>
 </ul>
@@ -173,24 +256,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.defaults">shapes.basics.defaults module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName"><code class="docutils literal notranslate"><span class="pre">ShapeName</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.RING"><code class="docutils literal notranslate"><span class="pre">ShapeName.RING</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.ROD"><code class="docutils literal notranslate"><span class="pre">ShapeName.ROD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.BALL"><code class="docutils literal notranslate"><span class="pre">ShapeName.BALL</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.BALP"><code class="docutils literal notranslate"><span class="pre">ShapeName.BALP</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.VES"><code class="docutils literal notranslate"><span class="pre">ShapeName.VES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.VESP"><code class="docutils literal notranslate"><span class="pre">ShapeName.VESP</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.LAT"><code class="docutils literal notranslate"><span class="pre">ShapeName.LAT</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.LAT2"><code class="docutils literal notranslate"><span class="pre">ShapeName.LAT2</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.LAT3"><code class="docutils literal notranslate"><span class="pre">ShapeName.LAT3</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.SMILES"><code class="docutils literal notranslate"><span class="pre">ShapeName.SMILES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.WAVES"><code class="docutils literal notranslate"><span class="pre">ShapeName.WAVES</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.BILAYER"><code class="docutils literal notranslate"><span class="pre">ShapeName.BILAYER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.MONOLAYER"><code class="docutils literal notranslate"><span class="pre">ShapeName.MONOLAYER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.DENS"><code class="docutils literal notranslate"><span class="pre">ShapeName.DENS</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.ShapeName.MIX"><code class="docutils literal notranslate"><span class="pre">ShapeName.MIX</span></code></a></li>
-</ul>
-</li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill"><code class="docutils literal notranslate"><span class="pre">Fill</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.RINGS0"><code class="docutils literal notranslate"><span class="pre">Fill.RINGS0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Fill.RINGS"><code class="docutils literal notranslate"><span class="pre">Fill.RINGS</span></code></a></li>
@@ -211,9 +276,10 @@
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Shape"><code class="docutils literal notranslate"><span class="pre">Defaults.Shape</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Angle"><code class="docutils literal notranslate"><span class="pre">Defaults.Angle</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Membrane"><code class="docutils literal notranslate"><span class="pre">Defaults.Membrane</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Other"><code class="docutils literal notranslate"><span class="pre">Defaults.Other</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Lattice"><code class="docutils literal notranslate"><span class="pre">Defaults.Lattice</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Flags"><code class="docutils literal notranslate"><span class="pre">Defaults.Flags</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Density"><code class="docutils literal notranslate"><span class="pre">Defaults.Density</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.Defaults.Base"><code class="docutils literal notranslate"><span class="pre">Defaults.Base</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys"><code class="docutils literal notranslate"><span class="pre">SerDesKeys</span></code></a><ul>
@@ -229,12 +295,14 @@
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Angle"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Angle</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.MEMBRANE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.MEMBRANE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Membrane"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Membrane</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.OTHER"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.OTHER</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Other"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Other</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.LATTICE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.LATTICE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Lattice"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Lattice</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.FLAGS"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.FLAGS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Flags"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Flags</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.DENSITY"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.DENSITY</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Density"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Density</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.BASE"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.BASE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.defaults.SerDesKeys.Base"><code class="docutils literal notranslate"><span class="pre">SerDesKeys.Base</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -242,11 +310,6 @@
 <li class="toctree-l2"><a class="reference internal" href="basics.html#module-shapes.basics.utils">shapes.basics.utils module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.LogListener"><code class="docutils literal notranslate"><span class="pre">LogListener</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.LogListener.update"><code class="docutils literal notranslate"><span class="pre">LogListener.update</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.Box"><code class="docutils literal notranslate"><span class="pre">Box</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Box.cbox"><code class="docutils literal notranslate"><span class="pre">Box.cbox</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Box.gbox"><code class="docutils literal notranslate"><span class="pre">Box.gbox</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.WriterHandler"><code class="docutils literal notranslate"><span class="pre">WriterHandler</span></code></a><ul>
@@ -272,6 +335,7 @@
 <li class="toctree-l4"><a class="reference internal" href="basics.html#shapes.basics.utils.Generator.dump_file"><code class="docutils literal notranslate"><span class="pre">Generator.dump_file</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="basics.html#shapes.basics.utils.configure_logging"><code class="docutils literal notranslate"><span class="pre">configure_logging</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -315,6 +379,7 @@
 <li class="toctree-l3"><a class="reference internal" href="designs.html#shapes.designs.protolayer.Layer"><code class="docutils literal notranslate"><span class="pre">Layer</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protolayer.Layer.make"><code class="docutils literal notranslate"><span class="pre">Layer.make</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protolayer.Layer.create_monolayer"><code class="docutils literal notranslate"><span class="pre">Layer.create_monolayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.protolayer.Layer.create_monolayer0"><code class="docutils literal notranslate"><span class="pre">Layer.create_monolayer0</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -355,6 +420,261 @@
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.smiles.Smiles.genBranch"><code class="docutils literal notranslate"><span class="pre">Smiles.genBranch</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.smiles.Smiles.genMolBranch"><code class="docutils literal notranslate"><span class="pre">Smiles.genMolBranch</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="designs.html#shapes.designs.smiles.Smiles.getMolecule"><code class="docutils literal notranslate"><span class="pre">Smiles.getMolecule</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stage.html">shapes.stage package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protoatom">shapes.stage.protoatom module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom"><code class="docutils literal notranslate"><span class="pre">Atom</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.copy"><code class="docutils literal notranslate"><span class="pre">Atom.copy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setIndex"><code class="docutils literal notranslate"><span class="pre">Atom.setIndex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getIndex"><code class="docutils literal notranslate"><span class="pre">Atom.getIndex</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setName"><code class="docutils literal notranslate"><span class="pre">Atom.setName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getName"><code class="docutils literal notranslate"><span class="pre">Atom.getName</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setType"><code class="docutils literal notranslate"><span class="pre">Atom.setType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getType"><code class="docutils literal notranslate"><span class="pre">Atom.getType</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setElems"><code class="docutils literal notranslate"><span class="pre">Atom.setElems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getElems"><code class="docutils literal notranslate"><span class="pre">Atom.getElems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setElemCSL"><code class="docutils literal notranslate"><span class="pre">Atom.setElemCSL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getElemCSL"><code class="docutils literal notranslate"><span class="pre">Atom.getElemCSL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setMassElem"><code class="docutils literal notranslate"><span class="pre">Atom.setMassElem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setMass"><code class="docutils literal notranslate"><span class="pre">Atom.setMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getMass"><code class="docutils literal notranslate"><span class="pre">Atom.getMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setCharge"><code class="docutils literal notranslate"><span class="pre">Atom.setCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getCharge"><code class="docutils literal notranslate"><span class="pre">Atom.getCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setRvec"><code class="docutils literal notranslate"><span class="pre">Atom.setRvec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getRvec"><code class="docutils literal notranslate"><span class="pre">Atom.getRvec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getRvecPBC"><code class="docutils literal notranslate"><span class="pre">Atom.getRvecPBC</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protoatomset">shapes.stage.protoatomset module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet"><code class="docutils literal notranslate"><span class="pre">AtomSet</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.copy"><code class="docutils literal notranslate"><span class="pre">AtomSet.copy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.addItem"><code class="docutils literal notranslate"><span class="pre">AtomSet.addItem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.popItem"><code class="docutils literal notranslate"><span class="pre">AtomSet.popItem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setElemCSL"><code class="docutils literal notranslate"><span class="pre">AtomSet.setElemCSL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setBoneBeg"><code class="docutils literal notranslate"><span class="pre">AtomSet.setBoneBeg</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getBoneBeg"><code class="docutils literal notranslate"><span class="pre">AtomSet.getBoneBeg</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setBoneEnd"><code class="docutils literal notranslate"><span class="pre">AtomSet.setBoneEnd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getBoneEnd"><code class="docutils literal notranslate"><span class="pre">AtomSet.getBoneEnd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setMass"><code class="docutils literal notranslate"><span class="pre">AtomSet.setMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setMassElems"><code class="docutils literal notranslate"><span class="pre">AtomSet.setMassElems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getMass"><code class="docutils literal notranslate"><span class="pre">AtomSet.getMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setCharge"><code class="docutils literal notranslate"><span class="pre">AtomSet.setCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getCharge"><code class="docutils literal notranslate"><span class="pre">AtomSet.getCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.refresh"><code class="docutils literal notranslate"><span class="pre">AtomSet.refresh</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.updateRcom"><code class="docutils literal notranslate"><span class="pre">AtomSet.updateRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRvec"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRvec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRcom"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.updateRcog"><code class="docutils literal notranslate"><span class="pre">AtomSet.updateRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRcog"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.updateRvecs"><code class="docutils literal notranslate"><span class="pre">AtomSet.updateRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRvecs"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRvecBetween"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRvecBetween</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getBoneRvec"><code class="docutils literal notranslate"><span class="pre">AtomSet.getBoneRvec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.moveBy"><code class="docutils literal notranslate"><span class="pre">AtomSet.moveBy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRvecAt"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRvecAt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRcogAt"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRcogAt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRvecForAtom"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRvecForAtom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRvecsForAtoms"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRvecsForAtoms</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecule">shapes.stage.protomolecule module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule"><code class="docutils literal notranslate"><span class="pre">Molecule</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.copy"><code class="docutils literal notranslate"><span class="pre">Molecule.copy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.makeWhole"><code class="docutils literal notranslate"><span class="pre">Molecule.makeWhole</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.unwrapPBC"><code class="docutils literal notranslate"><span class="pre">Molecule.unwrapPBC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.refresh"><code class="docutils literal notranslate"><span class="pre">Molecule.refresh</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.updateRvecs"><code class="docutils literal notranslate"><span class="pre">Molecule.updateRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRvecs"><code class="docutils literal notranslate"><span class="pre">Molecule.getRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.updateRcom"><code class="docutils literal notranslate"><span class="pre">Molecule.updateRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRvec"><code class="docutils literal notranslate"><span class="pre">Molecule.getRvec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRcom"><code class="docutils literal notranslate"><span class="pre">Molecule.getRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.updateRcog"><code class="docutils literal notranslate"><span class="pre">Molecule.updateRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRcog"><code class="docutils literal notranslate"><span class="pre">Molecule.getRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.applyAtomsPBC"><code class="docutils literal notranslate"><span class="pre">Molecule.applyAtomsPBC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneInt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneInt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneExt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneExt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBoneOrderEndToBeg"><code class="docutils literal notranslate"><span class="pre">Molecule.setBoneOrderEndToBeg</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBoneOrderBegToEnd"><code class="docutils literal notranslate"><span class="pre">Molecule.setBoneOrderBegToEnd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBoneOrder"><code class="docutils literal notranslate"><span class="pre">Molecule.setBoneOrder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.revBoneOrder"><code class="docutils literal notranslate"><span class="pre">Molecule.revBoneOrder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneRvecIntToExt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneRvecIntToExt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneRvecExtToInt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneRvecExtToInt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.alignBoneToVec"><code class="docutils literal notranslate"><span class="pre">Molecule.alignBoneToVec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.rotateBoneTo"><code class="docutils literal notranslate"><span class="pre">Molecule.rotateBoneTo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.guessBondsFromDistances"><code class="docutils literal notranslate"><span class="pre">Molecule.guessBondsFromDistances</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.guessBondsFromAtomNames"><code class="docutils literal notranslate"><span class="pre">Molecule.guessBondsFromAtomNames</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.assignBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.assignBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBondDist"><code class="docutils literal notranslate"><span class="pre">Molecule.getBondDist</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setSmlBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.setSmlBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getSmlBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.getSmlBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setSmlAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.setSmlAngles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getSmlAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.getSmlAngles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.getBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setTopBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.setTopBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getTopBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.getTopBonds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.setAngles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.getAngles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setTopAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.setTopAngles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getTopAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.getTopAngles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonesFromSmiles"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonesFromSmiles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonesBnd"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonesBnd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonesAng"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonesAng</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setSmilesTopology"><code class="docutils literal notranslate"><span class="pre">Molecule.setSmilesTopology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getTopology"><code class="docutils literal notranslate"><span class="pre">Molecule.getTopology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.resetAtomNamesFromTop"><code class="docutils literal notranslate"><span class="pre">Molecule.resetAtomNamesFromTop</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.writeITP"><code class="docutils literal notranslate"><span class="pre">Molecule.writeITP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.writeTop2YAML"><code class="docutils literal notranslate"><span class="pre">Molecule.writeTop2YAML</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomoleculeset">shapes.stage.protomoleculeset module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.distArr"><code class="docutils literal notranslate"><span class="pre">distArr</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet"><code class="docutils literal notranslate"><span class="pre">MoleculeSet</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.copy"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.copy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.addItem"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.addItem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setSample"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setSample</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setMass"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setMassElems"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setMassElems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getMass"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setCharge"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getCharge"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.refresh"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.refresh</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRcom"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvec"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcom"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcomPBC"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcomPBC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRcog"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcog"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcogPBC"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcogPBC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcomCls"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcomCls</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getMolRcoms"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getMolRcoms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getMolRcomsArr3"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getMolRcomsArr3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.imagesVecs3"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.imagesVecs3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.imagesVec3"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.imagesVec3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findNeighboursKDT"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findNeighboursKDT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findNeighboursSSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findNeighboursSSD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findNeighbours"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findNeighbours</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findClusters"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findClusters</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRvecs"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvecsRMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvecsRMSD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvecs"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.moveBy"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.moveBy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairComsMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairComsMSD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairComs3RMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairComs3RMSD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairRMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairRMSD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.radialDensities"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.radialDensities</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecularsystem">shapes.stage.protomolecularsystem module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem"><code class="docutils literal notranslate"><span class="pre">MolecularSystem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.copy"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.copy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getNitems"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getNitems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getNspecies"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getNspecies</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getSpecies"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getSpecies</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getMass"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getMass</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.setMassElems"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.setMassElems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getCharge"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getCharge</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.refresh"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.refresh</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.refreshScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.refreshScaled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcom"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcomScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcomScaled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcom"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcomPBC"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcomPBC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcomScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcomScaled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcog"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcogScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcogScaled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcog"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcogPBC"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcogPBC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcogScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcogScaled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRvecs"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRvecs"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRvecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRvecsScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRvecsScaled</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.moveBy"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.moveBy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getDims"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getDims</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.Densities"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.Densities</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.radialDensities"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.radialDensities</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protovector">shapes.stage.protovector module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#example-0">Example 0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#example-1">Example 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#example-2">Example 2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3"><code class="docutils literal notranslate"><span class="pre">Vec3</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.copy"><code class="docutils literal notranslate"><span class="pre">Vec3.copy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.pop"><code class="docutils literal notranslate"><span class="pre">Vec3.pop</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.remove"><code class="docutils literal notranslate"><span class="pre">Vec3.remove</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.append"><code class="docutils literal notranslate"><span class="pre">Vec3.append</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.insert"><code class="docutils literal notranslate"><span class="pre">Vec3.insert</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.extend"><code class="docutils literal notranslate"><span class="pre">Vec3.extend</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.abs"><code class="docutils literal notranslate"><span class="pre">Vec3.abs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.norm"><code class="docutils literal notranslate"><span class="pre">Vec3.norm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.renorm"><code class="docutils literal notranslate"><span class="pre">Vec3.renorm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.unit"><code class="docutils literal notranslate"><span class="pre">Vec3.unit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.vecProd"><code class="docutils literal notranslate"><span class="pre">Vec3.vecProd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.dotProd"><code class="docutils literal notranslate"><span class="pre">Vec3.dotProd</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.cosAngleFrom"><code class="docutils literal notranslate"><span class="pre">Vec3.cosAngleFrom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.angleFrom"><code class="docutils literal notranslate"><span class="pre">Vec3.angleFrom</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.arr3"><code class="docutils literal notranslate"><span class="pre">Vec3.arr3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.arr3alignedTo"><code class="docutils literal notranslate"><span class="pre">Vec3.arr3alignedTo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.vec3alignedTo"><code class="docutils literal notranslate"><span class="pre">Vec3.vec3alignedTo</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.getMatrixAligningTo"><code class="docutils literal notranslate"><span class="pre">Vec3.getMatrixAligningTo</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cgmap.html">shapes.cgmap package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cgmap.html#module-shapes.cgmap.coarse_grainer">shapes.cgmap.coarse_grainer module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer"><code class="docutils literal notranslate"><span class="pre">CoarseGrainer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.coarse_grain_trajectory"><code class="docutils literal notranslate"><span class="pre">CoarseGrainer.coarse_grain_trajectory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.coarse_grain_structure"><code class="docutils literal notranslate"><span class="pre">CoarseGrainer.coarse_grain_structure</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.create_cg_system"><code class="docutils literal notranslate"><span class="pre">CoarseGrainer.create_cg_system</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.set_cgmol_elems"><code class="docutils literal notranslate"><span class="pre">CoarseGrainer.set_cgmol_elems</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.coarse_grainer.CoarseGrainer.water_cg_molset"><code class="docutils literal notranslate"><span class="pre">CoarseGrainer.water_cg_molset</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cgmap.html#module-shapes.cgmap.molecule_mapper">shapes.cgmap.molecule_mapper module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.from_file"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.from_file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_bead_info"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_bead_info</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_bonds_for_bead"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_bonds_for_bead</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.is_valid_residue"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.is_valid_residue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_beads_for_residue"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_beads_for_residue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_angles_for_bead"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_angles_for_bead</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_bonded_beads"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_bonded_beads</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_all_residues"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_all_residues</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_bead_types"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_bead_types</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.get_bead_names"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.get_bead_names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.molecule_mapper.MoleculeMapper.save_to_file"><code class="docutils literal notranslate"><span class="pre">MoleculeMapper.save_to_file</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cgmap.html#module-shapes.cgmap.martini_converter">shapes.cgmap.martini_converter module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cgmap.html#shapes.cgmap.martini_converter.MartiniMapConverter"><code class="docutils literal notranslate"><span class="pre">MartiniMapConverter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.martini_converter.MartiniMapConverter.from_file"><code class="docutils literal notranslate"><span class="pre">MartiniMapConverter.from_file</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.martini_converter.MartiniMapConverter.parse_map_str"><code class="docutils literal notranslate"><span class="pre">MartiniMapConverter.parse_map_str</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.martini_converter.MartiniMapConverter.sort_beads_as_martini"><code class="docutils literal notranslate"><span class="pre">MartiniMapConverter.sort_beads_as_martini</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.martini_converter.MartiniMapConverter.update_from_itp"><code class="docutils literal notranslate"><span class="pre">MartiniMapConverter.update_from_itp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="cgmap.html#shapes.cgmap.martini_converter.MartiniMapConverter.to_dict"><code class="docutils literal notranslate"><span class="pre">MartiniMapConverter.to_dict</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -405,13 +725,32 @@
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.alpha"><code class="docutils literal notranslate"><span class="pre">CellParameters.alpha</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.beta"><code class="docutils literal notranslate"><span class="pre">CellParameters.beta</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.gamma"><code class="docutils literal notranslate"><span class="pre">CellParameters.gamma</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.time"><code class="docutils literal notranslate"><span class="pre">CellParameters.time</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.populated"><code class="docutils literal notranslate"><span class="pre">CellParameters.populated</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.stime"><code class="docutils literal notranslate"><span class="pre">CellParameters.stime</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.validate"><code class="docutils literal notranslate"><span class="pre">CellParameters.validate</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.get_dimensions"><code class="docutils literal notranslate"><span class="pre">CellParameters.get_dimensions</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.get_angles"><code class="docutils literal notranslate"><span class="pre">CellParameters.get_angles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_rectangular"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_rectangular</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.get_time"><code class="docutils literal notranslate"><span class="pre">CellParameters.get_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.hbox_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.hbox_vec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.hbox_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.hbox_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.matrix_vecs"><code class="docutils literal notranslate"><span class="pre">CellParameters.matrix_vecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.matrix_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.matrix_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.max_cube_box"><code class="docutils literal notranslate"><span class="pre">CellParameters.max_cube_box</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_from_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_from_vec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_from_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_from_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_vec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_from_vec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_from_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_from_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angles"><code class="docutils literal notranslate"><span class="pre">CellParameters.angles</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_vec"><code class="docutils literal notranslate"><span class="pre">CellParameters.angles_vec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angles_nda"><code class="docutils literal notranslate"><span class="pre">CellParameters.angles_nda</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.dims_nonzero"><code class="docutils literal notranslate"><span class="pre">CellParameters.dims_nonzero</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.angs_nonzero"><code class="docutils literal notranslate"><span class="pre">CellParameters.angs_nonzero</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_proper"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_proper</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.is_orthorhombic"><code class="docutils literal notranslate"><span class="pre">CellParameters.is_orthorhombic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.sim_time"><code class="docutils literal notranslate"><span class="pre">CellParameters.sim_time</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.volume"><code class="docutils literal notranslate"><span class="pre">CellParameters.volume</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.from_P1_vecs"><code class="docutils literal notranslate"><span class="pre">CellParameters.from_P1_vecs</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.from_matrix"><code class="docutils literal notranslate"><span class="pre">CellParameters.from_matrix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.to_matrix"><code class="docutils literal notranslate"><span class="pre">CellParameters.to_matrix</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.to_dict"><code class="docutils literal notranslate"><span class="pre">CellParameters.to_dict</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.CellParameters.from_dict"><code class="docutils literal notranslate"><span class="pre">CellParameters.from_dict</span></code></a></li>
 </ul>
@@ -428,6 +767,14 @@
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.Frame.print_frame_details"><code class="docutils literal notranslate"><span class="pre">Frame.print_frame_details</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.Frame.to_dict"><code class="docutils literal notranslate"><span class="pre">Frame.to_dict</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.Frame.from_dict"><code class="docutils literal notranslate"><span class="pre">Frame.from_dict</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.FrameMolSys"><code class="docutils literal notranslate"><span class="pre">FrameMolSys</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.FrameMolSys.frame"><code class="docutils literal notranslate"><span class="pre">FrameMolSys.frame</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.FrameMolSys.molsys"><code class="docutils literal notranslate"><span class="pre">FrameMolSys.molsys</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.FrameMolSys.molsys_shift_flag"><code class="docutils literal notranslate"><span class="pre">FrameMolSys.molsys_shift_flag</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.FrameMolSys.rnames"><code class="docutils literal notranslate"><span class="pre">FrameMolSys.rnames</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.FrameMolSys.update_molsys"><code class="docutils literal notranslate"><span class="pre">FrameMolSys.update_molsys</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="ioports.html#shapes.ioports.ioframe.DCDFrame"><code class="docutils literal notranslate"><span class="pre">DCDFrame</span></code></a><ul>
@@ -588,266 +935,36 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="stage.html">stage package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protoatom">shapes.stage.protoatom module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom"><code class="docutils literal notranslate"><span class="pre">Atom</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.copy"><code class="docutils literal notranslate"><span class="pre">Atom.copy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setIndex"><code class="docutils literal notranslate"><span class="pre">Atom.setIndex</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getIndex"><code class="docutils literal notranslate"><span class="pre">Atom.getIndex</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setName"><code class="docutils literal notranslate"><span class="pre">Atom.setName</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getName"><code class="docutils literal notranslate"><span class="pre">Atom.getName</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setType"><code class="docutils literal notranslate"><span class="pre">Atom.setType</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getType"><code class="docutils literal notranslate"><span class="pre">Atom.getType</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setMassElem"><code class="docutils literal notranslate"><span class="pre">Atom.setMassElem</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setMass"><code class="docutils literal notranslate"><span class="pre">Atom.setMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getMass"><code class="docutils literal notranslate"><span class="pre">Atom.getMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setCharge"><code class="docutils literal notranslate"><span class="pre">Atom.setCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getCharge"><code class="docutils literal notranslate"><span class="pre">Atom.getCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.setRvec"><code class="docutils literal notranslate"><span class="pre">Atom.setRvec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getRvec"><code class="docutils literal notranslate"><span class="pre">Atom.getRvec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatom.Atom.getRvecPBC"><code class="docutils literal notranslate"><span class="pre">Atom.getRvecPBC</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protoatomset">shapes.stage.protoatomset module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet"><code class="docutils literal notranslate"><span class="pre">AtomSet</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.copy"><code class="docutils literal notranslate"><span class="pre">AtomSet.copy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.addItem"><code class="docutils literal notranslate"><span class="pre">AtomSet.addItem</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.popItem"><code class="docutils literal notranslate"><span class="pre">AtomSet.popItem</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setBoneBeg"><code class="docutils literal notranslate"><span class="pre">AtomSet.setBoneBeg</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getBoneBeg"><code class="docutils literal notranslate"><span class="pre">AtomSet.getBoneBeg</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setBoneEnd"><code class="docutils literal notranslate"><span class="pre">AtomSet.setBoneEnd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getBoneEnd"><code class="docutils literal notranslate"><span class="pre">AtomSet.getBoneEnd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setMass"><code class="docutils literal notranslate"><span class="pre">AtomSet.setMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setMassElems"><code class="docutils literal notranslate"><span class="pre">AtomSet.setMassElems</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getMass"><code class="docutils literal notranslate"><span class="pre">AtomSet.getMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setCharge"><code class="docutils literal notranslate"><span class="pre">AtomSet.setCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getCharge"><code class="docutils literal notranslate"><span class="pre">AtomSet.getCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.refresh"><code class="docutils literal notranslate"><span class="pre">AtomSet.refresh</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.updateRcom"><code class="docutils literal notranslate"><span class="pre">AtomSet.updateRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRvec"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRvec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRcom"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.updateRcog"><code class="docutils literal notranslate"><span class="pre">AtomSet.updateRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRcog"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.updateRvecs"><code class="docutils literal notranslate"><span class="pre">AtomSet.updateRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRvecs"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getRvecBetween"><code class="docutils literal notranslate"><span class="pre">AtomSet.getRvecBetween</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.getBoneRvec"><code class="docutils literal notranslate"><span class="pre">AtomSet.getBoneRvec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.moveBy"><code class="docutils literal notranslate"><span class="pre">AtomSet.moveBy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRvecAt"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRvecAt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRcogAt"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRcogAt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRvecForAtom"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRvecForAtom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protoatomset.AtomSet.setRvecsForAtoms"><code class="docutils literal notranslate"><span class="pre">AtomSet.setRvecsForAtoms</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecule">shapes.stage.protomolecule module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule"><code class="docutils literal notranslate"><span class="pre">Molecule</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.copy"><code class="docutils literal notranslate"><span class="pre">Molecule.copy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.refresh"><code class="docutils literal notranslate"><span class="pre">Molecule.refresh</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.updateRcom"><code class="docutils literal notranslate"><span class="pre">Molecule.updateRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRvec"><code class="docutils literal notranslate"><span class="pre">Molecule.getRvec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRcom"><code class="docutils literal notranslate"><span class="pre">Molecule.getRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.updateRcog"><code class="docutils literal notranslate"><span class="pre">Molecule.updateRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRcog"><code class="docutils literal notranslate"><span class="pre">Molecule.getRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.updateRvecs"><code class="docutils literal notranslate"><span class="pre">Molecule.updateRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getRvecs"><code class="docutils literal notranslate"><span class="pre">Molecule.getRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.applyPBC"><code class="docutils literal notranslate"><span class="pre">Molecule.applyPBC</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneInt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneInt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneExt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneExt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBoneOrderEndToBeg"><code class="docutils literal notranslate"><span class="pre">Molecule.setBoneOrderEndToBeg</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBoneOrderBegToEnd"><code class="docutils literal notranslate"><span class="pre">Molecule.setBoneOrderBegToEnd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBoneOrder"><code class="docutils literal notranslate"><span class="pre">Molecule.setBoneOrder</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.revBoneOrder"><code class="docutils literal notranslate"><span class="pre">Molecule.revBoneOrder</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneRvecIntToExt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneRvecIntToExt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBoneRvecExtToInt"><code class="docutils literal notranslate"><span class="pre">Molecule.getBoneRvecExtToInt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.alignBoneToVec"><code class="docutils literal notranslate"><span class="pre">Molecule.alignBoneToVec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.rotateBoneTo"><code class="docutils literal notranslate"><span class="pre">Molecule.rotateBoneTo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.guessBondsFromDistances"><code class="docutils literal notranslate"><span class="pre">Molecule.guessBondsFromDistances</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.guessBondsFromAtomNames"><code class="docutils literal notranslate"><span class="pre">Molecule.guessBondsFromAtomNames</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.assignBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.assignBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBondDist"><code class="docutils literal notranslate"><span class="pre">Molecule.getBondDist</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setSmlBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.setSmlBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getSmlBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.getSmlBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setSmlAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.setSmlAngles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getSmlAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.getSmlAngles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.getBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setTopBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.setTopBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getTopBonds"><code class="docutils literal notranslate"><span class="pre">Molecule.getTopBonds</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.setAngles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.getAngles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setTopAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.setTopAngles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getTopAngles"><code class="docutils literal notranslate"><span class="pre">Molecule.getTopAngles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonesFromSmiles"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonesFromSmiles</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonesBnd"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonesBnd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setBonesAng"><code class="docutils literal notranslate"><span class="pre">Molecule.setBonesAng</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.setSmilesTopology"><code class="docutils literal notranslate"><span class="pre">Molecule.setSmilesTopology</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.getTopology"><code class="docutils literal notranslate"><span class="pre">Molecule.getTopology</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.resetAtomNamesFromTop"><code class="docutils literal notranslate"><span class="pre">Molecule.resetAtomNamesFromTop</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.writeITP"><code class="docutils literal notranslate"><span class="pre">Molecule.writeITP</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecule.Molecule.writeTop2YAML"><code class="docutils literal notranslate"><span class="pre">Molecule.writeTop2YAML</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomoleculeset">shapes.stage.protomoleculeset module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet"><code class="docutils literal notranslate"><span class="pre">MoleculeSet</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.addItem"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.addItem</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setSample"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setSample</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setMass"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setMassElems"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setMassElems</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getMass"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.setCharge"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.setCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getCharge"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.refresh"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.refresh</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRcom"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvec"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcom"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcomPBC"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcomPBC</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRcog"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcog"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcogPBC"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcogPBC</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRcomCls"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRcomCls</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findNeighbours"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findNeighbours</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.findClusters"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.findClusters</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.updateRvecs"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.updateRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvecsRMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvecsRMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.getRvecs"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.getRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.moveBy"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.moveBy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairComsMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairComsMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairComs3RMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairComs3RMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.pairRMSD"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.pairRMSD</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomoleculeset.MoleculeSet.radialDensities"><code class="docutils literal notranslate"><span class="pre">MoleculeSet.radialDensities</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protomolecularsystem">shapes.stage.protomolecularsystem module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem"><code class="docutils literal notranslate"><span class="pre">MolecularSystem</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getNitems"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getNitems</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getNspecies"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getNspecies</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getSpecies"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getSpecies</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getMass"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getMass</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.setMassElems"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.setMassElems</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getCharge"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getCharge</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.refresh"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.refresh</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.refreshScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.refreshScaled</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcom"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcomScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcomScaled</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcom"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcomPBC"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcomPBC</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcomScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcomScaled</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcog"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRcogScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRcogScaled</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcog"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcog</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcogPBC"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcogPBC</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRcogScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRcogScaled</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.updateRvecs"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.updateRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRvecs"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRvecs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getRvecsScaled"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getRvecsScaled</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.moveBy"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.moveBy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.getDims"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.getDims</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protomolecularsystem.MolecularSystem.radialDensities"><code class="docutils literal notranslate"><span class="pre">MolecularSystem.radialDensities</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="stage.html#module-shapes.stage.protovector">stage.protovector module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#example-0">Example 0</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#example-1">Example 1</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#example-2">Example 2</a></li>
-<li class="toctree-l3"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3"><code class="docutils literal notranslate"><span class="pre">Vec3</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.copy"><code class="docutils literal notranslate"><span class="pre">Vec3.copy</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.pop"><code class="docutils literal notranslate"><span class="pre">Vec3.pop</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.remove"><code class="docutils literal notranslate"><span class="pre">Vec3.remove</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.append"><code class="docutils literal notranslate"><span class="pre">Vec3.append</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.insert"><code class="docutils literal notranslate"><span class="pre">Vec3.insert</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.extend"><code class="docutils literal notranslate"><span class="pre">Vec3.extend</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.abs"><code class="docutils literal notranslate"><span class="pre">Vec3.abs</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.norm"><code class="docutils literal notranslate"><span class="pre">Vec3.norm</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.renorm"><code class="docutils literal notranslate"><span class="pre">Vec3.renorm</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.unit"><code class="docutils literal notranslate"><span class="pre">Vec3.unit</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.vecProd"><code class="docutils literal notranslate"><span class="pre">Vec3.vecProd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.dotProd"><code class="docutils literal notranslate"><span class="pre">Vec3.dotProd</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.cosAngleFrom"><code class="docutils literal notranslate"><span class="pre">Vec3.cosAngleFrom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.angleFrom"><code class="docutils literal notranslate"><span class="pre">Vec3.angleFrom</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.arr3"><code class="docutils literal notranslate"><span class="pre">Vec3.arr3</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.arr3alignedTo"><code class="docutils literal notranslate"><span class="pre">Vec3.arr3alignedTo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.vec3alignedTo"><code class="docutils literal notranslate"><span class="pre">Vec3.vec3alignedTo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="stage.html#shapes.stage.protovector.Vec3.getMatrixAligningTo"><code class="docutils literal notranslate"><span class="pre">Vec3.getMatrixAligningTo</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 </div>
 </section>
 
 
-            <div class="clearer"></div>
+           </div>
           </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-  <div>
-    <h4>Previous topic</h4>
-    <p class="topless"><a href="example3.html"
-                          title="previous chapter"><strong>Example 3: mixed SDS-CTAB</strong></a></p>
+    </section>
   </div>
-  <div>
-    <h4>Next topic</h4>
-    <p class="topless"><a href="basics.html"
-                          title="next chapter">shapes.basics package</a></p>
-  </div>
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/modules.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="basics.html" title="shapes.basics package"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="example3.html" title="Example 3: mixed SDS-CTAB"
-             >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Library / API</strong></a></li> 
-      </ul>
-    </div>
-    <div class="footer" role="contentinfo">
-    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
-    </div>
-  </body>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
 </html>

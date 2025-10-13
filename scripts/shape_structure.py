@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 
-# This software is provided under The Modified BSD-3-Clause License (Consistent with Python 3 licenses).
-# Refer to and abide by the Copyright detailed in LICENSE file found in the root directory of the library!
+# This software is provided under The Modified BSD-3-Clause License (Consistent with 
+# Python 3 licenses).
+# Refer to and abide by the Copyright detailed in LICENSE file found in the root 
+# directory of the library!
 
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.1.7 (beta)                #
+#               ver. 0.2.2 (beta)                #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 #  Contrib: MSc Mariam Demir (c) Oct - Dec 2023  #
@@ -27,17 +29,21 @@
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.3 (Beta)"
 
 # TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
+# TODO: CamelNames for Classes, camelNames for functions/methods & variables 
+# (where meaningful)
 # TODO: hint on method/function return data type(s), same for the interface arguments
 # TODO: one empty line between functions/methods & groups of interrelated imports
 # TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of Class/method/function/module
+# TODO: classes and (lengthy) methods/functions must finish with a closing comment: 
+# '# end of <its name>'
+# TODO: meaningful DocStrings right after the definition (def) of 
+# Class/method/function/module
 # TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by developer's initials as follows:
+# TODO: insightful, especially lengthy, comments must be prefixed by developer's 
+# initials as follows:
 
 import os
 import sys
@@ -51,9 +57,9 @@ from shapes.basics.utils import Generator, LogListener, configure_logging
 print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
-print("#               ver. 0.2.0 (beta)                #")
+print("#               ver. 0.2.2 (beta)                #")
 print("#                                                #")
-print("#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #")
+print("#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
 print("#                                                #")
 print("##################################################\n")
@@ -83,10 +89,11 @@ def main(argv: list[str] = sys.argv):
 
     ##### - ARGUMENTS ANALYSIS - START
     # AB: retain the sign only in options.shape.slv_buff
-    # options.shape.abs_slv_buff = abs(options.shape.slv_buff) # nm - rescale for Angstroems!
+    # options.shape.abs_slv_buff = abs(options.shape.slv_buff) 
+    # nm - rescale for Angstroems!
 
     if (
-        options.shape.type.is_ball
+        options.shape.stype.is_ball
         and options.shape.fill is not Fill.RINGS0
     ):
         if options.shape.fill is Fill.RINGS:
@@ -101,21 +108,21 @@ def main(argv: list[str] = sys.argv):
                 "covering its surface uniformly - option '--fill=fibo' "
                 "(Fibonacci spiral) ..."
             )
-        if options.shape.cavr < 0.5:
+        if options.shape.rmin < 0.5:
             logger.debug(
-                f"Generating a 'ball' of radius Rmin = {options.shape.cavr} "
+                f"Generating a 'ball' of radius Rmin = {options.shape.rmin} "
                 f" < 0.5 nm ..."
             )
     logger.info(
         f"Check globals & defaults:\n"
         f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
         f"BUFF = {options.shape.abs_slv_buff}, DMIN = {options.shape.dmin}, "
-        f"RMIN = {options.shape.cavr},\n"
+        f"RMIN = {options.shape.rmin},\n"
     )
     logger.info(
-        f"Requested molecule names and ids: { options.molecule.names} -> "
-        f"{options.molecule.resnm} & {options.molecule.ids} -> "
-        f"{options.molecule.id}\n"
+        f"Requested molecule names and ids: { options.molecule.resnames} -> "
+        f"{options.molecule.resnm} & {options.molecule.molids} -> "
+        f"{options.molecule.molid}\n"
     )
     logger.info(
         f"Requested shape 'bone' indices: {options.molecule.mint} ... "
@@ -133,10 +140,10 @@ def main(argv: list[str] = sys.argv):
         f"Using Dmin = {options.shape.dmin} for min separation between heavy atoms"
     )
     logger.info(
-        f"Using Rmin = {options.shape.cavr} for target internal radius (if applicable)"
+        f"Using Rmin = {options.shape.rmin} for target internal radius (if applicable)"
     )
     logger.info(
-        f"Using Rbuf = {options.shape.slv_buff} for solvation buffer\n"
+        f"Using Rbuf = {options.shape.sbuff} for solvation buffer\n"
     )
     logger.info(
         f"Doing: input '{options.input.file}' => output '{options.output.file}'\n"

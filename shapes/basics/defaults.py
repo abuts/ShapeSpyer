@@ -1,5 +1,4 @@
 from enum import Enum, auto
-from typing import Union
 
 
 class Fill(Enum):
@@ -10,11 +9,17 @@ class Fill(Enum):
     FIBO = auto()
     MESH = auto()
 
+    def __str__(self) -> str:
+        return self.name.lower()
+
 
 class ShapeOrigin(Enum):
     COG = auto()
     COM = auto()
     COB = auto()
+
+    def __str__(self) -> str:
+        return self.name.lower()
 
 
 class Defaults:
@@ -25,6 +30,8 @@ class Defaults:
         EXT = ".gro"
         BOX = None
         IS_BASE = False
+        IS_CELL = False
+        IS_WAVES = False
 
     class Output:
         PATH = "."
@@ -46,16 +53,17 @@ class Defaults:
         NPICK = 1
 
     class Shape:
-        TYPE = "SMILES"
-        CAVR = 0.25
+        STYPE = "SMILES"
+        DMIN = 0.5
+        RMIN = 0.25
         LRING = 0
         TURNS = 0
         NMOLS = 0
-        LAYERS: list[Union[int, float]] = [1, 1.0, 1.0]
+        LAYERS: list[int | float] = [1, 1.0, 1.0]
         NSTEP = 0
         FILL = Fill.RINGS0
-        ORIGIN = ShapeOrigin.COG
         OFFSET: list[float] = []
+        SBUFF = 1.0
 
     class Angle:
         ALPHA = 0.0
@@ -65,27 +73,20 @@ class Defaults:
         NSIDE = 10
         ZSEP = 0.0
 
-    class Other:
-        MIN_DIST = 0.5
-        SLV_BUFF = 1.0
-        NLATT = 0
-        NLATX = 0
-        NLATY = 0
-        NLATZ = 0
-        LDPD = 0.1
+    class Lattice:
+        NLATT = [0, 0, 0]
 
     class Flags:
         FXZ = False
         REV = False
-        PIN = False
-        WAV = False
         ALIGNZ = False
-        SMILES = False
-        INPBOX = False
-        RANDOM = False
 
     class Density:
         NAMES = ["NONE"]
+
+    class Base:
+        LDPD = 0.1
+        ORIGIN = ShapeOrigin.COG
 
 
 VALIDATED_OPTIONS_FILE_NAME = "input-dump.yaml"
@@ -109,13 +110,12 @@ class SerDesKeys:
         FILE = "file"
         BASE = "base"
         EXT = "ext"
-        IS_BASE = "isbase"
 
     MOLECULE = "molecule"
 
     class Molecule:
         RESNM = "resnm"
-        NAMES = "names"
+        RESNAMES = "resnames"
         MINT = "mint"
         MEXT = "mext"
         FRACS = "fracs"
@@ -125,15 +125,16 @@ class SerDesKeys:
     SHAPE = "shape"
 
     class Shape:
-        TYPE = "type"
-        CAVR = "radius"
+        STYPE = "stype"
+        DMIN = "dmin"
+        RMIN = "rmin"
         LRING = "lring"
         TURNS = "turns"
         NMOLS = "nmols"
         LAYERS = "layers"
         FILL = "fill"
-        ORIGIN = "origin"
         OFFSET = "offset"
+        SBUFF = "sbuff"
 
     ANGLE = "angle"
 
@@ -147,16 +148,10 @@ class SerDesKeys:
         NSIDE = "nside"
         ZSEP = "zsep"
 
-    OTHER = "other"
+    LATTICE = "lattice"
 
-    class Other:
-        MIN_DIST = "minDist"
-        SLV_BUFF = "slvBuff"
+    class Lattice:
         NLATT = "nlatt"
-        NLATX = "nlatx"
-        NLATY = "nlaty"
-        NLATZ = "nlatz"
-        LDPD = "ldpd"
 
     FLAGS = "flags"
 
@@ -174,6 +169,12 @@ class SerDesKeys:
 
     class Density:
         NAMES = "names"
+
+    BASE = "base"
+
+    class Base:
+        LDPD = "ldpd"
+        ORIGIN = "origin"
 
 
 SXYZ = ".xyz"

@@ -1,6 +1,4 @@
 import os
-from typing import List
-
 import pytest
 
 from shapes.basics.defaults import Fill, ShapeOrigin
@@ -11,22 +9,22 @@ from shapes.basics.utils import WriterHandler
 @pytest.fixture
 def options() -> Options:
     opts = Options()
-    opts.molecule.names = ["SDS", "DPD"]
-    opts.shape.type = "ves"
+    opts.molecule.resnames = ["SDS", "DPD"]
+    opts.shape.stype = "ves"
     opts.molecule.mint = [0, 1]
     opts.molecule.mext = [3, 4]
     opts.shape.layers = 2
     opts.molecule.fracs = [[3.0, 4.0], [5.0, 6.0]]
     opts.shape.dmin = 0.9876
-    opts.shape.slv_buff = -0.5
+    opts.shape.sbuff = -0.5
     opts.shape.lring = 16
     opts.shape.turns = 12
     opts.angle.alpha = 3
     opts.angle.theta = -4
-    opts.flag.fxz = True
-    opts.flag.rev = True
-    opts.flag.alignz = True
-    opts.shape.origin = ShapeOrigin.COM
+    opts.flags.fxz = True
+    opts.flags.rev = True
+    opts.flags.alignz = True
+    opts.base.origin = ShapeOrigin.COM
     opts.shape.offset = [3.14, 0.123456, 12]
     return opts
 
@@ -39,6 +37,7 @@ def wh(options: Options) -> WriterHandler:
 class TestWriterHandler:
     def test_default_suffixes(self) -> None:
         def_options = Options()
+        def_options.shape.stype = "ring"
         tbase = def_options.output.base
         # AB: the convention for '_lr' and '_cr' suffixes changed!
         #tsfx = "_ANY_ring_lr3"
@@ -77,11 +76,11 @@ class TestWriterHandler:
     def test_frc_suffix(
         self,
         options: Options,
-        frc: List[List[float]],
+        frc: list[list[float]],
         frc_sfx: str,
     ) -> None:
         npick = max([len(frcs) for frcs in frc])
-        options.molecule.ids = [i for i in range(npick)]
+        options.molecule.molids = [i for i in range(npick)]
         options.molecule.fracs = frc
 
         wh = WriterHandler(options)
@@ -97,20 +96,20 @@ class TestWriterHandler:
 
     def test_additional_cavr_suffix(self, options: Options) -> None:
         # crA suffix is only applied when Fill is not ring(0) or fibo
-        options.shape.type = "ring"
+        options.shape.stype = "ring"
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_cr61.3A"
-        wh.update_cavr_suffix(6.13, options.shape.cavr)
+        wh.update_cavr_suffix(6.13, options.shape.rmin)
 
         assert sfx in wh.dfout
 
-        options.shape.type = "ring"
+        options.shape.stype = "ring"
         options.shape.fill = Fill.RINGS0
         options.shape.lring = 15
         wh = WriterHandler(options)
         sfx = "ring_lr15_cr23.58A"
-        wh.update_cavr_suffix(23.58, options.shape.cavr)
+        wh.update_cavr_suffix(23.58, options.shape.rmin)
 
         assert sfx in wh.dfout
 
@@ -119,12 +118,12 @@ class TestWriterHandler:
     ) -> None:
         # crA suffix is only applied when Fill is not ring(0) or fibo
         # crA suffix is modified only if it stands right after shape_type
-        options.shape.type = "ring"
+        options.shape.stype = "ring"
         options.shape.fill = Fill.MESH
         wh = WriterHandler(options)
         sfx = "ring_nmr123_cr61.3A"
 
-        wh.update_cavr_suffix(6.13, options.shape.cavr)
+        wh.update_cavr_suffix(6.13, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
@@ -133,49 +132,49 @@ class TestWriterHandler:
         # AB: i.e. excluding 'bilayer', 'monolayer' and 'lattice'
         # AB: 'fill' option is only available for purely spherical structures
         # AB: 'fill' is set to 'MESH' for 'waves' independent of user input
-        options.shape.type = "ves"
+        options.shape.stype = "ves"
         #options.shape.layers = 2
         options.shape.fill = Fill.FIBO  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ves_nmf123_cr25.15A"
         # sfx = "ves_nmf123_fibo_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_cavr_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
 
-        options.shape.type = "ball"
+        options.shape.stype = "ball"
         #options.shape.layers = 1
         options.shape.fill = Fill.RINGS  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ball_nmx123_ml2_cr25.15A"
         #sfx = "ball_nmr123_rings_ml2_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_cavr_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
 
-        options.shape.type = "ball"
+        options.shape.stype = "ball"
         options.shape.layers = 1
         options.shape.fill = Fill.RINGS  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ball_nmx123_lr16_cr25.15A"
         # sfx = "ball_nmr123_rings_lr16_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_cavr_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout
 
-        options.shape.type = "ball"
+        options.shape.stype = "ball"
         options.shape.layers = 1
         options.shape.fill = Fill.RINGS0  # Fill.MESH
         wh = WriterHandler(options)
         sfx = "ball_nmr123_lr16_cr25.15A"
 
-        wh.update_cavr_suffix(2.515, options.shape.cavr)
+        wh.update_cavr_suffix(2.515, options.shape.rmin)
         wh.update_nmr_suffix(123)
 
         assert sfx in wh.dfout

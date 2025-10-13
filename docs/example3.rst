@@ -1,14 +1,14 @@
-.. _SDS-CTAB:
+.. _GMX_SDS-CTAB_Mix:
 
-**Example 3: mixed SDS-CTAB**
-=============================
+**Example 3: GROMACS Workflow for SDS-CTAB mix**
+================================================
 
-First, change to ``shapespyer/examples/SDS-CTAB``. 
+First, change to ``shapespyer/examples/GMX_SDS-CTAB_Mix``. 
 If starting from ``shapespyer/examples``:
 
 .. code-block:: text
 
-  $ cd SDS-CTAB
+  $ cd examples/GMX_SDS-CTAB_Mix
   $ ls inp
   config_smiles_SDS-C10TAB.gro  smiles_SDS-CTA10.sml
 

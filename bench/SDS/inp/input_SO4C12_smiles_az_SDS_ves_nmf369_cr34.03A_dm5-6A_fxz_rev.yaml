@@ -1,22 +1,26 @@
 angle:
   alpha: 0.0
   theta: 0.0
+base:
+  ldpd: 0.1
+  origin: cog
 density:
   names:
   - NONE
 flags:
   alignz: false
   fxz: true
-  inpbox: false
-  pin: false
   rev: true
-  smiles: false
-  wav: false
 input:
   base: SO4C12_smiles_az
   ext: .gro
   file: SO4C12_smiles_az.gro
   path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
 membrane:
   nside: 10
   zsep: 0.0
@@ -24,29 +28,19 @@ molecule:
   fracs: []
   mext: []
   mint: []
-  molid: 1
   molids:
   - 1
-  names:
+  resnames:
   - SDS
-  resnm: SDS
-other:
-  ldpd: 0.1
-  minDist:
-  - 0.5
-  - 0.6
-  nlatt: 0
-  nlatx: 0
-  nlaty: 0
-  nlatz: 0
-  slvBuff: 1.0
 output:
   base: YAML_SO4C12_smiles_az
   ext: .gro
   file: null
-  isbase: true
   path: .
 shape:
+  dmin:
+  - 0.5
+  - 0.6
   fill: fibo
   layers:
   - 2
@@ -55,9 +49,9 @@ shape:
   lring: 0
   nmols: 62
   offset: []
-  origin: cog
-  radius:
+  rmin:
   - 1.274
   - 3.4033
+  sbuff: 1.0
+  stype: ves
   turns: 0
-  type: ves

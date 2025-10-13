@@ -77,14 +77,14 @@ class Structure(BaseItem, Options):
     @property
     def layers(self):
         # At the moment is_spherical == is layered
-        if not self.shape.type.is_spherical:
-            raise KeyError(f"Layers are not available for Shape {self.shape.type}")
+        if not self.shape.stype.is_spherical:
+            raise KeyError(f"Layers are not available for Shape {self.shape.stype}")
         return self._layers
 
     def assemble(self):
         generator = Generator(self)
 
-        self.molecule.names = [component.name for component in self.components]
+        self.molecule.resnames = [component.name for component in self.components]
         self.shape.layers.quantity = len(self.layers)
         fracs = []
         for layer in self.layers:

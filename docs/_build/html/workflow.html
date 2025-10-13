@@ -1,54 +1,107 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="./">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
-    <title>Workflow &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3ee1c6c6" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=0499e64e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="shape" href="shape.html" />
-    <link rel="prev" title="Introduction" href="intro.html" /> 
-  </head><body>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="shape.html" title="shape"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="intro.html" title="Introduction"
-             accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Workflow</strong></a></li> 
-      </ul>
-    </div>  
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Workflow</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#simulation-setup">Simulation setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#generating-the-initial-structure-with-shape">Generating the initial structure with <strong>shape</strong></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-small-ionic-species-and-water">Adding small ionic species and water</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#equilibration-stage">Equilibration stage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#post-processing-analyses">Post-processing / analyses</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>Workflow</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/workflow.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="shape.html" class="btn btn-neutral float-right" title="shape" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="workflow">
-<h1><strong>Workflow</strong><a class="headerlink" href="#workflow" title="Link to this heading">¶</a></h1>
+<h1><strong>Workflow</strong><a class="headerlink" href="#workflow" title="Link to this heading"></a></h1>
 <p>Below we describe how the package can be used in practice to prepare, run and analyse
 simulations of soft matter systems.</p>
 <p>The underlying semi-automated workflow follows a conventional simulation routine and
 comprises the following three major stages:</p>
 <section id="simulation-setup">
-<h2>Simulation setup<a class="headerlink" href="#simulation-setup" title="Link to this heading">¶</a></h2>
+<h2>Simulation setup<a class="headerlink" href="#simulation-setup" title="Link to this heading"></a></h2>
 <p>Preparing a molecular system for MD or MC simulation requires three types of input:</p>
 <ul class="simple">
 <li><p><em>initial configuration</em> file containing the coordinates of all the species present in
@@ -73,8 +126,8 @@ a simulation.</p>
 the user! Most often they can be found in the databases supplied with general-purpose MD packages,
 or alternatively they can be generated with the aid of many other popular toolchains.</p>
 </div>
-<section id="generating-the-initial-structure-with-shape-py">
-<h3>Generating the initial structure with <strong>shape</strong><a class="headerlink" href="#generating-the-initial-structure-with-shape-py" title="Link to this heading">¶</a></h3>
+<section id="generating-the-initial-structure-with-shape">
+<h3>Generating the initial structure with <strong>shape</strong><a class="headerlink" href="#generating-the-initial-structure-with-shape" title="Link to this heading"></a></h3>
 <p>The <strong>Shapespyer</strong> workflow requires only one input file to start with - an input coordinate
 file. The data in this file should be ordered so that the distinct (i.e. different) molecules
 are either present only once or grouped together, which is a common formatting convention with
@@ -112,7 +165,7 @@ bicontinuous phases etc).</p>
 <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a>.</p>
 </section>
 <section id="adding-small-ionic-species-and-water">
-<h3>Adding small ionic species and water<a class="headerlink" href="#adding-small-ionic-species-and-water" title="Link to this heading">¶</a></h3>
+<h3>Adding small ionic species and water<a class="headerlink" href="#adding-small-ionic-species-and-water" title="Link to this heading"></a></h3>
 <p>After the initial structure has been prepared, it is usually necessary to add free ions
 (counterions/salt) and water molecules to fill in empty space in the simulation box.
 This can be done with the aid of the following scripts (found in the directory called <code class="docutils literal notranslate"><span class="pre">scripts</span></code>).</p>
@@ -173,7 +226,7 @@ user to provide the missing input files.</p>
 </section>
 </section>
 <section id="equilibration-stage">
-<h2>Equilibration stage<a class="headerlink" href="#equilibration-stage" title="Link to this heading">¶</a></h2>
+<h2>Equilibration stage<a class="headerlink" href="#equilibration-stage" title="Link to this heading"></a></h2>
 <p>When all the input files are ready, one can start an equilibration simulation by invoking the
 script called <strong>gmx-equilibrate</strong>. Note that for a successful launch all the necessary
 topology/force-field (<em>.itp</em>) files must be found in the directory called <code class="docutils literal notranslate"><span class="pre">tops</span></code>, whereas
@@ -223,7 +276,7 @@ parameters provided in the corresponding control files (<em>.mdp</em>).</p>
 </div>
 </section>
 <section id="post-processing-analyses">
-<h2>Post-processing / analyses<a class="headerlink" href="#post-processing-analyses" title="Link to this heading">¶</a></h2>
+<h2>Post-processing / analyses<a class="headerlink" href="#post-processing-analyses" title="Link to this heading"></a></h2>
 <p>The following scripts are provided to aid the post-simulation analyses of the generated simulation
 trajectories (see the contents of subdirectory <code class="docutils literal notranslate"><span class="pre">scripts</span></code>).</p>
 <ul class="simple">
@@ -238,81 +291,31 @@ trajectories (see the contents of subdirectory <code class="docutils literal not
 </section>
 
 
-            <div class="clearer"></div>
+           </div>
           </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-  <div>
-    <h3><a href="index.html">Table of Contents</a></h3>
-    <ul>
-<li><a class="reference internal" href="#"><strong>Workflow</strong></a><ul>
-<li><a class="reference internal" href="#simulation-setup">Simulation setup</a><ul>
-<li><a class="reference internal" href="#generating-the-initial-structure-with-shape-py">Generating the initial structure with <strong>shape</strong></a></li>
-<li><a class="reference internal" href="#adding-small-ionic-species-and-water">Adding small ionic species and water</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#equilibration-stage">Equilibration stage</a></li>
-<li><a class="reference internal" href="#post-processing-analyses">Post-processing / analyses</a></li>
-</ul>
-</li>
-</ul>
+          <footer>
 
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
   </div>
-  <div>
-    <h4>Previous topic</h4>
-    <p class="topless"><a href="intro.html"
-                          title="previous chapter"><strong>Introduction</strong></a></p>
-  </div>
-  <div>
-    <h4>Next topic</h4>
-    <p class="topless"><a href="shape.html"
-                          title="next chapter"><strong>shape</strong></a></p>
-  </div>
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/workflow.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="shape.html" title="shape"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="intro.html" title="Introduction"
-             >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>Workflow</strong></a></li> 
-      </ul>
-    </div>
-    <div class="footer" role="contentinfo">
-    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
-    </div>
-  </body>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
 </html>

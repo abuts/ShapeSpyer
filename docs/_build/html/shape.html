@@ -1,49 +1,100 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="./">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shape &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
-    <title>shape.py &#8212; shapespyer 0.2.0 (Beta) documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/nature.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0499e64e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Examples" href="examples.html" />
     <link rel="prev" title="Workflow" href="workflow.html" /> 
-  </head><body>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="examples.html" title="Examples"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="workflow.html" title="Workflow"
-             accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>shape</strong></a></li> 
-      </ul>
-    </div>  
+</head>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
-  <section id="shape-py">
-<span id="id1"></span><h1><strong>shape.py</strong><a class="headerlink" href="#shape-py" title="Permalink to this headline">¶</a></h1>
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            shapespyer
+              <img src="_static/Shapespyer_logo_400px.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html"><strong>Introduction</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html"><strong>Installation</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>shape</strong></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#usage">Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#notation"><em>Notation</em></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#options"><em>Options</em></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#help">Help</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1.html"><strong>Example 1: GROMACS Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">shapespyer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><strong>shape</strong></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/shape.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="workflow.html" class="btn btn-neutral float-left" title="Workflow" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples.html" class="btn btn-neutral float-right" title="Examples" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="shape">
+<span id="shape-py"></span><h1><strong>shape</strong><a class="headerlink" href="#shape" title="Link to this heading"></a></h1>
 <p>The script generates a molecular structure of the requested shape.
 It takes three mandatory arguments:</p>
 <p><code class="docutils literal notranslate"><span class="pre">--inp</span> <span class="pre">&lt;input_config_file&gt;</span></code></p>
@@ -63,10 +114,10 @@ to provide an extra (optional) argument:</p>
 window, and describes all the available options that can be fed to the script in
 the form of short or long arguments supplied with the relevant values where necessary.</p>
 <section id="usage">
-<h2>Usage<a class="headerlink" href="#usage" title="Permalink to this headline">¶</a></h2>
-<p><strong>shape.py [options]</strong></p>
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p><strong>shape [options]</strong></p>
 <section id="notation">
-<h3><em>Notation</em><a class="headerlink" href="#notation" title="Link to this heading">¶</a></h3>
+<h3><em>Notation</em><a class="headerlink" href="#notation" title="Link to this heading"></a></h3>
 <p><em>[option]    - an optional command-line parameter (excluding [] brackets if any)</em></p>
 <p><em>&lt;VALUE&gt;     - a value to be provided by the user (excluding &lt;&gt; brackets if any)</em></p>
 <p><em>{VAL1/VAL2} - a set of alternatives, i.e. mutually exclusive values</em></p>
@@ -75,7 +126,7 @@ the form of short or long arguments supplied with the relevant values where nece
 <p><em>{*}         - no default value assumed</em></p>
 </section>
 <section id="options">
-<h3><em>Options</em><a class="headerlink" href="#options" title="Link to this heading">¶</a></h3>
+<h3><em>Options</em><a class="headerlink" href="#options" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>short form</p></th>
@@ -116,13 +167,13 @@ the form of short or long arguments supplied with the relevant values where nece
 <td><p><code class="docutils literal notranslate"><span class="pre">--shape=&lt;SHAPE&gt;</span></code></p></td>
 <td><p>geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3}</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">&lt;NPICK&gt;</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--npick=&lt;NPICK&gt;</span></code></p></td>
-<td><p>number of molecules to pick up from input {1*}</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;LRING&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;LRING&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--lring=&lt;LRING&gt;</span></code></p></td>
-<td><p>number of molecules in the largest ring within the output structure (&gt;9) {10*}</p></td>
+<td><p>number of molecules in the largest (equatorial) ring on spherical structures (&gt;9) {10*}</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">&lt;NMOLS&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--nmols=&lt;NMOLS&gt;</span></code></p></td>
+<td><p>number of molecules in the first layer of vesicle, <cite>–fill=fibo</cite> only (&gt;9) {10*}</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&lt;MOLIDS&gt;</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--molids=&lt;MOLIDS&gt;</span></code></p></td>
@@ -189,38 +240,60 @@ the form of short or long arguments supplied with the relevant values where nece
 <td><p>reverse ‘internal’ &lt;-&gt; ‘external’ atom indexing in each of the picked-up molecules</p></td>
 </tr>
 <tr class="row-even"><td><p>n/a</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--pin</span></code></p></td>
-<td><p>create a ‘pinned-through’ ball or vesicle, i.e. with holes on its sides (ad hoc)</p></td>
-</tr>
-<tr class="row-odd"><td><p>n/a</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--fxz</span></code></p></td>
 <td><p>use ‘XZ-flattened’ initial molecule orientation to minimise its ‘spread’ along Y axis</p></td>
-</tr>
-<tr class="row-even"><td><p>n/a</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--alignz</span></code></p></td>
-<td><p>align initial molecule configuration along Z axis (only valid with ‘smiles’ input)</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
 <section id="help">
-<h2>Help<a class="headerlink" href="#help" title="Link to this heading">¶</a></h2>
+<h2>Help<a class="headerlink" href="#help" title="Link to this heading"></a></h2>
 <p>In order to see the help page, type the following command and press ‘Enter’.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.0 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #                                                #
 ##################################################
 
-INFO! shape.main:78:: Parsing input parameters (from CLI or YAML) ...
+&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+&gt;                                                               &lt;
+&gt;  This software is provided under the BSD-3-Clause License     &lt;
+&gt;  consistent with Python 3 licensing conventions, please see:  &lt;
+&gt;  https://docs.python.org/3/license.html#bsd0.                 &lt;
+&gt;                                                               &lt;
+&gt;  For details, refer to the licensing terms set out in         &lt;
+&gt;  file LICENSE found in the root directory of the package.     &lt;
+&gt;                                                               &lt;
+&gt;    Thank you for your interest!                               &lt;
+&gt;    Hope you find the Shapespyer package useful.               &lt;
+&gt;                                                               &lt;
+&gt;    Author: Dr Andrey Brukhno (c) 2020 - 2025                  &lt;
+&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
+&gt;                                                               &lt;
+&gt;    Contrib: Dr Michael Seaton (c) 2024 - 2025                 &lt;
+&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
+&gt;                                                               &lt;
+&gt;    Contrib: Dr Valeria Losasso (c) 2024 - 2025                &lt;
+&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
+&gt;                                                               &lt;
+&gt;    Contrib: MSci Mariam Demir (c) 2023 - 2024                 &lt;
+&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
+&gt;                                                               &lt;
+&gt;    Contrib: MSci Saul Beck (c) 2024 - 2025                    &lt;
+&gt;            Daresbury Laboratory, SCD, STFC/UKRI               &lt;
+&gt;                                                               &lt;
+&gt;    Contrib: Dr Ales Kutsepau (c) 2025                         &lt;
+&gt;            Technical Univeristy of Denmark, ESS               &lt;
+&gt;                                                               &lt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
 
 ============
- Notation :
+Notation :
 ------------
 [option]    - an optional command-line parameter (excluding [] brackets if any)
 &lt;VALUE&gt;     - a value to be provided by the user (excluding &lt;&gt; brackets if any)
@@ -231,12 +304,12 @@ VAL1?/VAL2? - values that are planned to be added (i.e. not supported yet)
 {*}         - no default value assumed
 ============
 
-usage: shape -i &lt;INP&gt; -o &lt;OUT&gt; -s &lt;SHAPE&gt; [options]
+usage: shape -i &lt;INP&gt; -o &lt;OUT&gt; [-x &lt;OEXT&gt;] -s &lt;SHAPE&gt; [options]
 
 positional arguments:
   sname
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -y YAML, --yaml YAML  use a .yaml file to configure options
   -v, --verbose         switch to verbose output with additional info
@@ -248,7 +321,8 @@ optional arguments:
   -o ONAME, --out ONAME
                         base name of the output configuration file without extension {config_out*}
   -x OEXT, --xout OEXT  output configuration file extension {.gro*/.xyz/.pdb/.dlp/.dlm}; .dlp/.dlm not used in filename
-  -s SHAPE, --shape SHAPE
+  --shape SHAPE         DEPRECATED. Use --stype instead. geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}
+  -s STYPE, --stype STYPE
                         geometrical shape to create {ring*/rod/ball/ves/lat/lat2/lat3/smiles/dens}
   -f FILL, --fill FILL  type of molecules&#39; placement for filling in the shape {rings*/area/fibo/mesh}
   -l LRING, --lring LRING
@@ -262,10 +336,9 @@ optional arguments:
   --zsep ZSEP           xy distance between molecules in a bilayer
   -m MOLIDS, --molids MOLIDS
                         list of molecule (residue) indices to pick up from input {1*}; example: &#39;1,3&#39;
-  -r RNAMES, --rnames RNAMES
+  -r RESNAMES, --resnames RESNAMES
                         list of residue (molecule) names to pick up from input {ANY*}; example: &#39;SDS,CTAB&#39;
-  --dnames DNAMES       list of density names to calculate {NONE*} (using &#39;--shape=dens&#39;); example: &#39;[CH2,C,H,O]&#39;
-  -c CAVR, --cavr CAVR  radius of internal cavity in the centre of the generated structure {0.25* nm}
+  --rmin RMIN           radius of internal cavity in the centre of the generated structure {0.25* nm}
   --dmin DMIN           minimum distance between &#39;bone&#39; atoms in the generated structure {0.5 * nm}
   --ldpd LDPD           DPD length scale of input/output configuration files in nm {0.1 nm}; only needed for DL_MESO
   --origin ORIGIN       either COG, COM or COB (center of bounding box) is placed at the origin {&#39;cog&#39;*,&#39;com&#39;,&#39;cob&#39;}
@@ -275,14 +348,10 @@ optional arguments:
   --sbuff SBUFF         solvation buffer size around the generated structure {1.0* nm}
   --fxz                 use &#39;XZ-flattened&#39; initial molecule orientation to minimise its &#39;spread&#39; along Y axis
   --rev                 reverse &#39;internal&#39; &lt;-&gt; &#39;external&#39; atom indexing in each of the picked-up molecules
-  --alignz              align initial molecule configuration along Z axis (only valid with &#39;smiles&#39; input)
-  --frc FRC             average fractions of the compounds in the structure; example: [0.4,0.6]
+  --fracs FRACS         average fractions of the compounds in the structure; example: [0.4,0.6]
   --mint MINT           &#39;interior&#39; atom indices (one per input species), closer to the centre {1*}; example: &#39;41,40&#39;
   --mext MEXT           &#39;exterior&#39; atom indices (one per input species), farther from the centre {2*}; example: &#39;0,16&#39;
-  --nl NL               3D lattice number, i.e. same number of nodes in each dimension on a cubic 3D lattice {1*}
-  --nx NX               lattice number in X, i.e. number of nodes in X dimension on a rectangular 3D lattice {1*}
-  --ny NY               lattice number in Y, i.e. number of nodes in Y dimension on a rectangular 3D lattice {1*}
-  --nz NZ               lattice number in Z, i.e. number of nodes in Z dimension on a rectangular 3D lattice {1*}
+  --nl NL               3D lattice number or a list of 3 numbers, i.e. number of nodes in each dimension on a cubic 3D lattice {1*}
 
 End of help (nothing done)
 </pre></div>
@@ -291,80 +360,31 @@ End of help (nothing done)
 </section>
 
 
-            <div class="clearer"></div>
+           </div>
           </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-  <div>
-    <h3><a href="index.html">Table of Contents</a></h3>
-    <ul>
-<li><a class="reference internal" href="#"><strong>shape</strong></a><ul>
-<li><a class="reference internal" href="#usage">Usage</a><ul>
-<li><a class="reference internal" href="#notation"><em>Notation</em></a></li>
-<li><a class="reference internal" href="#options"><em>Options</em></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#help">Help</a></li>
-</ul>
-</li>
-</ul>
+          <footer>
 
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020-2025, Dr Andrey Brukhno.</p>
   </div>
-  <div>
-    <h4>Previous topic</h4>
-    <p class="topless"><a href="workflow.html"
-                          title="previous chapter"><strong>Workflow</strong></a></p>
-  </div>
-  <div>
-    <h4>Next topic</h4>
-    <p class="topless"><a href="examples.html"
-                          title="next chapter"><strong>Examples</strong></a></p>
-  </div>
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/shape.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="related" role="navigation" aria-label="Related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="py-modindex.html" title="Python Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="examples.html" title="Examples"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="workflow.html" title="Workflow"
-             >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">shapespyer 0.2.0 (Beta) documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><strong>shape</strong></a></li> 
-      </ul>
-    </div>
-    <div class="footer" role="contentinfo">
-    &#169; Copyright 2020-2025, Dr Andrey Brukhno.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
-    </div>
-  </body>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
 </html>

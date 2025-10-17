@@ -109,8 +109,8 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $re
 #|| exit 0
 
-#remove (default) output directory
-rm -r ND_SLD
+# remove (default) output directory
+#rm -r ND_SLD
 
 
 # Comment out the below tests as too time-consuming (not to overflow GitLab runner's quota)

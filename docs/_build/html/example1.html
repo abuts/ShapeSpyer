@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 1: GROMACS Workflow for SDS micelles &mdash; shapespyer 0.2.0 (Beta) documentation</title>
+  <title>Example 1: GROMACS Workflow for SDS micelle &mdash; shapespyer 0.2.0 (Beta) documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=55b73dce" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
@@ -50,7 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="workflow.html"><strong>Workflow</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="shape.html"><strong>shape</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html"><strong>Examples</strong></a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><strong>Example 1: GROMACS Workflow for SDS micelle</strong></a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#d-configuration-from-a-smiles-string">0. 3D configuration from a SMILES string</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-ring">1. Generating a ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#generating-a-ball">2. Generating a ball</a></li>
@@ -66,7 +66,8 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="example2.html"><strong>Example 2: GROMACS Workflow for CTAB micelles</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="example3.html"><strong>Example 3: GROMACS Workflow for SDS-CTAB mix</strong></a></li>
-<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>DL_MESO DPD Workflow Example 1: SDS</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example4-namd.html"><strong>Example 4: NAMD Workflow for POPC bilayer</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="example1-dpd.html"><strong>Example 1: DL_MESO DPD Workflow for SDS micelle</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules.html"><strong>Library / API</strong></a></li>
 </ul>
 
@@ -84,7 +85,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active"><strong>Example 1: GROMACS Workflow for SDS micelles</strong></li>
+      <li class="breadcrumb-item active"><strong>Example 1: GROMACS Workflow for SDS micelle</strong></li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/example1.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -97,16 +98,16 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="example-1-gromacs-workflow-for-sds-micelles">
-<span id="sds-gro"></span><h1><strong>Example 1: GROMACS Workflow for SDS micelles</strong><a class="headerlink" href="#example-1-gromacs-workflow-for-sds-micelles" title="Link to this heading"></a></h1>
+  <section id="example-1-gromacs-workflow-for-sds-micelle">
+<span id="gro-sds-ball"></span><h1><strong>Example 1: GROMACS Workflow for SDS micelle</strong><a class="headerlink" href="#example-1-gromacs-workflow-for-sds-micelle" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Interactive Jupyter notebooks</strong> for this example can be found in <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/SDS</span></code>.
+<p><strong>Interactive Jupyter notebooks</strong> for this example can be found in <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GRO_SDS_Ball</span></code>.
 In case the user alters and/or breaks the code in iPython code blocks, <strong>reference HTML pages</strong>
-can be found in the same folder or here: <a class="reference external" href="./SDS_Tutorial_1w.html">Part1</a> and <a class="reference external" href="./SDS_Tutorial_2w.html">Part2</a></p>
+can be found in the same folder or here: <a class="reference external" href="./GMX_SDS_Ball_Tutorial_1w.html">Part1</a> and <a class="reference external" href="./GMX_SDS_Ball_Tutorial_2w.html">Part2</a></p>
 </div>
-<p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/SDS</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/SDS
+<p>First, change to <code class="docutils literal notranslate"><span class="pre">shapespyer/examples/GRO_SDS_Ball</span></code>. If starting from <code class="docutils literal notranslate"><span class="pre">shapespyer</span></code> directory:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cd examples/GRO_SDS_Ball
 $ ls inp
 config_C12SO4_smiles.gro  config_SDS_smiles.gro  config_SO4C12_smiles.gro  config_SO4C12_smiles_az.gro
 SDS-single1.gro  SDS-single2.gro  smiles_SDS.sml
@@ -258,12 +259,12 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring1-N16.png"><img alt="SDS ring configuration - XY in plane view" src="_images/SDS-ring1-N16.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ring1-N162.png"><img alt="SDS ring configuration - XY in plane view" src="_images/SDS-ring1-N162.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring1-N16-z0.png"><img alt="SDS ring configuration viewed along Z axiz" src="_images/SDS-ring1-N16-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ring1-N16-z02.png"><img alt="SDS ring configuration viewed along Z axiz" src="_images/SDS-ring1-N16-z02.png" style="width: 300px;" />
 </a>
 <p>Compare this configuration with the one generated for the second SDS sample input:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#39; -r SDS -l 16 &gt; shape_ring_for_SDS-single2_l16.log
@@ -272,12 +273,12 @@ MD visualisation software like <strong>VMD</strong>. Below we show its two views
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring2-N16.png"><img alt="SDS ring configuration 2 - XY in plane view" src="_images/SDS-ring2-N16.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ring2-N162.png"><img alt="SDS ring configuration 2 - XY in plane view" src="_images/SDS-ring2-N162.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring2-N16-z0.png"><img alt="SDS ring configuration 2 viewed along Z axiz" src="_images/SDS-ring2-N16-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ring2-N16-z02.png"><img alt="SDS ring configuration 2 viewed along Z axiz" src="_images/SDS-ring2-N16-z02.png" style="width: 300px;" />
 </a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -293,12 +294,12 @@ $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#3
 <ol class="loweralpha simple">
 <li><p>Sample 1 along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring1-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring1-N16-fxz-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ring1-N16-fxz-z02.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring1-N16-fxz-z02.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Sample2 along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ring2-N16-fxz-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring2-N16-fxz-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ring2-N16-fxz-z02.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ring2-N16-fxz-z02.png" style="width: 300px;" />
 </a>
 <p>Compare the previous configurations with the outcome of the following command:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ shape --dio=inp,out -i config_SO4C12_smiles_az.gro -o configS -x .gro --shape=&#39;ring&#39; -r SDS -l 16 --mint=41 --mext=0 &gt; shape_ring_for_SO4C12-smiles_lr16_mint41.log
@@ -307,12 +308,12 @@ $ shape --dio=inp,out -i SDS-single2.gro -o config2 -x .gro --shape=&#39;ring&#3
 <ol class="loweralpha simple">
 <li><p>In the XY plane (from above):</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ringS-N16.png"><img alt="SDS ring configuration 3 - XY in plane view" src="_images/SDS-ringS-N16.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ringS-N162.png"><img alt="SDS ring configuration 3 - XY in plane view" src="_images/SDS-ringS-N162.png" style="width: 300px;" />
 </a>
 <ol class="loweralpha simple" start="2">
 <li><p>Along the Z axiz:</p></li>
 </ol>
-<a class="reference internal image-reference" href="_images/SDS-ringS-N16-z0.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ringS-N16-z0.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-ringS-N16-z02.png"><img alt="SDS ring configuration 3 viewed along Z axiz" src="_images/SDS-ringS-N16-z02.png" style="width: 300px;" />
 </a>
 <p>In the latter case we used the perfectly straight configuration generated
 from SMILES starting with the head S-atom (index 0) and finishing with
@@ -349,7 +350,7 @@ Since the script does not take in the total number of molecules from the input, 
 to obtain the micelle size close to the desired one. The number of molecules that were generated can be found in
 the last line of the log file - it is 80 in this case.</p>
 <p>The resulting molecular structure <code class="docutils literal notranslate"><span class="pre">configS_SDS_ball_lr16_fxz.gro</span></code> is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-ini.png"><img alt="SDS ball configuration" src="_images/SDS62-NAT62-wTIP3-eq0-ini.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-ini2.png"><img alt="SDS ball configuration" src="_images/SDS62-NAT62-wTIP3-eq0-ini2.png" style="width: 300px;" />
 </a>
 </section>
 <section id="generating-a-rod">
@@ -362,7 +363,7 @@ to form the caps is automatically adjusted to fit the arrangement.</p>
 </pre></div>
 </div>
 <p>The resulting molecular structure <code class="docutils literal notranslate"><span class="pre">configS_SDS_rod_lr16_nt10_fxz.gro</span></code> is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/SDS-rodS-N16-dmin4A-fxz.png"><img alt="SDS rod configuration" src="_images/SDS-rodS-N16-dmin4A-fxz.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="_images/SDS-rodS-N16-dmin4A-fxz2.png"><img alt="SDS rod configuration" src="_images/SDS-rodS-N16-dmin4A-fxz2.png" style="width: 300px;" />
 </a>
 </section>
 <section id="staged-equilibration-for-a-ball">
@@ -642,7 +643,7 @@ all the subdirs <code class="docutils literal notranslate"><span class="pre">eq?
 <p>Both files can be directly opened and processed in Grace (xmgrace) plotting software.</p>
 <p>The radius of gyration evolution through the final configurations from each of the equilibration
 stages is illustrated below.</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png"><img alt="Rg equilibration for SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ2.png"><img alt="Rg equilibration for SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq05-GyrRXYZ2.png" style="width: 600px;" />
 </a>
 <p>We see that the size of the micelle appears to converge rather quickly within just under one
 nanosecond of equilibration.</p>
@@ -711,7 +712,7 @@ File &#39;eq0/SDS80-NAT80-wTIP3-eq0_TIP3_Rc_1.0nm.gro&#39; successfully written:
 <p>As we see, the script created a new configuration file <code class="docutils literal notranslate"><span class="pre">SDS80-NAT80-wTIP3-eq0_TIP3_1.0-nm.gro</span></code>
 containing only the extracted water molecules. Below we visualise its contents overlayed on top
 of the cross-sectional view of SDS micelle:</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz0.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz02.png"><img alt="Water content in the 1 nm interior of SDS micelle" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz02.png" style="width: 400px;" />
 </a>
 <p>It is more convenient, however, to use another script, called <code class="docutils literal notranslate"><span class="pre">gmx-ana-solvation</span></code>,
 which automates the job by calling the above script in a few useful scenarios.</p>
@@ -835,21 +836,21 @@ $ cat eq0/SDS80-NAT80-wTIP3-eq0-CC-PBC_TIP3-Rc-NMOLS.dat
 </pre></div>
 </div>
 <p>The data collected over all the equilibration stages are illustarted in the following graph.</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png"><img alt="Water content witin SDS micelle (2 nm)" src="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS.png" style="width: 600px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS2.png"><img alt="Water content witin SDS micelle (2 nm)" src="_images/SDS62-NAT62-wTIP3-eq05-CC-PBC_TIP3-Rc-NMOLS2.png" style="width: 600px;" />
 </a>
 <p>We can also verify visually in VMD that all the water molecules that are initially present within the micelle interior
 at stages <code class="docutils literal notranslate"><span class="pre">eq0</span></code> and <code class="docutils literal notranslate"><span class="pre">eq1</span></code> are displaced towards its exterior in the final configurations from the later stages.</p>
 <p><strong>eq0:</strong> Water content within 2 nm of the SDS micelle</p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq0" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz2.png"><img alt="Water content within the SDS micelle at stage eq0" src="_images/SDS62-NAT62-wTIP3-eq0-CC-PBC_TIP3-rw2.0nm-yh-xz2.png" style="width: 400px;" />
 </a>
 <p><strong>eq1:</strong></p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq1" src="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz2.png"><img alt="Water content within the SDS micelle at stage eq1" src="_images/SDS62-NAT62-wTIP3-eq1-CC-PBC_TIP3-rw2.0nm-yh-xz2.png" style="width: 400px;" />
 </a>
 <p><strong>eq2:</strong></p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq2" src="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz2.png"><img alt="Water content within the SDS micelle at stage eq2" src="_images/SDS62-NAT62-wTIP3-eq2-CC-PBC_TIP3-rw2.0nm-yh-xz2.png" style="width: 400px;" />
 </a>
 <p><strong>eq3:</strong></p>
-<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png"><img alt="Water content within the SDS micelle at stage eq3" src="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz2.png"><img alt="Water content within the SDS micelle at stage eq3" src="_images/SDS62-NAT62-wTIP3-eq3-CC-PBC_TIP3-rw2.0nm-yh-xz2.png" style="width: 400px;" />
 </a>
 </section>
 </section>

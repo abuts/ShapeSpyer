@@ -1,13 +1,13 @@
-.. _CTAB-GRO:
+.. _GRO_CTAB_Ball:
 
 **Example 2: GROMACS Workflow for CTAB micelles**
 =================================================
 
-First, change to ``shapespyer/examples/CTAB``. If starting from ``shapespyer`` directory:
+First, change to ``shapespyer/examples/GRO_CTAB_Ball``. If starting from ``shapespyer`` directory:
 
 .. code-block:: text
 
-  $ cd examples/CTAB
+  $ cd examples/GRO_CTAB_Ball
   $ ls inp
   config_smiles_CTA.gro  config_smiles_NC13H30.gro  CTA10-single.gro  smiles_CTA10.sml
 

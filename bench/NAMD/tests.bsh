@@ -253,6 +253,20 @@ if [ -f inp/ionized.pdb ]; then
     exit 1
   fi
 fi
+
+
+# test on ND and SLD calculation
+echo
+echo "> ${OTIME}namd-bilayer-calculate-ndens-sld -r ref/POPC_bilayer_ionized.pdb -d  ref_runs/prod.dcd --sld > namd-bilayer-calculate-ndens_POPC_bilayer.log --sld"
+
+namd-bilayer-calculate-ndens-sld -r ref/POPC_bilayer_ionized.pdb -d  ref_runs/prod.dcd -o . --sld > namd-bilayer-calculate-ndens_POPC_bilayer.log 
+
+./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens_POPC_bilayer.log"
+
+ret=$?
+[[ $ret -ne 0 ]] && exit $re
+
+
 ############################################
 # TESTS MONOLAYER #
 

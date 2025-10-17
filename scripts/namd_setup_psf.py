@@ -21,7 +21,7 @@ Options:
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
 #           BSc Saul Beck (c) 2024               #
@@ -30,7 +30,7 @@ Options:
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.2 (Beta)"
 
 # TODO: unify the coding style:
 # TODO: CamelNames for Classes, camelNames for functions/methods & variables (where meaningful)
@@ -131,7 +131,6 @@ def write_psf(psf_file: str, atoms: List[Dict], residues: Dict, atom_masses: Dic
         for res_name, res in residues.items()
         for atom in res["atoms"]
     }
-
     resname_lookup = {a["index"]: a["resname"] for a in atoms}
 
     with open(psf_file, "w") as f:
@@ -256,7 +255,7 @@ def main():
         logger.error("Cannot open/find PDB file")
         return
 
-    rtf_files = ["toppar/top_all36_lipid.rtf", "toppar/top_all36_water_ions.rtf"]
+    rtf_files = ["toppar/top_all36_lipid.rtf", "toppar/top_all36_water_ions.rtf", "toppar/top_all36_cgenff.rtf"]
 
     try:
         atoms = parse_pdb(pdb_file)

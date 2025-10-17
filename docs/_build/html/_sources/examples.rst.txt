@@ -48,7 +48,7 @@ Usage patterns
 
 The main script ``shape`` accepts a number of options (or flags) and variable arguments
 which determine its function, inputs and outputs. The user is advised to refer to the
-:doc:`Usage page <shape> or check the output of ``shape --help`` command.
+:doc:`Usage page <shape>` or check the output of ``shape --help`` command.
 
 When ``shape`` is invoked from the command line (i.e. in a terminal window) it takes
 exactly one input file (see below) and produces a single output file with a generated
@@ -117,18 +117,18 @@ GROMACS (MD) workflow
 
 Test-bed case studies are provided for surfactants in aqueous solution:
 
-- **Example 1:** :doc:`SDS-GRO <example1>`
+- **Example 1:** :doc:`GRO_SDS_Ball <example1>`
 
-- **Example 2:** :doc:`CTAB-GRO <example2>`
+- **Example 2:** :doc:`GRO_CTAB_Ball <example2>`
 
-- **Example 3:** :doc:`SDS-CTAB-GRO <example3>`
+- **Example 3:** :doc:`GRO_SDS-CTAB_Mix <example3>`
 
 NAMD workflow
 -------------
 
 Test-bed case study is provided for POPC bilayer in aqueous solution:
 
-- **Example 4:** :doc:`POPC-NAMD <example4-namd>`
+- **Example 4:** :doc:`NAMD_POPC_Bilayer <example4-namd>`
 
 
 DL_MESO (DPD) workflow
@@ -136,5 +136,5 @@ DL_MESO (DPD) workflow
 
 Test-bed case study is provided for DPD (coarse-grained) surfactants in aqueous solution:
 
-- **Example1:** :doc:`SDS-DPD <example1-dpd>`
+- **Example1:** :doc:`DPD_SDS_Ball <example1-dpd>`
 

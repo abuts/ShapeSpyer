@@ -27,7 +27,7 @@ Options:
 #                                                #
 #  Shapespyer - soft matter structure generator  #
 #                                                #
-#  Author: Dr Andrey Brukhno (c) 2020 - 2024     #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #  Contrib: Dr Valeria Losasso (c) 2024          #
 #           BSc Saul Beck (c) 2024               #
@@ -37,7 +37,7 @@ Options:
 ##from __future__ import absolute_import
 
 __author__ = "Andrey Brukhno"
-__version__ = "0.1.7 (Beta)"
+__version__ = "0.2.2 (Beta)"
 
 import math, os
 import logging
@@ -80,7 +80,7 @@ def get_charge(membrane_topology):
 #@timing  # AB: uncomment for thorough benchmarking only
 def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
     #  Append a water molecule to the input PDB file
-    with open ('singlewat.pdb', 'r') as f:
+    with open ('toppar/singlewat.pdb', 'r') as f:
         lines = f.readlines()
         atom_data = {"OH2": None, "H1": None, "H2": None}
     for line in lines:
@@ -323,7 +323,7 @@ def main(pdb_file=None, topology=None):
             zmax = zmax_water_top
         elif layer_type == 'monolayer':
             zmax = max_z 
-        if (xyz0[2] > min_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y) :
+        if (xyz0[2] > max_z) and (xyz0[2] < zmax) and (xyz0[0] > min_x) and (xyz0[0] < max_x) and (xyz0[1] < max_y) and( xyz0[1] > min_y):
             Ncell0 = ((xyz0 + 0.5 * L) // Lx % Ncell).astype(int)
             gridnum = gridnum2id(Ncell0, Ncell)
             if len(lc[gridnum])==0:

@@ -4,7 +4,7 @@ The script calculates the number densities and scattering length densities (SLD)
 topology file (.psf), by averaging over the input trajectory file (.dcd).
 
 Usage:
-  namd-bilayer-calculate-ndens-sld -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>] [--o <DIR>] [--sld]
+  namd-bilayer-calculate-ndens-sld -r <ref_file> -d <dcd_file> [-t <top_file>] [-b <z_bin_size>] [-s <file>] [-o <DIR>] [--sld]
   namd-bilayer-calculate-ndens-sld (-h | --help)
 
 Options:

@@ -80,19 +80,19 @@ MNAME="$3"
 SHAPE=$4
 OTHER="$5"
 
-#CONFINP="${BNAME}.gro"
 CONFINP="${FNAME}"
 BNAME="${FNAME%.*}"
 
 INPDIR="inp"
 REFDIR="ref"
 
+[[ ! -d ${REFDIR} ]] && mkdir -v ./${REFDIR}
+
 DOJOB="smiles"
 if [ ${SHAPE} != "smiles" ]; then
   DOJOB="shape"
   OTHER="-s $SHAPE $OTHER"
 fi
-
 
 if [ -f ${INPDIR}/${CONFINP} ]; then
 
@@ -110,10 +110,12 @@ if [ -f ${INPDIR}/${CONFINP} ]; then
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
       PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
-      echo "Looking for pattern: 'CONFIG_CLI_${BNAME}_${MNAME}*' -> ${PATTERN} ..."
+      echo "Looking for pattern: 'CONFIG_CLI_${BNAME}_${MNAME}*' =?= ${PATTERN} ..."
       CONFOUT="$(ls ${PATTERN})"
+      # AB: in case of multiple matching files, take the first one only (not to hit any .yaml file)
+      CONFOUT="$(echo ${CONFOUT} | cut -d' ' -f1)"
       echo "CONFOUT = ${CONFOUT}"
-      SUFFIX="$( echo ${CONFOUT%.*} | sed 's/'CONFIG_CLI_${BNAME}'//g' )"
+      SUFFIX="$( echo ${CONFOUT} | sed 's/'CONFIG_CLI_${BNAME}'//g' )"
   else
       PATTERN="$(sed 's/\,/-/g' <<< CLI_${BNAME}_${MNAME}*${OFEXT} | sed -e 's/\[//g' -e 's/\]//g')"
       echo "Looking for pattern: 'CLI_${BNAME}_${MNAME}*${OFEXT}' -> ${PATTERN} ..."
@@ -125,14 +127,12 @@ if [ -f ${INPDIR}/${CONFINP} ]; then
   SUFFIX="${SUFFIX:1:${#SUFFIX}}"
   echo "SUFFIX = ${SUFFIX}"
   mv -v ${BNAME}.log CLI_${BNAME}_${SUFFIX}.log
-  # [[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
   if [[ -f ./input-dump.yaml ]]; then
       mv -v input-dump.yaml dumpC_${BNAME}_${SUFFIX}.yaml
   else
       echo
       echo "WARNING: YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
-      # echo "YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
-      # exit 0
+      # exit 1
   fi
 
 else
@@ -143,7 +143,7 @@ else
     exit 1
 fi
 
-[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
+[[ ! -d ${REFDIR} ]] && mkdir -v ./${REFDIR}
 
 if [ -f ./"${INPDIR}/input_${BNAME}_${SUFFIX}.yaml" ]; then
 
@@ -195,14 +195,12 @@ else
   echo "> ${DOJOB} -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log"
   ${DOJOB} -v -y input_${BNAME}_${SUFFIX}.yaml > YAML_${BNAME}_${SUFFIX}.log
 
-  #[[ -f ./input-dump.yaml ]] && mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
   if [[ -f ./input-dump.yaml ]]; then
       mv -v input-dump.yaml dumpY_${BNAME}_${SUFFIX}.yaml
   else
       echo
       echo "WARNING: YAML file './input-dump.yaml' is missing! - TEST INCOMPLETE"
-      # echo "YAML file './input-dump.yaml' is missing! - TEST FAILED"
-      #exit 0
+      # exit 1
   fi
 
   diff dumpC_${BNAME}_${SUFFIX}.yaml dumpY_${BNAME}_${SUFFIX}.yaml > CLI_YAML.diff
@@ -245,9 +243,6 @@ fi
 
 NEWTEST1="FALSE"
 NEWTEST2="FALSE"
-
-#[[ ! -d ${REFDIR} ]] && mkdir ./${REFDIR}
-
 
 if [ -f ./${REFDIR}/${CLIOUT} ]; then
 

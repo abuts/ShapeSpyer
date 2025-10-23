@@ -89,7 +89,7 @@ def main(argv: list[str] = sys.argv):
 
     ##### - ARGUMENTS ANALYSIS - START
     # AB: retain the sign only in options.shape.slv_buff
-    # options.shape.abs_slv_buff = abs(options.shape.slv_buff) 
+    # options.base.abs_slv_buff = abs(options.shape.slv_buff) 
     # nm - rescale for Angstroems!
 
     if (
@@ -116,7 +116,7 @@ def main(argv: list[str] = sys.argv):
     logger.info(
         f"Check globals & defaults:\n"
         f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}\n"
-        f"BUFF = {options.shape.abs_slv_buff}, DMIN = {options.shape.dmin}, "
+        f"BUFF = {options.base.abs_slv_buff}, DMIN = {options.shape.dmin}, "
         f"RMIN = {options.shape.rmin},\n"
     )
     logger.info(
@@ -143,13 +143,13 @@ def main(argv: list[str] = sys.argv):
         f"Using Rmin = {options.shape.rmin} for target internal radius (if applicable)"
     )
     logger.info(
-        f"Using Rbuf = {options.shape.sbuff} for solvation buffer\n"
+        f"Using Rbuf = {options.base.sbuff} for solvation buffer\n"
     )
     logger.info(
         f"Doing: input '{options.input.file}' => output '{options.output.file}'\n"
     )
 
-    # AB: dump the input for reference
+    # AB: dump the input for reference and to comply with the acceptance tests
     OptionsSerDes.dump_validated_yaml(options)
 
     ##### - ARGUMENTS ANALYSIS - DONE
@@ -158,6 +158,10 @@ def main(argv: list[str] = sys.argv):
         gen = Generator(options)
         gen.read_input()
         gen.generate_shape()
+
+        # AB: save options in YAML file with the same base as the main output file
+        OptionsSerDes.dump_validated_yaml(options, file_name=gen.writer_handler.dfout)
+        
         gen.dump_file()
 
     except Exception as e:

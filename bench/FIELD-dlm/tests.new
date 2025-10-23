@@ -29,7 +29,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' not found! 
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr11.94A_fxz.log'
@@ -66,7 +68,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' not f
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ball_nmr64_lr15_cr11.94A_fxz.log'
@@ -103,7 +107,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' 
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_rod_nmr208_lr15_cr11.94A_nt10_fxz.log'
@@ -140,7 +146,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' not f
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ves_nmr581_lr15_cr11.94A_fxz.log'
@@ -177,7 +185,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' not f
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ring_lr15_cr9.55A_dm4A_sb12A.log'
@@ -214,7 +224,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' not f
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ball_nmr80_lr16_cr12.73A_fxz.log'
@@ -251,7 +263,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' n
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_ves_nmr638_lr16_cr12.73A_fxz_rev.log'
@@ -288,7 +302,9 @@ Output files 'ref/CONFIG_*_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4
 
 renamed 'CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
 renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/CONFIG_CLI_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A'
+renamed 'CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/CONFIG_YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpC_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml' -> './ref/dumpY_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.yaml'
 renamed 'YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log' -> './ref/YAML_FIELD_SDS_DPD_SDS_mi6_mx0_rod_nmr208_lr15_cr9.55A_dm4A_nt10_sb20A.log'
@@ -298,38 +314,40 @@ removed 'CLI_YAML.diff'
 
 > shape -v --dio=inp,. -i FIELD_POPC -o CLI_FIELD_POPC -x .dlm -r POPC -s bilayer --nside 10 --origin=cob --ldpd=0.711431 > FIELD_POPC.log
 Looking for pattern: 'CONFIG_CLI_FIELD_POPC_POPC*' -> CONFIG_CLI_FIELD_POPC_POPC* ...
-CONFOUT = CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A
-SUFFIX = POPC_bilayer_ns10_zsep0A
-renamed 'FIELD_POPC.log' -> 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
-renamed 'input-dump.yaml' -> 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+CONFOUT = CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob
+SUFFIX = POPC_bilayer_ns10_zsep0A_cob
+renamed 'FIELD_POPC.log' -> 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
+renamed 'input-dump.yaml' -> 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
 
-Input file 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' not found in ./ nor './inp'!
+Input file 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' not found in ./ nor './inp'!
 Input file 'input_FIELD_POPC_bilayer.yaml'  not found in ./ neither!
 
 
-Will use 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' found in ./' ...
+Will use 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' found in ./' ...
 
-'./dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
-'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> 'inp/input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+'./dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> 'inp/input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
 
-> shape -v -y input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml > YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log
-renamed 'input-dump.yaml' -> 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+> shape -v -y input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml > YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log
+renamed 'input-dump.yaml' -> 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
 
-Output file 'ref/CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A' not found! - NEW CLI TEST PENDING
-
-
-Output file 'ref/CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A' not found! - NEW YAML TEST PENDING
+Output file 'ref/CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' not found! - NEW CLI TEST PENDING
 
 
-Output files 'ref/CONFIG_*_FIELD_POPC_POPC_bilayer_ns10_zsep0A' not found! - NEW TEST CASE CREATED
+Output file 'ref/CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' not found! - NEW YAML TEST PENDING
 
-renamed 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log' -> './ref/CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
-renamed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A'
-renamed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A' -> './ref/CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A'
-renamed 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
-renamed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml' -> './ref/dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
-renamed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log' -> './ref/YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A.log'
-removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A.yaml'
+
+Output files 'ref/CONFIG_*_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' not found! - NEW TEST CASE CREATED
+
+renamed 'CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log' -> './ref/CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
+renamed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' -> './ref/CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
+renamed 'CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './ref/CONFIG_CLI_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+renamed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob' -> './ref/CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob'
+renamed 'CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './ref/CONFIG_YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+renamed 'dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './ref/dumpC_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+renamed 'dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml' -> './ref/dumpY_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
+renamed 'YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log' -> './ref/YAML_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.log'
+removed 'input_FIELD_POPC_POPC_bilayer_ns10_zsep0A_cob.yaml'
 removed 'CLI_YAML.diff'
 
 
@@ -362,7 +380,9 @@ Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' not found! - NE
 
 renamed 'CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
 renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_ring_lr15_cr11.94A.log'
@@ -399,7 +419,9 @@ Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' not f
 
 renamed 'CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
 renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
@@ -436,7 +458,9 @@ Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz
 
 renamed 'CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_mi0_mx6_rod_nmr80_lr16_cr12.73A_fxz.log'
@@ -473,7 +497,9 @@ Output files 'ref/CONFIG_*_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' not f
 
 renamed 'CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_CTA_DTA_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
@@ -510,7 +536,9 @@ Output files 'ref/CONFIG_*_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' not f
 
 renamed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log' -> './ref/CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
 renamed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 renamed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log' -> './ref/YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz.log'
@@ -547,7 +575,9 @@ Output files 'ref/CONFIG_*_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' n
 
 renamed 'CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'
 renamed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CONFIG_CLI_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev'
+renamed 'CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CONFIG_YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_FIELD_CTA_DTA_CTA_ves_nmr505_lr16_cr12.73A_fxz_rev.log'

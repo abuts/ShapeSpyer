@@ -3852,7 +3852,7 @@ class Smiles(object):
         self,
         smile: str = "",
         aname: str = "",
-        sdkinks=[],
+        dbkinks=[],
         putHatoms=False,
         withTopology=False,
         alignZ=False,
@@ -3922,7 +3922,7 @@ class Smiles(object):
             rvecOrg,
             rvecPrv,
             blist,
-            sdkinks,
+            dbkinks,
             withHatoms=putHatoms,
             verbose=False,
         )
@@ -3973,7 +3973,7 @@ class Smiles(object):
         #     logger.info(line)
         # logger.info('{:>10.5f}{:>10.5f}{:>10.5f}\n'.format(*gbox))
 
-        elif len(sdkinks) < 1 and self._mol in {
+        elif len(dbkinks) < 1 and self._mol in {
             "DLinK",
             "DSPC2",
             "DSPE2",

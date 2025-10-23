@@ -28,10 +28,12 @@ Output files 'ref/*_DTA_NC15H34_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_NC15H34_smiles.gro' -> './ref/CLI_DTA_NC15H34_smiles.gro'
 renamed 'CLI_DTA_NC15H34_smiles.log' -> './ref/CLI_DTA_NC15H34_smiles.log'
+renamed 'CLI_DTA_NC15H34_smiles.yaml' -> './ref/CLI_DTA_NC15H34_smiles.yaml'
 renamed 'dumpC_DTA_NC15H34_smiles.yaml' -> './ref/dumpC_DTA_NC15H34_smiles.yaml'
 renamed 'dumpY_DTA_NC15H34_smiles.yaml' -> './ref/dumpY_DTA_NC15H34_smiles.yaml'
 renamed 'YAML_DTA_NC15H34_smiles.gro' -> './ref/YAML_DTA_NC15H34_smiles.gro'
 renamed 'YAML_DTA_NC15H34_smiles.log' -> './ref/YAML_DTA_NC15H34_smiles.log'
+renamed 'YAML_DTA_NC15H34_smiles.yaml' -> './ref/YAML_DTA_NC15H34_smiles.yaml'
 removed 'input_DTA_NC15H34_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -64,10 +66,12 @@ Output files 'ref/*_DTA_NC15H34_smiles_az.gro' not found! - NEW TEST CASE CREATE
 
 renamed 'CLI_DTA_NC15H34_smiles_az.gro' -> './ref/CLI_DTA_NC15H34_smiles_az.gro'
 renamed 'CLI_DTA_NC15H34_smiles_az.log' -> './ref/CLI_DTA_NC15H34_smiles_az.log'
+renamed 'CLI_DTA_NC15H34_smiles_az.yaml' -> './ref/CLI_DTA_NC15H34_smiles_az.yaml'
 renamed 'dumpC_DTA_NC15H34_smiles_az.yaml' -> './ref/dumpC_DTA_NC15H34_smiles_az.yaml'
 renamed 'dumpY_DTA_NC15H34_smiles_az.yaml' -> './ref/dumpY_DTA_NC15H34_smiles_az.yaml'
 renamed 'YAML_DTA_NC15H34_smiles_az.gro' -> './ref/YAML_DTA_NC15H34_smiles_az.gro'
 renamed 'YAML_DTA_NC15H34_smiles_az.log' -> './ref/YAML_DTA_NC15H34_smiles_az.log'
+renamed 'YAML_DTA_NC15H34_smiles_az.yaml' -> './ref/YAML_DTA_NC15H34_smiles_az.yaml'
 removed 'input_DTA_NC15H34_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -100,10 +104,12 @@ Output files 'ref/*_DTA_C15H34N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_DTA_C15H34N_smiles.gro' -> './ref/CLI_DTA_C15H34N_smiles.gro'
 renamed 'CLI_DTA_C15H34N_smiles.log' -> './ref/CLI_DTA_C15H34N_smiles.log'
+renamed 'CLI_DTA_C15H34N_smiles.yaml' -> './ref/CLI_DTA_C15H34N_smiles.yaml'
 renamed 'dumpC_DTA_C15H34N_smiles.yaml' -> './ref/dumpC_DTA_C15H34N_smiles.yaml'
 renamed 'dumpY_DTA_C15H34N_smiles.yaml' -> './ref/dumpY_DTA_C15H34N_smiles.yaml'
 renamed 'YAML_DTA_C15H34N_smiles.gro' -> './ref/YAML_DTA_C15H34N_smiles.gro'
 renamed 'YAML_DTA_C15H34N_smiles.log' -> './ref/YAML_DTA_C15H34N_smiles.log'
+renamed 'YAML_DTA_C15H34N_smiles.yaml' -> './ref/YAML_DTA_C15H34N_smiles.yaml'
 removed 'input_DTA_C15H34N_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -136,10 +142,12 @@ Output files 'ref/*_DTA_C15H34N_smiles_az.gro' not found! - NEW TEST CASE CREATE
 
 renamed 'CLI_DTA_C15H34N_smiles_az.gro' -> './ref/CLI_DTA_C15H34N_smiles_az.gro'
 renamed 'CLI_DTA_C15H34N_smiles_az.log' -> './ref/CLI_DTA_C15H34N_smiles_az.log'
+renamed 'CLI_DTA_C15H34N_smiles_az.yaml' -> './ref/CLI_DTA_C15H34N_smiles_az.yaml'
 renamed 'dumpC_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpC_DTA_C15H34N_smiles_az.yaml'
 renamed 'dumpY_DTA_C15H34N_smiles_az.yaml' -> './ref/dumpY_DTA_C15H34N_smiles_az.yaml'
 renamed 'YAML_DTA_C15H34N_smiles_az.gro' -> './ref/YAML_DTA_C15H34N_smiles_az.gro'
 renamed 'YAML_DTA_C15H34N_smiles_az.log' -> './ref/YAML_DTA_C15H34N_smiles_az.log'
+renamed 'YAML_DTA_C15H34N_smiles_az.yaml' -> './ref/YAML_DTA_C15H34N_smiles_az.yaml'
 removed 'input_DTA_C15H34N_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -172,10 +180,12 @@ Output files 'ref/*_SDS-DTA_SDS-DTA_smiles.gro' not found! - NEW TEST CASE CREAT
 
 renamed 'CLI_SDS-DTA_SDS-DTA_smiles.gro' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.gro'
 renamed 'CLI_SDS-DTA_SDS-DTA_smiles.log' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'CLI_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/CLI_SDS-DTA_SDS-DTA_smiles.yaml'
 renamed 'dumpC_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpC_SDS-DTA_SDS-DTA_smiles.yaml'
 renamed 'dumpY_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/dumpY_SDS-DTA_SDS-DTA_smiles.yaml'
 renamed 'YAML_SDS-DTA_SDS-DTA_smiles.gro' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.gro'
 renamed 'YAML_SDS-DTA_SDS-DTA_smiles.log' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.log'
+renamed 'YAML_SDS-DTA_SDS-DTA_smiles.yaml' -> './ref/YAML_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'input_SDS-DTA_SDS-DTA_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -208,10 +218,12 @@ Output files 'ref/*_SDS-DTA_SO4C12-NC15H34_smiles.gro' not found! - NEW TEST CAS
 
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.gro'
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.log'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
 renamed 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> './ref/dumpC_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
 renamed 'dumpY_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> './ref/dumpY_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
 renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.gro'
 renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.log' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.log'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles.yaml' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
 removed 'input_SDS-DTA_SO4C12-NC15H34_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -244,10 +256,12 @@ Output files 'ref/*_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' not found! - NEW TEST 
 
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.gro'
 renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
+renamed 'CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> './ref/CLI_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
 renamed 'dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> './ref/dumpC_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
 renamed 'dumpY_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> './ref/dumpY_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
 renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.gro'
 renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.log'
+renamed 'YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml' -> './ref/YAML_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
 removed 'input_SDS-DTA_SO4C12-NC15H34_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -280,10 +294,12 @@ Output files 'ref/*_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' not found! - NEW TEST 
 
 renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.gro'
 renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
+renamed 'CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> './ref/CLI_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
 renamed 'dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> './ref/dumpC_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
 renamed 'dumpY_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> './ref/dumpY_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
 renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.gro'
 renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.log'
+renamed 'YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml' -> './ref/YAML_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
 removed 'input_SDS-DTA_NC15H34-SO4C12_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -316,10 +332,12 @@ Output files 'ref/*_CTA_CTA10_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_CTA10_smiles.gro' -> './ref/CLI_CTA_CTA10_smiles.gro'
 renamed 'CLI_CTA_CTA10_smiles.log' -> './ref/CLI_CTA_CTA10_smiles.log'
+renamed 'CLI_CTA_CTA10_smiles.yaml' -> './ref/CLI_CTA_CTA10_smiles.yaml'
 renamed 'dumpC_CTA_CTA10_smiles.yaml' -> './ref/dumpC_CTA_CTA10_smiles.yaml'
 renamed 'dumpY_CTA_CTA10_smiles.yaml' -> './ref/dumpY_CTA_CTA10_smiles.yaml'
 renamed 'YAML_CTA_CTA10_smiles.gro' -> './ref/YAML_CTA_CTA10_smiles.gro'
 renamed 'YAML_CTA_CTA10_smiles.log' -> './ref/YAML_CTA_CTA10_smiles.log'
+renamed 'YAML_CTA_CTA10_smiles.yaml' -> './ref/YAML_CTA_CTA10_smiles.yaml'
 removed 'input_CTA_CTA10_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -352,10 +370,12 @@ Output files 'ref/*_CTA_C13H30N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_C13H30N_smiles.gro' -> './ref/CLI_CTA_C13H30N_smiles.gro'
 renamed 'CLI_CTA_C13H30N_smiles.log' -> './ref/CLI_CTA_C13H30N_smiles.log'
+renamed 'CLI_CTA_C13H30N_smiles.yaml' -> './ref/CLI_CTA_C13H30N_smiles.yaml'
 renamed 'dumpC_CTA_C13H30N_smiles.yaml' -> './ref/dumpC_CTA_C13H30N_smiles.yaml'
 renamed 'dumpY_CTA_C13H30N_smiles.yaml' -> './ref/dumpY_CTA_C13H30N_smiles.yaml'
 renamed 'YAML_CTA_C13H30N_smiles.gro' -> './ref/YAML_CTA_C13H30N_smiles.gro'
 renamed 'YAML_CTA_C13H30N_smiles.log' -> './ref/YAML_CTA_C13H30N_smiles.log'
+renamed 'YAML_CTA_C13H30N_smiles.yaml' -> './ref/YAML_CTA_C13H30N_smiles.yaml'
 removed 'input_CTA_C13H30N_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -388,10 +408,12 @@ Output files 'ref/*_CTA_NC13H30_smiles_az.gro' not found! - NEW TEST CASE CREATE
 
 renamed 'CLI_CTA_NC13H30_smiles_az.gro' -> './ref/CLI_CTA_NC13H30_smiles_az.gro'
 renamed 'CLI_CTA_NC13H30_smiles_az.log' -> './ref/CLI_CTA_NC13H30_smiles_az.log'
+renamed 'CLI_CTA_NC13H30_smiles_az.yaml' -> './ref/CLI_CTA_NC13H30_smiles_az.yaml'
 renamed 'dumpC_CTA_NC13H30_smiles_az.yaml' -> './ref/dumpC_CTA_NC13H30_smiles_az.yaml'
 renamed 'dumpY_CTA_NC13H30_smiles_az.yaml' -> './ref/dumpY_CTA_NC13H30_smiles_az.yaml'
 renamed 'YAML_CTA_NC13H30_smiles_az.gro' -> './ref/YAML_CTA_NC13H30_smiles_az.gro'
 renamed 'YAML_CTA_NC13H30_smiles_az.log' -> './ref/YAML_CTA_NC13H30_smiles_az.log'
+renamed 'YAML_CTA_NC13H30_smiles_az.yaml' -> './ref/YAML_CTA_NC13H30_smiles_az.yaml'
 removed 'input_CTA_NC13H30_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -424,10 +446,12 @@ Output files 'ref/*_CTA_NC19H42_smiles_az.gro' not found! - NEW TEST CASE CREATE
 
 renamed 'CLI_CTA_NC19H42_smiles_az.gro' -> './ref/CLI_CTA_NC19H42_smiles_az.gro'
 renamed 'CLI_CTA_NC19H42_smiles_az.log' -> './ref/CLI_CTA_NC19H42_smiles_az.log'
+renamed 'CLI_CTA_NC19H42_smiles_az.yaml' -> './ref/CLI_CTA_NC19H42_smiles_az.yaml'
 renamed 'dumpC_CTA_NC19H42_smiles_az.yaml' -> './ref/dumpC_CTA_NC19H42_smiles_az.yaml'
 renamed 'dumpY_CTA_NC19H42_smiles_az.yaml' -> './ref/dumpY_CTA_NC19H42_smiles_az.yaml'
 renamed 'YAML_CTA_NC19H42_smiles_az.gro' -> './ref/YAML_CTA_NC19H42_smiles_az.gro'
 renamed 'YAML_CTA_NC19H42_smiles_az.log' -> './ref/YAML_CTA_NC19H42_smiles_az.log'
+renamed 'YAML_CTA_NC19H42_smiles_az.yaml' -> './ref/YAML_CTA_NC19H42_smiles_az.yaml'
 removed 'input_CTA_NC19H42_smiles_az.yaml'
 removed 'CLI_YAML.diff'
 
@@ -460,10 +484,12 @@ Output files 'ref/*_CTA_CTA16_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_CTA16_smiles.gro' -> './ref/CLI_CTA_CTA16_smiles.gro'
 renamed 'CLI_CTA_CTA16_smiles.log' -> './ref/CLI_CTA_CTA16_smiles.log'
+renamed 'CLI_CTA_CTA16_smiles.yaml' -> './ref/CLI_CTA_CTA16_smiles.yaml'
 renamed 'dumpC_CTA_CTA16_smiles.yaml' -> './ref/dumpC_CTA_CTA16_smiles.yaml'
 renamed 'dumpY_CTA_CTA16_smiles.yaml' -> './ref/dumpY_CTA_CTA16_smiles.yaml'
 renamed 'YAML_CTA_CTA16_smiles.gro' -> './ref/YAML_CTA_CTA16_smiles.gro'
 renamed 'YAML_CTA_CTA16_smiles.log' -> './ref/YAML_CTA_CTA16_smiles.log'
+renamed 'YAML_CTA_CTA16_smiles.yaml' -> './ref/YAML_CTA_CTA16_smiles.yaml'
 removed 'input_CTA_CTA16_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -496,10 +522,12 @@ Output files 'ref/*_CTA_C19H42N_smiles.gro' not found! - NEW TEST CASE CREATED
 
 renamed 'CLI_CTA_C19H42N_smiles.gro' -> './ref/CLI_CTA_C19H42N_smiles.gro'
 renamed 'CLI_CTA_C19H42N_smiles.log' -> './ref/CLI_CTA_C19H42N_smiles.log'
+renamed 'CLI_CTA_C19H42N_smiles.yaml' -> './ref/CLI_CTA_C19H42N_smiles.yaml'
 renamed 'dumpC_CTA_C19H42N_smiles.yaml' -> './ref/dumpC_CTA_C19H42N_smiles.yaml'
 renamed 'dumpY_CTA_C19H42N_smiles.yaml' -> './ref/dumpY_CTA_C19H42N_smiles.yaml'
 renamed 'YAML_CTA_C19H42N_smiles.gro' -> './ref/YAML_CTA_C19H42N_smiles.gro'
 renamed 'YAML_CTA_C19H42N_smiles.log' -> './ref/YAML_CTA_C19H42N_smiles.log'
+renamed 'YAML_CTA_C19H42N_smiles.yaml' -> './ref/YAML_CTA_C19H42N_smiles.yaml'
 removed 'input_CTA_C19H42N_smiles.yaml'
 removed 'CLI_YAML.diff'
 
@@ -532,10 +560,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' not found! - N
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -568,10 +598,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' not found!
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ring_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -604,10 +636,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' not f
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ring_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -640,10 +674,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' not foun
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -676,10 +712,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' not 
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ball_nmr64_lr15_cr11.94A_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -712,10 +750,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ball_nmr64_lr15_cr11.94A.yaml'
 removed 'CLI_YAML.diff'
 
@@ -748,10 +788,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' not f
 
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -784,10 +826,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' n
 
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_NC15H34_smiles_az_DTA_rod_nmr80_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -820,10 +864,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.g
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_rod_nmr80_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -856,10 +902,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' not 
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'
 
@@ -892,10 +940,12 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' 
 
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 removed 'input_NC15H34_smiles_az_DTA_ves_nmr588_lr16_cr12.73A_fxz_rev.yaml'
 removed 'CLI_YAML.diff'
 
@@ -928,9 +978,11 @@ Output files 'ref/*_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.
 
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro'
 renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/CLI_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpC_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/dumpY_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.gro'
 renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.log'
+renamed 'YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml' -> './ref/YAML_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'input_NC15H34_smiles_az_DTA_mi0_mx46_ves_nmr588_lr16_cr12.73A_fxz.yaml'
 removed 'CLI_YAML.diff'

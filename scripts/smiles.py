@@ -26,10 +26,16 @@ def main(argv: list[str] = sys.argv):
         logger.error(f"Try '{os.path.basename(argv[0])} --help'\n")
         sys.exit(1)
 
+    # AB: dump the input for reference and to comply with the acceptance tests
+    OptionsSerDes.dump_validated_yaml(options)
+
     try:
         gen = Generator(options)
-        OptionsSerDes.dump_validated_yaml(options)
         gen.generate_smiles()
+
+        # AB: save options in YAML file with the same base as the main output file
+        OptionsSerDes.dump_validated_yaml(options, file_name=gen.writer_handler.dfout)
+
         gen.dump_file()
 
     except Exception as e:

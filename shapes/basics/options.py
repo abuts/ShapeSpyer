@@ -63,7 +63,7 @@ from shapes.basics.defaults import (
     VALIDATED_OPTIONS_FILE_NAME,
     Defaults,
     Fill,
-    ShapeOrigin,
+    Origin,
 )
 from shapes.basics.defaults import SerDesKeys as keys
 from shapes.basics.globals import TINY
@@ -782,8 +782,9 @@ class ShapeOptions(ValidatedAttrs):
         self._layers: Layers = Layers()
         self._rmin: list[float] = [Defaults.Shape.RMIN]
         self._turns: int = Defaults.Shape.TURNS
-        self._offset = Defaults.Shape.OFFSET
-        self.sbuff: float = Defaults.Shape.SBUFF
+        # self._origin = Defaults.Base.ORIGIN
+        # self._offset = Defaults.Base.OFFSET
+        # self.sbuff: float = Defaults.Base.SBUFF
 
     def __eq__(self, other: any) -> bool:
         """Compares the instances of the `ShapeOptions` class.
@@ -808,8 +809,9 @@ class ShapeOptions(ValidatedAttrs):
             and self.layers == other.layers
             and self.rmin_list == other.rmin_list
             and self.turns == other.turns
-            and self.offset == other.offset
-            and self.sbuff == other.sbuff
+            # and self.origin == other.origin
+            # and self.offset == other.offset
+            # and self.sbuff == other.sbuff
         )
 
     @property
@@ -1243,20 +1245,28 @@ class ShapeOptions(ValidatedAttrs):
         else:
             return [self._rmin[0], 0.0, 0.1]
 
-    @property
-    def offset(self) -> list[float]:
-        return self._offset
+    # @property
+    # def origin(self) -> list[float]:
+    #     return self._origin
 
-    @offset.setter
-    def offset(self, value: list[float]) -> None:
-        if value:
-            while len(value) < 3:
-                value.append(0.0)
-        self._offset: list[float] = value[:3]
+    # @property
+    # def offset(self) -> list[float]:
+    #     return self._offset
 
-    @property
-    def abs_slv_buff(self) -> float:
-        return abs(self.sbuff)
+    # @origin.setter
+    # def origin(self, value: str) -> ShapeOrigin:
+    #     self._origin = value.lower()
+
+    # @offset.setter
+    # def offset(self, value: list[float]) -> None:
+    #     if value:
+    #         while len(value) < 3:
+    #             value.append(0.0)
+    #     self._offset: list[float] = value[:3]
+
+    # @property
+    # def abs_slv_buff(self) -> float:
+    #     return abs(self.sbuff)
 
 
 class MoleculeOptions(ValidatedAttrs):
@@ -1455,7 +1465,7 @@ class FlagsOptions:
         picked-up molecules
     alignz : bool
         Align initial molecule configuration along Z axis (only valid with
-        'smiles' input for shape)
+        'smiles' and 'latt' input for shape)
     """
 
     def __init__(self):
@@ -1779,12 +1789,32 @@ class DensityOptions:
             value = [value]
         self._names = value
 
+class SmilesOptions:
+    def __init__(self):
+        # AB: option dbcis/dbkinks belong to 'smiles'
+        self.dbcis: list[str] = Defaults.Smiles.DBCIS
 
 class BaseOptions:
     def __init__(self):
         self.ldpd = Defaults.Base.LDPD
+        self.sbuff = Defaults.Base.SBUFF
         self.origin = Defaults.Base.ORIGIN
-        self.cis: list[str] = []
+        self._offset = Defaults.Base.OFFSET
+
+    @property
+    def offset(self) -> list[float]:
+        return self._offset
+
+    @offset.setter
+    def offset(self, value: list[float]) -> None:
+        if value:
+            while len(value) < 3:
+                value.append(0.0)
+        self._offset: list[float] = value[:3]
+
+    @property
+    def abs_slv_buff(self) -> float:
+        return abs(self.sbuff)
 
 
 class Options:
@@ -1802,6 +1832,7 @@ class Options:
         out: OutputOptions | None = None,
         dens: DensityOptions | None = None,
         base: BaseOptions | None = None,
+        smiles: SmilesOptions | None = None,
     ) -> None:
         self.shape = ShapeOptions() if shape is None else shape
         self.molecule = MoleculeOptions(self.shape) if mol is None else mol
@@ -1813,6 +1844,7 @@ class Options:
         self.output = OutputOptions() if out is None else out
         self.density = DensityOptions() if dens is None else dens
         self.base = BaseOptions() if base is None else base
+        self.smiles = SmilesOptions() if smiles is None else smiles
 
         val = Validator()
         val.set_dependency("name", "stype", self.shape.stype, self.shape)
@@ -1889,8 +1921,6 @@ class OptionsSerDes:
                 keys.Shape.NMOLS: opts.shape.nmols,
                 keys.Shape.LAYERS: opts.shape.layers.as_list,
                 keys.Shape.FILL: str(opts.shape.fill),
-                keys.Shape.OFFSET: opts.shape.offset,
-                keys.Shape.SBUFF: opts.shape.sbuff,
             },
             keys.ANGLE: {
                 keys.Angle.ALPHA: opts.angle.alpha,
@@ -1905,7 +1935,9 @@ class OptionsSerDes:
             },
             keys.BASE: {
                 keys.Base.LDPD: opts.base.ldpd,
+                keys.Base.SBUFF: opts.base.sbuff,
                 keys.Base.ORIGIN: str(opts.base.origin),
+                keys.Base.OFFSET: opts.base.offset,
             },
             keys.FLAGS: {
                 keys.Flags.FXZ: opts.flags.fxz,
@@ -1913,6 +1945,7 @@ class OptionsSerDes:
                 keys.Flags.ALIGNZ: opts.flags.alignz,
             },
             keys.DENSITY: {keys.Density.NAMES: opts.density.names},
+            keys.SMILES: {keys.Smiles.DBCIS: opts.smiles.dbcis},
         }
 
     @classmethod
@@ -1931,6 +1964,12 @@ class OptionsSerDes:
             yaml file name, by default VALIDATED_OPTIONS_FILE_NAME
         """
         options = cls.serialize(opts)
+
+        # AB: ensure the last dot in the file name is not a floating point in a number
+        file_name, ext = os.path.splitext(file_name)
+        if len(ext) > 1 and ext[1].isdigit():
+            file_name += ext
+        file_name = f"{file_name}.yaml"
 
         if os.path.isfile(file_name):
             logger.warning(f"dump Yaml file {file_name} exists, overwriting!")
@@ -2018,9 +2057,7 @@ class OptionsSerDes:
 
         if shape.get(keys.Shape.FILL):
             opts.shape.fill = Fill[shape.get(keys.Shape.FILL).upper()]
-        opts.shape.offset = shape.get(keys.Shape.OFFSET, Defaults.Shape.OFFSET)
-        opts.shape.sbuff = shape.get(keys.Shape.SBUFF, Defaults.Shape.SBUFF)
-
+        
         angle = options.get(keys.ANGLE, {})
         opts.angle.alpha = angle.get(keys.Angle.ALPHA, Defaults.Angle.ALPHA)
         opts.angle.theta = angle.get(keys.Angle.THETA, Defaults.Angle.THETA)
@@ -2038,8 +2075,11 @@ class OptionsSerDes:
 
         base = options.get(keys.BASE, {})
         opts.base.ldpd = base.get(keys.Base.LDPD, Defaults.Base.LDPD)
+        opts.base.sbuff = base.get(keys.Base.SBUFF, Defaults.Base.SBUFF)
         if base.get(keys.Base.ORIGIN):
-            opts.base.origin = ShapeOrigin[base.get(keys.Base.ORIGIN).upper()]
+            opts.base.origin = Origin[base.get(keys.Base.ORIGIN).upper()]
+        if base.get(keys.Base.OFFSET):
+            opts.base.offset = base.get(keys.Base.OFFSET, Defaults.Base.OFFSET)
 
         flags = options.get(keys.FLAGS, {})
         opts.flags.fxz = flags.get(keys.Flags.FXZ, Defaults.Flags.FXZ)
@@ -2048,6 +2088,9 @@ class OptionsSerDes:
 
         density = options.get(keys.DENSITY, {})
         opts.density.names = density.get(keys.Density.NAMES, Defaults.Density.NAMES)
+
+        smiles = options.get(keys.SMILES, {})
+        opts.smiles.dbcis = smiles.get(keys.Smiles.DBCIS, Defaults.Smiles.DBCIS)
 
         return opts
 

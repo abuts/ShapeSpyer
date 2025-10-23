@@ -2,27 +2,30 @@ INFO! input.py.parseCLI:228::
     Verbose mode is ON
 DEBUG! input.py.parseCLI:255::
     Got inp_path = 'inp'; out_path = '.'
-INFO! options.py.file:1526::
+INFO! options.py.file:1538::
     User-provided input file name 'SDS-DTA.sml'
-DEBUG! options.py.file:1528::
+DEBUG! options.py.file:1540::
     Input file extension: '.sml'
 DEBUG! input.py.parseCLI:287::
     User-provided output file name base 'CLI_SDS-DTA' (given separately)
-INFO! options.py.ext:1708::
+INFO! options.py.ext:1720::
     User has provided the output file extension `.dlp` - will construct filename as 'CONFIG_' + 'base name'
-DEBUG! input.py.parseCLI:416::
+DEBUG! input.py.parseCLI:421::
     (parse_args):
-Namespace(sname='/home/avb7119/.local/bin/smiles', yaml=None, verbose=True, dio='inp,.', inp='SDS-DTA.sml', out='CLI_SDS-DTA', xout='.dlp', molids=None, rnames=None, resnames='SDS,DTA', dbkinks=None, cis=None, origin=None, alignz=False)
+Namespace(sname='/home/avb7119/.local/bin/smiles', yaml=None, verbose=True, dio='inp,.', inp='SDS-DTA.sml', out='CLI_SDS-DTA', xout='.dlp', molids=None, rnames=None, resnames='SDS,DTA', dbkinks=None, dbcis=None, origin=None, offset=None, sbuff=None, alignz=False)
 
 INFO! utils.py.__init__:56::
     Initial user-provided output name = None
+INFO! utils.py._construct_shape_suffixes:247::
+    Suffixes to add to base file name = ['smiles']
+
 INFO! utils.py._construct_mol_suffixes:81::
     res-names suffix = 'SDS-DTA'  based on unique names '['SDS', 'DTA']' ...
 INFO! utils.py.__init__:71::
     input-based output file name = './CONFIG_CLI_SDS-DTA_SDS-DTA_smiles'
-DEBUG! utils.py.__init__:352::
+DEBUG! utils.py.__init__:359::
     Created [] - empty input list of species
-INFO! utils.py.__init__:688::
+INFO! utils.py.__init__:712::
     Created [] - empty (output) list of species
 
 INFO! smiles.py.readInSmiles:103::
@@ -44,10 +47,13 @@ Read-in Mmols = 2, Msmiles = 2, MolNames = ['C12SO4', 'SO4C12']
 INFO! smiles.py.readInSmiles:323::
     File 'inp/SDS-DTA.sml' successfully read: lines = 11 & Mmols = 2
 
-INFO! utils.py.generate_smiles:1327::
-    Will generate molecules from scratch with SMILES: [[('CCCCCCCCCCCCOS(=O)(=O)[O-]', 'SDS', 'C12SO4')], [('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS', 'SO4C12')]] without double bond 'kinks'
+INFO! utils.py.generate_smiles:1351::
+    Will generate 3D molecular structure(s) from SMILES: [[('CCCCCCCCCCCCOS(=O)(=O)[O-]', 'SDS', 'C12SO4')], [('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS', 'SO4C12')]] without double bond 'kinks' (trans-bonds) for all atoms
 
-DEBUG! utils.py.generate_smiles:1351::
+INFO! utils.py.generate_smiles:1357::
+    Processing SMILES: [('CCCCCCCCCCCCOS(=O)(=O)[O-]', 'SDS', 'C12SO4')] ...
+
+DEBUG! utils.py.generate_smiles:1378::
     
 Calling  Smiles().getMolecule('CCCCCCCCCCCCOS(=O)(=O)[O-]', 'SDS') ...
 
@@ -295,7 +301,7 @@ Smiles.getTopology(): Partial topology for SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O-]' =
 ['O', {'valency': -2, 'charge': 0.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 ['O', {'valency': -2, 'charge': -1.0, 'hatoms': 0, 'cbonds': 1, 'geometry': 1, 'isaroma': False, 'bonds': [], 'angles': [], 'branch': [], 'rings': [], 'runits': []}]
 DEBUG! smiles.py.getTopology:1699::
-    with counts = [('C', 12), ('O', 4), ('S', 1)], 17 in total
+    with counts = [('C', 12), ('S', 1), ('O', 4)], 17 in total
 DEBUG! smiles.py.getTopology:1702::
     and H-atoms = [(0, 5), (2, 11), (3, 1)], 25 in total
 INFO! smiles.py.getMolecule:3909::
@@ -935,18 +941,17 @@ Final rvecsT = [Vec3[-0.33333333, 0.0, 0.94280904]]
 INFO! smiles.py.getMolecule:3930::
     
 Obtained molecule 'SDS' coords ...
-DEBUG! protomoleculeset.py.addItem:203::
-    Input Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.38800000000003, charge: 0.0, nitems: 42;
- rvec: Vec3[15.66985098, -0.00171906, -9.25591432];
- rcog: Vec3[6.6965873, 0.0, -4.11379012] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
-DEBUG! utils.py.generate_smiles:1365::
+DEBUG! utils.py.generate_smiles:1392::
     
  Added new molecule 0 based on SMILES 'CCCCCCCCCCCCOS(=O)(=O)[O-]' 
  Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.38800000000003, charge: 0.0, nitems: 42;
  rvec: Vec3[15.66985098, -0.00171906, -9.25591432];
  rcog: Vec3[6.6965873, 0.0, -4.11379012] }', chemf = 'C12SO4', natoms = 42 ...
 
-DEBUG! utils.py.generate_smiles:1351::
+INFO! utils.py.generate_smiles:1357::
+    Processing SMILES: [('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS', 'SO4C12')] ...
+
+DEBUG! utils.py.generate_smiles:1378::
     
 Calling  Smiles().getMolecule('S([O-])(=O)(=O)OCCCCCCCCCCCC', 'SDS') ...
 
@@ -1849,11 +1854,7 @@ Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1)
 INFO! smiles.py.getMolecule:3930::
     
 Obtained molecule 'SDS' coords ...
-DEBUG! protomoleculeset.py.addItem:203::
-    Input Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.388, charge: 0.0, nitems: 42;
- rvec: Vec3[6.69378152, 0.06319564, -4.08936814];
- rcog: Vec3[7.13515873, -0.0, -4.49630121] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
-DEBUG! utils.py.generate_smiles:1365::
+DEBUG! utils.py.generate_smiles:1392::
     
  Added new molecule 1 based on SMILES 'S([O-])(=O)(=O)OCCCCCCCCCCCC' 
  Molecule => { index: 0, name: 'SDS', type: 'smiles', mass: 265.388, charge: 0.0, nitems: 42;
@@ -1861,42 +1862,42 @@ DEBUG! utils.py.generate_smiles:1365::
  rcog: Vec3[7.13515873, -0.0, -4.49630121] }', chemf = 'SO4C12', natoms = 42 ...
 
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.00018 seconds
+    function refresh() took: 0.00017 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 2.0, b = 2.0, c = 2.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:520::
+INFO! utils.py.__init__:527::
     MolSys resetting mass (a.u.) of all 530 atoms -> 530.7760000000001 (isMassElems = True)
 DEBUG! functions.py.wrap:71::
-    function refreshScaled() took: 0.00026 seconds
+    function refreshScaled() took: 0.00025 seconds
 
-INFO! utils.py.place:564::
+INFO! utils.py.place:571::
     
 MolSys initial Rcom = Vec3[6.91465716, 0.0, -4.30676515]
-INFO! utils.py.place:565::
+INFO! utils.py.place:572::
     MolSys initial Rcog = Vec3[6.91587302, 0.0, -4.30504567]
 DEBUG! protomolecularsystem.py.getDims:355::
     min_xyz, min_ids = [-0.5166666666666666, -1.2655697004379753, -10.069200564096436] @ (43, 45, 41)
 DEBUG! protomolecularsystem.py.getDims:356::
     max_xyz, max_ids = [14.349999999990754, 1.2655697004379753, 1.4613540144521981] @ (41, 44, 43)
-DEBUG! utils.py._move_structure:575::
+INFO! utils.py._move_structure:582::
     MolSys cbox before solvbuffer = [14.86666667  2.5311394  11.53055458]
 
-DEBUG! utils.py._move_structure:608::
-    MolSys cbox after solvbuffer = [24.86666667 12.5311394  21.53055458]
+INFO! utils.py._move_structure:632::
+    MolSys cbox after solvbuffer = [24.86666667 24.86666667 24.86666667]
 
-DEBUG! utils.py._move_structure:626::
+INFO! utils.py._move_structure:650::
     MolSys rcob = [6.916666666662044, 0.0, -4.303923274822119]
-MolSys hbox = [12.43333333  6.2655697  10.76527729]
+MolSys hbox = [12.43333333 12.43333333 12.43333333]
 MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
-INFO! protomoleculeset.py.updateRvecs:969::
+INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
     function updateRvecs() took: 0.00011 seconds
 
-INFO! protomoleculeset.py.updateRvecs:969::
+INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
@@ -1905,41 +1906,41 @@ DEBUG! functions.py.wrap:71::
 DEBUG! functions.py.wrap:71::
     function updateRvecs() took: 0.00027 seconds
 
-INFO! protomoleculeset.py.moveBy:1003::
+INFO! protomoleculeset.py.moveBy:1004::
     Input Vec3[-6.91587302, 0.0, 4.30504567] does not qualify as Vec3(float, float, float) - skipped (no change)!
-INFO! protomoleculeset.py.moveBy:1003::
+INFO! protomoleculeset.py.moveBy:1004::
     Input Vec3[-6.91587302, 0.0, 4.30504567] does not qualify as Vec3(float, float, float) - skipped (no change)!
-INFO! utils.py._move_structure:649::
+INFO! utils.py._move_structure:673::
     MolSys placing structure COG at [0. 0. 0.] ...
-INFO! protomoleculeset.py.updateRvecs:969::
-    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
-
-DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.00010 seconds
-
-INFO! protomoleculeset.py.updateRvecs:969::
+INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
     function updateRvecs() took: 0.00011 seconds
 
+INFO! protomoleculeset.py.updateRvecs:970::
+    Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
+
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.00010 seconds
+
 DEBUG! functions.py.wrap:71::
     function updateRvecs() took: 0.00026 seconds
 
-DEBUG! utils.py._move_structure:664::
+DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.00121586, 0.0, -0.00171949]
-DEBUG! utils.py._move_structure:665::
+DEBUG! utils.py._move_structure:689::
     MolSys *PBC* Rcog = Vec3[-0.0, 0.0, 0.0]
-DEBUG! utils.py._move_structure:667::
+DEBUG! utils.py._move_structure:691::
     MolSys final Rcob = Vec3[6.91666667, 0.0, -4.30392327]
-DEBUG! utils.py._move_structure:668::
+DEBUG! utils.py._move_structure:692::
     MolSys final Rcom = Vec3[-0.00121586, 0.0, -0.00171949]
-DEBUG! utils.py._move_structure:669::
+DEBUG! utils.py._move_structure:693::
     MolSys final Rcog = Vec3[-0.0, 0.0, 0.0]
 
-DEBUG! utils.py._move_structure:673::
+DEBUG! utils.py._move_structure:697::
     MolSys cell after solvbuffer = 
-CellParameters(a = 24.867, b = 12.531, c = 21.531; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+CellParameters(a = 24.867, b = 24.867, c = 24.867; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
 DEBUG! ioconfig.py.writeOutMols:303::
     Ready for writing CONFIG file './CONFIG_CLI_SDS-DTA_SDS-DTA_smiles' ...

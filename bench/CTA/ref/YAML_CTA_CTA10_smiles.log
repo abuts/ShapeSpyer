@@ -1,32 +1,38 @@
 INFO! input.py.parseCLI:228::
     Verbose mode is ON
-INFO! options.py.file:1526::
+INFO! options.py.file:1538::
     User-provided input file name 'CTA.sml'
-DEBUG! options.py.file:1528::
+DEBUG! options.py.file:1540::
     Input file extension: '.sml'
-INFO! options.py.ext:1716::
+INFO! options.py.ext:1728::
     User-provided output file extension '.gro' (given separately or by default)
-INFO! options.py.fracs:1324::
-    Species' fractions from input = []
-INFO! options.py.fracs:1338::
-    Species' normalised fractions = []
-INFO! options.py.fracs:1339::
-    Species' cumulative fractions = []
-DEBUG! options.py.fracs:1342::
-    Number of layers to generate mol_msurf = 1 0 -> [] ...
-INFO! options.py.__init__:427::
+
+DEBUG: Yaml read options.other = {'ldpd': 0.1, 'offset': [], 'origin': 'cog', 'sbuff': 1.0} ...
+
+INFO! options.py.__init__:428::
     NOTE: Setting Layers[1] -> 1.0
-INFO! options.py.__init__:427::
+INFO! options.py.__init__:428::
     NOTE: Setting Layers[2] -> 1.0
+INFO! options.py.fracs:1336::
+    Species' fractions from input = []
+INFO! options.py.fracs:1350::
+    Species' normalised fractions = []
+INFO! options.py.fracs:1351::
+    Species' cumulative fractions = []
+DEBUG! options.py.fracs:1354::
+    Number of layers to generate mol_msurf = 1 0 -> [] ...
 INFO! utils.py.__init__:56::
     Initial user-provided output name = None
+INFO! utils.py._construct_shape_suffixes:247::
+    Suffixes to add to base file name = ['smiles']
+
 INFO! utils.py._construct_mol_suffixes:81::
     res-names suffix = 'CTA10'  based on unique names '['CTA10']' ...
 INFO! utils.py.__init__:71::
     input-based output file name = './YAML_CTA_CTA10_smiles.gro'
-DEBUG! utils.py.__init__:352::
+DEBUG! utils.py.__init__:359::
     Created [] - empty input list of species
-INFO! utils.py.__init__:688::
+INFO! utils.py.__init__:712::
     Created [] - empty (output) list of species
 
 INFO! smiles.py.readInSmiles:103::
@@ -46,10 +52,13 @@ Read-in Mmols = 1, Msmiles = 1, MolNames = ['C13H30N']
 INFO! smiles.py.readInSmiles:323::
     File 'inp/CTA.sml' successfully read: lines = 13 & Mmols = 1
 
-INFO! utils.py.generate_smiles:1327::
-    Will generate molecules from scratch with SMILES: [[('CCCCCCCCCC[N+](C)(C)C', 'CTA10', 'C13H30N')]] without double bond 'kinks'
+INFO! utils.py.generate_smiles:1351::
+    Will generate 3D molecular structure(s) from SMILES: [[('CCCCCCCCCC[N+](C)(C)C', 'CTA10', 'C13H30N')]] without double bond 'kinks' (trans-bonds) for all atoms
 
-DEBUG! utils.py.generate_smiles:1351::
+INFO! utils.py.generate_smiles:1357::
+    Processing SMILES: [('CCCCCCCCCC[N+](C)(C)C', 'CTA10', 'C13H30N')] ...
+
+DEBUG! utils.py.generate_smiles:1378::
     
 Calling  Smiles().getMolecule('CCCCCCCCCC[N+](C)(C)C', 'CTA10') ...
 
@@ -900,11 +909,7 @@ Distance for atom pair '(C, H)' = 0.0 for irc = 3 < 3 (4 - 1)
 INFO! smiles.py.getMolecule:3930::
     
 Obtained molecule 'CTA10' coords ...
-DEBUG! protomoleculeset.py.addItem:203::
-    Input Molecule => { index: 0, name: 'CTA10', type: 'smiles', mass: 200.38400000000004, charge: 0.0, nitems: 44;
- rvec: Vec3[11.37052741, 0.01280302, -6.87043222];
- rcog: Vec3[6.39598485, -0.0, -4.23128412] } does not qualify as Molecule(AtomSet) - skipped (item not added)!
-DEBUG! utils.py.generate_smiles:1365::
+DEBUG! utils.py.generate_smiles:1392::
     
  Added new molecule 0 based on SMILES 'CCCCCCCCCC[N+](C)(C)C' 
  Molecule => { index: 0, name: 'CTA10', type: 'smiles', mass: 200.38400000000004, charge: 0.0, nitems: 44;
@@ -917,44 +922,31 @@ DEBUG! functions.py.wrap:71::
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 2.0, b = 2.0, c = 2.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
-INFO! utils.py.__init__:520::
+INFO! utils.py.__init__:527::
     MolSys resetting mass (a.u.) of all 200 atoms -> 200.38400000000004 (isMassElems = True)
 DEBUG! functions.py.wrap:71::
-    function refreshScaled() took: 0.00015 seconds
+    function refreshScaled() took: 0.00019 seconds
 
-INFO! utils.py.place:564::
+INFO! utils.py.place:571::
     
 MolSys initial Rcom = Vec3[0.64719881, 0.0, -0.42586503]
-INFO! utils.py.place:565::
+INFO! utils.py.place:572::
     MolSys initial Rcog = Vec3[0.63959848, -0.0, -0.42312841]
 DEBUG! protomolecularsystem.py.getDims:355::
     min_xyz, min_ids = [-0.036333333333333336, -0.17935708227700378, -0.8742982512270308] @ (1, 38, 35)
 DEBUG! protomolecularsystem.py.getDims:356::
     max_xyz, max_ids = [1.207666666665904, 0.17935708227700378, 0.10276618553244493] @ (41, 33, 1)
-DEBUG! utils.py._move_structure:575::
+INFO! utils.py._move_structure:582::
     MolSys cbox before solvbuffer = [1.244      0.35871416 0.97706444]
 
-DEBUG! utils.py._move_structure:608::
-    MolSys cbox after solvbuffer = [2.244      1.35871416 1.97706444]
+INFO! utils.py._move_structure:632::
+    MolSys cbox after solvbuffer = [2.244 2.244 2.244]
 
-DEBUG! utils.py._move_structure:626::
+INFO! utils.py._move_structure:650::
     MolSys rcob = [0.5856666666662853, 0.0, -0.38576603284729294]
-MolSys hbox = [1.122      0.67935708 0.98853222]
-MolSys orig = [1.122      0.67935708 0.98853222] + [0.0, 0.0, 0.0]
-INFO! protomoleculeset.py.updateRvecs:969::
-    Skipping 'undo PBC' for molecules in set 'CTA10': box = None & isMolSetPBC = False & isMolPBC = False
-
-DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.00011 seconds
-
-DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.00015 seconds
-
-INFO! protomoleculeset.py.moveBy:1003::
-    Input Vec3[-0.63959848, 0.0, 0.42312841] does not qualify as Vec3(float, float, float) - skipped (no change)!
-INFO! utils.py._move_structure:649::
-    MolSys placing structure COG at [1.122      0.67935708 0.98853222] ...
-INFO! protomoleculeset.py.updateRvecs:969::
+MolSys hbox = [1.122 1.122 1.122]
+MolSys orig = [1.122 1.122 1.122] + [0.0, 0.0, 0.0]
+INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'CTA10': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
@@ -963,20 +955,33 @@ DEBUG! functions.py.wrap:71::
 DEBUG! functions.py.wrap:71::
     function updateRvecs() took: 0.00014 seconds
 
-DEBUG! utils.py._move_structure:664::
-    MolSys *PBC* Rcom = Vec3[0.00760033, 0.0, -0.00273662]
-DEBUG! utils.py._move_structure:665::
-    MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
-DEBUG! utils.py._move_structure:667::
-    MolSys final Rcob = Vec3[1.70766667, 0.67935708, 0.60276619]
-DEBUG! utils.py._move_structure:668::
-    MolSys final Rcom = Vec3[1.12960033, 0.67935708, 0.9857956]
-DEBUG! utils.py._move_structure:669::
-    MolSys final Rcog = Vec3[1.122, 0.67935708, 0.98853222]
+INFO! protomoleculeset.py.moveBy:1004::
+    Input Vec3[-0.63959848, 0.0, 0.42312841] does not qualify as Vec3(float, float, float) - skipped (no change)!
+INFO! utils.py._move_structure:673::
+    MolSys placing structure COG at [1.122 1.122 1.122] ...
+INFO! protomoleculeset.py.updateRvecs:970::
+    Skipping 'undo PBC' for molecules in set 'CTA10': box = None & isMolSetPBC = False & isMolPBC = False
 
-DEBUG! utils.py._move_structure:673::
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.00012 seconds
+
+DEBUG! functions.py.wrap:71::
+    function updateRvecs() took: 0.00015 seconds
+
+DEBUG! utils.py._move_structure:688::
+    MolSys *PBC* Rcom = Vec3[0.00760033, 0.0, -0.00273662]
+DEBUG! utils.py._move_structure:689::
+    MolSys *PBC* Rcog = Vec3[0.0, -0.0, 0.0]
+DEBUG! utils.py._move_structure:691::
+    MolSys final Rcob = Vec3[1.70766667, 1.122, 0.73623397]
+DEBUG! utils.py._move_structure:692::
+    MolSys final Rcom = Vec3[1.12960033, 1.122, 1.11926338]
+DEBUG! utils.py._move_structure:693::
+    MolSys final Rcog = Vec3[1.122, 1.122, 1.122]
+
+DEBUG! utils.py._move_structure:697::
     MolSys cell after solvbuffer = 
-CellParameters(a = 2.244, b = 1.359, c = 1.977; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
+CellParameters(a = 2.244, b = 2.244, c = 2.244; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 
 DEBUG! iogro.py.writeOutMols:653::
     Ready for writing GRO file './YAML_CTA_CTA10_smiles.gro' ...
@@ -988,5 +993,5 @@ DEBUG! iogro.py.writeOutMols:742::
     File './YAML_CTA_CTA10_smiles.gro' successfully written: lines = 47, nmols = 1, natms = 44 / 44
 
 DEBUG! functions.py.wrap:71::
-    function writeOutMols() took: 0.00085 seconds
+    function writeOutMols() took: 0.00086 seconds
 

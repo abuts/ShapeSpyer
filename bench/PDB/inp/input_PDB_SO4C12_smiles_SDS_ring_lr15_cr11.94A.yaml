@@ -3,7 +3,9 @@ angle:
   theta: 0.0
 base:
   ldpd: 0.1
+  offset: []
   origin: cog
+  sbuff: 1.0
 density:
   names:
   - NONE
@@ -47,9 +49,9 @@ shape:
   - 1.0
   lring: 15
   nmols: 0
-  offset: []
   rmin:
   - 1.1936620731892151
-  sbuff: 1.0
   stype: ring
   turns: 0
+smiles:
+  dbcis: []

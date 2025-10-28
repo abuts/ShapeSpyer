@@ -13,7 +13,7 @@ Options:
     -h --help     Show this screen.
     --inp <pdb_file,topology>   Input pdb and its topology file, separated by a comma
     --layer_type <layer_type>   Layer type ('bilayer' or 'monolayer')
-    --out <outfile>             Solvated pdb [default: solvated.pdb]
+    --out <outfile>             Ionized pdb [default: ionized.pdb]
     --zlayer <float>            Thickness of the z layer [default: 20.0]
     --cation <cation>           Species of salt cations - options: LI, NA, MG, K, CA, RU, CS, BA, ZN, CD. [default: NA]
     --anion <anion>             Species of salt anions  [default: CL]
@@ -101,7 +101,7 @@ def append_water(molecule_added, L, Lx, Ncell, lc, xyz0, outfile, len_pdb):
         lc[gridnum2id(num, Ncell)].append(i)
     #  Append water coordinates to the output pdb file
     for atom in atom_data:
-        with open (outfile, 'a') as g:
+        with open ('solvated.pdb', 'a') as g:
             line = "ATOM  " + '{:>5}{:>5}'.format(atom_data[atom][0],  atom) + \
                     '{:>5} {:>4}'.format(atom_data[atom][1], atom_data[atom][2]) + '{:>12.3f}{:>8.3f}{:>8.3f}'.format(atom_data[atom][3], atom_data[atom][4], atom_data[atom][5]) + "  0.00  0.00      W   " 
             g.write(line + "\n")
@@ -138,6 +138,7 @@ def calculate_n_ions(saltconc, volume):
 @timing
 def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutralise=False, cation='NA', anion='CL'):
     # Replace water molecules with the required ions, assigning them the water oxygen coordinates
+    random.seed(127)
     if os.path.exists(output_filename):
         os.remove(output_filename)
     dict_ion_string = {
@@ -348,15 +349,15 @@ def main(pdb_file=None, topology=None):
     if saltconc > 0:
         n_cations, n_anions = calculate_n_ions(saltconc, volume)
         if charge == 0:
-            replace_water_with_ions(n_cations, n_anions, outfile, 'ionized.pdb', neutralise=False, cation=cation, anion=anion)
+            replace_water_with_ions(n_cations, n_anions, 'solvated.pdb', outfile, neutralise=False, cation=cation, anion=anion)
         elif charge < 0:
             cations_to_add_first = -charge
-            replace_water_with_ions(cations_to_add_first, 0, outfile, 'neutral.pdb', neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, 'neutral.pdb', 'ionized.pdb', neutralise=False, cation=cation, anion=anion)
+            replace_water_with_ions(cations_to_add_first, 0, 'solvated.pdb', outfile, neutralise=True, cation=cation, anion=anion)
+            replace_water_with_ions(n_cations, n_anions, 'solvated.pdb', outfile, neutralise=False, cation=cation, anion=anion)
         elif charge > 0:
             anions_to_add_first = charge
-            replace_water_with_ions(0, anions_to_add_first, outfile, 'neutral.pdb', neutralise=True, cation=cation, anion=anion)
-            replace_water_with_ions(n_cations, n_anions, 'neutral.pdb', 'ionized.pdb', neutralise=False, cation=cation, anion=anion)
+            replace_water_with_ions(0, anions_to_add_first, 'solvated.pdb', outfile, neutralise=True, cation=cation, anion=anion)
+            replace_water_with_ions(n_cations, n_anions, 'solvated.pdb', outfile, neutralise=False, cation=cation, anion=anion)
 
 # end of main()
 

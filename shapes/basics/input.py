@@ -224,9 +224,18 @@ class InputParser(object):
 
         if args.verbose:
             logger.setLevel(logging.DEBUG)
+            # AK: different logging levels have different formatters,
+            # we want verbose level to make them all the same as the DEBUG one.
+            formatter = None
+            for handler in logger.handlers:
+                if handler.level == logging.DEBUG:
+                    formatter = handler.formatter
+            if formatter is not None:
+                for handler in logger.handlers:
+                    handler.formatter = formatter
             logger.info("Verbose mode is ON")
         else:
-            logger.setLevel(logging.WARNING)
+            logger.setLevel(logging.INFO)
             logger.info("Verbose mode is OFF")
 
         if args.yaml:

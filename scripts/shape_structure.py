@@ -66,7 +66,8 @@ print("##################################################\n")
 
 ### MAIN ###
 def main(argv: list[str] = sys.argv):
-    logger = configure_logging()
+    log_file = "shape.log"
+    logger = configure_logging(file_name=log_file)
 
     ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
@@ -163,6 +164,8 @@ def main(argv: list[str] = sys.argv):
     except Exception as e:
         logger.exception(e)
         sys.exit(2)
+
+    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
 # end of main(argv)
 
 

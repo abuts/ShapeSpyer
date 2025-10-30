@@ -1649,24 +1649,67 @@ class Generator:
         self.writer_handler.write_output(self.mols_out, self.cell)
 
 
-def configure_logging(level=None):
+def configure_logging(level: int | str = logging.WARNING, 
+                      file_name : str | None = None) -> logging.Logger:
+    # configure once, can't change level mid-execution
+    # returns a configured  __main__ logger.
+
+    class DebugFilter(logging.Filter):
+        def filter(self, record):
+            return record.levelname == 'DEBUG'
+
+    class InfoFilter(logging.Filter):
+        def filter(self, record):
+            return record.levelname == 'INFO'
+
     logger = logging.getLogger("__main__")
 
-    if logger.hasHandlers() and level is None:
+    if logger.hasHandlers():
         logger.debug(f"Logger was already configured: {logger}, {logger.handlers}")
         return logger
 
     if not logger.hasHandlers():
-        formatter = logging.Formatter(
-            "{levelname}! {filename}.{funcName}:{lineno}::\n    {message}", style="{"
+        debug_formatter = logging.Formatter(
+            "{levelname} {filename}.{funcName}:{lineno}::\n    {message}", style="{"
         )
-        console_handler = logging.StreamHandler(sys.stdout)
-        console_handler.setFormatter(formatter)
-        console_handler.setLevel(logging.DEBUG)
-        logger.addHandler(console_handler)
+        debug_console_handler = logging.StreamHandler(sys.stdout)
+        debug_console_handler.setFormatter(debug_formatter)
+        debug_console_handler.setLevel(logging.DEBUG)
+        debug_console_handler.addFilter(DebugFilter())
+        logger.addHandler(debug_console_handler)
 
-    if level is None:
-        level = logging.WARNING
+        info_formatter = logging.Formatter(
+            "{message}", style="{"
+        )
+        info_console_handler = logging.StreamHandler(sys.stdout)
+        info_console_handler.setFormatter(info_formatter)
+        info_console_handler.setLevel(logging.INFO)
+        info_console_handler.addFilter(InfoFilter())
+        logger.addHandler(info_console_handler)
+
+        warning_formatter = logging.Formatter(
+            "{levelname:>8}! {message}", style="{"
+        )
+        warning_console_handler = logging.StreamHandler(sys.stdout)
+        warning_console_handler.setFormatter(warning_formatter)
+        warning_console_handler.setLevel(logging.WARNING)
+        logger.addHandler(warning_console_handler)
+
+        if file_name is not None:
+            info_file_handler = logging.FileHandler(
+                file_name, mode="a", encoding="utf-8"
+            )
+            info_file_handler.setFormatter(info_formatter)
+            info_file_handler.setLevel(logging.INFO)
+            info_file_handler.addFilter(InfoFilter())
+            logger.addHandler(info_file_handler)
+
+            warning_file_handler = logging.FileHandler(
+                file_name, mode="a", encoding="utf-8"
+            )
+            warning_file_handler.setFormatter(warning_formatter)
+            warning_file_handler.setLevel(logging.WARNING)
+            logger.addHandler(warning_file_handler)
 
     logger.setLevel(level)
     logger.debug(f"Logger {logger} was configured with {logger.handlers}")

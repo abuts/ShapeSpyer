@@ -14,91 +14,6 @@
 
 SNAME="${0##*/}"
 
-# ===============================================================
-# Mode selection other than shape: psf / solvate / equil 
-# ===============================================================
-MODE="shape"
-if [[ "$1" == "psf" || "$1" == "solvate" || "$1" == "equil"  ]]; then
-  MODE="$1"
-  shift
-fi
-
-# ===============================================================
-# Downstream test runner (for NAMD-related steps after "shape")
-# ===============================================================
-
-if [ "${MODE}" != "shape" ]; then
-  REFDIR="ref"
-  [ ! -d "${REFDIR}" ] && mkdir -p "${REFDIR}"
-
-  CMD="$1"
-  OUTFILE="$2"
-
-  # Extra file (intermediate before ionized outfile) to check in solvate mode
-  EXTRAFILE=""
-  if [ "${MODE}" = "solvate" ]; then
-    EXTRAFILE="solvated.pdb"
-  fi
-
-  if [ -z "${CMD}" ] || [ -z "${OUTFILE}" ]; then
-    echo "ERROR: Missing command or output filename."
-    echo "Usage: $SNAME {psf|solvate|equil} \"<command>\" <outputfile>"
-    exit 1
-  fi
-
-  # get logger to print out the mode in upper case
-  echo
-  UMODE=$(printf "%s" "${MODE}" | tr '[:lower:]' '[:upper:]')
-  echo ">>> Running ${UMODE} command:"
-  echo "    ${CMD}"
-  eval ${CMD}
-
-  # Build the list of files to check
-  FILES_TO_CHECK=("${OUTFILE}")
-  [ -n "${EXTRAFILE}" ] && FILES_TO_CHECK+=("${EXTRAFILE}")
-
-  # routine to check against ref or to create a ref if not existing
-  for FILE in "${FILES_TO_CHECK[@]}"; do
-    echo
-    echo "--- Checking ${FILE} ---"
-
-    if [ ! -f "${FILE}" ]; then
-      echo "Output file '${FILE}' not produced — TEST FAILED"
-      mkdir -p fails
-      exit 1
-    fi
-
-    if [ -f "${REFDIR}/${FILE}" ]; then
-      echo "Comparing '${FILE}' with '${REFDIR}/${FILE}' ..."
-      if diff -q "${FILE}" "${REFDIR}/${FILE}" >/dev/null 2>&1; then
-        echo "${FILE} test passed."
-        rm -f "${FILE}"
-      else
-        echo "${FILE} differs — TEST FAILED"
-        mkdir -p fails
-        mv -v "${FILE}" fails/
-        exit 1
-      fi
-    else
-      echo "Reference '${REFDIR}/${FILE}' not found — creating new reference."
-      cp -v "${FILE}" "${REFDIR}/"
-      rm -f "${FILE}"
-    fi
-  done
-
-  echo
-  echo "All ${UMODE} outputs passed."
-  exit 0
-
-
-
-
-
-  exit 0
-fi
-
-
-
 if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
 cat <<EOF
 
@@ -136,9 +51,7 @@ In the case of failure all the produced output files are moved to './fails/' for
 > $SNAME -h
 > $SNAME --help
 > $SNAME <inp_file> <out_ext> <mol_name(s)> <shape> "<args>"
-> $SNAME psf "<command>" <outfile>
-> $SNAME solvate "<command>" <outfile>
-> $SNAME equil "<command>" <outfile>
+
 -----------------------
  mandatory parameters: these are fed to shape
 -----------------------
@@ -152,15 +65,13 @@ EOF
    exit 0
 fi
 
-# check the script arguments (only for shape mode)
+# check the script arguments
 # Produce 'TEST FAILED' if anything is missing
-if [[ "${MODE}" == "shape" ]]; then
-  if [ $# -lt 5 ]; then
-    echo
-    echo 'Five parameters are expected: <inp_file> <out_ext> <rname(s)> <shape> "<options>"! - TEST FAILED'
-    echo
-    exit 1
-  fi
+if [ $# -lt 5 ]; then
+  echo
+  echo 'Five parameters are expected: <inp_file> <out_ext> <rname(s)> <shape> "<options>"! - TEST FAILED'
+  echo
+  exit 1
 fi
 
 FNAME=$1
@@ -188,6 +99,14 @@ if [ -f ${INPDIR}/${CONFINP} ]; then
   echo
   echo "> ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
   ${DOJOB} -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
+
+#  if [ ${SHAPE} == "smiles" ]; then
+#      echo "> smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+#      smiles -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -r ${MNAME} ${OTHER} > ${BNAME}.log
+#  else
+#      echo "> shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log"
+#      shape -v --dio=${INPDIR},. -i ${CONFINP} -o CLI_${BNAME} -x ${OFEXT} -s ${SHAPE} -r ${MNAME} ${OTHER} > ${BNAME}.log
+#  fi
 
   if [ ${OFEXT} == ".dlp" ] || [ ${OFEXT} == ".dlm" ]; then
       PATTERN="$(sed 's/\,/-/g' <<< CONFIG_CLI_${BNAME}_${MNAME}* | sed -e 's/\[//g' -e 's/\]//g')"
@@ -393,6 +312,18 @@ fi
 
 echo
 echo "TEST PASSED"
+
+#echo
+#echo "Remove temporary test files? [Yes/No]"
+#read
+#
+#if [[ $REPLY == "Y" || $REPLY == "Yes" || $REPLY == "y" || $REPLY == "yes" ]]
+#then
+
 rm -fv *${BNAME}_${SUFFIX}* *log *diff
+
+#echo "All done!"
+#fi
+
 exit 0
 

@@ -90,25 +90,20 @@ ${OTIME}./test_shape.bsh POPC_single.pdb ".gro" POPC bilayer "--nside=10 --dmin=
 ${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC bilayer "--nside=10"
 
 # PSF generation test
-${OTIME}./test_shape.bsh psf "namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb --out YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf" YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf
 
 # Solvation/ionisation test
-${OTIME}./test_shape.bsh solvate \
-"namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf \
---layer_type bilayer --out POPC-NA-CL-TIP3_system.pdb --zlayer 20 --saltconc 0.15" \
-POPC-NA-CL-TIP3_system.pdb
+${OTIME}./test_namd.bsh "namd-solvate --inp ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.pdb,ref/YAML_POPC_single_POPC_bilayer_ns10_zs0A.psf \
+--layer_type bilayer --out YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb --zlayer 20 --saltconc 0.15" YAML_POPC_single_POPC_bilayer_ns10_zs0A_solvated.pdb
 
 # NAMD Input generation test
-${OTIME}namd-setup-equil   --struct inp/POPC-NA-CL-TIP3_system   --temp 300   --steps_min 10   --steps_equil 10   --steps_prod 10 > equil_setup.log
-./check_output.bsh "min.conf equil.conf prod_1.conf" equil_setup.log
+${OTIME}./test_namd.bsh "namd-setup-equil   --struct inp/POPC-NA-CL-TIP3_system   --temp 300   --steps_min 10   --steps_equil 10   --steps_prod 10 > equil_setup.log"
+./check_output.bsh "min.conf equil.conf prod_1.conf" 
 
 # test on ND and SLD calculation
-echo
-echo "> ${OTIME}namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC_bilayer_POPC-NA-CL-TIP3_system.pdb -d  ${REFDIR}/runs/prod.dcd --sld > namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log --sld"
 namd-bilayer-calculate-ndens-sld -r ${INPDIR}/POPC_bilayer_POPC-NA-CL-TIP3_system.pdb -d ${REFDIR}/runs/prod.dcd -o . --sld > namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log
 
 ./check_output.bsh '*.dat' "namd-bilayer-calculate-ndens-sld_POPC_bilayer_ionized.log"
-
 ret=$?
 [[ $ret -ne 0 ]] && exit $re
 
@@ -130,9 +125,6 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # PSF topology generation
-echo
-echo "${OTIME}./test_shape.bsh psf "namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf"
-
 ${OTIME}./test_shape.bsh psf "namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
 
 

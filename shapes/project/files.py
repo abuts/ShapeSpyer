@@ -144,10 +144,15 @@ class FileManager:
         return destination
 
     def available_assets(self, type_name):
+        type_path_map = {
+            "Ion": self.ions_path,
+            "Lipid": self.lipids_path,
+            "Surfactant": self.surfactants_path,
+        }
         assets = {}
-        for subtype, path in self.type_path_map.items():
+        for subtype, path in type_path_map.items():
             assets[os.path.basename(path)] = tuple(
-                (entry.name for entry in os.scandir(self.type_path_map[subtype]))
+                (entry.name for entry in os.scandir(type_path_map[subtype]))
             )
         return assets
 
@@ -205,3 +210,34 @@ class FileManager:
             topology_file_path = destination
 
         return structure_file_path, topology_file_path
+
+    def save(self, asset_type, record_data, overwrite=False):
+        # saving components to the Assets class is done by providing the metadata for 
+        # that file to the Assets.save(type, record) method, the information for 
+        # that file is written into the local_index file
+        # requires a name
+        # requires a paths
+
+        local_asset = deepcopy(record_data)
+        asset_name = local_asset["name"]
+
+        if not overwrite and self.find(asset_type, name=asset_name):
+            raise ValueError(f"Asset with he name {asset_name} is already present")
+        
+        if not local_asset.get("paths"):
+            raise ValueError(f"Nothing to save for asset {asset_name}")
+
+        # TODO rework only to check that they're in the right place, but actual copying 
+        # is done in FM, and usualyl through two method .load_from_assets() .save_to_assets()
+        new_paths = []
+        for path in local_asset["paths"]:
+            new_path = os.path.join(self.local_assets_path, asset_type, asset_name, 
+                                    os.path.basename(path))
+            shutil.copyfile(path, new_path)
+            new_paths.append(new_path)
+
+        local_asset["paths"] = new_paths
+
+        Assets.add_item_to_index(asset_type, local_asset)
+
+        return local_asset

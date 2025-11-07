@@ -3,9 +3,17 @@ from collections import defaultdict
 from typing import Optional
 
 from shapes.project.files import FileManager
+from shapes.project.assets import Assets
+
+
 
 
 class BaseItem:
+
+# BaseItem:         
+# TODO Assets class has to be created temporarily in PA/BasicItem in case a 
+# TODO syntax-sugar PA init is used, 
+
     def __init__(self, name: Optional[str] = None):
         super().__init__()
         if name is None:
@@ -25,15 +33,22 @@ class BaseItem:
     def __eq__(self, other) -> bool:
         return isinstance(self, type(other)) and self.name == other.name
 
-    def load_from_library(self):
-        return self
+    @classmethod
+    def load_from_library(cls, name: str):
+        raise NotImplementedError
+        return cls(name)
+    
+    def save_to_library(self):
+        raise NotImplementedError
 
 
 class Component(BaseItem):
+    
     def __init__(self, *args):
         super().__init__(*args)
         self.structure_file_path = ""
         self.topology_file_path = ""
+        
         component_data = FileManager().locate_component(
             self.__class__.__name__, self.name
         )

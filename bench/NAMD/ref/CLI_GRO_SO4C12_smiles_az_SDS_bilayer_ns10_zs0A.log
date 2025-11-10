@@ -23,7 +23,7 @@ INFO! options.py.ext:1728::
     User-provided output file extension '.gro' (given separately or by default)
 DEBUG! input.py.parseCLI:421::
     (parse_args):
-Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='GRO_SO4C12_smiles_az.gro', out='CLI_GRO_SO4C12_smiles_az', xout='.gro', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames=None, resnames='SDS', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/Users/valerialosasso/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='GRO_SO4C12_smiles_az.gro', out='CLI_GRO_SO4C12_smiles_az', xout='.gro', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside='10', zsep=None, molids=None, rnames=None, resnames='SDS', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs=None, mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:87::
     Parsing input parameters - DONE
@@ -89,7 +89,7 @@ INFO! iogro.py.readInMols:607::
     File 'inp/GRO_SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
 DEBUG! functions.py.wrap:71::
-    function readInMols() took: 0.00060 seconds
+    function readInMols() took: 0.00100 seconds
 
 DEBUG! utils.py._read_sgro:407::
     Read-in GRO box:
@@ -147,7 +147,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:823::
     Molecule distribution = [200]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.01650 seconds
+    function refresh() took: 0.02070 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -158,10 +158,10 @@ INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.01531 seconds
+    function updateRvecs() took: 0.02022 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.01537 seconds
+    function updateRvecs() took: 0.02027 seconds
 
 INFO! utils.py.place:571::
     
@@ -186,10 +186,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'SDS': box = [5.         5.         5.00105456] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05896 seconds
+    function updateRvecs() took: 0.07718 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05904 seconds
+    function updateRvecs() took: 0.07723 seconds
 
 INFO! utils.py._move_structure:661::
     
@@ -204,10 +204,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'SDS': box = [5.         5.         5.00105456] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05823 seconds
+    function updateRvecs() took: 0.07787 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05827 seconds
+    function updateRvecs() took: 0.07792 seconds
 
 DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
@@ -272,5 +272,5 @@ DEBUG! iogro.py.writeOutMols:742::
     File './CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro' successfully written: lines = 8403, nmols = 200, natms = 8400 / 8400
 
 DEBUG! functions.py.wrap:71::
-    function writeOutMols() took: 0.14028 seconds
+    function writeOutMols() took: 0.17181 seconds
 

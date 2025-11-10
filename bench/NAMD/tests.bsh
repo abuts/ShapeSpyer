@@ -111,7 +111,7 @@ ret=$?
 ${OTIME}./test_shape.bsh POPC_single.pdb ".pdb" POPC monolayer "--nside=10 --zsep 2"
 
 # PSF generation test
-${OTIME}./test_shape.bsh psf "namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf" YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ref/YAML_POPC_single_POPC_monolayer_ns10_zs20A.pdb --out YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf" YAML_POPC_single_POPC_monolayer_ns10_zs20A.psf
 
 # Test on multicomponent (mono)layer
 # structure generation 
@@ -125,7 +125,7 @@ ret=$?
 [[ $ret -ne 0 ]] && exit $ret
 
 # PSF topology generation
-${OTIME}./test_shape.bsh psf "namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
+${OTIME}./test_namd.bsh "namd-setup-psf --inp ref/YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.pdb --out YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf" YAML_POPC-DMPC_singles_POPC-DMPC_frc70x30_monolayer_ns10_zs20A.psf
 
 
 ########### TESTS ON BIOLOGICALLY RELEVANT MIXTURES ###################

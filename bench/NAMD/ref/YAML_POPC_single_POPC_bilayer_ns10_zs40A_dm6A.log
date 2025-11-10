@@ -159,7 +159,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:823::
     Molecule distribution = [200]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.05081 seconds
+    function refresh() took: 0.06562 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -170,10 +170,10 @@ INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.04728 seconds
+    function updateRvecs() took: 0.06326 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.04734 seconds
+    function updateRvecs() took: 0.06332 seconds
 
 INFO! utils.py.place:571::
     
@@ -181,9 +181,9 @@ MolSys initial Rcom = Vec3[3.3, 2.7, 0.0]
 INFO! utils.py.place:572::
     MolSys initial Rcog = Vec3[3.3, 2.7, 0.0]
 DEBUG! protomolecularsystem.py.getDims:355::
-    min_xyz, min_ids = [-0.4084920258372159, -0.5101842649886887, -2.208766508653855] @ (13489, 102, 13414)
+    min_xyz, min_ids = [-0.4084920258372159, -0.5101842649886887, -2.2087665086538544] @ (13489, 102, 13414)
 DEBUG! protomolecularsystem.py.getDims:356::
-    max_xyz, max_ids = [7.008492025837215, 5.910184264988688, 2.208766508653855] @ (12149, 14708, 14)
+    max_xyz, max_ids = [7.008492025837215, 5.910184264988688, 2.2087665086538544] @ (12149, 14708, 14)
 INFO! utils.py._move_structure:582::
     MolSys cbox before solvbuffer = [7.41698405 6.42036853 4.41753302]
 
@@ -198,10 +198,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.18292 seconds
+    function updateRvecs() took: 0.24150 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.18300 seconds
+    function updateRvecs() took: 0.24155 seconds
 
 INFO! utils.py._move_structure:661::
     
@@ -216,10 +216,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.18134 seconds
+    function updateRvecs() took: 0.24236 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.18138 seconds
+    function updateRvecs() took: 0.24243 seconds
 
 DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
@@ -284,5 +284,5 @@ DEBUG! iogro.py.writeOutMols:742::
     File './YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro' successfully written: lines = 26803, nmols = 200, natms = 26800 / 26800
 
 DEBUG! functions.py.wrap:71::
-    function writeOutMols() took: 0.44129 seconds
+    function writeOutMols() took: 0.54337 seconds
 

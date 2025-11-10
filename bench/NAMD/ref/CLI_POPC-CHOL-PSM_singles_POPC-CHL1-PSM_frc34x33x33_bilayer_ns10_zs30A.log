@@ -35,7 +35,7 @@ INFO! input.py.parseCLI:396::
     Species' fractions = [[0.34, 0.33, 0.33]]
 DEBUG! input.py.parseCLI:421::
     (parse_args):
-Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-CHOL-PSM_singles.pdb', out='CLI_POPC-CHOL-PSM_singles', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep='3', molids=None, rnames=None, resnames='[POPC,CHL1,PSM]', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs='[0.34,0.33,0.33]', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/Users/valerialosasso/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-CHOL-PSM_singles.pdb', out='CLI_POPC-CHOL-PSM_singles', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep='3', molids=None, rnames=None, resnames='POPC,CHL1,PSM', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs='[0.34,0.33,0.33]', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 INFO! shape_structure.py.main:87::
     Parsing input parameters - DONE
@@ -212,7 +212,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:823::
     Molecule distribution = [68, 66, 66]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.03939 seconds
+    function refresh() took: 0.05667 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -220,7 +220,7 @@ CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90
 INFO! utils.py.__init__:527::
     MolSys resetting mass (a.u.) of all 22378 atoms -> 123604.0847999998 (isMassElems = True)
 DEBUG! functions.py.wrap:71::
-    function refreshScaled() took: 0.06627 seconds
+    function refreshScaled() took: 0.09079 seconds
 
 INFO! utils.py.place:571::
     
@@ -228,9 +228,9 @@ MolSys initial Rcom = Vec3[27.83336874, 27.44586719, -0.0]
 INFO! utils.py.place:572::
     MolSys initial Rcog = Vec3[27.4792038, 27.47623292, 0.0]
 DEBUG! protomolecularsystem.py.getDims:355::
-    min_xyz, min_ids = [-5.334920258372158, -1.8051539031108155, -17.08766508653855] @ (4645, 14036, 4570)
+    min_xyz, min_ids = [-5.334920258372158, -1.8051539031108155, -17.087665086538543] @ (4645, 14036, 4570)
 DEBUG! protomolecularsystem.py.getDims:356::
-    max_xyz, max_ids = [60.33492025837216, 56.80515390311082, 17.08766508653855] @ (3975, 19116, 14)
+    max_xyz, max_ids = [60.33492025837216, 56.80515390311082, 17.087665086538543] @ (3975, 19116, 14)
 INFO! utils.py._move_structure:582::
     MolSys cbox before solvbuffer = [65.66984052 58.61030781 34.17533017]
 
@@ -245,22 +245,22 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'POPC': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.06241 seconds
+    function updateRvecs() took: 0.08347 seconds
 
 INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'CHL1': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.03298 seconds
+    function updateRvecs() took: 0.04550 seconds
 
 INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'PSM': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05554 seconds
+    function updateRvecs() took: 0.07638 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.15108 seconds
+    function updateRvecs() took: 0.20548 seconds
 
 INFO! utils.py._move_structure:661::
     
@@ -279,33 +279,33 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'POPC': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.06073 seconds
+    function updateRvecs() took: 0.08353 seconds
 
 INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'CHL1': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.03310 seconds
+    function updateRvecs() took: 0.04522 seconds
 
 INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'PSM': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05500 seconds
+    function updateRvecs() took: 0.07685 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.14896 seconds
+    function updateRvecs() took: 0.20576 seconds
 
 DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[0.35416494, 0.82279443, -0.0]
 DEBUG! utils.py._move_structure:689::
-    MolSys *PBC* Rcog = Vec3[0.0, 0.75757576, 0.0]
+    MolSys *PBC* Rcog = Vec3[0.0, 0.75757576, -0.0]
 DEBUG! utils.py._move_structure:691::
     MolSys final Rcob = Vec3[0.0207962, 0.02376708, -0.0]
 DEBUG! utils.py._move_structure:692::
     MolSys final Rcom = Vec3[0.35416494, 0.82279443, -0.0]
 DEBUG! utils.py._move_structure:693::
-    MolSys final Rcog = Vec3[0.0, 0.75757576, 0.0]
+    MolSys final Rcog = Vec3[0.0, 0.75757576, -0.0]
 
 DEBUG! utils.py._move_structure:697::
     MolSys cell after solvbuffer = 
@@ -317,7 +317,7 @@ output cell:
 CellParameters(a = 50.0, b = 50.0, c = 44.175; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)
 INFO! iopdb.py.writeOutMols:414::
     
-output dims: [50.0, 50.0, 44.1753301730771, 90.0, 90.0, 90.0]
+output dims: [50.0, 50.0, 44.175330173077086, 90.0, 90.0, 90.0]
 DEBUG! iopdb.py.writeOutMols:431::
     Ready for writing PDB file './CLI_POPC-CHOL-PSM_singles_POPC-CHL1-PSM_frc34x33x33_bilayer_ns10_zs30A.pdb' ...
 INFO! iopdb.py.writeOutMols:442::

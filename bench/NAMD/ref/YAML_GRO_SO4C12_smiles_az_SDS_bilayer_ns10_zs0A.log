@@ -96,7 +96,7 @@ INFO! iogro.py.readInMols:607::
     File 'inp/GRO_SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
 DEBUG! functions.py.wrap:71::
-    function readInMols() took: 0.00058 seconds
+    function readInMols() took: 0.00109 seconds
 
 DEBUG! utils.py._read_sgro:407::
     Read-in GRO box:
@@ -154,7 +154,7 @@ Total number of molecules = 200
 INFO! utils.py._calc_mols_num:823::
     Molecule distribution = [200]
 DEBUG! functions.py.wrap:71::
-    function refresh() took: 0.01526 seconds
+    function refresh() took: 0.02119 seconds
 
 INFO! protomolecularsystem.py.__init__:86::
     Input <bound method CellParameters.dims_vec of 
@@ -165,10 +165,10 @@ INFO! protomoleculeset.py.updateRvecs:970::
     Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.01507 seconds
+    function updateRvecs() took: 0.02070 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.01513 seconds
+    function updateRvecs() took: 0.02076 seconds
 
 INFO! utils.py.place:571::
     
@@ -193,10 +193,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'SDS': box = [5.         5.         5.00105456] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05661 seconds
+    function updateRvecs() took: 0.08038 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05667 seconds
+    function updateRvecs() took: 0.08044 seconds
 
 INFO! utils.py._move_structure:661::
     
@@ -211,10 +211,10 @@ INFO! protomoleculeset.py.updateRvecs:966::
     Undoing PBC for molecules in set 'SDS': box = [5.         5.         5.00105456] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05558 seconds
+    function updateRvecs() took: 0.08027 seconds
 
 DEBUG! functions.py.wrap:71::
-    function updateRvecs() took: 0.05563 seconds
+    function updateRvecs() took: 0.08033 seconds
 
 DEBUG! utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
@@ -279,5 +279,5 @@ DEBUG! iogro.py.writeOutMols:742::
     File './YAML_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro' successfully written: lines = 8403, nmols = 200, natms = 8400 / 8400
 
 DEBUG! functions.py.wrap:71::
-    function writeOutMols() took: 0.12546 seconds
+    function writeOutMols() took: 0.17961 seconds
 

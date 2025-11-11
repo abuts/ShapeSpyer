@@ -45,9 +45,6 @@ Local Assets:
 or deletion of assets.
 - Syncing assets that were saved to local by the user, but have a corresponding name in
 remote will overwrite the custom user asset.
-TODO
-- Trying to save to assets something with he same name that's available in remote (maybe though not downloaded) - nope, just come up with a new name.
-- Although lipid is part of component, in the hierarchy of local assets index they would be different keys on the same level, but physically comonents will be '/components' and lipids - '/components/lipids/'
 """
 
 import logging
@@ -62,9 +59,6 @@ import yaml
 from requests.exceptions import HTTPError
 
 logger = logging.getLogger("__main__")
-
-
-# TODO add logger messages
 
 
 AssetRecord: TypeAlias = dict[str, Any]
@@ -122,16 +116,14 @@ class Index:
                     fname=file_name,
                     path=path,
                 )
-            except HTTPError as e:
+            except HTTPError:
                 logger.warning("Remote assets index was not found, using local index")
-                logger.exception(e)
 
         try:
             with open(self.full_path, "r", encoding="utf-8") as fstream:
                 self._index = yaml.safe_load(fstream)
-        except FileNotFoundError as e:
+        except FileNotFoundError:
             logger.warning(f"Index file {self.full_path} not found, using empty index")
-            logger.exception(e)
 
     def __getitem__(self, name: str) -> list[AssetRecord]:
         """Get a list of asset records for the given asset type name.
@@ -149,10 +141,13 @@ class Index:
         Raises
         ------
         KeyError
-            If the asset name is not found in the index.
+            If the asset type is not found in the index.
         """
-
-        return self._index[name]
+        try:
+            records = self._index[name]
+        except KeyError as ke:
+            raise KeyError(f"The asset type {name} is not found in the index.") from ke
+        return records
 
     def __setitem__(self, name: str, value: list[AssetRecord]) -> None:
         """Set a list of asset records for the given asset type name.
@@ -266,7 +261,7 @@ class Assets:
     def __init__(
         self, remote_index: Index | None = None, local_index: Index | None = None
     ) -> None:
-        """Construct an Assets manager.
+        """Initialize an Assets manager singleton.
 
         On initialization, a per-user data directory is used. Default Index objects
         are created: one for the remote index (downloaded from a hardcoded URL) and one
@@ -288,13 +283,16 @@ class Assets:
             self.remote_index = Index(
                 file_name="remote_index.yml",
                 path=self.path,
-                url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
+                # url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
+                url="https://gitlab.com/simnavi/shapespyer/-/raw/14_assets_class/assets/index.yml",
+                # https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CG_DOPC/setup/DOPC_single.gro
             )
 
         if local_index is not None:
             self.local_index: Index = local_index
         else:
             self.local_index = Index(file_name="local_index.yml", path=self.path)
+            self.local_index.save()
 
     def add_asset_to_index(
         self, asset_type: str, new_local_asset: AssetRecord, overwrite: bool = False
@@ -425,8 +423,8 @@ class Assets:
         if not kwargs:
             raise ValueError("At least one search term is required")
 
-        remote_items = self.remote_index[asset_type]
-        local_items = self.local_index[asset_type]
+        remote_items = self.remote_index.get(asset_type)
+        local_items = self.local_index.get(asset_type)
 
         matching_remote = []
         matching_local = []
@@ -478,8 +476,8 @@ class Assets:
         if not kwargs:
             raise ValueError("At least one search term is required")
 
-        remote_items = self.remote_index[asset_type]
-        local_items = self.local_index[asset_type]
+        remote_items = self.remote_index.get(asset_type)
+        local_items = self.local_index.get(asset_type)
 
         for local_item in local_items:
             for key, value in kwargs.items():

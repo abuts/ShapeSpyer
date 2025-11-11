@@ -1,68 +1,26 @@
+from copy import deepcopy
 import os
 import shutil
 
 import platformdirs
-import pooch
 
 from shapes.basics.defaults import STRUCTURE_EXTENSIONS
-
-# TODO Add resname/name to the registry and read it from some file in assets dir
-REGISTRY = [
-    {
-        "name": "DOPC",
-        "fname": "DOPC.gro",
-        "ftype": "Lipids",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CG_DOPC/setup/DOPC_single.gro",
-    },
-    {
-        "name": "POPC",
-        "fname": "POPC.pdb",
-        "ftype": "Lipids",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/POPC/inp/POPC.pdb",
-    },
-    {
-        "name": "CTA",
-        "fname": "CTA.gro",
-        "ftype": "Surfactants",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/SDS-CTAB/inp/config_smiles_SDS-C10TAB.gro",
-    },
-    {
-        "name": "SDS",
-        "fname": "SDS.gro",
-        "ftype": "Surfactants",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/SDS/inp/SDS-single1.gro",
-    },
-    {
-        "name": "SDS",
-        "fname": "SDS.itp",
-        "ftype": "Surfactants",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CTAB/equil0/toppar/SDS.itp",
-    },
-    {
-        "name": "BRA",
-        "fname": "BRA.gro",
-        "ftype": "Ions",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CTAB/equil0/toppar/single-ionBRA.gro",
-    },
-    {
-        "name": "CLA",
-        "fname": "CLA.gro",
-        "ftype": "Ions",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CTAB/equil0/toppar/single-ionCLA.gro",
-    },
-    {
-        "name": "NAT",
-        "fname": "NAT.gro",
-        "ftype": "Ions",
-        "url": "https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CTAB/equil0/toppar/single-ionNAT.gro",
-    },
-]
+from shapes.project.assets import Assets
 
 
 class FileManager:
     def __init__(self):
+        self._initialized = False
+        if self._initialized:
+            return
+
         self.app_path = platformdirs.user_data_dir("shapespyer", "SimNavi", roaming=True)
+
         self.path = os.path.join(self.app_path, "Assets")
+
+        self.unbound_pa_path = os.path.join(self.app_path, "UnboundProjectAssets")
+
+
         self.components_path = os.path.join(self.path, "Components")
         os.makedirs(self.components_path, exist_ok=True)
         self.ions_path = os.path.join(self.components_path, "Ions")
@@ -79,35 +37,45 @@ class FileManager:
         }
 
         self._project = None
+        self._assets = Assets()
+        self._initialized = True
 
-        self._retrieve_remote()
+    def __new__(cls):
+        """Override the __new__ method to implement a singleton class.
+
+        Returns
+        -------
+        Self
+            a singleton instance of FileManager
+        """
+        if not hasattr(cls, "_instance"):
+            cls._instance = super(FileManager, cls).__new__(cls)
+        return cls._instance
 
     def _subtype_path(self, name):
         return os.path.join(self.path, name)
 
-    def _retrieve_remote(self):
-        for file_data in REGISTRY:
-            pooch.retrieve(
-                url=file_data["url"],
-                known_hash=None,
-                fname=file_data["fname"],
-                path=os.path.join(
-                    self.components_path, file_data["ftype"], file_data["name"]
-                ),
-            )
+    def load_from_assets(self, ftype: str, name: str):
+        asset_type = f"{ftype.lower()}s"
+        meta_data = self._assets.find(asset_type, name=name)
+        if not meta_data:
+            raise LookupError(f"Asset with the name {name} not available")       
+
+        unbound_asset_path = os.path.join(self.unbound_pa_path, ftype, name)
+        os.makedirs(unbound_asset_path, exist_ok=True)
+
+        new_paths = []
+        for path in meta_data.get("paths", []):
+            new_base = os.path.basename(path)
+            new_path = os.path.join(unbound_asset_path, new_base)
+            shutil.copyfile(path, new_path)
+            new_paths.append(new_path)
+
+        unbound_asset_data = deepcopy(meta_data)
+        unbound_asset_data["paths"] = new_paths
+        return unbound_asset_data
 
     def locate(self, type_name):
-        # TODO
-        # How do I request an output from FM? nowing the type and name and project.
-        # FM is instatiated for the project so it know the project path
-        # I request with the object. figures out where the object is supposed to be stored.
-        # If objects path is written in - makes sure it matches the calculated
-        # expectations and the file exists . If it doesn't - just return the expected location.
-        # Maybe even if the file location is in the object, it only gives a warning if they don't match.
-
-        # TODO if this filemanager has a project, it locate should refer to project's path instead of general case
-
-        # TODO think if it should reutrn dirname or full path. For now it's just dirname, figuring that name + ext is stored in objects themselves as outputoptions.
         if self._project is None:
             parent_path = self.app_path
         else:

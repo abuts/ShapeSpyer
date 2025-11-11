@@ -3,19 +3,13 @@ from collections import defaultdict
 from typing import Optional
 
 from shapes.project.files import FileManager
-from shapes.project.assets import Assets
 
 
 
 
 class BaseItem:
-
-# BaseItem:         
-# TODO Assets class has to be created temporarily in PA/BasicItem in case a 
-# TODO syntax-sugar PA init is used, 
-
-    def __init__(self, name: Optional[str] = None):
-        super().__init__()
+    def __init__(self, name: Optional[str] = None, **kwargs):
+        del kwargs
         if name is None:
             self.name = str(uuid.uuid1())[-12:]
         else:
@@ -25,7 +19,7 @@ class BaseItem:
         return f"{self.__class__.__name__}({self.name})"
 
     def __repr__(self):
-        return f"{self.__class__.__name__}({self.name})"
+        return str(self)
 
     def __hash__(self):
         return hash(self.name)
@@ -34,36 +28,36 @@ class BaseItem:
         return isinstance(self, type(other)) and self.name == other.name
 
     @classmethod
-    def load_from_library(cls, name: str):
-        raise NotImplementedError
-        return cls(name)
+    def load(cls, name: str):
+        item_metadata = FileManager().load_from_assets(cls.__name__, name)
+        return cls(**item_metadata)
     
-    def save_to_library(self):
-        raise NotImplementedError
+    def save(self):
+        raise NotImplementedError("The object has to be serializable to implement .save")
 
 
 class Component(BaseItem):
     
-    def __init__(self, *args):
-        super().__init__(*args)
-        self.structure_file_path = ""
-        self.topology_file_path = ""
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # self.structure_file_path = ""
+        # self.topology_file_path = ""
         
-        component_data = FileManager().locate_component(
-            self.__class__.__name__, self.name
-        )
-        if component_data[0]:
-            self.structure_file_path = component_data[0]
-        if component_data[1]:
-            self.topology_file_path = component_data[1]
+        # component_data = FileManager().locate_component(
+        #     self.__class__.__name__, self.name
+        # )
+        # if component_data[0]:
+        #     self.structure_file_path = component_data[0]
+        # if component_data[1]:
+        #     self.topology_file_path = component_data[1]
 
     def show(self):
         raise NotImplementedError
 
 
 class Ion(Component):
-    def __init__(self, *args):
-        super().__init__(*args)
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
         self.amount = 0
 
     def __str__(self):

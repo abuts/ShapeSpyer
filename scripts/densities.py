@@ -1,15 +1,14 @@
-import logging
 import os
 import sys
 
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options
-from shapes.basics.utils import Generator, LogListener, configure_logging
+from shapes.basics.utils import Generator, LogListener, LogConfiguration
 
 
 def main(argv: list[str] = sys.argv):
     
-    logger = configure_logging()
+    logger = LogConfiguration().logger
 
     options = Options()
     inpPars = InputParser()

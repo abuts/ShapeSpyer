@@ -3,13 +3,12 @@
 import os
 from subprocess import PIPE, Popen
 import sys
-import logging
 
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 
 def call_script(script_name: str, *args):
-    logger = configure_logging(logging.DEBUG)
+    logger = LogConfiguration().logger
 
     if sys.platform.startswith("win"):
         logger.error("The script is not available on Windows")
@@ -28,9 +27,6 @@ def call_script(script_name: str, *args):
             stdout = process.stdout
             if stdout is not None:
                 logger.info(stdout.readline().strip())
-            # stderr = process.stderr
-            # if stderr is not None:
-            #     logger.info(stderr.readline().strip())
 
         stderr = process.stderr
         if stderr is not None:

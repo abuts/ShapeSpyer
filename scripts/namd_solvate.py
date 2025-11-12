@@ -48,7 +48,7 @@ import random
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -267,7 +267,7 @@ def replace_water_with_ions(n_cations, n_anions, input, output_filename, neutral
 
 @timing
 def main(pdb_file=None, topology=None):
-    configure_logging()
+    LogConfiguration()
 
     # main routine
     rcut = 2.5

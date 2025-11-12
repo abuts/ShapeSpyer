@@ -1742,7 +1742,7 @@ class LogConfiguration:
             logger = logging.getLogger("__main__")
         self.logger = logger
 
-        while self.logger.hasHandlers():
+        while self.logger.handlers:
             self.logger.removeHandler(self.logger.handlers[0])
 
         self.debug_formatter = logging.Formatter(

@@ -325,7 +325,7 @@ class MolecularSystem(object):
                     molset.moveBy(dvec)
                 self.rvec += dvec
                 self.rcog += dvec
-        else:
+        elif be_verbose:
             logger.info(
                 f"Input {dvec} does not qualify "
                 f"as Vec3(float, float, float) - skipped (no change)!"
@@ -920,8 +920,6 @@ class MolecularSystem(object):
         dbin2 = dbin/2.0
         drange= np.arange(0, nbins, dtype=float) * dbin + dbin2 + rmin
         dbinV = 4.0 * Pi * drange**2 * dbin
-        if is_zden:
-            dbinV = xy_area * dbin
         dbinM = dbinV * 602.2
         logger.info(f"Will collect histograms in range [{drange[0]} ... {drange[-1]}] "
                     f"with dbin = {dbin} -> {nbins} bins, centered @ {rorg} ...\n")
@@ -1058,7 +1056,6 @@ class MolecularSystem(object):
         histALL = {}
         histSG = np.zeros(nbins)
         histMG = np.zeros(nbins)
-        sz = 'z' if is_zden else ''
 
         if any(checkG):  # AB: Group contributions
             for ih, hist in enumerate(hgtot):

@@ -51,7 +51,8 @@ from shapes.ioports.iotraj import DCDTrajectory
 from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
-
+logging.basicConfig(filename='ana-trajectory.log', level=logging.INFO)
+#logging.basicConfig(level=logging.INFO)
 
 def ana_traj(
         fpath_ref: str,
@@ -250,10 +251,10 @@ def ana_traj(
                 logger.info(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                logger.debug(f"\nElapsed time moving solutes to the origin = {origin}: "
+                logger.info(f"\nElapsed time moving solutes to the origin = {origin}: "
                       f"{sec2hms(time()-sstime)}\n")
 
-            logger.debug(f"\nElapsed time preparing the frame for analysis: "
+            logger.info(f"\nElapsed time preparing the frame for analysis: "
                   f"{sec2hms(time()-stime)}\n")
 
             area = 0.0
@@ -296,8 +297,8 @@ def ana_traj(
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            logger.debug(f"\nTotal time working on the frame: "
-                  f"{sec2hms(time()-stime)}\n")
+            logger.info(f"\nTotal time working on the frame: "
+                        f"{sec2hms(time()-stime)}\n")
 
         dcd_inp.close()
 

@@ -201,7 +201,7 @@ class MoleculeSet(object):
             self.mass += mol.getMass()
             self.chrg += mol.getCharge()
         elif be_verbose:
-            logger.debug(f"Input {mol} does not qualify as "
+            logger.info(f"Input {mol} does not qualify as "
                          f"Molecule(AtomSet) - skipped (item not added)!")
 
     def setSample(self, mol=None, be_verbose=False) -> None:
@@ -1000,11 +1000,11 @@ class MoleculeSet(object):
                     mol.moveBy(dvec)
                 self.rvec += dvec
                 self.rcog += dvec
-
-        logger.info(
-            f"Input {dvec} does not qualify "
-            "as Vec3(float, float, float) - skipped (no change)!"
-        )
+        elif be_verbose:
+            logger.info(
+                f"Input {dvec} does not qualify "
+                "as Vec3(float, float, float) - skipped (no change)!"
+            )
 
     def pairComsMSD(self, moli, molj, box, agrps=None):
         rms = 0.0

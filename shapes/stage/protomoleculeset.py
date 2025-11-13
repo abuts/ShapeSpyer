@@ -1295,7 +1295,7 @@ class MoleculeSet(object):
                 hgtot.append(hist[1])
             ntot += np.sum(hist[1])
             logger.debug(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                         f"on species {self.name} => {np.sum(hist[1])} counts:\n",
+                         f"on species {self.name} => {np.sum(hist[1])} counts:\n"
                          f"{hist[1].T}\n")
 
         is_all = "ALL" in dlist or "All" in dlist or "all" in dlist
@@ -1343,7 +1343,7 @@ class MoleculeSet(object):
                             chsl = elems_csl[elems[ic]]
                             mass = emass[elems[ic]]
                 logger.debug(f"\nHistogram for group '{gntot[ih]}' of {np.sum(hist)}"
-                             f" counts, mass = {gmass}, CSL = {gchsl}:\n",
+                             f" counts, mass = {gmass}, CSL = {gchsl}:\n"
                              f"{np.column_stack((drange, hist+0.0))}")
 
                 if isinstance(bname, str):

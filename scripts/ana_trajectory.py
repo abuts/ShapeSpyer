@@ -33,7 +33,7 @@ from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 # from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
@@ -51,8 +51,6 @@ from shapes.ioports.iotraj import DCDTrajectory
 from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
-logging.basicConfig(filename='ana-trajectory.log', level=logging.INFO)
-#logging.basicConfig(level=logging.INFO)
 
 def ana_traj(
         fpath_ref: str,
@@ -377,7 +375,11 @@ def main(argv: list[str]=sys.argv):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    configure_logging()
+    # log_file = "shape.log"
+    # logger = LogConfiguration(file_name=log_file).logger
+
+    LogConfiguration(level=logging.INFO)
+
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:

@@ -2,13 +2,14 @@ import os
 import sys
 
 from shapes.basics.input import InputParser
-from shapes.basics.utils import Generator, LogListener, configure_logging
+from shapes.basics.utils import Generator, LogListener, LogConfiguration
 from shapes.basics.options import Options, OptionsSerDes
 
 
 def main(argv: list[str] = sys.argv):
+    log_file = "smiles.log"
 
-    logger = configure_logging()
+    logger = LogConfiguration(file_name=log_file).logger
 
     options = Options()
     inpPars = InputParser()
@@ -18,8 +19,6 @@ def main(argv: list[str] = sys.argv):
 
     try:
         options = inpPars.parseCLI(argv, options)
-        listener = LogListener()
-        options.molecule.add_listener(listener)
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
@@ -41,6 +40,8 @@ def main(argv: list[str] = sys.argv):
     except Exception as e:
         logger.exception(e)
         sys.exit(2)
+
+    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
 
 if __name__ == "__main__":
     main()

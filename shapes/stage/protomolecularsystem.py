@@ -695,7 +695,7 @@ class MolecularSystem(object):
                 ntot += sum(hist[1])
                 logger.info(
                     f"Histogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                    f"of {sum(hist[1])} counts:\n",
+                    f"of {sum(hist[1])} counts:\n"
                     f"{hist[1].T}\n"
                 )
             etime = time.time()
@@ -814,7 +814,7 @@ class MolecularSystem(object):
             for ih, hist in enumerate(halst):
                 natot += sum(hist[1])
                 logger.debug(
-                    f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
+                    f"Histogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n"
                     f"{np.column_stack((drange, hist[1]+0.0))}"
                 )
                 aname = hist[0][0]
@@ -1086,7 +1086,7 @@ class MolecularSystem(object):
                             chsl = elems_csl[elems[ic]]
                             mass = elem_mass[elems[ic]]
                     logger.debug(f"Histogram for group '{gntot[ih]}' of {sum(hist)} "
-                                 f"counts, mass = {gmass}, CSL = {gchsl}:\n",
+                                 f"counts, mass = {gmass}, CSL = {gchsl}:\n"
                                  f"{np.column_stack((drange, hist+0.0))}")
 
                 if isinstance(bname, str):
@@ -1127,7 +1127,7 @@ class MolecularSystem(object):
                 for ih, hist in enumerate(halst):
                     natot += sum(hist[1])
                     logger.debug(
-                        f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n",
+                        f"\nHistogram for atoms '{hist[0]}' of {sum(hist[1])} counts:\n"
                         f"{np.column_stack((drange, hist[1]+0.0))}"
                     )
                     aname = hist[0][0]

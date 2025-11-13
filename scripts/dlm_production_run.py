@@ -108,7 +108,7 @@ from statistics import mode
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -905,7 +905,7 @@ def main():
     # equilibration and production run and maximum walltime for calculation: 
     # some other options (e.g. mass/length/time scales and configuration key) 
     # are hard-coded here
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__)
     equil = args["--in"]

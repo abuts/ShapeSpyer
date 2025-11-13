@@ -92,7 +92,7 @@ import sys
 from shapes.basics.functions import timing
 from shapes.ioports import iogro, iopdb, ioconfig
 from shapes.basics.mendeleyev import Chemistry
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -123,7 +123,7 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
-    configure_logging()
+    LogConfiguration()
 
     logger.info("Coarse-graining bead mapping\n"
                 "============================\n"

@@ -1602,7 +1602,7 @@ class Molecule(AtomSet):
         bondList = [bond[0] for bond in self.bonesBnd]
         for ia, atom in enumerate(self.bonesTop):
             atype = atom["element"]
-            # mbonds, angMean = self._AtomGeometry(ia)
+            mbonds, angMean = self._AtomGeometry(ia)
 
             bondsT = []
             for ib in range(ia):

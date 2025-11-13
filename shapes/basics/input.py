@@ -59,6 +59,7 @@ from shapes.basics.defaults import (
 )
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -222,11 +223,15 @@ class InputParser(object):
         # instead of the usual obj.attr_name to ensure parseCLI working if the attribute
         # was not created. Use obj.attr_name if option is required for all scripts.
 
+        log_config = LogConfiguration()
         if args.verbose:
-            logger.setLevel(logging.DEBUG)
+            log_config.set_console_level(logging.WARNING)
+            log_config.set_file_level(logging.DEBUG)
+            # log_config.set_debug_formatting_for_files() # AB: uncomment to convert INFO into DEBUG
             logger.info("Verbose mode is ON")
         else:
-            logger.setLevel(logging.WARNING)
+            log_config.set_console_level(logging.ERROR)
+            log_config.set_file_level(logging.INFO)
             logger.info("Verbose mode is OFF")
 
         if args.yaml:

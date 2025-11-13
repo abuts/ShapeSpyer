@@ -18,7 +18,7 @@ import numpy as np
 #from numpy import arange, exp, log, sin, cos, random,
 #import matplotlib.pyplot as plt
 
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 print("\n##################################################")
 print("#                                                #")
@@ -799,7 +799,7 @@ def write_out_gro(dfout, rem, gbox, atms, axyz, nmols, matms, res='MOL') :
 ### MAIN ###
 
 def main(argv=sys.argv) :
-   configure_logging()
+   LogConfiguration()
 
    dinp = '.'
    dout = '.'

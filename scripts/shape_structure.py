@@ -52,7 +52,7 @@ from shapes.basics.defaults import Fill
 from shapes.basics.globals import HUGE, TINY, Pi, TwoPi
 from shapes.basics.input import InputParser
 from shapes.basics.options import Options, OptionsSerDes
-from shapes.basics.utils import Generator, LogListener, configure_logging
+from shapes.basics.utils import Generator, LogListener, LogConfiguration
 
 print("\n##################################################")
 print("#                                                #")
@@ -66,7 +66,8 @@ print("##################################################\n")
 
 ### MAIN ###
 def main(argv: list[str] = sys.argv):
-    logger = configure_logging()
+    log_file = "shape.log"
+    logger = LogConfiguration(file_name=log_file).logger
 
     ##### - COMMAND-LINE / YAML INPUT / HELP - START
 
@@ -163,6 +164,8 @@ def main(argv: list[str] = sys.argv):
     except Exception as e:
         logger.exception(e)
         sys.exit(2)
+
+    os.rename(log_file, f"{gen.writer_handler.dfout}.log")
 # end of main(argv)
 
 

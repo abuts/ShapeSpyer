@@ -81,7 +81,7 @@ import os
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -782,7 +782,7 @@ def read_history_frame(filename, ri, rd, framenum, framesize, headerpos, keytrj)
 @timing
 def main():
     # first check command-line arguments
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__)
     input = args["--in"]

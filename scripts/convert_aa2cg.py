@@ -107,7 +107,7 @@ import argparse
 
 from pathlib import Path
 from shapes.basics.input import InputParser
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 from shapes.cgmap.coarse_grainer import CoarseGrainer
 
 
@@ -115,7 +115,7 @@ def main():
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    logger = configure_logging()
+    logger = LogConfiguration().logger
 
     parser = argparse.ArgumentParser(
         description="Coarse-grain a molecular system using either "

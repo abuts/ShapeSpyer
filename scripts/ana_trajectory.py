@@ -33,7 +33,7 @@ from shapes.cgmap.coarse_grainer import CoarseGrainer
 from shapes.basics.globals import TINY
 from shapes.basics.input import InputParser
 from shapes.basics.functions import sec2hms  # timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 # from shapes.basics.mendeleyev import Chemistry
 
 from shapes.stage.protovector import Vec3
@@ -51,7 +51,6 @@ from shapes.ioports.iotraj import DCDTrajectory
 from shapes.basics.help import beauty #, help
 
 logger = logging.getLogger("__main__")
-
 
 def ana_traj(
         fpath_ref: str,
@@ -250,10 +249,10 @@ def ana_traj(
                 logger.info(f"Solutes Rcom = {rcom}, Rcog = {rcog}")
                 shift = origin - rcom
                 molsys.moveBy(shift)
-                logger.debug(f"\nElapsed time moving solutes to the origin = {origin}: "
+                logger.info(f"\nElapsed time moving solutes to the origin = {origin}: "
                       f"{sec2hms(time()-sstime)}\n")
 
-            logger.debug(f"\nElapsed time preparing the frame for analysis: "
+            logger.info(f"\nElapsed time preparing the frame for analysis: "
                   f"{sec2hms(time()-stime)}\n")
 
             area = 0.0
@@ -296,8 +295,8 @@ def ana_traj(
                 frame = cgobj._create_frame(cg_molsys, cell_params)
                 frames.append(frame)
 
-            logger.debug(f"\nTotal time working on the frame: "
-                  f"{sec2hms(time()-stime)}\n")
+            logger.info(f"\nTotal time working on the frame: "
+                        f"{sec2hms(time()-stime)}\n")
 
         dcd_inp.close()
 
@@ -376,7 +375,11 @@ def main(argv: list[str]=sys.argv):
     """
     Main function to handle command-line arguments and execute coarse-graining.
     """
-    configure_logging()
+    # log_file = "shape.log"
+    # logger = LogConfiguration(file_name=log_file).logger
+
+    LogConfiguration(level=logging.INFO)
+
     sname = os.path.basename(argv[0])
 
     if len(argv) - 1 < 1:

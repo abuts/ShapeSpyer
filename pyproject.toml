@@ -42,6 +42,7 @@ Repository="https://gitlab.com/simnavi/shapespyer.git"
 [project.scripts]
 ana-solution = "scripts.ana_solution:main"
 ana-solvent = "scripts.ana_solvent:main"
+ana-trajectory = "scripts.ana_trajectory:main"
 convert-aa2cg = "scripts.convert_aa2cg:main"
 dlm-ana-density = "scripts.dlm_ana_density:main"
 dlm-ana-gyration = "scripts.dlm_ana_gyration:main"

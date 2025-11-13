@@ -227,7 +227,7 @@ class InputParser(object):
         if args.verbose:
             log_config.set_console_level(logging.WARNING)
             log_config.set_file_level(logging.DEBUG)
-            log_config.set_debug_formatting_for_files()
+            # log_config.set_debug_formatting_for_files() # AB: uncomment to convert INFO into DEBUG
             logger.info("Verbose mode is ON")
         else:
             log_config.set_console_level(logging.ERROR)

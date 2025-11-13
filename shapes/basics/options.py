@@ -1803,6 +1803,7 @@ class Options:
         dens: DensityOptions | None = None,
         base: BaseOptions | None = None,
     ) -> None:
+        super().__init__()
         self.shape = ShapeOptions() if shape is None else shape
         self.molecule = MoleculeOptions(self.shape) if mol is None else mol
         self.lattice = LatticeOptions() if lat is None else lat

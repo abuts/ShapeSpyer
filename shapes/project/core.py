@@ -1,14 +1,16 @@
+import os
 import uuid
 from collections import defaultdict
 from typing import Optional
 
 from shapes.project.files import FileManager
-
+from shapes.basics.defaults import STRUCTURE_EXTENSIONS
 
 
 
 class BaseItem:
     def __init__(self, name: Optional[str] = None, **kwargs):
+        super().__init__()
         del kwargs
         if name is None:
             self.name = str(uuid.uuid1())[-12:]
@@ -37,19 +39,17 @@ class BaseItem:
 
 
 class Component(BaseItem):
-    
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        # self.structure_file_path = ""
-        # self.topology_file_path = ""
+        self.structure_file_path = ""
+        self.topology_file_path = ""
         
-        # component_data = FileManager().locate_component(
-        #     self.__class__.__name__, self.name
-        # )
-        # if component_data[0]:
-        #     self.structure_file_path = component_data[0]
-        # if component_data[1]:
-        #     self.topology_file_path = component_data[1]
+        for path in kwargs.get("paths", []):
+            _, ext = os.path.splitext(path)
+            if ext in STRUCTURE_EXTENSIONS:
+                self.structure_file_path = path
+            if ext == ".itp":
+                self.topology_file_path = path
 
     def show(self):
         raise NotImplementedError

@@ -64,7 +64,7 @@ class Layers(BaseCollection):
         raise NotImplementedError
 
 
-class Structure(BaseItem, Options):
+class Structure(Options, BaseItem):
     def __init__(self, *components: Component):
         super().__init__()
         self.components = Components()

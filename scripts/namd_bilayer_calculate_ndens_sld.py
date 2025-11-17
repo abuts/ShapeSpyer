@@ -47,7 +47,7 @@ from collections import defaultdict
 # from shapes.ioports.iopdb import pdbFile
 from shapes.basics.globals import TINY
 from shapes.basics.functions import pbc_dim, nint
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 from shapes.stage.protovector import Vec3
 from shapes.ioports.iotop import ITPTopology, PSFTopology
 from shapes.ioports.ioframe import Frame
@@ -359,7 +359,7 @@ def main():
     """
     Main function to parse command line arguments and run the number density calculation.
     """
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__)  # Parse arguments using docopt
 

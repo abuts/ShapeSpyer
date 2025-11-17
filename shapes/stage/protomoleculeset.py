@@ -201,7 +201,7 @@ class MoleculeSet(object):
             self.mass += mol.getMass()
             self.chrg += mol.getCharge()
         elif be_verbose:
-            logger.debug(f"Input {mol} does not qualify as "
+            logger.info(f"Input {mol} does not qualify as "
                          f"Molecule(AtomSet) - skipped (item not added)!")
 
     def setSample(self, mol=None, be_verbose=False) -> None:
@@ -1000,11 +1000,11 @@ class MoleculeSet(object):
                     mol.moveBy(dvec)
                 self.rvec += dvec
                 self.rcog += dvec
-
-        logger.info(
-            f"Input {dvec} does not qualify "
-            "as Vec3(float, float, float) - skipped (no change)!"
-        )
+        elif be_verbose:
+            logger.info(
+                f"Input {dvec} does not qualify "
+                "as Vec3(float, float, float) - skipped (no change)!"
+            )
 
     def pairComsMSD(self, moli, molj, box, agrps=None):
         rms = 0.0
@@ -1295,7 +1295,7 @@ class MoleculeSet(object):
                 hgtot.append(hist[1])
             ntot += np.sum(hist[1])
             logger.debug(f"\nHistogram for group '{hist[0][1]}' @ atom {hist[0][0]} "
-                         f"on species {self.name} => {np.sum(hist[1])} counts:\n",
+                         f"on species {self.name} => {np.sum(hist[1])} counts:\n"
                          f"{hist[1].T}\n")
 
         is_all = "ALL" in dlist or "All" in dlist or "all" in dlist
@@ -1343,7 +1343,7 @@ class MoleculeSet(object):
                             chsl = elems_csl[elems[ic]]
                             mass = emass[elems[ic]]
                 logger.debug(f"\nHistogram for group '{gntot[ih]}' of {np.sum(hist)}"
-                             f" counts, mass = {gmass}, CSL = {gchsl}:\n",
+                             f" counts, mass = {gmass}, CSL = {gchsl}:\n"
                              f"{np.column_stack((drange, hist+0.0))}")
 
                 if isinstance(bname, str):

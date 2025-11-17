@@ -1649,26 +1649,224 @@ class Generator:
         self.writer_handler.write_output(self.mols_out, self.cell)
 
 
-def configure_logging(level=None):
-    logger = logging.getLogger("__main__")
+class LogConfiguration:
+    """A singleton class that manages granular logging configuration
 
-    if logger.hasHandlers() and level is None:
-        logger.debug(f"Logger was already configured: {logger}, {logger.handlers}")
-        return logger
+    This class implements the singleton pattern to ensure only one logger configuration
+    instance exists. It provides functionality to configure both console and file
+    handlers with level-specific formatting and filtering.
 
-    if not logger.hasHandlers():
-        formatter = logging.Formatter(
-            "{levelname}! {filename}.{funcName}:{lineno}::\n    {message}", style="{"
+    Attributes
+    ----------
+    logger : logging.Logger
+        The logger instance being configured. "__main__" by default.
+    debug_formatter : logging.Formatter
+        Formatter showing detailed DEBUG information.
+    info_formatter : logging.Formatter
+        Formatter for INFO level logs with minimal formatting.
+    warning_formatter : logging.Formatter
+        Formatter for WARNING and ERROR level logs.
+    error_formatter : logging.Formatter
+        Formatter for ERROR and CRITICAL level logs.
+    console_handlers : list[logging.StreamHandler]
+        List of StreamHandler instances for console output.
+    file_handlers : list[logging.FileHandler]
+        List of FileHandler instances for file output.
+    """
+
+    class DebugFilter(logging.Filter):
+        """Nested filter class to be used in Debug level only Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only DEBUG level messages."""
+            return record.levelname == "DEBUG"
+
+    class InfoFilter(logging.Filter):
+        """Nested filter class to be used in Info level only Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only INFO level messages."""
+            return record.levelname == "INFO"
+
+    class WarningFilter(logging.Filter):
+        """Nested filter class to be used in Warning level only Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only WARNING level messages."""
+            return record.levelname == "WARNING"
+
+    class ErrorFilter(logging.Filter):
+        """Nested filter class to be used in Error level and higher Handlers."""
+
+        def filter(self, record):
+            """Filters log records to pass only ERROR & CRITICAL level messages."""
+            return record.levelname in ("ERROR", "CRITICAL")
+
+    def __new__(cls, *args, **kwargs):
+        """Implements singleton pattern, ensuring only one instance exists.
+
+        Returns
+        -------
+        Self
+            singleton instance of LogConfiguration
+        """
+        # AK: need to have these parameters for a proper __init__, but they're not used
+        # in __new__, so for lints sake have to delete them.
+        del args
+        del kwargs
+        if not hasattr(cls, "_instance"):
+            cls._instance = object.__new__(cls)
+            cls._instance._initialized = False
+        return cls._instance
+
+    def __init__(
+        self,
+        level: int | str = logging.DEBUG,
+        logger: logging.Logger | None = None,
+        file_name: str | None = None,
+    ) -> None:
+        """Initializes the logger with console handlers and optional file handlers.
+
+        Parameters
+        ----------
+        level : int | str
+            Minimum logging level to use in any log output
+        logger : logging.Logger, optional
+            the logger to configure, by default None
+        file_name : str | None, optional
+            _description_, by default None
+        """
+        if self._initialized:
+            return
+        if logger is None:
+            logger = logging.getLogger("__main__")
+        self.logger = logger
+
+        while self.logger.handlers:
+            self.logger.removeHandler(self.logger.handlers[0])
+
+        self.debug_formatter = logging.Formatter(
+            "{levelname} {filename}.{funcName}:{lineno}::\n    {message}", style="{"
         )
-        console_handler = logging.StreamHandler(sys.stdout)
-        console_handler.setFormatter(formatter)
-        console_handler.setLevel(logging.DEBUG)
-        logger.addHandler(console_handler)
+        self.info_formatter = logging.Formatter("{message}", style="{")
+        self.warning_formatter = logging.Formatter(
+            "{levelname:>8}! {message}", style="{"
+        )
+        self.error_formatter = self.warning_formatter
 
-    if level is None:
-        level = logging.WARNING
+        self.console_handlers = []
+        self.file_handlers = []
 
-    logger.setLevel(level)
-    logger.debug(f"Logger {logger} was configured with {logger.handlers}")
+        self.set_console_handlers()
+        self.set_console_level(level)
+        if file_name is not None:
+            self.set_file_handlers(file_name)
+            self.set_file_level(level)
+        self.logger.setLevel(logging.DEBUG)
 
-    return logger
+        self._initialized = True
+
+    def set_console_handlers(
+        self,
+    ) -> None:
+        """Configures and registers console handlers for each log level."""
+        for handler in self.console_handlers:
+            self.logger.removeHandler(handler)
+        self.console_handlers = []
+
+        debug_console_handler = logging.StreamHandler(sys.stdout)
+        debug_console_handler.setFormatter(self.debug_formatter)
+        debug_console_handler.setLevel(logging.DEBUG)
+        debug_console_handler.addFilter(self.DebugFilter())
+        self.console_handlers.append(debug_console_handler)
+
+        info_console_handler = logging.StreamHandler(sys.stdout)
+        info_console_handler.setFormatter(self.info_formatter)
+        info_console_handler.setLevel(logging.INFO)
+        info_console_handler.addFilter(self.InfoFilter())
+        self.console_handlers.append(info_console_handler)
+
+        warning_console_handler = logging.StreamHandler(sys.stdout)
+        warning_console_handler.setFormatter(self.warning_formatter)
+        warning_console_handler.setLevel(logging.WARNING)
+        warning_console_handler.addFilter(self.WarningFilter())
+        self.console_handlers.append(warning_console_handler)
+
+        error_console_handler = logging.StreamHandler(sys.stdout)
+        error_console_handler.setFormatter(self.error_formatter)
+        error_console_handler.setLevel(logging.ERROR)
+        error_console_handler.addFilter(self.ErrorFilter())
+        self.console_handlers.append(error_console_handler)
+
+        for handler in self.console_handlers:
+            logger.addHandler(handler)
+
+    def set_file_handlers(self, file_name: str) -> None:
+        """Configures and registers file handlers for each log level.
+
+        Parameters
+        ----------
+        file_name : str
+            The full path to the log file.
+        """
+        for handler in self.file_handlers:
+            self.logger.removeHandler(handler)
+        self.file_handlers = []
+
+        debug_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        debug_file_handler.setFormatter(self.debug_formatter)
+        debug_file_handler.setLevel(logging.DEBUG)
+        debug_file_handler.addFilter(self.DebugFilter())
+        self.file_handlers.append(debug_file_handler)
+
+        info_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        info_file_handler.setFormatter(self.info_formatter)
+        info_file_handler.setLevel(logging.INFO)
+        info_file_handler.addFilter(self.InfoFilter())
+        self.file_handlers.append(info_file_handler)
+
+        warning_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        warning_file_handler.setFormatter(self.warning_formatter)
+        warning_file_handler.setLevel(logging.WARNING)
+        warning_file_handler.addFilter(self.WarningFilter())
+        self.file_handlers.append(warning_file_handler)
+
+        error_file_handler = logging.FileHandler(file_name, mode="a", encoding="utf-8")
+        error_file_handler.setFormatter(self.error_formatter)
+        error_file_handler.setLevel(logging.ERROR)
+        error_file_handler.addFilter(self.ErrorFilter())
+        self.file_handlers.append(error_file_handler)
+
+        for handler in self.file_handlers:
+            logger.addHandler(handler)
+
+    def set_console_level(self, level: int | str) -> None:
+        """Sets the logging level for all console handlers.
+
+        Parameters
+        ----------
+        level : int | str
+            Minimum logging level to use in console log output
+        """
+        for handler in self.console_handlers:
+            handler.setLevel(level)
+
+    def set_file_level(self, level: int | str) -> None:
+        """Sets the logging level for all file handlers.
+
+        Parameters
+        ----------
+        level : int | str
+            Minimum logging level to use in file log output
+        """
+        for handler in self.file_handlers:
+            handler.setLevel(level)
+
+    def set_debug_formatting_for_files(self) -> None:
+        """Applies debug-level formatting to all file handlers.
+
+        In order to reset the debug formatting of file handlers,
+        call `set_file_handlers` method.
+        """
+        for handler in self.file_handlers:
+            handler.setFormatter(self.debug_formatter)

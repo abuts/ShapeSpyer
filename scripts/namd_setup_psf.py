@@ -52,7 +52,7 @@ from collections import defaultdict
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -245,7 +245,7 @@ def _write_grouped_items(f, items: List[Tuple], items_per_line: int):
 
 @timing
 def main():
-    configure_logging()
+    LogConfiguration()
 
     args = docopt(__doc__, version="3.0")
     pdb_file = args["--inp"]

@@ -105,7 +105,7 @@ import itertools
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
 from shapes.basics.functions import timing
-from shapes.basics.utils import configure_logging
+from shapes.basics.utils import LogConfiguration
 
 logger = logging.getLogger("__main__")
 
@@ -565,7 +565,7 @@ def main():
     # equilibration and production run: some other options (e.g.
     # mass/length/time scales and configuration key) are hard-coded
     # here
-    configure_logging()
+    LogConfiguration()
 
     logger.info("DL_MESO_DPD System Solvation\n"
                 "============================\n"

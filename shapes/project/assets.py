@@ -280,12 +280,12 @@ class Assets:
         if remote_index is not None:
             self.remote_index: Index = remote_index
         else:
+            # TODO change the url to main after it has index.yml
+            # url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
             self.remote_index = Index(
                 file_name="remote_index.yml",
                 path=self.path,
-                # url="https://gitlab.com/simnavi/shapespyer/-/raw/main/assets/index.yml",
                 url="https://gitlab.com/simnavi/shapespyer/-/raw/14_assets_class/assets/index.yml",
-                # https://gitlab.com/simnavi/shapespyer/-/raw/main/examples/CG_DOPC/setup/DOPC_single.gro
             )
 
         if local_index is not None:

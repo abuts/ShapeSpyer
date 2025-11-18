@@ -119,7 +119,7 @@ pytest:
   script:
     - uv sync
     - echo "Unit tests (pytest) ..."
-    - uv run pytest -v
+    - uv run pytest pyfakefs -v
     - uv cache prune --ci
   rules:
     - if: $CI_MERGE_REQUEST_TITLE =~ /^(\[Draft\]|\(Draft\)|Draft:)/

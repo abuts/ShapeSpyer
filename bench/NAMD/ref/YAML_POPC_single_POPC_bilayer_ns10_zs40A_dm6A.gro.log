@@ -106,7 +106,7 @@ NOTE: Molecules in leaflet 2: [100]
 Total number of molecules = 200
 Molecule distribution = [200]
 DEBUG functions.py.wrap:71::
-    function refresh() took: 0.11810 seconds
+    function refresh() took: 0.04805 seconds
 
 Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
@@ -114,10 +114,10 @@ MolSys resetting mass (a.u.) of all 26800 atoms -> 152014.91999999914 (isMassEle
 Skipping 'undo PBC' for molecules in set 'POPC': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.15691 seconds
+    function updateRvecs() took: 0.04540 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.15701 seconds
+    function updateRvecs() took: 0.04547 seconds
 
 
 MolSys initial Rcom = Vec3[3.3, 2.7, 0.0]
@@ -136,10 +136,10 @@ MolSys orig = [3.         3.         2.70876651] + [0.0, 0.0, 0.0]
 Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.54631 seconds
+    function updateRvecs() took: 0.18072 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.54639 seconds
+    function updateRvecs() took: 0.18079 seconds
 
 
 MolSys *PBC* Rcom = Vec3[0.0, 0.0, 0.0]
@@ -148,10 +148,10 @@ MolSys placing structure COG at [3.         3.         2.70876651] ...
 Undoing PBC for molecules in set 'POPC': box = [6.         6.         5.41753302] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.54823 seconds
+    function updateRvecs() took: 0.17350 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.54832 seconds
+    function updateRvecs() took: 0.17356 seconds
 
 DEBUG utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
@@ -215,5 +215,5 @@ DEBUG iogro.py.writeOutMols:742::
     File './YAML_POPC_single_POPC_bilayer_ns10_zs40A_dm6A.gro' successfully written: lines = 26803, nmols = 200, natms = 26800 / 26800
 
 DEBUG functions.py.wrap:71::
-    function writeOutMols() took: 0.98082 seconds
+    function writeOutMols() took: 0.39969 seconds
 

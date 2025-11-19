@@ -55,7 +55,7 @@ DEBUG iogro.py.readInMols:533::
 File 'inp/GRO_SO4C12_smiles_az.gro' successfully read: lines = 44, natms = 42 / 42, frame = 1
 
 DEBUG functions.py.wrap:71::
-    function readInMols() took: 0.00066 seconds
+    function readInMols() took: 0.00267 seconds
 
 DEBUG utils.py._read_sgro:407::
     Read-in GRO box:
@@ -102,7 +102,7 @@ NOTE: Molecules in leaflet 2: [100]
 Total number of molecules = 200
 Molecule distribution = [200]
 DEBUG functions.py.wrap:71::
-    function refresh() took: 0.01897 seconds
+    function refresh() took: 0.01493 seconds
 
 Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
@@ -110,10 +110,10 @@ MolSys resetting mass (a.u.) of all 8400 atoms -> 53077.59999999989 (isMassElems
 Skipping 'undo PBC' for molecules in set 'SDS': box = None & isMolSetPBC = False & isMolPBC = False
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.01793 seconds
+    function updateRvecs() took: 0.01432 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.01798 seconds
+    function updateRvecs() took: 0.01437 seconds
 
 
 MolSys initial Rcom = Vec3[2.75, 2.25, 0.0]
@@ -132,10 +132,10 @@ MolSys orig = [2.5        2.5        2.50052728] + [0.0, 0.0, 0.0]
 Undoing PBC for molecules in set 'SDS': box = [5.         5.         5.00105456] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06922 seconds
+    function updateRvecs() took: 0.05503 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06927 seconds
+    function updateRvecs() took: 0.05509 seconds
 
 
 MolSys *PBC* Rcom = Vec3[0.0, -0.0, 0.0]
@@ -144,10 +144,10 @@ MolSys placing structure COG at [2.5        2.5        2.50052728] ...
 Undoing PBC for molecules in set 'SDS': box = [5.         5.         5.00105456] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06674 seconds
+    function updateRvecs() took: 0.05534 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06686 seconds
+    function updateRvecs() took: 0.05540 seconds
 
 DEBUG utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, -0.0, 0.0]
@@ -211,5 +211,5 @@ DEBUG iogro.py.writeOutMols:742::
     File './CLI_GRO_SO4C12_smiles_az_SDS_bilayer_ns10_zs0A.gro' successfully written: lines = 8403, nmols = 200, natms = 8400 / 8400
 
 DEBUG functions.py.wrap:71::
-    function writeOutMols() took: 0.15852 seconds
+    function writeOutMols() took: 0.12397 seconds
 

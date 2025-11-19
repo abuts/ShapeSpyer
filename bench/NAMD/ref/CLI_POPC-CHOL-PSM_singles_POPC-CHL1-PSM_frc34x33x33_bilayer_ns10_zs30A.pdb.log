@@ -17,7 +17,7 @@ DEBUG options.py.fracs:1331::
 Species' fractions = [[0.34, 0.33, 0.33]]
 DEBUG input.py.parseCLI:426::
     (parse_args):
-Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-CHOL-PSM_singles.pdb', out='CLI_POPC-CHOL-PSM_singles', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep='3', molids=None, rnames=None, resnames='[POPC,CHL1,PSM]', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs='[0.34,0.33,0.33]', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
+Namespace(sname='/home/avb7119/.local/bin/shape', yaml=None, verbose=True, dio='inp,.', box=None, inp='POPC-CHOL-PSM_singles.pdb', out='CLI_POPC-CHOL-PSM_singles', xout='.pdb', shape=None, stype='bilayer', fill=None, lring=None, turns=None, nmols=None, layers=None, nside=None, zsep='3', molids=None, rnames=None, resnames='POPC,CHL1,PSM', cavr=None, rmin=None, dmin=None, ldpd=None, origin=None, offset=None, alpha=None, theta=None, sbuff=None, fxz=False, rev=False, frc=None, fracs='[0.34,0.33,0.33]', mint=None, mext=None, nl=None, nx=None, ny=None, nz=None)
 
 Parsing input parameters - DONE
 Check globals & defaults:
@@ -159,13 +159,13 @@ NOTE: Molecules in leaflet 2: [34, 33, 33]
 Total number of molecules = 200
 Molecule distribution = [68, 66, 66]
 DEBUG functions.py.wrap:71::
-    function refresh() took: 0.04780 seconds
+    function refresh() took: 0.03902 seconds
 
 Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
 MolSys resetting mass (a.u.) of all 22378 atoms -> 123604.0847999998 (isMassElems = True)
 DEBUG functions.py.wrap:71::
-    function refreshScaled() took: 0.08139 seconds
+    function refreshScaled() took: 0.06364 seconds
 
 
 MolSys initial Rcom = Vec3[27.83336874, 27.44586719, -0.0]
@@ -184,20 +184,20 @@ MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 Undoing PBC for molecules in set 'POPC': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06620 seconds
+    function updateRvecs() took: 0.07877 seconds
 
 Undoing PBC for molecules in set 'CHL1': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.03498 seconds
+    function updateRvecs() took: 0.03354 seconds
 
 Undoing PBC for molecules in set 'PSM': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06102 seconds
+    function updateRvecs() took: 0.05904 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.16244 seconds
+    function updateRvecs() took: 0.17152 seconds
 
 
 MolSys *PBC* Rcom = Vec3[-0.76388519, 0.16217883, -0.0]
@@ -206,20 +206,20 @@ MolSys placing structure COG at [0. 0. 0.] ...
 Undoing PBC for molecules in set 'POPC': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.10270 seconds
+    function updateRvecs() took: 0.05939 seconds
 
 Undoing PBC for molecules in set 'CHL1': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.05647 seconds
+    function updateRvecs() took: 0.03220 seconds
 
 Undoing PBC for molecules in set 'PSM': box = [50.         50.         44.17533017] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06341 seconds
+    function updateRvecs() took: 0.05503 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.22290 seconds
+    function updateRvecs() took: 0.14679 seconds
 
 DEBUG utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[0.35416494, 0.82279443, -0.0]

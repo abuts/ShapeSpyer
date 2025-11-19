@@ -130,13 +130,13 @@ NOTE: Molecules in leaflet 2: [75, 25]
 Total number of molecules = 200
 Molecule distribution = [150, 50]
 DEBUG functions.py.wrap:71::
-    function refresh() took: 0.04862 seconds
+    function refresh() took: 0.04632 seconds
 
 Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
 MolSys resetting mass (a.u.) of all 26450 atoms -> 151411.0299999994 (isMassElems = True)
 DEBUG functions.py.wrap:71::
-    function refreshScaled() took: 0.09134 seconds
+    function refreshScaled() took: 0.07654 seconds
 
 
 MolSys initial Rcom = Vec3[27.5, 27.5047861, -0.0]
@@ -155,15 +155,15 @@ MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 Undoing PBC for molecules in set 'POPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.13942 seconds
+    function updateRvecs() took: 0.12982 seconds
 
 Undoing PBC for molecules in set 'POPG': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.07441 seconds
+    function updateRvecs() took: 0.04121 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.21398 seconds
+    function updateRvecs() took: 0.17116 seconds
 
 
 MolSys *PBC* Rcom = Vec3[-0.00199421, -0.00518494, -0.0]
@@ -172,15 +172,15 @@ MolSys placing structure COG at [0. 0. 0.] ...
 Undoing PBC for molecules in set 'POPC': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.15645 seconds
+    function updateRvecs() took: 0.12917 seconds
 
 Undoing PBC for molecules in set 'POPG': box = [50.         50.         82.61520659] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.04829 seconds
+    function updateRvecs() took: 0.04093 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.20487 seconds
+    function updateRvecs() took: 0.17022 seconds
 
 DEBUG utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[-0.0, 0.4047861, -0.0]

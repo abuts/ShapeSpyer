@@ -1,6 +1,17 @@
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -r C12SO4 --alignz # > SDS.log
 
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
 Looking for pattern: 'CLI_SDS_C12SO4*.gro' =?= CLI_SDS_C12SO4*.gro ...
 CONFOUT = CLI_SDS_C12SO4_smiles_az.gro
 SUFFIX = C12SO4_smiles_az
@@ -8,6 +19,17 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_C12SO4_smiles_az.yaml'
 'inp/SDS_C12SO4_smiles_az.inp.yaml' -> './SDS_C12SO4_smiles_az.inp.yaml'
 
 > smiles -v -y SDS_C12SO4_smiles_az.inp.yaml # > YAML_SDS_C12SO4_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
 renamed 'input-dump.yaml' -> 'dumpY_SDS_C12SO4_smiles_az.yaml'
 
 TEST PASSED
@@ -24,6 +46,17 @@ removed 'CLI_YAML.diff'
 
 > smiles -v --dio=inp,. -i SDS.sml -o CLI_SDS -x .gro -r SO4C12 --alignz # > SDS.log
 
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
+
 Looking for pattern: 'CLI_SDS_SO4C12*.gro' =?= CLI_SDS_SO4C12*.gro ...
 CONFOUT = CLI_SDS_SO4C12_smiles_az.gro
 SUFFIX = SO4C12_smiles_az
@@ -31,6 +64,17 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS_SO4C12_smiles_az.yaml'
 'inp/SDS_SO4C12_smiles_az.inp.yaml' -> './SDS_SO4C12_smiles_az.inp.yaml'
 
 > smiles -v -y SDS_SO4C12_smiles_az.inp.yaml # > YAML_SDS_SO4C12_smiles_az.log
+
+##################################################
+#                                                #
+#  Shapespyer - soft matter structure generator  #
+#               ver. 0.2.3 (beta)                #
+#                                                #
+#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#                                                #
+##################################################
+
 renamed 'input-dump.yaml' -> 'dumpY_SDS_SO4C12_smiles_az.yaml'
 
 TEST PASSED
@@ -50,7 +94,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -73,7 +117,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ring_lr15_cr11.94A_fxz.yaml'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -102,7 +146,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -125,7 +169,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmr64_lr15_cr11.94A_fxz
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -154,7 +198,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -179,7 +223,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmx69_lr15_cr11.94A_fxz
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -208,7 +252,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -235,7 +279,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ball_nmf62_cr12.75A_fxz.yaml
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -264,7 +308,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -288,7 +332,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_rod_nmr208_lr15_cr11.94A_nt1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -318,7 +362,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -341,7 +385,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -370,7 +414,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -393,7 +437,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmr532_lr15_cr11.94A_fxz
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -422,7 +466,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -447,7 +491,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmx551_lr15_cr11.94A_fxz
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -476,7 +520,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -504,7 +548,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SDS-single2_SDS_ves_nmf456_cr12.75A_fxz.yaml
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -534,7 +578,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -557,7 +601,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A.yaml
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -586,7 +630,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -609,7 +653,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr11.94A_rev.
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -638,7 +682,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -659,7 +703,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -686,7 +730,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -707,7 +751,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ring_lr15_cr11
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -734,7 +778,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -755,7 +799,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -782,7 +826,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -803,7 +847,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ring_lr15_cr11
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -830,7 +874,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -854,7 +898,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ring_lr15_cr9.55A_dm4A_
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -883,7 +927,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -906,7 +950,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -935,7 +979,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -956,7 +1000,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -983,7 +1027,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1006,7 +1050,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr80_lr16_cr12.73
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1035,7 +1079,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1056,7 +1100,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1083,7 +1127,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1104,7 +1148,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ball_nmr80_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1131,7 +1175,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1152,7 +1196,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ball_nmr80_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1179,7 +1223,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1202,7 +1246,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1231,7 +1275,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1252,7 +1296,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi0_mx38_ves_nmr644_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1279,7 +1323,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1302,7 +1346,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.73
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1331,7 +1375,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1352,7 +1396,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi38_mx0_ves_nmr644_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1379,7 +1423,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1402,7 +1446,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1430,7 +1474,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1453,7 +1497,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi41_mx5_rod_nmr208_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1481,7 +1525,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1504,7 +1548,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1532,7 +1576,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1555,7 +1599,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr208_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1583,7 +1627,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1605,7 +1649,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_mi5_mx41_rod_nmr154_lr1
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1633,7 +1677,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1656,7 +1700,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr46_lr13_cr10A_f
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1685,7 +1729,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1708,7 +1752,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr644_lr16_cr12.74
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1737,7 +1781,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1761,7 +1805,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr458_lr16_cr12.74
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1790,7 +1834,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1819,7 +1863,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmf369_cr34.03A_dm5
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1849,7 +1893,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1858,7 +1902,7 @@ removed 'CLI_YAML.diff'
 
 Parsing input parameters (from CLI or YAML) ...
  WARNING! Attribute rmin was auto-updated to 1.275 due to the changes in one of it's prime attributes
- WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x7604df352c90> due to the changes in one of it's prime attributes
+ WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x73d0a23bc5f0> due to the changes in one of it's prime attributes
  WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
  WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
  WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
@@ -1874,7 +1918,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr448_ml2x1.25x0.9
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1903,7 +1947,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1912,7 +1956,7 @@ removed 'CLI_YAML.diff'
 
 Parsing input parameters (from CLI or YAML) ...
  WARNING! Attribute rmin was auto-updated to 1.275 due to the changes in one of it's prime attributes
- WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x78331c3e8e30> due to the changes in one of it's prime attributes
+ WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x7438e87d8c80> due to the changes in one of it's prime attributes
  WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
  WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
  WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
@@ -1928,7 +1972,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ball_nmr448_ml2x1.25x0.
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1957,7 +2001,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -1967,7 +2011,7 @@ removed 'CLI_YAML.diff'
 Parsing input parameters (from CLI or YAML) ...
  WARNING! Attribute dmin was auto-updated to 0.5 due to the changes in one of it's prime attributes
  WARNING! Attribute rmin was auto-updated to 1.274 due to the changes in one of it's prime attributes
- WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x787afb125880> due to the changes in one of it's prime attributes
+ WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x72f5ef810ec0> due to the changes in one of it's prime attributes
  WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
  WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
  WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
@@ -1983,7 +2027,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr1608_ml3_cr12.74
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -2012,7 +2056,7 @@ removed 'CLI_YAML.diff'
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -2021,7 +2065,7 @@ removed 'CLI_YAML.diff'
 
 Parsing input parameters (from CLI or YAML) ...
  WARNING! Attribute rmin was auto-updated to 1.274 due to the changes in one of it's prime attributes
- WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x7367d1d7c380> due to the changes in one of it's prime attributes
+ WARNING! Attribute layers was auto-updated to <shapes.basics.options.Layers object at 0x71e78d73c470> due to the changes in one of it's prime attributes
  WARNING! Attribute msurf was auto-updated to 1 due to the changes in one of it's prime attributes
  WARNING! The number of mint indices 0 < 1 (number of species read in) - resetting ...
  WARNING! The number of mext indices 0 < 1 (number of species read in) - resetting ...
@@ -2037,7 +2081,7 @@ renamed 'input-dump.yaml' -> 'dumpC_SO4C12_smiles_az_SDS_ves_nmr2021_ml3_cr12.74
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #

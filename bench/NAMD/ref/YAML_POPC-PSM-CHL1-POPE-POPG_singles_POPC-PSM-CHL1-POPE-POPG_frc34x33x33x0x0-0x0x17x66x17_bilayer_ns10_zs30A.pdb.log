@@ -193,13 +193,13 @@ NOTE: Molecules in leaflet 2: [0, 0, 17, 66, 17]
 Total number of molecules = 200
 Molecule distribution = [34, 33, 50, 66, 17]
 DEBUG functions.py.wrap:71::
-    function refresh() took: 0.04832 seconds
+    function refresh() took: 0.03865 seconds
 
 Input <bound method CellParameters.dims_vec of 
 CellParameters(a = 0.0, b = 0.0, c = 0.0; alpha = 90.0, beta  = 90.0, gamma = 90.0; stime = 0.0; populated = False)> for box does not qualify as Vec3() - skipping (box not set)!
 MolSys resetting mass (a.u.) of all 22856 atoms -> 128478.77639999977 (isMassElems = True)
 DEBUG functions.py.wrap:71::
-    function refreshScaled() took: 0.06894 seconds
+    function refreshScaled() took: 0.06271 seconds
 
 
 MolSys initial Rcom = Vec3[28.20471576, 26.15873105, 0.26930782]
@@ -218,30 +218,30 @@ MolSys orig = [0. 0. 0.] + [0.0, 0.0, 0.0]
 Undoing PBC for molecules in set 'POPC': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.03111 seconds
+    function updateRvecs() took: 0.02892 seconds
 
 Undoing PBC for molecules in set 'PSM': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.02760 seconds
+    function updateRvecs() took: 0.02701 seconds
 
 Undoing PBC for molecules in set 'CHL1': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.02861 seconds
+    function updateRvecs() took: 0.02590 seconds
 
 Undoing PBC for molecules in set 'POPE': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.06283 seconds
+    function updateRvecs() took: 0.05236 seconds
 
 Undoing PBC for molecules in set 'POPG': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.01500 seconds
+    function updateRvecs() took: 0.01365 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.16542 seconds
+    function updateRvecs() took: 0.14812 seconds
 
 
 MolSys *PBC* Rcom = Vec3[-0.55744935, 0.45743787, 0.26930782]
@@ -250,30 +250,30 @@ MolSys placing structure COG at [0. 0. 0.] ...
 Undoing PBC for molecules in set 'POPC': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.03399 seconds
+    function updateRvecs() took: 0.02894 seconds
 
 Undoing PBC for molecules in set 'PSM': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.03858 seconds
+    function updateRvecs() took: 0.02702 seconds
 
 Undoing PBC for molecules in set 'CHL1': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.03394 seconds
+    function updateRvecs() took: 0.02384 seconds
 
 Undoing PBC for molecules in set 'POPE': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.05919 seconds
+    function updateRvecs() took: 0.05249 seconds
 
 Undoing PBC for molecules in set 'POPG': box = [50.         50.         43.82525156] & isMolSetPBC = False & isMolPBC = True
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.01799 seconds
+    function updateRvecs() took: 0.01396 seconds
 
 DEBUG functions.py.wrap:71::
-    function updateRvecs() took: 0.18402 seconds
+    function updateRvecs() took: 0.14652 seconds
 
 DEBUG utils.py._move_structure:688::
     MolSys *PBC* Rcom = Vec3[0.81832447, -0.65897156, -0.77829689]

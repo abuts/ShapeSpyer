@@ -417,6 +417,6 @@ class InputParser(object):
         if getattr(args, "cis", False):
             options.base.cis = self.list_of_strings(args.cis)
 
-        logger.debug(f"(parse_args):\n{args}\n")
+        logger.debug(f"{args}")
 
         return options

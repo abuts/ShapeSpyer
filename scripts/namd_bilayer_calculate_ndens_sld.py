@@ -196,7 +196,7 @@ class NumberDensityCalculator:
         self.z_lengths = zdims
         self.total_bins = num_bins
         logger.info(f"Total number of bins = {num_bins} of {self.bin_size} (A) "
-              f"in Z-max range [-{z_mid}, {z_mid}], z_min/max = {z_min} / {z_max}\n")
+              f"in Z-max range [-{z_mid}, {z_mid}], z_min/max = {z_min} / {z_max}")
 
         self.atom_residue_pairs = self.get_atom_residue_pairs()
 
@@ -232,7 +232,7 @@ class NumberDensityCalculator:
                 if zmax > 1.5*hdim:
                     zorg = hdim
                 logger.info(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
-                      f"=> {zmax - zmin} (of {len(zcoords)} atoms)\n")
+                            f"=> {zmax - zmin} (of {len(zcoords)} atoms)")
                 npbc = 0
                 ncrd = 0
                 for icrd in range(len(zcoords)):
@@ -255,7 +255,7 @@ class NumberDensityCalculator:
             zmin = min(zcoords)
             zmax = max(zcoords)
             logger.info(f"Max - Min Z-coords => Z-dim : {zmax} - {zmin} "
-                  f"=> {zmax-zmin}, zmid = {zmid} (updated)\n")
+                        f"=> {zmax-zmin}, zmid = {zmid} (updated)")
 
             # AB: is_MolPBC=True puts whole molecules back into the primary cell
             # but here we are not after this (and it's costly)!
@@ -412,7 +412,7 @@ def main():
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              top_file=top_input, bin_size=bsize)
     else:
-        logger.info(f"No topology file specified!\n")
+        logger.info("No topology file specified!")
         # Initialise the number density calculator
         calculator = NumberDensityCalculator(ref_fname, dcd_input,
                                              bin_size=bsize)

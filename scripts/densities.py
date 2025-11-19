@@ -23,7 +23,7 @@ def main(argv: list[str] = sys.argv):
     except Exception as e:
         logger.exception(e)
         logger.error("FULL STOP!!!")
-        logger.error(f"Try '{os.path.basename(argv[0])} --help'\n")
+        logger.error(f"Try '{os.path.basename(argv[0])} --help'")
         sys.exit(1)
 
     try:

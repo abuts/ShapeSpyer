@@ -104,7 +104,7 @@ class Lattice(object):
 
         logger.info(
             f"Got {mmols} molecules of {len(mols_inp)} two species "
-            f"with {matms} atoms in total ...\n"
+            f"with {matms} atoms in total ..."
         )
 
         atoms = [
@@ -116,14 +116,14 @@ class Lattice(object):
 
         logger.debug(
             f"Got {matms} =?= {len(atoms)} atoms with {len(atms0)} names "
-            f" and {len(axyz0)} positions ...\n"
+            f" and {len(axyz0)} positions ..."
         )
 
         hbox = 0.0
         if len(gbox) > 0:
             hbox = array(gbox) * 0.5
         else:
-            logger.error("Missing box dimensions - FULL STOP!!!\n")
+            logger.error("Missing box dimensions - FULL STOP!!!")
             sys.exit(5)
 
         if nlat[0] > 0:
@@ -163,7 +163,7 @@ class Lattice(object):
             logger.info(f"Box(xyz) = {gbox}")
             logger.info(f"Hbx(xyz) = {hbox}")
             logger.info(f"Min(xyz) = {vmin} @ {imin}")
-            logger.info(f"Max(xyz) = {vmax} @ {imax}\n")
+            logger.info(f"Max(xyz) = {vmax} @ {imax}")
 
             mint = imin[2]
             mext = imax[2]
@@ -188,7 +188,7 @@ class Lattice(object):
                 vec3 = dot(rotM, vec1)
                 diff = norm(vec1) - norm(vec3)
                 if diff * diff > TINY:
-                    logger.info(f"Vector diff upon rotation ({i}) = {diff}\n")
+                    logger.info(f"Vector diff upon rotation ({i}) = {diff}")
                 axyz0[i] = list(vec3)
 
         vmin, imin = get_mins(axyz0)
@@ -197,7 +197,7 @@ class Lattice(object):
         logger.debug(f"Box(xyz) = {gbox}")
         logger.debug(f"Hbx(xyz) = {hbox}")
         logger.debug(f"Min(xyz) = {vmin} @ {imin}")
-        logger.debug(f"Max(xyz) = {vmax} @ {imax}\n")
+        logger.debug(f"Max(xyz) = {vmax} @ {imax}")
 
         # put the COG at the origin
 
@@ -236,7 +236,7 @@ class Lattice(object):
         logger.debug(f"Lbox(xyz) = {list(lbox)}")
         logger.debug(f"Cbox(xyz) = {list(cbox)}")
         logger.debug(f"Min(xyz) = {vmin} @ {imin}")
-        logger.debug(f" Max(xyz) = {vmax} @ {imax}\n")
+        logger.debug(f" Max(xyz) = {vmax} @ {imax}")
 
         mmols = len(mols_inp)
 

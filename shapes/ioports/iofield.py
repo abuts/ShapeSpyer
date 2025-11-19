@@ -145,7 +145,7 @@ class FIELDFile(ioFile):
         self._remark = simname
         rems.append(simname)
 
-        logger.info(f"FIELD title: '{self._remark}'\n")
+        logger.info(f"FIELD title: '{self._remark}'")
 
         # go through remaining lines in file: (1) see if FIELD file is for
         # DL_POLY or DL_MESO based on available keywords, (2) look for 
@@ -172,7 +172,7 @@ class FIELDFile(ioFile):
 
         if not molecules:
             logger.info(
-                f"\nCannot find molecule definitions in '{self._fname}' - searching "
+                f"Cannot find molecule definitions in '{self._fname}' - searching "
                 "through single particle species"
             )
 
@@ -313,8 +313,8 @@ class FIELDFile(ioFile):
 
         if resname != 'ALL' and mspec<mres:
                 ierr = 1
-                logger.error(f"\nOops! Could not find all '{mres}' "
-                             f"molecule types in FIELD file - FULL STOP!!!")
+                logger.error(f"Oops! Could not find all '{mres}' "
+                             "molecule types in FIELD file - FULL STOP!!!")
                 sys.exit(4)
 
         # put in largest available dims size for molecules
@@ -333,11 +333,11 @@ class FIELDFile(ioFile):
             cell.angs_from_nda(np.array([90.0,90.0,90.0]))
             logger.info(f"{cell} => proper: {cell.is_proper()}; "
                         f"ortho: {cell.is_orthorhombic()}")
-        logger.info(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+        logger.info(f"{inp_data}")
 
         if ierr == 0:
             logger.info(f"File '{self._fname}' successfully read: "
-                        f"lines = {str(self._lnum)} & mspec = {str(mspec)}\n")
+                        f"lines = {str(self._lnum)} & mspec = {str(mspec)}")
 
         return (ierr == 0)
 #   end of readInMols(...)

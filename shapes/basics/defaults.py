@@ -209,3 +209,5 @@ FIELD_BASE = "FIELD"
 # fcfg = 'CONFIG'
 # fhst = 'HISTORY'
 # ftrj = 'TRAJOUT'
+
+NL_INDENT = "\n    "

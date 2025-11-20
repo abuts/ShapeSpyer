@@ -1,5 +1,5 @@
 HEADER    PDB coords for molecule set C12SO4 from SMILES
-CRYST1   24.713   12.368   21.097  90.00  90.00  90.00 P 1           1
+CRYST1   24.713   24.713   24.713  90.00  90.00  90.00 P 1           1
 ATOM      1   C1  SDS    1      -6.697   0.000   4.114
 ATOM      2  H11  SDS    1      -7.060   0.000   5.141
 ATOM      3  H12  SDS    1      -7.060   0.890   3.600

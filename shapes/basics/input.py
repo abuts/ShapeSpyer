@@ -55,7 +55,7 @@ from shapes.basics.defaults import (
     SDLP,
     Defaults,
     Fill,
-    ShapeOrigin,
+    Origin,
 )
 from shapes.basics.help import beauty, help
 from shapes.basics.options import Options, OptionsSerDes, ShapeType
@@ -110,7 +110,7 @@ class InputParser(object):
         ("--ny",): {"help": help.NY},
         ("--nz",): {"help": help.NZ},
         ("--dbkinks",): {"help": help.DBKINKS},
-        ("--cis",): {"help": help.CIS},
+        ("--dbcis",): {"help": help.CIS},
         ("--alignz",): {"action": "store_true", "help": help.ALIGNZ},
         ("--dnames",): {"help": help.DNAMES},
     }
@@ -123,7 +123,8 @@ class InputParser(object):
     ] # fmt: skip
     SMILES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
-        "--rnames", "--resnames", "--dbkinks", "--cis", "--origin", "--alignz",
+        "--rnames", "--resnames", "--dbkinks", "--dbcis", "--origin", "--offset", 
+        "--sbuff", "--alignz",
     ] # fmt: skip
     DENSITIES_ARGS = [
         "--yaml", "--verbose", "--dio", "--inp", "--out", "--xout", "--molids", 
@@ -360,7 +361,8 @@ class InputParser(object):
             value = args.origin.strip()
 
             try:
-                options.shape.origin = ShapeOrigin[value.upper()]
+                options.base.origin = Origin[value.upper()]
+                logger.info(f"Given origin = {value.upper()} ({options.base.origin})")
             except KeyError:
                 logger.warning(
                     f"Unknown input value ('{value}') for '--origin' (algo for the "
@@ -368,17 +370,20 @@ class InputParser(object):
                 )
 
         if getattr(args, "offset", False):
-            options.shape.offset = self.list_of_floats(args.offset)
-            logger.debug(f"Read-in offset = {args.offset} ({options.shape.offset})")
+            options.base.offset = self.list_of_floats(args.offset)
+            logger.info(f"Given offset = {args.offset} ({options.base.offset})")
 
         if getattr(args, "alpha", False):
             options.angle.alpha = float(args.alpha.strip())
+            logger.info(f"Given alpha = {args.alpha} ({options.angle.alpha})")
 
         if getattr(args, "theta", False):
             options.angle.theta = float(args.theta.strip())
+            logger.info(f"Given theta = {args.theta} ({options.angle.theta})")
 
         if getattr(args, "sbuff", False):
-            options.shape.sbuff = float(args.sbuff.strip())
+            options.base.sbuff = float(args.sbuff.strip())
+            logger.info(f"Given sbuff = {args.sbuff} ({options.base.sbuff})")
 
         if getattr(args, "fxz", False):
             options.flags.fxz = args.fxz
@@ -388,7 +393,7 @@ class InputParser(object):
 
         if getattr(args, "frc", False):
             options.molecule.fracs = self.list_of_list_of_floats(args.frc)
-            logger.warning("DEPRECATED flag 'frc' used.")
+            logger.warning("DEPRECATED flag '--frc' used. Next time use '--fracs' instead.")
             logger.info(f"Species' fractions = {options.molecule.fracs}")
 
         if getattr(args, "fracs", False):
@@ -412,10 +417,11 @@ class InputParser(object):
             options.flags.alignz = bool(args.alignz)
 
         if getattr(args, "dbkinks", False):
-            options.base.cis = self.list_of_strings(args.dbkinks)
+            options.base.dbcis = self.list_of_strings(args.dbkinks)
 
-        if getattr(args, "cis", False):
-            options.base.cis = self.list_of_strings(args.cis)
+        if getattr(args, "dbcis", False):
+            options.smiles.dbcis = self.list_of_strings(args.dbcis)
+            logger.info(f"Smiles' dbcis = {options.smiles.dbcis}")
 
         logger.debug(f"{args}")
 

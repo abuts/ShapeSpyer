@@ -8,7 +8,7 @@
 ##################################################
 #                                                #
 #  Shapespyer - soft matter structure generator  #
-#               ver. 0.2.2 (beta)                #
+#               ver. 0.2.3 (beta)                #
 #                                                #
 #  Author: Dr Andrey Brukhno (c) 2020 - 2025     #
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
@@ -25,25 +25,19 @@
 #          Daresbury Laboratory, SCD, STFC/UKRI  #
 #        (PDB IO, Bilayer, NAMD w-flows, tests)  #
 #                                                #
+#  Contrib: BSc Saul Beck (c) 2024               #
+#          Daresbury Laboratory, SCD, STFC/UKRI  #
+#        (DCD/Martini IO, CG w-flows, examples)  #
+#                                                #
+#  Contrib: Dr Ales Kutsepau (c) 2025            #
+#          DMSC Postdoc, ESS, DTU, Denmark       #
+#         (Options and interfaces, GUI backend)  #
+#                                                #
 ##################################################
 
 ##from __future__ import absolute_import
 __author__ = "Andrey Brukhno"
 __version__ = "0.2.3 (Beta)"
-
-# TODO: unify the coding style:
-# TODO: CamelNames for Classes, camelNames for functions/methods & variables 
-# (where meaningful)
-# TODO: hint on method/function return data type(s), same for the interface arguments
-# TODO: one empty line between functions/methods & groups of interrelated imports
-# TODO: two empty lines between Classes & after all the imports done
-# TODO: classes and (lengthy) methods/functions must finish with a closing comment: 
-# '# end of <its name>'
-# TODO: meaningful DocStrings right after the definition (def) of 
-# Class/method/function/module
-# TODO: comments must be meaningful and start with '# ' (hash symbol followed by a space)
-# TODO: insightful, especially lengthy, comments must be prefixed by developer's 
-# initials as follows:
 
 import os
 import sys
@@ -57,7 +51,7 @@ from shapes.basics.utils import Generator, LogListener, LogConfiguration
 print("\n##################################################")
 print("#                                                #")
 print("#  Shapespyer - soft matter structure generator  #")
-print("#               ver. 0.2.2 (beta)                #")
+print("#               ver. 0.2.3 (beta)                #")
 print("#                                                #")
 print("#  Author: Dr Andrey Brukhno (c) 2020 - 2025     #")
 print("#          Daresbury Laboratory, SCD, STFC/UKRI  #")
@@ -90,7 +84,7 @@ def main(argv: list[str] = sys.argv):
 
     ##### - ARGUMENTS ANALYSIS - START
     # AB: retain the sign only in options.shape.slv_buff
-    # options.shape.abs_slv_buff = abs(options.shape.slv_buff) 
+    # options.base.abs_slv_buff = abs(options.shape.slv_buff) 
     # nm - rescale for Angstroems!
 
     if (
@@ -117,7 +111,7 @@ def main(argv: list[str] = sys.argv):
     logger.info(
         f"Check globals & defaults:{NL_INDENT}"
         f"Pi = {Pi}, 2*pi = {TwoPi}, TINY = {TINY}, HUGE = {HUGE}{NL_INDENT}"
-        f"BUFF = {options.shape.abs_slv_buff}, DMIN = {options.shape.dmin}, "
+        f"BUFF = {options.base.abs_slv_buff}, DMIN = {options.shape.dmin}, "
         f"RMIN = {options.shape.rmin}"
     )
     logger.info(
@@ -144,13 +138,13 @@ def main(argv: list[str] = sys.argv):
         f"Using Rmin = {options.shape.rmin} for target internal radius (if applicable)"
     )
     logger.info(
-        f"Using Rbuf = {options.shape.sbuff} for solvation buffer"
+        f"Using Rbuf = {options.base.sbuff} for solvation buffer"
     )
     logger.info(
         f"Doing: input '{options.input.file}' => output '{options.output.file}'"
     )
 
-    # AB: dump the input for reference
+    # AB: dump the input for reference and to comply with the acceptance tests
     OptionsSerDes.dump_validated_yaml(options)
 
     ##### - ARGUMENTS ANALYSIS - DONE
@@ -159,6 +153,10 @@ def main(argv: list[str] = sys.argv):
         gen = Generator(options)
         gen.read_input()
         gen.generate_shape()
+
+        # AB: save options in YAML file with the same base as the main output file
+        OptionsSerDes.dump_validated_yaml(options, file_name=gen.writer_handler.dfout)
+        
         gen.dump_file()
 
     except Exception as e:

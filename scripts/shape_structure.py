@@ -145,7 +145,8 @@ def main(argv: list[str] = sys.argv):
     )
 
     # AB: dump the input for reference and to comply with the acceptance tests
-    OptionsSerDes.dump_validated_yaml(options)
+    inp_dump_file = ".inp.yaml"
+    OptionsSerDes.dump_validated_yaml(options, inp_dump_file)
 
     ##### - ARGUMENTS ANALYSIS - DONE
 
@@ -164,6 +165,7 @@ def main(argv: list[str] = sys.argv):
         sys.exit(2)
 
     os.rename(log_file, f"{gen.writer_handler.dfout}.log")
+    os.rename(inp_dump_file, f"{gen.writer_handler.dfout}.inp.yaml")
 # end of main(argv)
 
 

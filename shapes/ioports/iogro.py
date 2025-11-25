@@ -155,14 +155,14 @@ class groFile(ioFile):
             if self._lnum == 0:
                 self._remark = line.strip()
                 self._lnum += 1
-                logger.debug(f"GRO title: '{self._remark}'\n")
+                logger.debug(f"GRO title: '{self._remark}'")
                 rems.append(line)
                 continue
             elif self._lnum < nrems + 1:
                 self._lnum += 1
                 control = line.strip().split()
                 matms = int(control[0])
-                logger.debug(f"Number of atoms to read: '{matms}'\n")
+                logger.debug(f"Number of atoms to read: '{matms}'")
 
         # AB: helper lists for molecular species
         mnatm = []  # helper list of atom numbers per molecule
@@ -178,7 +178,7 @@ class groFile(ioFile):
             resnp = resnm
             resnm = line[5:10].strip()
 
-            # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}\n")
+            # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}")
 
             if resix != resip:
                 if resnm != resnp:
@@ -224,11 +224,11 @@ class groFile(ioFile):
             natms += 1
 
             # atmix = int(line[15:20].strip())
-            # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}, atnm = {atms[i]}, atmid = {atmix}\n")
+            # logger.debug(f"Read-in resix = {resix}, resnm = {resnm}, atnm = {atms[i]}, atmid = {atmix}")
 
             latm = line[20:].split()
             # logger.debug(f"{self.__class__.__name__}.readInMolsTot(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
-            #       ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
+            #       ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i]))
 
             atype = line[5:10].strip()
             aname = line[10:15].strip()
@@ -298,34 +298,30 @@ class groFile(ioFile):
             )
 
         cell.dims_from_vec(dims)
-        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-        #       f"=> proper: {cell.is_proper()}; "
+        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
         #       f"ortho: {cell.is_orthorhombic()}")
         if not cell.is_proper():
             cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-            #       f"=> proper: {cell.is_proper()}; "
+            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
 
-        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+        # logger.debug(f"{inp_data}")
 
         cell.dims_from_vec(dims)
-        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-        #       f"=> proper: {cell.is_proper()}; "
+        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
         #       f"ortho: {cell.is_orthorhombic()}")
         if not cell.is_proper():
             cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-            #       f"=> proper: {cell.is_proper()}; "
+            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
 
-        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+        # logger.debug(f"{inp_data}")
 
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
             logger.info(
                 f"File '{self._fname}' successfully read: lines = {self._lnum}, "
-                f"natms = {natms} / {matms}, frame = {self._lfrm}\n"
+                f"natms = {natms} / {matms}, frame = {self._lfrm}"
             )
         if is_close:
             self.close()
@@ -389,7 +385,7 @@ class groFile(ioFile):
             line = self._fio.readline().strip()
             self._remark = line
             self._lnum += 1
-            logger.debug(f"GRO title: '{self._remark}'\n")
+            logger.debug(f"GRO title: '{self._remark}'")
             rems.append(line)
         line = self._fio.readline().strip()
         self._lnum += 1
@@ -433,7 +429,7 @@ class groFile(ioFile):
                 resnm = line[5:10].strip()
                 is_another = resnm != resnp
 
-                # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+"\n")
+                # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+"")
 
                 if is_another or resix != resip:
                     # another molecule / residue found in input
@@ -484,8 +480,7 @@ class groFile(ioFile):
 
                     # if is_another and natms > 0:
                     #     # AB: assuming that the species is finished when resname changes
-                    #     print(f"{self.__class__.__name__}.readInMols(): "
-                    #           f"In total {nmols + 1} '{resnp}' "
+                    #     logger.debug(f"In total {nmols + 1} '{resnp}' "
                     #           f"molecule(s) of {int(natms/(nmols + 1))} atom(s) found ... ",
                     #           flush=True)
                     #     mnatm.append(natms)
@@ -495,12 +490,12 @@ class groFile(ioFile):
                     natms += 1
 
                     # atmix = int(line[15:20].lstrip().rstrip())
-                    # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
-                    #      ", atmid = "+str(atmix)+"\n")
+                    # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    #      ", atmid = "+str(atmix))
 
                     latm = line[20:].split()
-                    # logger.debug(f"{self.__class__.__name__}.readInMols(): Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
-                    #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])+"\n")
+                    # logger.debug(f"Read-in resix = "+str(resix)+", resnm = "+resnm+", atnm = "+atms[i]+ \
+                    #      ", coords = "+'({:>8.3f},{:>8.3f},{:>8.3f})'.format(*axyz[i])")
 
                     atype = resnm  # line[5:10].strip()
                     aname = line[10:15].strip()
@@ -531,13 +526,11 @@ class groFile(ioFile):
                 natms = sum(mnatm)
 
                 logger.debug(
-                    f"Read-in Mmols = {str(mmols)}, "
-                    f"Matms = {mnatm}, MolNames = {molnm}"
+                    f"Read-in Mmols = {str(mmols)}, Matms = {mnatm}, MolNames = {molnm}"
                 )
             else:
                 logger.error(
-                    f"Read-in Mmols = {str(mmols)}, "
-                    f"no molecule '{resname}' with resid "
+                    f"Read-in Mmols = {str(mmols)}, no molecule '{resname}' with resid "
                     f"in {resids} found - FULL STOP!!!"
                 )
                 sys.exit(2)
@@ -574,44 +567,38 @@ class groFile(ioFile):
             logger.debug(
                 f"Total number of atoms: {matms} =/= {natms} number of atoms kept..."
             )
-            # logger.error(f"\n{self.__class__.__name__}.readInMols(): Oops! Inconsistent number of atoms: {matms} =/= {natms}"
+            # logger.error(f"Oops! Inconsistent number of atoms: {matms} =/= {natms}"
             #      f" - FULL STOP!!!")
             # sys.exit(4)
 
         cell.dims_from_vec(dims)
-        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-        #       f"=> proper: {cell.is_proper()}; "
+        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
         #       f"ortho: {cell.is_orthorhombic()}")
         if not cell.is_proper():
             cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-            #       f"=> proper: {cell.is_proper()}; "
+            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
 
-        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+        # logger.debug(f"{inp_data}")
 
         cell.dims_from_vec(dims)
-        # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-        #       f"=> proper: {cell.is_proper()}; "
+        # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
         #       f"ortho: {cell.is_orthorhombic()}")
         if not cell.is_proper():
             cell.angs_from_vec(Vec3(90.0,90.0,90.0))
-            # print(f"\n{self.__class__.__name__}.readInMols(): {cell} "
-            #       f"=> proper: {cell.is_proper()}; "
+            # logger.debug(f"{cell} => proper: {cell.is_proper()}; "
             #       f"ortho: {cell.is_orthorhombic()}")
 
-        # print(f"\n{self.__class__.__name__}.readInMols():\n{inp_data}")
+        # logger.debug(f"{inp_data}")
 
         if ierr == 0:
             self._lfrm += 1  # increment the number of frames read in
             logger.info(
                 f"File '{self._fname}' successfully read: lines = {self._lnum}, "
-                f"natms = {natms} / {matms}, frame = {self._lfrm}\n"
+                f"natms = {natms} / {matms}, frame = {self._lfrm}"
             )
-            # logger.debug(f"{self.__class__.__name__}.readInMols(): "
-            #       f"File '{self._fname}' successfully read: "
-            #       f"lines = {str(self._lnum)} & natms = {str(natms)}\n",
-            #       flush=True)
+            # logger.debug(f"File '{self._fname}' successfully read: "
+            #       f"lines = {str(self._lnum)} & natms = {str(natms)}"
         if is_close:
             self.close()
         return (ierr == 0)
@@ -731,7 +718,7 @@ class groFile(ioFile):
                     self._fio.write(line + "\n")
 
                     # logger.debug("File '"+self._fname+"' : successfully written n_lines = "+str(nlines)+ \
-                    #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout)+"\n")
+                    #      " : n_mols = " + str(resid) + " & n_atms = "+str(natms)+" / "+str(nout))
 
                 if resid == mmols:
                     self._fio.write('{:>10.5f}{:>10.5f}{:>10.5f}'.format(*odims) + "\n")
@@ -743,7 +730,7 @@ class groFile(ioFile):
                 f"File '{self._fname}' "
                 f"successfully written: lines = {nlines}, "
                 f"nmols = {resid}, "
-                f"natms = {natms} / {nout}\n"
+                f"natms = {natms} / {nout}"
             )
         self.close()
         return ierr == 0

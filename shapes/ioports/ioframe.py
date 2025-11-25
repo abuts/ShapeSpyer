@@ -297,7 +297,7 @@ class CellParameters:
         """
 
         if self._populated:
-            print(f"\nWARNING: resetting cell parameters from matrix!")
+            logger.warning("Resetting cell parameters from matrix!")
 
         # assume 1D matrix of 9 or 10 floats
         cm0 = cell_matrix.copy()
@@ -400,7 +400,7 @@ class CellParameters:
         cmatrix = [avec, bvec, cvec]
         if as_nda:
             cmatrix = np.array([ np.array(vec) for vec in cmatrix])
-        print(f"\nThe cell converted to matrix -> {cmatrix}")
+        logger.debug(f"The cell converted to matrix -> {cmatrix}")
         return cmatrix  # [avec, bvec, cvec]
 
     def to_dict(self) -> dict[str, float]:
@@ -547,7 +547,7 @@ class Frame(ABC):
             if cmins[2] > float(fcoords[2]): cmins[2] = float(fcoords[2])
             if cmaxs[2] < float(fcoords[2]): cmaxs[2] = float(fcoords[2])
         cdims = cmaxs - cmins
-        # print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+        # logger.debug(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}")
         return ( cmins, cmaxs, cdims )
 
     @staticmethod
@@ -558,7 +558,7 @@ class Frame(ABC):
             if zmin > float(fcoords[2]): zmin = float(fcoords[2])
             if zmax < float(fcoords[2]): zmax = float(fcoords[2])
         zdim = zmax - zmin
-        # print(f"Max - Min coords => Bounds : {zmax} - {zmin} => {zdim}\n")
+        # logger.debug(f"Max - Min coords => Bounds : {zmax} - {zmin} => {zdim}")
         return ( zmin, zmax, zdim )
 
     @property
@@ -731,7 +731,7 @@ class FrameMolSys(object):
             elif self._molsys_shift_flag == 0:
                 # cord_min = min(np.reshape(self.frame.coordinates,(self.frame.coordinates.size)))
                 cmins, cmaxs, cdims = self.frame.min_max_dims(self.frame.coordinates)
-                print(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}\n")
+                logger.debug(f"Max - Min coords => Bounds : {cmaxs} - {cmins} => {cdims}")
 
                 # AB: Any scenario where applying PBC atom-wise would be necessary - ???
                 # if any( ( cdim - cbox[ic] > TINY ) for ic, cdim in enumerate(cdims) ):
@@ -763,13 +763,13 @@ class FrameMolSys(object):
                 if max(cmaxs) > 0.75*bmax:
                     hbox = 0.5*Vec3(*cbox)
                     self._molsys_shift_flag = 1
-                    print(f"Centering the system at the origin is ON (required)\n")
+                    logger.debug("Centering the system at the origin is ON (required)")
                 else:
                     hbox = Vec3(0.0, 0.0, 0.0)
                     self._molsys_shift_flag = -1
-                    print(f"Centering the system at the origin is OFF (unnecessary)\n")
+                    logger.debug("Centering the system at the origin is OFF (unnecessary)")
         else:
-            raise ValueError(f"Cannot proceed: CellParameters object is undefined!")
+            raise ValueError("Cannot proceed: CellParameters object is undefined!")
 
         # try to assign atom masses to their elements' masses
         if tryMassElems:
@@ -780,8 +780,7 @@ class FrameMolSys(object):
         #                   'all' in self.self.rnames )
 
         if is_MolPBC:
-            print(f"Applying Mol.COM.PBC: {is_MolPBC}, "
-                  f"box shift = {hbox}")
+            logger.debug(f"Applying Mol.COM.PBC: {is_MolPBC}, box shift = {hbox}")
             atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
             for molset in self.molsys.items:
@@ -796,13 +795,12 @@ class FrameMolSys(object):
                         # and re-apply PBC molecule-wise
                         mol.refresh(box=scaledBox, isMolPBC=is_MolPBC)
                 else:
-                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
+                    logger.debug(f"Skipping unrecognised residue: {molset.items[0].name} "
                           f"not in {self.rnames}")
 
             # self.molsys.refresh()
         else:
-            print(f"Skipping Mol.COM.PBC: {not is_MolPBC}, "
-                  f"box shift = {hbox}")
+            logger.debug(f"Skipping Mol.COM.PBC: {not is_MolPBC}, box shift = {hbox}")
             atom_idx  = 0
             scaledBox = lscale*(Vec3(*cbox))
             for molset in self.molsys.items:
@@ -816,8 +814,10 @@ class FrameMolSys(object):
                         # AB: keep original atom-wise PBC intact
                         mol.refresh()  # box=scaledBox)
                 else:
-                    print(f"\n Skipping unrecognised residue: {molset.items[0].name} "
-                          f"not in {self.rnames}")
+                    logger.debug(
+                        f"Skipping unrecognised residue: {molset.items[0].name} "
+                        f"not in {self.rnames}"
+                    )
             # self.molsys.refresh()
 
         return self.molsys

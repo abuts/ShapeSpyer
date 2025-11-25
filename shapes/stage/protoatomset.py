@@ -40,6 +40,7 @@ __version__ = "0.2.0 (Beta)"
 #from numpy.linalg import norm
 import logging
 
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import pbc #, pbc_rect, pbc_cube
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -204,9 +205,9 @@ class AtomSet(Atom):
                          f" mass = {self.mass},"
                          f" charge = {self.chrg};"
                          f" beg = {self.bone_beg},"
-                         f" end = {self.bone_end}\n"
-                         f" Rcom = {self.rvec}\n"
-                         f" Rcog = {self.rcog}\n")
+                         f" end = {self.bone_end}{NL_INDENT}"
+                         f" Rcom = {self.rvec}{NL_INDENT}"
+                         f" Rcog = {self.rcog}")
     # end of Atom.__init__
 
     def __repr__(self):

@@ -806,10 +806,15 @@ def input_params_options() -> dict[str, Any]:
         },
         "base": {
             "ldpd": 0.1,
+            "sbuff": 1.0,
             "origin": "cog",
+            "offset": [],
         },
         "density": {
             "names": ["NONE"],
+        },
+        "smiles": {
+            "dbcis": [],
         },
         "flags": {
             "alignz": False,
@@ -843,15 +848,13 @@ def input_params_options() -> dict[str, Any]:
             "path": ".",
         },
         "shape": {
+            "stype": "smiles",
             "dmin": [0.5],
             "fill": "rings0",
             "layers": [1, 1.0, 1.0],
             "lring": 3,
             "nmols": 0,
-            "offset": [],
             "rmin": [0.25],
-            "sbuff": 1.0,
-            "stype": "smiles",
             "turns": 0,
         },
     }

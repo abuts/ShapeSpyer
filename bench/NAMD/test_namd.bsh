@@ -1,0 +1,134 @@
+#!/bin/bash
+
+###########################################################
+#                                                         #
+#  Helper script for CI/CD testing of NAMD prep routines  #
+#  (PSF generation, solvation, equilibration, etc.)       #
+#                                                         #
+#  Consistent with: test_shape.bsh by A. Brukhno          #
+#  Author: Valeria Losasso, Oct 2025                      #
+#                                                         #
+###########################################################
+
+SNAME="${0##*/}"
+
+if [ "$1" == "" ] || [ "$1" == "-h" ] || [ "$1" == "--help" ]; then
+cat <<EOF
+
+///////////////////////////////////////////////////////////////////////////////////
+//                                                                               //
+//   Helper script for CI/CD testing of NAMD preparation steps                   //
+//                                                                               //
+//   Consistent with test_shape.bsh by A. Brukhno                                //
+//                                                                               //
+///////////////////////////////////////////////////////////////////////////////////
+
+Usage:
+  $SNAME "<command>" <outfile1> [<outfile2> ...]
+
+Examples:
+  $SNAME "namd-setup-psf --inp ref/input.pdb --out POPC.psf" POPC.psf
+  $SNAME "namd-solvate --inp ref/POPC.pdb,ref/POPC.psf --out solvated.pdb --zlayer 20 --saltconc 0.15" solvated.pdb
+  $SNAME "namd-setup-equil --struct inp/system --temp 300 --steps_min 10 --steps_equil 10 --steps_prod 10" min.conf equil.conf prod.conf
+
+EOF
+   exit 0
+fi
+
+CMD="$1"
+shift
+OUTFILES=("$@")
+
+REFDIR="ref"
+INPDIR="inp"
+[[ ! -d ${REFDIR} ]] && mkdir -v ./${REFDIR}
+
+echo
+echo "> ${CMD}"
+eval ${CMD}
+ret=$?
+
+if [[ $ret -ne 0 ]]; then
+  echo
+  echo "Command failed with exit code ${ret} - TEST FAILED"
+  echo
+  exit $ret
+fi
+
+# Attempt to identify or generate a log file name based on the command
+# (e.g. namd-solvate → solvate.log)
+CMDNAME=$(echo "${CMD}" | awk '{print $1}' | awk -F'/' '{print $NF}')
+LOGFILE="${CMDNAME}.log"
+
+# If a log was redirected elsewhere, fallback to any available *.log file
+if [ ! -f "${LOGFILE}" ]; then
+  LOGFILE=$(ls -t *.log 2>/dev/null | head -n 1)
+fi
+
+NEWTEST="FALSE"
+FAIL="FALSE"
+
+for FILE in "${OUTFILES[@]}"; do
+  echo
+  echo "Checking output file '${FILE}' ..."
+
+  if [ ! -f "${FILE}" ]; then
+    echo
+    echo "Output file '${FILE}' not found! - TEST FAILED"
+    echo
+    [[ -f "${LOGFILE}" ]] && mv -v "${LOGFILE}" ./fails/
+    FAIL="TRUE"
+    continue
+  fi
+
+  if [ -f ./${REFDIR}/${FILE} ]; then
+    DIFF="$(diff -q ${FILE} ${REFDIR}/${FILE} | grep differ)"
+    if [[ "$DIFF" != "" ]]; then
+      echo
+      echo "New and old configurations '${FILE}' differ! - TEST FAILED"
+      echo
+      [[ ! -d fails ]] && mkdir -v ./fails
+      mv -fv ${FILE} ./fails/
+      [[ -f "${LOGFILE}" ]] && mv -v "${LOGFILE}" ./fails/
+      FAIL="TRUE"
+    else
+      echo "TEST PASSED for output file '${FILE}'"
+      rm -fv ${FILE}
+    fi
+  else
+    echo
+    echo "Output file '${REFDIR}/${FILE}' not found! - NEW TEST CREATED"
+    echo
+    cp -v ${FILE} ${REFDIR}/
+    rm -fv ${FILE}
+    NEWTEST="TRUE"
+  fi
+done
+
+# remove intermediate solvation file if it exists
+SOLV_FILE="solvated.pdb"
+if [ -f ./${SOLV_FILE} ]; then
+  rm -fv ${SOLV_FILE}
+fi
+
+# Final reporting
+if [[ "${FAIL}" == "TRUE" ]]; then
+  echo
+  echo "TEST FAILED for one or more outputs"
+  echo
+  exit 1
+fi
+
+if [[ "${NEWTEST}" == "TRUE" ]]; then
+  echo
+  echo "NEW TEST CASE CREATED"
+  echo
+  [[ -f "${LOGFILE}" ]] && rm -fv "${LOGFILE}"
+  exit 0
+fi
+
+echo
+echo "TEST PASSED"
+[[ -f "${LOGFILE}" ]] && rm -fv "${LOGFILE}"
+exit 0
+

@@ -41,6 +41,7 @@ from math import sqrt, sin, cos
 from numpy import arange, array, dot, random, arccos
 from numpy.linalg import norm
 
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.globals import TINY, Pi, TwoPi, Degs2Rad, PiOver2
 from shapes.stage.protovector import Vec3
 from shapes.stage.protoatom import Atom
@@ -135,16 +136,16 @@ class Ring(object):
         mols_ins = [int(round(frcd[ms] * mtot)) for ms in range(mspc)]
         ntot = sum(mols_ins)
         nvar = ntot - mtot
-        logger.debug(f"(0): \n"
-                    f"{mols_order}\n"
-                    f"{frcs}\n"
-                    f"{frcd}\n"
-                    f"{float(sum(mols_ins))}\n")
+        logger.debug(f"(0): {NL_INDENT}"
+                    f"{mols_order}{NL_INDENT}"
+                    f"{frcs}{NL_INDENT}"
+                    f"{frcd}{NL_INDENT}"
+                    f"{float(sum(mols_ins))}{NL_INDENT}")
         ftotN = float(sum(mols_ins))
         frcdN = [float(mols_ins[ms]) / ftotN for ms in range(mspc)]
         logger.info(
-            f"Check estimated and actual molecule numbers: {ntot} =?= {mtot}\n"
-            f"frcd0 = {frcd} -> counts = {mols_ins} -> \nfrcdN = {frcdN}\n "
+            f"Check estimated and actual molecule numbers: {ntot} =?= {mtot}{NL_INDENT}"
+            f"frcd0 = {frcd} -> counts = {mols_ins} -> {NL_INDENT}frcdN = {frcdN}"
         )
 
         if nvar != 0:
@@ -161,20 +162,20 @@ class Ring(object):
             # mdiff = max(ndiff)
             # idiff = ndiff.index(mdiff)
             # cdiff = ndiff.count(mdiff)
-            # logger.info(f"Check ndiff = {ndiff} -> mdiff = {mdiff} -> idiff = {idiff}, cdiff = {cdiff}\n")
+            # logger.info(f"Check ndiff = {ndiff} -> mdiff = {mdiff} -> idiff = {idiff}, cdiff = {cdiff}")
 
             mdiff = max(fdiff)
             idiff = fdiff.index(mdiff)
             cdiff = fdiff.count(mdiff)
             logger.debug(
-                f"fdiff = {fdiff} \n"
-                f"mdiff = {mdiff} -> idiff = {idiff} : cdiff = {cdiff}\n"
+                f"fdiff = {fdiff}{NL_INDENT}"
+                f"mdiff = {mdiff} -> idiff = {idiff} : cdiff = {cdiff}"
             )
             if cdiff > 1:
                 idiffs = [ms for ms in range(mspc) if abs(fdiff[ms] - mdiff) < TINY]
                 ndiffs = sum(idiffs)
                 logger.debug(
-                    f"Check idiffs = {idiffs} -> {len(idiffs)} : {ndiffs}\n"
+                    f"Check idiffs = {idiffs} -> {len(idiffs)} : {ndiffs}"
                 )
                 idiff = idiffs[random.randint(len(idiffs))]
             ninc = 1
@@ -192,9 +193,10 @@ class Ring(object):
             for ms in range(mspc):
                 fdiff.append(abs(frcdN[ms] - frcd[ms]))
             logger.debug(
-                f"Check updated and actual molecule numbers: {ntot} =?= {mtot}\n"
-                f"frcdN = {frcdN} <- mols_ins = {mols_ins }\n"
-                f"fdiff = {fdiff}\n "
+                "Check updated and actual molecule numbers: "
+                f"{ntot} =?= {mtot}{NL_INDENT}"
+                f"frcdN = {frcdN} <- mols_ins = {mols_ins }{NL_INDENT}"
+                f"fdiff = {fdiff}"
             )
         ntot = 0
         mols_idord = [
@@ -212,17 +214,17 @@ class Ring(object):
                 f"# inserted mols {mins} =?= {ntot} # filled in places"
             )
             logger.info(
-                "check\n"
-                f"mols_order = {mols_order} ({mtot})\n"
-                f"mols_ins   = {mols_ins} ({mspc})\n"
+                f"check{NL_INDENT}"
+                f"mols_order = {mols_order} ({mtot}){NL_INDENT}"
+                f"mols_ins   = {mols_ins} ({mspc})"
             )
             sys.exit(1)
         # else:
         #     logger.info(f"Molecule counts = "
-        #           f"{mols_ins} ({len(mols_ins)})\n")
-        #     logger.info(f"Finished with \n"
-        #           f"mols_order = {mols_order} ({len(mols_order)} =?= {mins})\n"
-        #           f"mols_ins   = {mols_ins} ({len(mols_ins)})\n")
+        #           f"{mols_ins} ({len(mols_ins)})")
+        #     logger.info(f"Finished with {NL_INDENT}"
+        #           f"mols_order = {mols_order} ({len(mols_order)} =?= {mins}){NL_INDENT}"
+        #           f"mols_ins   = {mols_ins} ({len(mols_ins)})")
 
     # end of Ring.sortMolsInserts()
 
@@ -426,7 +428,7 @@ class Ring(object):
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
                     logger.warning(
-                        f"Vector difference upon rotation about Z: ({i}) = {diff}\n"
+                        f"Vector difference upon rotation about Z: ({i}) = {diff}"
                     )
                 # add new molecule to the output
                 mols_out[m].items[mlast].addItem(
@@ -714,7 +716,7 @@ class Ring(object):
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
                     logger.warning(
-                        f"Vector difference upon rotation about Z: ({i}) = {diff}\n"
+                        f"Vector difference upon rotation about Z: ({i}) = {diff}"
                     )
                 # add new molecule to the output
                 mols_out[m].items[mlast].addItem(
@@ -1364,13 +1366,13 @@ class Ball(Ring):
                 rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
                 logger.info(
                     f"Outer layer ({self.ilayer}) rmin -> ({rmin0} + {rbmax} "
-                    f"+ {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+                    f"+ {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}"
                 )
             else:
                 rmin = rmin0 + rbmax + self.dmins[0]
                 logger.info(
                     f"Outer layer ({self.ilayer}) rmin -> {rmin0} + {rbmax}"
-                    f" + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
+                    f" + {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}"
                 )
 
             self.makeRings(
@@ -1609,7 +1611,7 @@ class Ball(Ring):
                 diff = norm(vec1) - norm(vec2)
                 if diff * diff > TINY:
                     logger.warning(
-                        f"Vector difference upon rotation about Z: ({i}) = {diff}\n"
+                        f"Vector difference upon rotation about Z: ({i}) = {diff}"
                     )
                 # add new molecule to the output
                 mols_out[m].items[mlast].addItem(
@@ -1627,7 +1629,7 @@ class Ball(Ring):
         # if 0.0 in dRange:
         #     izero = dRange.index(0.0)
         # if izero > -1:
-        #     logger.warning(f"\nFound {dRange[izero]} distance "
+        #     logger.warning(f"Found {dRange[izero]} distance "
         #           f"for molecule pair {izero}!!!")
         # else:
 
@@ -1640,8 +1642,8 @@ class Ball(Ring):
         # rmin1 = rmin  # * self.dmin / minSep
         # #self.rint = rmin1
 
-        # logger.debug(f"\n({nmols}): "
-        #       f"Rmin = {rmin:.5f} ~> {rmin1:.5f}\n"
+        # logger.debug(f"({nmols}): "
+        #       f"Rmin = {rmin:.5f} ~> {rmin1:.5f}{NL_INDENT}"
         #       f"Distances = {minSep} ({minIdx}) ~ {maxSep} ({maxIdx})")
 
         # add the outer layer in the case of vesicle
@@ -1666,23 +1668,22 @@ class Ball(Ring):
                 rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
                 logger.info(
                     f"Outer layer ({self.ilayer}) rmin -> ({rmin0} + {rbmax} "
-                    f"+ {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+                    f"+ {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}"
                 )
             else:
                 rmin = rmin0 + rbmax + self.dmins[0]
                 logger.info(
                     f"Outer layer ({self.ilayer}) rmin -> {rmin0} + {rbmax} "
-                    f"+ {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}\n"
+                    f"+ {self.dmins[0]} = {rmin} -> {self.rints[self.ilayer]}"
                 )
 
             # self.dmin *= self.getLayersScaleDmin()  # 1.2 #1.25 #1.5
             # # AB: scaling the next layer radius to (possibly) compensate for dmin scaling
             # rmin0 = rmin
             # rmin = (rmin0 + rbmax + self.dmin) * self.getLayersScaleRadii()
-            # print(
-            #     f"\n{self.__class__.__name__}.makeFibo(info): "
+            # logger.info(
             #     f"Outer layer ({self.ilayer}) rmin -> ({rmin0} "
-            #     f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}\n"
+            #     f"+ {rbmax} + {self.dmin}) * {self.getLayersScaleRadii()} = {rmin}"
             # )
 
             self.makeFibo(

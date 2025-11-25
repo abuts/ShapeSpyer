@@ -47,6 +47,7 @@ import logging
 # from pathlib import Path
 import numpy as np
 
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing, sec2hms, pbc  # , pbc_rect, pbc_cube
 from shapes.basics.mendeleyev import Chemistry
 from shapes.stage.protovector import Vec3
@@ -186,8 +187,8 @@ class CoarseGrainer(object):
 
             for iframe, (cell_params, coordinates) in enumerate(dcd_inp):
                 logger.info(
-                    f"\nProcessing frame {iframe} for {len(res_names)} "
-                    f"residues {res_names} ...\n"
+                    f"Processing frame {iframe} for {len(res_names)} "
+                    f"residues {res_names} ..."
                 )
 
                 # AB: is_MolPBC=True puts whole molecules back into the primary cell
@@ -592,7 +593,7 @@ class CoarseGrainer(object):
         canSetElemCSL = molecule.setMassElems()
         # AB: all molecules COM's & COG's should have been updated beforehand
         molecule.updateRvecs()  # isupdate=True)
-        # print(f"\nCoarse-graining {molecule}\n")
+        # logger.debug(f"Coarse-graining {molecule}")
 
         cg_mol = Molecule(mindx=molecule.indx)
         cg_mol.name = residue_name
@@ -618,11 +619,11 @@ class CoarseGrainer(object):
             # AB: try recalculating bead_mass with atom masses from Chemistry
             # AB: if that fails, raise Exception!
 
-            # print(f"\nProcessing bead {bead_name} # {i+1} :")
-            # print("----------------------------------------")
-            # print(" Atom Index  Name | Type | Elem | Mass | Weight | Position")
-            # print("Atom contributions:")
-            # print("Atom Name | Weight | Position | Mass | Weighted Position")
+            # logger.debug(f"Processing bead {bead_name} # {i+1} :")
+            # logger.debug("----------------------------------------")
+            # logger.debug("Atom Index  Name | Type | Elem | Mass | Weight | Position")
+            # logger.debug("Atom contributions:")
+            # logger.debug("Atom Name | Weight | Position | Mass | Weighted Position")
 
             bead_type = bead["type"]
             if len(bead_type) < 1:
@@ -661,12 +662,12 @@ class CoarseGrainer(object):
                     # need to set atom's mass if it has not been set beforehand (above)
                     # if atom.isMassElem:
                     #     batom.setMass(atom.getMass()*weight)
-                    #     # print(f"\nSUCCESS: set element mass for atom '{batom.name}' ...")
+                    #     # logger.info(f"SUCCESS: set element mass for atom '{batom.name}' ...")
                     # else:
                     #     batom.setMassElem()
                     #     batom.setMass(batom.getMass() * weight)
                     #     if not batom.isMassElem:
-                    #         print(f"WARNING: failed to set element mass for atom '{batom.name}' ...")
+                    #         logger.warning(f"Failed to set element mass for atom '{batom.name}' ...")
                     #
                     # reweigh bead's atom according to CG mapping
                     # this only works correctly if atoms' masses have been set beforehand (above)
@@ -704,18 +705,18 @@ class CoarseGrainer(object):
                 else:
                     n_elem_csl += 1
                 #     bead_csl = [ Chemistry.ecsl[Chemistry.getElement(atm)] for atm in bead['atoms'] ]
-                #     print(f"\ncoarse_grain_molecule(): Setting ElemCSL {bead_name} :\n"
-                #           f"{cg_atom.getElemCSL()} : \n "
-                #           f"{bead['atoms']} \n "
-                #           f"{bead_csl} -> {sum(bead_csl)}\n "
+                #     logger.debug(f"Setting ElemCSL {bead_name} :{NL_INDENT}"
+                #           f"{cg_atom.getElemCSL()} :{NL_INDENT}"
+                #           f"{bead['atoms']} {NL_INDENT}"
+                #           f"{bead_csl} -> {sum(bead_csl)}{NL_INDENT}"
                 #           f"{bead['weights']} -> {sum(bead['weights'])}")
             else:
                 logger.warning(
                     f"Failed to set atom Elems {bead_name} : {bead_atoms} ..."
                 )
             cg_mol.addItem(cg_atom)
-            # print(f"\nAdded CG {cg_atom}")
-            # print(f"\nAdded CG {cg_atom} with calculated mass {bead_mass}")
+            # logger.debug(f"Added CG {cg_atom}")
+            # logger.debug(f"Added CG {cg_atom} with calculated mass {bead_mass}")
 
         if 0 < n_mass_itp < len(beads):
             raise Exception(
@@ -740,7 +741,7 @@ class CoarseGrainer(object):
             )
 
         # cg_mol.getRvecs(isupdate=True)
-        # print(f"\nCreated CG {cg_mol}\n")
+        # logger.debug(f"Created CG {cg_mol}")
         return cg_mol
 
     # end of coarse_grain_molecule()
@@ -870,11 +871,11 @@ class CoarseGrainer(object):
         #     if num > 0:
         #         counts.append((nc, num))
         logger.info(
-            f"Neighbours' stats for wmolset:"
-            f"\n min = {minnbs} ({nminnb}), "
+            f"Neighbours' stats for wmolset:{NL_INDENT}"
+            f"min = {minnbs} ({nminnb}), "
             f"max = {maxnbs} ({nmaxnb}), "
             f"avr = {sum(nnbrs) / len(mnbrs)}; "
-            f"dmax = {wdmax}\n"
+            f"dmax = {wdmax}"
         )
 
         stime = time.time()
@@ -1064,7 +1065,7 @@ class CoarseGrainer(object):
     #                 cg_mol = self.coarse_grain_molecule(molecule, residue_name)
     #                 cg_molset.addItem(cg_mol)
     #                 n_done += 1
-    #                 print(f"\rProcessed {residue_name} molecules: {n_done}/{n_sets}\n") #, end="")
+    #                 logger.debug(f"Processed {residue_name} molecules: {n_done}/{n_sets}")
     #
     #     cg_molsys = MolecularSystem(sname=cg_names[3:-1], stype='output', molsets=cg_molsets, vbox=box)
     #

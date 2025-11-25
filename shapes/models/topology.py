@@ -117,7 +117,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    logger.error(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!")
                     break
                 idx1, idx2 = int(parts[0]) - 1, int(parts[1]) - 1
                 bfunc = int(parts[2])    # function to restrain the bond
@@ -137,7 +137,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    logger.error(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!")
                     break
                 idx1, idx2, idx3 = int(parts[0]) - 1, int(parts[1]) - 1, int(parts[2]) - 1
                 afunc = int(parts[3])     # function topar_all36_prot.prm restrain the angle
@@ -161,7 +161,7 @@ def parse_itp_file(itp_content: str): # AB: based on Saul's parser for CG .itp
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    logger.error(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!")
                     break
                 idx1, idx2, idx3, idx4 = int(parts[0]) - 1, \
                                          int(parts[1]) - 1, \
@@ -288,7 +288,7 @@ def parse_psf_file(psf_content: str):
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    logger.error(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [bonds]: incomplete section [atoms] - FULL STOP!")
                     break
                 for ib in range(int(len(parts)/2)):
                     ip = ib*2
@@ -313,7 +313,7 @@ def parse_psf_file(psf_content: str):
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    logger.error(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [angles]: incomplete section [atoms] - FULL STOP!")
                     break
                 for it in range(int(len(parts)/3)):
                     ip = it*3
@@ -343,7 +343,7 @@ def parse_psf_file(psf_content: str):
                     anames = [atom["name"] for atom in atoms]
                     atypes = [atom["type"] for atom in atoms]
                 elif len(anames) != len(atypes):
-                    logger.error(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!\n")
+                    logger.error(f"ERROR in [dihedrals]: incomplete section [atoms] - FULL STOP!")
                     break
                 af0 = -2 if is_impropers else -1
                 for iq in range(int(len(parts)/4)):
@@ -406,14 +406,14 @@ class MoleculeTopology(object):
 
         with open(fname, 'r') as f:
             if fname.suffix.lower() in ['.itp']:
-                logger.info(f"\nReading file: '{fname}' ...\n")
+                logger.info(f"Reading file: '{fname}' ...")
                 try:
                     top_dict = parse_itp_file(f.read())
                 except ValueError as e:
                     strERROR = f"Error parsing GROMACS .itp file '{fname}': {e}"
                     raise ValueError(strERROR)
             elif fname.suffix.lower() == '.psf':
-                logger.info(f"\nReading file: '{fname}' ...\n")
+                logger.info(f"Reading file: '{fname}' ...")
                 try:
                     top_dict = parse_psf_file(f.read())
                 except ValueError as e:

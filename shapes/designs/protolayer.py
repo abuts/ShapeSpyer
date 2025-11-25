@@ -176,7 +176,7 @@ class Layer(object):
                 self.frcs = frcs
             elif isinstance(self.frcs, list):
                 frcs = self.frcs
-            logger.info(f"\nNOTE: The given list of fractions: {self.frcs}")
+            logger.info(f"The given list of fractions: {self.frcs}")
             # If frcs is nested, flatten it
             if self.frcs and isinstance(self.frcs[0], list):
                 frcs = self.frcs[0]
@@ -266,7 +266,7 @@ class Layer(object):
                 # align the molecule to the z axis
                 # upon alignment mint-th atom is placed at the origin
                 mols_inp[m][n].alignBoneToVec(z_axis)
-                #print(f"\nZ-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
+                #logger.debug(f"Z-aligned molecule Rvec() = {mols_inp[m][n].getRvec()} ")
                 # AB: get the Z shift
                 if layer_type == 'monolayer':
                     z_mint = -zini - (mols_inp[m][n].items[mref].rvec[2])
@@ -278,7 +278,7 @@ class Layer(object):
                 # AB: this works in general:
                 # mols_inp[m][n].moveBy(Vec3(0.0, 0.0, z_mint))
 
-        logger.info(f"\nNOTE: Fractions in leaflet 1: {frcs}")
+        logger.info(f"NOTE: Fractions in leaflet 1: {frcs}")
 
         # create upper monolayer from single molecule input
         # this relies on full inversion:
@@ -300,15 +300,15 @@ class Layer(object):
                     mols_inp[m][n][i].rvec[2] = (
                             inv_vec[2] * mols_inp[m][n][i].rvec[2]
                     )
-                #print(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()}\n")
+                #logger.debug(f"Z-aligned molecule' Rvec() = {mols_inp[m][n].getRvec()}")
 
         if self.frcs and isinstance(self.frcs[0], list) and len(self.frcs) > 1:
             frcs = self.frcs[1]
 
         nmols1 = [ len(mols) for mols in mols_out]
-        logger.info(f"NOTE: Molecules in leaflet 1: {nmols1}")
+        logger.info(f"Molecules in leaflet 1: {nmols1}")
 
-        logger.info(f"\nNOTE: Fractions in leaflet 2: {frcs}")
+        logger.info(f"Fractions in leaflet 2: {frcs}")
 
         # create second layer
         # AB: this relies on full inversion:
@@ -318,7 +318,7 @@ class Layer(object):
         # self.create_monolayer(nside, dmin, -offset, mols_inp, mols_out, frcs)
 
         nmols2 = [ len(mols)-nmols1[im] for im, mols in enumerate(mols_out)]
-        logger.info(f"NOTE: Molecules in leaflet 2: {nmols2}\n")
+        logger.info(f"Molecules in leaflet 2: {nmols2}")
 
     # end of make()
 
@@ -330,12 +330,12 @@ class Layer(object):
             # based on their proportion
             if frcs is None or len(frcs) == 0:
                 frcs = [1.0 / len(mols_inp)] * len(mols_inp)
-                logger.info(f"NOTE: using fractions (uniform): {frcs}\n")
+                logger.info(f"using fractions (uniform): {frcs}")
             else:
                 # ensure flat list
                 # if isinstance(frcs, list) and len(frcs) > 0 and isinstance(frcs[0], list):
                 #     frcs = frcs[0]
-                logger.info(f"NOTE: using fractions (given): {frcs}\n")
+                logger.info(f"using fractions (given): {frcs}")
 
             # counts that sum exactly to total_mols
             mol_counts = [round(f * total_mols) for f in frcs]

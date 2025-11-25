@@ -13,13 +13,24 @@ class Fill(Enum):
         return self.name.lower()
 
 
-class ShapeOrigin(Enum):
+class Origin(Enum):
     COG = auto()
     COM = auto()
     COB = auto()
 
     def __str__(self) -> str:
         return self.name.lower()
+
+# class Origin:
+#     COG = "COG"
+#     COM = "COM"
+#     COB = "COB"
+
+#     def __init__(self, name: str = COG):
+#         self.name = name
+
+#     def __str__(self) -> str:
+#         return self.name.lower()
 
 
 class Defaults:
@@ -62,8 +73,6 @@ class Defaults:
         LAYERS: list[int | float] = [1, 1.0, 1.0]
         NSTEP = 0
         FILL = Fill.RINGS0
-        OFFSET: list[float] = []
-        SBUFF = 1.0
 
     class Angle:
         ALPHA = 0.0
@@ -84,9 +93,14 @@ class Defaults:
     class Density:
         NAMES = ["NONE"]
 
+    class Smiles:
+        DBCIS: list[str] = []
+
     class Base:
         LDPD = 0.1
-        ORIGIN = ShapeOrigin.COG
+        ORIGIN = Origin.COG
+        OFFSET: list[float] = []  # [0.0, 0.0, 0.0]
+        SBUFF = 1.0
 
 
 VALIDATED_OPTIONS_FILE_NAME = "input-dump.yaml"
@@ -133,8 +147,6 @@ class SerDesKeys:
         NMOLS = "nmols"
         LAYERS = "layers"
         FILL = "fill"
-        OFFSET = "offset"
-        SBUFF = "sbuff"
 
     ANGLE = "angle"
 
@@ -165,6 +177,11 @@ class SerDesKeys:
         INPBOX = "inpbox"
         RANDOM = "random"
 
+    SMILES = "smiles"
+
+    class Smiles:
+        DBCIS = "dbcis"
+
     DENSITY = "density"
 
     class Density:
@@ -174,7 +191,9 @@ class SerDesKeys:
 
     class Base:
         LDPD = "ldpd"
+        SBUFF = "sbuff"
         ORIGIN = "origin"
+        OFFSET = "offset"
 
 
 SXYZ = ".xyz"
@@ -209,3 +228,5 @@ FIELD_BASE = "FIELD"
 # fcfg = 'CONFIG'
 # fhst = 'HISTORY'
 # ftrj = 'TRAJOUT'
+
+NL_INDENT = "\n    "

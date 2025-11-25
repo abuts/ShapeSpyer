@@ -99,6 +99,7 @@ import matplotlib.pyplot as plt
 
 # AB: The following import only works upon installing Shapespyer:
 # pip3 install $PATH_TO_shapespyer
+from shapes.basics.defaults import NL_INDENT
 from shapes.basics.functions import timing
 from shapes.basics.utils import LogConfiguration
 
@@ -749,10 +750,10 @@ def main():
     # here
     LogConfiguration()
 
-    logger.info("DL_MESO_DPD Mass/Scattering Length Density Analysis\n"
-                "===================================================\n"
+    logger.info(f"DL_MESO_DPD Mass/Scattering Length Density Analysis{NL_INDENT}"
+                f"==================================================={NL_INDENT}"
                 "Calculates mass/scattering length density profiles from DL_MESO_DPD "
-                "simulation results\n")
+                "simulation results")
 
     args = docopt(__doc__)
     input = args["--in"]
@@ -1171,7 +1172,7 @@ def main():
         plt.close()
         logger.info("Density profiles plotted in {0:s}".format(plotname))
 
-    logger.info("ALL DONE!\n")
+    logger.info("ALL DONE!")
 # end of main()
 
 if __name__ == "__main__":

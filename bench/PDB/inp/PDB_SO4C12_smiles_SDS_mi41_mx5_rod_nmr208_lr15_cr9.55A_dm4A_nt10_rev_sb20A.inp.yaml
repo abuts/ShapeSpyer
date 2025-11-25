@@ -1,0 +1,59 @@
+angle:
+  alpha: 0.0
+  theta: 0.0
+base:
+  ldpd: 0.1
+  offset: []
+  origin: cog
+  sbuff: 2.0
+density:
+  names:
+  - NONE
+flags:
+  alignz: false
+  fxz: false
+  rev: true
+input:
+  base: PDB_SO4C12_smiles
+  ext: .pdb
+  file: PDB_SO4C12_smiles.pdb
+  path: inp
+lattice:
+  nlatt:
+  - 0
+  - 0
+  - 0
+membrane:
+  nside: 10
+  zsep: 0.0
+molecule:
+  fracs: []
+  mext:
+  - 5
+  mint:
+  - 41
+  molids:
+  - 1
+  resnames:
+  - SDS
+output:
+  base: YAML_PDB_SO4C12_smiles
+  ext: .gro
+  file: null
+  path: .
+shape:
+  dmin:
+  - 0.4
+  fill: rings0
+  layers:
+  - 1
+  - 1.0
+  - 1.0
+  lring: 15
+  nmols: 0
+  rmin:
+  - 0.954929658551372
+  stype: rod
+  turns: 10
+smiles:
+  dbcis: []
